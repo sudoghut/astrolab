@@ -233,7 +233,7 @@ def matches_digest(digested: dict[str, Any], full_text: str) -> bool:
     input gives False."""
     try:
         return _matches(digested, json.loads(full_text))
-    except (KeyError, TypeError, ValueError, IndexError):
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
         return False
 
 
