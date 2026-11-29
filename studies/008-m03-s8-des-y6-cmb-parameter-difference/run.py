@@ -209,6 +209,16 @@ def _fetch(ctx, P, key):
 
 def main(ctx):
     P = dict(PARAMS)
+    # guards first, before any download or fit (R6-SHUF-KA, R6-SHUF-KA2, R6-SHUF-KA3-KNN read recorded files)
+    if P["r6_ka"] and P["r6_shuf_retrain"]:
+        raise ValueError("r6_ka reads the recorded R6-SHUF: r6_shuf_retrain must be false (README 2.9)")
+    if P["r6_ka2"] and (P["r6_shuf_retrain"] or P["r6_ka"] or P["r6_retrain"] or P["r6_nomnu_retrain"]):
+        raise ValueError("r6_ka2 reads the recorded R6, R6-NOMNU, R6-SHUF and R6-SHUF-KA: r6_retrain, "
+                         "r6_nomnu_retrain, r6_shuf_retrain and r6_ka must be false (README 2.10)")
+    if P["r6_ka3_knn"] and (P["r6_retrain"] or P["r6_nomnu_retrain"] or P["r6_shuf_retrain"] or P["r6_ka"]
+                            or P["r6_ka2"]):
+        raise ValueError("r6_ka3_knn reads the recorded R6 to R6-SHUF-KA2: r6_retrain, r6_nomnu_retrain, "
+                         "r6_shuf_retrain, r6_ka and r6_ka2 must be false (README 2.11)")
     paths, formats, maps, status = {}, {}, {}, {}
     for key in ("des_3x2pt", "cmb", "des_xipm"):
         paths[key] = _fetch(ctx, P, key)
@@ -546,15 +556,6 @@ def main(ctx):
     # ----------------------------------------------------------- R6-SHUF ----
     shuf = None
     shuf_path = ctx.study.results_dir / "r6_shuf.json"       # README 2.9 reuse: the recorded file
-    if P["r6_ka"] and P["r6_shuf_retrain"]:
-        raise ValueError("r6_ka reads the recorded R6-SHUF: r6_shuf_retrain must be false (README 2.9)")
-    if P["r6_ka2"] and (P["r6_shuf_retrain"] or P["r6_ka"] or P["r6_retrain"] or P["r6_nomnu_retrain"]):
-        raise ValueError("r6_ka2 reads the recorded R6, R6-NOMNU, R6-SHUF and R6-SHUF-KA: r6_retrain, "
-                         "r6_nomnu_retrain, r6_shuf_retrain and r6_ka must be false (README 2.10)")
-    if P["r6_ka3_knn"] and (P["r6_retrain"] or P["r6_nomnu_retrain"] or P["r6_shuf_retrain"] or P["r6_ka"]
-                            or P["r6_ka2"]):
-        raise ValueError("r6_ka3_knn reads the recorded R6 to R6-SHUF-KA2: r6_retrain, r6_nomnu_retrain, "
-                         "r6_shuf_retrain, r6_ka and r6_ka2 must be false (README 2.11)")
     if P["r6_shuf"] and not P["r6_shuf_retrain"]:
         # README 2.9 amendment 1: R6-SHUF is not rerun; its recorded file is read (never rewritten)
         if shuf_path.exists():
@@ -670,7 +671,7 @@ def main(ctx):
         import flowshift                 # numpy/scipy helpers only (sur_sample, knn); no TensorFlow at module level
         sur3 = r6ka3.load(ctx.study.path / P["r6_ka2_file"], P["r6_ka2_sha256"])
         data3 = r6ka3.check_data_knn(shuf_path, P["r6_n"])
-        ctx.log(f"R6-SHUF-KA3-KNN: kNN on P, E and E_D x {len(P['r6_ka3_knn_seeds'])} seeds (about 10-40 min)")
+        ctx.log(f"R6-SHUF-KA3-KNN: kNN on P, E and E_D x {len(P['r6_ka3_knn_seeds'])} seeds (about 5 min)")
         ka3 = r6ka3.run(sur3, data3, P["r6_n"], P["r6_ka3_knn_seeds"], P["r6_ka3_knn_k"], P["r6_ka2_seed_offsets"],
                         P["r6_ka3_knn_des_range"], P["r6_ka3_knn_cmb_min"], P["r6_ka3_knn_accept_tol"], flowshift,
                         ctx.log)
