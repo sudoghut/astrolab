@@ -28,6 +28,7 @@ import numpy as np
 import r6flow
 import r6ka
 import r6ka2
+import r6ka3
 import r6nomnu
 import r6shuf
 import s8diff
@@ -113,6 +114,13 @@ PARAMS = {
     "r6_ka2_sha256": "ba050dc4b15c945c2185398c21b97d0c8116208afc872bd71c842592323aff76",
     "r6_ka2_exact": {"n6": 1.3768, "S": 0.6678, "n5": 0.3341},
     "r6_ka2_seed_offsets": [8000, 9000],         # D6 rows default_rng(8000 + k); (S) permutation default_rng(9000 + k)
+    # R6-SHUF-KA3-KNN (README 2.11, T-068 kNN part): kNN pre-check of the surrogate with the Sigma m_nu edge restored
+    # by rejection (no flows, no TensorFlow). r6_ka3_knn True only for the formal run (R6-R6-SHUF-KA2 read, not rerun);
+    # it reuses r6_ka2_file, r6_ka2_sha256, r6_ka2_seed_offsets and r6_n.
+    "r6_ka3_knn": False, "r6_ka3_knn_seeds": [25, 26, 27, 28, 29], "r6_ka3_knn_k": [20, 100],
+    "r6_ka3_knn_des_range": [0.06, 0.6], "r6_ka3_knn_cmb_min": 0.06,
+    "r6_ka3_knn_accept_expected": {"des": 0.95848, "cmb": 0.99227},   # display; recomputed in full at run time
+    "r6_ka3_knn_accept_tol": 0.005,
 }
 
 # The user's one-off exception to the 50 MB per-download cap (2026-11-15; log.md, README section 3),
@@ -543,6 +551,10 @@ def main(ctx):
     if P["r6_ka2"] and (P["r6_shuf_retrain"] or P["r6_ka"] or P["r6_retrain"] or P["r6_nomnu_retrain"]):
         raise ValueError("r6_ka2 reads the recorded R6, R6-NOMNU, R6-SHUF and R6-SHUF-KA: r6_retrain, "
                          "r6_nomnu_retrain, r6_shuf_retrain and r6_ka must be false (README 2.10)")
+    if P["r6_ka3_knn"] and (P["r6_retrain"] or P["r6_nomnu_retrain"] or P["r6_shuf_retrain"] or P["r6_ka"]
+                            or P["r6_ka2"]):
+        raise ValueError("r6_ka3_knn reads the recorded R6 to R6-SHUF-KA2: r6_retrain, r6_nomnu_retrain, "
+                         "r6_shuf_retrain, r6_ka and r6_ka2 must be false (README 2.11)")
     if P["r6_shuf"] and not P["r6_shuf_retrain"]:
         # README 2.9 amendment 1: R6-SHUF is not rerun; its recorded file is read (never rewritten)
         if shuf_path.exists():
@@ -652,6 +664,23 @@ def main(ctx):
         # a run without r6_ka2 keeps the recorded R6-SHUF-KA2 summary (the file is read, never rewritten)
         ka2 = json.loads((ctx.study.results_dir / "r6_ka2.json").read_text(encoding="utf-8"))
 
+    # ----------------------------------------------------------- R6-SHUF-KA3-KNN ----
+    ka3 = None
+    if P["r6_ka3_knn"]:
+        import flowshift                 # numpy/scipy helpers only (sur_sample, knn); no TensorFlow at module level
+        sur3 = r6ka3.load(ctx.study.path / P["r6_ka2_file"], P["r6_ka2_sha256"])
+        data3 = r6ka3.check_data_knn(shuf_path, P["r6_n"])
+        ctx.log(f"R6-SHUF-KA3-KNN: kNN on P, E and E_D x {len(P['r6_ka3_knn_seeds'])} seeds (about 10-40 min)")
+        ka3 = r6ka3.run(sur3, data3, P["r6_n"], P["r6_ka3_knn_seeds"], P["r6_ka3_knn_k"], P["r6_ka2_seed_offsets"],
+                        P["r6_ka3_knn_des_range"], P["r6_ka3_knn_cmb_min"], P["r6_ka3_knn_accept_tol"], flowshift,
+                        ctx.log)
+        ka3["settings"] = {k: P[k] for k in P if k.startswith("r6_ka3_knn")
+                           or k in ("r6_ka2_file", "r6_ka2_sha256", "r6_ka2_seed_offsets", "r6_n")}
+        ctx.log(f"R6-SHUF-KA3-KNN: {ka3['label']}")
+        ctx.save("r6_ka3_knn", ka3)
+    elif (ctx.study.results_dir / "r6_ka3_knn.json").exists():
+        ka3 = json.loads((ctx.study.results_dir / "r6_ka3_knn.json").read_text(encoding="utf-8"))
+
     return {"r1": {k: v.get("verdict") for k, v in r1.items() if isinstance(v, dict)},
             "r2": {t: r2[t]["verdict"] for t in ("1d", "2d") if t in r2},
             "r2_nsigma": {t: r2[t]["n_sigma"] for t in ("1d", "2d") if t in r2},
@@ -660,4 +689,5 @@ def main(ctx):
             **({"r6_nomnu": nomnu["summary"]} if nomnu else {}),
             **({"r6_shuf": shuf["summary"]} if shuf else {}),
             **({"r6_ka": ka["summary"]} if ka else {}),
-            **({"r6_ka2": ka2["summary"]} if ka2 else {})}
+            **({"r6_ka2": ka2["summary"]} if ka2 else {}),
+            **({"r6_ka3_knn": ka3["summary"]} if ka3 else {})}
