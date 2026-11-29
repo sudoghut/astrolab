@@ -777,9 +777,9 @@ moves the other way; > 1: it overshoots). Uncertainties, by first-order propagat
   σ_fF² = [σ_W² + (1 − f_F)² σ_F² + f_F² σ_S²] / (m_S − m_F)²,
   σ_fS² = [σ_S79² + (1 − f_S)² σ_S² + f_S² σ_F²] / (m_S − m_F)²,
 
-where for a single chain X, σ_X = e_X = 1.2533 × h_X / √N_eff,X (the standard error of a median, with h_X the posterior
-16–84% half-width in physical units and N_eff,X = walkers × post-burn steps / τ_max of that chain, all from the chain
-records); for a pair, σ_W² = max[(e_W1² + e_W2²)/4, (m_W1 − m_W2)²/4] (the larger of the propagated Monte Carlo
+where for a single chain X, e_X = 1.2533 × h_X / √N_eff,X (the standard error of a median), with h_X the posterior
+half-width in physical units, defined everywhere in this addendum as the mean of (median − p16) and (p84 − median), and
+N_eff,X = walkers × post-burn steps / τ_max of that chain, all from the chain records; for a pair, σ_W² = max[(e_W1² + e_W2²)/4, (m_W1 − m_W2)²/4] (the larger of the propagated Monte Carlo
 error of the mean and the observed seed spread), and the same for S79. F and S are single chains read from their
 records, so they also get a seed term: a pooled single-chain seed variance from the two new pairs, each pair's spread
 rescaled to the target chain's width, s_X² = mean{ (m_W1 − m_W2)²/2 · (h_X/h_W)², (m_S79a − m_S79b)²/2 · (h_X/h_S79)² }
@@ -796,7 +796,7 @@ fits but has no f.
 
 A label is then followed by **"(overshoot: <leg>)"** for each leg with f > 4/3 and by **"(opposite direction: <leg>)"**
 for each leg with f < 0. The suffix order is: "(path-dependent)", then the overshoot flags (F before S), then the
-opposite-direction flags (F before S). An "undetermined" that comes from the 0.5 h_K24 floor gets no flags.
+opposite-direction flags (F before S). An "undetermined" label, whatever caused it, gets no flags.
 
 *Reading (fixed now).* The R-WCTL reading is δ's label, because δ carries S's main gain (−2.1σ → −0.4σ, the referee's
 point 3), followed by "; φ: <φ's label>". D₆, the four new R-CONV-threshold labels and the width ratios are reported
@@ -806,11 +806,12 @@ accounts for part of the column-(3) difference") stays as recorded; section 5 qu
 *Why these thresholds.* Thirds split the range symmetrically between "all of S's shift" and "none of it", so the middle
 third ("both") is as wide as each end; requiring both legs for an end label keeps a path-dependent weight effect from
 being read as the whole story. The 4/3 and 0 flags mark the two ways f can leave [0, 1]. The 0.5 h_K24 floor on S's
-shift keeps f from being a ratio of noise: the chains of the 16 R-CONV conventions, each with its own seed, agree to
+shift is a judgement threshold, about twice the upper bound on the seed noise, that keeps f from being a ratio of
+noise: the chains of the 16 R-CONV conventions, each with its own seed, agree to
 0.1–0.3σ (R-CONV referee, section 6, point 4; an upper bound on the seed noise, since the conventions also differ), so
 a shift below 0.5σ would not be read as a shift. This floor was set after S's shifts were known
-(δ +1.7σ, φ −1.0σ); both lie well above it, so it does not bind here. σ_f > 0.33 would let the estimate cross a whole
-third; with the expected errors (a few hundredths of σ for the Monte Carlo part, up to about 0.2σ for the seed part,
+(δ +1.7σ, φ −1.0σ); both lie well above it, so it does not bind here. σ_f > 0.33, i.e. an uncertainty larger than one
+third-wide label interval, would let the estimate cross a whole label; with the expected errors (a few hundredths of σ for the Monte Carlo part, up to about 0.2σ for the seed part,
 divided by ≥ 1σ) it should rarely occur.
 
 *Seen before this addendum.* All of sections 5–7 and log.md, including R-DIAG's S and formal values above, Part A's MAP
@@ -838,8 +839,9 @@ and S, are identical at every point; `conv_models(...)` of convention 0 (`["col3
 `chain.free` equal to W's free list, and has `sigma_scaled_differences`, `parameters` (with p16 and p84) and `chain`
 (with `tau_max`, `n_steps`, `n_burn` and `n_walkers`); `rconv.json` convention 0 is named "L-F-W" and has
 `sigma_scaled_differences`, `parameters` (with p16 and p84) and `chain` (with `tau_max`, `n_steps`, `n_burn`,
-`n_walkers` and `free`) (it has no `n_points`; the 79 rows are implied). Otherwise the run stops with "not evaluable
-(records)".
+`n_walkers` and `free`) (it has no `n_points`; the 79 rows are implied). In both records `tau_max` must be finite and
+> 0, n_steps > n_burn > 0, n_walkers > 0, and every parameter summary (median, p16, p84) finite. Otherwise the run stops
+with "not evaluable (records)".
 
 *Chains short.* A chain still shorter than 50 τ after the rerun carries the "chain short" flag (as every R-DIAG chain
 did); it is used as it is, and σ_f carries its Monte Carlo error through N_eff. A chain whose log posterior is not
