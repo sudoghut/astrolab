@@ -120,7 +120,8 @@ def compactable(records: list[dict[str, Any]]) -> bool:
 def compact(doc: dict[str, Any]) -> dict[str, Any]:
     records = doc["inputs"]
     if not compactable(records):
-        raise ValueError("records need a string 'request' and no request_template/request_params field")
+        raise ValueError("records need a string 'request' and none of the reserved fields "
+                         + "/".join(_RESERVED))
     groups: dict[str, list[list[str]]] = {}
     for r in records:
         skel, toks = _split(r["request"])
@@ -215,13 +216,19 @@ def digest(doc: dict[str, Any], full_location: str, full_text: str) -> dict[str,
 
 
 def archive_and_digest(full_text: str, name: str, root: Path, subdir: str) -> str:
-    """Write full_text to root/subdir/<stem>-<generated_at>.json and return the digested text."""
+    """Write full_text to root/subdir/<stem>-<generated_at>[-n].json and return the digested text.
+    An existing archive with other content is never overwritten: a suffix -1, -2, ... is added."""
     doc = json.loads(full_text)
+    data = full_text.encode("utf-8")               # bytes as hashed (no newline translation)
     stamp = re.sub(r"[^0-9T]", "", doc["generated_at"][:19]) + "Z"   # generated_at is UTC
-    rel = f"{subdir.strip('/')}/{Path(name).stem}-{stamp}.json"
+    base = f"{subdir.strip('/')}/{Path(name).stem}-{stamp}"
+    rel, n = f"{base}.json", 0
+    while (Path(root) / rel).exists() and (Path(root) / rel).read_bytes() != data:
+        n += 1
+        rel = f"{base}-{n}.json"
     target = Path(root) / rel
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(full_text.encode("utf-8"))  # bytes as hashed (no newline translation)
+    target.write_bytes(data)
     return _dump_compact(digest(doc, rel, full_text))
 
 
@@ -229,8 +236,9 @@ def matches_digest(digested: dict[str, Any], full_text: str) -> bool:
     """True if full_text is the full copy the digested doc was made from: every record of the
     digested doc is compared with the full copy (fingerprints for digested parameter lists, equality
     for everything else). The content is compared rather than the recorded sha256, so a copy whose
-    line endings were rewritten still matches, and an edited digested doc never does. Malformed
-    input gives False."""
+    line endings were rewritten still matches, and an edit to any record, template or defaults of
+    the digested doc never does. The digested_from fields (location, sha256, bytes) are not checked
+    here; they are for finding and hand-checking the copy. Malformed input gives False."""
     try:
         return _matches(digested, json.loads(full_text))
     except (KeyError, TypeError, ValueError, IndexError, AttributeError):
