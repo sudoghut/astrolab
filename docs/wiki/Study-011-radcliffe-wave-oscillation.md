@@ -864,6 +864,13 @@ run took about 10.5 hours (paused at 10 h as pre-registered and resumed); number
   priors, and that label was withdrawn. Shifting the Sun's height by 20.8 pc makes the fit worse. Our curve at K24's
   medians matches the curve K24 published to under 1 pc in the plane, so our curve geometry (baseline, anchors, Λ) agrees with K24's; most of
   the remaining difference sits in the bridging sightlines, which are the same in both samples.
+- *Update 2026-11-29 (T-065, post hoc).* **Weight and sample both matter, and the priors matter most.** Giving the
+  79 formal rows the total weight of the 149-point sample, and the 149-point sample the weight of 79, shows that the
+  extra weight explains part of the gain: for the envelope width δ, 19% on the formal sample and 49% on the
+  reconstructed one, so the answer depends on the path. The reason, pointed out by the referee, is that all six counted
+  parameters are largely held by K24's priors in every fit: the clouds-only comparison mostly tests our likelihood
+  plus K24's priors against K24's result, and the partial reproduction depends on how wide those priors are and on how
+  many points the fit counts. Where the likelihood alone would put δ and φ is the next question (T-074).
 
 ### Glossary
 
@@ -884,6 +891,7 @@ run took about 10.5 hours (paused at 10 h as pre-registered and resumed); number
 
 Newest first.
 
+- 2026-11-29: R-WCTL (T-065, post hoc): a weight control finds that weight and sample both contribute to R-DIAG's gain (path-dependent for δ: 19% on the formal sample, 49% on the reconstructed one); all six counted parameters are largely prior-held, so the partial reproduction depends on the prior width and the total weight; part 3 updated; independent referee done; follow-up T-074.
 - 2026-11-24: R-DIAG (T-061, post hoc): with K24's per-sightline cloud sample column (3) is partly reproduced (3–4 of 6; part may be the larger total weight, T-065); the origin of s is exactly degenerate and its label withdrawn; our curve matches K24's published curve; part 3 updated; independent referee done.
 - 2026-11-22: R-CONV and T8-P (T-056, post hoc): column (3) not reproduced under any of 16 conventions; T8-P prior-driven (data 59 km/s/kpc); part 3 updated; independent referee done; per-cloud diagnostic registered (T-061).
 - 2026-11-21: formal run and close-out: part 3 results added (overall reading "mixed"; T3's exclusion of the standing wave fragile; T4, T5 undetermined; T8 withdrawn after the independent referee found the free-ω₀ likelihood ill-posed in ω₀; follow-ups T-056).
@@ -1279,6 +1287,7 @@ K24 在扣除银河系自转后拟合一个刚体的盘面内速度：v_x,plane 
 - *这意味着什么。* K24 的数据与模型确实给出 B ≈ 0.84 和似然对行波的偏好，但这一偏好依赖少数星团（主要是猎户座区域）与核加权；直接的相位检验与 b̂ 检验无法判定。论文明说的"星团的 v_z 图样显示行波"（第二部分环节 C）只在这种不稳健的形式下得到支持。
 - *2026-11-22 更新（T-056，事后）。* **对 K24 方法部分的任何读法都不能复现他们只用云的拟合：** 十六种约定（弯曲基线的四种形式，σ 固定为 47 pc 或由云的平方距离的离散得到，权重固定或重算）都使六个参数中同样两个落在 K24 的范围内（包络峰值的位置 s₀，以及波长缩短的快慢 γ），偏移也相同（包络宽度 δ 约短 2σ，相位 φ 约大 3–4σ，第一个锚点约偏 2σ）。所以差别是它们共有的：在数据、似然，或者它们都没有改变的某个约定中（s = 0 在曲线上的位置、太阳的竖直偏移）；K24 与我们一样只拟合有速度测量的云，云是否相同是下一步要核对的（T-061）。**速度除数固定时（T8-P），ω₀ "由先验决定"：** 在宽先验下数据偏好 59 (+12/−10) km s⁻¹ kpc⁻¹，约束与 K24 的先验相当；该先验（中心 91）把结果拉到 71，接近 K24 的 67.7。所以在我们除数固定的拟合中，先验与数据分量相当；固定 B = 1 时，ω₀ 主要跟随星团速度与高度振幅之比，不是局部密度的干净量度。
 - *2026-11-24 更新（T-061，事后）。* **云的样本是原因的一部分。** K24 很可能用的是单条视线（sightline）的位置（Zucker 等 2020 与 Alves 等 2020），而我们的 79 行把同一个云的几条视线合并成一个点。按预注册的成员规则重建 K24 的样本（149 个点）后，只用云的拟合中落在 K24 范围内的形状参数从 6 个中 2 个增加到 3 个（加上 Perseus 与 Taurus 为 4 个），主要来自包络宽度 δ；相位 φ 与第一个锚点仍然偏离。这一改善可能有一部分只是 149 个点相对先验的更大总权重（对照检验已登记，T-065）。让 s 的起点自由无济于事：审稿人证明它与改变 p、γ、φ、s₀ 精确等价，所以只反映先验，该标签已撤回。把太阳的高度平移 20.8 pc 使拟合更差。我们的曲线在 K24 中位数处与 K24 公布的曲线在银道面内相差不到 1 pc，所以我们的曲线几何（基线、锚点、Λ）与 K24 的一致；剩下的差别大部分在连接视线（bridging sightlines）中，而它们在两个样本中相同。
+- *2026-11-29 更新（T-065，事后）。* **权重与样本都有作用，而先验的作用最大。** 让 79 个正式行拥有 149 点样本的总权重、让 149 点样本拥有 79 的权重，结果显示额外的权重解释了改善的一部分：对包络宽度 δ，在正式样本上占 19%，在重建样本上占 49%，所以答案依赖路径。审稿人指出的原因是，六个计数参数在每个拟合中都很大程度上由 K24 的先验约束：只用云的比较主要检验的是我们的似然加上 K24 的先验，与 K24 的结果相比，部分复现取决于这些先验有多宽，以及拟合计入多少个点。仅凭似然时 δ 与 φ 在哪里，是下一个问题（T-074）。
 
 ### 术语表
 
@@ -1299,6 +1308,7 @@ K24 在扣除银河系自转后拟合一个刚体的盘面内速度：v_x,plane 
 
 按时间倒序。
 
+- 2026-11-29：R-WCTL（T-065，事后）：权重对照发现权重与样本都对 R-DIAG 的改善有贡献（δ 依赖路径：正式样本上 19%，重建样本上 49%）；六个计数参数都很大程度上由先验约束，所以部分复现取决于先验宽度与总权重；更新第三部分；独立审稿已做；后续 T-074。
 - 2026-11-24：R-DIAG（T-061，事后）：用 K24 逐条视线的云样本时第 (3) 列部分复现（6 个中 3–4 个；可能部分来自更大的总权重，T-065）；s 的起点精确简并，其标签撤回；我们的曲线与 K24 公布的曲线吻合；更新第三部分；独立审稿已做。
 - 2026-11-22：R-CONV 与 T8-P（T-056，事后）：16 种约定下第 (3) 列都未复现；T8-P 由先验决定（数据偏好 59 km/s/kpc）；更新第三部分；独立审稿已做；逐云诊断登记为 T-061。
 - 2026-11-21：正式运行与收尾：第三部分补写结果（总体判读"混合"；T3 排除驻波但不稳健；T4、T5 无法判定；独立审稿发现 ω₀ 自由的似然对 ω₀ 病态，T8 撤回；后续 T-056）。

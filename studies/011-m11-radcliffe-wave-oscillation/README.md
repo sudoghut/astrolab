@@ -1063,6 +1063,64 @@ all of it, and part of the gain may be the larger total weight of 149 points aga
 s cannot explain the rest (it is exactly degenerate), and a fixed z☉ shift makes it worse. Most of the per-object
 difference at K24's medians sits in the 54 bridging sightlines, which S does not change.
 
+### 5.3 R-WCTL (post hoc, addendum 4.12, T-065; run 2026-11-29)
+
+A standalone run (`parts` ["wctl"], commit 4a787ca; set back to the default with the results, commit 5e8737d), cache
+only: 4,497 s (1.25 h). Checks (a) and (b) passed (the formal ln L at v_P equals R-DIAG's record; W's ln L is 149/79 ×
+the formal one and S79's 79/149 × S's at v_P and 20 prior draws; log priors identical; the rebuilt S equals R-DIAG's
+149 points and weights; weight sums 149 and 79). Numbers: `results/rwctl.json`, `summary.json` key `R_WCTL`; F and S
+from `rconv.json` (convention 0) and `rdiag.json` (`part_b.fits.S`). All post hoc; R-DIAG's reading and every other
+label stay as recorded.
+
+**Reading (by the rule of section 4.12): "weight and sample both contribute (path-dependent); φ: weight and sample
+both contribute".**
+
+| Fit | Points, total weight | Count (inside) | D₆ | M₆ | Width ratio | Label |
+|---|---|---|---|---|---|---|
+| F (formal L-F-W, `rconv.json`) | 79, 79 | 2 (s₀, γ) | 9.781 | 3.692 (φ) | 1.18 | not reproduced |
+| S (`rdiag.json`) | 149, 149 | 3 (δ, s₀, γ) | 7.659 | 2.674 (φ) | 1.07 | partly reproduced |
+| W1 (formal rows, weights × 149/79) | 79, 149 | 1 (s₀) | 9.058 | 3.233 (φ) | 1.12 | not reproduced |
+| W2 | 79, 149 | 1 (s₀) | 9.211 | 3.171 (φ) | 1.10 | not reproduced |
+| S79a (S, weights × 79/149) | 149, 79 | 1 (γ) | 8.997 | 3.241 (φ) | 1.10 | not reproduced |
+| S79b | 149, 79 | 1 (γ) | 9.117 | 3.308 (φ) | 1.10 | not reproduced |
+
+| q | m_F | m_S | m_W1 / m_W2 (mean) | m_S79a / m_S79b (mean) | S − F (in h_K24) | f_F ± σ | f_S ± σ | Label |
+|---|---|---|---|---|---|---|---|---|
+| δ (pc) | 667.4 | 770.7 | 689.3 / 684.7 (687.0) | 721.0 / 719.8 (720.4) | +103.3 (1.59) | 0.190 ± 0.030 | 0.487 ± 0.022 | both contribute (path-dependent) |
+| φ (rad) | 0.360 | 0.228 | 0.300 / 0.292 (0.296) | 0.301 / 0.310 (0.306) | −0.132 (0.98) | 0.482 ± 0.055 | 0.590 ± 0.054 | both contribute |
+
+- **Legs.** On the formal-sample path the extra weight reproduces 19% of S's δ shift; on the S path it carries 49%,
+  so the δ label is path-dependent (f_F is 4.8σ below 1/3, f_S 7.1σ above it). For φ both legs sit near one half and
+  are not distinguishable. In K24 σ, δ moves from −2.09 (F) to −1.74 / −1.81 (W) and to −0.40 (S), and S79 sits at
+  −1.23 / −1.25; φ moves from +3.69 (F) to +3.23 / +3.17 (W) and +2.67 (S), with S79 at +3.24 / +3.31. D₆ of W and
+  S79 (9.06–9.21 and 9.00–9.12) lies between F and S, and neither halfway pair reaches S's count of 3.
+- **Prior control.** Posterior half-width / prior σ of the six counted parameters (δ and γ in ln):
+
+| Fit | A | p | δ | s₀ | γ | φ |
+|---|---|---|---|---|---|---|
+| F | 0.80 | 0.68 | 0.92 | 0.69 | 0.93 | 0.53 |
+| S | 0.72 | 0.64 | 0.89 | 0.72 | 0.74 | 0.46 |
+| W1 / W2 | 0.82 / 0.81 | 0.66 / 0.65 | 0.86 / 0.87 | 0.64 / 0.63 | 0.96 / 0.96 | 0.45 / 0.45 |
+| S79a / S79b | 0.71 / 0.69 | 0.66 / 0.66 | 0.95 / 0.93 | 0.73 / 0.72 | 0.78 / 0.78 | 0.49 / 0.50 |
+
+  Every ratio lies in 0.45–0.96, and none narrows by the √r ≈ 1.37 expected for a likelihood-dominated parameter
+  (A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45), so all six are largely held by the priors.
+- **Chains.** The four new chains were rerun by the rule at 12,000 steps (burn-in 4,000) and all carry the "chain
+  short" flag: τ_max 218, 234, 178 and 168, i.e. 34–48τ post-burn; N_eff 1,761, 1,641, 2,152 and 2,287 (F 1,799, S
+  1,573); this session's wall time 990, 976, 1,262 and 1,269 s. The seed spreads (δ 4.6 pc for W, 1.3 pc for S79) are
+  the main part of σ_f for δ.
+
+**Reading (post hoc, 2026-11-29, after the referee; not a label).** The extra total weight of S explains part of its
+gain, not all of it, and how much depends on the path: for δ, which F's prior holds at its centre, weight alone moves
+F little (19%), while on S's sample weight carries about half. This is what a prior-held parameter does by construction
+(the referee's point b1): the weight and the sample act multiplicatively, so the shares are not additive and would
+change with the prior width. More importantly, the half-width table shows that all six counted parameters are largely
+prior-held in every fit, so column (3)'s count and D₆ largely test our likelihood plus K24's priors against K24's
+posterior; the "partial reproduction" of R-DIAG depends on the prior width and on a total weight (79 or 149) that
+neither choice makes privileged, while K24's own count of points is not known. By the referee's rough estimate the
+likelihood alone would put δ at about 1,200–1,600 pc under S, beyond K24's value, so more weight would overshoot. A
+prior-free location of the likelihood and a weight scan are registered as T-074.
+
 ## 6. Referee notes
 
 ### Referee of the formal run (2026-11-21)
@@ -1125,6 +1183,26 @@ log.md. It ran `test_rdiag.py` (21 passed) and recomputed every label from `rdia
 | 9 | Literature: Zucker et al. 2020 (arXiv:2001.00591), Alves et al. 2020 (arXiv:2001.08748), Edenhofer et al. 2024 (arXiv:2308.01295); none explains the φ/δ difference directly | – | Noted |
 | 10 | Most important additional test: the weight control of point 3 | – | Registered as T-065 |
 
+### Referee of R-WCTL (2026-11-29)
+
+The independent referee was a subagent. It saw README sections 1–4 (with 4.12), `wctl011.py`, the wctl part of
+`run.py` and `results/rwctl.json`, `rdiag.json` and `rconv.json`, not sections 5–7 or log.md. It recomputed every number
+and label from the records: all match the rules of section 4.12. Triage (post hoc, 2026-11-29):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| c | Every number recomputes and the labels are correct; legs computed in ln δ give f_F 0.201 and f_S 0.469 (referee), so the choice of scale does not matter | yes (recomputed from `rwctl.json`) | Noted |
+| b1 | For a prior-held parameter the weight and the sample act multiplicatively (m − μ_prior ≈ w_L(r)(μ_L − μ_prior)), so path-dependence for δ is expected by construction; the interaction f_S − f_F is 0.297 ± 0.044 for δ (real but generic) and 0.11 ± 0.095 for φ (referee); the shares are not additive and would change with a different prior width | the interaction values: yes (from the legs) | **Accepted; the main post-hoc reading** (section 5.3) |
+| b2 | All six counted parameters are largely prior-held (half-width / prior σ 0.45–0.96 in every fit), and none narrowed by √r (A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45); so column (3)'s count and D₆ largely test our likelihood plus K24's priors against K24's posterior, and the "partial reproduction" depends on the prior width and on an arbitrary total weight (K24's own count is unknown). Indicatively, the δ likelihood centre under S is about 1,200–1,600 pc (noisy: 1,598 / 1,216; referee), so more weight would overshoot K24 | the ratios: yes (`rwctl.json`); the likelihood centre is the referee's estimate | **Accepted** (section 5.3); a prior-free location of the likelihood and a weight scan registered as T-074 |
+| b3 | "Sample" is compound (positions and per-cloud weights); S79 controls only the total, and neither 79 nor 149 is a privileged total weight | yes (section 4.12's design) | **Accepted limitation** |
+| b4 | f measures location fairly: a pure width artefact would move δ by about 0.3 pc and φ by about 0.006 rad (under 2% and about 10% of the W shifts; referee); the φ shift comes from correlations, not from a one-dimensional pull | the referee's computation | Noted |
+| b5 | Chains run 33–48τ post-burn with N_eff about 1,600–2,300, adequate for medians; all chains start from one tight ball at K24's medians, so an unexplored mode cannot be excluded | yes (`rwctl.json` chain meta) | **Accepted limitation** |
+| b6 | F and S are single records with a crude seed variance (2 degrees of freedom); with three times the seed SD the δ label is robust and φ's moderately so (referee) | the referee's computation | Noted |
+| b7 | Path-dependence for δ is statistically meaningful (f_F 4.8σ below 1/3, f_S 7.1σ above it); for φ the two legs are indistinguishable | yes | Stated in section 5.3 |
+| a1 | `rwctl_ratio` is tied to the size of S, so it is not a real exploration knob | yes (`run.py`, `wctl_run`) | To be decoupled in T-074 |
+| a2 | N_eff uses τ_max for every parameter, which is conservative | yes | Noted |
+| d | Literature (unverified): Lele et al. 2007 (data cloning), Friel & Pettitt 2008 (power posterior), Miller & Dunson 2019 (coarsened posteriors) | not verified | Noted |
+
 ## 7. Open questions
 
 - Which convention reproduces K24's clouds-only fit (column (3))? Candidates: the curve starting at
@@ -1140,7 +1218,12 @@ log.md. It ran `test_rdiag.py` (21 passed) and recomputed every label from `rdia
   6; 4 with Perseus and Taurus), while φ and the first anchor stay off; the origin of s cannot help (it is exactly
   degenerate with p, γ, φ and s₀), and a fixed z☉ shift makes it worse. Still open: whether the gain comes from the
   sample or from its larger total kernel weight (T-065), and the 54 bridging sightlines, which carry most of the
-  per-object difference at K24's medians.
+  per-object difference at K24's medians. **Partly answered by R-WCTL (2026-11-29, T-065, section 5.3):** weight and
+  sample both contribute, path-dependent for δ (19% on the formal path, 49% on S's); but all six counted parameters are
+  largely held by K24's priors, so the count depends on the prior width and on the total weight. Still open (T-074): where
+  the likelihood alone puts δ, γ and φ for the formal sample and for S (maximum likelihood or MAP without those priors,
+  or profiles in ln δ and φ), and a weight scan on S (× 0.5, 1, 2, 4), which first needs `rwctl_ratio` decoupled from the
+  size of S (new pre-registration).
 - T8 needs a likelihood that is proper in ω₀ when the v_z divisor is fitted (for example an untruncated
   velocity term, or a fixed divisor with ω₀ entering only through the frequency); as pre-registered it
   is uninformative (section 6, point 1). **Answered by T8-P (2026-11-22, T-056, section 5.1):** with the divisor
