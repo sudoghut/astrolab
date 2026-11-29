@@ -1519,7 +1519,7 @@ def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, r
         row["n_points"] = int(models[name].data.n_clouds)
         row["weight_sum"] = float(np.sum(models[name].w_co))
         row["n_eff"] = WC.n_eff(row["chain"])
-        row["elapsed_s"] = round(time.time() - t0, 1)
+        row["elapsed_s_this_session"] = round(time.time() - t0, 1)   # wall time of this session only
         fits[keys[name]] = row
         ctx.log(f"R-WCTL {keys[name]}: {row['label']} (count {row['count']}, D6 {row['D6']:.3f})")
     records = {"F": frec, "S": srec} | fits

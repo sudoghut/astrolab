@@ -164,7 +164,8 @@ def evaluate_legs(records, k24_table, P):
         var_s79 = pair_variance(e["S79a"], e["S79b"], m["S79a"], m["S79b"])
         pairs = ((m["W1"], h["W1"]), (m["W2"], h["W2"]), (m["S79a"], h["S79a"]), (m["S79b"], h["S79b"]))
         seed = {x: pooled_seed_variance(h[x], *pairs) for x in ("F", "S")}
-        var = {x: max(e[x] ** 2, seed[x]) for x in ("F", "S")}
+        var = {x: (float("nan") if (math.isnan(seed[x]) or math.isnan(e[x])) else max(e[x] ** 2, seed[x]))
+               for x in ("F", "S")}                     # max() would silently drop a NaN
         m_w = 0.5 * (m["W1"] + m["W2"])
         m_s79 = 0.5 * (m["S79a"] + m["S79b"])
         hk = 0.5 * (k24_table[q][1] + k24_table[q][2])
