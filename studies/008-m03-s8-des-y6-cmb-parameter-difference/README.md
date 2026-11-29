@@ -1444,6 +1444,40 @@ files, not retrained; numbers in `results/r6_ka2.json`). Each flow training took
   label, qualifier and comparison stand as recorded; this reading is reported beside them. A test on a surrogate that
   keeps the data's hard Σmν prior edge is registered as T-068.
 
+**R6-SHUF-KA3-KNN (addendum 2026-11-29, section 2.11, T-068 kNN part): "mixed (D6: toward, DS: none, D5: none)";
+reading "a flow test on E is worth running, read only for D6".** Run of 2026-11-29 (`python -m astrolab run 008` with
+`r6_ka3_knn` true, set back to false; 299 s in all, of which 215 s for the 45 kNN calls; no flows; numbers in
+`results/r6_ka3_knn.json`). The kNN estimator is not calibrated (section 2.8); the label is descriptive, relative to
+the data's recorded five-seed kNN mean, and changes no earlier label.
+
+- *Rule 1 passed.* The surrogate's hash; E's sampler with infinite cuts at seed 25 bit-identical to `sur_train_rows`
+  (D6, DS, D5); the data kNN record (k = [20, 100], seeds 0–4, three variants, `r6_n` = 100,000); all kNN values
+  finite. Acceptance fractions: DES 0.95811–0.95915 against the closed-form 0.958479, CMB 0.99225–0.99247 against
+  0.992266 (E_D's CMB side 1 by construction), all within the 0.005 tolerance.
+- *Five-seed means at k = 100 (standard deviation in brackets).*
+
+| Variant | Data m_v (s.e.) | P | E | E_D | E: M_v (paired σ_v; unpaired) | E outcome | E_D: M_v (paired σ_v), outcome |
+|---|---|---|---|---|---|---|---|
+| D6 | 1.527 (0.012) | 1.325 (0.047) | 1.379 (0.045) | 1.387 (0.038) | +0.054 (0.020; 0.029) | toward | +0.061 (0.031), none |
+| DS | 0.871 (0.022) | 0.710 (0.041) | 0.748 (0.083) | 0.751 (0.066) | +0.038 (0.035; 0.042) | none | +0.041 (0.036), none |
+| D5 | 0.501 (0.014) | 0.364 (0.038) | 0.338 (0.055) | 0.361 (0.020) | −0.026 (0.040; 0.030) | none | −0.003 (0.020), none |
+
+- P is clearly separated from the data in every variant (gaps 0.202, 0.162, 0.137 against 2 s.e. of 0.025, 0.044,
+  0.027), so every direction is defined; no overshoot. Per-seed Δ for D6 (seeds 25–29): +0.078, +0.068, −0.004, +0.022,
+  +0.105; for DS: +0.021, +0.020, +0.147, +0.070, −0.068; for D5: −0.052, +0.060, −0.120, +0.077, −0.093.
+- φ_kNN = (n₆ − n_S)/(n₆ − n₅) from the means at k = 100: P 0.640, E 0.607, E_D 0.620, data 0.639.
+- The plain surrogate at seeds 25 and 26 reproduces the R6-SHUF-KA2 referee's values (k = 20 / 100): D6 1.355/1.325
+  and 1.377/1.311 (referee 1.36/1.32, 1.38/1.31), DS 0.771/0.716 and 0.839/0.776 (0.77/0.72, 0.84/0.78), D5
+  0.179/0.364 and 0.404/0.320 (0.18/0.36, 0.40/0.32). The k = 20 values are in the results file.
+- *Post-hoc reading (2026-11-29, after the referee; section 6; not a label).* The label stands, but the D6 "toward" is
+  marginal: M/σ = 2.73, below t₀.₉₇₅,₄ = 2.78 and the Bonferroni threshold over three variants (3.96), with σ itself
+  uncertain by about 35% at 4 degrees of freedom; E_D, which differs from E only by the 0.8% CMB cut, gives D6 "none".
+  D6 and DS move by the same share of their gaps (27% and 24%; difference 0.016 ± 0.040), so the edge closes at most
+  about a quarter of the kNN gap and E stays 0.15, 0.12 and 0.16 below the data. φ_kNN does not move toward the data
+  (P already 0.640 against 0.639). The data's kNN target is itself strongly k-dependent while the surrogates are flat
+  in k (referee). So the Σmν edge is not the main cause of the surrogate's shorter difference, and a flow test on E is
+  of limited value; T-068's flow part stays open (section 7).
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-15 (subagent with the pre-registration, code and results only; it read
@@ -1569,6 +1603,24 @@ written. Triage:
 | 8 | Literature: Raveri & Doux 2021 (arXiv:2105.03324, flow and KDE tension estimators; identifier checked by the referee, whether it quantifies bias near prior edges not checked); Dacunha et al. 2022 (arXiv:2112.05737) and Raveri, Doux & Pandey 2024 (arXiv:2409.09101) (identifiers seen, contents unverified); Lemos et al. 2021 (arXiv:2012.09554, from memory). The referee knows no published calibration of flow parameter-shift bias near hard prior edges | no | Context only; not used. |
 | 9 | Most important next test: a known-answer test on an edge-preserving surrogate (the same mixtures with DES Σmν truncated to [0.06, 0.6], optionally the CMB side at 0.06; with one truncated coordinate the difference density stays nearly closed-form), rerun with the same ten seeds to see whether the n_S offset moves toward the family's; first, cheaply, kNN on the edge surrogate to see whether its n values move toward the data's | – | Registered as T-068 (backlog; the flow part needs venv-tf, so the user is asked before reinstalling it). |
 
+### Referee, R6-SHUF-KA3-KNN (independent subagent, 2026-11-29)
+
+The referee saw README sections 1–4, the code (`r6ka3.py`, `run.py`'s `r6_ka3_knn` block, `test_r6ka3.py`,
+`flowshift.py`'s surrogate and kNN functions) and the results, not sections 5–8 or `log.md`. It recomputed the label and
+every outcome from the per-seed records and found the rules applied as written. Triage, post hoc, 2026-11-29 (no
+label changes):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | **D6 "toward" is marginal.** M/σ = 2.73 < t₀.₉₇₅,₄ = 2.78; the Bonferroni threshold over three variants is 3.96; σ carries about 35% relative uncertainty with 4 degrees of freedom. E_D, which differs only by the 0.8% CMB cut, gives D6 "none" (M 0.061, σ 0.031). | Yes, from `r6_ka3_knn.json` (per-seed Δ for D6 +0.078, +0.068, −0.004, +0.022, +0.105) | Accepted, post hoc; reported with the label in section 5 |
+| 2 | **The edge closes about a quarter of the gap at most.** D6 and DS move by the same share (27% and 24%; difference 0.016 ± 0.040); about three quarters remain (E 0.15, 0.12 and 0.16 below the data). | Yes | Accepted; the Σmν edge is not the main cause |
+| 3 | **The data's kNN target is not trustworthy.** The data's kNN is strongly k-dependent (D6 1.247 at k = 20 against 1.527 at k = 100) while the surrogates are flat in k; the referee's discreteness resampling (rows repeated as in the chains) did not reproduce the data's k pattern. | k-dependence yes (from `r6_shuf.json`); the resampling is the referee's, not in any results file | Accepted; leads to the recommended prerequisite in section 7 |
+| 4 | Pairing gives little variance reduction (per-variant correlation of P and E across seeds +0.54, +0.35, −0.81). | Yes | Disclosed in section 2.11 (partial correlation); no change |
+| 5 | φ_kNN does not move toward the data: P 0.640, E 0.607, data 0.639. | Yes | Accepted |
+| 6 | Code minors: rows are rebuilt three times per seed (once per variant; wasteful, harmless); coincidences between values come from the n_σ grid of the estimator; the 0.005 acceptance tolerance is about 8 standard errors of the sampled fraction. | Yes | Noted; no change |
+| 7 | Literature (not verified): Loftsgaarden & Quesenberry 1965 and Mack & Rosenblatt 1979 (k-nearest-neighbour density estimation and its k-dependent bias); Raveri & Doux 2021 (arXiv:2105.03324). | Not verified | Noted |
+| 8 | Reading: the label stands; the edge moves D6 and DS up by about a quarter of the gap and is not the main cause, so a flow test on E is of limited value. Before any flow test, test (e): about 20 seeds, k ∈ {20, 50, 100, 200}, P and E matched to the data's row discreteness. | — | Accepted; T-068's flow part stays open with this prerequisite (section 7) |
+
 ## 7. Open questions
 
 1. The full-space 1.8σ: R6 (2026-11-18) brackets it at 1.6–1.9σ but is not evaluable because one flow
@@ -1592,7 +1644,10 @@ written. Triage:
    (b̄ = −0.052), and R6-SHUF's label holds after that correction ([0.684, 0.762]); but the two known-answer tests
    disagree (Δb = −0.071, 4.3σ_Δ), so the bias for the data is not determined to better than about ±0.05–0.07 (post hoc,
    referee): the label would be lost if the data's bias exceeded about +0.03. The surrogate has no hard Σmν prior edge;
-   a test on one that keeps it is T-068.
+   a test on one that keeps it is T-068. Its kNN pre-check (R6-SHUF-KA3-KNN, 2026-11-29) is "mixed" (D6 toward,
+   marginally); post hoc, the edge closes at most about a quarter of the kNN gap and the data's kNN target is itself
+   k-dependent, so T-068's flow part stays open. Recommended before any flow test: the referee's test (e), about 20
+   seeds, k ∈ {20, 50, 100, 200}, and P and E matched to the data's row discreteness.
 2. How much does the S8 difference change with a lensing-inclusive or Planck-PR4-based CMB
    (D26 reports 1.0σ in full space against Planck 2018 alone)?
 3. Do KiDS-1000 and HSC Y3 (2023) quote means or modes? R5 shows a 0.1–0.2σ dependence.
