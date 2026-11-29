@@ -458,7 +458,7 @@ R1-ERRMM 的判定为"not evaluable (…)"时，该 g 下不给解读。上表�
 - **阈值与功效（保持不变；理由）。** 每箱规则用 d* = 0.25，即 2.1 的上限，也是 R1-ERRCAL 在全部九种（变体，箱）情形下的 d*(2.81)；可分辨性用 R1-ERRCAL 在 2.81 下的结果（每个变体三个贫金属箱都可分辨，功效 0.90–1.00）；富金属箱取自 R1-SEL-FIT，与 2.8 修订 7 相同。第一步不在新下限下重新拟合零假设与功效模拟。理由：按定义 d* ≤ 0.25，所以重拟合后 d ≥ 0.25（或没有谷）的箱，无论模拟给出什么 d*，都不可能"几乎不相交"；而"复现"需要至少三个几乎不相交的箱，即全部三个贫金属箱，所以新下限下更低的 d* 或更低的功效只会去掉箱，不会增加箱。**因此失去"复现"只由数据重拟合决定；失去之后读作"不复现"还是"无法判定"则不由它决定**，因为新下限下的功效没有计算（R1-ERR 在大的 f 下曾让箱的功效降到 0.00–0.28）。向"复现"的变化，或保持"复现"，用的是最宽松的阈值与未校准的功效，并如此标注。在保持不变的可分辨性下计算，"无法判定"不会出现，但这只是构造使然。
 
 - **判决规则（现在固定），按下限与变体。** 每箱：如果 s 下的重拟合有谷且 d < 0.25，则在 s 下"几乎不相交"。年轻一侧边缘（只有几乎不相交的箱才需要）：重拟合中比谷年轻的潜在质量的第 97.5 百分位，与 2.1 相同。s 下的判定：在保持不变的可分辨性下对五个箱用 2.1 的规则，即至少三个箱几乎不相交（只有贫金属箱可能）且几乎不相交的箱的边缘中位数在 6.5–9.5 Gyr 内，为"复现"（reproduced），否则为"不复现"（not reproduced）。
-  - *标签 R1-FLOOR*（S15 E 项，主变体）："floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>"，其中 <L> 为以下之一："verdict at 2.81 unchanged (reproduced; uncalibrated: d* and power at this floor not computed)"；"verdict at 2.81 unchanged (not reproduced, or undetermined: power at this floor not computed)"；"no longer reproduced (not reproduced, or undetermined: power at this floor not computed)"；"changes to reproduced (uncalibrated: d* and power at this floor not computed)"。N 项与 Full 给出同样形式的标签，并列报告。
+  - *标签 R1-FLOOR*（S15 E 项，主变体）："floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>"，其中"unchanged"与"changes"都相对于 R1-ERRCAL 在 2.81 下原来的判定（不是相对于另一个下限），<L> 为以下之一："verdict at 2.81 unchanged (reproduced; uncalibrated: d* and power at this floor not computed)"；"verdict at 2.81 unchanged (not reproduced, or undetermined: power at this floor not computed)"；"no longer reproduced (not reproduced, or undetermined: power at this floor not computed)"；"changes to reproduced (uncalibrated: d* and power at this floor not computed)"。N 项与 Full 给出同样形式的标签，并列报告。
   - *失败。* 某变体在 s 下的三个重拟合中任何一个出现 `RuntimeError`、d 或 K 不是有限值，或者在重拟合有谷时谷的年龄或边缘不是有限值，则该下限与变体为"not evaluable (fit failure)"；另一个下限与其他变体不受影响。没有谷的重拟合（d = 1，没有谷的年龄，也没有边缘）是有效的：该箱不是几乎不相交。检查 (a) 失败时，整个标签为"not evaluable (reproduction)"。
   - *解读（现在固定）*，由 R1-ERRCAL 在 2.81 下的判定与 R1-FLOOR 在 0.2 与 0.3 下的判定给出：
 
@@ -469,11 +469,11 @@ R1-ERRMM 的判定为"not evaluable (…)"时，该 g 下不给解读。上表�
 | reproduced | reproduced / no longer | **取决于 0.2 到 0.3 Gyr 之间的下限**；写明是哪些箱 |
 | reproduced | no longer / reproduced | **对下限敏感、不单调**；报告相关的箱与拟合 |
 | not reproduced | not reproduced / not reproduced | 不变 |
-| not reproduced | 任一下限下 reproduced | **未校准的变化**：下限放宽后谷变深；没有该下限下的零假设，不构成判定 |
+| not reproduced | 任一下限下 reproduced（无论另一个下限的结果如何，包括两个下限结果不同的情形） | **未校准的变化**：下限放宽后谷变深；没有该下限下的零假设，不构成判定 |
 
   某个下限为"not evaluable"时，只用另一个下限 s 解读：R1-ERRCAL 为"复现"且在 s 下"no longer reproduced"：**到 s 为止取决于下限**；在 s 下"复现"：**到 s 为止不由下限驱动（未校准）**；R1-ERRCAL 为"不复现"：按表读作"不变"或"未校准的变化"。两个下限都"not evaluable"时，不给出解读。0.1 下的拟合与 s 下的重拟合之间所选 K 或 K = 5 上限状态发生变化的箱，在解读中写明。没有任何解读说明哪个下限或哪个 f 是真实的。
 
-- **报告（不作判决）。** 每个重拟合：d 与 Δd（重拟合的 d 减去 0.1 下的拟合）、谷、谷的年龄、边缘、峰、所选 K、各 K 的 BIC、所选拟合的成分（μ、σ、权重）、落在每个边界上的成分数（log σ 与 ln s 或 ln 10 相差 10⁻⁶ 以内，μ 与 −5 或 25 Gyr 相差 10⁻⁶ 以内）、各 K 的拟合是否收敛、拟合的实际耗时，以及所选 K 拟合的 NLL 与 0.1 下同一 K 的 NLL（更宽下限的似然代价）。由于边界只会缩小参数空间，ΔNLL 应 ≥ 0；低于 −10⁻⁶ 的值照实报告，并标为两次拟合之一的局部最优，不改变任何标签。某箱 s 下的 d（相对于 0.1 下的拟合）越过 0.25 且 |d_s − 0.25| < (p84 − p16)/2 时，写明这一点（只作报告），其中 p16 与 p84 取自 `r1_errmm.json` 的 `bootstrap.<variant>.bins[i].d_pct_16_50_84`（0.1 下限时该箱与变体的自助法）；如果 p84 = 1（有没有谷的重抽样），则写明这一点，不给范围。每个变体与下限：判定、几乎不相交的箱与边缘中位数。
+- **报告（不作判决）。** 每个重拟合：d 与 Δd（重拟合的 d 减去 0.1 下的拟合）、谷、谷的年龄、边缘、峰、所选 K、各 K 的 BIC、所选拟合的成分（μ、σ、权重）、落在每个边界上的成分数（log σ 与 ln s 或 ln 10 相差 10⁻⁶ 以内，μ 与 −5 或 25 Gyr 相差 10⁻⁶ 以内）、各 K 的拟合是否收敛、拟合的实际耗时，所选 K 拟合的 NLL 与 0.1 下同一 K 的 NLL（同一 K 的 ΔNLL：更宽下限的似然代价），以及 0.1 下所选的 K 与相对于该基准拟合（K 可能不同）的 NLL 差。由于边界只会缩小参数空间，同一 K 的 ΔNLL 应 ≥ 0；低于 −10⁻⁶ 的值照实报告，并标为两次拟合之一的局部最优，不改变任何标签。某箱 s 下的 d（相对于 0.1 下的拟合）越过 0.25 且 |d_s − 0.25| < (p84 − p16)/2 时，写明这一点（只作报告），其中 p16 与 p84 取自 `r1_errmm.json` 的 `bootstrap.<variant>.bins[i].d_pct_16_50_84`（0.1 下限时该箱与变体的自助法）；如果 p84 = 1（有没有谷的重抽样），则写明这一点，不给范围。每个变体与下限：判定、几乎不相交的箱与边缘中位数。
 
 - **检查 (a)。** 重拟合之前，九个拟合先以默认下限 0.1 Gyr（边界正是 `np.log(0.1)`，与现在相同）走新的代码路径，必须重现 R1-ERRCAL 的 `data_fits["2.81"].<variant>[bin]`：d（绝对误差 10⁻⁹）、K、谷的年龄与边缘（完全相同）、所选 K 的拟合参数（绝对误差 10⁻⁶），以及每个变体 R1-ERRCAL 在 2.81 下的判定。运行使用与 `r1_errcal.json` 所记录相同的线程设置（`threads`：全部为 null，即默认值）。`r1_errcal.json` 的状态必须为"evaluated"，其 `params` 除 `parts` 与 `errmm_*`、`floor_*` 键外必须等于当前 PARAMS。失败时为"not evaluable (reproduction)"，不运行任何提高下限的重拟合。
 
