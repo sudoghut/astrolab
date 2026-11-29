@@ -848,7 +848,8 @@ m = center[2] + scale[2]·z (Σmν is column 2 in R6's order). N = `P["r6_n"]` (
   3. repeat with further blocks from the same G until at least N rows are kept;
   4. take the first N.
   All DES blocks are drawn first, then all CMB blocks from the same G, which keeps the plain surrogate's draw order.
-  E therefore reuses about 96% of P's draws, which makes the seed-paired comparison below the natural one.
+  E shares about 96% of P's DES draws, but its CMB draws are new and the row pairing differs, so the correlation
+  between E and P is partial (the same holds for E_D); the comparison below is paired by seed all the same.
   DS permutes the accepted DES Σmν column with `default_rng(o₁ + k).permutation(N)` before the difference. D5 drops
   Σmν. Rows are multiplied by the scale, as for P. A truncated mixture is still a closed-form density, but its
   difference is not, so this pre-check has no exact n_σ.
@@ -870,8 +871,9 @@ values scatter by up to 0.2σ between seeds on the data (D6 1.07–1.43).
   data's direction, including an overshoot past m_v, which counts as movement toward the data. The overshoot is
   reported separately.
 - The seed scatter is the paired standard error σ_v = s(Δ_v,k)/√5, with s the sample standard deviation (ddof = 1)
-  over the five seeds. The paired form is primary because E reuses about 96% of P's draws, so most of the seed noise
-  cancels in Δ. The unpaired √(s_P,v²/5 + s_E,v²/5) is reported next to it.
+  over the five seeds. The paired form is primary: E shares about 96% of P's DES draws, but its CMB draws
+  are new and the row pairing differs, so the correlation between E and P is partial; the paired σ_v is valid whatever
+  the correlation, because it is estimated from Δ's own scatter. The same applies to E_D. The unpaired √(s_P,v²/5 + s_E,v²/5) is reported next to it.
 - The data's seed scatter does not enter M_v's sign rule except through m_v. It is reported.
 
 *Label R6-SHUF-KA3-KNN (rules in order; the first that applies decides).*
@@ -893,8 +895,8 @@ Why these choices:
 - **The factor 2** is the one used throughout R6-SHUF–R6-SHUF-KA2. With five paired seeds (4 degrees of freedom), ±2
   standard errors covers about 88% two-sided (about 94% for each one-sided direction). This is a pre-check, so the
   looser coverage is accepted rather than raising the factor to t₀.₉₇₅,₄ = 2.78.
-- **Five seeds** match the data's record and keep the run short. With pairing, σ_v should be smaller than the
-  unpaired 0.01–0.03 suggested by the referee's two seeds. The smallest resolvable movement is still ≳ 0.04–0.06,
+- **Five seeds** match the data's record and keep the run short. The referee's two seeds suggest an unpaired seed scatter
+  of 0.01–0.03; the smallest resolvable movement is ≳ 0.04–0.06,
   depending on variant (more for D6 at k = 20); that is a quarter or less of the 0.2–0.3σ gap.
 - **"Toward" is required in all three variants** because the gap is in all three. D5 does not contain Σmν, so it can
   move only through the other five parameters' correlations with the removed Σmν tails (the DES mixture's linear R² of
