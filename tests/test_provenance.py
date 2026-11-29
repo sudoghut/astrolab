@@ -169,7 +169,7 @@ def test_tampered_digest_or_malformed_full_copy_is_rejected(tmp_path, monkeypatc
     edited = json.loads(json.dumps(dig))
     edited["inputs"][0]["rows"] = 1                      # the full copy's bytes still match its sha256
     assert not P.matches_digest(edited, full_text)
-    for bad in ("not json", "{}", json.dumps({"format": P.COMPACT_FORMAT})):
+    for bad in ("not json", "{}", "[]", "null", json.dumps({"format": P.COMPACT_FORMAT})):
         assert not P.matches_digest(dig, bad)
     with pytest.raises(ValueError, match="does not match"):
         P.expand(dig, full="{}")
