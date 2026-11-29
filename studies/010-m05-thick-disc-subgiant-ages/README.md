@@ -1278,7 +1278,8 @@ separately.
   refit's latent mass younger than its valley, as in 2.1. Verdict at s: the 2.1 rule on the five bins with the
   held-fixed resolvability, i.e. "reproduced" if at least three bins are almost disjoint (only metal-poor bins
   can be) and the median edge of the almost-disjoint bins lies in 6.5–9.5 Gyr, else "not reproduced".
-  - *Label R1-FLOOR* (S15 term E, primary): "floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>", where <L> is one of:
+  - *Label R1-FLOOR* (S15 term E, primary): "floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>", where "unchanged" and
+    "changes" are relative to the original R1-ERRCAL verdict at 2.81 (not to the other floor) and <L> is one of:
     "verdict at 2.81 unchanged (reproduced; uncalibrated: d* and power at this floor not computed)";
     "verdict at 2.81 unchanged (not reproduced, or undetermined: power at this floor not computed)";
     "no longer reproduced (not reproduced, or undetermined: power at this floor not computed)";
@@ -1298,7 +1299,7 @@ separately.
 | reproduced | reproduced / no longer | **rests on the floor between 0.2 and 0.3 Gyr**; the bins are named |
 | reproduced | no longer / reproduced | **floor-sensitive, non-monotone**; reported with the bins and fits |
 | not reproduced | not reproduced / not reproduced | unchanged |
-| not reproduced | reproduced at either floor | **uncalibrated change**: the dips get deeper at a wider floor; not a verdict without nulls at that floor |
+| not reproduced | reproduced at either floor (whatever the other floor gives, mixed floors included) | **uncalibrated change**: the dips get deeper at a wider floor; not a verdict without nulls at that floor |
 
   If one floor is "not evaluable", the reading uses the other floor s alone: R1-ERRCAL "reproduced" and "no
   longer reproduced" at s: **rests on the floor up to s**; "reproduced" at s: **not floor-driven up to s
@@ -1309,8 +1310,9 @@ separately.
 - **Reported (no verdict).** Per refit: d and Δd (the refit's d minus the fit at 0.1), valley, valley age, edge,
   peaks, K chosen, BIC per K, the chosen fit's components (μ, σ, weight), the number of components at each bound
   (log σ within 10⁻⁶ of ln s or of ln 10, μ within 10⁻⁶ of −5 or of 25 Gyr), whether each K fit converged, the
-  wall time of the fit, and the NLL of the chosen K fit together with the NLL of the same K at 0.1 (the
-  likelihood cost of the wider floor). ΔNLL should be ≥ 0, as the bound only shrinks the parameter space; a
+  wall time of the fit, the NLL of the chosen K fit together with the NLL of the same K at 0.1 (same-K ΔNLL:
+  the likelihood cost of the wider floor), and the K selected at 0.1 with the NLL difference against that
+  baseline fit (which may have a different K). The same-K ΔNLL should be ≥ 0, as the bound only shrinks the parameter space; a
   value below −10⁻⁶ is reported and flagged as a local optimum of one of the two fits, without changing any
   label. Where a bin's d at s crosses 0.25 (relative to the fit at 0.1) with
   |d_s − 0.25| < (p84 − p16)/2, p16 and p84 from `r1_errmm.json` `bootstrap.<variant>.bins[i].d_pct_16_50_84` (the
