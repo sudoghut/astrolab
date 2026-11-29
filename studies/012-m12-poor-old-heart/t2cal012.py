@@ -27,7 +27,7 @@ def set_summary(values):
     v = np.asarray([x for x in values if x is not None and np.isfinite(x)], float)
     if v.size == 0:
         return {"n": 0}
-    med = float(np.median(v))
+    med = float(np.nanmedian(v))
     p = np.percentile(v, [2.5, 16, 84, 97.5])
     return {"n": int(v.size), "median": med, "p2_5": float(p[0]), "p16": float(p[1]), "p84": float(p[2]),
             "p97_5": float(p[3]), "mad": float(np.median(np.abs(v - med)))}
@@ -82,14 +82,14 @@ def belt(grid, summaries, estimate, band="pct"):
         return out
     out["point"] = _invert(g, mid_c, estimate)
     # lower end: where the high curve equals the estimate
-    if estimate <= hi_c[0]:
+    if estimate < hi_c[0]:          # equality at a grid end is closed (README 4.15)
         lower = end(g[0], "below")
     elif estimate > hi_c[-1]:
         lower = end(g[-1], "above")
     else:
         lower = end(_invert(g, hi_c, estimate))
     # upper end: where the low curve equals the estimate
-    if estimate >= lo_c[-1]:
+    if estimate > lo_c[-1]:
         upper = end(g[-1], "above")
     elif estimate < lo_c[0]:
         upper = end(g[0], "below")
@@ -225,7 +225,10 @@ def q_label(checks, has_point, check_c_ok, closure_ok, lower, upper, completenes
 
 
 def tag(label, ppc_class):
-    """README 4.15 'Tags': a label is followed by its own PPC's outcome when that is not 'established'."""
+    """README 4.15 'Tags': a label is followed by its own PPC's outcome when that is not 'established'.
+    'not evaluable' labels are not tagged."""
+    if label.startswith("not evaluable"):
+        return label
     if ppc_class is None:
         return f"{label} (conditional: mock realism not checked)"
     if ppc_class == "realism established":
@@ -292,19 +295,22 @@ def ppc(data_cols, mock_cols_list, judged, bins, good, bad, per_bin_plx=False):
 # ---------------------------------------------------------------------------------------------
 # reduction rule (README 4.15 'Reduction rule')
 
-def reduction_decision(spent_s, per_b_mock_s, n_q_grid, n_full, n_reduced, n_comp_sets, limit_h, part_a_left_s=0.0):
+def reduction_decision(spent_s, per_b_mock_s, n_q_grid, n_full, n_close, n_comp, n_reduced, n_comp_sets, limit_h,
+                       done_b):
     """Projected total compute time (seconds summed over mocks, not wall time) and the resulting counts.
-    Part B grid + closure + completeness arm scale with the per-mock time of Part B."""
-    def total(n, comp_sets):
-        b_mocks = n * (n_q_grid + 1) + n * comp_sets
-        return (spent_s + part_a_left_s + per_b_mock_s * b_mocks) / 3600.0
-    full = total(n_full, n_comp_sets)
+    spent_s includes the done_b Part B mocks already computed; the remaining Part B work is the grid
+    (n per q), the closure set and the completeness sets, minus those done_b mocks."""
+    def total(n_grid, n_cl, n_cp, comp_sets):
+        b_left = n_grid * n_q_grid + n_cl + n_cp * comp_sets - done_b
+        return (spent_s + per_b_mock_s * max(b_left, 0)) / 3600.0
+    full = total(n_full, n_close, n_comp, n_comp_sets)
+    base = {"n_b": n_full, "n_close_b": n_close, "n_comp": n_comp, "done_b_at_decision": done_b}
     if full <= limit_h:
-        return {"projected_h": full, "n_b": n_full, "comp_q": "all", "reduced": False}
-    one = total(n_full, 1)
+        return base | {"projected_h": full, "comp_q": "all", "reduced": False}
+    one = total(n_full, n_close, n_comp, 1)
     if one <= limit_h:
-        return {"projected_h": one, "n_b": n_full, "comp_q": "q = 1.0 only", "reduced": False,
-                "projected_full_h": full}
-    red = total(n_reduced, 1)
-    return {"projected_h": red, "n_b": n_reduced, "comp_q": "q = 1.0 only", "reduced": True,
-            "projected_full_h": full, "projected_without_q07_h": one}
+        return base | {"projected_h": one, "comp_q": "q = 1.0 only", "reduced": False, "projected_full_h": full}
+    red = total(n_reduced, n_reduced, n_reduced, 1)
+    return {"n_b": n_reduced, "n_close_b": n_reduced, "n_comp": n_reduced, "done_b_at_decision": done_b,
+            "projected_h": red, "comp_q": "q = 1.0 only", "reduced": True, "projected_full_h": full,
+            "projected_without_q07_h": one}

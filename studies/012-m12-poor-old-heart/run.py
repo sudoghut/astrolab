@@ -1269,9 +1269,10 @@ def main_t2cal(ctx, P):
         ctx.save("t2cal", out)
         ctx.log(f"T2-CAL PAUSED: {e}")
         return {"status": "paused", "reason": str(e)}
-    except T2calStop as e:
+    except T2calStop as e:       # a record check inside the run (e.g. an empty mock set)
         out = {"status": "not evaluable", "reason": f"stopped: {e.args[0]}", "params": P}
         ctx.save("t2cal", out)
+        ctx.log(f"T2-CAL not evaluable: {e.args[0]}")
         return {"status": out["status"], "reason": out["reason"]}
     res["checkpoints"] = checkpoint_label(store.dir)
     ctx.save("t2cal", res | {"params": P})
@@ -1303,6 +1304,15 @@ def t2cal_records(ctx, P):
         raise T2calStop(f"records: t2.json lacks {e}") from None
     if [float(x) for x in ext] != [float(x) for x in P["t2cal_ext"]]:
         raise T2calStop(f"records: t2.json extinction {ext} differs from t2cal_ext {P['t2cal_ext']}")
+    # every PARAMS entry that the formal T2 depended on must equal the formal run's (not run-only keys, and not
+    # the chk_* / t2cal_* keys added after it)
+    tp = t2.get("params")
+    if not isinstance(tp, dict):
+        raise T2calStop("records: t2.json has no params")
+    diff = {k: (P[k], tp.get(k, "<missing>")) for k in P
+            if k not in _RUN_ONLY and not k.startswith(("t2cal_", "chk_")) and tp.get(k, "<missing>") != P[k]}
+    if diff:
+        raise T2calStop(f"records: PARAMS differ from the formal run's t2.json params: {diff}")
     return rec
 
 
@@ -1355,8 +1365,11 @@ def _ppc_mocks(P, mi, tag_, n, n_target, sigma, q, bmin):
     return cols
 
 
-def _summ(store_list, key):
-    return T.set_summary([m[key] for m in store_list])
+def _summ(store_list, key, what=""):
+    s_ = T.set_summary([m[key] for m in store_list])
+    if s_["n"] == 0:
+        raise T2calStop(f"set {what or key} empty")
+    return s_
 
 
 def run_t2cal(P, ctx, store, mh, load, rec):
@@ -1383,7 +1396,7 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     a_sets = {}
     for sv in sg:
         col = np.nanmedian(np.array([m["colour"] for m in A[sv]], float), axis=0)
-        a_sets[f"{sv:g}"] = {"ii": _summ(A[sv], "ii"), "i": _summ(A[sv], "i"),
+        a_sets[f"{sv:g}"] = {"ii": _summ(A[sv], "ii", f"sigma {sv:g} (ii)"), "i": _summ(A[sv], "i", f"sigma {sv:g} (i)"),
                              "n_at_bound_ii": int(sum(M.at_bound(m["ii"], *P["sigma_bounds_kpc"]) for m in A[sv])),
                              "colour_ssd_vs_data": M.colour_ssd(col, data_stats)}
     beltA = T.belt(sg, [a_sets[f"{sv:g}"]["ii"] for sv in sg], rec["sigma_hat_ii"], "pct")
@@ -1400,14 +1413,14 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     if global_b is None and checks_a is None and sig_pt is not None:
         cs = _set(store, P, mi, k, "a", "sclose", int(P["t2cal_n_close"]), n, sig_pt, 1.0)
         spent += sum(m["secs"] for m in cs)
-        med = T.set_summary([m["ii"] for m in cs])
+        med = _summ(cs, "ii", "Part A closure")
         closeA = abs(med["median"] - rec["sigma_hat_ii"]) <= float(P["t2cal_close_tol"][0])
         out["part_a"]["closure"] = {"sigma": sig_pt, "summary": med, "passed": bool(closeA)}
 
     if global_b is not None:
         labs = {lab: f"not evaluable ({global_b})" for lab in ("sigma_true", "f5", "q_true")}
         out["labels"] = labs
-        out["status"] = "evaluated (check (b) failed)"
+        out["status"] = "not evaluable (replication)"
         return out
 
     # --- Part B: the q grid
@@ -1421,14 +1434,18 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     else:
         per_b = float(np.mean([m["secs"] for m in first]))
         dec = T.reduction_decision(spent + sum(m["secs"] for m in first), per_b, len(qg), n_full,
-                                   int(P["t2cal_n_reduced"]), len(P["t2cal_comp_q"]), float(P["t2cal_reduce_h"]))
+                                   int(P["t2cal_n_close"]), int(P["t2cal_n_comp"]), int(P["t2cal_n_reduced"]),
+                                   len(P["t2cal_comp_q"]), float(P["t2cal_reduce_h"]), done_b=len(first))
         dec["per_b_mock_s"] = per_b
         store.put("t2cal_reduction", dec)
     nb = int(dec["n_b"])
+    n_close_b = int(dec["n_close_b"])
+    n_comp = int(dec["n_comp"])
     band_b = "normal" if dec["reduced"] else "pct"
     B = {qv: _set(store, P, mi, k, "b", f"q_{qv:g}", nb, nb5, sig_q, qv, bmin) for qv in qg}
     spent += sum(m["secs"] for qv in qg for m in B[qv])
-    b_sets = {f"{qv:g}": {"q": _summ(B[qv], "q"), "sigma_flat": _summ(B[qv], "sigma_flat")} for qv in qg}
+    b_sets = {f"{qv:g}": {"q": _summ(B[qv], "q", f"q {qv:g}"), "sigma_flat": _summ(B[qv], "sigma_flat", f"q {qv:g}")}
+              for qv in qg}
     beltB = T.belt(qg, [b_sets[f"{qv:g}"]["q"] for qv in qg], rec["q_hat"], "pct")
     beltB_n = T.belt(qg, [b_sets[f"{qv:g}"]["q"] for qv in qg], rec["q_hat"], "normal")
     beltB_use = beltB_n if dec["reduced"] else beltB
@@ -1439,9 +1456,9 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     closeB = None
     check_c = None
     if checks_b is None and q_pt is not None:
-        cq = _set(store, P, mi, k, "b", "qclose", nb, nb5, sig_q, q_pt, bmin)
-        sq = T.set_summary([m["q"] for m in cq])
-        sf = T.set_summary([m["sigma_flat"] for m in cq])
+        cq = _set(store, P, mi, k, "b", "qclose", n_close_b, nb5, sig_q, q_pt, bmin)
+        sq = _summ(cq, "q", "Part B closure")
+        sf = _summ(cq, "sigma_flat", "Part B closure")
         closeB = abs(sq["median"] - rec["q_hat"]) <= float(P["t2cal_close_tol"][1])
         check_c = abs(sf["median"] / rec["flat_sigma"] - 1.0) <= float(P["t2cal_sigq_tol"])
         ratio = float(np.median([sig_q / m["sigma_flat"] for m in cq]))
@@ -1450,7 +1467,7 @@ def run_t2cal(P, ctx, store, mh, load, rec):
         out["f5_flat_reported"] = {"sigma_fl": rec["flat_sigma"] * ratio, "q": q_pt,
                                    "f5": M.f5_flat(rec["flat_sigma"] * ratio, q_pt)}
     elif checks_b is None:
-        near = min(qg, key=lambda qv: abs(qv - rec["q_hat"]))
+        near = min((qg[0], qg[-1]), key=lambda qv: abs(qv - rec["q_hat"]))      # the grid end nearest q-hat
         sf = b_sets[f"{near:g}"]["sigma_flat"]
         out["part_b"]["check_c_no_point"] = {"grid_end": near, "median_sigma_flat": sf["median"],
                                              "within_tol": abs(sf["median"] / rec["flat_sigma"] - 1.0)
@@ -1462,8 +1479,8 @@ def run_t2cal(P, ctx, store, mh, load, rec):
         comp_qs = comp_qs[:1]
     comp = {}
     for qv in comp_qs:
-        cs = _set(store, P, mi, k, "b", f"qc{qv:.1f}", nb, nb5, sig_q, qv, bmin, completeness=True)
-        sm = T.set_summary([m["q"] for m in cs])
+        cs = _set(store, P, mi, k, "b", f"qc{qv:.1f}", n_comp, nb5, sig_q, qv, bmin, completeness=True)
+        sm = _summ(cs, "q", f"completeness q {qv:.1f}")
         lb = (sm["median"] - T.Z95 * T.MAD_TO_SIGMA * sm["mad"]) if dec["reduced"] else sm["p2_5"]
         comp[f"{qv:g}"] = {"summary": sm, "lower_bound": lb}
     comp_ok = rec["q_hat"] < comp[f"{comp_qs[0]:g}"]["lower_bound"]
@@ -1484,8 +1501,10 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     if q_pt is not None:
         flat = T.ppc(data_5, _ppc_mocks(P, mi, "ppcf", npp, nb5, sig_q, q_pt, bmin), T.PPC_JUDGED_FLAT,
                      T.PPC_B_BINS_FLAT, good, bad) | {"sigma": sig_q, "q": q_pt}
-    y30 = _ppc_mocks(P, mi, "sigma_3", npp, n, 3.0, 1.0, 0.0) if 3.0 in sg else None
-    y33 = _ppc_mocks(P, mi, "sigma_3.3", npp, n, 3.3, 1.0, 0.0) if 3.3 in sg else None
+    # the yardstick pools every mock of the 3.0 and 3.3 sets, regenerated from their streams (no fits)
+    na = int(P["t2cal_n_sigma"])
+    y30 = _ppc_mocks(P, mi, "sigma_3", na, n, 3.0, 1.0, 0.0) if 3.0 in sg else None
+    y33 = _ppc_mocks(P, mi, "sigma_3.3", na, n, 3.3, 1.0, 0.0) if 3.3 in sg else None
     yard = (T.ks_d(np.concatenate([m["plx"] for m in y30]), np.concatenate([m["plx"] for m in y33]))
             if y30 and y33 else None)
     out["ppc"] = {"spherical": sph, "flattened": flat, "yardstick_d_plx_3_0_vs_3_3": yard}
@@ -1497,6 +1516,8 @@ def run_t2cal(P, ctx, store, mh, load, rec):
         if checks_a is None else lab_s
     lab_q = (T.q_label(checks_b, q_pt is not None, check_c, closeB, beltB_use.get("lower"), beltB_use.get("upper"),
                        comp_ok) if checks_b is None else f"not evaluable ({checks_b})")
+    if dec["reduced"] and not lab_q.startswith("not evaluable"):
+        lab_q = f"{lab_q} ({int(P['t2cal_n_reduced'])} mocks per set)"
     out["labels"] = {"sigma_true": T.tag(lab_s, sph["class"]), "f5": T.tag(lab_f, sph["class"]),
                      "q_true": T.tag(lab_q, flat["class"] if flat else None), "ppc_spherical": sph["class"],
                      "ppc_flattened": flat["class"] if flat else "not run (no q point value)"}
