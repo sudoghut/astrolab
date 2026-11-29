@@ -5,6 +5,7 @@
 
 ## 2026-11-29（R-WCTL 预注册，T-065）
 
+- 正式运行：`parts` 暂设为 `["wctl"]`（临时提交，运行后与结果同一提交改回默认），线程变量不设（与 R-DIAG 一致），机器上没有其他研究运行。
 - 代码 Codex 一轮：没有严重问题，代码通过双闸；小问题已改：约定 0 的 ln L 比较中 NaN 不算相等（只有 −∞ = −∞）；写入隔离测试逐字节比较运行前后的其他结果文件；检查 (b) 要求 σ 标度差都有限。
 - 代码闸门 1 第 2 轮：没有严重问题，闸门 1 通过；小问题已改：每个拟合的用时字段改名为 `elapsed_s_this_session`（只计本次会话）；种子方差为 NaN 时 F、S 的方差也为 NaN（不再被 max 吞掉），并加测试。下一步由 Codex 审查代码。
 - 代码闸门 1 第 1 轮：一个严重问题已改（"not evaluable (initialisation)"未实现：四次 mcmc 调用捕获"could not place walkers"的 RuntimeError 并返回该状态，其他错误照常抛出；测试用打补丁的 init_walkers）；小问题已改：σ_f 为 NaN 或 τ 非有限时按"undetermined"处理，下限先于 f 计算，S 与 F 中位数相等时不作除法；拟合行标签按第 4.12 节原文（"with weights × 149/79"、"with sample S with weights × 79/149"）；正式参照缺失时为"not evaluable (records)"；每个拟合记录 N_eff 与用时；新增测试（真实 F 的 δ 先验比 0.921、NaN σ_f、零移动、检查 (b) 失败的端到端、权重缩放恒等式失败）；README 第 8 节写明约 20–50 分钟与暂停续跑。
