@@ -388,7 +388,7 @@ def _formal(run, tmp_path, monkeypatch):
 
 def test_parts_guard(tmp_path, monkeypatch):
     run = _import("run")
-    assert run.PARAMS["parts"] in (run.ALL_PARTS, run.CHK_PARTS) and run.FORMAL_FIXED["parts"] == run.ALL_PARTS
+    assert run.PARAMS["parts"] in (run.ALL_PARTS, run.CHK_PARTS, run.T2CAL_PARTS) and run.FORMAL_FIXED["parts"] == run.ALL_PARTS
     for k, v in run.CHK_REGISTERED.items():
         assert run.PARAMS[k] == v
     assert run.PARAMS["chk_boot"] == 200 and run.CHK_BOOT_FLOOR == 200
