@@ -1490,7 +1490,8 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   - *Rule B (fixed now), per variant and bin, on T5_old.* Let n_w and n_n be the wide- and narrow-truth mocks whose
     three stages all succeeded. p = (1 + #{wide mocks with T5_old ≥ T5_old,data}) / (n_w + 1) (one-sided). Power =
     the fraction of narrow mocks j whose own p_j = (1 + #{wide mocks with T5_old ≥ T_j}) / (n_w + 1) is below
-    0.05. Labels, in this order: (1) **"not evaluable (generator)"** if a set has a generator failure, **"not
+    0.05. Labels, in this order: (1) **"not evaluable (data fits)"** if the data's stages failed or a data statistic is
+    below −10⁻⁶ (check (a)), **"not evaluable (generator)"** if a set has a generator failure, **"not
     evaluable (fits)"** if a set has more than 5 mocks with a failed stage (`RuntimeError` or a non-finite NLL;
     failed mocks are recorded and left out), and no label if n_B is not in {50, 30}; (2) **"the data prefer a
     narrow component beyond floor collapse"** if p < 0.05; (3) **"undetermined (power)"** if power < 0.80 (2.1's
@@ -1498,10 +1499,11 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     same p and power, without labels. The smallest attainable p is 1/(n_w + 1) (about 0.02 with 50, 0.03 with 30).
   - *Recorded:* per mock T5_old, T5_all, T4_all, the chosen K and d at each stage (2.1 rule on the K-by-BIC fit
     with the K = 5 rule), the bound counts, and a "pinned" flag for the stage-2 best fit when a young component
-    sits within 10⁻⁶ of μ = t_v with σ < 0.3 Gyr (an old population squeezed onto the young side of the split); the
+    sits within 10⁻⁶ of μ = t_v with σ < `floor2_floor_wide` (0.3 Gyr) (an old population squeezed onto the young side of the split); the
     pinned rate is reported for the data, the wide set and the narrow set; per set the fraction of mocks whose stage-3 fit
     has a component at the 0.1 floor and a valley with d < 0.25 ("collapse that makes a dip").
-  - *Reading B (fixed now), bin [−0.5, −0.3) of term N and Full.* "Prefer a narrow component" → the data's fit
+  - *Reading B (fixed now), bin [−0.5, −0.3) of term N and Full.* Any "not evaluable (…)" label (data fits,
+    generator, fits) or no label gives no reading. "Prefer a narrow component" → the data's fit
     gains more from a narrow old component than collapse onto the floor gives when the truth is wide, so the dip is
     not explained by floor collapse alone and R1-FLOOR's "rests on the width floor" describes the K = 4 rule
     rather than the data. "Consistent with floor collapse" (with power ≥ 0.80) → a wide old component explains the
