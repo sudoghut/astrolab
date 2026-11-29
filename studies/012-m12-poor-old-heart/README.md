@@ -783,6 +783,140 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
 - The subset label and the Fig. 4 / Section IV lists.
 - The two "not testable" causes.
 
+### 4.15 T2-CAL: a σ- and q-calibrated known-answer grid for T2 (2026-11-29, T-069), pre-registered before any of these mocks
+
+**Why.** The formal run's T2a known-answer mocks at σ = 2.7 kpc recover 2.211 kpc in version (ii), so T2a's
+σ of the population and T2b's f₅ are "undetermined (method bias)" (section 5). The bias was measured at one σ
+only, and T2b's q̂ was never mapped to a true q. The referee (section 6, points 3 and 15) proposed a
+known-answer grid in σ and q, a mapping of the data's σ̂ and q̂ to true values, f₅ recomputed at the calibrated
+values, and a posterior-predictive check of the mocks' observed quantities. T2-CAL does this.
+
+T2-CAL gives **new labels of its own**. It changes no T1–T6 label and neither reading of section 2.
+`results/t2cal.json` is not read by `stats012.py`, by the summary or by `test_conclusions.py`. Section 5
+reports T2-CAL under its own heading. T2-CAL was written after the formal results and the referee's report, so
+it is pre-registered against the mocks, not against the data.
+
+**Seen before this addendum.**
+- All section 5 numbers, among them:
+  - T2a version (ii) on the data: σ̂ = 2.713 kpc, 95% [2.687, 2.738]; version (i) 2.704 [2.678, 2.730];
+  - the formal mocks at σ = 2.7 kpc: version (ii) median 2.211 kpc, 16–84% [2.200, 2.219]; version (i) 2.198;
+  - T2b on the data (|b| ≥ 5°, 29,995 stars): flattened σ = 3.735 kpc, q = 0.397; spherical σ = 2.695 kpc;
+  - the formal T2b mocks at σ = 2.7 kpc: power (q = 0.5, no completeness thinning) median q̂ 0.406;
+    false positive (q = 1, with the falling completeness) median q̂ 0.706;
+  - f₅ = 0.672 (spherical), 0.555 (flattened), 0.885 (power law).
+- The referee's estimates (section 6, point 3): if the bias holds near the data, the true σ is about 3.2 kpc
+  and the spherical f₅ about 0.51 (0.57 at σ = 3.0, 0.49 at 3.3); q̂ = 0.40 maps to a true q of about 0.5.
+- Our own analytic note: the spherical f₅ is f₅(σ) = erf(x/√2) − √(2/π)·x·e^(−x²/2) with x = 5 kpc/σ
+  (model012 `f5_sph`), which is 0.5 at σ ≈ 3.25 kpc.
+- No T2-CAL mock has been drawn or fitted.
+
+**Part A: the σ grid (T2a version (ii)).**
+- σ_true ∈ {2.7, 3.0, 3.3, 3.6} kpc, q = 1, 100 mocks each (400 in all), the floor of section 4.3.
+- Each mock is generated exactly as the formal T2a mocks: `gen_sim` with the formal run's luminosity function,
+  extinction grid point (a = 3.6 mag, b_d = 2.5°), error resampling and declared cuts; the full footprint; as
+  many stars as the data's [M/H] < −1.5 sample. Version (ii) is fitted (primary); version (i) is fitted and
+  reported.
+- Random streams: `rng_for(seed, "t2cal_sigma_<σ>_<i>")`. The 2.7 set uses new streams, so it is an
+  independent replicate of the formal set.
+- Per set: median, 2.5th, 16th, 84th and 97.5th percentiles of σ̂ (both versions), the number at a bound.
+
+**Part B: the q grid (T2b).**
+- q_true ∈ {0.4, 0.5, 0.7, 1.0}, 100 mocks each (400 in all). The value 0.4 is added to the three of
+  point 15 because the data's q̂ = 0.397 sits below the formal power mocks' median 0.406 at q = 0.5, so a
+  grid starting at 0.5 might not bracket it (a choice made knowing those two numbers).
+- σ of the q mocks: σ_q = 3.735 kpc × κ, where κ = σ_true,A / 2.713 kpc and σ_true,A is Part A's calibrated
+  point value. This puts the q mocks at the flattened σ the data would have if the flattened fit carries the
+  same relative bias as the spherical one (an approximation, stated as such). Part B therefore runs after
+  Part A; if Part A gives no point value (section "Mapping"), σ_q = 3.735 × 2.7/2.211.
+- Generated as the formal power mocks (no completeness thinning), at |b| ≥ 5°, with as many stars as the
+  data's |b| ≥ 5° sample; fitted with T2b step 1's flattened Gaussian (5 starts; the profile interval is not
+  computed) and the spherical fit. Streams `t2cal_q_<q>_<i>` and `t2cal_q_<q>_<i>_starts`.
+- Per set: percentiles of q̂ and of the flattened σ̂, as in Part A.
+- The q calibration assumes the completeness of the mocks. The formal false-positive mocks show that a
+  completeness falling towards the plane moves q̂ from 1 to about 0.71; that effect is not removed here, and
+  every q label says so.
+
+**Mapping to true values.**
+- A Neyman belt per part. For each grid point the 2.5th, 50th and 97.5th percentiles of the recovered value
+  are linearly interpolated in the true value between grid points.
+- **Check (a), monotonicity.** Each of the three percentile curves must increase strictly with the true
+  value; otherwise that part is "not evaluable (non-monotone calibration)".
+- **Point value.** The true value at which the median curve equals the data's estimate (σ̂ = 2.713 kpc for
+  Part A; q̂ = 0.397 for Part B).
+- **95% interval.** All true values whose 2.5–97.5% band contains the data's estimate: the lower end is
+  where the 97.5% curve equals the estimate, the upper end where the 2.5% curve equals it. The data's own
+  bootstrap interval is not added: the mock scatter is the sampling scatter of a sample of the data's size.
+- An end that falls outside the grid is reported as open ("< 2.7", "> 3.6", "< 0.4", "> 1.0"); labels then
+  use only the side that is inside the grid, and are "undetermined (beyond the grid)" if that is not enough.
+- **Check (b), replication.** Part A's 2.7 set must reproduce the formal median 2.211 kpc to within
+  0.02 kpc (about 20 times its standard error); otherwise every T2-CAL label is "not evaluable
+  (replication)".
+- **f₅.** The calibrated spherical f₅ is `f5_sph` at the σ point value, with its interval from the σ interval
+  ends (f₅ decreases with σ). Also reported, without a label: the flattened f₅ (`f5_flat`) at
+  σ_fl = 3.735 × median(σ_q/σ̂_fl) of the q set nearest the q point value, and at the calibrated q.
+
+**Posterior-predictive check (PPC).**
+- Five mocks at the calibrated σ point value (spherical, full footprint, streams `t2cal_ppc_<i>`), pooled.
+- For each of the raw parallax ϖ, G, BP − RP and |b|: the two-sample Kolmogorov–Smirnov distance D between
+  the pooled mocks and the data's [M/H] < −1.5 stars. With about 30,000 stars every p-value is tiny, so the
+  label uses D itself: **realism established** if all four D ≤ 0.05; **realism not established** if any
+  D > 0.10; **marginal** otherwise. The medians of the four quantities in the |b| bins 0–5°, 5–10°, 10–20°,
+  20–30° are reported next to it.
+- When the PPC is not "established", every label below is followed by "(conditional: mock realism
+  <marginal | not established>)".
+
+**Labels** (each in the order written; check failures first).
+- **σ_true (Part A).** **not evaluable (…)** if check (a) or (b) fails; **consistent with 2.7 kpc** if the
+  calibrated 95% interval lies within 2.4–3.0 kpc (T2a's band); **different from 2.7 kpc** if it lies
+  entirely outside it; **undetermined** otherwise.
+- **f₅ (calibrated, spherical).** As T2b's rule, with the calibrated interval: **most within 5 kpc
+  (calibrated)** if it lies entirely above 0.5; **not most within 5 kpc (calibrated)** if entirely below;
+  **undetermined** otherwise. The spherical model is used because T2b's shape is undetermined (section 5).
+- **q_true (Part B).** **flattened (calibrated, assuming the mocks' completeness)** if the calibrated 95%
+  interval lies entirely below 0.8 (T2b's threshold); **prolate** if entirely above 1.0; **undetermined**
+  otherwise.
+- **PPC.** As above.
+
+**Why these choices.** The bands (2.4–3.0 kpc, 0.5 and 0.8) are the formal T2a and T2b thresholds, so the
+calibrated labels answer the same questions. The D thresholds are effect sizes for samples of tens of
+thousands, where significance tests reject any visible mismatch: 0.05 is about the largest shift a reader
+would not notice in a histogram, 0.10 a clear mismatch. They were set before any mock was drawn.
+
+**Expected outcome** (a guess, stated now): σ_true about 3.2 kpc, so "different from 2.7 kpc"; f₅ near 0.5,
+so probably "undetermined"; q_true about 0.5, so "flattened"; the PPC is unknown, because the referee found the
+extinction fit poor (sum of squared differences 0.32 over eight colour statistics).
+
+**Run.**
+- A standalone part `"t2cal"`, following the R22-CHK pattern: `run.py` accepts exactly three values of
+  `parts` in a formal run (the six parts, `["chk"]`, or `["t2cal"]` with every `t2cal_*` at its registered
+  value), and the tests accept them. The trigger is a temporary committed PARAMS edit, reset afterwards and
+  logged.
+- The t2cal branch is entered after the load checks, inside its own try. On a StopRun or check failure it
+  writes only a "not evaluable" `results/t2cal.json` (or nothing). It never touches `load.json`,
+  `summary.json`, `t1.json`–`t6.json` or `r22_chk.json`, does not call `finish_checkpoints` or
+  `remove_paused_records` for the formal store, and uses record suffix `_t2cal`. The input files come from the
+  cache only (`first_download` forced off).
+- Checkpoints: one per mock in their own subdirectory, `<cache>/s012_checkpoints/t2cal/<key>`, recorded as a
+  path relative to the cache. The run pauses at `stop_after_hours` like the formal run and continues on the
+  next start with the same PARAMS; resuming needs no new consent (the user's standing instruction for T-021,
+  applied here).
+- **New PARAMS** (used only by `"t2cal"`): `t2cal_sigma_grid` [2.7, 3.0, 3.3, 3.6], `t2cal_n_sigma` 100,
+  `t2cal_q_grid` [0.4, 0.5, 0.7, 1.0], `t2cal_n_q` 100, `t2cal_n_ppc` 5, `t2cal_ks_good` 0.05,
+  `t2cal_ks_bad` 0.10, `t2cal_rep_tol_kpc` 0.02.
+- **Runtime**, from the formal run (summary.json timing: 0.13 s per version (ii) evaluation over the data's
+  size; the T2a mocks took about 1.5 s per fit; one flattened 5-start fit about 420 evaluations at 0.157 s):
+  Part A about 400 × 6 s ≈ 0.7 h with generation; Part B about 400 × 70 s ≈ 7.8 h; the PPC minutes. Total
+  about 8.5–9.5 h. **Reduction rule:** after the first 10 Part B mocks the run projects the total; if it
+  exceeds 12 h, `t2cal_n_q` drops to 50 for every q (recorded, and the labels say "50 mocks per q").
+- **Offline tests** (synthetic): the belt construction and its open ends; the monotonicity and replication
+  checks; every label branch with boundaries; the PPC thresholds; the parts guard; that a t2cal run, also one
+  stopped by a failed check, leaves the formal result files byte-identical; result size under 1 MB.
+
+**What section 5 reports.** Both grids' percentile tables (σ̂ in both versions; q̂ and flattened σ̂), checks (a)
+and (b), the point values and 95% intervals (with open ends marked), the calibrated spherical f₅ and the
+reported flattened f₅, the PPC table (D per quantity and the |b|-bin medians), the four labels, the mock
+counts actually used, and the runtime.
+
 ## 5. Results
 
 Formal run of 2026-11-23/24 (`python -m astrolab run 012`, the PARAMS specified in sections 3–4, including amendments 4.12 and 4.13; web page
