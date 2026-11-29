@@ -449,3 +449,15 @@ def test_nonfinite_k_and_default_floor_refit_error(monkeypatch):
     assert res["status"].startswith("not evaluable (reproduction)")
     assert "S15N_2.refit_error" in ctx.saved["r1_floor"]["checks"]["input_and_fit_mismatches"]
     assert set(calls) == {0.1}
+
+
+def test_component_weights_follow_the_likelihood_convention():
+    """Post-run fix (2026-11-29): the reported weights use m0.mix_unpack (reference logit 0 on the first
+    component); an old component at mu = 11.4 with weight 0.37 is reported with that weight."""
+    th = np.array([5.0, 11.4, np.log(2.0), np.log(0.1), np.log(0.37 / 0.63)])
+    comps = run.floor_components(th, 2)
+    assert comps[1]["mu"] == 11.4 and comps[1]["weight"] == pytest.approx(0.37)
+    assert comps[0]["weight"] == pytest.approx(0.63) and comps[1]["sigma"] == pytest.approx(0.1)
+    th3 = np.array([3.0, 7.0, 11.0, 0.0, 0.0, 0.0, 0.3, -0.4])
+    mu, s, w = run.m0.mix_unpack(th3, 3)
+    assert [c["weight"] for c in run.floor_components(th3, 3)] == pytest.approx(list(w))
