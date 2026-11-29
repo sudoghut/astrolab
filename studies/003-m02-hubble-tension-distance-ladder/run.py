@@ -1090,6 +1090,9 @@ def csn_preflight(ctx, P):
     if not P["csn_check"]:
         raise ValueError("csn_only needs csn_check = true")
     exploring = getattr(ctx, "max_save_bytes", None) is not None
+    part = ctx.results / "r2_re_sn.json"
+    if part.exists() and json.loads(part.read_text(encoding="utf-8")).get("stage") != "full":
+        ctx.log("note: results/r2_re_sn.json holds an unfinished run (mocks done); this run replaces it")
     if exploring and not formal_csn_done():
         raise RuntimeError("an exploration may run R2-RE-SN only after the formal results/r2_re_sn.json is "
                            "committed (README section 8)")
@@ -1146,7 +1149,10 @@ def csn_summary_from_file(results):
     """summary.json's R2_RE_SN in a full study run (R2-RE-SN runs only standalone): from r2_re_sn.json if present."""
     path = Path(results) / "r2_re_sn.json"
     if path.exists():
-        return csn.summary(json.loads(path.read_text(encoding="utf-8")))
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if rec.get("stage") != "full":
+            return {"status": "incomplete (mocks done; formal run not finished)"}
+        return csn.summary(rec)
     return {"status": "not run (standalone only, README R2-RE-SN)"}
 
 

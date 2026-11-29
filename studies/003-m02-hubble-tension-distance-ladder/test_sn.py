@@ -646,3 +646,55 @@ def test_b_qualifier_deterministic_cases():
     assert q["value"] == csn.B2 and q["interval_68"][0] == 0.0 and q["interval_68"][1] < 0.0767
     q = csn.b_profile(np.zeros(n), 0.5 ** 2 * np.eye(n), ZH, Zs, 0.30, 0.01, 0.0767)
     assert q["value"] == csn.B3
+
+
+def test_two_scale_j_equals_dense_reference_on_multi_sn_ladder(monkeypatch):
+    L, y, C, t6 = _ladder2()
+    nz, cls, _ = RUN.row_classes(L, y)
+    rows_a, _ = RUN.anchor_rows(nz, cls, y)
+    hfg = nu.hf_groups(C, np.flatnonzero(cls["hflow"]), csn.HF_GROUP_CORR)
+    monkeypatch.setattr(csn, "N_CAL_EXPECTED", int(cls["calib"].sum()))
+    monkeypatch.setattr(csn, "N_HF_EXPECTED", int(cls["hflow"].sum()))
+    monkeypatch.setattr(csn, "N_ROWS_A_EXPECTED", len(rows_a))
+    b, _ = csn.build(L, y, C, rows_a, cls, nz, RUN.NH, RUN.C_MB, RUN.C_H0)
+    host_rows = [np.flatnonzero(cls["calib"] & nz[:, j]) for j in range(RUN.NH)]
+    names = [f"h{j:02d}" for j in range(RUN.NH)]
+    groups, _, prob = csn.table6_groups(host_rows, names, t6, y, C, 0.005, 0.005)
+    assert prob is None
+    pos = {int(r): k for k, r in enumerate(b["s"])}
+    posh = {int(r): k for k, r in enumerate(b["h"])}
+    Zs = csn.design(len(b["s"]), [[pos[int(r)] for r in g] for g in groups])
+    Zh = csn.design(len(b["h"]), [[posh[int(r)] for r in g] for g in hfg])
+    st = csn.Stack(b["Sigma"], b["C_sh"], b["C_hh"], Zs, Zh)
+    u = np.concatenate([b["r"], b["y_h"]])
+    lad = {"rows_a": rows_a, "C": C, "L": L, "y": y, "hfg": hfg}
+    pairs = [(0.0, 0.0), (0.07, 0.01), (0.12, 0.05)]
+    ref = np.array([_dense_full(lad, groups, a, c) for a, c in pairs])
+    j = np.array([st.J(u, a, c) for a, c in pairs])
+    assert np.max(np.abs((j - j[0]) - (ref - ref[0]))) < 1e-8
+
+
+def test_reported_variant_failure_is_recorded_only(ladder, monkeypatch):
+    calls = {"n": 0}
+
+    def bad_fit(*a, **k):
+        raise np.linalg.LinAlgError("synthetic failure")
+
+    lad = ladder
+    _small_expected(monkeypatch, lad)
+    monkeypatch.setattr(shape, "RECORDED_TAU_OBS", lad["host_tau"])
+    P = dict(P0, csn_n_mocks=2, csn_grid_step=0.05)
+    out = csn.run(lad["L"], lad["y"], lad["C"], lad["rows_a"], lad["cls"], lad["nz"], lad["names"], lad["t6"], P,
+                  {"reml_tau": RUN.reml_tau, "fit": bad_fit}, lambda m: None,
+                  {"grid": lad["grid"], "grid_m2l": lad["host_grid"]},
+                  {"grid_m2l": lad["hf_grid"], "tau_hat": lad["hf_tau"]}, _consts())
+    assert out["status"] == "evaluated"
+    assert "error" in out["reported"]["D_full_system_distances"]
+    assert "D" in out["reported"]["D_host_groups"]
+
+
+def test_summary_of_an_unfinished_run(tmp_path):
+    (tmp_path / "r2_re_sn.json").write_text(json.dumps({"stage": "mocks done", "status": "mocks done"}),
+                                            encoding="utf-8")
+    assert RUN.csn_summary_from_file(tmp_path) == {"status": "incomplete (mocks done; formal run not finished)"}
+    assert not RUN.formal_csn_done(tmp_path / "r2_re_sn.json")
