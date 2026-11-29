@@ -720,6 +720,102 @@ label above changes.
    2–2.3); the run should take about 1.5–2 hours.
 
 
+### 4.12 Addendum 2026-11-29: R-WCTL, a weight control for R-DIAG's sample S (T-065), pre-registered before any of these chains
+
+*Why.* R-DIAG (section 5.2) found that with the reconstructed per-sightline sample S (149 points) the column-(3) chains
+move towards K24: δ from −2.1σ to −0.4σ, φ from +3.7σ to +2.7σ (σ = K24's half-widths), D₆ from 9.781 to 7.659. Its
+referee (section 6, R-DIAG points 3 and 10) noted that the kernel weights are normalised to the number of points
+(`wave011.kde_weights`), so S carries a total weight of 149 against the formal fit's 79: at fixed σ = 47 pc the
+likelihood counts about 1.9 times more against priors centred near K24's results. The shift could therefore come from
+the data weight rather than from the sample. R-WCTL separates the two by giving the formal 79 rows the total weight of
+S without changing the sample. **Everything in this addendum is post hoc**: it is added after the R-DIAG results were
+seen.
+
+*The reweighting (W).* The formal column-(3) setup of R-DIAG's reference (L-F-W, the 79 ¹²CO rows, σ = 47 pc fixed,
+B = 1, ω₀t = 0, the formal fixed kernel weights w_k from each cloud's s at K24's column-(6) medians, bandwidth 100 pc,
+normalised to sum to 79), with one change: every w_k is multiplied by r = 149/79 (= 1.886076, the exact ratio of S's
+point count to the formal count), so the weights sum to 149. Column (3) has only the cloud term, ln L = −Σ_k w_k
+[d_k²/(2σ²) + ln(2πσ²)]; with σ fixed the constant does not depend on the parameters, so W's log likelihood is r times
+the formal one and W's posterior is the formal likelihood raised to the power r times the unchanged priors. The priors
+(including the anchors' and those on A, p, δ, s₀, γ, φ), the grid, the curve's extent and the validity mask are
+unchanged. W keeps the formal sample and the formal relative weights; S changes both the points and the relative
+weights, so W isolates the total weight only.
+
+*Chains.* Two W chains with different seeds, **W1** and **W2**, each exactly as R-DIAG ran S: `run.mcmc` with 48 walkers,
+6,000 steps and 2,000 burn-in, rerun once by the rule of section 4.2 at 12,000 steps and 4,000 burn-in if the
+post-burn chain is shorter than 50 τ (R-DIAG's S chain was rerun so and ended at 12,000 / 4,000). Walkers start as in
+R-DIAG (`fit011.init_walkers`: K24's column-(3) medians plus 0.05 × each parameter's prior σ × a standard normal draw,
+redrawn until finite). Seeds by the `mcmc` rule with the names `rwctl_W1` and `rwctl_W2` (the integer drawn from
+`rng_for(seed, "mcmc_<name>")`); neither name has been used before. The formal reference (`rconv.json`, convention 0)
+and S (`rdiag.json`, `part_b.fits.S`) are read from their records, not rerun.
+
+*What is compared.* For each of W1 and W2, as for S in section 4.11: the posterior medians, T1's column-(3) count, the
+σ-scaled differences of the 12 shape and anchor parameters, D₆, M₆, the width ratio, and the R-CONV-threshold label
+("column (3) <reproduced | partly reproduced | not reproduced> with weights × 149/79, post hoc"). For a quantity q (the
+σ-scaled difference of δ, of φ, and D₆), with q_F the formal value, q_S S's value and q_W the mean of W1 and W2:
+
+  f_q = (q_W − q_F) / (q_S − q_F),
+
+the fraction of S's shift that the weight alone reproduces (f = 1: all of it; f = 0: none; f < 0: the weight moves the
+other way; f > 1: it overshoots). Its uncertainty σ_f combines in quadrature (i) the Monte Carlo error of each of the
+three medians, estimated as the posterior 16–84% half-width (in K24 σ) divided by √N_eff with N_eff = walkers × post-burn
+steps / τ_max of that chain (for D₆ the six parameters' errors added in quadrature), and (ii) the seed spread |q_W1 −
+q_W2|/√2, all divided by |q_S − q_F| (first-order propagation).
+
+*Labels (fixed now), per quantity q ∈ {δ, φ}.*
+- **"undetermined"** if |q_S − q_F| < 0.5 (in K24 σ; S's shift too small to divide by) or σ_f > 0.33;
+- otherwise **"weight explains the shift"** if f_q ≥ 2/3;
+- otherwise **"sample explains the shift"** if f_q ≤ 1/3;
+- otherwise **"weight and sample both contribute"**.
+
+*Reading (fixed now).* The R-WCTL reading is δ's label, because δ carries S's main gain (−2.1σ → −0.4σ, the
+referee's point 3), followed by "; φ: <φ's label>". f for D₆ and W's own R-CONV-threshold label are reported next to
+it and do not enter it. Nothing recorded is relabelled: R-DIAG's reading ("the reconstructed sightline sample accounts
+for part of the column-(3) difference") stays as recorded; section 5 qualifies it with R-WCTL's reading.
+
+*Why these thresholds.* Thirds split the range symmetrically between "all of S's shift" and "none of it", so the middle
+third ("both") is as wide as each end. The 0.5σ floor on S's shift keeps f from being a ratio of noise: R-CONV's 16
+conventions moved φ by about ±0.6σ and the medians' Monte Carlo error is about 0.03σ (section 5.2), so a shift below
+0.5σ would not be read as a shift; δ's (+1.7σ) and φ's (−1.0σ) both pass. σ_f > 0.33 would let the estimate cross a
+whole third; with the expected errors (a few hundredths of σ, divided by ≥ 1σ) it should not occur.
+
+*Seen before this addendum.* All of sections 5–7 and log.md, including R-DIAG's S and formal values above, Part A's MAP
+point v_M and the R-DIAG referee's remarks. No W chain, no reweighted likelihood and no tempered fit of any kind has
+been run or evaluated. Tempering the likelihood by r moves the posterior from the formal one towards the
+maximum-likelihood point, which is not recorded (Part A records the MAP point, not the ML point); so the direction of
+W's shift could be partly anticipated from the recorded v_M and v_P, but that was not done.
+
+*Expected outcome (stated now).* The posterior narrows by about √r ≈ 1.37 (so W's width ratio should fall from the
+formal 1.18 towards 0.86, while S's was 1.07) and moves towards the likelihood peak. Whether that peak lies towards
+K24 in δ is not known. We expect "weight and sample both contribute" for δ, with an even chance of either end, and a
+smaller φ shift.
+
+*Checks in the run.* (a) Before the chains, at the formal median v_P and 20 prior draws from `rng_for(seed,
+"rwctl_check")`, W's ln L equals r × the formal ln L to a relative 10⁻¹² and W's weights sum to 149 to 10⁻⁹; otherwise
+the run stops with "not evaluable (reweighting)". (b) The formal reference and S records are read as recorded; if
+either is missing, or `rdiag.json`'s S fit has a status other than "evaluated", the run stops with "not evaluable
+(records)".
+
+*Chains short.* A chain still shorter than 50 τ after the rerun carries the "chain short" flag (as every R-DIAG chain
+did); it is used as it is, and σ_f carries its Monte Carlo error through N_eff. A chain whose log posterior is not
+finite at the start after 200 × 48 draws stops the run ("not evaluable (initialisation)").
+
+*Data and cost.* No new data: the 79-row ¹²CO table from the cache. One 79-row likelihood takes about 0.70 ms
+(`rdiag.json` timing); a chain is 48 × 6,000 evaluations (about 3.5 minutes) plus, if rerun, 48 × 12,000 (about 7
+minutes), so both chains take about 10–25 minutes on one core.
+
+*Switch and code.* A new part `"wctl"` in `PARAMS["parts"]`, standalone like `"diag"` (run alone; it refuses to start
+unless `summary.json` exists and re-serialises byte-identically); it writes `results/rwctl.json` (below 1 MB) with the
+check results, both chains' summaries and meta, f and σ_f per quantity, the labels, the reading and `params`, and puts
+`R_WCTL` into `summary.json` before `overall`; records `provenance_wctl.json` and `run_info_wctl.json`; checkpoints in
+`s011_checkpoints/wctl/<key>`. PARAMS `wctl_ratio` (149/79, stored as the two integers 149 and 79), `wctl_seeds`
+(["rwctl_W1", "rwctl_W2"]), `wctl_f_hi` (2/3), `wctl_f_lo` (1/3), `wctl_shift_min` (0.5), `wctl_sigma_f_max` (0.33).
+The committed default `parts` stays as it is. Tests (synthetic data) and section 8 knobs. None of this exists yet.
+
+*Section 5 reports.* The checks; both chains' medians, count, σ-differences, D₆, M₆, width ratio, label and chain meta
+(τ, N_eff, rerun, chain short); q_F, q_S, q_W1, q_W2, f and σ_f for δ, φ and D₆; the two labels and the reading; and
+the runtime.
+
 ## 5. Results
 
 Formal run of 2026-11-21 (`results/`, page `web/index.html`). It paused at 10 h by the pre-registered
