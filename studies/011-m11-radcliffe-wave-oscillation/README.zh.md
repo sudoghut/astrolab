@@ -279,18 +279,23 @@ sample S with weights × 79/149>, post hoc"），以及对每个计数参数（A
   σ_fF² = [σ_W² + (1 − f_F)² σ_F² + f_F² σ_S²] / (m_S − m_F)²，
   σ_fS² = [σ_S79² + (1 − f_S)² σ_S² + f_S² σ_F²] / (m_S − m_F)²，
 
-其中单条链 X 的 σ_X = e_X = 1.2533 × h_X / √N_eff,X（中位数的标准误差；h_X 为后验 16–84% 半宽，以物理单位计，N_eff,X =
+其中单条链 X 的 e_X = 1.2533 × h_X / √N_eff,X（中位数的标准误差；h_X 为后验 16–84% 半宽，以物理单位计，N_eff,X =
 行走者数 × 预烧后步数 / 该链的 τ_max，都取自链的记录）；成对时 σ_W² = max[(e_W1² + e_W2²)/4, (m_W1 − m_W2)²/4]（平均值的
-传播蒙特卡罗误差与观测到的种子间差，取较大者），S79 同理。D₆ 对全部六个拟合报告，不计算 f。
+传播蒙特卡罗误差与观测到的种子间差，取较大者），S79 同理。F 与 S 是从记录读取的单条链，所以也计入种子项：由两对新链合并得到的
+单链种子方差，每对的差按目标链的宽度换算，s_X² = mean{ (m_W1 − m_W2)²/2 · (h_X/h_W)², (m_S79a − m_S79b)²/2 · (h_X/h_S79)² }
+（h_W 与 h_S79 为每对的平均半宽），对 X = F、S 取 σ_X² = max(e_X², s_X²)。D₆ 对全部六个拟合报告，不计算 f。
 
 *标签（现在固定），对每个参数 q ∈ {δ, φ}。*
 - **"undetermined"**：若 |m_S − m_F| < 0.5 h_K24,q（h_K24,q 为 K24 第 (3) 列中 q 的上、下半宽的平均；此时 S 的移动太小，不能作
   分母），或 σ_fF > 0.33，或 σ_fS > 0.33；
 - 否则 **"weight explains the shift"**：若 f_F ≥ 2/3 且 f_S ≥ 2/3；
 - 否则 **"sample explains the shift"**：若 f_F ≤ 1/3 且 f_S ≤ 1/3；
-- 否则 **"weight and sample both contribute"**，若 f_F 与 f_S 位于 1/3 或 2/3 的两侧，后接 **"(path-dependent)"**。
+- 否则 **"weight and sample both contribute"**，若一条腿 ≤ 1/3 而另一条 > 1/3，或一条 ≥ 2/3 而另一条 < 2/3，后接
+  **"(path-dependent)"**。
 
-若某条腿的 f > 4/3，标签后接 **"(overshoot: <腿>)"**；若某条腿的 f < 0，后接 **"(opposite direction: <腿>)"**，写明是哪条腿（F 或 S）。
+然后，对每条 f > 4/3 的腿，标签后接 **"(overshoot: <腿>)"**；对每条 f < 0 的腿，后接 **"(opposite direction: <腿>)"**。后缀
+的顺序为："(path-dependent)"，然后是 overshoot 标记（F 在 S 之前），然后是 opposite direction 标记（F 在 S 之前）。由 0.5 h_K24
+下限得出的"undetermined"不加任何标记。
 
 *读法（现在固定）。* R-WCTL 的读法取 δ 的标签，因为 δ 承载 S 的主要改善（−2.1σ → −0.4σ，审稿第 3 点），后接
 "; φ: <φ 的标签>"。D₆、四个新的按 R-CONV 阈值的标签与宽度比一并报告，不进入读法。已记录的内容都不重新加标签：R-DIAG 的读法
@@ -298,7 +303,8 @@ sample S with weights × 79/149>, post hoc"），以及对每个计数参数（A
 
 *为什么取这些阈值。* 三等分把"S 的全部移动"与"毫无移动"之间的范围对称地分开，中间一段（"both"）与两端一样宽；端点标签要求
 两条腿都满足，避免把依赖路径的权重作用当成全部解释。4/3 与 0 的标记对应 f 离开 [0, 1] 的两种方式。S 移动的 0.5 h_K24 下限避免
-f 成为噪声之比：同一设置的不同种子相互一致到约 0.1–0.3σ（R-CONV 审稿，第 6 节第 4 点），所以小于 0.5σ 的移动不读作移动。这一
+f 成为噪声之比：R-CONV 的 16 种约定的链（各用自己的种子）相互一致到 0.1–0.3σ（R-CONV 审稿，第 6 节第 4 点；因为约定本身也
+不同，这是种子噪声的上限），所以小于 0.5σ 的移动不读作移动。这一
 下限是在已知 S 的移动（δ +1.7σ，φ −1.0σ）之后定的；两者都远在其上，所以这里它不起约束作用。σ_f > 0.33 会让估计跨过整整三分之一；
 按预期的误差（蒙特卡罗部分为百分之几个 σ，即零点零几个 σ，种子部分至多约 0.2σ，除以 ≥ 1σ），这应很少出现。
 
@@ -316,10 +322,14 @@ f 成为噪声之比：同一设置的不同种子相互一致到约 0.1–0.3σ
 *运行中的检查。* (a) 在任何链之前：正式模型在 v_P 处的 ln L 等于 `rdiag.json` 的 `part_a.vectors.P.lnL`，相对误差 10⁻⁹ 以内。
 W 的模型是约定 0 的模型（R-DIAG 代码路径中的 `mods["col3"]`），每个权重乘以 r；在 v_P 与 20 个取自
 `rng_for(seed, "rwctl_check")` 的先验抽样处，W 的 ln L 等于 r × 正式 ln L，相对误差 10⁻¹² 以内，S79 的 ln L 同样等于
-(1/r) × S 的 ln L（两边都为 −∞ 时算相等）；W 与 F、S79 与 S 的对数先验在每一点都相同；W 的权重总和为 149，S79 的为 79（误差
-10⁻⁹ 以内）；S 有 149 个点。否则运行停止，标为"not evaluable (reweighting)"。(b) 记录：`rdiag.json` 的 `part_b.fits.S` 中
+(1/r) × S 的 ln L（两边都为 −∞ 时算相等）；W 与 F、S79 与 S 的对数先验在每一点都相同；约定 0 的 `conv_models(...)`
+（`["col3"]`，即 R-CONV 拟合的模型）与 `mods["col3"]` 在 v_P 与 20 个抽样处给出相同的 ln L；重建的 S 的点与权重等于 `rdiag.json`
+的 `part_b.samples.S.points`（x、y、z、weight），顺序相同，误差 10⁻⁹ 以内；W 的权重总和为 149，S79 的为 79（误差 10⁻⁹ 以内）；
+S 有 149 个点。否则运行停止，标为"not evaluable (reweighting)"。(b) 记录：`rdiag.json` 的 `part_b.fits.S` 中
 `n_points` 为 149，`chain.free` 与 W 的自由参数列表相同，并有 `sigma_scaled_differences`、`parameters`（含 p16 与 p84）与 `chain`
-（含 `tau_max`、`n_steps`、`n_burn` 与 `n_walkers`）；`rconv.json` 的约定 0 名为"L-F-W"并有同样的字段。否则运行停止，标为
+（含 `tau_max`、`n_steps`、`n_burn` 与 `n_walkers`）；`rconv.json` 的约定 0 名为"L-F-W"，并有 `sigma_scaled_differences`、
+`parameters`（含 p16 与 p84）与 `chain`（含 `tau_max`、`n_steps`、`n_burn`、`n_walkers` 与 `free`）（它没有 `n_points`；79 行是
+隐含的）。否则运行停止，标为
 "not evaluable (records)"。
 
 *链太短。* 重跑后仍短于 50 τ 的链带"chain short"标记（R-DIAG 的每条链都如此）；照用，σ_f 通过 N_eff 计入其蒙特卡罗误差。若起点处
