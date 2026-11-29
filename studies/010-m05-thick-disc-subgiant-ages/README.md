@@ -1368,146 +1368,182 @@ separately.
 
 This addendum registers two simulation checks of what R1-FLOOR (2.10, section 5.6) left open: whether the data's
 dips at f = 2.81 can come from over-deconvolving a unimodal latent with a sharp old edge (part A), and whether the
-data prefer the narrow old component that the width floor allows, beyond what a fit collapsing onto that floor
-produces by itself (part B, the R1-FLOOR referee's test (e)). It changes nothing in 2.0–2.10 and no recorded
-label: R1, R1-SEL, R1-SEL-FIT, R1-ERR, R1-ERRCAL, R1-ERRMM and R1-FLOOR keep their labels. R1-FLOOR2 is reported
-next to them as a qualifier of the f = 2.81 verdicts, not as a verdict on XR22's claim.
+data prefer a narrow old component beyond what a fit collapsing onto the width floor produces by itself (part B,
+the R1-FLOOR referee's test (e)). It changes nothing in 2.0–2.10 and no recorded label: R1, R1-SEL, R1-SEL-FIT,
+R1-ERR, R1-ERRCAL, R1-ERRMM and R1-FLOOR keep their labels. R1-FLOOR2 is reported next to them as a qualifier of
+the f = 2.81 verdicts, not as a verdict on XR22's claim.
 
-- **Why.** R1-ERRMM's referee (point 1, 11): the mismatched-f nulls are smooth and never contain a sharp old edge,
-  which over-deconvolution could turn into a floor-width spike with a trough beside it. R1-FLOOR's referee (points
-  b1, b3, e): all 27 fits sit at the K = 4 cap, the recorded K = 5 fits keep the deciding dip without a floor
+- **Why.** R1-ERRMM's referee (points 1, 11): the mismatched-f nulls are smooth and never contain a sharp old edge,
+  which over-deconvolution could turn into a narrow spike with a trough beside it. R1-FLOOR's referee (points b1,
+  b3, e): all 27 fits sit at the K = 4 cap and the recorded K = 5 fits keep the deciding dip without a floor
   component, so the data cannot yet separate a collapse onto the fit bound from a narrow real population; a
   parametric-bootstrap likelihood-ratio test between a wide and a narrow truth would.
 
-- **Seen before this addendum (disclosure).** Everything in sections 5–7 and `log.md`, in particular: all of
-  R1-ERRCAL's, R1-ERRMM's and R1-FLOOR's results, including R1-FLOOR's refits at floors 0.2 and 0.3 (d, K,
-  components, `k5_fit`) and their same-K ΔNLL; the K = 5 fits at floor 0.1 recorded in `r1_errcal.json` and their
-  d in bin [−0.5, −0.3) (0.176 / 0.145 / 0.131, terms E / N / Full; referee) and at the raised floors (0.177 /
-  0.145 / 0.130 at 0.2, 0.172 / 0.140 / 0.128 at 0.3; ours); the referee's crossing floors (about 0.12 and
-  0.29 Gyr) and no-filter d values; R1-ERRMM's bootstrap. The data's statistic T4 of part B (same K = 4, floor 0.3
-  minus floor 0.1) is therefore known: bin [−0.5, −0.3) 9.716 / 13.653 / 14.031, bin [−0.3, −0.1) 18.273 / 20.576
-  / 20.048 (terms E / N / Full, `r1_floor.json` `dnll_same_k` at 0.3). **Not seen:** any mock drawn from a
-  sharp-edged latent or from either truth of part B, the NLL of the recorded K = 5 fits, and any fit of K = 5 at
-  both floors on mocks.
+- **Seen before this addendum (disclosure).** Everything in sections 5–7 and `log.md`, in particular all of
+  R1-ERRCAL's, R1-ERRMM's and R1-FLOOR's results: R1-FLOOR's refits at floors 0.2 and 0.3 (d, K, components and
+  their K = 5 parameters `k5_fit`) and their same-K ΔNLL; the K = 5 fits at floor 0.1 in `r1_errcal.json`, whose
+  widths in bin [−0.5, −0.3) are all above 0.26 Gyr, i.e. nearly feasible at a 0.3 Gyr floor, and their d (0.176 /
+  0.145 / 0.131, terms E / N / Full; referee) and the K = 5 d at the raised floors (0.177 / 0.145 / 0.130 at 0.2,
+  0.172 / 0.140 / 0.128 at 0.3; ours); the referee's crossing floors and no-filter d values; R1-ERRMM's bootstrap.
+  The data's same-K ΔNLL at 0.3 (T4 below, all components floored) is known: bin [−0.5, −0.3) 9.716 / 13.653 /
+  14.031, bin [−0.3, −0.1) 18.273 / 20.576 / 20.048 (terms E / N / Full). Because the K = 5 parameters were seen,
+  a statistic that allows K = 5 can be anticipated to be much smaller than T4; the primary statistic below
+  (allowing K = 5) was chosen with that knowledge. **Not seen:** any mock of this addendum, the NLL of any
+  recorded K = 5 fit, any fit with the floor raised on the old side only, and the data's statistics of part B
+  computed by its procedure.
 
 - **Part A: a sharp-edged unimodal null.** Bins [−0.7, −0.5), [−0.5, −0.3), [−0.3, −0.1) (in this order); variants
-  S15E (primary), S15N, Full (in this order); draw scales g ∈ {1.0, 1.5} (in this order), fit scale F = 2.81.
-  - *Construction of the latent, per variant and bin.* Start from R1-ERRCAL's data fit at 2.81 (floor 0.1; the
-    chosen K = 4 parameters in `r1_errcal.json` `data_fits["2.81"].<variant>[bin].fits["4"]`), evaluated as cell
-    masses p_j on the study grid (0.05 Gyr cells, 0–20 Gyr; `m0.mix_cells`). Let t_v be that fit's valley age,
-    t_y the cell of highest density younger than t_v, and t_old the cell of highest density older than t_v (the
-    old ridge). The sharp-edged latent is p^s_j = p_j for t_j < t_y; p^s_j = max_{t_y ≤ t_i ≤ t_j} p_i (the
-    running maximum, i.e. the gap filled to a non-decreasing density) for t_y ≤ t_j ≤ t_old; p^s_j = 0 for
-    t_j > t_old (the cliff); then normalised to 1. It is non-decreasing from t_y to the cliff, so it has no
-    valley between the young mode and the old edge, and it keeps the data fit's young side and its old ridge
-    (the floor-width spike included, which is the "sharp edge").
-  - *Match in observed space (reported, no rule).* The data's NLL under the sharp-edged latent at F = 2.81 minus
-    the NLL of the data fit, and the mass moved by the fill; a sharp-edged latent much worse than the fit is a weak
-    alternative, which the reading states.
-  - *Mocks.* Latent ages drawn from p^s (a cell with probability p^s_j, then uniform within the cell); catalogues
-    by R1-ERR's generator with true errors g·e under both error mechanisms (e = r·τ, e = r·A), the variant's
-    S15 cut and selection term and the bin's star count, as in R1-ERRMM part A. Each mock is fitted at F = 2.81
-    by R1-ERRMM's procedure (floor 0.1; fit (o) from the data fit at 2.81 plus 2 perturbations, fit (i) from 8
-    data-independent starts per K, the better-fit rule with tie 0.01, K = 1–4 by BIC, the K = 5 rule and the 2.1
-    mode-matching rule). Sets per (g, variant, bin, mechanism): 2 × 3 × 3 × 2 = 36 sets of 50 mocks, 1,800 mocks.
-    Set k (loop nest g > variant > bin > mechanism) mock j draws its catalogue and fit (o) from
-    `default_rng([seed, 67, k, j])` and fit (i) from `default_rng([seed, 167, k, j])`.
-  - *Recorded per mock:* d, valley, valley age, edge, K, use of fit (i), the bound counts (σ at the 0.1 floor,
-    μ at 25 Gyr). *Per set:* the fraction with a component at the σ floor; with a valley and d < 0.25; with a
-    valley and d ≤ the data's d at 2.81 in that bin and variant; with a valley age within 0.5 Gyr of the data's;
-    q_s (the 3rd smallest d of mocks with a valley, as in 2.1); the time per mock.
+  S15E (primary), S15N, Full (in this order); draw scales g ∈ {1.0, 1.5} (in this order); fit scale F = 2.81.
+  - *Construction of the latent, per variant and bin.* Start from R1-FLOOR's refit at floor 0.3 (its K = 4 mixture,
+    rebuilt from `r1_floor.json` components by the likelihood's convention, `m0.mix_unpack`; every component,
+    the old ridge included, has σ ≥ 0.3 Gyr), as cell masses p_j on the study grid (0.05 Gyr cells, 0–20 Gyr,
+    `m0.mix_cells`). Let t_v be its valley age (recorded), t_l the local density maximum nearest below t_v and
+    t_r the local density maximum nearest above t_v (the valley's two flanking peaks). The sharp-edged latent is
+    p^s_j = p_j for t_j < t_l; p^s_j = max_{t_l ≤ t_i ≤ t_j} p_i (the running maximum, the gap filled to a
+    non-decreasing density) for t_l ≤ t_j ≤ t_r; p^s_j = 0 for t_j > t_r (the cliff); then normalised to 1. It has
+    no valley between the flanking peaks and a sharp edge at the old ridge; it keeps the young side.
+  - *Match to the data (pre-registered threshold).* Reported per variant and bin: the mass the fill adds (before
+    normalisation), the mass the cliff removes, and ΔNLL_match = NLL of the data under p^s at F = 2.81 (the
+    variant's model, kernels and selection term) minus the NLL of the floor-0.3 refit. **If ΔNLL_match > 10, the
+    null is "not matched to the data" and part A gives no reading for that variant and bin.** *Why 10:* it is about
+    the smallest cost the data put on widening the old ridge at all (T4 = 9.7–20.6, section 5.6), which R1-FLOOR
+    treats as material; a null fitting the data worse than that is not a matched alternative. As a χ²-like
+    measure, 2ΔNLL = 20 for the few shape parameters the fill and cliff change corresponds to p ≲ 10⁻³.
+  - *Mocks.* Latent ages drawn from p^s by cell (probability p^s_j), then uniformly within the 0.05 Gyr cell;
+    catalogues by R1-ERR's generator with true errors g·e under both error mechanisms (e = r·τ, e = r·A), the
+    variant's S15 cut and selection term and the bin's star count, as in R1-ERRMM part A. Each mock is fitted at
+    F = 2.81 by R1-ERRMM's procedure (floor 0.1; fit (o) from R1-ERRCAL's data fit at 2.81 plus 2 perturbations,
+    fit (i) from 8 data-independent starts per K, the better-fit rule with tie 0.01, K = 1–4 by BIC, the K = 5 rule
+    and the 2.1 mode-matching rule). *Anchoring caveat:* fit (o) starts from the data fit, which has the valley; a
+    mock without a gap may be drawn towards it from those starts; fit (i) limits this and its use is reported.
+    Sets per (g, variant, bin, mechanism): 2 × 3 × 3 × 2 = 36 sets of n_A mocks. Set k (loop nest g > variant >
+    bin > mechanism) mock j draws its catalogue and then its fit (o) perturbations from
+    `default_rng([seed, 67, k, j])` (in that order), and its fit (i) starts from `default_rng([seed, 167, k, j])`.
+  - *Matched control (reported, no label).* The same sharp-edged latents drawn with g = F = 2.81 and fitted at
+    2.81 (mechanism e = r·τ only): 3 × 3 = 9 sets of n_A mocks, numbered k = 36…44 after part A's sets in the order
+    variant > bin, same streams. It shows what the fit procedure does with a sharp edge when the error scale is
+    right, separating that from over-deconvolution (g < F).
+  - *Recorded per mock:* d, valley, valley age, edge, K, use of fit (i), the bound counts (σ at the 0.1 floor, μ at
+    25 Gyr). *Per set:* the fraction with a component at the σ floor; with a valley and d < 0.25; with a valley and
+    d ≤ the data's d at 2.81 (R1-ERRCAL's, floor 0.1) in that bin and variant; the number with a valley age within
+    0.5 Gyr of the data's (R1-ERRCAL's valley age); q_s (the 3rd smallest d of mocks with a valley, as in 2.1); the
+    time per mock.
   - *Label A (fixed now), per (g, variant, bin).* "the sharp-edge null reproduces the data's dip" if in at least one
-    of its two mechanism sets at least 3 of the 50 mocks have a valley with d ≤ the data's d at 2.81 (equivalently
-    q_s ≤ the data's d), else "the sharp-edge null does not reproduce the data's dip". *Threshold:* 3 of 50 is
-    2.1's own null convention (d* is the 3rd smallest null d per set, about 5%), so "reproduces" means the data's
-    dip would not pass 2.1's rule against this null; taking the less favourable mechanism follows d* = min over
-    sets. The 0.10 originally suggested would demand twice the rate 2.1 tolerates and is not used. Failure rules
-    as R1-ERRMM: a generator failure gives "not evaluable (generator)" for that (g, variant, bin) and stops its
-    further mocks; a non-finite d, valley, k or pass rate gives "not evaluable (non-finite)". With
-    `floor2_n_mock_a` ≠ 50 no label is given.
-  - *Reading A (fixed now), for the deciding bin [−0.5, −0.3) in term N and Full:* "reproduces" at g → **the
-    deciding dip is what over-deconvolving a sharp-edged unimodal latent gives at g**, so term N's and Full's
-    "reproduced at 2.81" is not evidence for a gap; "does not reproduce" at both g → **a sharp-edged unimodal
-    latent does not produce the dip**, for this construction. Other bins and term E are reported without a
-    reading.
+    of its two mechanism sets at least m mocks have a valley with d ≤ the data's d (m = 3 with n_A = 50, m = 2 with
+    n_A = 30; equivalently the set's q_s ≤ the data's d), else "the sharp-edge null does not reproduce the data's
+    dip". *Threshold:* 3 of 50 (2 of 30) is 2.1's own null convention (d* is the 3rd smallest null d per set, about
+    5%), so "reproduces" means the data's dip would fail 2.1's rule against this null; taking the less
+    favourable mechanism follows d* = min over sets. A 0.10 rate would demand twice what 2.1 tolerates and is not
+    used. *Failures, in this order, per (g, variant, bin):* a generator failure (`RuntimeError` of the catalogue
+    or latent sampler) gives "not evaluable (generator)" and stops its further mocks; a non-finite d, valley, k or
+    pass rate gives "not evaluable (non-finite)". These take precedence over the label. With n_A not in {50, 30}
+    no label is given.
+  - *Reading A (fixed now), for the deciding bin [−0.5, −0.3) of term N and Full, per variant.* If the null is
+    "not matched to the data": no reading. Else "reproduces" at some g → **the deciding dip is what
+    over-deconvolving this sharp-edged unimodal latent gives at that g**, so that variant's "reproduced at 2.81" is
+    not evidence for a gap; "does not reproduce" at both g → **this sharp-edged unimodal latent does not produce
+    the dip**. If one g is "not evaluable", the reading uses the other g and says so; if term N and Full read
+    differently, both readings are reported and the summary says the result is mixed. Other bins and term E are
+    reported without a reading.
 
 - **Part B: a parametric-bootstrap likelihood-ratio test of the width floor.** Bins [−0.5, −0.3) and
   [−0.3, −0.1); variants S15E, S15N, Full; F = 2.81.
-  - *Truths, per variant and bin.* Wide: R1-FLOOR's refit at floor 0.3 (its chosen K = 4 mixture, rebuilt from
-    `r1_floor.json` components with the likelihood's convention, `m0.mix_unpack`). Narrow: R1-ERRCAL's data fit
-    at floor 0.1 (`fits["4"]`).
-  - *Mocks.* 50 per truth, variant and bin: 2 × 3 × 2 × 50 = 600 mocks; latent ages from the truth (truncated
-    to [0, 20] as in the model), catalogues by R1-ERR's generator with true errors 2.81·e (the model the test is
-    about), mechanism e = r·τ only (to keep the runtime; e = r·A is not run), the variant's cut, selection term
-    and star count. Mock j of (truth, variant, bin) set k (loop nest truth wide > narrow, variant, bin) draws
-    from `default_rng([seed, 68, k, j])`, its fits (i) from `default_rng([seed, 168, k, j])`.
-  - *Fits.* Each mock is fitted twice at F = 2.81, once with floor 0.1 and once with floor 0.3, each for
-    K = 1–5 (K = 5 always fitted): fit (o) from the corresponding data fit (floor 0.1: R1-ERRCAL's fits per K and
-    `k5`; floor 0.3: R1-FLOOR's chosen K = 4 refit and `k5_fit`, and for K = 1–3 the floor-0.1 starts clipped to
-    the bound) plus 2 perturbations, fit (i) from 8 data-independent starts per K, the better-fit rule.
-  - *Statistics.* T5 = min_{K ∈ {4, 5}} NLL(floor 0.3) − min_{K ∈ {4, 5}} NLL(floor 0.1) (primary: "K = 5
-    allowed"), and T4 = NLL_4(0.3) − NLL_4(0.1) (secondary, the R1-FLOOR statistic). For the data, T4 is the
-    recorded same-K ΔNLL at 0.3; T5 uses the recorded K = 4 NLLs and the NLL of the recorded K = 5 fits
-    (`r1_errcal.json` `k5` at floor 0.1, `r1_floor.json` `k5_fit` at 0.3), evaluated by the likelihood with no
-    new fit.
-  - *Rule B (fixed now), per variant and bin, on T5.* p = (1 + #{wide-truth mocks with T5 ≥ T5_data}) / 51
-    (one-sided); c = the 95th percentile of T5 under the wide truth (the 48th smallest of 50, ties counted);
-    power = the fraction of narrow-truth mocks with T5 > c. Label B, in this order: **"undetermined (power)"** if
-    power < 0.5; else **"the data prefer a narrow component beyond what floor collapse produces"** if p < 0.05;
-    else **"consistent with floor collapse"**. A mock whose fit fails at either floor (`RuntimeError` or a
-    non-finite NLL) is recorded and left out; with more than 5 failures in a set the label is "not evaluable
-    (fits)". With `floor2_n_mock_b` ≠ 50 no label is given. T4 is reported with the same p, c and power, without
-    a label.
-  - *Recorded:* per mock T5, T4, the chosen K at each floor, d at each floor (2.1 rule on the K-by-BIC fit with the
-    K = 5 rule), the bound counts; per set the fraction of wide-truth mocks whose floor-0.1 fit has a component at
-    the 0.1 floor and a valley with d < 0.25 ("collapse that makes a dip"), and the same for the narrow truth.
-  - *Reading B (fixed now).* "Prefer a narrow component" in bin [−0.5, −0.3) of term N and Full → the dip is not
-    explained by floor collapse alone and R1-FLOOR's "rests on the width floor" describes the K = 4 rule rather
-    than the data; "consistent with floor collapse" → the data are explained by a wide old component as well as by
-    a narrow one, so the 2.81 "reproduced" of term N and Full rests on the floor; "undetermined (power)" → the
-    test cannot tell the two truths apart at this sample size.
+  - *Three fit stages, identical for the data and every mock.* Each stage fits K = 1–5 (K = 5 always), with fit
+    (o) from the recorded data fits named below plus 2 perturbations, fit (i) from 8 data-independent starts per K,
+    and the better-fit rule; for K = 5 the starts also include the stage's best K = 4 solution embedded with a
+    fifth component (μ at the bin's median observed age, σ = 1 Gyr, logit −12). Stage 1, **floor 0.3 on all
+    components** (fit (o) from R1-FLOOR's floor-0.3 refit and `k5_fit`; for K = 1–3 from R1-ERRCAL's fits clipped
+    to the bound). Stage 2, **floor 0.3 on the old side only**: in each start, a component whose start mean
+    exceeds t_v (the valley age of R1-ERRCAL's data fit at 2.81 for that variant and bin) has log σ ≥ ln 0.3, the
+    others ≥ ln 0.1 (per-component bounds attached to the start's component; a component that moves across t_v
+    during the fit keeps its bound, and such crossings are counted); its starts include stage 1's best solution
+    for each K. Stage 3, **floor 0.1** (fit (o) from R1-ERRCAL's fits and `k5`); its starts include stage 2's best
+    solution for each K. Since each stage's feasible set contains the previous one and starts from its solution,
+    NLL(stage 3) ≤ NLL(stage 2) ≤ NLL(stage 1) up to the optimiser; the number of statistics below −10⁻⁶ is
+    reported.
+  - *Statistics.* With NLL*(stage) = min over K ∈ {4, 5}: **T5_old = NLL*(stage 2) − NLL*(stage 3)** (primary:
+    the cost of widening only the old side, K = 5 allowed); T5_all = NLL*(stage 1) − NLL*(stage 3) (secondary);
+    T4_all = NLL_4(stage 1) − NLL_4(stage 3) (secondary, the R1-FLOOR statistic). For the data, all three are
+    computed by exactly this procedure (streams `default_rng([seed, 69, b, code_v, m])` for stage m, code_v as in
+    `selaux.R1_CODES`); the recorded-fit values (T4 from `r1_floor.json`, and the NLL of the recorded K = 5 fits
+    evaluated by the likelihood) are reported next to them.
+  - *Truths, per variant and bin.* Wide: at floor 0.3 (all components), the better by BIC of R1-FLOOR's K = 4 refit
+    and its `k5_fit`. Narrow: at floor 0.1, the better by BIC of R1-ERRCAL's K = 4 fit and its `k5`. Both rebuilt by
+    `m0.mix_unpack`; the BIC choice is made at run time and recorded.
+  - *Mocks.* n_B per truth, variant and bin (2 × 3 × 2 × n_B; 600 with n_B = 50). Latent ages from the truth
+    mixture (truncated to [0, 20] as in the model), catalogues by R1-ERR's generator with true errors 2.81·e (the
+    model the test is about), mechanism e = r·τ only (to keep the runtime), the variant's cut, selection term and
+    star count. Set k (loop nest truth wide > narrow, variant, bin) mock j draws its catalogue from
+    `default_rng([seed, 68, k, j])`; stage m's fit (o) perturbations from `default_rng([seed, 68, k, j, m])` and
+    its fit (i) starts from `default_rng([seed, 168, k, j, m])` (separate streams per stage).
+  - *Rule B (fixed now), per variant and bin, on T5_old.* Let n_w and n_n be the wide- and narrow-truth mocks whose
+    three stages all succeeded. p = (1 + #{wide mocks with T5_old ≥ T5_old,data}) / (n_w + 1) (one-sided). Power =
+    the fraction of narrow mocks j whose own p_j = (1 + #{wide mocks with T5_old ≥ T_j}) / (n_w + 1) is below
+    0.05. Labels, in this order: (1) **"not evaluable (generator)"** if a set has a generator failure, **"not
+    evaluable (fits)"** if a set has more than 5 mocks with a failed stage (`RuntimeError` or a non-finite NLL;
+    failed mocks are recorded and left out), and no label if n_B is not in {50, 30}; (2) **"the data prefer a
+    narrow component beyond floor collapse"** if p < 0.05; (3) **"undetermined (power)"** if power < 0.80 (2.1's
+    `power_needed`); (4) **"consistent with floor collapse"** otherwise. T5_all and T4_all are reported with the
+    same p and power, without labels. The smallest attainable p is 1/(n_w + 1) (about 0.02 with 50, 0.03 with 30).
+  - *Recorded:* per mock T5_old, T5_all, T4_all, the chosen K and d at each stage (2.1 rule on the K-by-BIC fit
+    with the K = 5 rule), the bound counts and the bound crossings; per set the fraction of mocks whose stage-3 fit
+    has a component at the 0.1 floor and a valley with d < 0.25 ("collapse that makes a dip").
+  - *Reading B (fixed now), bin [−0.5, −0.3) of term N and Full.* "Prefer a narrow component" → the data's fit
+    gains more from a narrow old component than collapse onto the floor gives when the truth is wide, so the dip is
+    not explained by floor collapse alone and R1-FLOOR's "rests on the width floor" describes the K = 4 rule
+    rather than the data. "Consistent with floor collapse" (with power ≥ 0.80) → a wide old component explains the
+    data as well as a narrow one, so the 2.81 "reproduced" of term N and Full rests on the floor. "Undetermined
+    (power)" → the test cannot tell the two truths apart at this sample size. The reading concerns only the width
+    of the old side; the young side keeps the 0.1 floor in the primary statistic.
 
-- **Checks.** (a) Before any mock: `r1_errcal.json` and `r1_floor.json` have status "evaluated", their params
-  equal the current PARAMS except `parts` and the `errmm_*`, `floor_*` and `floor2_*` keys, and the data's T4
-  recomputed from the records equals `dnll_same_k` at 0.3 (absolute 10⁻⁹); the sharp-edged latent of every
-  (variant, bin) is non-decreasing on [t_y, t_old], zero beyond and normalised (10⁻¹²). A failure gives "not
-  evaluable (reproduction)" for both parts and no mock is run. (b) Offline tests: the construction on a constructed
-  mixture; the streams and set numbering; rule A and rule B on synthetic sets; a mock drawn at g = F from the
-  narrow truth reproduces `run.r1_mock_errcal`'s fit path.
+- **Checks.** (a) Before any mock: `r1_errcal.json` and `r1_floor.json` have status "evaluated"; their params equal
+  the current PARAMS except `parts` and the `errmm_*`, `floor_*` and `floor2_*` keys, and `r1_floor.json`'s
+  `floor_*` params equal the current ones; the K = 4 fits rebuilt from the recorded components (and R1-ERRCAL's
+  `fits["4"]`) re-evaluated by the likelihood reproduce the recorded `nll` at both floors (absolute 10⁻⁶); every
+  sharp-edged latent is non-decreasing on [t_l, t_r], zero beyond t_r and normalised (10⁻¹²). A failure gives "not
+  evaluable (reproduction)" for both parts and no mock is run. (b) Offline tests: the construction on a
+  constructed mixture; part A with p^s equal to a mixture's cell masses and g = F follows `run.r1_mock_errcal`'s
+  fit path for the same catalogue; part B's stages give T ≥ 0 on synthetic data and the per-component bounds;
+  the streams and set numbering; rules A and B, their precedence and the n ∈ {50, 30} handling on synthetic sets.
 
-- **What the outcome can be (stated now).** Part A: for term E bin [−0.5, −0.3) the data's d (0.271) exceeds 0.25,
-  so "reproduces" there is easy and uninformative. For term N and Full (0.242, 0.232) "reproduces" needs 3 of 50
-  mocks with a dip at least that deep from a latent with no gap. Part B: the data's T4 (13.7 and 14.0 in that
-  bin) is the cost of widening; T5 should be smaller if the K = 5 fits absorb part of it. Our guess: part A does
-  not reproduce the deciding dip at g = 1.5 and may at g = 1.0; part B reads "consistent with floor collapse" or
-  "undetermined (power)", since a narrow and a 0.3 Gyr wide component at 10.6 Gyr blur to nearly the same observed
-  distribution at f = 2.81.
+- **What the outcome can be (stated now).** Part A: in term E's bin [−0.5, −0.3) the data's d (0.271) exceeds 0.25,
+  so "reproduces" there is easy and uninformative; for term N and Full (0.242, 0.232) it needs m mocks of a set
+  with a dip at least that deep from a latent with no gap between the flanking peaks. Part B: allowing K = 5 and
+  raising the floor only on the old side should shrink the statistic well below T4 (the disclosed K = 5 widths
+  suggest that). We do not know which label part B will give; "undetermined (power)" is plausible because a
+  narrow and a 0.3 Gyr wide old component blur to similar observed distributions at f = 2.81.
 
-- **Unchanged.** Every recorded label, the generators, the fit procedure, the valley and verdict rules.
+- **Unchanged.** Every recorded label, the generators, the fit procedure of earlier parts, the valley and verdict
+  rules.
 
-- **Runtime and machine.** R1-ERRMM's mocks took 5.15 s on average (term E 8.6–12.3 s, term N 5.7–6.4 s, Full
-  3.4–5.2 s per set). Part A: 1,800 mocks ≈ 3–4 h. Part B: 600 mocks with two K = 1–5 fits each ≈ 2.5–3.5 h. In all
-  about 6–8 h on one machine with no other study running, default thread settings recorded (`threads`), the peak
-  memory recorded. If the projection after the first mock of every set exceeds 10 h, part A drops bin
-  [−0.7, −0.5) (12 sets), then both parts drop to 30 mocks per set (with "3 of 50" read as "2 of 30" and p as
-  (1 + #)/31), in that order, and this is stated with the results. Checkpoints per mock in the system cache
-  (`s010_floor2_mocks`, explorations under `s010_floor2_mocks_explore/<date>-<tag>`), keyed by PARAMS, code and
-  the files read; a stop at 16 h. Cache only, no download.
+- **Runtime and machine.** R1-ERRMM's mocks averaged 6.25 s (term E 9.57 s, term N 4.88 s, Full 4.31 s; per set
+  6.1–12.8 s, 3.3–6.9 s and 3.2–5.2 s). Part A: 1,800 mocks ≈ 3–3.5 h; matched control: 450 ≈ 0.8 h; part B: 600
+  mocks with three K = 1–5 stages each ≈ 3.5–4.5 h; the data's part B fits a few minutes. In all about 7.5–9 h on
+  one machine with no other study running, default thread settings recorded (`threads`), the peak memory recorded.
+  After the first mock of every set the total is projected; if it exceeds `floor2_budget_h` = 10 h, part A and
+  its control drop bin [−0.7, −0.5) (16 sets), then every set drops to `floor2_n_mock_reduced` = 30 mocks (m = 2,
+  p over n_w + 1), in that order, and the results carry a reduction flag. Checkpoints per mock in the system cache
+  (`s010_floor2_mocks`, explorations under `s010_floor2_mocks_explore/<date>-<tag>`), keyed by PARAMS (without
+  `parts` and `floor2_stop_h`), code and the files read; a stop at `floor2_stop_h` = 16 h. Resuming a stopped run
+  needs the user's consent (the user's 2026-11-29 delegation covers resuming). Cache only, no download.
 
 - **Reporting.** `r1_floor2.json`, `provenance_floor2.json`, `run_info_floor2.json`; `r1_sel.json`, `r1_selfit.json`,
   `r1_err.json`, `r1_errcal.json`, `r1_errmm.json` and `r1_floor.json` are read, never written. Section 5 reports
-  R1-FLOOR2 in a new subsection after 5.6: per (g, variant, bin) the part A set summaries and label A; per
-  (variant, bin) the data's T5 and T4, the null quantiles, p, c, power and label B, the collapse rates; the
-  observed-space match of the sharp-edged latents; the runtime and any reduction. The claim, the root tables,
+  R1-FLOOR2 in a new subsection after 5.6: the sharp-edged latents (fill mass, cliff mass, ΔNLL_match, matched or
+  not); per (g, variant, bin) the part A set summaries and label A, and the matched control; per (variant, bin)
+  the data's T5_old, T5_all, T4_all (procedure and recorded fits), the null quantiles, p, power, label B, the
+  collapse rates and the count of negative statistics; the runtime and any reduction. The claim, the root tables,
   `STATUS.md` and the wiki give it next to R1-FLOOR.
 
-- **Code (none exists yet).** A new part `"floor2"` in `PARAMS["parts"]`, run alone (record suffix `_floor2`); PARAMS
-  `floor2_g = [1.0, 1.5]`, `floor2_bins_a = [0, 1, 2]`, `floor2_bins_b = [1, 2]`, `floor2_n_mock_a = 50`,
-  `floor2_n_mock_b = 50`, `floor2_floors_b = [0.1, 0.3]`, `floor2_seed_tags = [67, 167, 68, 168]`,
-  `floor2_alpha = 0.05`, `floor2_power_min = 0.5`, `floor2_max_fail = 5`, `floor2_stop_h = 16`; the committed
-  default of `parts` stays `["err"]`. Tags 67, 167, 68 and 168 are used by no earlier stream. As in 2.9, numpy treats trailing zeros as absent, so
-  mock 0 of set 0 of each part coincides with the original R1's set 67 or 68 stream (`default_rng([seed, 67])`,
-  `default_rng([seed, 68])`); the uses are unrelated, so the coincidence does not matter.
+- **Code (none exists yet).** A new part `"floor2"` in `PARAMS["parts"]`, run alone (record suffix `_floor2`);
+  PARAMS `floor2_f = 2.81`, `floor2_g = [1.0, 1.5]`, `floor2_bins_a = [0, 1, 2]`, `floor2_bins_b = [1, 2]`,
+  `floor2_n_mock_a = 50`, `floor2_n_mock_b = 50`, `floor2_n_mock_reduced = 30`, `floor2_budget_h = 10`,
+  `floor2_floor_wide = 0.3`, `floor2_match_max = 10`, `floor2_seed_tags = [67, 167, 68, 168, 69]`,
+  `floor2_alpha = 0.05`, `floor2_max_fail = 5`, `floor2_stop_h = 16` (power uses `power_needed`); the committed
+  default of `parts` stays `["err"]`. Tags 67, 167, 68, 168 and 69 are used by no earlier stream. As in 2.9, numpy
+  treats trailing zeros as absent, so mock 0 of set 0 of parts A and B coincides with the original R1's set 67 or
+  68 stream (`default_rng([seed, 67])`, `default_rng([seed, 68])`); the uses are unrelated, so the coincidence
+  does not matter.
 
 ## 3. Data (with size estimate)
 
