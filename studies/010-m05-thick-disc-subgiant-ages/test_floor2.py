@@ -124,7 +124,8 @@ def test_three_stages_nest_and_give_nonnegative_statistics():
     for K in (4, 5):                                   # stage 1 respects the wide floor on every component
         assert np.all(np.exp(fits[1][K][0][K:2 * K]) >= 0.3 * (1 - 1e-9))
     summ = run.floor2_summary(C, fits, model.cells.nstar, 8.5, 0.3)
-    assert set(summ) >= {"T5_old", "T5_all", "T4_all", "k", "d", "pinned", "collapse"}
+    assert set(summ) >= {"T5_old", "T5_all", "T4_all", "k_1", "d_3", "n_sig_lo_2", "pinned", "collapse"}
+    assert all(not isinstance(v, (dict, list)) for v in summ.values())
     with pytest.raises(RuntimeError, match="no old-assigned start"):
         run.floor2_stages(C, model, {1: {}, 2: {}, 3: {}}, 24.9, rngs, 2, 0.3)
 
@@ -306,3 +307,156 @@ def test_committed_records_rebuild_and_params():
             th = run.floor2_theta_from_components(row["components"])
             assert th.shape == (11,) and row.get("k5_fit") is not None and "nll" in row
             assert "4" in rcal["data_fits"]["2.81"][v][i]["fits"] and rcal["data_fits"]["2.81"][v][i].get("k5")
+
+
+# ---------------- code gate 1 round 1 additions
+mocks = run.mocks
+
+
+def test_cut_is_per_set_and_incomplete_rtau_is_not_evaluable():
+    s_ra = {"k": 1, "part": "A", "g": 1.0, "variant": "S15E", "bin": 0, "mech": "rA"}
+    s_rt = dict(s_ra, k=0, mech="rtau")
+    pred = run.floor2_cut(s_ra, {"gen_fail": True})
+    assert pred(s_ra) and not pred(s_rt)
+    assert run.floor2_cut(s_ra, {"gen_fail": False}) is None
+    rows = [{"gen_fail": False, "d": 0.1, "valley": True, "k": 4, "valley_t": 10.0, "n_sig_lo": 0, "pass_rate": 0.9}] * 7
+    summ = run.floor2_part_a_summary(rows, 0.24, 10.2, 50)
+    assert summ["incomplete"] and summ["gen_fail"] == 0
+    assert selaux.floor2_label_a(50, False, False, 7, incomplete=True) == selaux.FLOOR2_NE_INCOMPLETE
+    assert selaux.floor2_label_a(50, True, False, 7, incomplete=True) == selaux.FLOOR2_NE_GEN
+    rows_vt = rows + [{"gen_fail": False, "d": 0.2, "valley": True, "k": 4, "valley_t": None, "n_sig_lo": 0,
+                       "pass_rate": 0.9}]
+    assert run.floor2_part_a_summary(rows_vt, 0.24, 10.2, 8)["n_valley_age_near_data"] == 7   # None age guarded
+
+
+def test_streams():
+    P = dict(run.PARAMS)
+    sA = {"k": 7, "part": "A"}
+    a = run.floor2_rngs(11, P, sA, 3)
+    assert np.array_equal(a[0].random(3), np.random.default_rng([11, 67, 7, 3]).random(3))
+    assert np.array_equal(a[1].random(3), np.random.default_rng([11, 167, 7, 3]).random(3))
+    sB = {"k": 50, "kb": 5, "part": "B"}
+    c, st = run.floor2_rngs(11, P, sB, 2)
+    assert np.array_equal(c.random(3), np.random.default_rng([11, 68, 5, 2]).random(3))
+    for m in (1, 2, 3):
+        assert np.array_equal(st[m][0].random(2), np.random.default_rng([11, 68, 5, 2, m]).random(2))
+        assert np.array_equal(st[m][1].random(2), np.random.default_rng([11, 168, 5, 2, m]).random(2))
+
+
+def _fits_k(th_by_k, nll_by_k):
+    return {K: (np.asarray(th_by_k[K], float), float(nll_by_k[K])) for K in th_by_k}
+
+
+def test_pinned_uses_the_bic_best_stage2_fit():
+    t_v = 10.0
+    th4 = np.array([3.0, 5.0, 8.0, t_v, 0.1, 0.2, 0.3, np.log(0.12), 0.2, -0.1, 0.4])   # young comp at t_v, narrow
+    th5 = np.array([3.0, 5.0, 8.0, 9.0, 11.0, 0.1, 0.2, 0.3, 0.4, np.log(0.5), 0.2, -0.1, 0.4, 0.0])
+    n = 10000
+    fits = _fits_k({4: th4, 5: th5}, {4: 1000.0, 5: 999.9})          # K = 5 lower NLL but worse BIC
+    assert run.floor2_best45(fits, n)[0] == 4 and run.floor2_pinned(fits, n, t_v, 0.3)
+    fits2 = _fits_k({4: th4, 5: th5}, {4: 1000.0, 5: 900.0})         # K = 5 better by BIC: not pinned
+    assert run.floor2_best45(fits2, n)[0] == 5 and not run.floor2_pinned(fits2, n, t_v, 0.3)
+
+
+def test_shape_uses_the_k5_mode_matching_rule():
+    C = run.Ctx(dict(run.PARAMS))
+    th = {1: [7.0, np.log(3.0)], 2: [5.0, 10.6, np.log(1.5), np.log(0.3), 0.0],
+          3: [4.0, 6.0, 10.6, 0.3, 0.3, np.log(0.3), 0.0, 0.0],
+          4: [3.0, 5.0, 8.0, 10.6, 0.1, 0.2, 0.3, np.log(0.3), 0.2, -0.1, 0.4],
+          5: [3.0, 5.0, 8.0, 10.6, 15.0, 0.1, 0.2, 0.3, np.log(0.3), 0.5, 0.2, -0.1, 0.4, -3.0]}
+    fits = _fits_k(th, {1: 1e6, 2: 1e6, 3: 1e6, 4: 100.0, 5: 99.0})
+    r = run.floor2_shape(C, fits, 5000)
+    P = C.P
+    p = m0.mix_cells(C.grid, np.asarray(th[4], float), 4)
+    p5 = m0.mix_cells(C.grid, np.asarray(th[5], float), 5)
+    pk5 = [C.grid.mid[i] for i in m0.peaks(p5 / C.grid.step, P["prom"])]
+    v = m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"],
+                  keep_peaks=lambda t: any(abs(t - u) <= P["mode_match"] for u in pk5))
+    assert r["k"] == 4 and r["d"] == float(v["d"]) and r["valley"] == bool(v["valley"])
+    with pytest.raises(AssertionError):
+        run.floor2_shape(run.Ctx(dict(run.PARAMS, kmax=3)), fits, 5000)
+
+
+def _synthetic_D(C, variant, n=1500, seed=11):
+    rng = np.random.default_rng(seed)
+    tau = mocks.latent_power(11.0, 0.82, 0.4, 7.0, n, rng)
+    rel = rng.uniform(0.03, 0.14, n)
+    A = np.clip(tau * (1 + rel * rng.standard_normal(n)), 0.2, 19.8)
+    tab = run._pass_table(C.P, A, rel, None, 1)
+    pools = run._pools(tab, rel)
+    model = run.onedim(C, A, A * rel, variant != "Full", f=2.81)
+    fits = run.fit_mixtures(C, model, model.cells.A, model.cells.w, C.P["kmax"], nstart=2,
+                            rng=np.random.default_rng(seed + 1))
+    starts = {K: th for K, (th, _) in fits.items()}
+    starts[C.P["kmax"] + 1] = m0.mixture_starts(model.cells.A, model.cells.w, C.P["kmax"] + 1, 1,
+                                                np.random.default_rng(seed + 2))[0]
+    return {"variant": variant, "_n": 800, "_starts": starts}, pools, fits
+
+
+def test_check_b_part_a_mock_follows_the_r1_mock_errcal_fit_path(monkeypatch):
+    """With p^s equal to a mixture's cell masses and g = F, the part-A mock fits the same catalogue exactly as
+    run.r1_mock_errcal does (its generator replaced by the part-A catalogue on the same stream)."""
+    C = run.Ctx(dict(run.PARAMS))
+    D, pools, fits = _synthetic_D(C, "Full")
+    ps = m0.mix_cells(C.grid, fits[2][0], 2)
+    F = 2.81
+
+    def gen(C_, D_, kind, mech, floor, rng, pools_, f=1.0, stats=None):
+        stats.update({"drawn": 0, "dropped": 0})
+        return run.floor2_catalogue(C_, D_["_n"], D_["variant"], run.floor2_cell_sampler(C_.grid, ps, rng), mech, rng,
+                                    pools_, f)
+    monkeypatch.setattr(run, "selfit_catalogue", gen)
+    mk = lambda: (np.random.default_rng([5, 67, 0, 0]), np.random.default_rng([5, 167, 0, 0]))
+    a = run.floor2_mock_a(C, D, C.grid, ps, "rtau", mk(), pools, 2, F, F)
+    b = run.r1_mock_errcal(C, D, "null_sn", "rtau", mk(), pools, 2, F)
+    for key in ("d", "valley", "k", "valley_t", "edge", "o_d", "n_sig_lo"):
+        assert a[key] == b[key], key
+
+
+def test_mixed_summary():
+    assert run.floor2_mixed({"S15N_1": "x", "Full_1": "y"})["mixed"]
+    assert not run.floor2_mixed({"S15N_1": "x", "Full_1": "x"})["mixed"]
+    assert run.floor2_mixed({"S15N_1": None, "Full_1": "x"}) is None
+
+
+def test_main_floor2_end_to_end_resume_and_refusal(tmp_path, monkeypatch):
+    """Past check (a) (its NLL comparison monkeypatched, as the catalogue is synthetic): 2 mocks per set, one bin,
+    one g. The data's truths and the reduction are persisted; a second run reuses the persisted reduction; a run
+    with altered truths is refused."""
+    import pandas as pd
+    for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        monkeypatch.delenv(k, raising=False)
+    rng = np.random.default_rng(21)
+    n = 3000
+    tau = np.where(rng.random(n) < 0.6, rng.normal(5.5, 1.5, n), rng.normal(10.6, 0.4, n)).clip(0.5, 19.0)
+    rel = rng.uniform(0.03, 0.12, n)
+    age = np.clip(tau * (1 + rel * rng.standard_normal(n)), 0.3, 19.5)
+    df = pd.DataFrame({"age": age, "eage": rel * age, "feh": rng.uniform(-0.49, -0.31, n), "afe": 0.1, "jphi": 1800.0})
+    R = {n_: _committed(n_) for n_ in run.FLOOR2_READ}
+    monkeypatch.setattr(run, "floor2_nll_ok", lambda *a, **k: True)
+    monkeypatch.setattr(run, "params_ok_except", lambda *a, **k: True)          # the overrides below are for speed
+    P = dict(run.PARAMS, parts=["floor2"], floor2_bins_a=[1], floor2_bins_b=[1], floor2_g=[1.0],
+             floor2_n_mock_a=2, floor2_n_mock_b=2, selfit_nstart=2, floor2_match_max=1e9)
+    store = tmp_path / "store"
+    ctx = _Ctx(tmp_path)
+    res = run.main_floor2(ctx, P, store_root=store, recorded=R, data=df)
+    out = ctx.saved["r1_floor2"]
+    assert out["checks"]["input_and_fit_mismatches"] == [] and res["status"].startswith("exploration")
+    sub = [p for p in store.iterdir() if p.is_dir()]
+    assert len(sub) == 1
+    d = sub[0]
+    assert (d / "floor2_data.json").exists() and (d / "floor2_reduction.json").exists()
+    assert len(out["part_a"]) == 6 and len(out["control"]) == 3 and set(out["part_b"]) == {f"{v}_1" for v in VARS}
+    assert all(lab is None for lab in out["labels_a"].values())                  # n = 2: no label
+    red = json.loads((d / "floor2_reduction.json").read_text(encoding="utf-8"))
+    red["keep_k"] = [k for k in red["keep_k"] if k >= 9]                          # part B only
+    (d / "floor2_reduction.json").write_text(json.dumps(red), encoding="utf-8")
+    ctx2 = _Ctx(tmp_path)
+    run.main_floor2(ctx2, P, store_root=store, recorded=R, data=df)
+    assert ctx2.saved["r1_floor2"]["part_a"] == [] and len(ctx2.saved["r1_floor2"]["part_b"]) == 3
+    tr = json.loads((d / "floor2_data.json").read_text(encoding="utf-8"))
+    first = next(iter(tr))
+    tr[first]["wide"][1][0] += 0.5
+    (d / "floor2_data.json").write_text(json.dumps(tr, sort_keys=True), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="refused"):
+        run.main_floor2(_Ctx(tmp_path), P, store_root=store, recorded=R, data=df)
