@@ -589,31 +589,38 @@ So two candidate causes cannot be tested:
 These are reported as "not testable (not in the files)".
 
 **Frame of the positions (geometric, distance-free test).** Each joined star's direction (l, b) is computed
-from the metallicity file's ra, dec. It is compared with the direction implied by (x, y, z) under each
-candidate convention:
-- **H:** heliocentric (x towards l = 0, y towards l = 90°);
-- **G−:** Galactocentric with the Sun at (−R0, 0, 0), x towards the Centre (the heliocentric vector is
-  (x + R0, y, z));
-- **G+:** Galactocentric with the Sun at (+R0, 0, 0), x away from the Centre (the heliocentric vector is
-  (R0 − x, y, z) in l, b axes);
-- each of these with y mirrored (y towards l = 270°).
+from the metallicity file's ra, dec. It is compared with the direction implied by (x, y, z) under each candidate
+convention. Every convention is mapped into one common heliocentric Galactic frame: +x from the Sun towards
+l = 0, +y towards l = 90°, +z towards b = 90°. The same mapping serves the direction test and, with the Centre
+at (R0, 0, 0) in that frame, the R_GC cuts.
+- **H (heliocentric).** The Sun is at the origin and the Centre at (s·R0, 0, 0). Here s = +1 if l = 0 maps to
+  +x and s = −1 if it maps to −x; s is decided by the direction test, i.e. by which sign of x gives the smaller
+  median angle. The heliocentric vector is (s·x, s·y, z). For R_GC, x_gc = x − s·R0, y_gc = y and z_gc = z, so
+  the Centre lies at the origin in both cases. R0 = 8.2 kpc and z_sun = 0.
+- **G− (Sun at (−R0, 0, z_sun), x towards the Centre).** The heliocentric vector is (x + R0, y, z − z_sun),
+  rotated by the tilt below.
+- **G+ (Sun at (+R0, 0, z_sun), x away from the Centre).** The heliocentric vector is (R0 − x, −y, z − z_sun):
+  the x and y axes are flipped so that +x points from the Sun to the Centre. It is also rotated by the tilt.
+- **y-mirror forms** of each: y is flipped (the heliocentric y-component changes sign).
+
+For G− and G+, R_GC is the file's own (x, y, z) radius about the origin (3D r and cylindrical R). For H it is
+the radius of (x_gc, y_gc, z_gc).
 
 The Galactocentric conventions are tried with R0 = 8.2 kpc fixed, and with R0 free on a grid 7.5–9.0 kpc in
-steps of 0.05 kpc (the value that minimises the median angle; reported).
+steps of 0.05 kpc (the value that minimises the median angle; reported). Each is tried with z_sun = 0 and with
+z_sun = 20.8 pc. The tilt for z_sun = 20.8 pc is the rotation by θ = arcsin(z_sun/R0) about the y axis that
+puts the Sun–Centre line in the Galactic plane. These are all forms of the same convention.
+
+astropy's Galactocentric frame (galcen_distance = R0, z_sun, roll = 0, the default galcen_v_sun, which does not
+matter for positions) is G− in this notation. It is used only to cross-check the hand-written formulas in an
+offline test.
 - A convention is **accepted** if its median angular difference is below 1° and no other convention is also
-  below 1°. The fixed-R0 and free-R0 forms of one convention count as one convention. Each Galactocentric
-  convention is also tried with z_sun = 20.8 pc (the Sun above the plane, with the matching tilt of the
-  Galactic plane) next to z_sun = 0; these too are forms of the same convention. The exact transform is
-  astropy's Galactocentric frame with galcen_distance = R0, z_sun = 20.8 pc, roll = 0 and the default
-  galcen_v_sun (irrelevant for positions); its tilt is the rotation by θ = arcsin(z_sun/R0) about the y axis.
-  The accepted form (z_sun and R0) is used both for the angle test and for the R_GC cuts on the kinematics
-  file's positions. S7 uses (l, b, d) directly with R0 = 8.2 kpc and no tilt.
-  Within an accepted convention, the form used is the one with the lowest median angular difference; ties
-  within 0.01° go to R0 = 8.2 kpc fixed, then to z_sun = 0. That single form is used for every R_GC cut (V5,
-  V6, V9, S2–S5); the chosen form and every form's median are reported. If H (heliocentric) is accepted, its
-  form for the R_GC cuts is: the Sun at R0 = 8.2 kpc from the Centre and z_sun = 0, with the Centre along +x
-  (x_gc = x − R0, y_gc = y, z_gc = z), after checking that l = 0 maps to +x; if l = 0 maps to −x, the mirrored
-  sign is used (x_gc = −x − R0). Its y-mirrored form flips y_gc, which does not change r or R.
+  below 1°. All forms of one convention (fixed or free R0, z_sun 0 or 20.8 pc, and for H the sign s) count as
+  one convention.
+- Within an accepted convention, the form used is the one with the lowest median angular difference. Ties
+  within 0.01° go to R0 = 8.2 kpc fixed, then to z_sun = 0. That single form is used for every R_GC cut on the
+  kinematics file's positions (V5, V6, V9, S2–S5). The chosen form and every form's median are reported.
+- S7 uses (l, b, d) directly, with R0 = 8.2 kpc and no tilt.
 - Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, V9, S2, S3, S4, S5) is "not computable
   (frame unclear)". S7 does not depend on it.
 - Every median is reported. The Zenodo record's description is the prior and is quoted in section 5; it does
