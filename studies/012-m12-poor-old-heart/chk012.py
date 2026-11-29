@@ -100,8 +100,10 @@ def _forms(R0_fixed, r0_grid):
 
 
 def _tie_key(f):
+    """README 4.14 tie order: fixed R0, z_sun = 0, smaller free R0, H/G-/G+, unmirrored, and (clarified
+    2026-11-29) H's sign s = +1 before -1."""
     return (f["r0_free"], f["z_sun"] != 0.0, f["R0"] if f["r0_free"] else 0.0,
-            CONVENTIONS.index(f["conv"]), f["mirror"])
+            CONVENTIONS.index(f["conv"]), f["mirror"], 0 if f.get("s", 1) == 1 else 1)
 
 
 def frame_test(x, y, z, l_deg, b_deg, R0_fixed, r0_grid, tol_deg):
@@ -140,9 +142,10 @@ def frame_test(x, y, z, l_deg, b_deg, R0_fixed, r0_grid, tol_deg):
 # Part A: the curve
 
 def bins(centers, width, extra):
-    """[(key, lo, hi)]: T3's bins (key = centre) and the extra bin (key 'extra')."""
-    out = [(float(c), float(c) - width / 2, float(c) + width / 2) for c in centers]
-    return out + [("extra", float(extra[0]), float(extra[1]))]
+    """[(key, lo, hi, j)]: T3's bins (key = centre, j = T3's bin index, membership by K.bin_index so the
+    edges are T3's) and the extra bin (key 'extra', j = None, lo <= [M/H] < hi)."""
+    out = [(float(c), float(c) - width / 2, float(c) + width / 2, i) for i, c in enumerate(centers)]
+    return out + [("extra", float(extra[0]), float(extra[1]), None)]
 
 
 def in_bin(mh, lo, hi):
@@ -172,13 +175,14 @@ def _stat(kind, f, rapo, edges, n_min):
     raise ValueError(kind)
 
 
-def variant_values(mh, f, rapo, sample, kind, bin_list, edges, n_min, rng, n_boot):
+def variant_values(mh, f, rapo, sample, kind, bin_list, edges, n_min, rng, n_boot, centers, width):
     """Per bin: value, n and a bootstrap SE over resamples of the sample's stars (README 4.14)."""
     mh_s, f_s, r_s = mh[sample], f[sample], rapo[sample]
     n_total = int(sample.sum())
+    jt3 = K.bin_index(mh_s, centers, width)
     res = {}
-    for key, lo, hi in bin_list:
-        m = in_bin(mh_s, lo, hi)
+    for key, lo, hi, j in bin_list:
+        m = (jt3 == j) if j is not None else in_bin(mh_s, lo, hi)
         fb, rb = f_s[m], r_s[m]
         val = _stat(kind, fb, rb, edges, n_min)
         boots = []

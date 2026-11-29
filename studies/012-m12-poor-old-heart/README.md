@@ -619,12 +619,15 @@ distance puts the Sun at (−R0, 0, z_sun), and astropy's sin θ = z_sun/galcen_
 tan θ = z_sun/R0. The default galcen_v_sun does not matter for positions. astropy is used only in an offline test,
 which checks the hand-written mapping against it to 1e-9 in direction. Both use the same direction convention:
 unit vectors, and the angle between two directions as arccos of their dot product, clipped to [−1, 1].
+Post-implementation note 2026-11-29: the roll = 0 cross-check holds to 1e-9 after calibrating astropy's
+~5e-7 rad roll offset (an intrinsic misalignment of astropy's roll = 0 reference with the Galactic frame,
+measured on a probe star at the north Galactic pole and applied with one fixed sign).
 - A convention is **accepted** if its median angular difference is below 1° and no other convention is also
   below 1°. All forms of one convention (fixed or free R0, z_sun 0 or 20.8 pc, and for H the sign s) count as
   one convention, and a convention's median is the minimum of its forms' medians.
 - Within an accepted convention, the form used is the one with the lowest median angular difference. Ties
   within 0.01° are broken in this order: the fixed R0 = 8.2 kpc form; then z_sun = 0; then, among free-R0 forms,
-  the smaller R0; then the convention order H, G−, G+; then unmirrored before mirrored. That single form is
+  the smaller R0; then the convention order H, G−, G+; then unmirrored before mirrored; then (clarification 2026-11-29) H's sign s = +1 before −1. That single form is
   used for every R_GC cut on the kinematics file's positions (V5, V6, V9, S2–S5). The chosen form and every form's median are reported.
 - S7 uses (l, b, d) directly, with R0 = 8.2 kpc and no tilt.
 - Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, V9, S2, S3, S4, S5) is "not computable

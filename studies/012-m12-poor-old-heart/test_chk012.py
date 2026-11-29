@@ -54,20 +54,17 @@ def test_gminus_matches_astropy_to_1e9(z_sun):
         return c.x.to_value(u.kpc), c.y.to_value(u.kpc), c.z.to_value(u.kpc)
 
     form = {"conv": "G-", "R0": R0, "z_sun": z_sun, "mirror": False}
-    # roll = 0 relies on astropy's rounded reference angle, about 3e-7 rad away from the Galactic frame's
-    # orientation (about x). Calibrate that residual roll on one probe star at the north Galactic pole, then
-    # check every other star against the hand-written mapping to 1e-9.
+    # astropy's roll = 0 reference is intrinsically misaligned with the Galactic frame by about 5e-7 rad about
+    # x (README 4.14, post-implementation note 2026-11-29). Calibrate that roll offset on one probe star at the
+    # north Galactic pole, apply it (one fixed sign), then check every star against the hand-written mapping
+    # to 1e-9.
     probe = Galactic(l=[0.0] * u.deg, b=[90.0] * u.deg, distance=[1.0] * u.kpc).transform_to(frame(0.0))
     vp = X.helio_vectors(*xyz(probe), form)[0]
-    resid = np.degrees(np.arctan2(vp[1], vp[2]))
-    assert abs(resid) < 1e-4                                   # a tiny residual, not a convention difference
-    for roll in (resid, -resid):
-        gc = Galactic(l=l * u.deg, b=b * u.deg, distance=d * u.kpc).transform_to(frame(roll))
-        v = X.unit(X.helio_vectors(*xyz(gc), form))
-        if np.max(np.abs(v - X.unit_lb(l, b))) < 1e-9:
-            break
-    else:
-        pytest.fail("hand-written G- mapping differs from astropy's Galactocentric frame by more than 1e-9")
+    offset = np.degrees(np.arctan2(vp[1], vp[2]))
+    assert 1e-7 < abs(np.radians(offset)) < 1e-6               # about 5e-7 rad, not a convention difference
+    gc = Galactic(l=l * u.deg, b=b * u.deg, distance=d * u.kpc).transform_to(frame(offset))
+    v = X.unit(X.helio_vectors(*xyz(gc), form))
+    assert np.max(np.abs(v - X.unit_lb(l, b))) < 1e-9
     assert np.max(np.radians(X.angle_deg(v, X.unit_lb(l, b)))) < 1e-7      # arccos is coarse near 0
     # the Sun-Centre direction maps to (l, b) = (0, 0)
     sun_to_centre = X.helio_vectors(np.zeros(1), np.zeros(1), np.zeros(1), form)
@@ -96,6 +93,9 @@ def _positions(conv, l, b, d, R0=8.2, z_sun=0.0, s=1, mirror=False):
     ("G+", {"mirror": True}, {"mirror": True}),
     ("H", {"s": -1}, {"s": -1}),
     ("H", {"s": 1}, {"s": 1}),
+    ("G-", {"mirror": True}, {"mirror": True, "z_sun": 0.0}),
+    ("H", {"s": 1, "mirror": True}, {"s": 1, "mirror": True}),
+    ("G+", {"z_sun": 0.0208}, {"z_sun": 0.0208, "mirror": False}),
 ])
 def test_frame_test_accepts_the_true_convention(conv, kw, expect):
     l, b, d = _stars()
@@ -118,6 +118,16 @@ def test_frame_free_r0_and_tie_break():
     assert fr["accepted"] == "G-"
     ch = fr["chosen_form"]
     assert ch["r0_free"] and abs(ch["R0"] - 7.9) < 1e-9 and ch["z_sun"] == 0.0
+
+
+def test_frame_tie_between_fixed_and_free_r0_goes_to_fixed():
+    # true R0 = 8.2005: the free form (grid [8.2005]) fits exactly, the fixed 8.2 form is within 0.01 deg
+    l, b, d = _stars()
+    x, y, z = _positions("G-", l, b, d, R0=8.2005)
+    fr = X.frame_test(x, y, z, l, b, 8.2, [8.2005], 1.0)
+    forms = {(f["conv"], f["r0_free"], f["z_sun"], f["mirror"]): f["median_deg"] for f in fr["forms"]}
+    assert forms[("G-", True, 0.0, False)] < forms[("G-", False, 0.0, False)] < 0.01
+    assert fr["chosen_form"]["r0_free"] is False and fr["chosen_form"]["R0"] == 8.2
 
 
 def test_frame_unclear_when_none_or_two_conventions_fit():
@@ -237,6 +247,13 @@ def test_secondary_tier_and_whole_sample_lists():
     assert out["whole_sample_agreeing"]["f4_lt_m2"] == ["S7r"]          # 5,100 in 4,750-5,250; S0 5,606 not
 
 
+def test_s7_3d_and_cylindrical_differ_for_large_z():
+    # l = 0, b = 30 deg, d = 8.2/cos(30 deg): above the Centre, z = 4.73 kpc, so R < 4 but r > 4
+    d = 8.2 / np.cos(np.radians(30.0))
+    m3, mc, _, _ = X.s7_masks(np.array([0.0]), np.array([30.0]), np.array([1 / d - 0.02]), 0.02, 8.2, 4.0)
+    assert not m3[0] and mc[0]
+
+
 def test_s7_masks():
     l = np.array([0.0, 0.0, 0.0, 0.0])
     b = np.zeros(4)
@@ -293,6 +310,20 @@ def test_chk_run_writes_only_r22_chk(tmp_path, monkeypatch):
     for v in X.VARIANTS:
         assert isinstance(res["curve"]["variants"][v], dict), v
     assert res["counts"]["samples"]["S0"]["lt_m1p5"] == 300
+    # V0 per bin equals T3's bin means and counts on the same data; the bootstrap SE is present and positive
+    P = dict(run.PARAMS)
+    paths = {k: ctx.files[run.FILES[k]["url"]] for k in run.FILES}
+    _, _, joined, _ = run.load_and_check(paths, P, ctx)
+    prim_s, _, _, _ = run.t3_samples(joined, P)
+    _, _, means, n = prim_s.stats()
+    v0 = res["curve"]["variants"]["V0"]["bins"]
+    for i, c in enumerate(P["t3_bin_centers"]):
+        row = v0[str(float(c))]
+        assert row["n"] == int(n[i])
+        if n[i] > 0:
+            assert row["value"] == pytest.approx(float(means[i]), abs=1e-12)
+        if n[i] > 2:
+            assert row["se"] is not None and row["se"] > 0
     assert res["curve"]["label"]["label"] in ("no gap at the quoted points", "matched by", "partly matched by",
                                               "not matched")
     # no checkpoint folder was made
@@ -308,6 +339,15 @@ def test_chk_run_failed_load_check_leaves_formal_results(tmp_path, monkeypatch):
     _unchanged(ctx, before)
     res = json.loads((ctx.results / "r22_chk.json").read_text(encoding="utf-8"))
     assert res["status"] == "not evaluable"
+
+
+def test_chk_without_actions_is_not_evaluable(tmp_path, monkeypatch):
+    trun = _import("test_s012_run")
+    run, ctx = trun._setup(tmp_path, monkeypatch, kin_cols=["source_id", "ecc", "r_apo"])
+    monkeypatch.setitem(run.PARAMS, "parts", ["chk"])
+    out = run.main(ctx)
+    assert out["status"] == "not evaluable" and "kinematics file lacks" in out["reason"]
+    assert ctx.saved == ["r22_chk"]
 
 
 def test_chk_frame_unclear_without_positions(tmp_path, monkeypatch):
@@ -327,14 +367,19 @@ def test_chk_frame_unclear_without_positions(tmp_path, monkeypatch):
 # ---------------------------------------------------------------------------------------------
 # the parts guard
 
-class Formal:
-    max_save_bytes = None
-    results = HERE / "results"
+def _formal(run, tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "HERE", tmp_path)
+
+    class Formal:
+        max_save_bytes = None
+        results = tmp_path / "results"
+    assert run.is_formal_run(Formal())
+    return Formal()
 
 
-def test_parts_guard(monkeypatch):
+def test_parts_guard(tmp_path, monkeypatch):
     run = _import("run")
-    assert run.PARAMS["parts"] == run.ALL_PARTS and run.FORMAL_FIXED["parts"] == run.ALL_PARTS
+    assert run.PARAMS["parts"] in (run.ALL_PARTS, run.CHK_PARTS) and run.FORMAL_FIXED["parts"] == run.ALL_PARTS
     for k, v in run.CHK_REGISTERED.items():
         assert run.PARAMS[k] == v
     assert run.PARAMS["chk_boot"] == 200 and run.CHK_BOOT_FLOOR == 200
@@ -342,14 +387,16 @@ def test_parts_guard(monkeypatch):
     run.check_chk_params(P)
     run.check_chk_params(dict(P, chk_boot=300))
     for bad in ({"chk_boot": 199}, {"chk_boot": 250.0}, {"chk_tol": 0.06}, {"chk_rgc_kpc": 5.0},
-                {"chk_frame_r0_grid": [7.0, 9.0, 0.05]}):
+                {"chk_frame_r0_grid": [7.0, 9.0, 0.05]}, {"first_download": True}):
         with pytest.raises(ValueError, match="README 4.14"):
             run.check_chk_params(dict(P, **bad))
+    formal = _formal(run, tmp_path, monkeypatch)
     monkeypatch.setitem(run.PARAMS, "parts", ["t1", "chk"])
     with pytest.raises(ValueError, match="runs alone"):
-        run.main(Formal())
+        run.main(formal)
     # a formal chk run with a non-registered value stops before touching any file
     monkeypatch.setitem(run.PARAMS, "parts", ["chk"])
     monkeypatch.setitem(run.PARAMS, "chk_tol", 0.1)
     with pytest.raises(ValueError, match="README 4.14"):
-        run.main(Formal())
+        run.main(formal)
+    assert not (tmp_path / "results").exists()

@@ -946,6 +946,8 @@ def main(ctx):
 
 def check_chk_params(P):
     off = {k: P[k] for k, v in CHK_REGISTERED.items() if P[k] != v}
+    if P["first_download"] is not False:
+        off["first_download"] = P["first_download"]
     b = P["chk_boot"]
     if not (isinstance(b, int) and not isinstance(b, bool) and b >= CHK_BOOT_FLOOR):
         off["chk_boot"] = b
@@ -958,8 +960,10 @@ def main_chk(ctx, P):
         check_chk_params(P)
     ctx.record_suffix = "_chk"
     try:
-        paths = fetch_files(ctx, P)
+        paths = fetch_files(ctx, dict(P, first_download=False))      # cache only (README 4.14)
         mh, kin, joined, load = load_and_check(paths, P, ctx)
+        if load["L2"]["kin_missing_t3"]:
+            raise D.StopRun(f"L2: the kinematics file lacks {load['L2']['kin_missing_t3']}")
     except D.StopRun as e:
         out = {"status": "not evaluable", "reason": f"stopped at load: {e.args[0]}", "params": P}
         ctx.save("r22_chk", out)
@@ -1014,7 +1018,8 @@ def run_chk(P, ctx, mh, joined, load):
         sample, kind = spec[v]
         sample = sample & ok_f
         tables[v] = X.variant_values(mhv, f, rapo, sample, kind, bl, edges, int(P["chk_pixel_min"]),
-                                     rng_for(P["seed"], f"chk_{v}"), int(P["chk_boot"]))
+                                     rng_for(P["seed"], f"chk_{v}"), int(P["chk_boot"]),
+                                     P["t3_bin_centers"], P["t3_bin_width"])
         tables[v] = {"sample_n": int(sample.sum()), "statistic": kind, "bins": tables[v]}
         points[v] = X.point_values(tables[v]["bins"])
     clabel = X.curve_label(points, float(P["chk_tol"]))
