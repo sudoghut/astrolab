@@ -897,7 +897,8 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   `t2cal_ppcf_<i>`), pooled, against the data's |b| ≥ 5° stars. Judged on ϖ, G, BP − RP and |b|.
 - For each quantity judged: the two-sample Kolmogorov–Smirnov distance D. With about 30,000 stars every p-value
   is tiny, so each PPC uses D: **realism established** if every judged D ≤ 0.05; **realism not established** if
-  any judged D > 0.10; **marginal** otherwise. Reported with each: the medians of the four quantities in |b| bins
+  any judged D > 0.10; **marginal** otherwise. These are threshold-based classifications of the pooled D; each
+  mock's own D is reported next to the pooled D. Reported with each: the medians of the four quantities in |b| bins
   (0–5°, 5–10°, 10–20°, 20–30° for the spherical PPC; 5–10°, 10–20°, 20–30° for the flattened PPC), and as a
   yardstick D(ϖ) between the pooled Part A sets at 3.0 and 3.3 kpc (what a 0.3 kpc change in σ does to D).
   For the spherical PPC, D(ϖ) within each |b| bin is reported next to the pooled value, as a note only.
@@ -915,7 +916,8 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   within 5 kpc (calibrated; statistical interval only)** if the interval lies entirely above 0.5; **not most
   within 5 kpc (calibrated; statistical interval only)** if entirely below; **undetermined** otherwise. The
   spherical model is used because T2b's shape is undetermined (section 5).
-- **q_true (Part B).** **not evaluable (…)** if check (a) fails for Part B or check (b) fails; **undetermined
+- **q_true (Part B).** **not evaluable (…)** if check (a) fails for Part B or the global Part A replication check (b)
+  fails; **undetermined
   (no q point value)** if there is no q point value; **undetermined (σ_q mismatch)** if check (c) fails;
   **undetermined (interpolation)** if the q
   closure check fails; **undetermined (beyond the grid)** if the in-grid side does not decide; **undetermined
@@ -944,8 +946,9 @@ and flattened) are unknown, because the referee found the extinction fit poor.
   every `t2cal_*` at its registered value and every `FORMAL_FIXED` value except `parts`), and the tests accept
   them. The trigger is a temporary committed PARAMS edit, reset afterwards and logged.
 - Inside `main_t2cal`, fetching (cache only, `first_download` forced off) and the load checks run inside its own
-  try. A violation of the PARAMS guard raises before anything is read and writes **nothing**; any later StopRun
-  or check failure writes only a "not evaluable" `results/t2cal.json`. It never touches `load.json`,
+  try. A violation of the PARAMS guard raises before anything is read and writes **nothing**. `main_t2cal`
+  catches StopRun and check failures and saves them as a "not evaluable" `results/t2cal.json`; any unexpected
+  exception propagates, nothing is written, and no other results file is touched. It never touches `load.json`,
   `summary.json`, `t1.json`–`t6.json` or `r22_chk.json`, and uses record suffix `_t2cal`.
 - Checkpoints: one per mock in `<cache>/s012_checkpoints/t2cal/<key>` for formal runs and under the explore
   subdirectory for explorations, recorded as a path relative to the cache. The run pauses at `stop_after_hours`
