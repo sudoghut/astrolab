@@ -64,7 +64,7 @@ const f = (x, n = 3) => (x === null || x === undefined || Number.isNaN(x)) ? '�
 const h0 = q => Math.pow(10, q / 5);
 const dh0 = (q, s) => h0(q) * Math.log(10) / 5 * s;
 const files = ['summary', 'r1', 'r2', 'r3', 'r4', 'cross_paper', 'host_identification', 'r2_re', 'r2_re_rob', 'r2_re_n5584', 'r2_re_sel'];
-const optional = ['r2_re_d', 'r2_re_g_power', 'r2_re_g', 'r2_re_gt_power', 'r2_re_gt', 'r2_re_gtp', 'r2_re_nu_check', 'r2_re_nu'];   // R2-RE-D, R2-RE-G, R2-RE-GT (addenda 2026-11-21), R2-RE-GTP (2026-11-22) and R2-RE-NU (2026-11-24): shown once their results exist
+const optional = ['r2_re_d', 'r2_re_g_power', 'r2_re_g', 'r2_re_gt_power', 'r2_re_gt', 'r2_re_gtp', 'r2_re_nu_check', 'r2_re_nu', 'r2_re_sn'];   // R2-RE-D, R2-RE-G, R2-RE-GT (addenda 2026-11-21), R2-RE-GTP (2026-11-22) and R2-RE-NU (2026-11-24): shown once their results exist
 let D = null;
 
 function cls(v) {
@@ -357,6 +357,49 @@ function nuLabel(v) {
   if (!zh) return en;
   return L(en, zh + (hasCond ? NU_COND_ZH : '') + (hasScale ? '（尺度不同：不支持迁移）' : ''));
 }
+// R2-RE-SN rows (README section 2, addendum 2026-11-29, T-066): a common SN-side scatter for the calibrator and
+// Hubble-flow supernovae (reported, non-decisive)
+const SN_LBL = {
+  'calibrator and Hubble-flow SN scatter differ': '校准星与哈勃流的超新星散布不同',
+  'consistent with a common SN-side scatter': '与共同的超新星一侧散布相容',
+  'not determinable by this method (power)': '此方法无法判定（功效）',
+  'not determinable by this method (calibration)': '此方法无法判定（校准）',
+  'not determinable by this method (power: mock exclusions)': '此方法无法判定（功效：模拟样本排除）',
+  'not determinable by this method (calibration: mock exclusions)': '此方法无法判定（校准：模拟样本排除）',
+  'within-host SN excess': '宿主内超新星有额外离散',
+  "no within-host SN excess of R2-RE's size": '宿主内超新星没有 R2-RE 大小的额外离散',
+  'not identifiable': '无法识别', 'not identifiable (calibration)': '无法识别（校准）',
+  'not identifiable (calibration: mock exclusions)': '无法识别（校准：模拟样本排除）',
+};
+function snLabel(v) {
+  if (!v) return '';
+  const en = String(v);
+  if (SN_LBL[en]) return L(en, SN_LBL[en]);
+  const m = en.match(/^not evaluable \((.*)\)$/);
+  return m ? L(en, `不可评估（${m[1]}）`) : en;
+}
+function snRows() {
+  const g = D.r2_re_sn;
+  const title = L('Joint test: do the calibrator SNe (against Cepheid-only distances) and the Hubble-flow SNe share one per-SN scatter? (reported, not a verdict)', '联合检验：校准星超新星（相对只由造父变星确定的距离）与哈勃流超新星是否共有一个每颗超新星的散布？（只报告，不是判定）');
+  if (!g) return [['R2-RE-SN', title, '', '', 'not yet run', 'undetermined']];
+  if (g.stage !== 'full') return [['R2-RE-SN', title, '', '', L('incomplete (mocks done)', '未完成（模拟样本已完成）'), 'undetermined']];
+  const rows = [['R2-RE-SN', title, '', '', null]];
+  if (g.D !== undefined) {
+    const ft = g.fit || {};
+    rows.push(['', L('D = common-τ minimum − two-scale minimum (τ̂_s, τ̂_h, common τ̂)', 'D = 共同 τ 最小值 − 两尺度最小值（τ̂_s、τ̂_h、共同 τ̂）'),
+      `${f(g.D, 3)} (${f(ft.tau_s, 4)}, ${f(ft.tau_h, 4)}, ${f(ft.tau_common, 4)})`, `c = ${f(g.c, 2)}`, null]);
+  }
+  const ka = g.known_answer;
+  if (ka && ka.injections) {
+    const fr = k => ka.injections[k] ? f(ka.injections[k].frac_D_ge_c, 3) : '—';
+    rows.push(['', L('Known-answer check: fraction with D ≥ c under N3, N5 (false positives) and P (power)', '已知答案检验：N3、N5（假阳性）与 P（功效）下 D ≥ c 的比例'),
+      `${fr('N3')}, ${fr('N5')}; ${fr('P')}`, L('≤ 0.25; ≥ 0.50', '≤ 0.25；≥ 0.50'), null]);
+  }
+  if (g.qualifier_B) rows.push(['', L('Qualifier B (within-host SN scatter)', '限定语 B（宿主内超新星散布）'), '', '', snLabel(g.qualifier_B.value), 'undetermined']);
+  rows.push(['', L('Label', '标签'), '', '', snLabel(g.label), 'undetermined']);
+  rows.push(['', L('Post hoc (referee, not a label): D comes from N5584 alone (D = 0 without it) and moves with 10–20% rescalings of C (T-073)', '事后（审稿，不是标签）：D 只来自 N5584（去掉后 D = 0），并随 C 的 10–20% 缩放而变（T-073）'), '', '', null]);
+  return rows;
+}
 function nuRows() {
   const c = D.r2_re_nu_check, g = D.r2_re_nu;
   const title = L('Outside constraint on the tail weight ν from the Hubble-flow supernovae (reported, not a verdict; assumes Hubble-flow and calibrator effects share ν)', '由哈勃流超新星对尾部权重 ν 的外部约束（只报告，不是判定；假设哈勃流效应与校准效应的 ν 相同）');
@@ -460,6 +503,7 @@ function render() {
     ...gtRows(),
     ...gtpRows(),
     ...nuRows(),
+    ...snRows(),
     ['', L('Host step, pre-registered labelling', '宿主一步，预注册的标注'), '', '', H.preregistered_verdict],
     ['R3', L('CCHP-side H0 on the same 10 hosts vs CCHP\'s 69.29', '同样 10 个宿主上 CCHP 一侧的 H0 对 CCHP 的 69.29'), `${f(R3.cchp_side_h0, 2)} (Δ ${f(R3.cchp_diff_mag, 4)} mag)`, '69.29 ± 0.02 mag', R3.cchp_match],
     ['', L('d = SH0ES − CCHP on the same hosts (descriptive)', 'd = 同宿主上 SH0ES − CCHP（只作描述）'), `${f(R3.d, 4)} ± ${f(R3.sigma_d, 4)} mag`, '—', null],

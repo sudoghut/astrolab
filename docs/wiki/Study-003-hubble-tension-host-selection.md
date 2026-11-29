@@ -355,6 +355,8 @@ section were added after the run (study README section 5; [web page](https://sud
   selection) is not tested, and the selection effect is at most about 2σ and not significant once a
   host-level random effect is modelled (R2-RE, below).
 
+- **Update 2026-11-29, R2-RE-SN (T-066, pre-registered addendum): the like-for-like comparison is underpowered.** We asked whether the calibrator SNe scatter about their Cepheid-only distances by the same per-SN amount as the Hubble-flow SNe scatter about the Hubble law, with an exact joint likelihood. The test statistic D = 2.07 is below the critical value 4, but mocks show that a real difference of R2-RE's size would be detected only 22% of the time, so the label is "not determinable by this method (power)". Post hoc, the referee found that D comes entirely from N5584 (D = 0 without it) and moves by large amounts when the parts of C are rescaled by 10–20%; those checks are registered as T-073. The headline is unchanged. Numbers: [`results/r2_re_sn.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn.json).
+
 ### Glossary
 
 | Term | Meaning |
@@ -367,6 +369,7 @@ section were added after the run (study README section 5; [web page](https://sud
 
 ### Changelog
 
+- 2026-11-29: R2-RE-SN (T-066): the joint calibrator/Hubble-flow scatter test is not determinable by this method (power 0.22); post hoc, D comes from N5584 and depends on C's relative normalisation (T-073); part 3 updated; independent referee done.
 - 2026-11-24: R2-RE-NU (T-062): no excess scatter in the Hubble flow beyond C, so ν not evaluable; post hoc, a Hubble-flow scatter of the calibrators' size is disfavoured (about 3.5σ); part 3 updated; independent referee done; like-for-like check registered (T-066).
 - 2026-11-22: R2-RE-GTP (T-060): profile of R2-RE-GT over the tail weight and scale; model-limited; calibrated p ≤ 0.031 for ν ≥ 6, 0.051 at ν = 4 (Monte Carlo-undetermined), 0.08 at ν = 3; part 3 updated; independent referee done.
 - 2026-11-22: R2-RE-GT (T-057): G under a Student-t (ν = 4) diffuse null with τ refitted; power 0.32 fixed before the p value, so "undetermined (underpowered)"; p_T,obs = 0.052 (Monte Carlo interval contains 0.05), sub-label "t₄ diffuse undetermined (Monte Carlo)"; part 3 updated. Independent referee done.
@@ -537,6 +540,8 @@ exact p .gap_rule (p .stat_full) (p .stat_sel) (p .stat_drop) (p .stat_agree) (p
 - **2026-11-18 更新，R2-RE-ROB（T-032，预注册附录）：零结果依赖一个宿主。** 逐一剔除宿主时，只有去掉 N5584 时判定改变（τ̂ 降到 0.031，用全部数据的宿主一步给出 z' = −2.04，"支持论文"）；预注册标签为"判定对单个宿主对 τ̂ 的影响敏感（N5584）"。在没有宿主层面离散的零假设下，τ̂ = 0.077 并不明显不寻常（p = 0.07，"无法判定"），但 R4 的 1.33 离散不寻常（p = 0.02）。独立审稿（事后，我们已复核）表明一颗超新星（N5584 中的 2007af）承载了全部三个信号：在不含它的随机子样本上离散为 1.03（p = 0.33；近似的事后检查，N5584 仍在参照拟合中），去掉它的行后宿主一步在两种协方差下都是"无效应"（z = −1.63、−1.50）。标题判定仍为"未检出宿主选择效应"；对 N5584 的明确、预注册处理已登记（T-039）。数字见 [`results/r2_re_rob.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_rob.json)。
 - **2026-11-18 更新，R2-RE-N5584（T-039，预注册附录）：一个离群宿主，零结果两种处理下都成立。** 完全去掉 N5584（36 个宿主）后，定标星的离散在协方差 C 允许的范围内（零假设模拟：τ̂ 的 p = 0.34，随机子样本离散的 p = 0.36；标签"可归因于 N5584"；由于零假设没有包含选出最极端宿主这一步，事后读作"与一个离群宿主相容"，T-042），CCHP 的选择位于随机 10 宿主子样本的第 8.5 百分位。保留 N5584、给每个宿主重尾（Student-t，ν = 4）偏移时，只有 N5584 被降权（权重 0.39），z = −1.38：两种处理下都是"未检出宿主选择效应"。独立审稿（事后，我们已复核）发现：变分拟合高估了 τ（精确 Student-t 似然约 0.055 而非 0.075），z 随方法变化约 ±0.3，但从未达到 −2；零假设没有计入"选出最极端宿主"这一步（登记 T-042）；数据不能说明是 N5584 的超新星还是造父变星有偏，但文献（独立的造父变星再分析，arXiv:2102.12489）倾向于超新星一侧。数字见 [`results/r2_re_n5584.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_n5584.json)。
 
+- **2026-11-29 更新，R2-RE-SN（T-066，预注册附录）：同类比较的功效不足。** 我们用精确的联合似然检验：校准星超新星围绕其只由造父变星确定的距离的散布，是否与哈勃流超新星围绕哈勃定律的每颗超新星散布相同。检验统计量 D = 2.07 低于临界值 4，但模拟样本表明，R2-RE 大小的真实差别只有 22% 的时候能被测出，所以标签为"此方法无法判定（功效）"。审稿人事后发现，D 全部来自 N5584（去掉它后 D = 0），且 C 的各部分缩放 10–20% 时 D 变化很大；这些检查登记为 T-073。标题结论不变。数字见 [`results/r2_re_sn.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn.json)。
+
 ### 术语表
 
 | 术语 | 含义 |
@@ -549,6 +554,7 @@ exact p .gap_rule (p .stat_full) (p .stat_sel) (p .stat_drop) (p .stat_agree) (p
 
 ### 研究进展
 
+- 2026-11-29：R2-RE-SN（T-066）：校准星与哈勃流散布的联合检验此方法无法判定（功效 0.22）；事后看，D 来自 N5584，并取决于 C 的相对归一化（T-073）；更新第三部分；独立审稿已做。
 - 2026-11-24：R2-RE-NU（T-062）：哈勃流在 C 之外没有额外散布，ν 不可评估；事后看，与校准星同样大小的哈勃流散布不受支持（约 3.5σ）；更新第三部分；独立审稿已做；同类比较登记为 T-066。
 - 2026-11-22：R2-RE-GTP（T-060）：R2-RE-GT 在尾部权重与尺度上的剖面；受模型限制；校准 p 在 ν ≥ 6 时 ≤ 0.031，ν = 4 时 0.051（蒙特卡洛无法判定），ν = 3 时 0.08；更新第三部分；独立审稿已做。
 - 2026-11-22：R2-RE-GT（T-057）：G 在 Student-t（ν = 4）分散零假设下校准，重新拟合 τ；功效 0.32 在 p 值之前固定，所以"无法判定（功效不足）"；p_T,obs = 0.052（蒙特卡洛区间包含 0.05），子标签"t₄ 分散：无法判定（蒙特卡洛）"；更新第三部分。独立审稿已做。
