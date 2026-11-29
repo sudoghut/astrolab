@@ -1245,97 +1245,120 @@ separately.
   R1-ERRCAL's and R1-ERRMM's results, and the referee's illustration (R1-ERRMM referee point 1): widening only
   the floor component in the recorded 2.81 fits, **without refitting**, gave in bin [−0.5, −0.3) d = 0.293
   (S15N) and 0.282 (Full) at σ = 0.2 Gyr and about 0.41 at σ = 0.5 Gyr, and in bin [−0.3, −0.1) d = 0.26–0.51
-  for σ = 0.3–0.5 Gyr. **Not seen:** any fit with a width floor other than 0.1 Gyr.
+  for σ = 0.3–0.5 Gyr. A refit can only lower the NLL relative to that widened-but-not-refitted mixture, and may
+  move other components and rebuild the dip, so the illustration is not a bound on the refit's d in either
+  direction. **Not seen:** any fit with a width floor other than 0.1 Gyr.
 
 - **Fits.** For each floor s ∈ {0.2, 0.3} Gyr (in this order), variant (S15E, primary; S15N; Full, in this
   order) and metal-poor bin ([−0.7, −0.5), [−0.5, −0.3), [−0.3, −0.1)): the data fit at F = 2.81 exactly as
   R1-ERRCAL's (`run.r1_data_refit` with f = 2.81, i.e. R1-ERR's companion refit: the variant's sample and
   selection term, 40 starts per K on the stream `default_rng([seed, 1000 + b, code, 50, 281])`, K = 1–4 by BIC,
   the K = 5 rule and the 2.1 mode-matching rule), with **only** the lower bound of every component's log σ in
-  `m0.fit_mixture` changed from ln 0.1 to ln s. The starts are drawn from the same stream as at 0.1 and clipped
-  to the new bounds (as `fit_mixture` already clips every start), so the two fits differ only through the
+  `m0.fit_mixture` changed from ln 0.1 to ln s, in all K = 1–4 fits and in the K = 5 fit. The starts are drawn
+  from the same stream as at 0.1 and clipped to the new bounds (as `fit_mixture` already clips every start);
+  the starts put log σ near ln 1.5 with small perturbations, so clipping at ln 0.3 would need a draw about 5σ
+  below its centre and the starts are in practice identical. The two fits therefore differ only through the
   bound. No null fit, no mock and no power set is refitted. 18 fits.
 
-- **Threshold and resolvability (held fixed; why).** The bin rule uses d* = 0.25, the cap of 2.1, which is
-  R1-ERRCAL's d*(2.81) in all nine (variant, bin) cases, and R1-ERRCAL's resolvability at 2.81 (all three
-  metal-poor bins resolvable in every variant, power 0.90–1.00); the metal-rich bins come from R1-SEL-FIT, as in
-  2.8 amendment 7. Null and power mocks at the new floors are not refitted in step 1, because the result is
-  asymmetric: d* ≤ 0.25 by definition, so a bin whose refit d is ≥ 0.25 (or that has no valley) cannot be almost
-  disjoint at any d* the mocks could give. A change from "reproduced" to "not reproduced" is therefore decided by
-  the data refit alone. A change in the other direction, or "unchanged reproduced", uses the most lenient
-  threshold and an uncalibrated power, and is labelled as such. That would need nulls at the new floor, which is
-  not part of step 1. Since resolvability is held fixed and every bin is resolvable, "undetermined" cannot
-  occur.
+- **Threshold and power (held fixed; why).** The bin rule uses d* = 0.25, the cap of 2.1, which is R1-ERRCAL's
+  d*(2.81) in all nine (variant, bin) cases, and R1-ERRCAL's resolvability at 2.81 (all three metal-poor bins
+  resolvable in every variant, power 0.90–1.00); the metal-rich bins come from R1-SEL-FIT, as in 2.8 amendment
+  7. Null and power mocks at the new floors are not refitted in step 1. The argument: d* ≤ 0.25 by definition,
+  so a bin whose refit d is ≥ 0.25 (or that has no valley) cannot be almost disjoint at any d* the mocks could
+  give; and a "reproduced" verdict needs at least three almost-disjoint bins, i.e. all three metal-poor bins, so
+  a lower d* or a lower power at the new floor could only remove bins, never add one. **The loss of
+  "reproduced" is therefore decided by the data refit alone; whether the result would then read "not
+  reproduced" or "undetermined" is not**, because power at the new floor is not computed (R1-ERR once lost bin
+  power to 0.00–0.28 at large f). A change towards "reproduced", or "reproduced" kept, uses the most lenient
+  threshold and an uncalibrated power, and is labelled as such. Computed with the held-fixed resolvability,
+  "undetermined" does not occur, but only by construction.
 
 - **Decision rule (fixed now), per floor and variant.** Per bin: almost disjoint at s if the refit at s has a
-  valley with d < 0.25. Young-side edge: the 97.5th percentile of the refit's latent mass younger than its
-  valley, as in 2.1. Verdict at s: the 2.1 rule on the five bins, i.e. "reproduced" if at least three bins are
-  almost disjoint (only metal-poor bins can be) and the median edge of the almost-disjoint bins lies in
-  6.5–9.5 Gyr, else "not reproduced".
-  - *Label R1-FLOOR* (S15 term E, primary): "floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>", where <L> is
-    "verdict at 2.81 unchanged" if the verdict at s equals R1-ERRCAL's at 2.81, else "changes to <verdict>".
-    "changes to reproduced" is followed by "(uncalibrated: d* and power at this floor not computed)", and so is
-    "verdict at 2.81 unchanged" when that verdict is "reproduced". Term N and Full give the same label,
-    reported next to it.
-  - *Failures.* A `RuntimeError` or a non-finite d, valley, K or edge in any of the variant's three refits at s
-    gives "not evaluable (fit failure)" for that floor and variant; the other floor and variants are
-    unaffected. If check (a) fails, the whole label is "not evaluable (reproduction)".
+  valley with d < 0.25. Young-side edge (needed only for almost-disjoint bins): the 97.5th percentile of the
+  refit's latent mass younger than its valley, as in 2.1. Verdict at s: the 2.1 rule on the five bins with the
+  held-fixed resolvability, i.e. "reproduced" if at least three bins are almost disjoint (only metal-poor bins
+  can be) and the median edge of the almost-disjoint bins lies in 6.5–9.5 Gyr, else "not reproduced".
+  - *Label R1-FLOOR* (S15 term E, primary): "floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>", where <L> is one of:
+    "verdict at 2.81 unchanged (reproduced; uncalibrated: d* and power at this floor not computed)";
+    "verdict at 2.81 unchanged (not reproduced, or undetermined: power at this floor not computed)";
+    "no longer reproduced (not reproduced, or undetermined: power at this floor not computed)";
+    "changes to reproduced (uncalibrated: d* and power at this floor not computed)". Term N and Full give the
+    same label, reported next to it.
+  - *Failures.* A `RuntimeError`, a non-finite d or K, or, when the refit has a valley, a non-finite valley age
+    or edge, in any of the variant's three refits at s gives "not evaluable (fit failure)" for that floor and
+    variant; the other floor and variants are unaffected. A refit without a valley (d = 1, no valley age, no
+    edge) is valid: that bin is not almost disjoint. If check (a) fails, the whole label is "not evaluable
+    (reproduction)".
   - *Reading (fixed now)*, from R1-ERRCAL's verdict at 2.81 and R1-FLOOR's verdicts at 0.2 and 0.3:
 
 | R1-ERRCAL at 2.81 | R1-FLOOR at 0.2 / 0.3 | Reading |
 |---|---|---|
 | reproduced | reproduced / reproduced | **not floor-driven up to 0.3 Gyr**: the dips survive a floor three times wider; a necessary condition only, since d* and power at these floors are not calibrated |
-| reproduced | not reproduced / not reproduced | **rests on the width floor**: with the narrowest allowed width doubled, the dips are no longer almost disjoint in at least one bin (decided by the data alone); the bins are named |
-| reproduced | reproduced / not reproduced | **rests on the floor between 0.2 and 0.3 Gyr**; the bins are named |
-| reproduced | not reproduced / reproduced | **floor-sensitive, non-monotone**; reported with the bins and fits |
+| reproduced | no longer / no longer | **rests on the width floor**: with the narrowest allowed width doubled, the dips are no longer almost disjoint in at least one bin, or the median edge leaves 6.5–9.5 Gyr; the bins are named (the loss of "reproduced" is decided by the data alone; "not reproduced" vs "undetermined" is not) |
+| reproduced | reproduced / no longer | **rests on the floor between 0.2 and 0.3 Gyr**; the bins are named |
+| reproduced | no longer / reproduced | **floor-sensitive, non-monotone**; reported with the bins and fits |
 | not reproduced | not reproduced / not reproduced | unchanged |
 | not reproduced | reproduced at either floor | **uncalibrated change**: the dips get deeper at a wider floor; not a verdict without nulls at that floor |
 
-  A floor at which the variant is "not evaluable" gives no reading at that floor; the row is then read with the
-  other floor alone, as stated with the reading. No reading says which floor or which f is true.
+  If one floor is "not evaluable", the reading uses the other floor s alone: R1-ERRCAL "reproduced" and "no
+  longer reproduced" at s: **rests on the floor up to s**; "reproduced" at s: **not floor-driven up to s
+  (uncalibrated)**; R1-ERRCAL "not reproduced": "unchanged" or "uncalibrated change" as in the table. If both
+  floors are "not evaluable", there is no reading. Any bin whose chosen K or K = 5 cap status changed between
+  the fit at 0.1 and the refit at s is named with the reading. No reading says which floor or which f is true.
 
-- **Reported (no verdict).** Per refit: d, valley, valley age, edge, peaks, K chosen, BIC per K, the chosen fit's
-  components (μ, σ, weight), the number of components at each bound (log σ within 10⁻⁶ of ln s or of ln 10, μ
-  within 10⁻⁶ of −5 or of 25 Gyr), whether each K fit converged, and the NLL of the chosen K fit together with
-  the NLL of the same K at 0.1 (the likelihood cost of the wider floor; ΔNLL ≥ 0 up to the optimiser, as the
-  bound only shrinks the parameter space). Per variant and floor: the verdict, the almost-disjoint bins and the
-  median edge.
+- **Reported (no verdict).** Per refit: d and Δd (the refit's d minus the fit at 0.1), valley, valley age, edge,
+  peaks, K chosen, BIC per K, the chosen fit's components (μ, σ, weight), the number of components at each bound
+  (log σ within 10⁻⁶ of ln s or of ln 10, μ within 10⁻⁶ of −5 or of 25 Gyr), whether each K fit converged, the
+  wall time of the fit, and the NLL of the chosen K fit together with the NLL of the same K at 0.1 (the
+  likelihood cost of the wider floor). ΔNLL should be ≥ 0, as the bound only shrinks the parameter space; a
+  value below −10⁻⁶ is reported and flagged as a local optimum of one of the two fits, without changing any
+  label. Where a bin's d crosses 0.25 by less than the 16–84% range of R1-ERRMM's bootstrap of that bin and
+  variant at 0.1, this is stated (reporting only). Per variant and floor: the verdict, the almost-disjoint bins
+  and the median edge.
 
-- **Check (a).** Before the refits, the nine fits are run through the new code path with the floor at 0.1 Gyr
-  and must reproduce R1-ERRCAL's `data_fits["2.81"].<variant>[bin]` d (absolute 10⁻⁹), K and valley age (and so
-  R1-ERR's companion refits at 2.81). `r1_errcal.json` must have status "evaluated" and `params` equal to the
-  current PARAMS except `parts` and the `errmm_*` and `floor_*` keys. A failure gives "not evaluable
-  (reproduction)" and no refit at a raised floor is run.
+- **Check (a).** Before the refits, the nine fits are run through the new code path with the floor at its
+  default 0.1 Gyr (the bound is `np.log(0.1)` exactly, as now) and must reproduce R1-ERRCAL's
+  `data_fits["2.81"].<variant>[bin]`: d (absolute 10⁻⁹), K, valley age and edge (exactly), the fitted
+  parameters of the chosen K (absolute 10⁻⁶), and per variant R1-ERRCAL's verdict at 2.81. The run uses the same
+  thread settings as recorded in `r1_errcal.json` (`threads`: all null, i.e. the defaults). `r1_errcal.json`
+  must have status "evaluated" and `params` equal to the current PARAMS except `parts` and the `errmm_*` and
+  `floor_*` keys. A failure gives "not evaluable (reproduction)" and no refit at a raised floor is run.
 
 - **What the outcome can be (stated now).** R1-ERRCAL at 2.81: term E "not reproduced" (bin [−0.5, −0.3) d =
   0.271 ≥ 0.25, so only two metal-poor bins are almost disjoint); term N and Full "reproduced" (all three
   metal-poor bins almost disjoint, median edges 9.375 and 9.325 Gyr). The referee's illustration suggests that
   bin [−0.5, −0.3) moves above 0.25 at σ = 0.2 Gyr in term N and Full, but a refit can move other components
   and change K, so the refit may differ from the illustration in either direction. A wider floor also widens
-  the young component's peak, which can move the edge; an edge above 9.5 Gyr alone turns "reproduced" into "not
-  reproduced". Our guess: term N and Full read "changes to not reproduced" at both floors ("rests on the width
-  floor"); term E "verdict at 2.81 unchanged".
+  the young component's peak, which can move the edge; an edge above 9.5 Gyr alone removes "reproduced". Our
+  guess: term N and Full read "no longer reproduced" at both floors ("rests on the width floor"); term E
+  "verdict at 2.81 unchanged".
 
 - **Unchanged.** The likelihood, the selection terms, the starts and streams, the valley rule, the 2.1 verdict
   rule, R1-ERRCAL's d* and power sets, and every recorded label. The floor of the original R1 (f = 1) fits is not
   changed.
 
-- **Runtime and machine.** R1-ERRCAL's 18 data and null fits took about 30 min; the nine mixture fits of check
-  (a) plus the 18 refits (no null fits) are estimated at 20–45 min on one machine with no other study running,
-  default thread settings recorded (`threads`). No checkpoints: an interrupted run is simply rerun. Cache only,
-  no download.
+- **Runtime and machine.** An earlier estimate put R1-ERRCAL's 18 data and null fits at about 30 min (2.8
+  amendment 10; not timed separately). The nine mixture fits of check (a) plus the 18 refits (no null fits) are
+  estimated at 20–45 min on one machine with no other study running, default thread settings recorded
+  (`threads`); each fit's wall time is recorded in `r1_floor.json`. No checkpoints: an interrupted run is simply
+  rerun. Cache only, no download.
 
-- **Reporting.** `r1_floor.json`, `provenance_floor.json`, `run_info_floor.json`; `r1_sel.json`,
-  `r1_selfit.json`, `r1_err.json`, `r1_errcal.json` and `r1_errmm.json` are read, never written. Section 5
-  reports R1-FLOOR in a new subsection after 5.5; the claim, the root tables, `STATUS.md` and the wiki give it
-  next to R1-ERRCAL's and R1-ERRMM's labels.
+- **Reporting.** `r1_floor.json`, `provenance_floor.json`, `run_info_floor.json` (record suffix `_floor`);
+  `r1_sel.json`, `r1_selfit.json`, `r1_err.json`, `r1_errcal.json` and `r1_errmm.json` are read, never written.
+  Private fields (the fits' `_p`, `_starts` and latent densities) are not saved. Section 5 reports R1-FLOOR in a
+  new subsection after 5.5; the claim, the root tables, `STATUS.md` and the wiki give it next to R1-ERRCAL's and
+  R1-ERRMM's labels.
 
-- **Code (none exists yet).** A new part `"floor"` in `PARAMS["parts"]` runs only this refit, alone; PARAMS
-  `floor_sigma = [0.2, 0.3]`, `floor_bins = [0, 1, 2]`, `floor_f = 2.81`; the committed default of `parts` stays
-  `["err"]`. `m0.fit_mixture` (and the model it belongs to) gains an optional width floor whose default 0.1 Gyr
-  leaves every existing fit unchanged. Offline tests: the default floor reproduces an existing fit exactly; a
-  raised floor clips starts and keeps every fitted σ ≥ s; the bound counts at a floor; the decision rule,
-  labels and reading on synthetic refits.
+- **Code (none exists yet).** A new part `"floor"` in `PARAMS["parts"]` runs only this refit, alone: it is added
+  to `main()`'s allowed parts and to the run-alone checks; PARAMS `floor_sigma = [0.2, 0.3]`, `floor_bins =
+  [0, 1, 2]`, `floor_f = 2.81`; the committed default of `parts` stays `["err"]`. `m0.fit_mixture` (and the model
+  it belongs to) gains an optional width floor whose default 0.1 Gyr gives the bound `np.log(0.1)` exactly, so
+  every existing fit is unchanged; `run.mixture_bounds` gains the same floor parameter (default 0.1), so
+  R1-ERRMM's bound counts are unchanged. The params check of check (a) generalises `errmm_params_ok` (or a twin)
+  to leave out `floor_*` too. Offline tests: the default bounds are bit-identical to the current ones and the
+  default floor reproduces an existing fit exactly; a raised floor clips starts and keeps every fitted σ ≥ s;
+  the bound counts at a floor; a refit without a valley is valid and not almost disjoint; the decision rule,
+  labels and readings (including the single-floor cases) on synthetic refits.
 
 ## 3. Data (with size estimate)
 
