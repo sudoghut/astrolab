@@ -9,9 +9,9 @@
 ## 2. 设计
 
 - **触发条件**：只在正式运行（`study.run`）中，且模板格式仍超过 `SIZE_WARN_BYTES`（1 MB）时启用；小记录与探索运行不变（探索输出不入库）。
-- **完整文件**：模板格式的全文按原字节写到缓存目录 `provenance_full/<研究 id>/<文件名>-<generated_at>.json`（`write_bytes`，不做换行转换，所以记录的 sha256 与文件字节一致）。
+- **完整文件**：模板格式的全文按原字节写到缓存目录 `provenance_full/<研究 id>/<文件名>-<UTC 时间>Z.json`（`write_bytes`，不做换行转换，所以记录的 sha256 与文件字节一致）。`provenance_full/` 不在缓存的 LRU 计数、`cache prune` 与 `cache clear` 之内（它们只看取数条目），旧的完整文件要手工删除。写入失败（磁盘满、权限）时退回写完整的模板格式并给出大小警告，不中断运行。
 - **摘要格式**（`templated-v1-digested`）：保留每条记录、每个字段、模板与 `defaults`；可变参数不少于 `DIGEST_MIN_PARAMS`（100）个的记录，用 `request_params_digest` = {count、参数以换行连接后的 sha256、first、last} 代替 `request_params`。文件头 `digested_from` 记完整文件相对于缓存目录的位置（不含本机路径）、sha256、字节数与阈值。
-- **还原**：`expand(doc, full=text)` 先用 `matches_digest` 核对（字节 sha256 一致即通过；否则逐条比较内容与指纹，容许换行符被改写），再展开完整文件；没有 `full` 时报错并给出位置。
+- **还原**：`expand(doc, full=text)` 先用 `matches_digest` 核对（总是逐条比较内容与指纹，所以换行符被改写的副本仍能通过、被改动的摘要文件不能通过；格式不对的输入返回 False），再展开完整文件；没有 `full` 时报错并给出位置。记录的 sha256 与字节数供人工核对。
 - **保留字段**：`request_params_digest` 加入 `_RESERVED`，原始记录里出现它时不做压缩。
 
 ## 3. 不做的事
@@ -25,4 +25,5 @@
 
 ## 执行记录
 
+- 2026-11-29：闸门 1 第 1 轮：一个严重问题（研究 012 网页仍说来源记录未入库，已改）；小问题已改（核对总是逐条比较、格式不对返回 False；归档失败时退回完整写出；文件名时间戳去掉时区；测试补上 `study.run` 的接线、保留字段、无警告、研究 012 文件的核对与被改动摘要的拒绝；文档写明 `provenance_full/` 不在 LRU 之内；删除缓存中的旧副本 `s012_provenance_full/`，内容与归档文件相同）。研究 012 已有的文件名保持不变（已记在摘要与文档中）。
 - 2026-11-29：实现与测试（`astrolab/provenance.py`、`astrolab/study.py`、`tests/test_provenance.py`）；研究 012 的 `results/provenance.json` 改为摘要格式（146 kB，234/237 条为指纹，完整文件 10,405,257 字节在缓存目录）。随研究 012 的 PR #58 走双闸审查。
