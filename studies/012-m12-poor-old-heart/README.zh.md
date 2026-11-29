@@ -483,7 +483,7 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
 - **扁化后验预测检查**（标注 q_true）：在 (σ_q, q 点值) 处、|b| ≥ 5° 的 5 个扁化模拟（随机流 `t2cal_ppcf_<i>`），合并后与数据中
   |b| ≥ 5° 的星比较。按 ϖ、G、BP − RP 与 |b| 判断。
 - 对每个参与判断的量算两样本 Kolmogorov–Smirnov 距离 D。约 30,000 颗星时任何 p 值都极小，所以每个检查直接用 D：参与判断的
-  D 都 ≤ 0.05 时为 **realism established**；任一 > 0.10 时为 **realism not established**；其余为 **marginal**。一并报告：四个量
+  D 都 ≤ 0.05 时为 **realism established**；任一 > 0.10 时为 **realism not established**；其余为 **marginal**（这些是按阈值对合并 D 的分类；每个模拟自己的 D 报告在合并 D 旁）。一并报告：四个量
   在 |b| 分箱中的中位数（球对称检查用 0–5°、5–10°、10–20°、20–30°；扁化检查用 5–10°、10–20°、20–30°），以及作为标尺，A 部分
   3.0 与 3.3 kpc 两组合并模拟之间的 D(ϖ)（σ 变化 0.3 kpc 对 D 的作用）。球对称检查另在合并值旁报告各 |b| 分箱内的 D(ϖ)，
   只作说明。
@@ -499,7 +499,7 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
   **most within 5 kpc (calibrated; statistical interval only)**；完全低于 0.5 时为
   **not most within 5 kpc (calibrated; statistical interval only)**；其余为 **undetermined**。用球对称模型，是因为 T2b 的形状
   无法判定（第 5 节）。
-- **q_true（B 部分）。** B 部分检查 (a) 失败或检查 (b) 失败时为 **not evaluable (…)**；没有 q 点值时为
+- **q_true（B 部分）。** B 部分检查 (a) 失败或全局的 A 部分重复性检查 (b) 失败时为 **not evaluable (…)**；没有 q 点值时为
   **undetermined (no q point value)**；检查 (c) 失败时为 **undetermined (σ_q mismatch)**；q 闭合检查失败时为 **undetermined (interpolation)**；网格内一侧不足以判定时为
   **undetermined (beyond the grid)**；数据的 q̂ = 0.397 不低于 q = 1.0 完备性组的下界（2.5 百分位数；缩减为每组 50 个模拟后改用
   正态近似下界 中位数 − 1.96 × 1.4826 × MAD）时为 **undetermined (completeness)**；校准后的 95% 区间完全低于 0.8（T2b 的阈值）时为
@@ -521,7 +521,8 @@ q_true 约 0.5，完备性分支很可能让 0.397 仍低于其 2.5 百分位数
   `["chk"]`，或所有 `t2cal_*` 都是登记值、且除 `parts` 外每个 `FORMAL_FIXED` 值都成立的 `["t2cal"]`），测试也接受这三种。
   触发方式是临时提交的 PARAMS 改动，运行后改回并记入日志。
 - 在 `main_t2cal` 中，取数（只读缓存，`first_download` 强制为 false）与加载检查在它自己的 try 中进行。违反 PARAMS 守卫时，
-  在读取任何东西之前就报错，**什么都不写**；之后的任何 StopRun 或检查失败只写状态为"not evaluable"的 `results/t2cal.json`。
+  在读取任何东西之前就报错，**什么都不写**；`main_t2cal` 捕获 StopRun 与检查失败，存为状态"not evaluable"的 `results/t2cal.json`；
+  任何意外异常照常抛出，什么都不写，也不碰其他结果文件。
   它绝不改动 `load.json`、`summary.json`、`t1.json`–`t6.json` 或 `r22_chk.json`，记录文件后缀为 `_t2cal`。
 - 检查点：每个模拟一个，正式运行放在 `<cache>/s012_checkpoints/t2cal/<key>`，探索放在 explore 子目录下，记录为相对于缓存
   目录的路径。在 `stop_after_hours` 时暂停，下次用同样的 PARAMS 启动时继续；暂停时写状态为"paused"的
