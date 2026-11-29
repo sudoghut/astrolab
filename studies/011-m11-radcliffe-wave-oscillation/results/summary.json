@@ -347,6 +347,42 @@
    "c_ref"
   ]
  },
+ "R_WCTL": {
+  "status": "evaluated",
+  "reading": "weight and sample both contribute (path-dependent); φ: weight and sample both contribute",
+  "labels": {
+   "delta": "weight and sample both contribute (path-dependent)",
+   "phi": "weight and sample both contribute"
+  },
+  "f": {
+   "delta": {
+    "f_F": 0.18976526384523357,
+    "f_S": 0.48691235853383447,
+    "sigma_fF": 0.029734576397332815,
+    "sigma_fS": 0.02167532654403399
+   },
+   "phi": {
+    "f_F": 0.481469714469225,
+    "f_S": 0.5902040580090058,
+    "sigma_fF": 0.05470057504153549,
+    "sigma_fS": 0.054170881822097325
+   }
+  },
+  "D6": {
+   "F": 9.78101212581653,
+   "S": 7.659375551010429,
+   "W1": 9.057999392538058,
+   "W2": 9.210557536262376,
+   "S79a": 8.997193339912645,
+   "S79b": 9.116783716840757
+  },
+  "chain_short": [
+   "W1",
+   "W2",
+   "S79a",
+   "S79b"
+  ]
+ },
  "overall": {
   "reading": "mixed",
   "labels": {
