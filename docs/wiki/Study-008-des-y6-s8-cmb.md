@@ -393,7 +393,7 @@ Details: [study README section 5](https://github.com/sudoghut/astrolab/blob/main
   only partly toward the data.** The R6-SHUF-KA2 surrogate was truncated to the data's Σmν prior edges (DES to [0.06, 0.6]
   eV, CMB ≥ 0.06 eV) by rejection, and the study's uncalibrated kNN estimator compared the plain and the edge surrogate
   with the data at five seeds. Label "mixed (D6: toward, DS: none, D5: none)". The independent referee (post hoc) found
-  the D6 move marginal (M/σ = 2.73) and only about a quarter of the gap; The data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k. So the Σmν edge is not the main reason the surrogate's difference is shorter, a flow
+  the D6 move marginal (M/σ = 2.73) and only about a quarter of the gap; the data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k. So the Σmν edge is not the main reason the surrogate's difference is shorter, a flow
   test on it is of limited value, and T-068's flow part stays open, with a wider kNN test (more seeds, several k,
   discreteness-matched rows) recommended first. Numbers in
   [`results/r6_ka3_knn.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka3_knn.json).
