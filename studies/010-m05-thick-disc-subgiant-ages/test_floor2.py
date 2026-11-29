@@ -442,6 +442,20 @@ def test_main_floor2_end_to_end_resume_and_refusal(tmp_path, monkeypatch):
     res = run.main_floor2(ctx, P, store_root=store, recorded=R, data=df)
     out = ctx.saved["r1_floor2"]
     assert out["checks"]["input_and_fit_mismatches"] == [] and res["status"].startswith("exploration")
+    full = json.dumps(out, default=float, indent=1, ensure_ascii=False)          # the complete saved object
+    assert len(full.encode("utf-8")) < 0.9 * 1024 ** 2
+    keys = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                keys.add(str(k))
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(out)
+    assert not any(k.startswith("_") for k in keys) and "_ps" not in full
     sub = [p for p in store.iterdir() if p.is_dir()]
     assert len(sub) == 1
     d = sub[0]
@@ -460,3 +474,25 @@ def test_main_floor2_end_to_end_resume_and_refusal(tmp_path, monkeypatch):
     (d / "floor2_data.json").write_text(json.dumps(tr, sort_keys=True), encoding="utf-8")
     with pytest.raises(RuntimeError, match="refused"):
         run.main_floor2(_Ctx(tmp_path), P, store_root=store, recorded=R, data=df)
+
+
+def test_nonfinite_statistics_fail_the_data_and_the_mock():
+    P = dict(run.PARAMS)
+    sets = run.floor2_sets(P, [1], [1], {(v, 1): True for v in VARS})
+    lat = {(v, 1): {"matched": True} for v in VARS}
+    dd = {(v, 1): 0.24 for v in VARS}
+    vt = {(v, 1): 10.2 for v in VARS}
+    data_b = {(v, 1): {"T5_old": 20.0, "T5_all": 21.0, "T4_all": 22.0, "pinned": False, "stage_fail": False}
+              for v in VARS}
+    data_b[("S15N", 1)]["T5_all"] = float("nan")
+    res = _fake_results(sets, 50)
+    kw = next(s["k"] for s in sets if s["part"] == "B" and s["truth"] == "wide" and s["variant"] == "Full")
+    for j in range(6):
+        res[kw][j]["T4_all"] = float("inf")                       # 6 failed mocks > 5 allowed
+    kw2 = next(s["k"] for s in sets if s["part"] == "B" and s["truth"] == "wide" and s["variant"] == "S15E")
+    res[kw2][0]["T5_old"] = float("nan")                          # 1 failed mock: left out of p
+    ev = run.floor2_evaluate(P, sets, res, {}, lat, data_b, 50, 50, dd, vt)
+    assert ev["part_b"]["S15N_1"]["label"] == selaux.FLOOR2_NE_DATA
+    assert ev["part_b"]["Full_1"]["label"] == selaux.FLOOR2_NE_FITS
+    assert ev["part_b"]["S15E_1"]["n_wide_ok"] == 49 and ev["part_b"]["S15E_1"]["label"] == selaux.FLOOR2_B_NARROW
+    assert run.floor2_finite(1.0) and not run.floor2_finite(None) and not run.floor2_finite(float("nan"))
