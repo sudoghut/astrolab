@@ -247,3 +247,17 @@ def test_study_012_committed_provenance_matches_its_archived_full_copy():
     assert hashlib.sha256(raw).hexdigest() == dig["digested_from"]["sha256"]
     assert len(raw) == dig["digested_from"]["bytes"]
     assert P.expand(dig, full=raw.decode("utf-8")) == P.expand(json.loads(raw))
+
+
+def test_archive_never_overwrites_a_different_copy(tmp_path):
+    log = _id_log()
+    doc = P.compact({"generated_at": "2026-11-29T00:00:00+00:00", "inputs": log.records})
+    text = P._dump_compact(doc)
+    d1 = json.loads(P.archive_and_digest(text, "provenance.json", tmp_path, "full"))
+    d2 = json.loads(P.archive_and_digest(text, "provenance.json", tmp_path, "full"))   # same bytes
+    assert d1["digested_from"]["location"] == d2["digested_from"]["location"] ==         "full/provenance-20261129T000000Z.json"
+    other = json.loads(text)
+    other["inputs"][0]["rows"] = 7
+    d3 = json.loads(P.archive_and_digest(P._dump_compact(other), "provenance.json", tmp_path, "full"))
+    assert d3["digested_from"]["location"] == "full/provenance-20261129T000000Z-1.json"
+    assert P.matches_digest(d1, (tmp_path / d1["digested_from"]["location"]).read_text(encoding="utf-8"))
