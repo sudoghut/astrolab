@@ -2666,7 +2666,7 @@ def floor_evaluate(P, base, refits, times, rcal, rfit, rmm):
                 x, x0 = refits.get((s, v, b)), base[(v, b)]
                 row = {"bin": list(P["r1_bins"][b]), "bin_name": names[b], "wall_s": times.get((s, v, b)),
                        "fit_fail": floor_fit_failed(x)}
-                if x is not None:
+                if x is not None and not row["fit_fail"]:      # a failed refit keeps only its failure row
                     K = int(x["k"])
                     th = x["fits"][str(K)]
                     nll_s = float(x["nll"][str(K)])
@@ -2791,7 +2791,15 @@ def main_floor(ctx, P, recorded=None, refit=None):
                     continue
                 rec = rcal["data_fits"][Fk][v][i]
                 t0 = time.time()
-                x = refit(v, b, 0.1)
+                try:
+                    x = refit(v, b, 0.1)
+                except RuntimeError as e:          # a failed default-floor refit is a reproduction failure
+                    wall = time.time() - t0
+                    ctx.log(f"R1-FLOOR check (a) {v} bin {b}: refit error ({e})")
+                    check_rows.append({"variant": v, "bin": list(P["r1_bins"][b]), "mismatches": ["refit_error"],
+                                       "wall_s": wall})
+                    bad.append(f"{v}_{b}.refit_error")
+                    continue
                 wall = time.time() - t0
                 mism = floor_check_a(x, rec)
                 mism += [m.split(".")[-1] for m in errcal_data_check(x, rerr, P, b)]

@@ -5,6 +5,7 @@
 
 ## 2026-11-29（R1-FLOOR 预注册，T-067 第一步）
 
+- 代码 Codex 一轮：两个严重问题已改（检查 (a) 中默认下限重拟合出现 `RuntimeError` 时整个运行中断，改为记作"refit_error"并按复现失败处理，不运行提高下限的重拟合；提高下限的重拟合返回不是有限值的 K 时虽标为失败，仍被取 `int(x["k"])`，改为失败的重拟合只保留失败行），小问题已改（端到端测试读取实际写出的 `r1_floor.json`，核对大小与没有私有字段或潜在密度字段）；补测试。
 - 代码闸门 1 第 1 轮：没有严重问题；小问题已改（解读点名的箱另存为 `reading_bins`；越过上限但没有自助法记录时注明；解读只对至多两个下限有定义，更多下限报错，写入第 8 节；检查 (a) 核对 R1-ERRCAL 在 2.81 的 d* 等于上限，`floor_bins` 不在记录中时明确报错；有限值判断接受 numpy 整数与浮点；第 8 节写明检查 (a) 要求线程变量不设置；补测试：下限传到 K = 1–5 的拟合且不改默认、检查 (a) 的各项不符、自助法比较的各分支、K 或上限变化与不同 K 的 NLL 差、返回 d = nan 的重拟合）。
 - 实现：`m0.OneD` 新增宽度下限属性 `sigma_floor`（默认 0.1，边界仍为 `np.log(0.1)`，现有拟合逐位不变）与 `m0.mixture_param_bounds`；`run.r1_data_refit` 新增 `floor` 参数（K = 1–5 的拟合都用它；给出边缘、峰、各 K 的拟合与 NLL）；`run.mixture_bounds` 新增 `floor` 参数（默认 0.1）；参数核对推广为 `params_ok_except`（`errmm_params_ok` 也排除 `floor_*`，因为 R1-ERRCAL 运行时还没有这些键）；新部分 `"floor"`（单独运行，记录后缀 `_floor`）：`main_floor`、`floor_evaluate`、`floor_check_a`、`floor_fit_failed`、`floor_boot_note`；`selaux` 新增标签与解读函数。离线测试 `test_floor.py`（11 项）；README 第 8 节补上 PARAMS 行（中英文）。正式运行尚未进行。
 - Codex 一轮：没有严重问题，预注册通过双闸；小问题已改（R1-ERRCAL 为"不复现"时任一下限得到"复现"都读作未校准的变化，包括两个下限结果不同的情形；"unchanged"相对于 R1-ERRCAL 原来的判定；NLL 比较写明是同一 K，另报告 0.1 下所选的 K 与相对于它的 NLL 差）。

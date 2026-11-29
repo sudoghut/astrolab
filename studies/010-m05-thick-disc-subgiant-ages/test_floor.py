@@ -112,14 +112,27 @@ def test_labels_and_every_reading_row():
 
 
 class _Ctx:
-    def __init__(self):
-        self.saved, self.logs, self.record_suffix = {}, [], ""
+    def __init__(self, results=None):
+        self.saved, self.logs, self.record_suffix, self.results = {}, [], "", results
 
     def log(self, msg):
         self.logs.append(msg)
 
     def save(self, name, obj):
         self.saved[name] = json.loads(json.dumps(obj, default=float))
+        if self.results is not None:                    # as Context.save writes it (indent 1)
+            (self.results / f"{name}.json").write_text(json.dumps(obj, default=str, indent=1, ensure_ascii=False),
+                                                         encoding="utf-8")
+
+
+def _keys(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield k
+            yield from _keys(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _keys(v)
 
 
 def _records():
@@ -164,7 +177,7 @@ def _shift(base, d=None, valley=None, edge=None, nll_up=1.0):
     return x
 
 
-def test_main_floor_on_the_committed_records(monkeypatch):
+def test_main_floor_on_the_committed_records(monkeypatch, tmp_path):
     """Check (a) passes on R1-ERRCAL's recorded fits; with bin [-0.5, -0.3) above 0.25 at both raised floors,
     term N and Full read "no longer reproduced" and "rests on the width floor", term E "unchanged". The saved
     file has no private fields and stays far below 1 MB."""
@@ -176,8 +189,13 @@ def test_main_floor_on_the_committed_records(monkeypatch):
     def raised(v, b, s, base):
         return _shift(base, d=0.30) if b == 1 else _shift(base)
     calls = []
-    ctx = _Ctx()
+    ctx = _Ctx(tmp_path)
     res = run.main_floor(ctx, dict(run.PARAMS, parts=["floor"]), recorded=R, refit=_fake_refit(rcal, raised, calls))
+    written = tmp_path / "r1_floor.json"
+    assert written.stat().st_size < 0.9 * 1024 ** 2
+    keys = set(_keys(json.loads(written.read_text(encoding="utf-8"))))
+    assert not any(str(k).startswith("_") for k in keys)
+    assert not any(k in ("p", "density", "latent", "latent_density") for k in keys)
     assert ctx.record_suffix == "_floor" and res["status"] == "evaluated"
     out = ctx.saved["r1_floor"]
     assert out["checks"]["input_and_fit_mismatches"] == []
@@ -406,3 +424,28 @@ def test_nonfinite_d_in_a_returned_refit_is_a_failure():
 def test_more_than_two_floors_raise():
     with pytest.raises(ValueError):
         selaux.floor_reading("reproduced", [(0.2, "reproduced"), (0.3, "reproduced"), (0.4, "reproduced")])
+
+
+def test_nonfinite_k_and_default_floor_refit_error(monkeypatch):
+    P = dict(run.PARAMS)
+    R = _records()
+    rcal = R["r1_errcal"]
+    base = {(v, b): _base(rcal, v, b) for v in VARS for b in (0, 1, 2)}
+    refits = {(s, v, b): _shift(base[(v, b)]) for s in (0.2, 0.3) for v in VARS for b in (0, 1, 2)}
+    refits[(0.3, "S15E", 1)]["k"] = float("nan")
+    out = run.floor_evaluate(P, base, refits, {}, rcal, R["r1_selfit"], R["r1_errmm"])
+    pf = out["S15E"]["per_floor"]["0.3"]
+    assert pf["label"] == selaux.FLOOR_FIT_FAIL and pf["bins"][1]["fit_fail"] and "d" not in pf["bins"][1]
+    _no_thread_env(monkeypatch)
+    calls = []
+
+    def refit(v, b, s):
+        calls.append(s)
+        if v == "S15N" and b == 2:
+            raise RuntimeError("all optimiser starts gave a non-finite objective")
+        return _base(rcal, v, b)
+    ctx = _Ctx()
+    res = run.main_floor(ctx, dict(run.PARAMS), recorded=R, refit=refit)
+    assert res["status"].startswith("not evaluable (reproduction)")
+    assert "S15N_2.refit_error" in ctx.saved["r1_floor"]["checks"]["input_and_fit_mismatches"]
+    assert set(calls) == {0.1}
