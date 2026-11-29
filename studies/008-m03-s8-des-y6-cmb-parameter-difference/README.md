@@ -801,6 +801,137 @@ under the TF environment's numpy (2.5.5) and the project's (1.26.4), bit-identic
 rows equal within 10⁻¹² (a failure blocks the formal run until explained); the rule order, the qualifier and
 the comparison. None of this code exists yet apart from the design script.
 
+### 2.11 Addendum 2026-11-29: R6-SHUF-KA3-KNN, a kNN pre-check of an edge-preserving surrogate (T-068, kNN part only)
+
+Written after R6-SHUF-KA2 (section 2.10), its results (section 5) and its referee review (section 6, R6-SHUF-KA2 points
+2, 3 and 9), before any row of the edge-preserving surrogate below was drawn and before any kNN value on it was
+computed. It changes nothing above: every label, qualifier and comparison of R6–R6-SHUF-KA2 stays as recorded, and no
+flow is trained. **It is a descriptive pre-check with the study's uncalibrated kNN estimator (section 2.8), not a
+known-answer test and not a verdict on D26.** Its only use is to decide whether T-068's flow part (a known-answer test
+of φ on the same edge-preserving surrogate, to be pre-registered separately; the user asked for the kNN part first) is
+worth running.
+
+*Why.* R6-SHUF-KA2's surrogate (Gaussian mixtures fitted to the two chains, `surrogate_t063.json`) has no hard prior
+edges: the DES mixture puts 4.2% of its Σmν mass outside the prior [0.06, 0.6] eV and the CMB mixture 0.8% below 0.06
+eV (section 2.10), while the chains themselves stop at those edges. Its exact n_σ (1.38, 0.67, 0.33) are about 0.2σ
+below the flows' values on the data (1.70, 0.91, 0.52). The R6-SHUF-KA2 referee (section 6, points 2, 3 and 9) found the
+same gap with the study's kNN estimator, so it is in the distribution rather than in the flows, and suggested that the
+missing Σmν edge, near which (S) puts DES's box-like Σmν next to the origin, may be what shortens the surrogate's
+difference and drives the sign of the n_S offset. This pre-check asks one question: does restoring the Σmν edge move
+the surrogate's kNN n_σ toward the data's kNN n_σ?
+
+*Seen before this addendum.* Everything in sections 5–7 and log.md. In particular:
+- the data's kNN values, recorded in `results/r6_shuf.json` (`knn.per_seed`, seeds 0–4, k = 20 and 100). At k = 100
+  they are 1.506–1.572 (D6, key "none"), 0.797–0.913 (DS, key "S") and 0.466–0.538 (D5, key "5d");
+- the R6-SHUF-KA2 referee's kNN values on the plain surrogate's training rows at seeds 25 and 26 (k = 20 / k = 100):
+  n₆ 1.36/1.32 and 1.38/1.31, n_S 0.77/0.72 and 0.84/0.78, n₅ 0.18/0.36 and 0.40/0.32 (referee; computed outside the
+  run and not in any results file);
+- the referee's mass fractions outside the edges (4.2% DES outside [0.06, 0.6], 0.8% CMB below 0.06), which fix the
+  expected rejection rates.
+No row of the edge-preserving surrogate has been drawn, and no kNN value on it, or on the plain surrogate at seeds
+27–29, has been computed.
+
+*The two surrogates.* Both use the committed mixtures of `surrogate_t063.json` unchanged (its SHA-256 as in section
+2.10; no refit), in the file's standardised units, with Σmν in physical units m = center[2] + scale[2]·z (Σmν is
+column 2 in R6's order).
+- **Plain (P)**: R6-SHUF-KA2's training rows, exactly `sur_train_rows` at seed k. N = 100,000 DES draws then 100,000
+  CMB draws from `default_rng(8000 + k)`; the DS rows permute the DES Σmν column with
+  `default_rng(9000 + k).permutation(N)` before the difference; D5 drops Σmν; the rows are multiplied by the scale.
+- **Edge (E)**, the primary edge surrogate: the same mixtures truncated by rejection. The DES side keeps only draws
+  with 0.06 ≤ m ≤ 0.6 eV; the CMB side keeps only draws with m ≥ 0.06 eV, and has no upper cut, since the CMB chain's
+  Σmν mass near 0.6 eV is negligible and the chain shows no upper pile-up. The sampler, for one side, from the
+  generator G = `default_rng(8000 + k)`:
+  1. draw a block of N rows with `sur_sample(m, N, G)`;
+  2. keep the rows that satisfy the side's condition, in draw order;
+  3. repeat with further blocks from the same G until at least N rows are kept;
+  4. take the first N.
+  All DES blocks are drawn first, then all CMB blocks from the same G, which keeps the plain surrogate's draw order.
+  DS permutes the accepted DES Σmν column with `default_rng(9000 + k).permutation(N)` before the difference. D5 drops
+  Σmν. Rows are multiplied by the scale, as for P. A truncated mixture is still a closed-form density, but its
+  difference is not, so this pre-check has no exact n_σ.
+- **Edge, DES only (E_D)**, reported and not used by the label: as E, but with only the DES side truncated.
+- Seeds k = 25–29 for every surrogate. That is five seeds, the same number as the data's kNN record, so the seed
+  scatter is estimated alike on both sides. The plain surrogate at seeds 25–29 is therefore exactly R6-SHUF-KA2's
+  training rows at those seeds.
+- kNN: the study's `knn_nsigma_multi` (section 2.8; `flowshift.py`) on the D6, DS and D5 rows of each surrogate and
+  seed, with k = 20 and 100. It is invariant under the scale multiplication (whitening).
+
+*What is compared.* The primary comparison is at k = 100; k = 20 is reported only, because at N = 100,000 the k = 20
+values scatter by up to 0.2σ between seeds on the data (D6 1.07–1.43).
+- For each variant v ∈ {D6, DS, D5}, the data's reference is m_v, the mean over the data's five seeds.
+- For surrogate X ∈ {P, E}: X̄_v and s_X,v are the mean and sample standard deviation (ddof = 1) over its five seeds.
+- The distances are d_X,v = |X̄_v − m_v|. The movement is M_v = d_P,v − d_E,v, positive when the edge brings the
+  surrogate closer to the data.
+- The seed scatter of M_v is σ_v = √(s_P,v²/5 + s_E,v²/5), the standard error of the difference of the two
+  five-seed means.
+- The data's own seed scatter enters d_P and d_E alike, so it cancels from M_v as long as both surrogates lie on the
+  same side of m_v. It does not cancel if E crosses m_v, so s_data,v is reported next to M_v.
+
+*Label R6-SHUF-KA3-KNN (rules in order; the first that applies decides).*
+1. Any of the following gives "not evaluable": `surrogate_t063.json`'s hash differs from section 2.10's; the plain
+   surrogate's rows at seed 25 are not bit-identical to `sur_train_rows` at seed 25 (all three variants);
+   `results/r6_shuf.json`'s `knn` record is missing, has k other than [20, 100], or seeds other than 0–4; any kNN value
+   is non-finite; or a side's acceptance fraction of E is outside [0.90, 1.00] (expected about 0.958 DES and 0.992
+   CMB; outside that range the truncation is not the one described above).
+2. Per variant: "toward" if M_v > 2σ_v; "away" if M_v < −2σ_v; otherwise "none".
+3. Label: all three "toward" gives **"the edge moves kNN n_σ toward the data"**; all three "none" gives **"no
+   movement"**; anything else gives **"mixed (D6: .., DS: .., D5: ..)"**. Numbers in the reported text are rounded to
+   three decimals; the decisions use unrounded values.
+
+Why these choices:
+- **The factor 2** is the one used throughout R6-SHUF–R6-SHUF-KA2 (about 95% for a normal difference).
+- **Five seeds** match the data's record and keep the run short. σ_v is then about 0.01–0.03 by the referee's two
+  seeds and the data's scatter. A movement of ≳ 0.05 per variant, a quarter of the about 0.2σ gap, can be seen.
+- **"Toward" is required in all three variants** because the gap is in all three. An edge that fixes only n_S, say,
+  would not make the surrogate's difference like the data's, so it is "mixed".
+- **The CMB side is cut at 0.06 only**, because the data's CMB chain stops there. E_D isolates the DES edge, which the
+  referee named as the likely mechanism.
+- **The kNN estimator is uncalibrated** (section 2.8). That is acceptable here, because the same estimator is applied
+  to the data and to both surrogates; the label is about relative movement, not about any n_σ's true value.
+
+*Reading for T-068's flow part (stated now).*
+- **"The edge moves kNN n_σ toward the data":** the edge is part of what separates the surrogate from the data, so a
+  flow known-answer test on E (ten seeds, R6-SHUF-KA2's method) is worth running, and its pre-registration will follow
+  this one.
+- **"No movement":** within this estimator's resolution, the Σmν edge is not what shortens the surrogate's difference.
+  A flow test on E would mostly repeat R6-SHUF-KA2, and the gap needs another explanation: the rows' discreteness
+  (R6-SHUF-KA2 referee point 4), or the smoothing of other features.
+- **"Mixed":** the flow test on E is worth running only for the variants that moved toward the data. The next
+  pre-registration will say which.
+The reading changes no earlier label and is not a statement about the flows' bias on the data.
+
+*Reported, descriptive.*
+- For every surrogate (P, E, E_D), seed and variant: the kNN value at k = 20 and k = 100.
+- For E and E_D: the acceptance fraction per side and seed.
+- For every surrogate and variant: X̄_v and s_X,v, d_X,v, M_v with σ_v, the per-variant outcome, and the same
+  quantities for E_D against P.
+- The data's m_v and s_data,v.
+- The plain surrogate's values at seeds 25 and 26 next to the referee's.
+
+*Expected outcome (stated now).* The truncation removes little mass (about 4% DES, 1% CMB), but it removes it where
+(S) places DES's Σmν next to the origin. Our guess is a small movement in DS (n_S), mostly within 2σ_v elsewhere, and so
+"mixed" or "no movement", about equally likely. "Toward" in all three would be a surprise.
+
+*Runtime and code.*
+- **Runtime:** kNN only, in the project venv, with no TensorFlow and no training. Three surrogates × five seeds × three
+  variants make 45 kNN evaluations on 100,000 rows. Estimated at about 10–40 min, from a k = 101 tree query on 100,000
+  six-dimensional rows; not timed yet. It runs when no other study is running. No data is downloaded, and the chains
+  are not read (the surrogate file replaces them).
+- **PARAMS:** `"r6_ka3_knn": False` (true only for the formal run; R1–R5 run as usual; R6–R6-SHUF-KA2 are read, not
+  rerun). The other registered values are `"r6_ka3_knn_seeds": [25, 26, 27, 28, 29]`, `"r6_ka3_knn_k": [20, 100]`,
+  `"r6_ka3_knn_des_range": [0.06, 0.6]`, `"r6_ka3_knn_cmb_min": 0.06` and `"r6_ka3_knn_seed_offsets": [8000, 9000]`.
+- **Output:** `results/r6_ka3_knn.json`, and a key `r6_ka3_knn` in the run summary. Nothing else changes.
+- **Checks before the formal run (offline tests):**
+  - the rejection sampler keeps exactly N rows, all inside the cuts, in draw order;
+  - with infinite cuts it reproduces `sur_rows` bit for bit;
+  - the plain rows equal `sur_train_rows`;
+  - every label branch and rule 1 work on synthetic inputs.
+- None of this code exists yet.
+
+*What section 5 will report.* The label, with the per-variant outcomes, M_v and σ_v; the table described under
+"Reported, descriptive"; the reading for T-068's flow part; and a sentence that the kNN estimator is uncalibrated and
+that this pre-check changes no earlier label.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |

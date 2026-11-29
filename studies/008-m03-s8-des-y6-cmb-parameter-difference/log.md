@@ -3,6 +3,10 @@
 按时间倒序追加：做了什么、发现什么、走过哪些死路（dead ends）、下一步。
 术语第一次出现时，在括号中注明英文原文。
 
+## 2026-11-29（R6-SHUF-KA3-KNN 预注册，T-068 kNN 部分）
+
+- 按用户 2026-11-29 的指定，T-068 本次只做 kNN 预检查（pre-check），流的部分留待以后。在抽取保留边界的替代分布的任何一行、计算其任何 kNN 值之前，写成 README 第 2.11 节 R6-SHUF-KA3-KNN（中英文）。替代分布：`surrogate_t063.json` 的混合原样使用，DES 一侧以拒绝抽样截断到 Σmν ∈ [0.06, 0.6] eV，CMB 一侧截断到 Σmν ≥ 0.06 eV（E，主要）；只截断 DES 的 E_D 只报告。种子 25–29（五个，与数据 kNN 记录的种子数相同），普通替代分布在这些种子上恰为 R6-SHUF-KA2 的训练行。用本研究的 kNN 估计量（k = 20 与 100，主要比较在 k = 100）对 D6、DS、D5 计算；逐变体比较普通与保留边界替代分布到数据 kNN 平均值的距离之差 M_v 与其种子离散 σ_v（两个五种子平均之差的标准误差）：M_v > 2σ_v 为 toward，< −2σ_v 为 away，否则 none；三个都 toward 为"the edge moves kNN n_σ toward the data"，都 none 为"no movement"，其余为"mixed"。已看到的内容：数据的 kNN 值（`results/r6_shuf.json`）与 R6-SHUF-KA2 审稿人在种子 25、26 上的普通替代分布 kNN 值（审稿人在运行之外计算）。只用 kNN（不需要 TensorFlow），预计约 10–40 分钟；开关 `r6_ka3_knn`（默认 false），输出 `results/r6_ka3_knn.json`。
+
 ## 2026-11-24（R6-SHUF-KA2 结果、审稿与收尾，T-063）
 
 - Codex 一轮：没有严重问题，收尾通过双闸；小问题已改（DONE 中"偏差超过约 +0.03"写明是流在数据上高估 φ 的偏差）。
