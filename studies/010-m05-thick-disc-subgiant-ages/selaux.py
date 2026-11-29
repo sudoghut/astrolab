@@ -214,7 +214,8 @@ class StopRun(RuntimeError):
     """Raised when the runtime projection exceeds the stop limit (SEL-8)."""
 
 
-NO_KEY_PARAMS = ("parts", "sel_stop_h", "selfit_stop_h", "err_stop_h", "errcal_stop_h", "errmm_stop_h")   # change no mock: not in the checkpoint key
+NO_KEY_PARAMS = ("parts", "sel_stop_h", "selfit_stop_h", "err_stop_h", "errcal_stop_h", "errmm_stop_h",
+                 "floor2_stop_h")   # change no mock: not in the checkpoint key
 _PARAMS_RE = re.compile(r"^PARAMS = \{\n.*?^\}\n", re.S | re.M)
 
 
@@ -804,3 +805,107 @@ def floor_reading(errcal_verdict, verdicts):
     if v1 == "reproduced":
         return f"rests on the floor between {ffmt(s1)} and {ffmt(s2)} Gyr"
     return "floor-sensitive, non-monotone"
+
+
+# ---------------------------------------------------------------------------------------------
+# R1-FLOOR2 (README 2.11, T-067 step 2): labels, p and power (pure)
+# ---------------------------------------------------------------------------------------------
+FLOOR2_N_SUPPORTED = (50, 30)
+FLOOR2_A_REPRO = "the gap-free sharp-edge null reproduces the data's dip"
+FLOOR2_A_NOT = "the gap-free sharp-edge null does not reproduce the data's dip"
+FLOOR2_B_NARROW = "the data prefer a narrow component beyond floor collapse"
+FLOOR2_B_POWER = "undetermined (power)"
+FLOOR2_B_COLLAPSE = "consistent with floor collapse"
+FLOOR2_NE_DATA = "not evaluable (data fits)"
+FLOOR2_NE_GEN = "not evaluable (generator)"
+FLOOR2_NE_FITS = "not evaluable (fits)"
+FLOOR2_NE_NONFINITE = "not evaluable (non-finite)"
+
+
+def floor2_m(n):
+    """README 2.11 label A: the count needed out of n mocks (3 of 50, 2 of 30); None for other n."""
+    return {50: 3, 30: 2}.get(int(n))
+
+
+def floor2_q_s(ds_valley, rank=3):
+    """The rank-th smallest d among mocks with a valley (2.1); None if fewer than rank have a valley."""
+    x = sorted(float(d) for d in ds_valley)
+    return x[rank - 1] if len(x) >= rank else None
+
+
+def floor2_label_a(n, gen_fail, nonfinite, count):
+    """README 2.11 label A of one (g, variant, bin) from its e = r*tau set: unsupported n -> None (takes
+    precedence); then generator failure, non-finite results; then the count rule (at least m mocks with a
+    valley and d <= the data's d)."""
+    m = floor2_m(n)
+    if m is None:
+        return None
+    if gen_fail:
+        return FLOOR2_NE_GEN
+    if nonfinite:
+        return FLOOR2_NE_NONFINITE
+    return FLOOR2_A_REPRO if count >= m else FLOOR2_A_NOT
+
+
+def floor2_reading_a(matched, labels_by_g):
+    """README 2.11 reading A for the deciding bin of one variant. matched: the null's match flag; labels_by_g:
+    [(g, label A or None)] in g order. Returns None (no reading) or the reading."""
+    if not matched:
+        return None
+    ev = [(g, lab) for g, lab in labels_by_g if lab in (FLOOR2_A_REPRO, FLOOR2_A_NOT)]
+    if not ev:
+        return None
+    note = "" if len(ev) == len(labels_by_g) else " (read with g = " + ", ".join(ffmt(g) for g, _ in ev) + " only)"
+    rep = [g for g, lab in ev if lab == FLOOR2_A_REPRO]
+    if rep:
+        return ("the deciding dip is what over-deconvolving this gap-free sharp-edge latent gives at g = "
+                + ", ".join(ffmt(g) for g in rep) + "; the variant's 'reproduced at 2.81' is not evidence for a gap" + note)
+    return ("this gap-free sharp-edge latent does not produce the dip (no dip between the flanking peaks is needed "
+            "to explain it)" + note)
+
+
+def floor2_p(t_data, t_wide):
+    """One-sided p = (1 + #{wide-truth T >= t_data}) / (n_w + 1)."""
+    t = [float(x) for x in t_wide]
+    return (1 + sum(1 for x in t if x >= float(t_data))) / (len(t) + 1)
+
+
+def floor2_power(t_narrow, t_wide, alpha=0.05):
+    """Fraction of narrow-truth mocks whose own p (against the wide-truth null) is below alpha."""
+    tn = [float(x) for x in t_narrow]
+    if not tn:
+        return None
+    return sum(1 for x in tn if floor2_p(x, t_wide) < alpha) / len(tn)
+
+
+def floor2_label_b(n, data_fail, gen_fail, n_fail_max, max_fail, p, power, alpha=0.05, power_needed=0.80):
+    """README 2.11 label B, in order: unsupported n -> None; data fits; generator; fits (more than max_fail
+    failed mocks in a set); p < alpha; power < power_needed; otherwise consistent with floor collapse."""
+    if floor2_m(n) is None:
+        return None
+    if data_fail:
+        return FLOOR2_NE_DATA
+    if gen_fail:
+        return FLOOR2_NE_GEN
+    if n_fail_max > max_fail:
+        return FLOOR2_NE_FITS
+    if p < alpha:
+        return FLOOR2_B_NARROW
+    if power is None or power < power_needed:
+        return FLOOR2_B_POWER
+    return FLOOR2_B_COLLAPSE
+
+
+def floor2_reading_b(label, pinned):
+    """README 2.11 reading B (deciding bin of term N and Full)."""
+    if label not in (FLOOR2_B_NARROW, FLOOR2_B_COLLAPSE, FLOOR2_B_POWER):
+        return None
+    r = {FLOOR2_B_NARROW: "the dip is not explained by floor collapse alone; R1-FLOOR's 'rests on the width floor' "
+                          "describes the K = 4 rule rather than the data",
+         FLOOR2_B_COLLAPSE: "a wide old component explains the data as well as a narrow one, so the 2.81 'reproduced' "
+                            "rests on the old-side floor",
+         FLOOR2_B_POWER: "the test cannot tell the two truths apart at this sample size"}[label]
+    if pinned:
+        r += ("; the data's stage-2 fit is pinned (part of the old population sits at the split as a narrow young "
+              "component), so T5_old understates the cost of widening it")
+    return r

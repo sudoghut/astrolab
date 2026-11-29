@@ -29,6 +29,10 @@ R1-ERRMM  checks of R1-ERRCAL at f = 2.81: null mocks drawn with true errors g x
 R1-FLOOR  refit of R1-ERRCAL's nine data fits at f = 2.81 with the components' width floor raised to 0.2 and
     0.3 Gyr (README 2.10, T-067 step 1; PARAMS["parts"] = ["floor"], results r1_floor.json, records
     provenance_floor/run_info_floor).
+R1-FLOOR2 part A, a gap-free sharp-edge null (the valley region of the floor-0.3 refit filled, a cliff at the old
+    ridge) drawn at g = 1.0, 1.5 and fitted at 2.81; part B, a parametric-bootstrap likelihood-ratio test of the
+    width floor with three nested fit stages (README 2.11, T-067 step 2; PARAMS["parts"] = ["floor2"], results
+    r1_floor2.json, records provenance_floor2/run_info_floor2).
 """
 from __future__ import annotations
 
@@ -85,8 +89,8 @@ PARAMS = {
     # (README 2.5 R-SEL re-test, T-031; r1_sel/r34_sel/sel.json) or "selfit" alone (README 2.6
     # R1-SEL-FIT, T-049; r1_selfit.json) alone, or "err" alone (README 2.7 R1-ERR, T-054; r1_err.json),
     # or "errcal" alone (README 2.8 R1-ERRCAL, T-059; r1_errcal.json), or "errmm" alone (README 2.9 R1-ERRMM,
-    # T-064; r1_errmm.json), or "floor" alone (README 2.10 R1-FLOOR, T-067; r1_floor.json); no part overwrites
-    # another part's files
+    # T-064; r1_errmm.json), or "floor" alone (README 2.10 R1-FLOOR, T-067; r1_floor.json), or "floor2" alone
+    # (README 2.11 R1-FLOOR2, T-067 step 2; r1_floor2.json); no part overwrites another part's files
     "parts": ["err"],
     # R-SEL (README 2.5): pass tables (SEL-0), power floor and edge loop (SEL-3), mocks and stop (SEL-8)
     "sel_slices": [[-1.2, -0.6], [-0.6, 0.0], [0.0, 0.5]], "sel_pass_width": 1.0,
@@ -110,6 +114,12 @@ PARAMS = {
     # R1-FLOOR (README 2.10, T-067 step 1): raised width floors (Gyr), metal-poor bins, fit scale; results
     # r1_floor.json
     "floor_sigma": [0.2, 0.3], "floor_bins": [0, 1, 2], "floor_f": 2.81,
+    # R1-FLOOR2 (README 2.11, T-067 step 2): part A (gap-free sharp-edge null) and part B (likelihood-ratio
+    # test of the width floor); results r1_floor2.json
+    "floor2_f": 2.81, "floor2_g": [1.0, 1.5], "floor2_bins_a": [0, 1, 2], "floor2_bins_b": [1, 2],
+    "floor2_n_mock_a": 50, "floor2_n_mock_b": 50, "floor2_n_mock_reduced": 30, "floor2_budget_h": 10.0,
+    "floor2_floor_wide": 0.3, "floor2_match_max": 10.0, "floor2_seed_tags": [67, 167, 68, 168, 69, 169],
+    "floor2_alpha": 0.05, "floor2_max_fail": 5, "floor2_stop_h": 16.0,
 }
 
 
@@ -443,9 +453,9 @@ def fit_mixB(C, model, seq=None, th=None, rng=None):
 def main(ctx):
     P = dict(PARAMS)
     parts = list(P["parts"])
-    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor") for x in parts):
+    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2") for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
-                         f"'errmm', 'floor'], got {parts}")
+                         f"'errmm', 'floor', 'floor2'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['selfit'] runs alone (it reads r1_sel.json and keeps its own records)")
     if "err" in parts and len(parts) > 1:
@@ -460,6 +470,9 @@ def main(ctx):
     if "floor" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['floor'] runs alone (it reads r1_selfit.json, r1_err.json, r1_errcal.json "
                          "and r1_errmm.json and keeps its own records)")
+    if "floor2" in parts and len(parts) > 1:
+        raise ValueError("PARAMS['parts'] = ['floor2'] runs alone (it reads r1_errcal.json and r1_floor.json and keeps "
+                         "its own records)")
     out = {}
     if "orig" in parts:
         out = main_orig(ctx, P)
@@ -476,6 +489,8 @@ def main(ctx):
         out = main_errmm(ctx, P)
     if "floor" in parts:
         out = main_floor(ctx, P)
+    if "floor2" in parts:
+        out = main_floor2(ctx, P)
     return out
 
 
@@ -2857,6 +2872,564 @@ def main_floor(ctx, P, recorded=None, refit=None):
     ctx.save("r1_floor", out)
     ctx.log(f"R1-FLOOR: " + "; ".join(f"{v}: {out['labels'][v]} -> {out['readings'][v]}" for v in selaux.R1_VARIANTS))
     return {"R1-FLOOR": out["label"], "labels": out["labels"], "readings": out["readings"], "status": out["status"]}
+
+
+# =============================================================================================
+# R1-FLOOR2 (README 2.11, T-067 step 2)
+# =============================================================================================
+FLOOR2_READ = ("r1_selfit", "r1_err", "r1_errcal", "r1_errmm", "r1_floor")
+FLOOR2_NEG_TOL = 1e-6
+FLOOR2_NLL_TOL = 1e-6
+
+
+def floor2_theta_from_components(comps):
+    """Inverse of m0.mix_unpack for recorded components (mu, sigma, weight; first component the reference)."""
+    mu = [float(c["mu"]) for c in comps]
+    ls = [float(np.log(c["sigma"])) for c in comps]
+    w = np.array([float(c["weight"]) for c in comps])
+    return np.array(mu + ls + list(np.log(w[1:] / w[0])), float)
+
+
+def floor2_sharp_latent(grid, theta, K, t_v):
+    """README 2.11 part A: the gap-free sharp-edge latent from a mixture (the floor-0.3 refit). t_l, t_r: the
+    raw cell maxima (p[j-1] <= p[j] > p[j+1]) nearest below and above t_v; p^s = p below t_l, the running
+    maximum on [t_l, t_r], 0 above t_r (the cliff), normalised. Returns (p^s, info)."""
+    p = np.asarray(m0.mix_cells(grid, np.asarray(theta, float), K), float)
+    mid = grid.mid
+    mx = [j for j in range(1, len(p) - 1) if p[j - 1] <= p[j] > p[j + 1]]
+    below = [j for j in mx if mid[j] < t_v]
+    above = [j for j in mx if mid[j] > t_v]
+    if not below or not above:
+        raise RuntimeError(f"no flanking peaks around t_v = {t_v}")
+    jl, jr = max(below), min(above)
+    ps = p.copy()
+    ps[jl:jr + 1] = np.maximum.accumulate(p[jl:jr + 1])
+    fill = float(ps[jl:jr + 1].sum() - p[jl:jr + 1].sum())
+    cliff = float(p[jr + 1:].sum())
+    ps[jr + 1:] = 0.0
+    ps = ps / ps.sum()
+    return ps, {"t_v": float(t_v), "t_l": float(mid[jl]), "t_r": float(mid[jr]), "fill_mass": fill,
+                "cliff_mass": cliff, "j_l": int(jl), "j_r": int(jr)}
+
+
+def floor2_latent_ok(ps, info, tol=1e-12):
+    """Check (a): non-decreasing on [t_l, t_r], zero beyond t_r, normalised."""
+    jl, jr = info["j_l"], info["j_r"]
+    seg = ps[jl:jr + 1]
+    return bool(np.all(np.diff(seg) >= -tol) and np.all(ps[jr + 1:] == 0.0) and abs(ps.sum() - 1.0) <= tol)
+
+
+def floor2_cell_sampler(grid, ps, rng):
+    """Latent ages from cell masses: a cell with probability p^s_j, then uniform within the cell."""
+    def draw(k):
+        idx = rng.choice(len(ps), size=k, p=ps)
+        return grid.lo[idx] + rng.random(k) * (grid.hi[idx] - grid.lo[idx])
+    return draw
+
+
+def floor2_mixture_sampler(theta, K, rng, tmax):
+    mu, s, w = m0.mix_unpack(np.asarray(theta, float), K)
+    return lambda k: mocks.latent_mixture(mu, s, w, k, rng, tmax)
+
+
+def floor2_catalogue(C, n, variant, sampler, mech, rng, pools, f):
+    """R1-ERR's generator (as selfit_catalogue) with the latent from sampler; true errors f x e."""
+    P = C.P
+    edges, rpools = pools
+
+    def draw(k):
+        tau = sampler(k)
+        sl = np.zeros(k, np.int64)
+        return {"tau": tau, "r": mocks.draw_r_keyed(tau, sl, edges, rpools, rng), "sl": sl}
+    return mocks.catalogue_sel(draw, n, mech, rng, s15=variant != "Full", cut=P["cut"], tmax=P["tmax"], f=f)
+
+
+def floor2_model(C, cat, par, variant, f):
+    P = C.P
+    coef = None
+    if variant == "S15E":
+        coef = m0.pass_coefs(_pass_table(P, par["A"], par["e"] / par["A"], None, 1))
+    return onedim(C, cat["A"], cat["e"], variant != "Full", f=f, sel=R1_SEL_MODE[variant], ptab=coef)
+
+
+def floor2_split_bounds(th0, K, t_v, wide):
+    """README 2.11 stage 2: per-component bounds from the start's own means. old (mean > t_v): mu in [t_v, 25],
+    log sigma >= ln wide; young: mu in [-5, t_v], log sigma >= ln 0.1."""
+    old = np.asarray(th0, float)[:K] > t_v
+    mub = [(float(t_v), 25.0) if o else (-5.0, float(t_v)) for o in old]
+    sb = [(float(np.log(wide)) if o else float(np.log(0.1)), float(np.log(10.0))) for o in old]
+    return mub + sb + [(-12.0, 12.0)] * (K - 1)
+
+
+def floor2_embed5(th4, mu5):
+    """The best K = 4 solution with a fifth component (mu5, sigma 1 Gyr, logit -12)."""
+    th4 = np.asarray(th4, float)
+    return np.concatenate([th4[:4], [mu5], th4[4:8], [0.0], th4[8:11], [-12.0]])
+
+
+def floor2_stages(C, model, ostarts, t_v, rngs, nstart, wide):
+    """README 2.11 part B: the three nested stages (1: floor `wide` on all components; 2: `wide` on the old side
+    only, split by the start means against t_v and built into the bounds; 3: floor 0.1), K = 1-5 each. Starts per
+    stage and K: the recorded fit (o) start plus perturbations, the previous stage's best (warm start), the
+    data-independent starts, and for K = 5 the stage's best K = 4 embedded. The NLL of a K is the minimum over all
+    starts. rngs: stage -> (rng_o, rng_i). Returns stage -> {K: (theta, nll)}. RuntimeError on failure, also when
+    stage 2 has no old-assigned start for K = 4 or 5."""
+    P = C.P
+    A, w = model.cells.A, model.cells.w
+    order = np.argsort(A)
+    cw = np.cumsum(w[order]) / w.sum()
+    mu5 = float(A[order][np.searchsorted(cw, 0.5)])
+    out, prev = {}, None
+    try:
+        for m in (1, 2, 3):
+            rng_o, rng_i = rngs[m]
+            model.sigma_floor = float(wide) if m == 1 else 0.1
+            fits = {}
+            for K in range(1, 6):
+                starts = []
+                th = ostarts[m].get(K)
+                if th is not None:
+                    starts += [np.asarray(x, float) for x in m0.perturb(np.asarray(th, float), P["mock_extra_starts"], rng_o)]
+                if prev is not None:
+                    starts.append(np.asarray(prev[K][0], float))
+                starts += m0.mixture_starts(A, w, K, nstart, rng_i)
+                if K == 5:
+                    starts.append(floor2_embed5(fits[4][0], mu5))
+                bf = None
+                if m == 2:
+                    if K >= 4 and not any(np.any(np.asarray(x, float)[:K] > t_v) for x in starts):
+                        raise RuntimeError(f"stage 2: no old-assigned start for K = {K}")
+                    bf = (lambda th0, K=K: floor2_split_bounds(th0, K, t_v, wide))
+                r = model.fit_mixture_min(K, starts, bf)
+                fits[K] = (np.asarray(r.x, float), float(r.fun))
+            out[m] = fits
+            prev = fits
+    finally:
+        model.sigma_floor = 0.1
+    return out
+
+
+def floor2_stats(fits):
+    """T5_old, T5_all (min over K in {4, 5} per stage) and T4_all."""
+    nstar = {m: min(fits[m][4][1], fits[m][5][1]) for m in (1, 2, 3)}
+    return {"T5_old": nstar[2] - nstar[3], "T5_all": nstar[1] - nstar[3], "T4_all": fits[1][4][1] - fits[3][4][1]}
+
+
+def floor2_best45(fits_m, n):
+    """The better by BIC of K = 4 and K = 5 of one stage: (K, theta)."""
+    b4 = m0.bic(fits_m[4][1], 3 * 4 - 1, n)
+    b5 = m0.bic(fits_m[5][1], 3 * 5 - 1, n)
+    return (4, fits_m[4][0]) if b4 <= b5 else (5, fits_m[5][0])
+
+
+def floor2_shape(C, fits_m, n):
+    """d of one stage: K = 1-4 by BIC, the K = 5 rule for mode matching (as 2.1)."""
+    P = C.P
+    sub = {K: fits_m[K] for K in range(1, P["kmax"] + 1)}
+    kb, _ = choose_k(sub, n)
+    p = m0.mix_cells(C.grid, sub[kb][0], kb)
+    keep = None
+    if kb == P["kmax"]:
+        p5 = m0.mix_cells(C.grid, fits_m[P["kmax"] + 1][0], P["kmax"] + 1)
+        pk5 = [C.grid.mid[i] for i in m0.peaks(p5 / C.grid.step, P["prom"])]
+        keep = lambda t: any(abs(t - u) <= P["mode_match"] for u in pk5)
+    v = m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"],
+                  keep_peaks=keep)
+    return {"k": int(kb), "d": float(v["d"]), "valley": bool(v["valley"]),
+            "valley_t": float(v["t"]) if v["t"] is not None else None, **mixture_bounds(sub[kb][0], kb)}
+
+
+def floor2_pinned(fits2, t_v, wide, tol=1e-6):
+    """README 2.11: the stage-2 best fit (minimum NLL over K = 4, 5) has a young component within tol of
+    mu = t_v with sigma < wide."""
+    K = 4 if fits2[4][1] <= fits2[5][1] else 5
+    mu, s, _ = m0.mix_unpack(np.asarray(fits2[K][0], float), K)
+    return bool(np.any((np.abs(mu - t_v) <= tol) & (s < wide)))
+
+
+def floor2_summary(C, fits, n, t_v, wide):
+    """What one part-B fit (data or mock) records."""
+    st = floor2_stats(fits)
+    sh = {m: floor2_shape(C, fits[m], n) for m in (1, 2, 3)}
+    collapse = bool(sh[3]["n_sig_lo"] >= 1 and sh[3]["valley"] and sh[3]["d"] < C.P["d_cap"])
+    return {**st, "k": {str(m): sh[m]["k"] for m in sh}, "d": {str(m): sh[m]["d"] for m in sh},
+            "valley": {str(m): sh[m]["valley"] for m in sh}, "pinned": floor2_pinned(fits[2], t_v, wide),
+            "collapse": collapse, "stage_fail": False}
+
+
+def floor2_part_a_summary(rows, data_d, data_vt, n):
+    """Per-set report of part A (and the control)."""
+    ok = [r for r in rows if not r.get("gen_fail")]
+    nn = float(len(ok)) or float("nan")
+    vd = [r["d"] for r in ok if r["valley"]]
+    count = sum(1 for r in ok if r["valley"] and r["d"] <= data_d)
+    return {"n_run": len(rows), "gen_fail": sum(1 for r in rows if r.get("gen_fail")),
+            "nonfinite": any(selaux.nonfinite({f: r.get(f) for f in ("d", "k", "pass_rate")}) for r in ok),
+            "frac_floor": sum(1 for r in ok if r.get("n_sig_lo", 0) >= 1) / nn,
+            "frac_valley_d_lt_cap": sum(1 for r in ok if r["valley"] and r["d"] < 0.25) / nn,
+            "n_valley_d_le_data": count, "frac_valley_d_le_data": count / nn,
+            "n_valley_age_near_data": sum(1 for r in ok if r["valley"] and r.get("valley_t") is not None
+                                          and abs(r["valley_t"] - data_vt) <= 0.5),
+            "q_s": selaux.floor2_q_s(vd), "data_d": data_d, "data_valley_t": data_vt,
+            "d": [r["d"] for r in rows], "valley": [r["valley"] for r in rows],
+            "mean_s_per_mock": None}
+
+
+def floor2_evaluate(P, sets, results, times, latents, data_b, n_a, n_b, data_d, data_vt):
+    """README 2.11 labels and readings (pure). sets: the run's sets; results: k -> list of mock results;
+    latents: (v, b) -> part A latent info (with 'matched'); data_b: (v, b) -> data part-B summary or
+    {'stage_fail': True}; data_d / data_vt: (v, b) -> R1-ERRCAL's d and valley age at 2.81."""
+    alpha, pneed, maxf = float(P["floor2_alpha"]), float(P["power_needed"]), int(P["floor2_max_fail"])
+    gs = [float(g) for g in P["floor2_g"]]
+    out_a, ctrl, out_b = [], [], {}
+    for s in sets:
+        rows = results.get(s["k"], [])
+        if s["part"] in ("A", "control"):
+            row = {**{k: s[k] for k in ("k", "part", "g", "variant", "bin", "mech")},
+                   **floor2_part_a_summary(rows, data_d[(s["variant"], s["bin"])], data_vt[(s["variant"], s["bin"])], n_a)}
+            tt = times.get(s["k"], [])
+            row["mean_s_per_mock"] = float(np.mean(tt)) if tt else None
+            (out_a if s["part"] == "A" else ctrl).append(row)
+    labels_a = {}
+    for row in out_a:
+        if row["mech"] != "rtau":
+            continue
+        lab = selaux.floor2_label_a(n_a, row["gen_fail"] > 0, row["nonfinite"], row["n_valley_d_le_data"])
+        labels_a[(row["g"], row["variant"], row["bin"])] = lab
+        row["label"] = lab
+    readings_a = {}
+    for v in selaux.R1_VARIANTS:
+        for b in sorted({s["bin"] for s in sets if s["part"] == "A"}):
+            lat = latents.get((v, b), {})
+            if v != "S15E" and b == 1:
+                readings_a[f"{v}_{b}"] = selaux.floor2_reading_a(bool(lat.get("matched")),
+                                                                  [(g, labels_a.get((g, v, b))) for g in gs])
+    for v in selaux.R1_VARIANTS:
+        for b in sorted({s["bin"] for s in sets if s["part"] == "B"} | {b for (vv, b) in data_b if vv == v}):
+            dat = data_b.get((v, b))
+            sb = {t: next((s for s in sets if s["part"] == "B" and s["truth"] == t and s["variant"] == v
+                           and s["bin"] == b), None) for t in ("wide", "narrow")}
+            rec = {"data": dat}
+            ok = {t: [r for r in results.get(sb[t]["k"], []) if not r.get("gen_fail") and not r.get("stage_fail")]
+                  if sb[t] else [] for t in sb}
+            gen = any(r.get("gen_fail") for t in sb if sb[t] for r in results.get(sb[t]["k"], []))
+            nfail = max([sum(1 for r in results.get(sb[t]["k"], []) if r.get("stage_fail")) for t in sb if sb[t]] or [0])
+            data_fail = dat is None or dat.get("stage_fail") or any(
+                dat.get(x, 0.0) < -FLOOR2_NEG_TOL for x in ("T5_old", "T5_all", "T4_all"))
+            for stat in ("T5_old", "T5_all", "T4_all"):
+                tw = [r[stat] for r in ok["wide"]]
+                tn = [r[stat] for r in ok["narrow"]]
+                p = selaux.floor2_p(dat[stat], tw) if (not data_fail and tw) else None
+                pw = selaux.floor2_power(tn, tw, alpha) if tw else None
+                rec[stat] = {"p": p, "power": pw, "wide": tw, "narrow": tn,
+                             "wide_q": [float(np.percentile(tw, q)) for q in (5, 50, 95)] if tw else None,
+                             "n_negative": sum(1 for x in tw + tn if x < -FLOOR2_NEG_TOL)}
+            pm = rec["T5_old"]["p"]
+            lab = selaux.floor2_label_b(n_b, bool(data_fail), gen, nfail, maxf,
+                                        pm if pm is not None else 1.0, rec["T5_old"]["power"], alpha, pneed)
+            rec.update({"label": lab, "n_wide_ok": len(ok["wide"]), "n_narrow_ok": len(ok["narrow"]), "n_fail_max": nfail,
+                        "collapse_rate": {t: (sum(1 for r in ok[t] if r["collapse"]) / len(ok[t]) if ok[t] else None)
+                                          for t in ok},
+                        "pinned_rate": {t: (sum(1 for r in ok[t] if r["pinned"]) / len(ok[t]) if ok[t] else None)
+                                        for t in ok},
+                        "reading": (selaux.floor2_reading_b(lab, bool(dat and dat.get("pinned")))
+                                    if (v != "S15E" and b == 1) else None)})
+            out_b[f"{v}_{b}"] = rec
+    return {"part_a": out_a, "control": ctrl, "labels_a": {f"{selaux.ffmt(g)}|{v}|{b}": lab
+                                                           for (g, v, b), lab in labels_a.items()},
+            "readings_a": readings_a, "part_b": out_b}
+
+
+def floor2_sets(P, bins_a, bins_b, data_ok):
+    """README 2.11 set numbering: part A (g > variant > bin > mechanism), the control (variant > bin), part B
+    (truth > variant > bin); k is global (checkpoints), kb the part-B index of the streams."""
+    sets, k = [], 0
+    for g in P["floor2_g"]:
+        for v in selaux.R1_VARIANTS:
+            for b in bins_a:
+                for mech in P["mechs"]:
+                    sets.append({"k": k, "part": "A", "g": float(g), "variant": v, "bin": b, "mech": mech,
+                                 "group": f"A@{v}"})
+                    k += 1
+    for v in selaux.R1_VARIANTS:
+        for b in bins_a:
+            sets.append({"k": k, "part": "control", "g": float(P["floor2_f"]), "variant": v, "bin": b, "mech": "rtau",
+                         "group": f"A@{v}"})
+            k += 1
+    kb = 0
+    for t in ("wide", "narrow"):
+        for v in selaux.R1_VARIANTS:
+            for b in bins_b:
+                if data_ok.get((v, b), False):
+                    sets.append({"k": k, "kb": kb, "part": "B", "truth": t, "variant": v, "bin": b, "mech": "rtau",
+                                 "g": float(P["floor2_f"]), "group": f"B@{v}"})
+                k += 1
+                kb += 1
+    return sets
+
+
+def floor2_cut(s, res):
+    """Generator failure: part A stops further mocks of that (g, variant, bin) in both mechanisms; part B that set."""
+    if res.get("gen_fail"):
+        if s["part"] in ("A", "control"):
+            g0, v0, b0, p0 = s["g"], s["variant"], s["bin"], s["part"]
+            return lambda s2: s2["part"] == p0 and s2["g"] == g0 and s2["variant"] == v0 and s2["bin"] == b0
+        k0 = s["k"]
+        return lambda s2: s2["k"] == k0
+    return None
+
+
+def floor2_reduce(P, sets, first_s, elapsed_s, n_a, n_b):
+    """README 2.11 reduction: project elapsed + sum over sets of (n - 1) x first-mock time; above the budget drop
+    part A's and the control's bin 0, project again, and only if still above set every n to the reduced count."""
+    budget = float(P["floor2_budget_h"])
+
+    def proj(ss, na, nb):
+        return (elapsed_s + sum(((na if s["part"] != "B" else nb) - 1) * first_s.get(s["k"], 0.0) for s in ss)) / 3600
+    steps = []
+    p0 = proj(sets, n_a, n_b)
+    steps.append({"projection_h": p0, "after": "first mock of every set"})
+    keep, na, nb = sets, n_a, n_b
+    if p0 > budget:
+        keep = [s for s in sets if not (s["part"] in ("A", "control") and s["bin"] == 0)]
+        p1 = proj(keep, na, nb)
+        steps.append({"projection_h": p1, "after": "drop part A bin 0"})
+        if p1 > budget:
+            na = nb = int(P["floor2_n_mock_reduced"])
+            steps.append({"projection_h": proj(keep, na, nb), "after": f"reduce to {na} mocks per set"})
+    return {"keep_k": [s["k"] for s in keep], "n_a": na, "n_b": nb, "steps": steps,
+            "reduced": keep is not sets or na != n_a or nb != n_b}
+
+
+def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
+    """R1-FLOOR2 (README 2.11, T-067 step 2). Writes r1_floor2.json; the R1 results it uses are read, never written.
+    recorded (tests): name -> dict in place of results/<name>.json; data (tests): (df) in place of the catalogue."""
+    import hashlib
+    t_start = time.time()
+    if hasattr(ctx, "record_suffix"):
+        ctx.record_suffix = "_floor2"            # provenance_floor2.json, run_info_floor2.json
+    C = Ctx(P)
+    df = data if data is not None else load(ctx, P)
+    Fl = flags(df, P)
+    A_all, E_all = df["age"].to_numpy(), df["eage"].to_numpy()
+    feh = df["feh"].to_numpy()
+    if data is None:
+        assert len(df) == P["n_rows"], f"row count {len(df)} != {P['n_rows']}"
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel_all = E_all / A_all
+    Fl = dict(Fl, s15=Fl["s15"] & (A_all > 0))
+    if recorded is not None:
+        R = recorded
+        hashes = {n: None for n in FLOOR2_READ}
+    else:
+        R = {n: json.loads((HERE / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FLOOR2_READ}
+        hashes = {n: _sha256(HERE / "results" / f"{n}.json") for n in FLOOR2_READ}
+    rcal, rfl = R["r1_errcal"], R["r1_floor"]
+    F = float(P["floor2_f"])
+    Fk = selaux.ffmt(F)
+    wide = float(P["floor2_floor_wide"])
+    bins_a = [int(b) for b in P["floor2_bins_a"]]
+    bins_b = [int(b) for b in P["floor2_bins_b"]]
+    n_a, n_b = int(P["floor2_n_mock_a"]), int(P["floor2_n_mock_b"])
+    nstart, seed = int(P["selfit_nstart"]), int(P["seed"])
+    t67, t167, t68, t168, t69, t169 = [int(x) for x in P["floor2_seed_tags"]]
+    out = {"status": None, "inputs_sha256": hashes, "f": F,
+           "threads": {**{k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")},
+                       "cpu_count": os.cpu_count()}}
+    # ---- check (a)
+    bad = []
+    for name, rr, pref in (("r1_errcal", rcal, ("errmm_", "floor_", "floor2_")), ("r1_floor", rfl, ("errmm_", "floor2_"))):
+        if rr.get("status") != "evaluated":
+            bad.append(f"{name}.status={rr.get('status')!r}")
+        if not params_ok_except(P, rr.get("params", {}), pref):
+            bad.append(f"{name}.params")
+    pools, coefs, models, latents, ostarts, t_v, data_d, data_vt = {}, {}, {}, {}, {}, {}, {}, {}
+    names = {b: bin_name(P, b) for b in range(len(P["r1_bins"]))}
+    if not bad:
+        for b in sorted(set(bins_a) | set(bins_b)):
+            lo, hi = P["r1_bins"][b]
+            mask = Fl["valid"] & (feh >= lo) & (feh < hi)
+            tab = _pass_table(P, A_all[mask], rel_all[mask], None, 1)
+            coefs[b] = m0.pass_coefs(tab)
+            pools[b] = _pools(tab, rel_all[mask])
+        for v in selaux.R1_VARIANTS:
+            for i, b in enumerate(rcal["bins"]):
+                if b not in set(bins_a) | set(bins_b):
+                    continue
+                lo, hi = P["r1_bins"][b]
+                m = (Fl["s15"] if v != "Full" else Fl["valid"]) & (feh >= lo) & (feh < hi)
+                model = onedim(C, A_all[m], E_all[m], v != "Full", f=F, sel=R1_SEL_MODE[v],
+                               ptab=coefs[b] if v == "S15E" else None)
+                models[(v, b)] = model
+                xc = rcal["data_fits"][Fk][v][i]
+                row3 = rfl["variants"][v]["per_floor"][selaux.ffmt(wide)]["bins"][i]
+                th_w = floor2_theta_from_components(row3["components"])
+                th_n = np.asarray(xc["fits"]["4"], float)
+                t_v[(v, b)] = float(xc["valley_t"])
+                data_d[(v, b)], data_vt[(v, b)] = float(xc["d"]), float(xc["valley_t"])
+                if abs(float(model.mix_negll(th_w, 4)[0]) - float(row3["nll"])) > FLOOR2_NLL_TOL:
+                    bad.append(f"{v}_{b}.nll_wide")
+                if abs(float(model.mix_negll(th_n, 4)[0]) - float(rfl["base_fits"][v][i]["nll"]["4"])) > FLOOR2_NLL_TOL:
+                    bad.append(f"{v}_{b}.nll_narrow")
+                if b in bins_a:
+                    try:
+                        ps, info = floor2_sharp_latent(C.grid, th_w, 4, float(row3["valley_t"]))
+                    except RuntimeError:
+                        bad.append(f"{v}_{b}.latent")
+                        continue
+                    if not floor2_latent_ok(ps, info):
+                        bad.append(f"{v}_{b}.latent")
+                    nll_s = -float(model.ll_p(ps))
+                    nll_f = -float(model.ll_p(m0.mix_cells(C.grid, th_w, 4)))
+                    info.update({"dnll_match": nll_s - nll_f, "matched": bool(nll_s - nll_f <= float(P["floor2_match_max"])),
+                                 "_ps": ps})
+                    latents[(v, b)] = info
+                k5w = row3.get("k5_fit")
+                rc = {int(K): np.asarray(t, float) for K, t in xc["fits"].items()}
+                rec_st = {1: {**{K: rc[K] for K in (1, 2, 3)}, 4: th_w, 5: k5w},
+                          2: {**{K: rc[K] for K in (1, 2, 3)}, 4: th_w, 5: k5w},
+                          3: {**rc, 5: xc.get("k5")}}
+                ostarts[(v, b)] = {mm: {K: (np.asarray(t, float) if t is not None else None) for K, t in d.items()}
+                                   for mm, d in rec_st.items()}
+    out["checks"] = {"input_and_fit_mismatches": bad}
+    if bad:
+        out["status"] = "not evaluable (reproduction)"
+        out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+        ctx.save("r1_floor2", out)
+        return {"R1-FLOOR2": out["status"], "status": out["status"]}
+    out["latents"] = {f"{v}_{b}": {k: x for k, x in info.items() if not k.startswith("_")} for (v, b), info in latents.items()}
+    # ---- checkpoints; the data's part-B stages before any mock, persisted
+    key = hashlib.sha256((_sel_key(P, df) + json.dumps(hashes, sort_keys=True)).encode()).hexdigest()[:24]
+    store = selaux.MockStore(_store_root(ctx, store_root, "s010_floor2_mocks"), key, name="R1-FLOOR2", rule="README 2.11")
+    try:
+        data_b, truths, data_ok = {}, {}, {}
+        for v in selaux.R1_VARIANTS:
+            for b in bins_b:
+                model = models[(v, b)]
+                rngs = {mm: (np.random.default_rng([seed, t69, b, selaux.R1_CODES[v], mm]),
+                             np.random.default_rng([seed, t169, b, selaux.R1_CODES[v], mm])) for mm in (1, 2, 3)}
+                try:
+                    fits = floor2_stages(C, model, ostarts[(v, b)], t_v[(v, b)], rngs, nstart, wide)
+                    summ = floor2_summary(C, fits, model.cells.nstar, t_v[(v, b)], wide)
+                    i = rcal["bins"].index(b)
+                    row3 = rfl["variants"][v]["per_floor"][selaux.ffmt(wide)]["bins"][i]
+                    rec_n5w = float(model.mix_negll(np.asarray(row3["k5_fit"], float), 5)[0]) if row3.get("k5_fit") else None
+                    rec_n5n = (float(model.mix_negll(np.asarray(rcal["data_fits"][Fk][v][i]["k5"], float), 5)[0])
+                               if rcal["data_fits"][Fk][v][i].get("k5") else None)
+                    n4w, n4n = float(row3["nll"]), float(rfl["base_fits"][v][i]["nll"]["4"])
+                    summ["recorded"] = {"T4": float(row3["dnll_same_k"]),
+                                        "T5": (min(n4w, rec_n5w) - min(n4n, rec_n5n)) if rec_n5w is not None and rec_n5n is not None else None}
+                    data_b[(v, b)] = summ
+                    neg = any(summ[x] < -FLOOR2_NEG_TOL for x in ("T5_old", "T5_all", "T4_all"))
+                    data_ok[(v, b)] = not neg
+                    nst = model.cells.nstar
+                    truths[(v, b)] = {"wide": floor2_best45(fits[2], nst), "narrow": floor2_best45(fits[3], nst)}
+                except RuntimeError as e:
+                    data_b[(v, b)] = {"stage_fail": True, "error": str(e)}
+                    data_ok[(v, b)] = False
+                ctx.log(f"R1-FLOOR2 data {v} bin {b}: {data_b[(v, b)].get('T5_old')}")
+        side = Path(store.dir) / "floor2_data.json"
+        cur = json.dumps({f"{v}_{b}": {t: [K, [float(x) for x in th]] for t, (K, th) in tr.items()}
+                          for (v, b), tr in truths.items()}, sort_keys=True)
+        if side.exists():
+            if side.read_text(encoding="utf-8") != cur:
+                raise RuntimeError("R1-FLOOR2 refused: the data's stage fits differ from the first session's (README 2.11)")
+        else:
+            side.write_text(cur, encoding="utf-8")
+        sets = floor2_sets(P, bins_a, bins_b, data_ok)
+        D_a = {(v, b): {"variant": v, "_n": int(models[(v, b)].cells.nstar),
+                        "_starts": errmm_starts(rcal["data_fits"][Fk][v][rcal["bins"].index(b)], int(P["kmax"]))}
+               for v in selaux.R1_VARIANTS for b in bins_a}
+        n_sel = {(v, b): int(models[(v, b)].cells.nstar) for v in selaux.R1_VARIANTS for b in set(bins_a) | set(bins_b)}
+
+        def run_one(s, rngs):
+            v, b = s["variant"], s["bin"]
+            if s["part"] in ("A", "control"):
+                try:
+                    cat, par = floor2_catalogue(C, n_sel[(v, b)], v, floor2_cell_sampler(C.grid, latents[(v, b)]["_ps"], rngs[0]),
+                                                s["mech"], rngs[0], pools[b], s["g"])
+                except RuntimeError:
+                    return {"gen_fail": True, "d": None, "valley": None, "k": None, "pass_rate": None}
+                res = selfit_fits(C, D_a[(v, b)], cat, par, rngs, nstart, f=F)
+                res["gen_fail"] = False
+                return res
+            K, th = truths[(v, b)][s["truth"]]
+            rng_c = rngs[0]
+            try:
+                cat, par = floor2_catalogue(C, n_sel[(v, b)], v, floor2_mixture_sampler(th, K, rng_c, P["tmax"]),
+                                            "rtau", rng_c, pools[b], F)
+            except RuntimeError:
+                return {"gen_fail": True}
+            model = floor2_model(C, cat, par, v, F)
+            kb, j = s["kb"], rngs[2]
+            srng = {mm: (np.random.default_rng([seed, t68, kb, j, mm]), np.random.default_rng([seed, t168, kb, j, mm]))
+                    for mm in (1, 2, 3)}
+            try:
+                fits = floor2_stages(C, model, ostarts[(v, b)], t_v[(v, b)], srng, nstart, wide)
+            except RuntimeError:
+                return {"gen_fail": False, "stage_fail": True}
+            r = floor2_summary(C, fits, model.cells.nstar, t_v[(v, b)], wide)
+            r["gen_fail"] = False
+            if not all(np.isfinite(r[x]) for x in ("T5_old", "T5_all", "T4_all")):
+                return {"gen_fail": False, "stage_fail": True}
+            return r
+
+        def make_rng(k, j):
+            s = by_k[k]
+            if s["part"] in ("A", "control"):
+                return (selaux.mock_rng(seed, t67, k, j), np.random.default_rng([seed, t167, k, j]))
+            return (np.random.default_rng([seed, t68, s["kb"], j]), None, j)
+        by_k = {s["k"]: s for s in sets}
+        # ---- reduction (README 2.11), decided once after the first mock of every set and persisted
+        redf = Path(store.dir) / "floor2_reduction.json"
+        if redf.exists():
+            red = json.loads(redf.read_text(encoding="utf-8"))
+        else:
+            first = {}
+            for s in sets:
+                rec0 = store.get(s["k"], 0)
+                if rec0 is None:
+                    t = time.time()
+                    res0 = selaux._jsonable_result(run_one(s, make_rng(s["k"], 0)))
+                    dt = time.time() - t
+                    store.put(s["k"], 0, res0, dt)
+                    rec0 = {"seconds": dt}
+                first[s["k"]] = float(rec0["seconds"])
+            red = floor2_reduce(P, sets, first, store.elapsed_s(), n_a, n_b)
+            redf.write_text(json.dumps(red), encoding="utf-8")
+        ctx.log(f"R1-FLOOR2 reduction: {red}")
+        keep = set(red["keep_k"])
+        n_a2, n_b2 = int(red["n_a"]), int(red["n_b"])
+        sets_ac = [s for s in sets if s["part"] != "B" and s["k"] in keep]
+        sets_b = [s for s in sets if s["part"] == "B" and s["k"] in keep]
+        results, times, proj = {}, {}, []
+        for ss, nn in ((sets_ac, n_a2), (sets_b, n_b2)):
+            if not ss:
+                continue
+            r_, st_, pl_ = selaux.run_mock_sets(ss, nn, store, run_one, make_rng, P["floor2_stop_h"], ctx.log,
+                                                cut=floor2_cut, name="R1-FLOOR2", rule="README 2.11")
+            results.update(r_)
+            times.update({k: v["times"] for k, v in st_.items()})
+            proj += pl_
+        memory = selaux.peak_memory_mb()
+        mock_info = {"n_sets": len(sets_ac) + len(sets_b), "projections": proj, "elapsed_h_total": store.elapsed_s() / 3600,
+                     "resumed": store.resumed, "resumes": store.resumes(), "reduction": red}
+    finally:
+        store.release()
+    ev = floor2_evaluate(P, sets_ac + sets_b, results, times, latents, data_b, n_a2, n_b2, data_d, data_vt)
+    out.update(ev)
+    out["data_b"] = {f"{v}_{b}": x for (v, b), x in data_b.items()}
+    out["truths"] = {f"{v}_{b}": {t: {"K": K, "theta": [float(x) for x in th]} for t, (K, th) in tr.items()}
+                     for (v, b), tr in truths.items()}
+    supported = n_a2 in selaux.FLOOR2_N_SUPPORTED and n_b2 in selaux.FLOOR2_N_SUPPORTED
+    out["status"] = ("evaluated" + (" (reduced)" if red["reduced"] else "")) if supported else \
+        f"exploration ({n_a2} / {n_b2} mocks per set, no label)"
+    out["mocks"] = mock_info
+    out["memory_peak_mb"] = memory
+    out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+    ctx.save("r1_floor2", out)
+    return {"R1-FLOOR2": {"labels_a": out["labels_a"], "part_b": {k: x["label"] for k, x in out["part_b"].items()}},
+            "status": out["status"]}
 
 
 def _sha256(path):
