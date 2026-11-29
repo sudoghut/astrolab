@@ -2807,7 +2807,8 @@ not overridden.
 **The data.** D = 2.072 (joint minimum at τ̂_s = 0.0723, τ̂_h = 0.0131; common τ̂ = 0.0322; both refinements
 succeeded; no bound). Qualifier B: τ̂_W = 0, 68% interval [0, 0.0904] (τ_H at the minimum 0.08): **"not
 identifiable"** (the upper end is above 0.0767).
-Profiles (Δ(−2ℓ_R) relative to the grid minimum; at 0.0767 by linear interpolation; `profiles`, `qualifier_B.profile_W`):
+
+**Profiles** (Δ(−2ℓ_R) relative to the grid minimum; at 0.0767 by linear interpolation; `profiles`, `qualifier_B.profile_W`):
 τ_s with τ_h profiled, 2.91 at τ_s = 0 and 0.05 at 0.0767 (minimum at 0.07); τ_h with τ_s profiled, 0.02 at τ_h = 0
 and 12.55 at 0.0767 (minimum at 0.01); B's τ_W profile, 0 at τ_W = 0 (its minimum) and 0.59 at 0.0767.
 
