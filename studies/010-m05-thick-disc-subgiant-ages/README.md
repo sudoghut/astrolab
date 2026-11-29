@@ -1411,7 +1411,7 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     the smallest cost the data put on widening the old ridge at all (T4 = 9.7–20.6, section 5.6), which R1-FLOOR
     reports as a clear cost; a null fitting the data worse than that is not a matched alternative. For an
     exactly correct fixed null, 2ΔNLL ≈ χ² with about 11 degrees of freedom (the free parameters of the K = 4
-    mixture), so X = 10 rejects such a null about 5% of the time.
+    mixture), so X = 10 rejects such a null about 5% of the time (roughly, as an order of magnitude).
   - *Mocks.* Latent ages drawn from p^s by cell (probability p^s_j), then uniformly within the 0.05 Gyr cell;
     catalogues by R1-ERR's generator with true errors g·e under both error mechanisms (e = r·τ, e = r·A), the
     variant's S15 cut and selection term and the bin's star count, as in R1-ERRMM part A. Each mock is fitted at
@@ -1459,9 +1459,12 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     to the bound). Stage 2, **floor 0.3 on the old side only**, with the split built into the bounds: in each start,
     a component whose start mean exceeds t_v (the valley age of R1-ERRCAL's data fit at 2.81 for that variant and
     bin) is assigned "old" and bounded to μ ∈ [t_v, 25] Gyr and log σ ≥ ln 0.3; the others are "young", bounded to
-    μ ∈ [−5, t_v] and log σ ≥ ln 0.1. A component therefore cannot cross t_v. Each K needs at least one start with
-    an old-assigned component; stage 1's best solution for that K, which is among the starts, supplies one whenever
-    any of its means exceeds t_v; a K without such a start counts as a failed stage 2 for that mock. Stage 3, **floor 0.1** (fit (o) from R1-ERRCAL's fits and `k5`); its starts include stage 2's best
+    μ ∈ [−5, t_v] and log σ ≥ ln 0.1. A component therefore cannot cross t_v. Its starts: fit (o) from R1-FLOOR's
+    floor-0.3 refit and `k5_fit`, each under its own assignment, plus 2 perturbations; stage 1's best solution for
+    each K (warm start), under its own assignment; and the 8 data-independent starts. K = 1–3 use whatever starts
+    exist, all-young ones included, and never fail for this reason. For K ∈ {4, 5} at least one start must have
+    an old-assigned component (stage 1's warm start supplies one whenever any of its means exceeds t_v); if K = 4
+    or K = 5 has none, stage 2 counts as failed for that mock (or, for the data, see check (a)). Stage 3, **floor 0.1** (fit (o) from R1-ERRCAL's fits and `k5`); its starts include stage 2's best
     solution for each K. The stages nest: stage 1's solution is feasible in stage 2 under its own assignment (its old
     components have σ ≥ 0.3 Gyr and means above t_v, its young ones means at or below t_v), and every stage-2 set
     lies inside stage 3's bounds; with each stage starting from the previous solution and taking the minimum over
@@ -1494,7 +1497,9 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     `power_needed`); (4) **"consistent with floor collapse"** otherwise. T5_all and T4_all are reported with the
     same p and power, without labels. The smallest attainable p is 1/(n_w + 1) (about 0.02 with 50, 0.03 with 30).
   - *Recorded:* per mock T5_old, T5_all, T4_all, the chosen K and d at each stage (2.1 rule on the K-by-BIC fit
-    with the K = 5 rule), the bound counts; per set the fraction of mocks whose stage-3 fit
+    with the K = 5 rule), the bound counts, and a "pinned" flag for the stage-2 best fit when a young component
+    sits within 10⁻⁶ of μ = t_v with σ < 0.3 Gyr (an old population squeezed onto the young side of the split); the
+    pinned rate is reported for the data, the wide set and the narrow set; per set the fraction of mocks whose stage-3 fit
     has a component at the 0.1 floor and a valley with d < 0.25 ("collapse that makes a dip").
   - *Reading B (fixed now), bin [−0.5, −0.3) of term N and Full.* "Prefer a narrow component" → the data's fit
     gains more from a narrow old component than collapse onto the floor gives when the truth is wide, so the dip is
@@ -1502,14 +1507,19 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     rather than the data. "Consistent with floor collapse" (with power ≥ 0.80) → a wide old component explains the
     data as well as a narrow one, so the 2.81 "reproduced" of term N and Full rests on the old-side floor. "Undetermined
     (power)" → the test cannot tell the two truths apart at this sample size. The reading concerns only the width
-    of the old side; the young side keeps the 0.1 floor in the primary statistic.
+    of the old side; the young side keeps the 0.1 floor in the primary statistic. If the data's stage-2 fit is
+    pinned, the reading says so: part of the old population then sits at the split as a narrow young component, and
+    T5_old understates the cost of widening it.
 
 - **Checks.** (a) Before any mock: `r1_errcal.json` and `r1_floor.json` have status "evaluated"; their params equal
   the current PARAMS except `parts` and the `errmm_*`, `floor_*` and `floor2_*` keys, and `r1_floor.json`'s
   `floor_*` params equal the current ones; the K = 4 fits rebuilt from the recorded components (and R1-ERRCAL's
   `fits["4"]`) re-evaluated by the likelihood reproduce the recorded `nll` at both floors (absolute 10⁻⁶); every
   sharp-edged latent is non-decreasing on [t_l, t_r], zero beyond t_r and normalised (10⁻¹²). A failure gives "not
-  evaluable (reproduction)" for both parts and no mock is run. (b) Offline tests: the construction on a
+  evaluable (reproduction)" for both parts and no mock is run. Then, still before any mock, the data's three stages
+  of part B run for every (variant, bin) and their truths are written to the checkpoint folder; a resumed session
+  must reproduce them exactly before any further mock. A failed data stage, or a data statistic below −10⁻⁶, gives
+  "not evaluable (data fits)" for that (variant, bin), and no part B mock is run for it. (b) Offline tests: the construction on a
   constructed mixture; part A with p^s equal to a mixture's cell masses and g = F follows `run.r1_mock_errcal`'s
   fit path for the same catalogue; part B's stages give T ≥ 0 on synthetic data and the per-component bounds;
   the streams and set numbering; rules A and B, their precedence and the n ∈ {50, 30} handling on synthetic sets.
@@ -1534,10 +1544,11 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   its control drop bin [−0.7, −0.5) (15 sets: 12 in part A, 3 in the control), then every set drops to `floor2_n_mock_reduced` = 30 mocks (m = 2,
   p over n_w + 1), in that order, and the results carry a reduction flag. Checkpoints per mock in the system cache
   (`s010_floor2_mocks`, explorations under `s010_floor2_mocks_explore/<date>-<tag>`), keyed by PARAMS (without
-  `parts` and `floor2_stop_h`), code and the files read; a stop at `floor2_stop_h` = 16 h. Resuming a stopped run needs the user's consent; on 2026-11-29 the user set the goal "按"短的先跑"的顺序逐个做：…T-067
+  `parts` and `floor2_stop_h`), code and the files read; a stop at `floor2_stop_h` = 16 h. Resuming a stopped run needs the user's consent. The authority to resume used here is the coordinator's
+  reading of the user's delegation, not an explicit consent to this run: on 2026-11-29 the user set the goal "按"短的先跑"的顺序逐个做：…T-067
   第二步…完成之前不要停下来", said "需要重装的部分全部同意" and "如果未来有什么内容一定需要我来判断，请根据这个 chat session
   我判断的习惯，自动帮我判断", and their habit for paused runs was always to resume ("同意恢复", "恢复 T-064"), so a resume
-  follows that delegation and is logged. Cache only, no download.
+  follows that reading of the delegation and is logged as such. Cache only, no download.
 
 - **Reporting.** `r1_floor2.json`, `provenance_floor2.json`, `run_info_floor2.json`; `r1_sel.json`, `r1_selfit.json`,
   `r1_err.json`, `r1_errcal.json`, `r1_errmm.json` and `r1_floor.json` are read, never written. Section 5 reports
