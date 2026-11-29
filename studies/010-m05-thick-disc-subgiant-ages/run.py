@@ -2584,7 +2584,10 @@ def floor_fit_failed(x):
     valley, a non-finite valley age or edge. A refit without a valley (d = 1, no age, no edge) is valid."""
     if x is None:
         return True
-    fin = lambda v: v is not None and isinstance(v, (int, float)) and np.isfinite(v)
+
+    def fin(v):
+        return (isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_))
+                and bool(np.isfinite(v)))
     if not fin(x.get("d")) or not fin(x.get("k")):
         return True
     if x.get("valley"):
@@ -2627,8 +2630,10 @@ def floor_boot_note(d_s, d_base, boot_bin, cap):
     """README 2.10 reporting only: a crossing of the cap relative to the fit at 0.1 with |d_s - cap| <
     (p84 - p16)/2 (R1-ERRMM bootstrap of that bin and variant at the 0.1 floor); if p84 = 1, that is stated."""
     crosses = (d_s < cap) != (d_base < cap)
-    if not crosses or boot_bin is None:
-        return {"crosses_cap": bool(crosses), "within_boot_halfwidth": None, "note": None}
+    if not crosses:
+        return {"crosses_cap": False, "within_boot_halfwidth": None, "note": None}
+    if boot_bin is None:
+        return {"crosses_cap": True, "within_boot_halfwidth": None, "note": "no bootstrap record for this bin"}
     p16, _, p84 = boot_bin["d_pct_16_50_84"]
     if p84 >= 1.0:
         return {"crosses_cap": True, "within_boot_halfwidth": None,
@@ -2706,7 +2711,12 @@ def floor_evaluate(P, base, refits, times, rcal, rfit, rmm):
                               "n_resolvable": sum(1 for x in vb if x["resolvable"]), "bins": rows}
         label = selaux.floor_variant_label(floors, {s: per_floor[selaux.ffmt(s)]["label"] for s in floors})
         reading = selaux.floor_reading(cal_v, [(s, verdicts[s]) for s in floors])
-        variants[v] = {"errcal_verdict": cal_v, "per_floor": per_floor, "label": label, "reading": reading}
+        # README 2.10: the bins the reading names (almost disjoint at 0.1 but not at s; K or K = 5 cap changed)
+        reading_bins = {selaux.ffmt(s): {"lost": per_floor[selaux.ffmt(s)].get("bins_no_longer_almost_disjoint", []),
+                                         "k_or_cap_changed": per_floor[selaux.ffmt(s)].get("bins_k_or_cap_changed", [])}
+                        for s in floors if verdicts[s] is not None}
+        variants[v] = {"errcal_verdict": cal_v, "per_floor": per_floor, "label": label, "reading": reading,
+                       "reading_bins": reading_bins}
     return variants
 
 
@@ -2763,6 +2773,16 @@ def main_floor(ctx, P, recorded=None, refit=None):
     Fk = selaux.ffmt(Ff)
     if Fk not in rcal.get("data_fits", {}):
         bad.append(f"r1_errcal.data_fits.{Fk}")
+    missing = [b for b in bins if b not in rcal.get("bins", [])]
+    if missing:
+        raise ValueError(f"R1-FLOOR: floor_bins {missing} are not among r1_errcal.json's bins {rcal.get('bins')}")
+    if not bad:
+        names0 = {b: bin_name(P, b) for b in range(len(P["r1_bins"]))}
+        for v in selaux.R1_VARIANTS:     # 2.10: R1-ERRCAL's d*(2.81) is the cap in all nine cases
+            cal = {x["bin_name"]: x for x in rcal["variants"][v]["per_f"][Fk]["bins"]}
+            for b in bins:
+                if not abs(float(cal[names0[b]]["d_star"]) - float(P["d_cap"])) <= 1e-12:
+                    bad.append(f"{v}_{b}.d_star")
     base, check_rows = {}, []
     if not bad:
         for v in selaux.R1_VARIANTS:

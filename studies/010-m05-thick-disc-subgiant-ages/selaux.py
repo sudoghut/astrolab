@@ -779,6 +779,8 @@ def floor_reading(errcal_verdict, verdicts):
     ev = [(s, v) for s, v in verdicts if v is not None]
     if not ev:
         return None
+    if len(ev) > 2:
+        raise ValueError("R1-FLOOR readings are defined for at most two floors (the formal run has 0.2 and 0.3)")
     if errcal_verdict == "not reproduced":
         rep = [s for s, v in ev if v == "reproduced"]
         if rep:

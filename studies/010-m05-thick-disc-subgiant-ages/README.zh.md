@@ -1010,7 +1010,7 @@ Lean 论证及其"引文 / 类型 / 内容"对照表，没有看到第 5-8 节�
 | `errmm_pairs`, `errmm_bins`, `errmm_n_mock` | R1-ERRMM（第 2.9 节）：(g, F) 组合（以 g 生成、以 F 拟合）、运行的 R1 箱、每组模拟数 | 预注册值 [[1.0, 2.81], [1.5, 2.81]]、[0, 1, 2]、50（快速运行用 2；标签需要 50） | 只用缓存 |
 | `errmm_n_boot`, `errmm_boot_f`, `errmm_boot_max_fail` | R1-ERRMM：每箱的自助法重抽样数、拟合尺度、每个变体允许失败的重抽样数 | 预注册值 100、2.81、5（快速运行用 3；解读需要 100） | 只用缓存 |
 | `errmm_seed_tag`, `errmm_seed_tag_indep`, `errmm_boot_tag`, `errmm_boot_tag_indep`, `errmm_stop_h` | R1-ERRMM：A 部分星表与拟合 (o)、拟合 (i)、重抽样与自助法拟合 (o)、自助法拟合 (i) 的随机数流标记；停止上限（小时） | 64、164、65、165 为预注册值；16 小时 | 只用缓存 |
-| `floor_sigma`, `floor_bins`, `floor_f` | R1-FLOOR（第 2.10 节）：重拟合提高后的宽度下限 σ（Gyr）、贫金属箱、拟合尺度 F | 预注册 [0.2, 0.3]、[0, 1, 2]、2.81（探索可以试其他下限，例如 `--set parts=["floor"] --set floor_sigma=[0.15]`，约 10–20 分钟；会给出标签，但不是 R1-FLOOR 的标签） | 只用缓存 |
+| `floor_sigma`, `floor_bins`, `floor_f` | R1-FLOOR（第 2.10 节）：重拟合提高后的宽度下限 σ（Gyr）、贫金属箱、拟合尺度 F | 预注册 [0.2, 0.3]、[0, 1, 2]、2.81（探索可以试一两个其他下限，例如 `--set parts=["floor"] --set floor_sigma=[0.15]`，约 10–20 分钟；会给出标签，但不是 R1-FLOOR 的标签；解读只对至多两个下限有定义，更多下限会报错）；检查 (a) 要求线程变量 OMP/MKL/OPENBLAS_NUM_THREADS 不设置，与 `r1_errcal.json` 的记录相同，所以例如设置了 `OMP_NUM_THREADS=1` 的运行会在 "threads" 上不通过检查 (a) | 只用缓存 |
 | `sel_n_mock` | R-SEL 每组模拟数（判决需要 50） | 2–50 | 只用缓存 |
 | `sel_power_floor`, `sel_power_floor_sens` | R1-SEL 功效模型的下限及其敏感度取值 | 0.10–0.30 | 只用缓存 |
 | `sel_pass_width`, `sel_n_min` | 通过箱宽度（Gyr）与每个通过箱的最少母样本星数（SEL-0） | 0.5–2；100–500 | 只用缓存 |
