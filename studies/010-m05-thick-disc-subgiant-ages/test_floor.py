@@ -277,3 +277,132 @@ def test_negative_same_k_dnll_is_flagged():
     out = run.floor_evaluate(P, base, refits, {}, rcal, R["r1_selfit"], R["r1_errmm"])
     row = out["S15E"]["per_floor"]["0.2"]["bins"][0]
     assert row["local_optimum_flag"] and row["dnll_same_k"] == pytest.approx(-1e-3)
+
+
+# ---------------- code gate 1 round 1 additions
+def test_r1_data_refit_passes_the_floor_to_every_fit(monkeypatch):
+    import pandas as pd
+    rng = np.random.default_rng(4)
+    n = 1500
+    age = np.clip(np.concatenate([rng.normal(4.0, 1.5, n // 2), rng.normal(11.0, 0.8, n - n // 2)]), 0.3, 19.5)
+    df = pd.DataFrame({"age": age, "eage": 0.08 * age, "feh": rng.uniform(-0.69, -0.51, n), "afe": 0.1,
+                       "jphi": 1800.0})
+    P = dict(run.PARAMS, nstart_r1_data=2)
+    C = run.Ctx(P)
+    Fl = run.flags(df, P)
+    seen = []
+    rm0 = run.m0                       # the m0 module run.py imported
+    orig = rm0.OneD.fit_mixture
+
+    def spy(self, K, starts):
+        seen.append((K, self.sigma_floor, rm0.mixture_param_bounds(K, self.sigma_floor)[K][0]))
+        return orig(self, K, starts)
+    monkeypatch.setattr(rm0.OneD, "fit_mixture", spy)
+    monkeypatch.setattr(run, "choose_k", lambda fits, n_: (P["kmax"], {k: 0.0 for k in fits}))   # force the K = 5 fit
+    x = run.r1_data_refit(C, df, Fl, 0, "Full", None, 2.81, floor=0.3)
+    assert sorted({K for K, _, _ in seen}) == [1, 2, 3, 4, 5]
+    assert all(s == 0.3 and lo == np.log(0.3) for _, s, lo in seen)
+    assert {"edge", "peaks", "cap", "fits", "nll", "k5", "mix_converged", "k5_converged", "floor"} <= set(x)
+    assert rm0.OneD.sigma_floor == 0.1
+    seen.clear()
+    y = run.r1_data_refit(C, df, Fl, 0, "Full", None, 2.81)
+    assert set(y) == {"f", "variant", "bin", "n", "d", "k", "valley", "d_lt_d_cap", "valley_t", "bic"}
+    assert all(s == 0.1 and lo == np.log(0.1) for _, s, lo in seen)
+
+
+def test_check_a_names_each_mismatch():
+    rcal = _committed("r1_errcal")
+    rec = rcal["data_fits"]["2.81"]["S15N"][1]
+    x = _base(rcal, "S15N", 1)
+    assert run.floor_check_a(x, rec) == []
+    k = str(rec["k"])
+    for field, change in (("theta", lambda y: y["fits"][k].__setitem__(0, y["fits"][k][0] + 1e-5)),
+                          ("edge", lambda y: y.__setitem__("edge", y["edge"] + 0.025)),
+                          ("valley_t", lambda y: y.__setitem__("valley_t", y["valley_t"] + 0.05)),
+                          ("k", lambda y: y.__setitem__("k", 3)),
+                          ("n", lambda y: y.__setitem__("n", y["n"] + 1))):
+        y = copy.deepcopy(x)
+        change(y)
+        assert field in run.floor_check_a(y, rec), field
+
+
+def test_check_a_verdict_and_d_star_mismatch(monkeypatch):
+    _no_thread_env(monkeypatch)
+    R = _records()
+    rcal = R["r1_errcal"]
+
+    def refit(v, b, s):
+        x = _base(rcal, v, b)
+        if v == "S15N" and b == 1 and s == 0.1:
+            x["edge"] = 9.99              # an edge change that also moves the median edge
+        return x
+    R2 = copy.deepcopy(R)
+    R2["r1_errcal"]["data_fits"]["2.81"]["S15N"][1]["edge"] = 9.99
+    R2["r1_err"] = R["r1_err"]
+    ctx = _Ctx()
+    run.main_floor(ctx, dict(run.PARAMS), recorded=R2, refit=refit)
+    # the recorded fit itself was edited, so the fit matches it but the recomputed verdict still equals R1-ERRCAL's
+    assert ctx.saved["r1_floor"]["status"] == "evaluated"
+    R3 = copy.deepcopy(R)
+    R3["r1_errcal"]["variants"]["S15N"]["verdicts"]["2.81"] = "not reproduced"
+    ctx = _Ctx()
+    run.main_floor(ctx, dict(run.PARAMS), recorded=R3, refit=_fake_refit(rcal, lambda v, b, s, x: x))
+    assert "S15N.verdict" in ctx.saved["r1_floor"]["checks"]["input_and_fit_mismatches"]
+    R4 = copy.deepcopy(R)
+    R4["r1_errcal"]["variants"]["Full"]["per_f"]["2.81"]["bins"][2]["d_star"] = 0.2
+    ctx = _Ctx()
+    run.main_floor(ctx, dict(run.PARAMS), recorded=R4, refit=_fake_refit(rcal, lambda v, b, s, x: x))
+    assert "Full_2.d_star" in ctx.saved["r1_floor"]["checks"]["input_and_fit_mismatches"]
+    with pytest.raises(ValueError, match="floor_bins"):
+        run.main_floor(_Ctx(), dict(run.PARAMS, floor_bins=[0, 3]), recorded=R, refit=refit)
+
+
+def test_boot_note_branches():
+    assert run.floor_boot_note(0.30, 0.24, {"d_pct_16_50_84": [0.22, 0.24, 0.26]}, 0.25) == \
+        {"crosses_cap": True, "within_boot_halfwidth": False, "half_range": pytest.approx(0.02), "note": None}
+    assert run.floor_boot_note(0.26, 0.24, {"d_pct_16_50_84": [0.22, 0.24, 0.26]}, 0.25)["within_boot_halfwidth"]
+    assert run.floor_boot_note(0.30, 0.06, {"d_pct_16_50_84": [0.04, 0.06, 1.0]}, 0.25)["note"].startswith("bootstrap p84 = 1")
+    assert run.floor_boot_note(0.30, 0.24, None, 0.25)["note"] == "no bootstrap record for this bin"
+    assert run.floor_boot_note(0.20, 0.24, None, 0.25) == {"crosses_cap": False, "within_boot_halfwidth": None,
+                                                           "note": None}
+
+
+def test_k_cap_changes_and_reading_bins():
+    P = dict(run.PARAMS)
+    R = _records()
+    rcal = R["r1_errcal"]
+    base = {(v, b): _base(rcal, v, b) for v in VARS for b in (0, 1, 2)}
+    refits = {}
+    for s in (0.2, 0.3):
+        for v in VARS:
+            for b in (0, 1, 2):
+                x = _shift(base[(v, b)], d=0.30 if b == 1 else None)
+                if b == 2:                                   # K = 3 at the raised floor: K and cap change
+                    x["k"], x["cap"] = 3, False
+                refits[(s, v, b)] = x
+    out = run.floor_evaluate(P, base, refits, {}, rcal, R["r1_selfit"], R["r1_errmm"])
+    rb = out["S15N"]["reading_bins"]["0.2"]
+    assert rb == {"lost": ["[-0.5, -0.3)"], "k_or_cap_changed": ["[-0.3, -0.1)"]}
+    row = out["S15N"]["per_floor"]["0.2"]["bins"][2]
+    assert row["k_changed"] and row["cap_changed"] and row["k_at_0p1"] == 4
+    assert row["dnll_vs_0p1_fit"] == pytest.approx(base[("S15N", 2)]["nll"]["3"] + 1.0 - base[("S15N", 2)]["nll"]["4"])
+
+
+def test_nonfinite_d_in_a_returned_refit_is_a_failure():
+    P = dict(run.PARAMS)
+    R = _records()
+    rcal = R["r1_errcal"]
+    base = {(v, b): _base(rcal, v, b) for v in VARS for b in (0, 1, 2)}
+    refits = {(s, v, b): _shift(base[(v, b)]) for s in (0.2, 0.3) for v in VARS for b in (0, 1, 2)}
+    refits[(0.2, "Full", 0)]["d"] = float("nan")
+    out = run.floor_evaluate(P, base, refits, {}, rcal, R["r1_selfit"], R["r1_errmm"])
+    assert out["Full"]["per_floor"]["0.2"]["label"] == selaux.FLOOR_FIT_FAIL
+    assert out["Full"]["reading"] == "not floor-driven up to 0.3 Gyr (uncalibrated)"
+    assert "0.2" not in out["Full"]["reading_bins"]
+    assert run.floor_fit_failed({"d": np.float64(0.2), "k": np.int64(4), "valley": True,
+                                 "valley_t": np.float64(10.0), "edge": np.float32(9.3)}) is False
+
+
+def test_more_than_two_floors_raise():
+    with pytest.raises(ValueError):
+        selaux.floor_reading("reproduced", [(0.2, "reproduced"), (0.3, "reproduced"), (0.4, "reproduced")])
