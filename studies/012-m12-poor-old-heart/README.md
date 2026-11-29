@@ -868,14 +868,17 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   band instead of the percentile band.
 - An end outside the grid is reported as open ("< 2.7", "> 3.6", "< 0.4", "> 1.0"); labels then use only the
   side inside the grid and are "undetermined (beyond the grid)" if that is not enough.
-- **Fallbacks.** With no σ point value (the estimate outside the median curve's range): σ_q = 3.735 × 2.7/2.211;
-  the f₅ interval is open-ended on that side; the PPC runs at σ = 2.7 × 2.713/2.211. With no q point value the
-  q closure set and the flattened PPC are not run (stated).
+- **Fallbacks.** With no σ point value (the estimate outside the median curve's range): the Part A closure set
+  is skipped and the σ and f₅ labels rest on the open interval; σ_q = 3.735 × 2.7/2.211; the f₅ interval is
+  open-ended on that side; the spherical PPC runs at σ = 2.7 × 2.713/2.211. With no q point value: the q closure
+  set and the flattened PPC are not run (stated), check (c) is computed on the q grid set at the grid end
+  nearest q̂ (reported), and the q label is "undetermined (σ_q mismatch)".
 - **Check (b), replication.** Part A's 2.7 set must reproduce the formal median 2.211 kpc to within 0.005 kpc
-  (about four times its standard error of about 0.0012); otherwise every T2-CAL label is "not evaluable
+  (about 3.4 standard errors of the difference of two 100-mock medians, each with a standard error of about
+  0.001); otherwise every T2-CAL label is "not evaluable
   (replication)".
-- **Check (c), σ_q** (S4). At the q grid set nearest the q point value, the median flattened σ̂ must lie
-  within 3% of the data's 3.735 kpc; otherwise the q label is "undetermined (σ_q mismatch)".
+- **Check (c), σ_q** (S4). In the q closure set (at σ_q and the q point value), the median flattened σ̂ must
+  lie within 3% of the data's 3.735 kpc; otherwise the q label is "undetermined (σ_q mismatch)".
 - **Closure checks** (S1). The Part A closure set's median σ̂ must lie within 0.005 kpc of 2.713; otherwise the
   σ and f₅ labels are "undetermined (interpolation)". The Part B closure set's median q̂ must lie within 0.005
   of 0.397; otherwise the q label is "undetermined (interpolation)".
@@ -883,35 +886,42 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   ends (f₅ decreases with σ; an open σ end gives an open f₅ end). Reported without a label: the flattened f₅
   (`f5_flat`) at σ_fl = 3.735 × median(σ_q/σ̂_fl) of the q set nearest the q point value, and at the q point.
 
-**Posterior-predictive check (PPC)** (S2).
-- **Primary:** five flattened mocks at (σ_q, the q point value) at |b| ≥ 5° (streams `t2cal_ppcf_<i>`),
-  pooled, against the data's |b| ≥ 5° stars. **Reported next to it:** five spherical mocks at the σ point
-  value over the full footprint (streams `t2cal_ppcs_<i>`) against the data's [M/H] < −1.5 stars. The
-  spherical comparison is expected to show the larger |b| mismatch, because the data are flattened (q̂ ≈ 0.4)
-  and a spherical model puts too many stars at high latitude; that is why it is not primary.
-- For each of the raw parallax ϖ, G, BP − RP and |b|: the two-sample Kolmogorov–Smirnov distance D. With about
-  30,000 stars every p-value is tiny, so the label uses D: **realism established** if all four D ≤ 0.05;
-  **realism not established** if any D > 0.10; **marginal** otherwise. Reported with it: the medians of the four
-  quantities in the |b| bins 0–5°, 5–10°, 10–20°, 20–30°, and as a yardstick D(ϖ) between the pooled Part A
-  sets at 3.0 and 3.3 kpc (what a 0.3 kpc change in σ does to D).
-- When the primary PPC is not "established", every label below is followed by "(conditional: mock realism
-  <marginal | not established>)".
+**Posterior-predictive checks (PPC)** (S2). Each label is tagged by the PPC of its own mocks.
+- **Spherical PPC** (tags σ_true and f₅): five spherical mocks at the σ point value over the full footprint
+  (streams `t2cal_ppcs_<i>`), pooled, against the data's [M/H] < −1.5 stars. Judged on ϖ, G and BP − RP only;
+  |b| is reported but excluded from the judgement, because the data are flattened (q̂ ≈ 0.4) and a spherical
+  model puts too many stars at high latitude, so a |b| mismatch is expected and says nothing about the σ
+  calibration.
+- **Flattened PPC** (tags q_true): five flattened mocks at (σ_q, the q point value) at |b| ≥ 5° (streams
+  `t2cal_ppcf_<i>`), pooled, against the data's |b| ≥ 5° stars. Judged on ϖ, G, BP − RP and |b|.
+- For each quantity judged: the two-sample Kolmogorov–Smirnov distance D. With about 30,000 stars every p-value
+  is tiny, so each PPC uses D: **realism established** if every judged D ≤ 0.05; **realism not established** if
+  any judged D > 0.10; **marginal** otherwise. Reported with each: the medians of the four quantities in |b| bins
+  (0–5°, 5–10°, 10–20°, 20–30° for the spherical PPC; 5–10°, 10–20°, 20–30° for the flattened PPC), and as a
+  yardstick D(ϖ) between the pooled Part A sets at 3.0 and 3.3 kpc (what a 0.3 kpc change in σ does to D).
+- **Tags.** When a label's PPC is not "established", the label is followed by "(conditional: mock realism
+  <marginal | not established>)". With no q point value the flattened PPC is not run and the q label is followed
+  by "(conditional: mock realism not checked)".
 
 **Labels** (each in the order written; check failures first).
 - **σ_true (Part A).** **not evaluable (…)** if check (a) or (b) fails; **undetermined (interpolation)** if the
-  closure check fails; **consistent with 2.7 kpc** if the calibrated 95% interval lies within 2.4–3.0 kpc
-  (T2a's band); **different from 2.7 kpc** if it lies entirely outside it; **undetermined** otherwise.
-- **f₅ (calibrated, spherical; statistical interval only).** **not evaluable (…)** if the σ label is; 
-  **undetermined (interpolation)** if the σ closure check fails; **most within 5 kpc (calibrated)** if the
-  interval lies entirely above 0.5; **not most within 5 kpc (calibrated)** if entirely below; **undetermined**
-  otherwise. The spherical model is used because T2b's shape is undetermined (section 5).
+  closure check fails; **undetermined (beyond the grid)** if the in-grid side of the interval does not decide;
+  **consistent with 2.7 kpc** if the calibrated 95% interval lies within 2.4–3.0 kpc (T2a's band); **different
+  from 2.7 kpc** if it lies entirely outside it; **undetermined** otherwise.
+- **f₅ (calibrated, spherical).** **not evaluable (…)** if the σ label is; **undetermined (interpolation)** if
+  the σ closure check fails; **undetermined (beyond the grid)** if the in-grid side does not decide; **most
+  within 5 kpc (calibrated; statistical interval only)** if the interval lies entirely above 0.5; **not most
+  within 5 kpc (calibrated; statistical interval only)** if entirely below; **undetermined** otherwise. The
+  spherical model is used because T2b's shape is undetermined (section 5).
 - **q_true (Part B).** **not evaluable (…)** if check (a) fails for Part B or check (b) fails; **undetermined
-  (σ_q mismatch)** if check (c) fails; **undetermined (interpolation)** if the q closure check fails;
-  **undetermined (completeness)** if the data's q̂ = 0.397 is not below the 2.5th percentile of the q = 1.0
-  completeness set; **flattened (calibrated)** if the calibrated 95% interval lies entirely below 0.8 (T2b's
-  threshold); **undetermined** otherwise. ("Prolate" is not a label: it would need the interval entirely above
-  1.0, the grid's open end.)
-- **PPC.** As above.
+  (σ_q mismatch)** if check (c) fails or there is no q point value; **undetermined (interpolation)** if the q
+  closure check fails; **undetermined (beyond the grid)** if the in-grid side does not decide; **undetermined
+  (completeness)** if the data's q̂ = 0.397 is not below the lower bound of the q = 1.0 completeness set (its
+  2.5th percentile; after a reduction to 50 mocks, its normal-approximation lower bound median − 1.96 × 1.4826 ×
+  MAD); **flattened (calibrated; formal completeness model rejected as the cause)** if the calibrated 95%
+  interval lies entirely below 0.8 (T2b's threshold); **undetermined** otherwise. ("Prolate" is not a label: it
+  would need the interval entirely above 1.0, the grid's open end.)
+- **PPCs.** As above.
 
 **Why these choices.** The bands (2.4–3.0 kpc, 0.5 and 0.8) are the formal T2a and T2b thresholds, so the
 calibrated labels answer the same questions. The D thresholds are effect sizes for samples of tens of
@@ -942,9 +952,10 @@ percentile, so "flattened (calibrated)"; the PPC is unknown, because the referee
 - **Order.** Part A grid → mapping → Part A closure → Part B grid → mapping → Part B closure → completeness arm
   (q = 1.0, then q = 0.7 if allowed) → PPCs.
 - **Runtime**, from the formal run (0.13 s per version (ii) evaluation over the data's size; the T2a mocks about
-  1.5 s per fit; a flattened 5-start fit about 420 evaluations at 0.157 s): Part A with closure about
-  500 × 6 s ≈ 0.8 h; Part B with closure about 500 × 70 s ≈ 9.7 h; the completeness arm about 100–200 × 70 s
-  ≈ 2–4 h; the PPCs minutes. Total about 12–15 h.
+  1.5 s per fit; a flattened 5-start fit about 420 evaluations at 0.157 s, plus the spherical fit and mock
+  generation, so about 80–100 s per Part B mock): Part A with closure about 500 × 6 s ≈ 0.8 h; Part B with
+  closure about 500 × 80–100 s ≈ 11–14 h; the completeness arm about 100–200 × 80–100 s ≈ 2–6 h; the PPCs
+  minutes. Total about 15–19 h, so the 15 h reduction rule below is expected to fire.
 - **Reduction rule (delegated).** After the first 10 Part B mocks the run projects the total compute time from
   the summed per-mock compute times (not wall time). If the projection with the q = 0.7 completeness set is
   within 15 h, everything runs at 100. Otherwise the q = 0.7 completeness set is dropped; if the projection is
@@ -965,7 +976,7 @@ percentile, so "flattened (calibrated)"; the PPC is unknown, because the referee
 **What section 5 reports.** Both grids' percentile and MAD tables (σ̂ in version (ii), version (i) percentiles;
 q̂ and flattened σ̂), the colour SSD per σ set, checks (a), (b), (c) and the closure medians, the point values
 and both 95% intervals (open ends marked), the calibrated spherical f₅ and the reported flattened f₅, the
-completeness arm, both PPC tables with the yardstick, the four labels, the mock counts actually used, the
+completeness arm, both PPC tables with the yardstick and each label's tag, the four labels, the mock counts actually used, the
 runtime and the reduction decision.
 
 ## 5. Results
