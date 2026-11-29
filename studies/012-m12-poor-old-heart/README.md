@@ -915,7 +915,8 @@ How a coding agent answers "what if" questions about this study without touching
 
 | Knob (`PARAMS`) | Meaning | Safe range | Cache only, or new data (size)? |
 |---|---|---|---|
-| `parts` | which tests to run (`t1` always; `t2`, `t3`, `t4`, `t5`, `t6`) | any subset; `["t1", "t3", "t5", "t6"]` runs in minutes | cache only |
+| `parts` | which tests to run (`t1` always; `t2`, `t3`, `t4`, `t5`, `t6`), or `["chk"]` alone for R22-CHK (section 4.14; writes only `r22_chk.json`, records `provenance_chk.json`, `run_info_chk.json`) | any subset of the six; `["t1", "t3", "t5", "t6"]` runs in minutes; `["chk"]` about 5–10 min. A formal run accepts only the six parts or `["chk"]` | cache only |
+| `chk_extra_bin`, `chk_tol`, `chk_rapo_pixels`, `chk_pixel_min`, `chk_rgc_kpc`, `chk_boot`, `chk_frame_tol_deg`, `chk_frame_r0_grid` | R22-CHK (section 4.14): the extra bin for R22's −1.5 point, the match tolerance, V2's R_apo pixels and minimum stars, the R_GC cut, bootstrap resamples, the frame-test tolerance and R0 grid | registered [−1.6, −1.4], 0.05, [3.0, 7.0, 0.5], 20, 4.0, 200, 1.0, [7.5, 9.0, 0.05]; a formal chk run needs these values (`chk_boot` any integer ≥ 200), an exploration may change them (e.g. `chk_rgc_kpc=3.0`, `chk_boot=20`) | cache only |
 | `t2_mh_range` | [M/H] range of the T2 sample (lo ≤ [M/H] < hi) | e.g. `[-2.5, -2.0]`, `[-2.0, -1.5]`, `[-1.5, -1.0]` (σ per bin, section 4.9) | cache only |
 | `t2a_boot`, `t2a_mocks`, `t2b_boot`, `t2b_mocks` | bootstrap resamples and mocks of T2 | an exploration may lower them (a formal run may not) | cache only |
 | `t2b_bmin_deg` | latitude cut of T2b | 3–10 | cache only |
@@ -950,7 +951,9 @@ How a coding agent answers "what if" questions about this study without touching
   `latitude_variants`, `control`; `mocks`: LF, extinction grid; `grid_check`); `t3.json` (`primary`, `all_rapo`
   with intervals and labels, `w0`, `vphi`); `t4.json` (`label`, `broken`, `variants`, `elasticity`); `t5.json`
   (`samples` with g and a₅); `t6.json` (`table`, `r22_choices_mass`); `summary.json` (`labels`,
-  `reading_reproduction`, `reading_robustness`, `timing`).
+  `reading_reproduction`, `reading_robustness`, `timing`); `r22_chk.json` (section 4.14: `status`, `not_testable`,
+  `frame` with every form's median and `chosen_form`, `curve` with `variants` (per bin value, n, SE), `points` and
+  `label`, `counts` with `samples`, `s7_excluded`, `statements` (primary and secondary labels) and `subset`).
 - Example questions:
   - "Is the extent different for the most metal-poor stars?" → `--set t2_mh_range=[-2.5,-2.0] --set parts=["t2"]`
     with fewer mocks (section 4.9, no verdict).

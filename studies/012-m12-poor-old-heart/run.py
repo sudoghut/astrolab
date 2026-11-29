@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import chk012 as X
 import data012 as D
 import kin012 as K
 import model012 as M
@@ -114,6 +115,15 @@ PARAMS = {
     "t6_snr_min": 5.0,
     "t6_mg_max": 0.5,
     "t6_target_msun": 5.0e7,
+    # R22-CHK (README 4.14, T-070): used only by parts == ["chk"]
+    "chk_extra_bin": [-1.6, -1.4],
+    "chk_tol": 0.05,
+    "chk_rapo_pixels": [3.0, 7.0, 0.5],
+    "chk_pixel_min": 20,
+    "chk_rgc_kpc": 4.0,
+    "chk_boot": 200,
+    "chk_frame_tol_deg": 1.0,
+    "chk_frame_r0_grid": [7.5, 9.0, 0.05],
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
@@ -141,6 +151,13 @@ ALL_PARTS = ["t1", "t2", "t3", "t4", "t5", "t6"]
 FORMAL_FIXED = {"parts": ALL_PARTS, "grid_nodes": 300, "ext_a_grid": [0.0, 5.0, 0.05],
                 "ext_bd_grid_deg": [1.0, 20.0, 0.5], "t2_mh_range": [-99.0, -1.5]}
 _RUN_ONLY = ("stop_after_hours", "timing_evals", "parts", "checkpoint_subdir", "first_download")
+# README 4.14: a formal R22-CHK run is parts == ["chk"] with these registered values (chk_boot: any integer
+# >= CHK_BOOT_FLOOR).
+CHK_PARTS = ["chk"]
+CHK_REGISTERED = {"chk_extra_bin": [-1.6, -1.4], "chk_tol": 0.05, "chk_rapo_pixels": [3.0, 7.0, 0.5],
+                  "chk_pixel_min": 20, "chk_rgc_kpc": 4.0, "chk_frame_tol_deg": 1.0,
+                  "chk_frame_r0_grid": [7.5, 9.0, 0.05]}
+CHK_BOOT_FLOOR = 200
 
 
 def rng_for(seed, name):
@@ -872,6 +889,10 @@ def run_t4(P, store, ctx, mh, joined, base, t2_ok, k, grid_ok=True):
 
 def main(ctx):
     P = dict(PARAMS)
+    if list(P["parts"]) == CHK_PARTS:
+        return main_chk(ctx, P)
+    if "chk" in P["parts"]:
+        raise ValueError('R22-CHK runs alone: parts = ["chk"] (README 4.14)')
     parts = set(P["parts"])
     formal = is_formal_run(ctx)
     if formal:
@@ -916,6 +937,120 @@ def main(ctx):
     else:
         ctx.log(f"exploration checkpoints kept in {store.dir} (delete them when done)")
     return files["summary"]
+
+
+# =============================================================================================
+# R22-CHK (README 4.14, T-070): its own branch, taken before timing, the checkpoint store and any
+# checkpoint handling; it writes only results/r22_chk.json (records with the suffix _chk) and never
+# load.json, summary.json or t1-t6, also when a load check stops.
+
+def check_chk_params(P):
+    off = {k: P[k] for k, v in CHK_REGISTERED.items() if P[k] != v}
+    b = P["chk_boot"]
+    if not (isinstance(b, int) and not isinstance(b, bool) and b >= CHK_BOOT_FLOOR):
+        off["chk_boot"] = b
+    if off:
+        raise ValueError(f"a formal R22-CHK run needs the registered chk_* values of README 4.14: {off}")
+
+
+def main_chk(ctx, P):
+    if is_formal_run(ctx):
+        check_chk_params(P)
+    ctx.record_suffix = "_chk"
+    try:
+        paths = fetch_files(ctx, P)
+        mh, kin, joined, load = load_and_check(paths, P, ctx)
+    except D.StopRun as e:
+        out = {"status": "not evaluable", "reason": f"stopped at load: {e.args[0]}", "params": P}
+        ctx.save("r22_chk", out)
+        ctx.log(f"R22-CHK not evaluable: {e.args[0]}")
+        return {"status": out["status"], "reason": out["reason"]}
+    res = run_chk(P, ctx, mh, joined, load)
+    ctx.save("r22_chk", res | {"params": P})
+    return {"status": res["status"], "curve_label": res["curve"]["label"]["label"],
+            "subset_label": res["counts"]["subset"]["label"], "frame": res["frame"]["label"]}
+
+
+def run_chk(P, ctx, mh, joined, load):
+    mhv_all = mh["mh"].to_numpy(float)
+    l_all, b_all = mh["l"].to_numpy(float), mh["b"].to_numpy(float)
+    rows = joined["mh_row"].to_numpy()
+    mhv = joined["mh"].to_numpy(float)
+    f = K.ratio(joined["jr"], joined["jphi"], joined["jz"])
+    rapo = joined["rapo"].to_numpy(float)
+    have_pos = all(c in joined.columns for c in ("x", "y", "z"))
+    # frame test (README 4.14)
+    if have_pos:
+        fr = X.frame_test(joined["x"].to_numpy(float), joined["y"].to_numpy(float), joined["z"].to_numpy(float),
+                          l_all[rows], b_all[rows], float(P["R0_kpc"]), frange(P["chk_frame_r0_grid"]),
+                          float(P["chk_frame_tol_deg"]))
+    else:
+        fr = {"label": "unclear", "accepted": None, "chosen_form": None, "reason": "no x, y, z in the file"}
+    form = fr["chosen_form"]
+    if form is not None:
+        r3, rc = X.galcen_radii(joined["x"], joined["y"], joined["z"], form)
+    rgc = float(P["chk_rgc_kpc"])
+    # Part A
+    lo, hi = P["t3_rapo_kpc"]
+    prim = (rapo > lo) & (rapo < hi)
+    allr = np.ones_like(prim)
+    plx = mh["parallax"].to_numpy(float)[rows] if "parallax" in mh.columns else np.full(len(joined), np.nan)
+    err = mh["parallax_error"].to_numpy(float)[rows] if "parallax_error" in mh.columns else np.full(len(joined), np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        snr_ok = (plx / err) >= 5.0
+    spec = {"V0": (prim, "mean"), "V1": (prim, "median"), "V2": (prim, "pixel"), "V3": (allr, "mean"),
+            "V4": (rapo < 5.0, "mean"), "V7": (prim & snr_ok, "mean"), "V8": (allr, "median")}
+    if form is not None:
+        spec |= {"V5": (r3 < rgc, "mean"), "V6": (rc < rgc, "mean"), "V9": (r3 < rgc, "median")}
+    bl = X.bins(P["t3_bin_centers"], P["t3_bin_width"], P["chk_extra_bin"])
+    edges = frange(P["chk_rapo_pixels"])
+    tables, points = {}, {}
+    ok_f = np.isfinite(f) & np.isfinite(mhv)
+    for v in X.VARIANTS:
+        if v not in spec:
+            tables[v] = "not computable (frame unclear)"
+            points[v] = None
+            continue
+        sample, kind = spec[v]
+        sample = sample & ok_f
+        tables[v] = X.variant_values(mhv, f, rapo, sample, kind, bl, edges, int(P["chk_pixel_min"]),
+                                     rng_for(P["seed"], f"chk_{v}"), int(P["chk_boot"]))
+        tables[v] = {"sample_n": int(sample.sum()), "statistic": kind, "bins": tables[v]}
+        points[v] = X.point_values(tables[v]["bins"])
+    clabel = X.curve_label(points, float(P["chk_tol"]))
+    # Part B
+    c = {"S0": X.counts(mhv_all), "S1": X.counts(mhv)}
+    if form is not None:
+        c["S2"] = X.counts(mhv[r3 < rgc])
+        c["S3"] = X.counts(mhv[rc < rgc])
+        c["S4"] = X.scaled_counts(c["S0"], c["S2"], c["S1"])
+        c["S5"] = X.scaled_counts(c["S0"], c["S3"], c["S1"])
+    else:
+        c.update({k: None for k in X.FRAME_SAMPLES})
+    plx_all = mh["parallax"].to_numpy(float) if "parallax" in mh.columns else np.full(len(mh), np.nan)
+    err_all = mh["parallax_error"].to_numpy(float) if "parallax_error" in mh.columns else np.full(len(mh), np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        c["S6"] = X.counts(mhv_all[(plx_all / err_all) >= 5.0])
+    m3, mc, no_plx, le0 = X.s7_masks(l_all, b_all, plx_all, float(P["plx_zp_mas"]), float(P["R0_kpc"]), rgc)
+    c["S7r"] = X.counts(mhv_all[m3])
+    c["S7R"] = X.counts(mhv_all[mc])
+    s7_excluded = {"no_parallax": X.counts(mhv_all[no_plx]), "plx_corr_le_0": X.counts(mhv_all[le0])}
+    labels = X.statement_labels(c)
+    subset = X.subset_label(labels)
+    out = {"status": "evaluated",
+           "not_testable": {"other_mh_column": "not testable (not in the files): only mh_xgboost_rgb",
+                            "dv_rvs_cut": "not testable (not in the files): no RVS-error column"},
+           "columns": {"mh": load["L2"]["columns_mh"], "kin": load["L2"]["columns_kin"]},
+           "frame": fr,
+           "curve": {"r22_points": {"A": {"bin": list(P["chk_extra_bin"]), "r22": X.POINT_A[1]},
+                                    "B": {"bin_centre": X.POINT_B[0], "r22": X.POINT_B[1]}},
+                     "figure_readings_approx": {"-1.0": 0.68, "-0.6": 0.95, "-1.3 (Fig. 6 caption, paraphrase)": 0.3},
+                     "variants": tables, "points": points, "label": clabel},
+           "counts": {"samples": c, "s7_excluded": s7_excluded, "statements": labels, "subset": subset},
+           "diagnostics": {"s7_n_no_parallax_lt_m1": int((no_plx & (mhv_all < -1.0)).sum()),
+                           "s7_n_plx_corr_le0_lt_m1": int((le0 & (mhv_all < -1.0)).sum())}}
+    ctx.log(f"R22-CHK: frame {fr['label']}; curve {clabel['label']} {clabel['variants']}; subset {subset['label']}")
+    return out
 
 
 def pipeline(ctx, P, parts, store, mh, joined, load, t2_ok):

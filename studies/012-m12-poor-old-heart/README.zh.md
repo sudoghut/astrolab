@@ -519,7 +519,8 @@ V7 用原始视差与 ≥ 5：R22 在第 II.2 节写"≥ 5"，在第 II.4 节写
 
 | 旋钮（`PARAMS`） | 含义 | 安全范围 | 只用缓存，还是需要新数据（大小）？ |
 |---|---|---|---|
-| `parts` | 运行哪些检验（`t1` 总是运行；`t2`、`t3`、`t4`、`t5`、`t6`） | 任意子集；`["t1", "t3", "t5", "t6"]` 几分钟可完成 | 只用缓存 |
+| `parts` | 运行哪些检验（`t1` 总是运行；`t2`、`t3`、`t4`、`t5`、`t6`），或单独的 `["chk"]` 运行 R22-CHK（第 4.14 节；只写 `r22_chk.json`，记录文件为 `provenance_chk.json`、`run_info_chk.json`） | 六个部分的任意子集；`["t1", "t3", "t5", "t6"]` 几分钟可完成；`["chk"]` 约 5–10 分钟。正式运行只接受六个部分或 `["chk"]` | 只用缓存 |
+| `chk_extra_bin`、`chk_tol`、`chk_rapo_pixels`、`chk_pixel_min`、`chk_rgc_kpc`、`chk_boot`、`chk_frame_tol_deg`、`chk_frame_r0_grid` | R22-CHK（第 4.14 节）：R22 在 −1.5 处数字的额外箱、吻合容差、V2 的 R_apo 像素与最少星数、R_GC 截断、自助法重抽样次数、坐标系检验的容差与 R0 网格 | 登记值 [−1.6, −1.4]、0.05、[3.0, 7.0, 0.5]、20、4.0、200、1.0、[7.5, 9.0, 0.05]；正式的 chk 运行必须用这些值（`chk_boot` 为任意 ≥ 200 的整数），对话探索可以改（例如 `chk_rgc_kpc=3.0`、`chk_boot=20`） | 只用缓存 |
 | `t2_mh_range` | T2 样本的 [M/H] 范围（lo ≤ [M/H] < hi） | 例如 `[-2.5, -2.0]`、`[-2.0, -1.5]`、`[-1.5, -1.0]`（逐箱的 σ，第 4.9 节） | 只用缓存 |
 | `t2a_boot`、`t2a_mocks`、`t2b_boot`、`t2b_mocks` | T2 的自助重采样与模拟次数 | 探索可以调低（正式运行不可以） | 只用缓存 |
 | `t2b_bmin_deg` | T2b 的纬度截断 | 3–10 | 只用缓存 |
@@ -536,7 +537,7 @@ V7 用原始视差与 ≥ 5：R22 在第 II.2 节写"≥ 5"，在第 II.4 节写
   （输出在 `explore/<date>-<topic>/`，不入库）。读入 150 万行并做 L1–L7 检查需要几分钟；之后 `parts=["t1","t3","t5","t6"]` 几分钟可完成，而 T2 需要数小时（20,000 颗星、300 个节点时一次似然求值约 0.08–0.14 秒）。探索的断点放在缓存的 `s012_checkpoints/explore/<date>-<topic>/` 下（用完即删），与正式运行的断点分开。把 `first_download` 改回 `False` 不改变断点键，因此下载之后暂停的正式运行可以从断点继续。
 - `run.py` 没有覆盖的分析：在 `explore/<name>.py` 写带 `def main(ctx)` 的脚本，用
   `python -m astrolab explore 012-m12-poor-old-heart --tag <topic> --script explore/<name>.py` 运行。
-- 结果文件与键：`load.json`（L1–L7：`L1` 校验和，`L2` 列映射与是否存在，`L3_*` 重复，`L4` 连接比例，`L5` 符号与单位，`L6` 判定的截断，`L7` [M/H] 范围）；`t1.json`（`counts`，带计数标签与比例标签的 `statements`，`pairs`，`summary`）；`t2.json`（`t2a`：`fits`、`intervals`、`mock_bias`、`reproduction_label`、`population_label`、`reference_fits`；`t2b`：`checks`、含第 1 步拟合与 q 剖面的 `data`、`step2`、`shape_label`、`f5`、`f5_interval`、`f5_label`、`latitude_variants`、`control`；`mocks`：光度函数、消光网格；`grid_check`）；`t3.json`（带区间与标签的 `primary`、`all_rapo`，`w0`，`vphi`）；`t4.json`（`label`、`broken`、`variants`、`elasticity`）；`t5.json`（含 g 与 a₅ 的 `samples`）；`t6.json`（`table`、`r22_choices_mass`）；`summary.json`（`labels`、`reading_reproduction`、`reading_robustness`、`timing`）。
+- 结果文件与键：`load.json`（L1–L7：`L1` 校验和，`L2` 列映射与是否存在，`L3_*` 重复，`L4` 连接比例，`L5` 符号与单位，`L6` 判定的截断，`L7` [M/H] 范围）；`t1.json`（`counts`，带计数标签与比例标签的 `statements`，`pairs`，`summary`）；`t2.json`（`t2a`：`fits`、`intervals`、`mock_bias`、`reproduction_label`、`population_label`、`reference_fits`；`t2b`：`checks`、含第 1 步拟合与 q 剖面的 `data`、`step2`、`shape_label`、`f5`、`f5_interval`、`f5_label`、`latitude_variants`、`control`；`mocks`：光度函数、消光网格；`grid_check`）；`t3.json`（带区间与标签的 `primary`、`all_rapo`，`w0`，`vphi`）；`t4.json`（`label`、`broken`、`variants`、`elasticity`）；`t5.json`（含 g 与 a₅ 的 `samples`）；`t6.json`（`table`、`r22_choices_mass`）；`summary.json`（`labels`、`reading_reproduction`、`reading_robustness`、`timing`）；`r22_chk.json`（第 4.14 节：`status`、`not_testable`、`frame`（每种形式的中位角度与 `chosen_form`）、`curve`（`variants` 每个箱的值、星数、标准误差，`points` 与 `label`）、`counts`（`samples`、`s7_excluded`、`statements` 的主要与次要标签、`subset`））。
 - 示例问题：
   - "最贫金属的星尺度不同吗？" → `--set t2_mh_range=[-2.5,-2.0] --set parts=["t2"]`，并减少模拟次数（第 4.9 节，不作判定）。
   - "转动趋势依赖远心距范围吗？" → `--set t3_rapo_kpc=[1.0,5.0] --set parts=["t3"]`。
