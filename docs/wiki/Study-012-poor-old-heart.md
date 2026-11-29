@@ -865,6 +865,22 @@ The formal run finished on 2026-11-24 (three sessions from checkpoints, 23.3 h o
 - In the Lean decomposition, `gap_pure` became `stat_pure` (R22 Section III.2: the low-[M/H] portion "is
   not severely contaminated by spurious [M/H] estimates"), so four gaps remain.
 
+*R22-CHK (T-070, 2026-11-29; README section 4.14 pre-registration, section 5 results, section 6 referee).* A
+set of descriptive checks of the two open questions; it changes no label.
+- **The J_φ/J_tot curve.** Ten pre-registered variants were compared with R22's quoted 0.25 at −1.5 and ∼0.9 at
+  −0.8. Only V8, the median over all apocentres, matches both (0.275 and 0.897). R22's stated sample and
+  statistic (V0: 3 < R_apo < 7 kpc, mean) give 0.305 and 0.695. The referee (post hoc) points out three things:
+  - V8 differs from R22's sample and statistic, and different mechanisms carry the two points;
+  - point A is matched by almost every variant;
+  - V8 misses R22's third number, "∼0.3 at [M/H]=−1.3" (Section III.3).
+  So "matched by V8" is not a physical explanation.
+- **The count definition.** Under the registered parallax convention (0.02 mas zero point, R0 = 8.2 kpc), an
+  R_GC < 4 kpc cut gives 15,612 (3D) or 20,065 (cylindrical) stars below −1.5. Neither is ∼18,000, so the subset
+  label is "not supported". But the file's own positions use d = 1/ϖ with no zero point and astropy's
+  R0 = 8.122 kpc, z_sun = 20.8 pc, and under that convention the cylindrical count is 18,077. Over zero points
+  of 0–0.04 mas the counts span about 13.8k–21k (referee). The question is therefore undetermined by distance
+  systematics. A forward-modelled count is registered as T-072.
+
 ### Glossary
 
 | Term | Meaning |
@@ -887,6 +903,9 @@ The formal run finished on 2026-11-24 (three sessions from checkpoints, 23.3 h o
 
 Newest first.
 
+- 2026-11-29: R22-CHK (T-070) added to part 3: the J_φ/J_tot curve is matched only by the median over all
+  apocentres (not a physical explanation, referee); the R_GC < 4 kpc subset label is "not supported", but
+  distance systematics decide it (18,077 under the file's own convention). Follow-up T-072.
 - 2026-11-29: the run's 9.9 MB provenance record is committed in a digested form (T-071, user's choice):
   `results/provenance.json` (146 kB) keeps every record and fingerprints the long source_id lists; the
   full file is kept in the astrolab cache. No result changes.
@@ -1371,6 +1390,18 @@ exact ⟨m, c, a, pg⟩
 - 在 Lean 拆解中，`gap_pure` 改为 `stat_pure`（R22 第 III.2 节：低 [M/H] 部分"is not severely contaminated
   by spurious [M/H] estimates"），剩下四个缺口。
 
+*R22-CHK（T-070，2026-11-29；README 第 4.14 节预注册，第 5 节结果，第 6 节审稿）。* 对两个开放问题的一组描述性检查，不改变任何标签。
+- **J_φ/J_tot 曲线。** 十个预注册的变体与 R22 引用的 −1.5 处 0.25、−0.8 处约 0.9 比较。只有 V8（全部远心距上的中位数）两点都吻合
+  （0.275 与 0.897）。R22 所述的样本与统计量（V0：3 < R_apo < 7 kpc，均值）给出 0.305 与 0.695。审稿人（事后）指出三点：
+  - V8 在样本与统计量上都不同于 R22，两个点由不同的机制吻合；
+  - A 点几乎所有变体都吻合；
+  - V8 不符合 R22 的第三个数字"∼0.3 at [M/H]=−1.3"（第 III.3 节）。
+  所以"与 V8 吻合"不是物理解释。
+- **计数的定义。** 按登记的视差约定（零点 0.02 mas，R0 = 8.2 kpc），R_GC < 4 kpc 的截断在 −1.5 以下给出 15,612 颗（三维）或 20,065 颗（柱坐标），
+  都不是约 18,000，所以子集标签为"不支持"。但文件自身的位置用 d = 1/ϖ、不加零点，并采用 astropy 的 R0 = 8.122 kpc、z_sun = 20.8 pc；按这个约定，
+  柱坐标计数为 18,077 颗。零点取 0–0.04 mas 时计数约在 13.8k–21k 之间（审稿）。因此这个问题由距离的系统误差决定，无法判定。
+  正向建模的计数登记为 T-072。
+
 ### 术语表
 
 | 术语 | 含义 |
@@ -1393,6 +1424,7 @@ exact ⟨m, c, a, pg⟩
 
 按时间倒序。
 
+- 2026-11-29：第三部分补上 R22-CHK（T-070）：J_φ/J_tot 曲线只与全部远心距上的中位数吻合（不是物理解释，审稿）；R_GC < 4 kpc 的子集标签为"不支持"，但由距离系统误差决定（按文件自身约定为 18,077）。后续 T-072。
 - 2026-11-29：运行的 9.9 MB 来源记录以摘要格式入库（T-071，用户的选择）：`results/provenance.json`（146 kB）保留每条记录，长的 source_id 列表只记指纹；完整文件保存在 astrolab 缓存目录。结果不变。
 - 2026-11-25：第三部分补上结果（T1–T6，读法"未复现"与"受到挑战"，审稿的事后限定）；第二部分：`gap_pure` 改为 `stat_pure`（R22 在第 III.2 节陈述了尾巴的纯度），`gap_template` 的注释改为只有它对本样本的适用性是我们补上的；剩下四个缺口。后续 T-069、T-070。
 - 2026-11-21：预注册审查第 2 轮：第三部分的 T2b 与预注册一致（假阳性检查的范围及其在拟合 σ 处的第二组模拟；q 的剖面似然区间及其构造）。
