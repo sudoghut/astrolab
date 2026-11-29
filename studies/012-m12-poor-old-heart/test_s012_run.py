@@ -109,7 +109,9 @@ SMALL = {"grid_nodes": 60, "grid_max_nodes": 120, "grid_check_tol_kpc": 10.0, "t
          "t2b_boot": 2, "t2b_mocks": 3, "t2b_starts": 2, "ext_a_grid": [0.0, 0.5, 0.5],
          "ext_bd_grid_deg": [5.0, 10.0, 5.0], "t3_boot": 30, "t3_w0_mocks": 3, "t4_realisations": 2,
          "t4_noise_dex": [0.1], "t4_boot": 30, "t5_boot": 50, "ref_max_stars": 300, "timing_evals": 1,
-         "t2b_bmin_variants_deg": [8.0], "t3_R0_variants_kpc": [8.0], "stop_after_hours": 0.0}
+         "t2b_bmin_variants_deg": [8.0], "t3_R0_variants_kpc": [8.0], "stop_after_hours": 0.0,
+         # the six-part pipeline, whatever the committed value (["chk"] during an R22-CHK run, README 4.14)
+         "parts": ["t1", "t2", "t3", "t4", "t5", "t6"]}
 
 
 def _setup(tmp_path, monkeypatch, **kw):
@@ -363,26 +365,38 @@ def test_md5_mismatch_stops(tmp_path, monkeypatch):
     assert "L1" in s["status"]
 
 
-def test_formal_floors_enforced(monkeypatch):
+def _formal(run, tmp_path, monkeypatch):
+    """A formal-run context pointing at a temporary results folder (run.HERE patched)."""
+    monkeypatch.setattr(run, "HERE", tmp_path)
+
+    class Formal:
+        max_save_bytes = None
+        results = tmp_path / "results"
+    assert run.is_formal_run(Formal())
+    return Formal()
+
+
+def test_formal_floors_enforced(tmp_path, monkeypatch):
     run = _import("run")
+    monkeypatch.setitem(run.PARAMS, "parts", list(run.ALL_PARTS))
     monkeypatch.setitem(run.PARAMS, "t2a_mocks", 10)
-
-    class Formal:
-        max_save_bytes = None
-        results = HERE / "results"
     with pytest.raises(ValueError, match="floors"):
-        run.main(Formal())
+        run.main(_formal(run, tmp_path, monkeypatch))
 
 
-def test_formal_run_needs_all_parts(monkeypatch):
+def test_formal_run_needs_all_parts(tmp_path, monkeypatch):
     run = _import("run")
-    monkeypatch.setitem(run.PARAMS, "parts", ["t1"])
+    for parts in (["t1"], ["t1", "t2"]):
+        monkeypatch.setitem(run.PARAMS, "parts", parts)
+        with pytest.raises(ValueError, match="all parts"):
+            run.main(_formal(run, tmp_path, monkeypatch))
 
-    class Formal:
-        max_save_bytes = None
-        results = HERE / "results"
-    with pytest.raises(ValueError, match="all parts"):
-        run.main(Formal())
+
+def test_formal_chk_parts_reach_main_chk(tmp_path, monkeypatch):
+    run = _import("run")
+    monkeypatch.setitem(run.PARAMS, "parts", ["chk"])
+    monkeypatch.setattr(run, "main_chk", lambda ctx, P: {"reached": "main_chk", "parts": P["parts"]})
+    assert run.main(_formal(run, tmp_path, monkeypatch)) == {"reached": "main_chk", "parts": ["chk"]}
 
 
 def test_params_defaults_are_preregistered():
@@ -394,8 +408,11 @@ def test_params_defaults_are_preregistered():
     assert P["grid_nodes"] == 300 and P["R0_kpc"] == 8.2 and P["plx_zp_mas"] == 0.02
     assert P["t2_mh_range"][1] == -1.5 and P["subsample_seed"] == 12012
     assert len(run.frange(P["ext_a_grid"])) == 101 and len(run.frange(P["ext_bd_grid_deg"])) == 39
+    # the committed parts are the six-part run, or ["chk"] while an R22-CHK run is triggered (README 4.14)
+    assert P["parts"] in (run.ALL_PARTS, run.CHK_PARTS)
     for k, v in run.FORMAL_FIXED.items():
-        assert P[k] == v
+        if k != "parts":
+            assert P[k] == v
     assert run.MIN_MH_ROWS == 1_000_000 and run.mass_r22(20000) == 20000 * 800 * 2.5
     assert run.FILES["mh"]["md5"] == "7257c98622573a4a625571fc973859c5"
     assert run.FILES["kin"]["md5"] == "b220c27aacff1f2f03d5a1f2b5fca147"
