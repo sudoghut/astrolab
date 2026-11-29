@@ -1481,6 +1481,8 @@ def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, r
     m79 = mods["col3"]
     free = list(m79.setup.free)
     frec, srec, rd, probs = wctl_records(rdiag_path, rconv_path, free, n_s=num)
+    if not probs and (formal is None or "error" in formal):
+        probs = [f"formal reference: {(formal or {}).get('error', 'missing')}"]
     if probs:
         ctx.log(f"R-WCTL records: {probs}")
         return wctl_not_evaluable("records", probs)
@@ -1499,15 +1501,25 @@ def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, r
     ctx.log(f"R-WCTL checks (a), (b) passed; r = {num}/{den}")
     names = list(P["rwctl_seeds"])
     models = {names[0]: mW, names[1]: mW, names[2]: mS79, names[3]: mS79}
-    whats = {names[0]: "with weights x 149/79", names[1]: "with weights x 149/79",
-             names[2]: "with sample S and weights x 79/149", names[3]: "with sample S and weights x 79/149"}
+    w_what = f"with weights × {num}/{den}"
+    s_what = f"with sample S with weights × {den}/{num}"
+    whats = {names[0]: w_what, names[1]: w_what, names[2]: s_what, names[3]: s_what}
     keys = dict(zip(names, ("W1", "W2", "S79a", "S79b")))
     fits = {}
     for name in names:
-        res = mcmc(P, store, name, models[name], W.k24_vector(3), ctx)
+        t0 = time.time()
+        try:
+            res = mcmc(P, store, name, models[name], W.k24_vector(3), ctx)
+        except RuntimeError as e:                   # README 4.12: walkers that cannot be placed stop the run
+            if "could not place walkers" not in str(e):
+                raise
+            ctx.log(f"R-WCTL {name}: {e}")
+            return wctl_not_evaluable("initialisation", [f"{name}: {e}"])
         row = diag_fit_row(P, models[name], res, whats[name])
         row["n_points"] = int(models[name].data.n_clouds)
         row["weight_sum"] = float(np.sum(models[name].w_co))
+        row["n_eff"] = WC.n_eff(row["chain"])
+        row["elapsed_s"] = round(time.time() - t0, 1)
         fits[keys[name]] = row
         ctx.log(f"R-WCTL {keys[name]}: {row['label']} (count {row['count']}, D6 {row['D6']:.3f})")
     records = {"F": frec, "S": srec} | fits
@@ -1517,6 +1529,7 @@ def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, r
     ctx.log(f"R-WCTL reading: {ev['reading']}")
     return {"post_hoc": True, "status": "evaluated", "reading": ev["reading"], "labels": ev["labels"],
             "legs": ev["per_parameter"], "fits": fits, "D6": d6, "halfwidth_over_prior_sigma": ratios,
+            "n_eff": {k: WC.n_eff(v["chain"]) for k, v in records.items()},
             "ratio": [num, den], "checks": {"a": "passed", "b": "passed"},
             "chain_short": [k for k, v in fits.items() if v["chain"]["chain_short"]],
             "note": "post hoc (README 4.12); R-DIAG's reading and every other label stay as recorded"}
@@ -1605,7 +1618,12 @@ def main_standalone(ctx, P, parts):
         raise RuntimeError("load check failed (README 3); nothing is written")
     if diag_tables is not None:                  # the sample checks stop the run before any fit (README 4.11)
         diag_in = diag_inputs(P, co, diag_tables, ctx)
-        diag_formal = diag_formal_reference(P, HERE / "results" / "rconv.json")
+        try:
+            diag_formal = diag_formal_reference(P, HERE / "results" / "rconv.json")
+        except RuntimeError as e:                # README 4.12: for wctl a missing record is "not evaluable (records)"
+            if "diag" in parts:
+                raise
+            diag_formal = {"error": str(e)}
     key = F.checkpoint_key({k: v for k, v in P.items() if k not in _RUN_ONLY} | {"standalone_parts": tag},
                            [HERE / "run.py", HERE / "wave011.py", HERE / "fit011.py", HERE / "stats011.py",
                             HERE / "diag011.py", HERE / "wctl011.py"], shas)

@@ -269,3 +269,77 @@ def test_wctl_path_chain_names_and_seeds(wctl_world):
 
 def test_wctl_check_a_failure_is_not_evaluable(wctl_world):
     assert wctl_world["bad"]["R_WCTL"]["status"] == "not evaluable (reweighting)"
+
+
+# --- gate-1 additions -----------------------------------------------------------------------------
+
+def test_prior_ratio_on_the_real_formal_delta():
+    rc = HERE / "results" / "rconv.json"
+    if not rc.exists():
+        pytest.skip("rconv.json not committed")
+    row = [r for r in json.loads(rc.read_text(encoding="utf-8"))["conventions"] if r["index"] == 0][0]
+    ratio = WC.prior_ratio(row["parameters"], W.PRIOR_GAUSS)
+    assert ratio["delta"] == pytest.approx(0.921, abs=0.001)
+
+
+def test_nan_sigma_and_zero_shift_are_undetermined():
+    assert WC.label(0.5, 0.5, float("nan"), 0.01, 1.0, 1.0) == ("undetermined", "sigma_f")
+    assert WC.label(0.5, 0.5, 0.01, 0.01, float("nan"), 1.0) == ("undetermined", "floor")
+    assert math.isnan(WC.n_eff({"tau_max": float("inf"), "n_walkers": 48, "n_steps": 10, "n_burn": 5}))
+    recs = {k: _rec(700.0, 50, 50) for k in ("F", "S", "W1", "W2", "S79a", "S79b")}
+    ev = WC.evaluate_legs(recs, W.K24_TABLE2[3], P0)
+    d = ev["per_parameter"]["delta"]
+    assert d["label"] == "undetermined" and d["label_reason"] == "floor" and math.isnan(d["f_F"])
+
+
+def test_wctl_run_with_check_b_failing(tmp_path):
+    g, d = _syn(79)
+    _, wo = W.fixed_weights(d, g, P0["bandwidth_pc"])
+    mods = {"col3": W.Model(run.setups(P0)["col3"], d, g, None, wo)}
+    ctx = TR._Ctx(tmp_path, {})
+    out = run.wctl_run(dict(P0), None, d, g, mods, None, {"v_P": W.k24_vector(3)}, ctx,
+                       rdiag_path=tmp_path / "rdiag.json", rconv_path=tmp_path / "rconv.json")
+    assert out["status"] == "not evaluable (records)" and out["problems"]
+
+
+def test_check_a_catches_a_wrong_weight_scaling():
+    g, d79 = _syn(79, seed=4)
+    _, w79 = W.fixed_weights(d79, g, P0["bandwidth_pc"])
+    m79 = W.Model(run.setups(P0)["col3"], d79, g, None, w79)
+    g, dS = _syn(149, seed=5)
+    _, wS = W.fixed_weights(dS, g, P0["bandwidth_pc"])
+    mS = W.Model(run.setups(P0)["col3"], dS, g, None, wS)
+    v = W.k24_vector(3)
+    pts = [{"x": x, "y": y, "z": z, "weight": w} for x, y, z, w in zip(dS.ox, dS.oy, dS.oz, wS)]
+    lnl = m79.loglike(m79.theta_of(v))
+    good = run.wctl_check_a(P0, m79, m79, mS, m79.clone(w_clouds=w79 * 149 / 79), mS.clone(w_clouds=wS * 79 / 149),
+                            v, lnl, pts, 149, 79)
+    assert good == []
+    bad = run.wctl_check_a(P0, m79, m79, mS, m79.clone(w_clouds=w79 * 2.0), mS.clone(w_clouds=wS * 79 / 149),
+                           v, lnl, pts, 149, 79)
+    assert any("W lnL" in p for p in bad) and any("weight sums" in p for p in bad)
+    bad = run.wctl_check_a(P0, m79, m79, mS, m79.clone(w_clouds=w79 * 149 / 79), mS.clone(w_clouds=wS * 0.5),
+                           v, lnl, pts, 149, 79)
+    assert any("S79 lnL" in p for p in bad)
+
+
+def test_walkers_that_cannot_be_placed_give_not_evaluable(monkeypatch, tmp_path):
+    def boom(*a, **k):
+        raise RuntimeError("could not place walkers at a finite posterior")
+    monkeypatch.setattr(run, "wctl_records", lambda *a, **k: ({}, {}, {"part_a": {}, "part_b": {}}, []))
+    monkeypatch.setattr(run, "wctl_check_a", lambda *a, **k: [])
+    monkeypatch.setattr(run.F, "init_walkers", boom)
+    g, d = _syn(79)
+    _, wo = W.fixed_weights(d, g, P0["bandwidth_pc"])
+    mods = {"col3": W.Model(run.setups(P0)["col3"], d, g, None, wo)}
+    g2, dS = _syn(149, seed=6)
+    inputs = {"samples": {"S": {"x": dS.ox, "y": dS.oy, "z": dS.oz}}}
+    store = run.F.Store(tmp_path / "ck", "k", None)
+    out = run.wctl_run(dict(P0), store, d, g, mods, inputs, {"v_P": W.k24_vector(3)}, TR._Ctx(tmp_path, {}))
+    assert out["status"] == "not evaluable (initialisation)"
+
+    def other(*a, **k):
+        raise RuntimeError("something else")
+    monkeypatch.setattr(run.F, "init_walkers", other)
+    with pytest.raises(RuntimeError, match="something else"):
+        run.wctl_run(dict(P0), store, d, g, mods, inputs, {"v_P": W.k24_vector(3)}, TR._Ctx(tmp_path, {}))
