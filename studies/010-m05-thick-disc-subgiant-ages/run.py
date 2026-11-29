@@ -3115,12 +3115,18 @@ def floor2_evaluate(P, sets, results, times, latents, data_b, n_a, n_b, data_d, 
             sb = {t: next((s for s in sets if s["part"] == "B" and s["truth"] == t and s["variant"] == v
                            and s["bin"] == b), None) for t in ("wide", "narrow")}
             rec = {"data": dat}
-            ok = {t: [r for r in results.get(sb[t]["k"], []) if not r.get("gen_fail") and not r.get("stage_fail")]
+            stats3 = ("T5_old", "T5_all", "T4_all")
+
+            def failed(r):                        # a failed stage or a non-finite statistic: a failed mock
+                return bool(r.get("stage_fail")) or not all(floor2_finite(r.get(x)) for x in stats3)
+            ok = {t: [r for r in results.get(sb[t]["k"], []) if not r.get("gen_fail") and not failed(r)]
                   if sb[t] else [] for t in sb}
             gen = any(r.get("gen_fail") for t in sb if sb[t] for r in results.get(sb[t]["k"], []))
-            nfail = max([sum(1 for r in results.get(sb[t]["k"], []) if r.get("stage_fail")) for t in sb if sb[t]] or [0])
-            data_fail = dat is None or dat.get("stage_fail") or any(
-                dat.get(x, 0.0) < -FLOOR2_NEG_TOL for x in ("T5_old", "T5_all", "T4_all"))
+            nfail = max([sum(1 for r in results.get(sb[t]["k"], []) if not r.get("gen_fail") and failed(r))
+                         for t in sb if sb[t]] or [0])
+            data_fail = (dat is None or bool(dat.get("stage_fail"))
+                         or not all(floor2_finite(dat.get(x)) for x in stats3)
+                         or any(dat[x] < -FLOOR2_NEG_TOL for x in stats3))
             for stat in ("T5_old", "T5_all", "T4_all"):
                 tw = [r[stat] for r in ok["wide"]]
                 tn = [r[stat] for r in ok["narrow"]]
@@ -3177,6 +3183,11 @@ def floor2_nll_ok(model, theta, K, recorded_nll, tol=None):
     """Check (a): the likelihood re-evaluated at a rebuilt fit reproduces the recorded NLL."""
     tol = FLOOR2_NLL_TOL if tol is None else tol
     return abs(float(model.mix_negll(np.asarray(theta, float), K)[0]) - float(recorded_nll)) <= tol
+
+
+def floor2_finite(x):
+    """A finite real number (None, NaN and inf are not)."""
+    return isinstance(x, (int, float, np.integer, np.floating)) and not isinstance(x, (bool, np.bool_))         and bool(np.isfinite(x))
 
 
 def floor2_mixed(readings):
@@ -3367,7 +3378,8 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
                     summ["recorded"] = {"T4": float(row3["dnll_same_k"]),
                                         "T5": (min(n4w, rec_n5w) - min(n4n, rec_n5n)) if rec_n5w is not None and rec_n5n is not None else None}
                     data_b[(v, b)] = summ
-                    neg = any(summ[x] < -FLOOR2_NEG_TOL for x in ("T5_old", "T5_all", "T4_all"))
+                    neg = any((not floor2_finite(summ[x])) or summ[x] < -FLOOR2_NEG_TOL
+                              for x in ("T5_old", "T5_all", "T4_all"))
                     data_ok[(v, b)] = not neg
                     nst = model.cells.nstar
                     truths[(v, b)] = {"wide": floor2_best45(fits[2], nst), "narrow": floor2_best45(fits[3], nst)}
