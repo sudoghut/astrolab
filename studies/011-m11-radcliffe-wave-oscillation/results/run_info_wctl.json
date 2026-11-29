@@ -1,0 +1,13 @@
+{
+ "study": "011-m11-radcliffe-wave-oscillation",
+ "finished_at": "2026-11-29T16:54:56+00:00",
+ "seconds": 4497.18,
+ "outputs": [
+  "rwctl.json",
+  "summary.json"
+ ],
+ "bytes_charged": 129191,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}
