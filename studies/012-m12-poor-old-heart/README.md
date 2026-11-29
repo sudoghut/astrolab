@@ -608,6 +608,9 @@ steps of 0.05 kpc (the value that minimises the median angle; reported).
   galcen_v_sun (irrelevant for positions); its tilt is the rotation by θ = arcsin(z_sun/R0) about the y axis.
   The accepted form (z_sun and R0) is used both for the angle test and for the R_GC cuts on the kinematics
   file's positions. S7 uses (l, b, d) directly with R0 = 8.2 kpc and no tilt.
+  Within an accepted convention, the form used is the one with the lowest median angular difference; ties
+  within 0.01° go to R0 = 8.2 kpc fixed, then to z_sun = 0. That single form is used for every R_GC cut (V5,
+  V6, V9, S2–S5); the chosen form and every form's median are reported.
 - Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, V9, S2, S3, S4, S5) is "not computable
   (frame unclear)". S7 does not depend on it.
 - Every median is reported. The Zenodo record's description is the prior and is quoted in section 5; it does
@@ -657,6 +660,8 @@ to V0. It is a consistency check, not a candidate explanation: it is reported on
     while V0 matches neither, or has summed |diff| ≤ 0.5 × V0's summed |diff| over the two points (all are
     listed);
   - **"not matched"**, otherwise.
+- A missing or non-finite value (for example V2 with no qualifying pixel, or an empty R_GC bin) cannot match a
+  point and cannot satisfy the summed-distance test.
 - No variant outside the table is labelled. Further combinations are explorations (section 8).
 
 **Part B, the counts.** N([M/H] < −2), N(< −1.5) and N(< −1) are computed in these samples.
@@ -712,7 +717,11 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
     formal-run validation and the tests so that exactly two values of `parts` are accepted: the six parts, or
     `["chk"]` with every `chk_*` at its pre-registered value (below) and `chk_boot` ≥ 200; (3) make the chk
     branch skip timing, checkpoints and the formal clean-up, and save only `r22_chk.json` with the record
-    suffix `_chk`. This implementation passes the dual gate before the run.
+    suffix `_chk`; (4) give the chk branch its own stop path: if `load_and_check` must run first, the chk
+    branch calls it inside its own `try`, and on any `StopRun` or check failure it writes only `r22_chk.json`
+    with status "not evaluable" and the reason (or nothing), and never touches `load.json`, `summary.json` or
+    `t1.json`–`t6.json` (today `main()` saves `load` and `summary` when a load check stops). This
+    implementation passes the dual gate before the run.
   - The trigger is then a temporary committed PARAMS edit, `"parts": ["chk"]`, reset to the six parts right
     after the run and logged, as with `first_download`.
 - **What the chk path does not do.** It does not call `timing_estimate`, the checkpoint store,
@@ -723,7 +732,7 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
   must match. The chk run re-reads the 235 cached Gaia queries, so its provenance is written in the T-071
   digested form (about 150 kB), with another full copy archived in the cache (`provenance_full/`).
 - **A new offline test.** A chk run on synthetic files leaves `summary.json`, `load.json` and `t1.json`–
-  `t6.json` byte-identical.
+  `t6.json` byte-identical, both for a successful chk run and for one stopped by a failed load check.
 - **Why a part.** The numbers stay traceable to `results/` (AGENTS.md section 2). A plain exploration would
   not commit them.
 - **Inputs.**
@@ -743,7 +752,8 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
   figure readings, marked approximate.
 - The curve label.
 - The Part B table: every sample × three thresholds, with each statement's primary and secondary labels, and
-  the ϖ_corr ≤ 0 and no-parallax counts.
+  the ϖ_corr ≤ 0 and no-parallax counts. The predetermined consistency comparisons (S0 against ">4,000" and
+  "almost 100,000") are marked as predetermined, so they are not read as new evidence.
 - The subset label and the Fig. 4 / Section IV lists.
 - The two "not testable" causes.
 
