@@ -1,5 +1,8 @@
 """Templated provenance format (T-033): exact round trip, and small logs keep the plain format."""
 import json
+from pathlib import Path
+
+import pytest
 
 from astrolab import provenance as P
 
@@ -74,3 +77,81 @@ def test_study_004_provenance_expands_to_full_records():
     recs = P.expand(doc)["inputs"]
     assert len(recs) == len(doc["inputs"]) > 1000
     assert all(r["request"].startswith("SELECT") and "sha256" in r for r in recs)
+
+
+# --- digested form (T-071) ------------------------------------------------------------------
+
+def _id_log(n_queries=3, n_ids=150):
+    log = P.ProvenanceLog()
+    for q in range(n_queries):
+        ids = ", ".join(str(4035641195133202816 + 1000 * q + i) for i in range(n_ids))
+        log.add({"source": "tap:datalab", "release": "Gaia DR3",
+                 "request": f"SELECT source_id, parallax FROM gaia_dr3.gaia_source WHERE source_id IN ({ids})",
+                 "rows": n_ids, "sha256": f"{q:064x}"}, label=f"addition {q + 1}/{n_queries}")
+    log.add({"source": "http", "request": "https://example.invalid/big.csv", "bytes": 98513191})
+    return log
+
+
+def test_digested_write_archives_full_copy_and_expands_with_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 1000)
+    log = _id_log()
+    cache = tmp_path / "cache"
+    out = tmp_path / "results" / "provenance.json"
+    log.write(out, archive=(cache, "provenance_full/012-x"))
+    dig = json.loads(out.read_text(encoding="utf-8"))
+    assert dig["format"] == P.DIGEST_FORMAT
+    loc = dig["digested_from"]["location"]
+    assert loc.startswith("provenance_full/012-x/provenance-") and not Path(loc).is_absolute()
+    assert str(tmp_path) not in out.read_text(encoding="utf-8")
+    import hashlib
+    raw = (cache / loc).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == dig["digested_from"]["sha256"]   # file bytes as recorded
+    assert len(raw) == dig["digested_from"]["bytes"]
+    full_text = raw.decode("utf-8")
+    assert json.loads(full_text)["format"] == P.COMPACT_FORMAT
+    fps = [r["request_params_digest"] for r in dig["inputs"] if "request_params_digest" in r]
+    assert len(fps) == 3 and all(f["count"] == 150 for f in fps)
+    # every non-request field survives in the digested file
+    assert [r.get("label") for r in dig["inputs"]] == [r.get("label") for r in log.records]
+    assert P.expand(dig, full=full_text)["inputs"] == log.records
+    with pytest.raises(ValueError, match="full copy"):
+        P.expand(dig)
+
+
+def test_digest_check_rejects_a_different_full_copy(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 1000)
+    log = _id_log()
+    log.write(tmp_path / "p.json", archive=(tmp_path, "full"))
+    dig = json.loads((tmp_path / "p.json").read_text(encoding="utf-8"))
+    full_text = (tmp_path / dig["digested_from"]["location"]).read_text(encoding="utf-8")
+    # line endings changed: the bytes differ but the content still matches
+    assert P.matches_digest(dig, full_text.replace("\n", "\r\n"))
+    full = json.loads(full_text)
+    full["inputs"][0]["request_params"][5] = "1"
+    assert not P.matches_digest(dig, json.dumps(full))
+    full = json.loads(full_text)
+    full["inputs"][0]["rows"] = 1
+    assert not P.matches_digest(dig, json.dumps(full))
+    with pytest.raises(ValueError, match="does not match"):
+        P.expand(dig, full=json.dumps(full))
+
+
+def test_no_digest_below_the_size_line_or_without_archive(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    log = _id_log()
+    log.write(tmp_path / "a.json", archive=(tmp_path, "full"))   # far below 1 MB: templated only
+    assert json.loads((tmp_path / "a.json").read_text(encoding="utf-8"))["format"] == P.COMPACT_FORMAT
+    assert not (tmp_path / "full").exists()
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 1000)
+    log.write(tmp_path / "b.json")                                 # no archive: full form, warning
+    assert json.loads((tmp_path / "b.json").read_text(encoding="utf-8"))["format"] == P.COMPACT_FORMAT
+
+
+def test_short_param_lists_stay_exact_in_the_digested_form():
+    doc = P.compact(_doc(20))
+    text = P._dump_compact(doc)
+    dig = P.digest(doc, "full/x.json", text)
+    assert all("request_params" in r for r in dig["inputs"])   # every list is shorter than 100
+    assert P.matches_digest(dig, text)

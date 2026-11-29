@@ -251,7 +251,10 @@ def run(study: Study, refresh: bool = False) -> dict[str, Any]:
     elapsed = round(time.time() - t0, 2)
     # a run mode that must not overwrite another mode's records sets ctx.record_suffix (e.g. "_r5")
     suffix = ctx.record_suffix                     # validated by the Context setter
-    ctx.provenance.write(study.results_dir / f"provenance{suffix}.json")
+    # a log still above 1 MB after templating keeps its full copy in the cache directory and a
+    # digested form in results/ (provenance.digest, T-071)
+    ctx.provenance.write(study.results_dir / f"provenance{suffix}.json",
+                         archive=(config.cache_dir(), f"provenance_full/{study.id}"))
     write_json(study.results_dir / f"run_info{suffix}.json",
                {"study": study.id, "finished_at": now_iso(), "seconds": elapsed, "outputs": ctx.saved,
                 **ctx.budget_record()})

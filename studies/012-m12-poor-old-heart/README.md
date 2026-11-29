@@ -548,10 +548,15 @@ Formal run of 2026-11-23/24 (`python -m astrolab run 012`, the PARAMS specified 
 - 19.8 MB (19,794,952 bytes) were charged to the 200 MB budget, mostly the 235 Gaia DR3 queries of the
   addition: 469,041 rows for 469,041 ids, none unmatched.
 - The two Zenodo files (213.8 MB) are exempt under the user's consent of 2026-11-21.
-- `provenance.json` is 9.9 MB, mostly the 469,041 `source_id`s of the 235 queries, and is already in the
-  templated format. That is above the 1 MB guideline for results files (AGENTS.md 1.1), so it is **not
-  committed**; whether and how to commit it waits for the user's decision. The full file is kept outside
-  the project at `%LOCALAPPDATA%\astrolab\Cache\s012_provenance_full\provenance_2026-11-24.json`.
+- The run's provenance log was 9.9 MB in the templated format, mostly the 469,041 `source_id`s of the 235
+  queries, above the 1 MB guideline for results files (AGENTS.md 1.1). On the user's decision (2026-11-29,
+  option A) the core library gained a digested form (T-071, design/029): `results/provenance.json` (146 kB)
+  keeps every record and field, but each request with at least 100 varying parameters carries a fingerprint
+  (count, sha256, first and last parameter) instead of the list (234 of 237 records). The full templated
+  file is kept outside the project at `<astrolab cache>/provenance_full/012-m12-poor-old-heart/provenance-20261125T0424540000.json` (10,405,257 bytes; its sha256 and size are
+  recorded in `digested_from`), and `astrolab.provenance.expand(json, full=...)` checks it against the
+  fingerprints and restores every request. The digested file was made from the run's own log, without
+  rerunning; future formal runs write this form automatically when the templated log exceeds 1 MB.
 
 **Load checks (`load.json`).**
 - L1: both MD5s match.
