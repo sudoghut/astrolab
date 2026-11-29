@@ -1888,8 +1888,9 @@ guessing it. Qualifier B is expected to be "not identifiable".
     among all partitions of its rows into exactly k groups (enumerated; the multi-SN hosts have few rows), take the
     one whose group means of y_s best match the host's Table 6 m⁰_B values, i.e. the smallest maximum difference after
     the optimal one-to-one assignment. *Identity check:* that difference must be at most **0.005 mag**, and the
-    next-best partition must be worse than **0.005 mag** (the same tolerance); otherwise label 1 ("grouping"). A host
-    with only one possible partition (N1448: k = 2 on 2 rows; N3147: k = 3 on 3 rows) needs only the 0.005 mag match. The within-group correlation
+    next-best partition must be worse than **0.005 mag** (the same tolerance); otherwise label 1 ("grouping").
+    A host with only one possible partition (N1448: k = 2 on 2 rows; N3147: k = 3 on 3 rows) needs only the
+    0.005 mag match. The within-group correlation
     sum in C of the chosen partition is reported as a cross-check only. The y_s values enter only this rule; R1's host
     identification already compares them with Table 6.
     *Count check:* per-host equality with Table 6, 42 groups in all.
@@ -1926,7 +1927,9 @@ guessing it. Qualifier B is expected to be "not identifiable".
 - *Bound.* On the data, a minimiser within 10⁻³ of 0.30 gives label 1 ("bound"). Mocks use the same refinement
   fallback as the data (the grid minimum). A mock with a bound-rule hit is counted, reported and left out of the
   rates. If more than 5% of the mocks of an injection are left out, the outcome is "not determinable by this method
-  (calibration: mock exclusions)" under (N3) or (N5), and "(power: mock exclusions)" under (P) or (H).
+  (calibration: mock exclusions)" under (N3) or (N5), and "(power: mock exclusions)" under (P). Under (H), which
+  serves qualifier B only, more than 5% exclusions make B "not identifiable (calibration: mock exclusions)" and do
+  not change the main label.
 - D has one degree of freedom (two scales against one). D ≥ 4 is about the 5% level for a χ² with one dof, before the
   boundary correction; the mocks calibrate it.
 - *Reported with D:* the joint minimiser (τ̂_s, τ̂_h) and the common τ̂; the separate profiles of τ_s (with τ_h
