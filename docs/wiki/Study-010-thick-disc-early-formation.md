@@ -4,10 +4,10 @@
 
 *Paper: Xiang & Rix 2022, "A time-resolved picture of our Milky Way's early formation history", Nature 603, 599, arXiv:2203.12110. Study:
 [`studies/010-m05-thick-disc-subgiant-ages`](https://github.com/sudoghut/astrolab/tree/main/studies/010-m05-thick-disc-subgiant-ages) (web page: [online](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)).
-Status: concluded (2026-11-16). Last updated: 2026-11-23 (see the changelog at the end). The source of this page lives in the main repository at
+Status: concluded (2026-11-16). Last updated: 2026-11-29 (see the changelog at the end). The source of this page lives in the main repository at
 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki); edit it there.*
 
-*中文标题：银河系的盘何时开始形成？二十五万颗亚巨星的年龄。状态：已结束（2026-11-16）。论文：Xiang & Rix 2022，Nature 603, 599，arXiv:2203.12110。研究：[`studies/010-m05-thick-disc-subgiant-ages`](https://github.com/sudoghut/astrolab/tree/main/studies/010-m05-thick-disc-subgiant-ages)（网页：[在线版](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)）。最后更新：2026-11-23（见文末"研究进展"）。本页源文件在主仓库的 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki) 中，请在那里修改。*
+*中文标题：银河系的盘何时开始形成？二十五万颗亚巨星的年龄。状态：已结束（2026-11-16）。论文：Xiang & Rix 2022，Nature 603, 599，arXiv:2203.12110。研究：[`studies/010-m05-thick-disc-subgiant-ages`](https://github.com/sudoghut/astrolab/tree/main/studies/010-m05-thick-disc-subgiant-ages)（网页：[在线版](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)）。最后更新：2026-11-29（见文末"研究进展"）。本页源文件在主仓库的 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki) 中，请在那里修改。*
 
 ---
 
@@ -386,6 +386,19 @@ and fitted as if the errors were 2.81 times larger (3,600 mocks), plus a bootstr
   lifts the deciding dip above 0.25. A refit with a wider floor and a sharp-edged null are registered
   (T-067).
 
+**A wider width floor (R1-FLOOR, T-067 step 1, 2026-11-29).** The nine fits at 2.81 were refitted with the
+narrowest allowed component width raised from 0.1 to 0.2 and 0.3 Gyr (README sections 2.10 and 5.6).
+
+- **As registered,** term N and Full are no longer reproduced at either floor: the deciding dip in bin
+  [−0.5, −0.3) rises to 0.277–0.289 at 0.2 Gyr and 0.318–0.330 at 0.3 Gyr, above the 0.25 line, which the data
+  alone decide. The primary variant stays "not reproduced". Whether the lost verdict would read "not reproduced"
+  or "undetermined" is open, because the power at the new floors was not computed.
+- **But the data cannot yet tell the two stories apart (referee, post hoc).** Every fit uses the maximum of four
+  components; the five-component fits recorded at the original floor keep the dip below 0.25 (0.13–0.18) without
+  any component at the floor. So the result shows that the registered four-component rule needs the floor, not
+  that the data do. A likelihood-ratio test by parametric bootstrap (a wide and a narrow truth, both floors,
+  five components allowed) joins the sharp-edged null in T-067 step 2.
+
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
 reruns any fit with changed parameters (for example the J_φ cut, the error cut or the high-α
 threshold) without touching the formal results; see the study README section 8.
@@ -415,6 +428,11 @@ threshold) without touching the formal results; see the study README section 8.
 
 Newest first.
 
+- 2026-11-29: R1-FLOOR (T-067 step 1, pre-registered README 2.10): the nine 2.81 fits refitted with the width
+  floor at 0.2 and 0.3 Gyr; term N and Full "no longer reproduced" at both floors ("rests on the width floor"),
+  term E unchanged. Referee: a reported-only weight bug (fixed, rerun identical); all fits at the K = 4 cap and
+  the K = 5 fits keep the dip, so floor collapse and a narrow population are not yet separated (post hoc); a
+  likelihood-ratio test added to step 2.
 - 2026-11-24: R1-ERRMM (T-064, pre-registered README 2.9): mismatched-f null (3,600 mocks drawn at f = 1.0 and
   1.5, fitted at 2.81) and a bootstrap of the data's dip depth; the run was ended once for lack of system memory
   and resumed with the user's consent; checks passed. "Nulls drawn at f = 1.0: not reproduced; nulls drawn at
@@ -619,6 +637,11 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **自助法。** 对恒星重抽样后，主变体 100 次中 93 次、Full 91 次给出同样的判决（"稳定"），N 项只有 69 次（"不稳定"）：它在箱 [−0.5, −0.3) 的下凹（0.242，阈值 0.25）在 29% 的重抽样中越过阈值。重抽样从数据的拟合出发，拟合又落在参数边界上，所以这个离散是下限，Full 的"稳定"并不牢靠（审稿）。
 - **独立审稿的保留意见（事后）。** 在 2.81 下，数据拟合与几乎每个重抽样都把一个成分放在允许的最窄宽度（0.1 Gyr），平滑的零假设模拟很少如此。一个带陡峭老边缘的单峰年龄分布，用过大的误差尺度拟合，可能产生这样的尖峰和旁边的下凹，而这里检验的零假设没有这样的边缘。所以"稳健"只对平滑的单峰分布成立。审稿人的示意（把该成分加宽到 0.2 Gyr，不是重拟合）使起决定作用的下凹超过 0.25。加宽下限的重拟合与陡峭边缘的零假设已登记（T-067）。
 
+**更宽的宽度下限（R1-FLOOR，T-067 第一步，2026-11-29）。** 把 2.81 下的九个拟合以允许的最窄成分宽度从 0.1 提高到 0.2 与 0.3 Gyr 重拟合（README 第 2.10 与 5.6 节）。
+
+- **按登记，** N 项与 Full 在两个下限下都不再复现：箱 [−0.5, −0.3) 中决定性的下凹在 0.2 Gyr 时升到 0.277–0.289、0.3 Gyr 时升到 0.318–0.330，超过 0.25，这只由数据决定。主变体仍为"未复现"。失去的判定读作"未复现"还是"无法判定"仍未确定，因为新下限下的功效没有计算。
+- **但数据还不能区分两种说法（审稿，事后）。** 每个拟合都用到四个成分的上限；在原来下限下记录的五个成分的拟合不用任何落在下限的成分，就让下凹保持在 0.25 以下（0.13–0.18）。所以结果说明的是登记的四成分规则需要这个下限，而不是数据需要它。参数自助法的似然比检验（宽的与窄的真值、两个下限、允许五个成分）与陡峭边缘的零假设一起列入 T-067 第二步。
+
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
 ### 术语表
@@ -644,6 +667,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 按时间倒序。
 
+- 2026-11-29：R1-FLOOR（T-067 第一步，预注册见 README 2.10）：把 2.81 下的九个拟合以宽度下限 0.2 与 0.3 Gyr 重拟合；N 项与 Full 两个下限都"no longer reproduced"（"取决于宽度下限"），E 项不变。审稿：只作报告的权重错误（已修正，重跑结果相同）；所有拟合都在 K = 4 上限，K = 5 拟合保留下凹，所以下限塌缩与窄族群尚未区分（事后）；似然比检验加入第二步。
 - 2026-11-24：R1-ERRMM（T-064，预注册见 README 2.9）：f 不匹配的零假设（以 f = 1.0 与 1.5 生成、以 2.81 拟合的 3,600 个模拟）与数据下凹深度的自助法；运行因系统内存不足被终止一次，经用户同意续跑；检查通过。"nulls drawn at f = 1.0: not reproduced; nulls drawn at f = 1.5: not reproduced"（N 项与 Full：复现，对 f 不匹配稳健）；自助法：主变体与 Full 稳定，N 项不稳定（更新第三部分）。独立审稿已做：零假设没有陡峭的老边缘，而拟合有成分落在允许的最窄宽度（事后）；加宽下限的重拟合与陡峭边缘的零假设已登记（T-067）。
 - 2026-11-23：R1-ERRCAL（T-059，预注册见 README 2.8）：把误差尺度放进拟合，在 f = 2.0 与 2.81 下校准 R1（5,400 个模拟；复现检查通过；第一次会话因系统内存不足被终止，经用户同意续跑）。"at f = 2.0: not reproduced; at f = 2.81: not reproduced"（N 项与 Full 在 2.81 复现，余量 0.01–0.02）（更新第三部分）。独立审稿已做；尺度不匹配的检验已登记（T-064）。
 

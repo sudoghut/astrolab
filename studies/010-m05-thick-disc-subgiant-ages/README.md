@@ -2050,6 +2050,71 @@ recorded label are unchanged.
     every replicate with a valley between 10.58 and 10.98 Gyr) and 10.18–10.23 Gyr. In bin [−0.7, −0.5) the 95th percentile
     of the replicates' young-side edge reaches 9.475 Gyr (term E), next to the 9.5 Gyr limit.
 
+### 5.6 R1-FLOOR: the nine 2.81 data fits refitted with a wider width floor (T-067 step 1; run 2026-11-29)
+
+Pre-registered in section 2.10 (passed the dual gate before any refit). Formal run `"parts": ["floor"]` on a
+machine with no other study running, thread variables unset as in R1-ERRCAL; the first run took 467 s. A
+referee then found that the reported-only component weights were shifted by one component (`floor_components`
+put the reference logit last, the likelihood puts it first); after the fix (and saving each refit's K = 5
+parameters for audit) the floor step was rerun (445 s) and gave identical d, verdicts, labels and readings, and
+differs from the first run only in wall times and the corrected weights. Check (a) passed: the nine fits at
+the default floor through the new code path reproduce R1-ERRCAL's 2.81 fits (d to 10⁻⁹, K, valley age, edge,
+parameters to 10⁻⁶, the verdicts, d* = 0.25 in all nine), 12–27 s per fit. `r1_floor.json` 57 kB.
+
+**Labels (R1-FLOOR).**
+
+| Variant | R1-ERRCAL at 2.81 | Floor 0.2 Gyr | Floor 0.3 Gyr | Reading |
+|---|---|---|---|---|
+| S15E (primary) | not reproduced | verdict at 2.81 unchanged (not reproduced, or undetermined: power at this floor not computed) | the same | unchanged |
+| S15N | reproduced | no longer reproduced (not reproduced, or undetermined: power at this floor not computed) | the same | rests on the width floor (the loss of "reproduced" is decided by the data alone; "not reproduced" vs "undetermined" is not) |
+| Full | reproduced | the same as S15N | the same | the same as S15N |
+
+**Valley depth d per bin** (at 0.1 → 0.2 → 0.3 Gyr; almost disjoint needs a valley with d < 0.25; every refit
+has a valley):
+
+| Variant | [−0.7, −0.5) | [−0.5, −0.3) | [−0.3, −0.1) |
+|---|---|---|---|
+| S15E | 0.057 → 0.165 → 0.327 | 0.271 → 0.317 → 0.357 | 0.160 → 0.196 → 0.266 |
+| S15N | 0.063 → 0.157 → 0.320 | 0.242 → 0.289 → 0.330 | 0.145 → 0.183 → 0.254 |
+| Full | 0.054 → 0.148 → 0.302 | 0.232 → 0.277 → 0.318 | 0.142 → 0.180 → 0.257 |
+
+- **At 0.2 Gyr** term N and Full lose bin [−0.5, −0.3) (Δd +0.047 and +0.046) and keep two almost-disjoint bins
+  (median edge 9.125 and 9.100 Gyr), so the three needed for "reproduced" are no longer there. Term E keeps its
+  two ([−0.7, −0.5) and [−0.3, −0.1)), as at 0.1.
+- **At 0.3 Gyr** no bin of any variant is almost disjoint.
+- **Fits.** All 27 fits (9 at 0.1, 18 refits) choose K = 4, the cap, so K or cap status changed nowhere. Each
+  refit has one or two components at the new floor: the old ridge (μ ≈ 11.4, 10.6 and 9.9 Gyr in the three
+  bins, weights about 0.36, 0.23 and 0.14) and, in some bins, a young component near 2.5–2.8 Gyr; S15E's bin
+  [−0.7, −0.5) at 0.2 also has a component at μ = 25 Gyr (weight 0.001). Valley ages move younger with the
+  floor (bin [−0.5, −0.3): 10.18–10.23 Gyr at 0.1, 9.88–9.93 at 0.2, 9.63–9.68 at 0.3).
+- **Likelihood cost.** Same-K ΔNLL (the refit minus the 0.1 fit) is 2.3–7.7 at 0.2 (deciding bin [−0.5, −0.3):
+  3.5 in term N, 3.8 in Full) and 9.7–20.6 at 0.3; never negative (no local-optimum flag). Its nominal
+  significance is not calibrated (the floor sits on a bound and K is capped).
+- **Bootstrap comparison** (2.10, reporting only). The crossings of bin [−0.5, −0.3) at 0.2 (term N 0.289, Full
+  0.277) exceed R1-ERRMM's bootstrap half-range (0.014); at 0.3 term N's bin [−0.3, −0.1) crosses by only 0.004,
+  within its half-range (0.008).
+
+**Reading (post hoc, 2026-11-29, after the referee; no verdict on XR22's claim).**
+- As registered, term N's and Full's "reproduced at 2.81" rests on the width floor: with the narrowest
+  allowed width doubled, bin [−0.5, −0.3) is no longer almost disjoint, which the data alone decide (d* ≤ 0.25),
+  and whether the result would then read "not reproduced" or "undetermined" is open. Term E is unchanged.
+- **The data cannot separate a fit-bound collapse from a narrow real population** (referee points b1, b3). All 27
+  fits hit the K = 4 cap. The K = 5 fits at the 0.1 floor recorded in `r1_errcal.json` (used only for the
+  mode-matching rule) have no floor component in bin [−0.5, −0.3), have widths above 0.26 Gyr, and on their own
+  give d = 0.176, 0.145 and 0.131 (terms E, N, Full), below 0.25 (referee). So "rests on the width floor" holds
+  for the pre-registered K = 4 rule, not for the data in general. The referee puts the floors at which term N's
+  bins [−0.5, −0.3) and [−0.3, −0.1) cross 0.25 at about 0.12 and 0.29 Gyr (referee's interpolation).
+- Bin [−0.7, −0.5)'s loss at 0.3 is a side effect of the K = 5 mode-matching rule (a young spike of about 1% of
+  the mass), not of the old ridge: without that filter its d at 0.3 is 0.034–0.038 (referee, point b2). It is
+  not decisive, since bin [−0.5, −0.3) already decides.
+- Narrow components appear on both sides of the valley and a component sits at the μ = 25 Gyr bound, which
+  questions the f = 2.81 fits themselves (referee, point b5). Term N was already marginal at 0.1 (R1-ERRMM
+  bootstrap of bin [−0.5, −0.3): 16th/50th/84th percentiles 0.228/0.243/0.256; point b6).
+- T-067 step 2 (a new pre-registration) adds the test that could separate the two: a parametric-bootstrap
+  likelihood-ratio test at 2.81 in bins [−0.5, −0.3) and [−0.3, −0.1), from a wide truth (the floor-0.3 refit)
+  and a narrow truth (the floor-0.1 fit), each fitted at both floors with K = 5 allowed or the cap raised, next
+  to the sharp-edged null.
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-16 (a subagent that saw README sections 1-4, the code, the results, the
@@ -2166,6 +2231,25 @@ from the per-set and per-replicate records and found each as recorded. Triage:
 | 10 | Literature: Bovy, Hogg & Roweis 2011 (arXiv:0905.2979, extreme deconvolution; components collapse when errors are overestimated); Andrews 2000 (Econometrica 68, 399; bootstrap at a parameter bound); Silverman 1981 and Hartigan & Hartigan 1985 (multimodality tests against a smooth or unimodal null) | not verified (the referee's recollection) | Noted; not used |
 | 11 | Most important additional test: a null with a sharp-edged unimodal latent matched to the data (the data's 2.81 fit with the gap filled monotonically up to the old ridge, then a cliff; or a log-concave latent), drawn at g = 1.0 and 1.5 and fitted with 2.81, recording the floor rate and valleys with d ≤ 0.24 near 10.2 Gyr. A cheap first step: refit the nine 2.81 data fits with the width floor at 0.2 and 0.3 Gyr | – | Registered as T-067 (backlog) |
 
+### Referee of R1-FLOOR (2026-11-29)
+
+The independent referee was a subagent. It saw README sections 1–4 (2.1 and 2.8–2.10 in particular), the code
+(`run.py`, `m0.py`, `selaux.py`, `test_floor.py`) and the results files (`r1_floor.json` of the first run and the
+files it reads), but not sections 5–8 or `log.md`. It recomputed the labels and readings and found them as
+recorded. Triage:
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| a1 | The reported component weights are shifted by one component: `floor_components` put the reference logit last, `m0.mix_unpack` puts it first | yes | **Fixed** (`floor_components` calls `m0.mix_unpack`; test); the floor step was rerun and d, verdicts, labels and readings are identical |
+| a2 | The K = 5 fits of the refits, which the mode-matching rule uses, were not saved, so that rule cannot be audited | yes | **Fixed**: `k5_fit` saved per refit in the rerun |
+| b1, b3 | The data cannot separate a collapse onto the fit bound from a narrow real population. All 27 fits hit the K = 4 cap; the recorded K = 5 fits at 0.1 have no floor component in bin [−0.5, −0.3), widths above 0.26 Gyr, and d 0.176 / 0.145 / 0.131 (terms E, N, Full) below 0.25. The crossing floors of term N are about 0.12 Gyr (bin [−0.5, −0.3)) and 0.29 Gyr (bin [−0.3, −0.1)) | K = 4 in all 27: yes (`r1_floor.json`); the K = 5 d values recomputed from `r1_errcal.json` `k5` agree; the crossing floors are the referee's interpolation | **Accepted**, the central post-hoc qualifier (section 5.6): "rests on the width floor" holds for the pre-registered K = 4 rule, not for the data in general; T-067 step 2 |
+| b2 | Bin [−0.7, −0.5)'s loss at 0.3 comes from the K = 5 mode-matching rule (a young spike of about 1%), not the old ridge; without the filter d is 0.034–0.038 | the no-filter d recomputed from the saved components agrees | **Accepted**; not decisive (section 5.6) |
+| b4 | The likelihood cost: same-K ΔNLL 2.3–7.7 at 0.2 (deciding bin 3.5 / 3.8), 9.7–20.6 at 0.3; its nominal significance is uncalibrated (bound, K cap) | yes | **Accepted**; reported without a significance (section 5.6) |
+| b5 | Narrow components on both sides of the valley and a component at the μ = 25 Gyr bound question the f = 2.81 fits themselves | yes (floor components at μ ≈ 2.5–2.8 Gyr and on the old ridge; μ = 25 in S15E's bin [−0.7, −0.5) at 0.2, as in R1-ERRMM's replicates) | **Accepted limitation** (section 5.6) |
+| b6 | Term N was already marginal at 0.1 (R1-ERRMM bootstrap 0.228 / 0.243 / 0.256) | yes (`r1_errmm.json`) | **Accepted** (section 5.6) |
+| b7, b8 | Two further minor remarks | – | Noted; no change |
+| e | Most important additional test: a parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1), from a wide truth (the floor-0.3 refit) and a narrow truth (the floor-0.1 fit), fitted at both floors with K = 5 allowed or the cap raised | – | Added to T-067 step 2, next to the sharp-edged null |
+
 ## 7. Open questions
 
 - **A selection term consistent with the error mechanism (T-031, done).** Re-tested in section 5.1
@@ -2205,6 +2289,12 @@ from the per-set and per-replicate records and found each as recorded. Triage:
   N's and Full's "reproduced at 2.81" survives a wider floor, and whether a unimodal latent with a sharp old
   edge, over-deconvolved, gives such dips, is registered as T-067 (refit the nine 2.81 data fits with the floor
   at 0.2 and 0.3 Gyr; then a sharp-edged null matched to the data, as a new pre-registration).
+  **Step 1 done (R1-FLOOR, 2026-11-29, section 5.6).** With the floor at 0.2 or 0.3 Gyr, term N and Full are no
+  longer reproduced (bin [−0.5, −0.3) rises above 0.25), term E is unchanged. But all fits are at the K = 4 cap
+  and the recorded K = 5 fits at 0.1 keep the dip below 0.25 without a floor component (referee), so the data
+  cannot yet tell a fit-bound collapse from a narrow real population. Step 2 (open): the sharp-edged null and a
+  parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1) (wide truth: the
+  floor-0.3 refit; narrow truth: the floor-0.1 fit; fitted at both floors with K = 5 allowed or the cap raised).
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.
