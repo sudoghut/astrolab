@@ -52,7 +52,8 @@ def ladder():
     hf_grid = [f_hf(t) for t in g]
     hf_tau = RUN.reml_tau(f_hf, 0.5, 0.01, interval=False)["tau_hat"]
     return {"L": L, "y": y, "C": C, "nz": nz, "cls": cls, "rows_a": rows_a, "names": names, "t6": t6,
-            "host_grid": host_grid, "host_tau": host_tau, "hf_grid": hf_grid, "hf_tau": hf_tau, "hfg": hfg}
+            "host_grid": host_grid, "host_tau": host_tau, "hf_grid": hf_grid, "hf_tau": hf_tau, "hfg": hfg,
+            "host_rows": host_rows, "grid": [float(t) for t in g]}
 
 
 def _consts():
@@ -60,6 +61,8 @@ def _consts():
 
 
 def _small_expected(monkeypatch, lad):
+    monkeypatch.setattr(csn, "N_SN_EXPECTED", sum(len(v) for v in lad["t6"].values()))
+    monkeypatch.setattr(csn, "N_HF_GROUPS_EXPECTED", len(lad["hfg"]))
     monkeypatch.setattr(csn, "N_CAL_EXPECTED", int(lad["cls"]["calib"].sum()))
     monkeypatch.setattr(csn, "N_HF_EXPECTED", int(lad["cls"]["hflow"].sum()))
     monkeypatch.setattr(csn, "N_ROWS_A_EXPECTED", len(lad["rows_a"]))
@@ -199,7 +202,8 @@ def _mocks(D_by_inj, bound_by_inj=None, B_by_inj=None, n=200):
         Ds = list(D_by_inj.get(inj, [0.0] * n))
         bnd = list((bound_by_inj or {}).get(inj, [False] * n))
         Bs = list((B_by_inj or {}).get(inj, [csn.B3] * n))
-        out[inj] = [{"D": d, "bound": bb, "B": bs if inj in ("P", "H") else None} for d, bb, bs in zip(Ds, bnd, Bs)]
+        out[inj] = [{"D": d, "bound": bb, "B": bs if inj in ("P", "H") else None, "tau_s": 0.05, "tau_h": 0.01,
+                     "tau_common": 0.03} for d, bb, bs in zip(Ds, bnd, Bs)]
     return out
 
 
@@ -349,21 +353,32 @@ def test_main_csn_refusals(tmp_path, monkeypatch):
 
 
 # ---------------------------------------------------------------- the block end to end (small) and the mocks
-def _run_small(lad, monkeypatch, y=None, n_mocks=3, repro_ok=False):
+def _run_small(lad, monkeypatch, y=None, n_mocks=3, repro_ok=False, saved=None):
     _small_expected(monkeypatch, lad)
     P = dict(P0, csn_n_mocks=n_mocks, csn_grid_step=0.05)
     monkeypatch.setattr(shape, "RECORDED_TAU_OBS", lad["host_tau"])
     if repro_ok:
-        monkeypatch.setattr(csn, "grid_repro", lambda f, rec, t, fns: {"ok": True, "max_grid_dev": 0.0})
+        monkeypatch.setattr(csn, "grid_repro",
+                            lambda f, rec, t, fns, recorded_taus=None: {"ok": True, "max_grid_dev": 0.0})
     logs = []
+    fns = {"reml_tau": RUN.reml_tau, "fit": RUN.fit}
+    if saved is not None:
+        fns["save_partial"] = saved.append
     out = csn.run(lad["L"], lad["y"] if y is None else y, lad["C"], lad["rows_a"], lad["cls"], lad["nz"],
-                  lad["names"], lad["t6"], P, {"reml_tau": RUN.reml_tau, "fit": RUN.fit}, logs.append,
-                  lad["host_grid"], {"grid_m2l": lad["hf_grid"], "tau_hat": lad["hf_tau"]}, _consts())
+                  lad["names"], lad["t6"], P, fns, logs.append,
+                  {"grid": lad["grid"], "grid_m2l": lad["host_grid"]},
+                  {"grid_m2l": lad["hf_grid"], "tau_hat": lad["hf_tau"]}, _consts())
     return out, logs
 
 
 def test_block_end_to_end_small(ladder, monkeypatch):
-    out, logs = _run_small(ladder, monkeypatch)
+    saved = []
+    out, logs = _run_small(ladder, monkeypatch, saved=saved)
+    # the mock record is written before the data's J: status "mocks done", no data result yet
+    assert len(saved) == 1 and saved[0]["status"] == "mocks done" and saved[0]["stage"] == "mocks done"
+    assert "mocks" in saved[0] and "known_answer" in saved[0] and "D" not in saved[0]
+    for inj in csn.INJECTIONS:
+        assert len(out["known_answer"]["injections"][inj]["tau_s_quantiles_5_50_95"]) == 3
     assert out["checks"]["problem"] is None, out["checks"]
     assert out["checks"]["R0"]["ok"] and out["checks"]["R1"]["ok"] and out["checks"]["R2"]["ok"]
     assert out["checks"]["grouping"]["n_groups"] == csn_n_hosts()
@@ -397,7 +412,8 @@ def test_failed_check_gives_label_1(ladder, monkeypatch):
     monkeypatch.setattr(csn, "N_CAL_EXPECTED", 77)
     P = dict(P0, csn_n_mocks=2, csn_grid_step=0.05)
     out = csn.run(lad["L"], lad["y"], lad["C"], lad["rows_a"], lad["cls"], lad["nz"], lad["names"], lad["t6"], P,
-                  {"reml_tau": RUN.reml_tau, "fit": RUN.fit}, lambda m: None, lad["host_grid"],
+                  {"reml_tau": RUN.reml_tau, "fit": RUN.fit}, lambda m: None,
+                  {"grid": lad["grid"], "grid_m2l": lad["host_grid"]},
                   {"grid_m2l": lad["hf_grid"], "tau_hat": lad["hf_tau"]}, _consts())
     assert out["label"].startswith("not evaluable (row classes") and "mocks" not in out
 
@@ -413,3 +429,220 @@ def test_result_file_size_at_formal_scale():
     from astrolab.results import to_jsonable
     size = len(json.dumps(to_jsonable(out), indent=1, ensure_ascii=False).encode("utf-8"))
     assert size < 1_000_000, size
+
+
+# ---------------------------------------------------------------- code gate 1 (2026-11-29): label 1 instead of a crash
+def _run_on(L, y, C, monkeypatch, n_mocks=2):
+    nz, cls, _ = RUN.row_classes(L, y)
+    rows_a, _ = RUN.anchor_rows(nz, cls, y)
+    host_rows = [np.flatnonzero(cls["calib"] & nz[:, j]) for j in range(RUN.NH)]
+    names = [f"h{j:02d}" for j in range(RUN.NH)]
+    t6 = {n: [float(np.mean(y[r]))] for n, r in zip(names, host_rows)}
+    monkeypatch.setattr(csn, "N_CAL_EXPECTED", int(cls["calib"].sum()))
+    monkeypatch.setattr(csn, "N_HF_EXPECTED", int(cls["hflow"].sum()))
+    monkeypatch.setattr(csn, "N_ROWS_A_EXPECTED", len(rows_a))
+    monkeypatch.setattr(csn, "N_SN_EXPECTED", RUN.NH)
+    g = [float(t) for t in csn.grid_of(0.5, 0.01)]
+    P = dict(P0, csn_n_mocks=n_mocks, csn_grid_step=0.05)
+    return csn.run(L, y, C, rows_a, cls, nz, names, t6, P, {"reml_tau": RUN.reml_tau, "fit": RUN.fit},
+                   lambda m: None, {"grid": g, "grid_m2l": [0.0] * 51}, {"grid_m2l": [0.0] * 51, "tau_hat": 0.0},
+                   _consts())
+
+
+def test_singular_cepheid_design_gives_label_1(ladder, monkeypatch):
+    L = ladder["L"].copy()
+    ceph = ladder["cls"]["ceph"]
+    L[ceph, RUN.C_ZW] = L[ceph, RUN.C_MH]                   # a column identical to M_H on every Cepheid row
+    out = _run_on(L, ladder["y"], ladder["C"], monkeypatch)
+    assert out["label"].startswith("not evaluable (rank"), out["label"]
+
+
+def test_non_pd_hubble_flow_covariance_gives_label_1(ladder, monkeypatch):
+    C = ladder["C"].copy()
+    h = np.flatnonzero(ladder["cls"]["hflow"])
+    a, b = h[1], h[2]
+    C[a, b] = C[b, a] = 1.5 * np.sqrt(C[a, a] * C[b, b])    # a correlation of 1.5: C_hh is not positive definite
+    out = _run_on(ladder["L"], ladder["y"], C, monkeypatch)
+    assert out["label"].startswith("not evaluable (positive definiteness"), out["label"]
+
+
+def test_bound_flag_uses_greater_or_equal():
+    d = csn.minimise_d(lambda a, c: (a - 0.4) ** 2 + (c - 0.4) ** 2, 0.30, 0.05)    # minimum on the edge 0.30
+    assert d["bound"]
+    d = csn.minimise_d(lambda a, c: (a - 0.25) ** 2 + (c - 0.25) ** 2, 0.30, 0.05)  # interior minimum 0.25
+    assert not d["bound"]
+
+
+def test_grid_repro_refuses_a_wrong_recorded_grid():
+    f = lambda t: t * t
+    r = csn.grid_repro(f, [0.0] * 50, 0.0, {"reml_tau": RUN.reml_tau})
+    assert not r["ok"] and "recorded grid" in r["problem"]
+    g = list(csn.grid_of(0.5, 0.01))
+    g[3] = 0.031
+    r = csn.grid_repro(f, [0.0] * 51, 0.0, {"reml_tau": RUN.reml_tau}, recorded_taus=g)
+    assert not r["ok"]
+
+
+def test_mock_draws_use_the_registered_seeds_and_sizes():
+    seeds = csn.PREREGISTERED["csn_mock_seeds"]
+    eps, bc, bh, bo = csn.mock_draws(seeds, 7, 354, 42, 242, 37)
+    assert np.array_equal(eps, np.random.default_rng(1_300_007).standard_normal(354))
+    assert np.array_equal(bc, np.random.default_rng(1_310_007).standard_normal(42))
+    assert np.array_equal(bh, np.random.default_rng(1_320_007).standard_normal(242))
+    assert np.array_equal(bo, np.random.default_rng(1_330_007).standard_normal(37))
+    assert seeds == {"eps": 1_300_000, "cal": 1_310_000, "hf": 1_320_000, "host": 1_330_000, "full": 1_340_000}
+
+
+# ---------------------------------------------------------------- J against full-system references
+def _stack_of(lad, monkeypatch):
+    _small_expected(monkeypatch, lad)
+    b, _ = csn.build(lad["L"], lad["y"], lad["C"], lad["rows_a"], lad["cls"], lad["nz"], RUN.NH, RUN.C_MB, RUN.C_H0)
+    pos = {int(r): k for k, r in enumerate(b["s"])}
+    posh = {int(r): k for k, r in enumerate(b["h"])}
+    gc = lad["host_rows"]
+    Zs = csn.design(len(b["s"]), [[pos[int(r)] for r in g] for g in gc])
+    Zh = csn.design(len(b["h"]), [[posh[int(r)] for r in g] for g in lad["hfg"]])
+    return b, csn.Stack(b["Sigma"], b["C_sh"], b["C_hh"], Zs, Zh), np.concatenate([b["r"], b["y_h"]]), gc
+
+
+def test_common_j_equals_full_system_reml(ladder, monkeypatch):
+    lad = ladder
+    b, st, u, gc = _stack_of(lad, monkeypatch)
+    groups = list(gc) + list(lad["hfg"])
+    ts = [0.0, 0.02, 0.05, 0.1, 0.2]
+    full = np.array([RUN.reml_m2l(lad["L"], lad["y"], lad["C"], lad["rows_a"], groups, t) for t in ts])
+    j = np.array([st.J(u, t, t) for t in ts])
+    assert np.max(np.abs((j - j[0]) - (full - full[0]))) < 1e-8
+
+
+def _dense_full(lad, gc, ts, th):
+    idx = np.asarray(lad["rows_a"])
+    pos = {int(r): k for k, r in enumerate(idx)}
+    V = lad["C"][np.ix_(idx, idx)].copy()
+    for t, groups in ((ts, gc), (th, lad["hfg"])):
+        for g in groups:
+            k = np.array([pos[int(r)] for r in g])
+            V[np.ix_(k, k)] += t * t
+    X = lad["L"][idx]
+    X = X[:, np.any(X != 0.0, axis=0)]
+    return csn.reml_dense(lad["y"][idx], X, V)
+
+
+def test_two_scale_j_equals_dense_full_system_reference(ladder, monkeypatch):
+    lad = ladder
+    b, st, u, gc = _stack_of(lad, monkeypatch)
+    pairs = [(0.0, 0.0), (0.05, 0.0), (0.0, 0.04), (0.08, 0.02), (0.15, 0.1)]
+    ref = np.array([_dense_full(lad, gc, a, c) for a, c in pairs])
+    j = np.array([st.J(u, a, c) for a, c in pairs])
+    assert np.max(np.abs((j - j[0]) - (ref - ref[0]))) < 1e-8
+
+
+# ---------------------------------------------------------------- multi-SN hosts and correlated Cepheid rows
+def _ladder2(seed=4):
+    """A ladder with multi-SN hosts (every fourth host has two SNe, two light curves each, with different SN offsets)
+    and correlated Cepheid rows within each host, so that per-SN and per-host grouping differ."""
+    rng = np.random.default_rng(seed)
+    rows, mean, sig, ceph_by_host = [], [], [], {}
+    mu = rng.uniform(30.5, 33.0, RUN.NH)
+    m_h, m_b, q = -5.9, -19.25, 9.32
+
+    def add(cols, val, s_):
+        r = np.zeros(RUN.N_PAR)
+        for c, v in cols:
+            r[c] = v
+        rows.append(r)
+        mean.append(val)
+        sig.append(s_)
+
+    t6 = {}
+    for j in range(RUN.NH):
+        ceph_by_host[j] = []
+        for _ in range(4):
+            ceph_by_host[j].append(len(rows))
+            add([(j, 1), (RUN.C_MH, 1)], mu[j] + m_h, 0.08)
+        n_sn = 2 if j % 4 == 0 else 1
+        t6[f"h{j:02d}"] = []
+        for k in range(n_sn):
+            off = rng.normal(0.0, 0.12)
+            vals = []
+            for _ in range(2 if n_sn == 2 else 1):
+                vals.append(len(rows))
+                add([(j, 1), (RUN.C_MB, 1)], mu[j] + m_b + off, 0.05)
+            t6[f"h{j:02d}"].append(vals)
+    for _ in range(6):
+        add([(RUN.C_N4258, 1), (RUN.C_MH, 1)], 29.4 + m_h, 0.08)
+    add([(RUN.C_N4258, 1)], 0.0, 0.03)
+    maser = len(rows) - 1
+    for k in range(30):
+        add([(RUN.C_MB, 1), (RUN.C_H0, -1)], m_b - q + rng.normal(0, 0.03), 0.10)
+    n = len(rows)
+    sig = np.array(sig)
+    C = np.diag(sig ** 2)
+    for rr in ceph_by_host.values():
+        for a in rr:
+            for c in rr:
+                if a != c:
+                    C[a, c] = 0.3 * sig[a] * sig[c]
+    for vals_list in t6.values():
+        for vals in vals_list:
+            for a in vals:
+                for c in vals:
+                    if a != c:
+                        C[a, c] = 0.6 * sig[a] * sig[c]
+    L = np.array(rows)
+    y = np.array(mean) + np.linalg.cholesky(C) @ rng.standard_normal(n)
+    y[maser] = 0.0
+    for c, val in ((RUN.C_LMC, 0.0), (RUN.C_MH, -5.85), (RUN.C_MH, -5.80)):
+        r = np.zeros(RUN.N_PAR)
+        r[c] = 1.0
+        L = np.vstack([L, r])
+        y = np.append(y, val)
+        C = np.pad(C, ((0, 1), (0, 1)))
+        C[-1, -1] = 0.03 ** 2
+    t6mb = {h: [float(np.mean(y[v])) for v in vl] for h, vl in t6.items()}
+    return L, y, C, t6mb
+
+
+def test_multi_sn_hosts_separate_d_from_host_grouping(monkeypatch):
+    L, y, C, t6 = _ladder2()
+    nz, cls, _ = RUN.row_classes(L, y)
+    rows_a, _ = RUN.anchor_rows(nz, cls, y)
+    names = [f"h{j:02d}" for j in range(RUN.NH)]
+    hfg = nu.hf_groups(C, np.flatnonzero(cls["hflow"]), csn.HF_GROUP_CORR)
+    monkeypatch.setattr(csn, "N_CAL_EXPECTED", int(cls["calib"].sum()))
+    monkeypatch.setattr(csn, "N_HF_EXPECTED", int(cls["hflow"].sum()))
+    monkeypatch.setattr(csn, "N_ROWS_A_EXPECTED", len(rows_a))
+    monkeypatch.setattr(csn, "N_SN_EXPECTED", sum(len(v) for v in t6.values()))
+    monkeypatch.setattr(csn, "N_HF_GROUPS_EXPECTED", len(hfg))
+    monkeypatch.setattr(csn, "grid_repro",
+                        lambda f, rec, t, fns, recorded_taus=None: {"ok": True, "max_grid_dev": 0.0})
+    P = dict(P0, csn_n_mocks=2, csn_grid_step=0.05)
+    out = csn.run(L, y, C, rows_a, cls, nz, names, t6, P, {"reml_tau": RUN.reml_tau, "fit": RUN.fit},
+                  lambda m: None, {"grid": None, "grid_m2l": [0.0] * 51}, {"grid_m2l": [0.0] * 51, "tau_hat": 0.0},
+                  _consts())
+    assert out["checks"]["problem"] is None, out["checks"]
+    assert out["checks"]["grouping"]["n_groups"] == RUN.NH + len([j for j in range(RUN.NH) if j % 4 == 0])
+    assert all(h["match"] < 1e-9 for h in out["checks"]["grouping"]["multi_sn_hosts"])
+    assert abs(out["D"] - out["reported"]["D_host_groups"]["D"]) > 1e-6
+
+
+# ---------------------------------------------------------------- deterministic B1, B2, B3
+def _b_design():
+    n = 16                                                   # 4 hosts x 2 SNe x 2 rows
+    ZH = np.zeros((n, 4))
+    Zs = np.zeros((n, 8))
+    for i in range(n):
+        ZH[i, i // 4] = 1.0
+        Zs[i, i // 2] = 1.0
+    return n, ZH, Zs
+
+
+def test_b_qualifier_deterministic_cases():
+    n, ZH, Zs = _b_design()
+    rt = np.array([0.3, 0.3, -0.3, -0.3] * 4)               # within-host SN offsets, host means 0
+    q = csn.b_profile(rt, 0.02 ** 2 * np.eye(n), ZH, Zs, 0.30, 0.01, 0.0767)
+    assert q["value"] == csn.B1 and q["interval_68"][0] > 0
+    q = csn.b_profile(np.zeros(n), 0.02 ** 2 * np.eye(n), ZH, Zs, 0.30, 0.01, 0.0767)
+    assert q["value"] == csn.B2 and q["interval_68"][0] == 0.0 and q["interval_68"][1] < 0.0767
+    q = csn.b_profile(np.zeros(n), 0.5 ** 2 * np.eye(n), ZH, Zs, 0.30, 0.01, 0.0767)
+    assert q["value"] == csn.B3
