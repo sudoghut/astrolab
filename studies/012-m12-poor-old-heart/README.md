@@ -554,13 +554,19 @@ the data.
   - In Part B, N_S0(< −2) = 5,606 already agrees with ">4,000".
   - S2/S3 cannot reach ∼18,000 (window 17,100–18,900), since S1 has only 14,972 stars below −1.5.
   - S4/S5 repeat the referee's disclosed estimate.
+  - Two priors on S7: the referee's estimate puts about 60% of the stars below −1.5 within 3D r < 4 kpc (about
+    18,500 of 30,589); and T1's N(< −2)/N(< −1.5) = 0.183. "Supported" (below) needs S7 to keep 56–62% of the
+    stars below −1.5 (17,100–18,900) but more than 71% of those below −2 (over 4,000 of 5,606), so the most
+    metal-poor stars would have to be about 1.15–1.3 times more centrally concentrated. "Supported" is
+    therefore a priori unlikely.
   The labels below are built so that none of them is decided by these numbers alone (S7, Part B).
 - None of the variants below has been computed by us. No new data are needed.
 
 **R22's numbers compared** (verified verbatim on arxiv.org/html/2209.02722v1, section 6):
 - J_φ/J_tot from Section IV: 0.25 at [M/H] = −1.5 and "∼0.9" at −0.8.
   - The referee's Fig. 6 readings (about 0.68 at −1.0 and 0.95 at −0.6) are figure readings, approximate.
-  - The Fig. 6 caption's ∼0.3 at −1.3 is reported next to them.
+  - A value of ∼0.3 at −1.3 from the Fig. 6 caption (paraphrase, not verified verbatim) is reported next to
+    them.
   - None of these enters a label.
 - Counts:
   - abstract: ∼18,000 with −2.7 < [M/H] < −1.5;
@@ -593,8 +599,11 @@ candidate convention:
 The Galactocentric conventions are tried with R0 = 8.2 kpc fixed, and with R0 free on a grid 7.5–9.0 kpc in
 steps of 0.05 kpc (the value that minimises the median angle; reported).
 - A convention is **accepted** if its median angular difference is below 1° and no other convention is also
-  below 1°. The fixed-R0 and free-R0 forms of one convention count as one convention.
-- Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, S2, S3, S4, S5) is "not computable
+  below 1°. The fixed-R0 and free-R0 forms of one convention count as one convention. Each Galactocentric
+  convention is also tried with z_sun = 20.8 pc (the Sun above the plane, with the matching tilt of the
+  Galactic plane, as in astropy's Galactocentric frame) next to z_sun = 0; these too are forms of the same
+  convention.
+- Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, V9, S2, S3, S4, S5) is "not computable
   (frame unclear)". S7 does not depend on it.
 - Every median is reported. The Zenodo record's description is the prior and is quoted in section 5; it does
   not override the test.
@@ -628,7 +637,7 @@ at −0.8 uses T3's bin [−0.9, −0.7). For each variant and bin we report:
 
 V7 uses the raw parallax and ≥ 5: R22 write "≥ 5" in Section II.2 and "> 5" in II.4, and the difference is
 immaterial at this precision. The kinematics file should already carry R22's cut, so V7 is expected to be close
-to V0. It is a consistency check, not a candidate explanation.
+to V0. It is a consistency check, not a candidate explanation: it is reported only and enters no curve label.
 
 **Part A labels.**
 - A variant **matches a point** if |value − R22| ≤ `chk_tol` = 0.05. It **matches R22** if it matches both
@@ -638,8 +647,8 @@ to V0. It is a consistency check, not a candidate explanation.
   - It also covers the rounding in "∼0.9".
 - The overall **curve label**, checked in this order:
   - **"no gap at the quoted points"**, if V0 matches R22;
-  - **"matched by …"**, if V0 does not, and one or more of V1–V9 match R22 (all are listed);
-  - **"partly matched by …"**, if no variant matches R22, but one of V1–V9 either matches one of the two points
+  - **"matched by …"**, if V0 does not, and one or more of V1–V6, V8, V9 match R22 (all are listed);
+  - **"partly matched by …"**, if no variant matches R22, but one of V1–V6, V8, V9 either matches one of the two points
     while V0 matches neither, or has summed |diff| ≤ 0.5 × V0's summed |diff| over the two points (all are
     listed);
   - **"not matched"**, otherwise.
@@ -675,9 +684,10 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
   - ">X" agrees above X.
   A **secondary** label applies ±10% to "∼X" (the other forms are unchanged) and is reported alongside.
 - **Subset label**, from primary labels and S0 and S7 only, statement by statement. A statement **supports the
-  subset reading** if S7r or S7R agrees with it and S0 does not. The statements considered are the abstract's
-  ∼18,000 and III.2's ∼18,000, >4,000 and "almost 100,000". III.2's ">4,000" cannot support, because S0 already
-  agrees with it. It is used only as a consistency condition below.
+  subset reading** if S7r or S7R agrees with it and S0 does not. The statements that can support it are the
+  abstract's ∼18,000 and III.2's ∼18,000. III.2's ">4,000" and "almost 100,000" cannot: S0 already agrees with
+  ">4,000", and S0's 100,458 misses the "almost 100,000" window only by 458. They are consistency statements:
+  their S7 labels are reported, and ">4,000" enters the condition below.
   - **"R_GC < 4 kpc subset supported"**, if one form of S7 (S7r or S7R) supports both ∼18,000 statements and
     also agrees with ">4,000".
   - **"partly supported"**, if at least one statement supports the subset reading, but the condition above
@@ -699,7 +709,8 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
   save `load.json` or `summary.json`.
 - **Output.** It writes only `results/r22_chk.json` (well under 1 MB) and the records `provenance_chk.json`
   and `run_info_chk.json` (`ctx.record_suffix = "_chk"`). The load checks are redone in memory, and the L1 MD5s
-  must match.
+  must match. The chk run re-reads the 235 cached Gaia queries, so its provenance is written in the T-071
+  digested form (about 150 kB), with another full copy archived in the cache (`provenance_full/`).
 - **A new offline test.** A chk run on synthetic files leaves `summary.json`, `load.json` and `t1.json`–
   `t6.json` byte-identical.
 - **Why a part.** The numbers stay traceable to `results/` (AGENTS.md section 2). A plain exploration would
