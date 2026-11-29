@@ -5,6 +5,7 @@
 
 ## 2026-11-29（R-WCTL 预注册，T-065）
 
+- 代码闸门 1 第 2 轮：没有严重问题，闸门 1 通过；小问题已改：每个拟合的用时字段改名为 `elapsed_s_this_session`（只计本次会话）；种子方差为 NaN 时 F、S 的方差也为 NaN（不再被 max 吞掉），并加测试。下一步由 Codex 审查代码。
 - 代码闸门 1 第 1 轮：一个严重问题已改（"not evaluable (initialisation)"未实现：四次 mcmc 调用捕获"could not place walkers"的 RuntimeError 并返回该状态，其他错误照常抛出；测试用打补丁的 init_walkers）；小问题已改：σ_f 为 NaN 或 τ 非有限时按"undetermined"处理，下限先于 f 计算，S 与 F 中位数相等时不作除法；拟合行标签按第 4.12 节原文（"with weights × 149/79"、"with sample S with weights × 79/149"）；正式参照缺失时为"not evaluable (records)"；每个拟合记录 N_eff 与用时；新增测试（真实 F 的 δ 先验比 0.921、NaN σ_f、零移动、检查 (b) 失败的端到端、权重缩放恒等式失败）；README 第 8 节写明约 20–50 分钟与暂停续跑。
 - 实现：新模块 `wctl011.py`（记录检查、中位数标准误差、合并的种子方差、两条腿 f_F 与 f_S 及其不确定度、标签与标记、半宽/先验 σ 表）；`run.py` 新增独立部分 `"wctl"`（STANDALONE、STANDALONE_KEYS、check_standalone 提示、检查点键加入 wctl011.py）、`rwctl_*` 参数、`wctl_records`（检查 (b)）、`wctl_check_a`（检查 (a)）、`wctl_run` 与 `wctl_summary`；`rwctl_ratio` = [S 的点数, 正式行数]，检查用它核对点数与权重总和。离线测试 `test_rwctl.py`（12 项，合成数据）。README 第 8 节（中英文）补上参数行与正式步骤。没有运行正式的链。
 - Codex 一轮：没有严重问题，预注册通过双闸；小问题已改：h_X 统一定义为 (中位数 − p16) 与 (p84 − 中位数) 的平均；检查 (b) 要求 tau_max 有限且 > 0、n_steps > n_burn > 0、n_walkers > 0、参数摘要有限；任何"undetermined"都不加标记；0.5 h_K24 称为判断性阈值（约为种子噪声上限的两倍）；σ_f > 0.33 的措辞。

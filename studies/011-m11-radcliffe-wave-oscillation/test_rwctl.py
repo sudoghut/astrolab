@@ -343,3 +343,10 @@ def test_walkers_that_cannot_be_placed_give_not_evaluable(monkeypatch, tmp_path)
     monkeypatch.setattr(run.F, "init_walkers", other)
     with pytest.raises(RuntimeError, match="something else"):
         run.wctl_run(dict(P0), store, d, g, mods, inputs, {"v_P": W.k24_vector(3)}, TR._Ctx(tmp_path, {}))
+
+
+def test_nan_seed_variance_propagates():
+    recs = {"F": _rec(600.0, 60, 60), "S": _rec(800.0, 60, 60), "W1": _rec(680.0, 50, 50),
+            "W2": _rec(float("nan"), 50, 50), "S79a": _rec(720.0, 70, 70), "S79b": _rec(710.0, 70, 70)}
+    d = WC.evaluate_legs(recs, W.K24_TABLE2[3], P0)["per_parameter"]["delta"]
+    assert math.isnan(d["variance"]["F"]) and d["label"] == "undetermined"
