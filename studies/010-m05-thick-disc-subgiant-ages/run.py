@@ -3022,9 +3022,10 @@ def floor2_best45(fits_m, n):
     return (4, fits_m[4][0]) if b4 <= b5 else (5, fits_m[5][0])
 
 
-def floor2_shape(C, fits_m, n):
-    """d of one stage: K = 1-4 by BIC, the K = 5 rule for mode matching (as 2.1)."""
+def floor2_shape(C, fits_m, n, floor=0.1):
+    """d of one stage: K = 1-4 by BIC, the K = 5 rule for mode matching (as 2.1); bound counts at `floor`."""
     P = C.P
+    assert int(P["kmax"]) == 4, "R1-FLOOR2 assumes kmax = 4 (K = 5 is the mode-matching fit)"
     sub = {K: fits_m[K] for K in range(1, P["kmax"] + 1)}
     kb, _ = choose_k(sub, n)
     p = m0.mix_cells(C.grid, sub[kb][0], kb)
@@ -3036,34 +3037,36 @@ def floor2_shape(C, fits_m, n):
     v = m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"],
                   keep_peaks=keep)
     return {"k": int(kb), "d": float(v["d"]), "valley": bool(v["valley"]),
-            "valley_t": float(v["t"]) if v["t"] is not None else None, **mixture_bounds(sub[kb][0], kb)}
+            "valley_t": float(v["t"]) if v["t"] is not None else None, **mixture_bounds(sub[kb][0], kb, floor=floor)}
 
 
-def floor2_pinned(fits2, t_v, wide, tol=1e-6):
-    """README 2.11: the stage-2 best fit (minimum NLL over K = 4, 5) has a young component within tol of
-    mu = t_v with sigma < wide."""
-    K = 4 if fits2[4][1] <= fits2[5][1] else 5
-    mu, s, _ = m0.mix_unpack(np.asarray(fits2[K][0], float), K)
+def floor2_pinned(fits2, n, t_v, wide, tol=1e-6):
+    """README 2.11: the stage-2 best fit (the better by BIC of K = 4 and 5, the fit used as the wide truth) has a
+    young component within tol of mu = t_v with sigma < wide."""
+    K, th = floor2_best45(fits2, n)
+    mu, s, _ = m0.mix_unpack(np.asarray(th, float), K)
     return bool(np.any((np.abs(mu - t_v) <= tol) & (s < wide)))
 
 
 def floor2_summary(C, fits, n, t_v, wide):
     """What one part-B fit (data or mock) records."""
     st = floor2_stats(fits)
-    sh = {m: floor2_shape(C, fits[m], n) for m in (1, 2, 3)}
+    sh = {m: floor2_shape(C, fits[m], n, floor=(wide if m in (1, 2) else 0.1)) for m in (1, 2, 3)}
     collapse = bool(sh[3]["n_sig_lo"] >= 1 and sh[3]["valley"] and sh[3]["d"] < C.P["d_cap"])
-    return {**st, "k": {str(m): sh[m]["k"] for m in sh}, "d": {str(m): sh[m]["d"] for m in sh},
-            "valley": {str(m): sh[m]["valley"] for m in sh}, "pinned": floor2_pinned(fits[2], t_v, wide),
-            "collapse": collapse, "stage_fail": False}
+    out = {**st, "pinned": floor2_pinned(fits[2], n, t_v, wide), "collapse": collapse, "stage_fail": False}
+    for m in (1, 2, 3):                       # flat scalars (checkpoint records hold scalars only)
+        out.update({f"k_{m}": sh[m]["k"], f"d_{m}": sh[m]["d"], f"valley_{m}": sh[m]["valley"],
+                    **{f"{x}_{m}": sh[m][x] for x in ("n_sig_lo", "n_sig_hi", "n_mu_lo", "n_mu_hi")}})
+    return out
 
 
 def floor2_part_a_summary(rows, data_d, data_vt, n):
-    """Per-set report of part A (and the control)."""
+    """Per-set report of part A (and the control); incomplete: fewer than n mocks ran."""
     ok = [r for r in rows if not r.get("gen_fail")]
     nn = float(len(ok)) or float("nan")
     vd = [r["d"] for r in ok if r["valley"]]
     count = sum(1 for r in ok if r["valley"] and r["d"] <= data_d)
-    return {"n_run": len(rows), "gen_fail": sum(1 for r in rows if r.get("gen_fail")),
+    return {"n_run": len(rows), "incomplete": len(rows) < int(n), "gen_fail": sum(1 for r in rows if r.get("gen_fail")),
             "nonfinite": any(selaux.nonfinite({f: r.get(f) for f in ("d", "k", "pass_rate")}) for r in ok),
             "frac_floor": sum(1 for r in ok if r.get("n_sig_lo", 0) >= 1) / nn,
             "frac_valley_d_lt_cap": sum(1 for r in ok if r["valley"] and r["d"] < 0.25) / nn,
@@ -3094,7 +3097,8 @@ def floor2_evaluate(P, sets, results, times, latents, data_b, n_a, n_b, data_d, 
     for row in out_a:
         if row["mech"] != "rtau":
             continue
-        lab = selaux.floor2_label_a(n_a, row["gen_fail"] > 0, row["nonfinite"], row["n_valley_d_le_data"])
+        lab = selaux.floor2_label_a(n_a, row["gen_fail"] > 0, row["nonfinite"], row["n_valley_d_le_data"],
+                                    incomplete=row["incomplete"])
         labels_a[(row["g"], row["variant"], row["bin"])] = lab
         row["label"] = lab
     readings_a = {}
@@ -3137,7 +3141,49 @@ def floor2_evaluate(P, sets, results, times, latents, data_b, n_a, n_b, data_d, 
             out_b[f"{v}_{b}"] = rec
     return {"part_a": out_a, "control": ctrl, "labels_a": {f"{selaux.ffmt(g)}|{v}|{b}": lab
                                                            for (g, v, b), lab in labels_a.items()},
-            "readings_a": readings_a, "part_b": out_b}
+            "readings_a": readings_a, "part_b": out_b,
+            "summary": {"part_a": floor2_mixed(readings_a),
+                        "part_b": floor2_mixed({k: x.get("reading") for k, x in out_b.items()})}}
+
+
+def floor2_rngs(seed, P, s, j):
+    """README 2.11 streams of mock j of set s. Part A and the control: catalogue then fit (o) from
+    default_rng([seed, 67, k, j]), fit (i) from default_rng([seed, 167, k, j]). Part B: the catalogue from
+    default_rng([seed, 68, kb, j]); stage m's fit (o) from [seed, 68, kb, j, m] and fit (i) from [seed, 168, kb, j, m]."""
+    t67, t167, t68, t168 = [int(x) for x in P["floor2_seed_tags"][:4]]
+    if s["part"] in ("A", "control"):
+        return (selaux.mock_rng(seed, t67, s["k"], j), np.random.default_rng([int(seed), t167, int(s["k"]), int(j)]))
+    kb = int(s["kb"])
+    return (np.random.default_rng([int(seed), t68, kb, int(j)]),
+            {m: (np.random.default_rng([int(seed), t68, kb, int(j), m]), np.random.default_rng([int(seed), t168, kb, int(j), m]))
+             for m in (1, 2, 3)})
+
+
+def floor2_mock_a(C, D, grid, ps, mech, rngs, pools, nstart, g, F):
+    """One part-A (or control) mock: latent ages from the cell masses ps, R1-ERR's generator with true errors g x e,
+    fitted at F by R1-ERRMM's procedure (selfit_fits, the fit path of run.r1_mock_errcal)."""
+    try:
+        cat, par = floor2_catalogue(C, D["_n"], D["variant"], floor2_cell_sampler(grid, ps, rngs[0]), mech, rngs[0],
+                                    pools, g)
+    except RuntimeError:
+        return {"gen_fail": True, "d": None, "valley": None, "k": None, "pass_rate": None}
+    res = selfit_fits(C, D, cat, par, rngs, nstart, f=F)
+    res["gen_fail"] = False
+    return res
+
+
+def floor2_nll_ok(model, theta, K, recorded_nll, tol=None):
+    """Check (a): the likelihood re-evaluated at a rebuilt fit reproduces the recorded NLL."""
+    tol = FLOOR2_NLL_TOL if tol is None else tol
+    return abs(float(model.mix_negll(np.asarray(theta, float), K)[0]) - float(recorded_nll)) <= tol
+
+
+def floor2_mixed(readings):
+    """README 2.11: term N and Full read differently -> mixed (both are reported)."""
+    vals = [readings.get(k) for k in ("S15N_1", "Full_1")]
+    if any(v is None for v in vals):
+        return None
+    return {"S15N_1": vals[0], "Full_1": vals[1], "mixed": vals[0] != vals[1]}
 
 
 def floor2_sets(P, bins_a, bins_b, data_ok):
@@ -3169,11 +3215,9 @@ def floor2_sets(P, bins_a, bins_b, data_ok):
 
 
 def floor2_cut(s, res):
-    """Generator failure: part A stops further mocks of that (g, variant, bin) in both mechanisms; part B that set."""
+    """Generator failure: no further mock of that set (each mechanism's set separately, so an r*A failure never
+    shortens the r*tau set that label A uses)."""
     if res.get("gen_fail"):
-        if s["part"] in ("A", "control"):
-            g0, v0, b0, p0 = s["g"], s["variant"], s["bin"], s["part"]
-            return lambda s2: s2["part"] == p0 and s2["g"] == g0 and s2["variant"] == v0 and s2["bin"] == b0
         k0 = s["k"]
         return lambda s2: s2["k"] == k0
     return None
@@ -3267,11 +3311,13 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
                 th_n = np.asarray(xc["fits"]["4"], float)
                 t_v[(v, b)] = float(xc["valley_t"])
                 data_d[(v, b)], data_vt[(v, b)] = float(xc["d"]), float(xc["valley_t"])
-                if abs(float(model.mix_negll(th_w, 4)[0]) - float(row3["nll"])) > FLOOR2_NLL_TOL:
+                if not floor2_nll_ok(model, th_w, 4, row3["nll"]):
                     bad.append(f"{v}_{b}.nll_wide")
-                if abs(float(model.mix_negll(th_n, 4)[0]) - float(rfl["base_fits"][v][i]["nll"]["4"])) > FLOOR2_NLL_TOL:
+                if not floor2_nll_ok(model, th_n, 4, rfl["base_fits"][v][i]["nll"]["4"]):
                     bad.append(f"{v}_{b}.nll_narrow")
-                if b in bins_a:
+                if b in bins_a and row3.get("valley_t") is None:
+                    bad.append(f"{v}_{b}.latent")
+                elif b in bins_a:
                     try:
                         ps, info = floor2_sharp_latent(C.grid, th_w, 4, float(row3["valley_t"]))
                     except RuntimeError:
@@ -3345,14 +3391,8 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
         def run_one(s, rngs):
             v, b = s["variant"], s["bin"]
             if s["part"] in ("A", "control"):
-                try:
-                    cat, par = floor2_catalogue(C, n_sel[(v, b)], v, floor2_cell_sampler(C.grid, latents[(v, b)]["_ps"], rngs[0]),
-                                                s["mech"], rngs[0], pools[b], s["g"])
-                except RuntimeError:
-                    return {"gen_fail": True, "d": None, "valley": None, "k": None, "pass_rate": None}
-                res = selfit_fits(C, D_a[(v, b)], cat, par, rngs, nstart, f=F)
-                res["gen_fail"] = False
-                return res
+                return floor2_mock_a(C, D_a[(v, b)], C.grid, latents[(v, b)]["_ps"], s["mech"], rngs, pools[b], nstart,
+                                     s["g"], F)
             K, th = truths[(v, b)][s["truth"]]
             rng_c = rngs[0]
             try:
@@ -3361,11 +3401,8 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
             except RuntimeError:
                 return {"gen_fail": True}
             model = floor2_model(C, cat, par, v, F)
-            kb, j = s["kb"], rngs[2]
-            srng = {mm: (np.random.default_rng([seed, t68, kb, j, mm]), np.random.default_rng([seed, t168, kb, j, mm]))
-                    for mm in (1, 2, 3)}
             try:
-                fits = floor2_stages(C, model, ostarts[(v, b)], t_v[(v, b)], srng, nstart, wide)
+                fits = floor2_stages(C, model, ostarts[(v, b)], t_v[(v, b)], rngs[1], nstart, wide)
             except RuntimeError:
                 return {"gen_fail": False, "stage_fail": True}
             r = floor2_summary(C, fits, model.cells.nstar, t_v[(v, b)], wide)
@@ -3375,10 +3412,7 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
             return r
 
         def make_rng(k, j):
-            s = by_k[k]
-            if s["part"] in ("A", "control"):
-                return (selaux.mock_rng(seed, t67, k, j), np.random.default_rng([seed, t167, k, j]))
-            return (np.random.default_rng([seed, t68, s["kb"], j]), None, j)
+            return floor2_rngs(seed, P, by_k[k], j)
         by_k = {s["k"]: s for s in sets}
         # ---- reduction (README 2.11), decided once after the first mock of every set and persisted
         redf = Path(store.dir) / "floor2_reduction.json"
@@ -3386,7 +3420,13 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
             red = json.loads(redf.read_text(encoding="utf-8"))
         else:
             first = {}
+            limit_h = store.limit_h if store.limit_h is not None else float(P["floor2_stop_h"])
             for s in sets:
+                if store.elapsed_s() / 3600 > limit_h:
+                    store.stop({"elapsed_h": store.elapsed_s() / 3600, "after": "first mocks", "limit_h": limit_h,
+                                "stopped_at": time.time()})
+                    raise selaux.StopRun(f"R1-FLOOR2 elapsed time exceeds {limit_h} h during the first mocks "
+                                         f"(README 2.11); checkpoints in {store.dir}")
                 rec0 = store.get(s["k"], 0)
                 if rec0 is None:
                     t = time.time()
@@ -3403,11 +3443,16 @@ def main_floor2(ctx, P, store_root=None, recorded=None, data=None):
         sets_ac = [s for s in sets if s["part"] != "B" and s["k"] in keep]
         sets_b = [s for s in sets if s["part"] == "B" and s["k"] in keep]
         results, times, proj = {}, {}, []
-        for ss, nn in ((sets_ac, n_a2), (sets_b, n_b2)):
+        ck_b = store.checkpointed_seconds(sets_b, n_b2) if sets_b else {}
+        t0_b = {s["k"]: ck_b.get((s["k"], 0), 0.0) for s in sets_b}
+
+        def b_left_s(known):                      # README 2.11: part B's remaining work under the same stop clock
+            return sum((n_b2 - sum(1 for j in range(n_b2) if (s["k"], j) in ck_b)) * t0_b[s["k"]] for s in sets_b)
+        for ss, nn, extra in ((sets_ac, n_a2, b_left_s), (sets_b, n_b2, None)):
             if not ss:
                 continue
             r_, st_, pl_ = selaux.run_mock_sets(ss, nn, store, run_one, make_rng, P["floor2_stop_h"], ctx.log,
-                                                cut=floor2_cut, name="R1-FLOOR2", rule="README 2.11")
+                                                cut=floor2_cut, name="R1-FLOOR2", rule="README 2.11", extra_s=extra)
             results.update(r_)
             times.update({k: v["times"] for k, v in st_.items()})
             proj += pl_
@@ -3457,13 +3502,14 @@ def params_ok_except(P, rec_params, prefixes):
 
 def errmm_params_ok(P, rec_params):
     """README 2.9 check (a): r1_errcal.json's params equal the current PARAMS except parts and errmm_* keys
-    (and floor_* keys, added by README 2.10 after R1-ERRCAL ran)."""
-    return params_ok_except(P, rec_params, ("errmm_", "floor_"))
+    (and the floor_* and floor2_* keys, added by README 2.10 and 2.11 after R1-ERRCAL ran)."""
+    return params_ok_except(P, rec_params, ("errmm_", "floor_", "floor2_"))
 
 
 def floor_params_ok(P, rec_params):
-    """README 2.10 check (a): r1_errcal.json's params equal the current PARAMS except parts, errmm_* and floor_*."""
-    return params_ok_except(P, rec_params, ("errmm_", "floor_"))
+    """README 2.10 check (a): r1_errcal.json's params equal the current PARAMS except parts, errmm_*, floor_* and
+    floor2_* (added by README 2.11 after R1-FLOOR ran)."""
+    return params_ok_except(P, rec_params, ("errmm_", "floor_", "floor2_"))
 
 
 def errmm_starts(x, kmax):

@@ -820,6 +820,7 @@ FLOOR2_NE_DATA = "not evaluable (data fits)"
 FLOOR2_NE_GEN = "not evaluable (generator)"
 FLOOR2_NE_FITS = "not evaluable (fits)"
 FLOOR2_NE_NONFINITE = "not evaluable (non-finite)"
+FLOOR2_NE_INCOMPLETE = "not evaluable (incomplete)"
 
 
 def floor2_m(n):
@@ -833,15 +834,17 @@ def floor2_q_s(ds_valley, rank=3):
     return x[rank - 1] if len(x) >= rank else None
 
 
-def floor2_label_a(n, gen_fail, nonfinite, count):
+def floor2_label_a(n, gen_fail, nonfinite, count, incomplete=False):
     """README 2.11 label A of one (g, variant, bin) from its e = r*tau set: unsupported n -> None (takes
-    precedence); then generator failure, non-finite results; then the count rule (at least m mocks with a
-    valley and d <= the data's d)."""
+    precedence); then generator failure, an incomplete set without a generator failure, non-finite results; then
+    the count rule (at least m mocks with a valley and d <= the data's d)."""
     m = floor2_m(n)
     if m is None:
         return None
     if gen_fail:
         return FLOOR2_NE_GEN
+    if incomplete:
+        return FLOOR2_NE_INCOMPLETE
     if nonfinite:
         return FLOOR2_NE_NONFINITE
     return FLOOR2_A_REPRO if count >= m else FLOOR2_A_NOT

@@ -1475,6 +1475,8 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     its starts, NLL(stage 3) ≤ NLL(stage 2) ≤ NLL(stage 1) up to the optimiser. Negative statistics are not assumed
     impossible: the optimiser can miss, so the mocks' statistics below −10⁻⁶ are counted and reported (and a data
     statistic below −10⁻⁶ gives "not evaluable (data fits)", check (a)).
+  - *Implementation clarification (2026-11-29, before any run).* Stage 2's fit (o) starts for K = 1–3, which the text
+    above leaves open, are R1-ERRCAL's fits (as in stage 1), each under its own assignment.
   - *Statistics.* With NLL*(stage) = min over K ∈ {4, 5}: **T5_old = NLL*(stage 2) − NLL*(stage 3)** (primary:
     the cost of widening only the old side, K = 5 allowed); T5_all = NLL*(stage 1) − NLL*(stage 3) (secondary);
     T4_all = NLL_4(stage 1) − NLL_4(stage 3) (secondary, the R1-FLOOR statistic). For the data, all three are
