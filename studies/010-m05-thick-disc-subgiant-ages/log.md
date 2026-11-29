@@ -5,6 +5,7 @@
 
 ## 2026-11-29（R1-FLOOR 预注册，T-067 第一步）
 
+- 实现：`m0.OneD` 新增宽度下限属性 `sigma_floor`（默认 0.1，边界仍为 `np.log(0.1)`，现有拟合逐位不变）与 `m0.mixture_param_bounds`；`run.r1_data_refit` 新增 `floor` 参数（K = 1–5 的拟合都用它；给出边缘、峰、各 K 的拟合与 NLL）；`run.mixture_bounds` 新增 `floor` 参数（默认 0.1）；参数核对推广为 `params_ok_except`（`errmm_params_ok` 也排除 `floor_*`，因为 R1-ERRCAL 运行时还没有这些键）；新部分 `"floor"`（单独运行，记录后缀 `_floor`）：`main_floor`、`floor_evaluate`、`floor_check_a`、`floor_fit_failed`、`floor_boot_note`；`selaux` 新增标签与解读函数。离线测试 `test_floor.py`（11 项）；README 第 8 节补上 PARAMS 行（中英文）。正式运行尚未进行。
 - Codex 一轮：没有严重问题，预注册通过双闸；小问题已改（R1-ERRCAL 为"不复现"时任一下限得到"复现"都读作未校准的变化，包括两个下限结果不同的情形；"unchanged"相对于 R1-ERRCAL 原来的判定；NLL 比较写明是同一 K，另报告 0.1 下所选的 K 与相对于它的 NLL 差）。
 - 闸门 1 第 2 轮：没有严重问题，闸门 1 通过；小问题已改（越过 0.25 的幅度与 R1-ERRMM 自助法的比较写明字段 `d_pct_16_50_84` 与判据 |d_s − 0.25| < (p84 − p16)/2，p84 = 1 时只写明有无谷的重抽样）。
 - 闸门 1 第 1 轮（双闸审查，dual-gate review）：两个严重问题已改——(1) 失败规则把没有谷的重拟合（d = 1，没有谷的年龄与边缘）误判为"无法评估"，而这正是要检验的结果；改为只有 `RuntimeError`、d 或 K 不是有限值、或有谷时谷的年龄或边缘不是有限值才算失败，没有谷的重拟合有效、该箱不几乎不相交；(2) 新下限下的功效保持不变而没有计算，失去"复现"后读作"不复现"还是"无法判定"并不确定；标签改为"no longer reproduced (not reproduced, or undetermined: power at this floor not computed)"，不变的"不复现"也加同样的括注，写明论证（复现需要全部三个贫金属箱，更低的 d* 或功效只会去掉箱），"无法判定不会出现"改为只是构造使然。小问题已改：只有一个下限可评估时的解读；报告 Δd 并与 R1-ERRMM 自助法范围比较；K = 5 拟合也用新下限、起点实际相同、K 或上限状态变化的箱写明；检查 (a) 也核对边缘、拟合参数与判定，并用相同线程设置；`run.mixture_bounds` 的下限参数；允许负 ΔNLL 并标为局部最优；耗时写作此前的估计并记录每个拟合的耗时；代码要点（允许的部分、记录后缀、私有字段、参数核对）；示意不是重拟合 d 的界限；中文"三倍"措辞与术语括注。
