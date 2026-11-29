@@ -97,7 +97,7 @@ PARAMS = {
     # Hubble-flow SNe; reported, non-decisive. Runs only standalone: csn_check and csn_only are the run-control
     # switches (both true only for the formal run, back to false afterwards); every other csn_* value is fixed
     # (csn.PREREGISTERED); a full study run copies R2_RE_SN from r2_re_sn.json
-    "csn_check": False, "csn_only": False,
+    "csn_check": True, "csn_only": True,
     "csn_tau_ref": 0.0766988, "csn_tau_hf_ref": 0.0142024,
     "csn_d_crit": 4.0, "csn_fp_switch": 0.10, "csn_mock_excl_max": 0.05, "csn_grid_max": 0.30,
     "csn_grid_step": 0.01, "csn_m0b_tol": 0.005, "csn_m0b_margin": 0.005,
