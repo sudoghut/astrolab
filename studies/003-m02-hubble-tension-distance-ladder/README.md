@@ -1790,7 +1790,7 @@ above changes.
 
 ### Addendum 2026-11-29: R2-RE-SN, a common SN-side scatter for the calibrator and Hubble-flow supernovae (T-066), pre-registered before any of these fits
 
-Revised the same day after gate-1 review rounds 1 and 2, before any of these fits. The first draft labelled the calibrator
+Revised the same day after gate-1 review rounds 1–3, before any of these fits. The first draft labelled the calibrator
 scatter alone; that restates R2-RE (item 6 below), so the label is now a joint test against the Hubble flow.
 
 *Why.* R2-RE's host-level excess (τ̂ = 0.0767 mag, 68% interval 0.048–0.105) is an offset shared by a host's calibrator
@@ -1825,8 +1825,10 @@ alone cannot tell these apart. Two comparisons can:
    within-host-only rule of the first draft: n_g = 43, with M101 and N2442 each split in two and N5643's two SNe merged.
    In round 2 the reviewer enumerated the partitions of the four multi-SN hosts, using the y group means only (as
    the rule below does): the correlation-maximising partition of N5643 is wrong ({0}, {1, 2, 3}) yet matches Table 6
-   within 0.017 mag, and a wrong N5468 partition matches within 0.088; correct groups match to about 0.0005 mag,
-   since Table 6's m⁰_B are averages over exactly these rows. The grouping below is chosen by identity.
+   within 0.017 mag; correct groups match to about 0.0005 mag, since Table 6's m⁰_B are averages over exactly
+   these rows. In the full enumeration the closest wrong partition matches within 0.009 mag for N5468 and 0.0125
+   for N5643. The grouping below is chosen by identity, and its margin (below) was set after this identity-only
+   enumeration (group means of y; no residual or τ information).
 5. The Hubble-flow REML grid recorded by R2-RE-NU (`r2_re_nu_check.json`, `stage1.main.grid_m2l`). Relative to the
    grid minimum: 0.29 at τ = 0.03, 1.10 at 0.04, 2.72 at 0.05, 5.36 at 0.06, 9.13 at 0.07, 14.08 at 0.08; about 12.5 at
    0.0767.
@@ -1886,7 +1888,8 @@ guessing it. Qualifier B is expected to be "not identifiable".
     among all partitions of its rows into exactly k groups (enumerated; the multi-SN hosts have few rows), take the
     one whose group means of y_s best match the host's Table 6 m⁰_B values, i.e. the smallest maximum difference after
     the optimal one-to-one assignment. *Identity check:* that difference must be at most **0.005 mag**, and the
-    next-best partition must be worse than **0.01 mag**; otherwise label 1 ("grouping"). The within-group correlation
+    next-best partition must be worse than **0.005 mag** (the same tolerance); otherwise label 1 ("grouping"). A host
+    with only one possible partition (N1448: k = 2 on 2 rows; N3147: k = 3 on 3 rows) needs only the 0.005 mag match. The within-group correlation
     sum in C of the chosen partition is reported as a cross-check only. The y_s values enter only this rule; R1's host
     identification already compares them with Table 6.
     *Count check:* per-host equality with Table 6, 42 groups in all.
@@ -1920,9 +1923,10 @@ guessing it. Qualifier B is expected to be "not identifiable".
 - *Minimisation.* Grid 0, 0.01, …, 0.30 mag for τ (1D) and for (τ_s, τ_h) (31 × 31). Then a bounded refinement from
   the grid minimum: `minimize_scalar` "bounded" with xatol 10⁻⁵ in 1D, and L-BFGS-B in 2D on [0, 0.30]². The **refined**
   minimum is used, or the grid minimum if the refinement fails or is worse.
-- *Bound.* On the data, a minimiser within 10⁻³ of 0.30 gives label 1 ("bound"). In a mock, a bound-rule hit or a
-  refinement failure is counted and reported, and that mock is left out of the rates; if more than 5% of the mocks of
-  any injection are left out, the outcome is "not determinable by this method (calibration)".
+- *Bound.* On the data, a minimiser within 10⁻³ of 0.30 gives label 1 ("bound"). Mocks use the same refinement
+  fallback as the data (the grid minimum). A mock with a bound-rule hit is counted, reported and left out of the
+  rates. If more than 5% of the mocks of an injection are left out, the outcome is "not determinable by this method
+  (calibration: mock exclusions)" under (N3) or (N5), and "(power: mock exclusions)" under (P) or (H).
 - D has one degree of freedom (two scales against one). D ≥ 4 is about the 5% level for a χ² with one dof, before the
   boundary correction; the mocks calibrate it.
 - *Reported with D:* the joint minimiser (τ̂_s, τ̂_h) and the common τ̂; the separate profiles of τ_s (with τ_h
@@ -1946,7 +1950,8 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
 - **Pass rule, fixed now.**
   - (a) The fraction with D ≥ 4 is at most 0.25 under (N3) and under (N5). About 0.05 is expected.
   - *Critical value.* If the larger of the two fractions in (a) exceeds 0.10 (but not 0.25), the critical value
-    becomes the mock 95th percentile of D, the larger of those under (N3) and (N5), instead of 4. Rule (b) and labels 3
+    becomes the mock 95th percentile of D (`numpy.quantile(D, 0.95)`, default linear method, on the included mocks),
+    the larger of those under (N3) and (N5), instead of 4. Rule (b) and labels 3
     and 4 then use it. The measured false-positive rate (the larger of the two) is printed next to label 3 or 4.
   - (b) The fraction with D ≥ 4 is at least 0.50 under (P).
   - If (a) fails, the outcome is **"not determinable by this method (calibration)"**. Otherwise, if (b) fails, it is
@@ -1985,8 +1990,9 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
   (N5), and 0.25 tolerates a rate well above nominal before the test is called uncalibrated.
 - 0.50 in (b) asks that a difference of R2-RE-against-R2-RE-NU size be detected at least half the time.
 - 0.0767 in B2 is R2-RE's τ̂. In the identity rule, Table 6's m⁰_B are averages over exactly these rows (note d), so the
-  correct partition matches to rounding (about 0.0005 mag): 0.005 mag allows for Table 6's printed precision, and the
-  margin of 0.01 mag to the next-best partition makes sure the identity is decided by the data, not by the tolerance.
+  correct partition matches to rounding (about 0.0005 mag): 0.005 mag allows for Table 6's printed precision, and
+  requiring the next-best partition to fail that same tolerance makes sure exactly one partition is consistent with
+  Table 6. A wider margin (0.01, the round-2 draft) would reject N5468's correct partition (next-best 0.009).
 
 *Reading, fixed now (reported, non-decisive).*
 - Label 3: "the calibrator SNe scatter about their Cepheid distances more than the Hubble-flow SNe scatter about the
@@ -2017,7 +2023,7 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
 - The fixed values:
   - `"csn_tau_ref": 0.0766988`, `"csn_tau_hf_ref": 0.0142024`;
   - `"csn_d_crit": 4.0`, `"csn_fp_switch": 0.10`, `"csn_mock_excl_max": 0.05`, `"csn_grid_max": 0.30`,
-    `"csn_grid_step": 0.01`, `"csn_m0b_tol": 0.005`, `"csn_m0b_margin": 0.01`;
+    `"csn_grid_step": 0.01`, `"csn_m0b_tol": 0.005`, `"csn_m0b_margin": 0.005`;
   - `"csn_n_mocks": 200`, `"csn_null_taus": [0.03, 0.05]`, `"csn_null_max_frac": 0.25`,
     `"csn_power_min_frac": 0.5`, `"csn_b_calib_max_frac": 0.25`;
   - `"csn_mock_seeds": {"eps": 1_300_000, "cal": 1_310_000, "hf": 1_320_000, "host": 1_330_000, "full": 1_340_000}`;
