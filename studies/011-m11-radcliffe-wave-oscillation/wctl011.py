@@ -57,6 +57,8 @@ def check_record(rec, what, free=None, n_points=None):
     ssd = rec.get("sigma_scaled_differences")
     if not isinstance(ssd, dict) or any(k not in ssd for k in T1_KEYS):
         probs.append(f"{what}: sigma_scaled_differences missing")
+    elif not all(_finite(ssd[k]) for k in ssd):
+        probs.append(f"{what}: sigma_scaled_differences not finite")
     par = rec.get("parameters")
     if not isinstance(par, dict):
         probs.append(f"{what}: parameters missing")

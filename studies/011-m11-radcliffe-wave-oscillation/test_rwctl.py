@@ -147,6 +147,9 @@ def test_record_check_failures():
         r[k] = v
         assert WC.check_record(r, "x", free=free, n_points=149), k
     r = _good(free)
+    r["sigma_scaled_differences"]["phi"] = float("inf")
+    assert WC.check_record(r, "x", free=free) == ["x: sigma_scaled_differences not finite"]
+    r = _good(free)
     r["parameters"]["delta"]["p84"] = float("nan")
     assert WC.check_record(r, "x", free=free)
     assert WC.check_record(None, "x") == ["x: missing"]
@@ -224,6 +227,7 @@ def wctl_world(tmp_path_factory):
         P = dict(P, rwctl_ratio=[n_s, 79])          # the synthetic S has n_s points (the real one 149)
         old = (res / "summary.json").read_text(encoding="utf-8")
         before = sorted(p.name for p in res.iterdir())
+        out["bytes_before"] = {p.name: p.read_bytes() for p in res.iterdir()}
         ctx = TR._Ctx(res, paths)
         out["ret"] = run.main_standalone(ctx, dict(P, parts=["wctl"]), {"wctl"})
         out["saved"] = ctx.saved
@@ -246,6 +250,9 @@ def test_wctl_path_writes_only_rwctl_and_the_r_wctl_key(wctl_world):
     w = wctl_world
     assert w["saved"] == ["rwctl", "summary"]
     assert sorted(set(w["after"]) - set(w["before"])) == ["rwctl.json"]
+    for name, data in w["bytes_before"].items():          # every other results file is byte-identical
+        if name != "summary.json":
+            assert (w["res"] / name).read_bytes() == data, name
     new = json.loads((w["res"] / "summary.json").read_text(encoding="utf-8"))
     for k, v in w["old"].items():
         assert run._dump(new[k]) == run._dump(v)

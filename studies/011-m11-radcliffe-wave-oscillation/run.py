@@ -1452,7 +1452,7 @@ def wctl_check_a(P, m79, mconv, mS, mW, mS79, v_P, lnl_P_record, s_points_record
     pts = [th_P] + [m79.prior_draw(rng) for _ in range(int(P["rwctl_check_draws"]))]
     for i, th in enumerate(pts):
         l79, lc, ls, lw, ls79 = (m.loglike(th) for m in (m79, mconv, mS, mW, mS79))
-        if not (l79 == lc or (np.isnan(l79) and np.isnan(lc))):
+        if not l79 == lc:                       # -inf == -inf counts as equal; NaN never does
             probs.append(f"point {i}: conv_models convention 0 lnL {lc!r} != mods['col3'] {l79!r}")
         if not WC.rel_equal(lw, r * l79, 1e-12):
             probs.append(f"point {i}: W lnL {lw!r} != r x formal {r * l79!r}")
