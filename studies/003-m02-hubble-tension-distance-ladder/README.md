@@ -1859,8 +1859,9 @@ elements are:
 - qualifier B.
 
 *Expected outcome (stated now).* **"Not determinable by this method (power)" is the most likely label.** Under
-injection (P) the expected D is about 2.5 (item 7), so with a non-centrality of about 2.5 the chance of D ≥ 4 is
-about 0.35, below the required 0.50. If the power check passes after all, "consistent with a common SN-side scatter"
+injection (P) the expected D is about 2.5 (item 7). As a rough heuristic only (a non-centrality approximation, not
+exact for a boundary-constrained variance-component statistic), the chance of D ≥ 4 is about 0.35, below the
+required 0.50; the mocks determine the registered power outcome. If the power check passes after all, "consistent with a common SN-side scatter"
 is next (D ≈ 2.5 < 4). The block is run anyway: it is cheap (30–45 min), and it measures the power instead of
 guessing it. Qualifier B is expected to be "not identifiable".
 
@@ -1950,25 +1951,25 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
   - **(N5) common τ = 0.05:** the same draws scaled by 0.05.
   - **(P) power:** 0.0767 · b_cal on Z_s and 0.0142024 · b_hf on Z_h (R2-RE's and R2-RE-NU's scales).
   - **(H) per-host:** 0.0767 · b_host on Z_H and 0.0142024 · b_hf on Z_h (for qualifier B).
-- **Pass rule, fixed now.**
+- **Pass rule and the critical value c, fixed now.**
   - (a) The fraction with D ≥ 4 is at most 0.25 under (N3) and under (N5). About 0.05 is expected.
-  - *Critical value.* If the larger of the two fractions in (a) exceeds 0.10 (but not 0.25), the critical value
-    becomes the mock 95th percentile of D (`numpy.quantile(D, 0.95)`, default linear method, on the included mocks),
-    the larger of those under (N3) and (N5), instead of 4. Rule (b) and labels 3
-    and 4 then use it. The measured false-positive rate (the larger of the two) is printed next to label 3 or 4.
-  - (b) The fraction with D ≥ 4 is at least 0.50 under (P).
+  - **The critical value c** (defined here once; every later use refers to it): c = 4, unless the larger of the two
+    fractions in (a) exceeds 0.10 (but not 0.25); then c is the mock 95th percentile of D
+    (`numpy.quantile(D, 0.95)`, default linear method, on the included mocks), the larger of those under (N3) and
+    (N5). The measured false-positive rate (the larger fraction of D ≥ c under (N3) and (N5)) is printed next to
+    label 3 or 4.
+  - (b) The fraction with D ≥ c is at least 0.50 under (P).
   - If (a) fails, the outcome is **"not determinable by this method (calibration)"**. Otherwise, if (b) fails, it is
     **"not determinable by this method (power)"**.
-- **Reported:** per injection, the fraction with D ≥ 4, the quantiles of D and of the minimisers, and qualifier B's
+- **Reported:** per injection, the fractions with D ≥ 4 and with D ≥ c, the quantiles of D and of the minimisers, and qualifier B's
   distribution under (P) and (H).
 
 *Labels, fixed now (exactly one applies, in this order).*
 1. **"not evaluable (<reason>)"**: a check fails (grouping, reproduction, rank or positive definiteness; the reason
    names it), or the bound rule fires.
 2. **"not determinable by this method (calibration | power)"**: the known-answer check fails.
-3. **"calibrator and Hubble-flow SN scatter differ"**: D ≥ the critical value (4, or the mock value under the rule
-   above).
-4. **"consistent with a common SN-side scatter"**: D below it.
+3. **"calibrator and Hubble-flow SN scatter differ"**: D ≥ c (the critical value defined in the pass rule).
+4. **"consistent with a common SN-side scatter"**: D < c.
 
 *Qualifier B (within hosts), unchanged in substance, with the corrected grouping.*
 - **Model.** On the calibrator rows conditioned on the Hubble-flow contrasts (r̃, Σ_cond), with Σ_cond and r̃ built
@@ -2032,8 +2033,10 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
   - `"csn_mock_seeds": {"eps": 1_300_000, "cal": 1_310_000, "hf": 1_320_000, "host": 1_330_000, "full": 1_340_000}`;
   - `"csn_rerun_reason": ""`.
 - Seeds 1,300,000–1,340,199 collide with none used before (the highest so far is 1,199,099, R2-RE-NU).
-- A formal run uses one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1). It refuses to start
-  unless every `csn_*` value equals those above.
+- A formal run uses one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1). It requires both
+  run-control switches `csn_check` and `csn_only` to be true, and refuses to start unless every other `csn_*` value
+  equals its listed fixed value (the switches are not part of that comparison; their committed defaults are false
+  and false, as for `nu_check` and `nu_only` in R2-RE-NU). `csn_check` without `csn_only` is refused.
 - The first formal outcome stands. A rerun after a formal outcome needs a non-empty `csn_rerun_reason` that also
   appears in log.md (as for `nu_*` and `gtp_*`).
 - Result: `results/r2_re_sn.json` (under 1 MB), with the key `R2_RE_SN` in `summary.json` (every other key
