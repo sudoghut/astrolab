@@ -1367,7 +1367,8 @@ separately.
 ### 2.11 R1-FLOOR2 (addendum 2026-11-29, T-067 step 2), pre-registered before any of these simulations
 
 This addendum registers two simulation checks of what R1-FLOOR (2.10, section 5.6) left open: whether the data's
-dips at f = 2.81 can come from over-deconvolving a unimodal latent with a sharp old edge (part A), and whether the
+dips at f = 2.81 can come from over-deconvolving a latent that is gap-free across the valley region and has a sharp
+old edge (part A), and whether the
 data prefer a narrow old component beyond what a fit collapsing onto the width floor produces by itself (part B,
 the R1-FLOOR referee's test (e)). It changes nothing in 2.0–2.10 and no recorded label: R1, R1-SEL, R1-SEL-FIT,
 R1-ERR, R1-ERRCAL, R1-ERRMM and R1-FLOOR keep their labels. R1-FLOOR2 is reported next to them as a qualifier of
@@ -1394,7 +1395,10 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   recorded K = 5 fit, any fit with the floor raised on the old side only, and the data's statistics of part B
   computed by its procedure.
 
-- **Part A: a sharp-edged unimodal null.** Bins [−0.7, −0.5), [−0.5, −0.3), [−0.3, −0.1) (in this order); variants
+- **Part A: a gap-free sharp-edge null.** It tests "no dip between the valley's flanking peaks", not global
+  unimodality: features outside the valley region (for example the young peak at 2.5–2.8 Gyr) are kept as in the
+  floor-0.3 refit, because forcing global unimodality would flatten them and make the null meaningless (decided
+  2026-11-29 under the user's delegation, see the log). Bins [−0.7, −0.5), [−0.5, −0.3), [−0.3, −0.1) (in this order); variants
   S15E (primary), S15N, Full (in this order); draw scales g ∈ {1.0, 1.5} (in this order); fit scale F = 2.81.
   - *Construction of the latent, per variant and bin.* Start from R1-FLOOR's refit at floor 0.3 (its K = 4 mixture,
     rebuilt from `r1_floor.json` components by the likelihood's convention, `m0.mix_unpack`; every component,
@@ -1407,13 +1411,13 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   - *Match to the data (pre-registered threshold).* Reported per variant and bin: the mass the fill adds (before
     normalisation), the mass the cliff removes, and ΔNLL_match = NLL of the data under p^s at F = 2.81 (the
     variant's model, kernels and selection term) minus the NLL of the floor-0.3 refit. **If ΔNLL_match > 10, the
-    null is "not matched to the data" and part A gives no reading for that variant and bin.** *Why 10:* it is about
-    the smallest cost the data put on widening the old ridge at all (T4 = 9.7–20.6, section 5.6), which R1-FLOOR
-    reports as a clear cost; a null fitting the data worse than that is not a matched alternative. For an
-    exactly correct fixed null, 2ΔNLL ≈ χ² with about 11 degrees of freedom (the free parameters of the K = 4
-    mixture), so X = 10 rejects such a null about 5% of the time (roughly, as an order of magnitude).
+    null is "not matched to the data" and part A gives no reading for that variant and bin.** X = 10 is an explicitly
+    heuristic matching cutoff, not a calibrated test: it is about the smallest cost the data put on widening the
+    old ridge at all (T4 = 9.7–20.6, section 5.6), and a null fitting the data worse than that is not treated as a
+    matched alternative.
   - *Mocks.* Latent ages drawn from p^s by cell (probability p^s_j), then uniformly within the 0.05 Gyr cell;
-    catalogues by R1-ERR's generator with true errors g·e under both error mechanisms (e = r·τ, e = r·A), the
+    catalogues by R1-ERR's generator with true errors g·e under both error mechanisms (e = r·τ, the single
+    mechanism of label A, as in part B; e = r·A, reported only), the
     variant's S15 cut and selection term and the bin's star count, as in R1-ERRMM part A. Each mock is fitted at
     F = 2.81 by R1-ERRMM's procedure (floor 0.1; fit (o) from R1-ERRCAL's data fit at 2.81 plus 2 perturbations,
     fit (i) from 8 data-independent starts per K, the better-fit rule with tie 0.01, K = 1–4 by BIC, the K = 5 rule
@@ -1431,21 +1435,20 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     d ≤ the data's d at 2.81 (R1-ERRCAL's, floor 0.1) in that bin and variant; the number with a valley age within
     0.5 Gyr of the data's (R1-ERRCAL's valley age); q_s (the 3rd smallest d of mocks with a valley, as in 2.1); the
     time per mock.
-  - *Label A (fixed now), per (g, variant, bin).* "the sharp-edge null reproduces the data's dip" if in at least one
-    of its two mechanism sets at least m mocks have a valley with d ≤ the data's d (m = 3 with n_A = 50, m = 2 with
-    n_A = 30; equivalently the set's q_s ≤ the data's d), else "the sharp-edge null does not reproduce the data's
-    dip". *Threshold:* 3 of 50 (2 of 30) is 2.1's own null convention (d* is the 3rd smallest null d per set, about
-    5%), so "reproduces" means the data's dip would fail 2.1's rule against this null; taking the less
-    favourable mechanism follows d* = min over sets. A 0.10 rate would demand twice what 2.1 tolerates and is not
-    used. *Failures, in this order, per (g, variant, bin):* a generator failure (`RuntimeError` of the catalogue
+  - *Label A (fixed now), per (g, variant, bin).* "the gap-free sharp-edge null reproduces the data's dip" if in its e = r·τ
+    set (the single pre-specified mechanism; the e = r·A set is reported only) at least m mocks have a valley with d ≤ the data's d (m = 3 with n_A = 50, m = 2 with
+    n_A = 30; equivalently the set's q_s ≤ the data's d), else "the gap-free sharp-edge null does not reproduce the
+    data's dip". *Threshold:* 3 of 50 (2 of 30) is 2.1's own null convention (d* is the 3rd smallest null d per set, about
+    5%), so "reproduces" means the data's dip would fail 2.1's rule against this null. A 0.10 rate would demand twice what 2.1 tolerates and is not
+    used. *Failures, in this order, per (g, variant, bin), in the e = r·τ set:* a generator failure (`RuntimeError` of the catalogue
     or latent sampler) gives "not evaluable (generator)" and stops its further mocks; a non-finite d, valley, k or
     pass rate gives "not evaluable (non-finite)". These take precedence over the label. With n_A not in {50, 30}
     no label is given.
   - *Reading A (fixed now), for the deciding bin [−0.5, −0.3) of term N and Full, per variant.* If the null is
     "not matched to the data": no reading. Else "reproduces" at some g → **the deciding dip is what
-    over-deconvolving this sharp-edged unimodal latent gives at that g**, so that variant's "reproduced at 2.81" is
-    not evidence for a gap; "does not reproduce" at both g → **this sharp-edged unimodal latent does not produce
-    the dip**. If one g is "not evaluable", the reading uses the other g and says so; if term N and Full read
+    over-deconvolving this gap-free sharp-edge latent gives at that g**, so that variant's "reproduced at 2.81" is
+    not evidence for a gap; "does not reproduce" at both g → **this gap-free sharp-edge latent does not produce
+    the dip** (no dip between the flanking peaks is needed to explain it). If one g is "not evaluable", the reading uses the other g and says so; if term N and Full read
     differently, both readings are reported and the summary says the result is mixed. Other bins and term E are
     reported without a reading.
 
@@ -1468,8 +1471,9 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     solution for each K. The stages nest: stage 1's solution is feasible in stage 2 under its own assignment (its old
     components have σ ≥ 0.3 Gyr and means above t_v, its young ones means at or below t_v), and every stage-2 set
     lies inside stage 3's bounds; with each stage starting from the previous solution and taking the minimum over
-    its starts, NLL(stage 3) ≤ NLL(stage 2) ≤ NLL(stage 1) up to the optimiser; the number of statistics below −10⁻⁶ is
-    reported.
+    its starts, NLL(stage 3) ≤ NLL(stage 2) ≤ NLL(stage 1) up to the optimiser. Negative statistics are not assumed
+    impossible: the optimiser can miss, so the mocks' statistics below −10⁻⁶ are counted and reported (and a data
+    statistic below −10⁻⁶ gives "not evaluable (data fits)", check (a)).
   - *Statistics.* With NLL*(stage) = min over K ∈ {4, 5}: **T5_old = NLL*(stage 2) − NLL*(stage 3)** (primary:
     the cost of widening only the old side, K = 5 allowed); T5_all = NLL*(stage 1) − NLL*(stage 3) (secondary);
     T4_all = NLL_4(stage 1) − NLL_4(stage 3) (secondary, the R1-FLOOR statistic). For the data, all three are
@@ -1543,13 +1547,13 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   mocks with three K = 1–5 stages each ≈ 3.5–4.5 h; the data's part B fits a few minutes. In all about 7.5–9 h, close to the budget, so the first-mock projection may trigger the reduction below; on
   one machine with no other study running, default thread settings recorded (`threads`), the peak memory recorded.
   After the first mock of every set the total is projected; if it exceeds `floor2_budget_h` = 10 h, part A and
-  its control drop bin [−0.7, −0.5) (15 sets: 12 in part A, 3 in the control), then every set drops to `floor2_n_mock_reduced` = 30 mocks (m = 2,
-  p over n_w + 1), in that order, and the results carry a reduction flag. Checkpoints per mock in the system cache
+  its control drop bin [−0.7, −0.5) (15 sets: 12 in part A, 3 in the control); the total is then projected
+  again, and only if it still exceeds 10 h every set drops to `floor2_n_mock_reduced` = 30 mocks (m = 2, p over
+  n_w + 1); and the results carry a reduction flag. Checkpoints per mock in the system cache
   (`s010_floor2_mocks`, explorations under `s010_floor2_mocks_explore/<date>-<tag>`), keyed by PARAMS (without
   `parts` and `floor2_stop_h`), code and the files read; a stop at `floor2_stop_h` = 16 h. Resuming a stopped run needs the user's consent. The authority to resume used here is the coordinator's
-  reading of the user's delegation, not an explicit consent to this run: on 2026-11-29 the user set the goal "按"短的先跑"的顺序逐个做：…T-067
-  第二步…完成之前不要停下来", said "需要重装的部分全部同意" and "如果未来有什么内容一定需要我来判断，请根据这个 chat session
-  我判断的习惯，自动帮我判断", and their habit for paused runs was always to resume ("同意恢复", "恢复 T-064"), so a resume
+  reading of the user's delegation, not an explicit consent to this run: on 2026-11-29 the user set the goal "按"短的先跑"的顺序逐个做：T-066、T-070、T-067 第一步、T-065、T-067 第二步、T-069；T-068 先只做 kNN 预检查。…完成之前不要停下来",
+  said "需要重装的部分全部同意" and "当前 chat session 中有不少我判断的习惯。如果未来有什么内容一定需要我来判断，请根据这个 chat session 我判断的习惯，自动帮我判断", and their habit for paused runs was always to resume ("同意恢复", "恢复 T-064"), so a resume
   follows that reading of the delegation and is logged as such. Cache only, no download.
 
 - **Reporting.** `r1_floor2.json`, `provenance_floor2.json`, `run_info_floor2.json`; `r1_sel.json`, `r1_selfit.json`,
