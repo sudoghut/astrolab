@@ -217,12 +217,14 @@ def test_t2cal_failed_load_check_and_missing_record(tmp_path, monkeypatch):
     monkeypatch.setitem(run.FILES["kin"], "md5", "0" * 32)
     out = run.main(ctx)
     assert out["status"] == "not evaluable" and "L1" in out["reason"]
+    assert (ctx.results / "t2cal.json").stat().st_size < 1024 ** 2
     _unchanged(ctx, before)
     (tmp_path / "b").mkdir()
     run2, ctx2, before2 = _setup_t2cal(tmp_path / "b", monkeypatch)
     monkeypatch.setattr(run2, "t2_record_path", lambda: tmp_path / "missing.json")
     out = run2.main(ctx2)
     assert out["status"] == "not evaluable" and "t2.json missing" in out["reason"]
+    assert (ctx2.results / "t2cal.json").stat().st_size < 1024 ** 2
     _unchanged(ctx2, before2)
 
 
@@ -253,6 +255,7 @@ def test_t2cal_pause_resume_and_persisted_reduction(tmp_path, monkeypatch):
             break
         res = json.loads((ctx.results / "t2cal.json").read_text(encoding="utf-8"))
         assert res["status"] == "paused"
+        assert (ctx.results / "t2cal.json").stat().st_size < 1024 ** 2
         assert not (ctx.results / "provenance_paused.json").exists()
     assert out["status"].startswith("evaluated")
     assert len(calls) == 1          # the decision is persisted and reused after every pause
@@ -289,6 +292,7 @@ def test_t2cal_records_params_must_match(tmp_path, monkeypatch):
     rec.write_text(json.dumps(t2), encoding="utf-8")
     out = run.main(ctx)
     assert out["status"] == "not evaluable" and "PARAMS differ" in out["reason"]
+    assert (ctx.results / "t2cal.json").stat().st_size < 1024 ** 2
     _unchanged(ctx, before)
 
 
