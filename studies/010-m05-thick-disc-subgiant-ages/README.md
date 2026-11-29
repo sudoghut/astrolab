@@ -2247,7 +2247,8 @@ recorded. Triage:
 | b4 | The likelihood cost: same-K ΔNLL 2.3–7.7 at 0.2 (deciding bin 3.5 / 3.8), 9.7–20.6 at 0.3; its nominal significance is uncalibrated (bound, K cap) | yes | **Accepted**; reported without a significance (section 5.6) |
 | b5 | Narrow components on both sides of the valley and a component at the μ = 25 Gyr bound question the f = 2.81 fits themselves | yes (floor components at μ ≈ 2.5–2.8 Gyr and on the old ridge; μ = 25 in S15E's bin [−0.7, −0.5) at 0.2, as in R1-ERRMM's replicates) | **Accepted limitation** (section 5.6) |
 | b6 | Term N was already marginal at 0.1 (R1-ERRMM bootstrap 0.228 / 0.243 / 0.256) | yes (`r1_errmm.json`) | **Accepted** (section 5.6) |
-| b7, b8 | Two further minor remarks | – | Noted; no change |
+| b7 | Edge shifts: the valley moves younger by about 0.3 Gyr per floor step (deciding bin 10.2 → 9.9 → 9.6 Gyr) and the edges drop; never decisive, since at 0.2 only [−0.7, −0.5) and [−0.3, −0.1) are almost disjoint, with edges of 9.3 and 8.9 Gyr | yes, from `r1_floor.json`: valley shifts 0.25–0.35 Gyr per step; edge drops 0.05–0.25 Gyr per step (0.05–0.5 Gyr from 0.1 to 0.3; the referee said 0.05–0.3); edges at 0.2 9.275–9.325 and 8.925 Gyr | Noted; no change |
+| b8 | "Undetermined" vs "not reproduced": XR22's idealised power split (σ_old 0.82 Gyr, a gap from 7.0 to about 10–11.7 Gyr) is not limited by a 0.3 Gyr floor, so power at the raised floor is probably still high, pointing to "not reproduced" rather than "undetermined" | not computed (the referee's argument, post hoc) | Noted; no change (2.10 leaves this open) |
 | e | Most important additional test: a parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1), from a wide truth (the floor-0.3 refit) and a narrow truth (the floor-0.1 fit), fitted at both floors with K = 5 allowed or the cap raised | – | Added to T-067 step 2, next to the sharp-edged null |
 
 ## 7. Open questions
