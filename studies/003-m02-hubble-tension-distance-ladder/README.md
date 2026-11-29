@@ -2807,6 +2807,9 @@ not overridden.
 **The data.** D = 2.072 (joint minimum at τ̂_s = 0.0723, τ̂_h = 0.0131; common τ̂ = 0.0322; both refinements
 succeeded; no bound). Qualifier B: τ̂_W = 0, 68% interval [0, 0.0904] (τ_H at the minimum 0.08): **"not
 identifiable"** (the upper end is above 0.0767).
+Profiles (Δ(−2ℓ_R) relative to the grid minimum; at 0.0767 by linear interpolation; `profiles`, `qualifier_B.profile_W`):
+τ_s with τ_h profiled, 2.91 at τ_s = 0 and 0.05 at 0.0767 (minimum at 0.07); τ_h with τ_s profiled, 0.02 at τ_h = 0
+and 12.55 at 0.0767 (minimum at 0.01); B's τ_W profile, 0 at τ_W = 0 (its minimum) and 0.59 at 0.0767.
 
 **Label: "not determinable by this method (power)"** (label 2): a difference between a calibrator per-SN scatter of
 R2-RE's size and the Hubble flow's is detected only in 22% of the mocks, so D = 2.07 < 4 cannot be read as
@@ -2816,11 +2819,13 @@ R2-RE's size and the Hubble flow's is detected only in 22% of the mocks, so D = 
 of SN groups: 2.498 (0.0767, 0.0130, 0.0336). D with Σ = C_ss (Cepheid distances treated as exact): 8.278 (0.0955,
 0.0129, 0.0521). D with R2-RE's full-system distances and Σ = C_ss: 0.025 (0, 0.0139, 0.0053).
 
-- **Read (post hoc, 2026-11-29, after the referee; not a label).** The whole of D comes from one host: leaving out
-  N5584 gives D = 0.000 (τ̂_s 0.015, close to τ̂_h 0.013), and leaving out any other single host gives 1.26–2.71
-  (referee's leave-one-host-out computation; not in the results file). So D = 2.07 (about p 0.06–0.12 under the
-  two nulls) is N5584's offset, not a diffuse per-SN property of the calibrators, in line with R2-RE-N5584 and
-  R2-RE-D/G/GT. The power injection (P) is a diffuse alternative, not the mechanism these data suggest.
+- **Read (post hoc, 2026-11-29, after the referee; not a label).** D is concentrated in one host: leaving out N5584
+  gives D = 0.000 (τ̂_s 0.015, close to τ̂_h 0.013), and leaving out any other single host gives 1.26–2.71 (referee's
+  leave-one-host-out computation; not in the results file). So D = 2.07 (about p 0.06–0.12 under the two nulls) is
+  driven by N5584. With power 0.22, and with leave-one-out not calibrated under (P), this locates D's contribution
+  but does not show that a diffuse calibrator per-SN scatter is absent. One offset host versus diffuse scatter stays
+  undetermined, as in R2-RE-D/G/GT; it agrees with R2-RE-N5584's one-outlying-host consistency. The power injection
+  (P) is a diffuse alternative; the data's D is concentrated in one host.
 - **D is a test of C's relative normalisation as much as of SN physics (referee, post hoc).** Rescaling the
   propagated Cepheid term by 0.5/1.5/2/3 gives D = 3.95/1.01/0.41/0.005; C_ss by 0.8/1.2 gives 3.50/1.07; C_hh by
   0.9/1.1 gives 1.15/2.78 (referee's computation; not in the results file). The Hubble-flow τ̂_h ≈ 0 is largely built
@@ -3021,7 +3026,7 @@ changes):
 | # | Point | Verified | Action |
 |---|---|---|---|
 | 1 | The label is robust: P's power is 44/200 (95% CI 0.165–0.284), far below 0.50; B: 16/200 = 0.08 B1 under (H), no override, τ_W interval [0, 0.0904] → B3 | yes (`known_answer.injections`, `qualifier_B`) | Noted |
-| 2 | D comes entirely from N5584: leave-one-host-out D = 0.000 without N5584 (τ̂_s 0.015 ≈ τ̂_h 0.013), 1.26–2.71 without any other host; D = 2.07 (p about 0.06–0.12) is one host's offset, not a diffuse per-SN property, as in R2-RE-N5584 and R2-RE-D/G/GT; (P) is not the mechanism the data suggest | the referee's computation (not in the results file) | **Accepted, the main reading** (section 5, post hoc) |
+| 2 | D is driven by N5584: leave-one-host-out D = 0.000 without N5584 (τ̂_s 0.015 ≈ τ̂_h 0.013), 1.26–2.71 without any other host; D = 2.07 (p about 0.06–0.12) is driven by N5584; with power 0.22 and leave-one-out not calibrated under (P), this locates D's contribution but does not show that a diffuse calibrator per-SN scatter is absent; one offset host versus diffuse scatter stays undetermined, as in R2-RE-D/G/GT, in agreement with R2-RE-N5584's one-outlying-host consistency; (P) is a diffuse alternative; the data's D is concentrated in one host | the referee's computation (not in the results file) | **Accepted, the main reading** (section 5, post hoc) |
 | 3 | D is more sensitive to the covariance scales than to sampling noise: propagated Cepheid term ×0.5/×1.5/×2/×3 → D 3.95/1.01/0.41/0.005; C_ss ×0.8/×1.2 → 3.50/1.07; C_hh ×0.9/×1.1 → 1.15/2.78; τ̂_h ≈ 0 is largely built in by BS21's tuning; host-level Cepheid errors missing from C_cc would enter τ̂_s, so D tests C's relative normalisation at the 10–20% level as much as SN physics | the referee's rescaling table (not in the results file); the Σ = C_ss variant (D 8.28) is in the record | **Accepted**; a pre-specified rescaling sensitivity and a one-offset-host null registered as T-073 |
 | 4 | The coupling C_sh does not matter (D 2.13 without it) | yes (`reported.D_without_coupling`) | Noted |
 | 5 | No test on these data does much better: one-sided √D·sign at 1.645 has power 0.36 (0.335 calibrated); the data sit at the 58th/70th percentile under (P)/(H) | the referee's computation | **Accepted**; section 5 |
@@ -3086,11 +3091,11 @@ changes):
   scatter beyond C (τ̂_HF 0.014 mag, label "ν not evaluable"), which C's construction largely implies, so ν stays open;
   post hoc, a Hubble-flow scatter of the calibrators' size is disfavoured at about 3.5σ, which puts the transfer
   assumption itself in doubt; a like-for-like REML on the calibrator SN rows is registered as T-066). If
-  an offset is real, JWST Cepheids in N5584 (Riess et al. 2023) point to the SN 2007af side or chance.
-- Is the calibrator SNe's scatter about their Cepheid distances the same per-SN scatter as the Hubble flow's? R2-RE-SN
-  (T-066, 2026-11-29): **not determinable by this method (power)** (D = 2.07, power 0.22). Post hoc (referee): D is
-  N5584's offset (D = 0 without it) and is sensitive at the 10–20% level to C's relative normalisation; a
-  pre-specified rescaling sensitivity and a one-offset-host null at N5584's recorded offset are registered as T-073.
+  an offset is real, JWST Cepheids in N5584 (Riess et al. 2023) point to the SN 2007af side or chance. The
+  like-for-like comparison R2-RE-SN (T-066, 2026-11-29): **not determinable by this method (power)** (D = 2.07,
+  power 0.22); post hoc (referee), D is driven by N5584 (D = 0 without it) and is sensitive at the 10–20% level to
+  C's relative normalisation; a pre-specified rescaling sensitivity and a one-offset-host null at N5584's recorded
+  offset are registered as T-073.
 
 ## 8. Exploring via chat
 
