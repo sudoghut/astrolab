@@ -2084,8 +2084,9 @@ has a valley):
 - **At 0.3 Gyr** no bin of any variant is almost disjoint.
 - **Fits.** All 27 fits (9 at 0.1, 18 refits) choose K = 4, the cap, so K or cap status changed nowhere. Each
   refit has one or two components at the new floor: the old ridge (μ ≈ 11.4, 10.6 and 9.9 Gyr in the three
-  bins, weights about 0.36, 0.23 and 0.14) and, in some bins, a young component near 2.5–2.8 Gyr; S15E's bin
-  [−0.7, −0.5) at 0.2 also has a component at μ = 25 Gyr (weight 0.001). Valley ages move younger with the
+  bins, weights about 0.36, 0.23 and 0.14) and, in some bins, a young component near 2.5–2.8 Gyr; every refit of bin
+  [−0.7, −0.5) has a component of about 0.1% weight at μ = 19.6–25 Gyr, at the 25 Gyr bound by the 10⁻⁶ count
+  in S15E at 0.2, and within 10⁻⁴ of it in S15E and Full at 0.3. Valley ages move younger with the
   floor (bin [−0.5, −0.3): 10.18–10.23 Gyr at 0.1, 9.88–9.93 at 0.2, 9.63–9.68 at 0.3).
 - **Likelihood cost.** Same-K ΔNLL (the refit minus the 0.1 fit) is 2.3–7.7 at 0.2 (deciding bin [−0.5, −0.3):
   3.5 in term N, 3.8 in Full) and 9.7–20.6 at 0.3; never negative (no local-optimum flag). Its nominal
@@ -2104,6 +2105,9 @@ has a valley):
   give d = 0.176, 0.145 and 0.131 (terms E, N, Full), below 0.25 (referee). So "rests on the width floor" holds
   for the pre-registered K = 4 rule, not for the data in general. The referee puts the floors at which term N's
   bins [−0.5, −0.3) and [−0.3, −0.1) cross 0.25 at about 0.12 and 0.29 Gyr (referee's interpolation).
+- **K = 5 at the raised floors (ours, post hoc).** The K = 5 fits saved with the refits (`k5_fit`) give, in bin
+  [−0.5, −0.3), d = 0.177 / 0.145 / 0.130 at 0.2 and 0.172 / 0.140 / 0.128 at 0.3 (terms E, N, Full), still below
+  0.25; with five components the dip survives the wider floor too.
 - Bin [−0.7, −0.5)'s loss at 0.3 is a side effect of the K = 5 mode-matching rule (a young spike of about 1% of
   the mass), not of the old ridge: without that filter its d at 0.3 is 0.034–0.038 (referee, point b2). It is
   not decisive, since bin [−0.5, −0.3) already decides.
@@ -2242,12 +2246,12 @@ recorded. Triage:
 |---|---|---|---|
 | a1 | The reported component weights are shifted by one component: `floor_components` put the reference logit last, `m0.mix_unpack` puts it first | yes | **Fixed** (`floor_components` calls `m0.mix_unpack`; test); the floor step was rerun and d, verdicts, labels and readings are identical |
 | a2 | The K = 5 fits of the refits, which the mode-matching rule uses, were not saved, so that rule cannot be audited | yes | **Fixed**: `k5_fit` saved per refit in the rerun |
-| b1, b3 | The data cannot separate a collapse onto the fit bound from a narrow real population. All 27 fits hit the K = 4 cap; the recorded K = 5 fits at 0.1 have no floor component in bin [−0.5, −0.3), widths above 0.26 Gyr, and d 0.176 / 0.145 / 0.131 (terms E, N, Full) below 0.25. The crossing floors of term N are about 0.12 Gyr (bin [−0.5, −0.3)) and 0.29 Gyr (bin [−0.3, −0.1)) | K = 4 in all 27: yes (`r1_floor.json`); the K = 5 d values recomputed from `r1_errcal.json` `k5` agree; the crossing floors are the referee's interpolation | **Accepted**, the central post-hoc qualifier (section 5.6): "rests on the width floor" holds for the pre-registered K = 4 rule, not for the data in general; T-067 step 2 |
+| b1, b3 | The data cannot separate a collapse onto the fit bound from a narrow real population. All 27 fits hit the K = 4 cap; the recorded K = 5 fits at 0.1 have no floor component in bin [−0.5, −0.3), widths above 0.26 Gyr, and d 0.176 / 0.145 / 0.131 (terms E, N, Full) below 0.25. The crossing floors of term N are about 0.12 Gyr (bin [−0.5, −0.3)) and 0.29 Gyr (bin [−0.3, −0.1)) | K = 4 in all 27: yes (`r1_floor.json`); the K = 5 d values recomputed from `r1_errcal.json` `k5` agree; the crossing floors are the referee's interpolation; ours, post hoc: the refits' own K = 5 fits (`k5_fit`) give d 0.177 / 0.145 / 0.130 at 0.2 and 0.172 / 0.140 / 0.128 at 0.3 in that bin | **Accepted**, the central post-hoc qualifier (section 5.6): "rests on the width floor" holds for the pre-registered K = 4 rule, not for the data in general; T-067 step 2 |
 | b2 | Bin [−0.7, −0.5)'s loss at 0.3 comes from the K = 5 mode-matching rule (a young spike of about 1%), not the old ridge; without the filter d is 0.034–0.038 | the no-filter d recomputed from the saved components agrees | **Accepted**; not decisive (section 5.6) |
 | b4 | The likelihood cost: same-K ΔNLL 2.3–7.7 at 0.2 (deciding bin 3.5 / 3.8), 9.7–20.6 at 0.3; its nominal significance is uncalibrated (bound, K cap) | yes | **Accepted**; reported without a significance (section 5.6) |
-| b5 | Narrow components on both sides of the valley and a component at the μ = 25 Gyr bound question the f = 2.81 fits themselves | yes (floor components at μ ≈ 2.5–2.8 Gyr and on the old ridge; μ = 25 in S15E's bin [−0.7, −0.5) at 0.2, as in R1-ERRMM's replicates) | **Accepted limitation** (section 5.6) |
+| b5 | Narrow components on both sides of the valley and a component at the μ = 25 Gyr bound question the f = 2.81 fits themselves | yes (floor components at μ ≈ 2.5–2.8 Gyr and on the old ridge; every refit of bin [−0.7, −0.5) has a component of about 0.1% weight at μ = 19.6–25 Gyr, at the 25 Gyr bound by the 10⁻⁶ count in S15E at 0.2 and within 10⁻⁴ of it in S15E and Full at 0.3, as in R1-ERRMM's replicates) | **Accepted limitation** (section 5.6) |
 | b6 | Term N was already marginal at 0.1 (R1-ERRMM bootstrap 0.228 / 0.243 / 0.256) | yes (`r1_errmm.json`) | **Accepted** (section 5.6) |
-| b7 | Edge shifts: the valley moves younger by about 0.3 Gyr per floor step (deciding bin 10.2 → 9.9 → 9.6 Gyr) and the edges drop; never decisive, since at 0.2 only [−0.7, −0.5) and [−0.3, −0.1) are almost disjoint, with edges of 9.3 and 8.9 Gyr | yes, from `r1_floor.json`: valley shifts 0.25–0.35 Gyr per step; edge drops 0.05–0.25 Gyr per step (0.05–0.5 Gyr from 0.1 to 0.3; the referee said 0.05–0.3); edges at 0.2 9.275–9.325 and 8.925 Gyr | Noted; no change |
+| b7 | Edge shifts: the valley moves younger by about 0.3 Gyr per floor step (deciding bin 10.2 → 9.9 → 9.6 Gyr) and the edges drop; never decisive, since at 0.2 only [−0.7, −0.5) and [−0.3, −0.1) are almost disjoint, with edges of 9.3 and 8.9 Gyr | yes, from `r1_floor.json`: valley shifts 0.25–0.35 Gyr per step; edge drops 0.05–0.25 Gyr per step (0.10–0.50 Gyr from 0.1 to 0.3; the referee said 0.05–0.3); edges at 0.2 9.275–9.325 and 8.925 Gyr | Noted; no change |
 | b8 | "Undetermined" vs "not reproduced": XR22's idealised power split (σ_old 0.82 Gyr, a gap from 7.0 to about 10–11.7 Gyr) is not limited by a 0.3 Gyr floor, so power at the raised floor is probably still high, pointing to "not reproduced" rather than "undetermined" | not computed (the referee's argument, post hoc) | Noted; no change (2.10 leaves this open) |
 | e | Most important additional test: a parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1), from a wide truth (the floor-0.3 refit) and a narrow truth (the floor-0.1 fit), fitted at both floors with K = 5 allowed or the cap raised | – | Added to T-067 step 2, next to the sharp-edged null |
 
@@ -2292,7 +2296,8 @@ recorded. Triage:
   at 0.2 and 0.3 Gyr; then a sharp-edged null matched to the data, as a new pre-registration).
   **Step 1 done (R1-FLOOR, 2026-11-29, section 5.6).** With the floor at 0.2 or 0.3 Gyr, term N and Full are no
   longer reproduced (bin [−0.5, −0.3) rises above 0.25), term E is unchanged. But all fits are at the K = 4 cap
-  and the recorded K = 5 fits at 0.1 keep the dip below 0.25 without a floor component (referee), so the data
+  and the recorded K = 5 fits at the 0.1 Gyr floor keep the dip below 0.25 without a floor component in the deciding bin
+  [−0.5, −0.3) (referee), so the data
   cannot yet tell a fit-bound collapse from a narrow real population. Step 2 (open): the sharp-edged null and a
   parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1) (wide truth: the
   floor-0.3 refit; narrow truth: the floor-0.1 fit; fitted at both floors with K = 5 allowed or the cap raised).

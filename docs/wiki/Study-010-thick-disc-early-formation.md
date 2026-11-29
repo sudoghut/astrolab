@@ -395,8 +395,8 @@ narrowest allowed component width raised from 0.1 to 0.2 and 0.3 Gyr (README sec
   or "undetermined" is open, because the power at the new floors was not computed.
 - **But the data cannot yet tell the two stories apart (referee, post hoc).** Every fit uses the maximum of four
   components; the five-component fits recorded at the original floor keep the dip below 0.25 (0.13–0.18) without
-  any component at the floor. So the result shows that the registered four-component rule needs the floor, not
-  that the data do. A likelihood-ratio test by parametric bootstrap (a wide and a narrow truth, both floors,
+  any component at the floor in the deciding bin [−0.5, −0.3). So the result shows that the registered
+  four-component rule needs the floor; whether the data do is open (step 2). A likelihood-ratio test by parametric bootstrap (a wide and a narrow truth, both floors,
   five components allowed) joins the sharp-edged null in T-067 step 2.
 
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
@@ -640,7 +640,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 **更宽的宽度下限（R1-FLOOR，T-067 第一步，2026-11-29）。** 把 2.81 下的九个拟合以允许的最窄成分宽度从 0.1 提高到 0.2 与 0.3 Gyr 重拟合（README 第 2.10 与 5.6 节）。
 
 - **按登记，** N 项与 Full 在两个下限下都不再复现：箱 [−0.5, −0.3) 中决定性的下凹在 0.2 Gyr 时升到 0.277–0.289、0.3 Gyr 时升到 0.318–0.330，超过 0.25，这只由数据决定。主变体仍为"未复现"。失去的判定读作"未复现"还是"无法判定"仍未确定，因为新下限下的功效没有计算。
-- **但数据还不能区分两种说法（审稿，事后）。** 每个拟合都用到四个成分的上限；在原来下限下记录的五个成分的拟合不用任何落在下限的成分，就让下凹保持在 0.25 以下（0.13–0.18）。所以结果说明的是登记的四成分规则需要这个下限，而不是数据需要它。参数自助法的似然比检验（宽的与窄的真值、两个下限、允许五个成分）与陡峭边缘的零假设一起列入 T-067 第二步。
+- **但数据还不能区分两种说法（审稿，事后）。** 每个拟合都用到四个成分的上限；在原来下限下记录的五个成分的拟合在决定性的箱 [−0.5, −0.3) 不用任何落在下限的成分，就让下凹保持在 0.25 以下（0.13–0.18）。所以结果说明登记的四成分规则需要这个下限；数据是否需要它尚未确定（第二步）。参数自助法的似然比检验（宽的与窄的真值、两个下限、允许五个成分）与陡峭边缘的零假设一起列入 T-067 第二步。
 
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
