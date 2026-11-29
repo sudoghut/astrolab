@@ -864,8 +864,10 @@ m = center[2] + scale[2]·z (Σmν is column 2 in R6's order). N = `P["r6_n"]` (
 
 *What is compared.* The primary comparison is at k = 100; k = 20 is reported only, because at N = 100,000 the k = 20
 values scatter by up to 0.2σ between seeds on the data (D6 1.07–1.43).
-- For each variant v ∈ {D6, DS, D5}, the data's reference is m_v, the mean over the data's five seeds, with standard
-  deviation s_data,v.
+- The target is the recorded data kNN: for each variant v ∈ {D6, DS, D5}, m_v is the five-seed mean recorded in
+  `results/r6_shuf.json` (keys "none", "S", "5d", k = 100), with standard deviation s_data,v. The label is
+  descriptive relative to that recorded mean, not to a true data value. At k = 100 the recorded means are 1.527,
+  0.871 and 0.501, with standard errors s_data,v/√5 of 0.012, 0.022 and 0.014.
 - Per seed k, the paired difference is Δ_v,k = E_v,k − P_v,k. Its mean over the five seeds is Ē_v − P̄_v.
 - The movement is linear: M_v = sign(m_v − P̄_v)·(Ē_v − P̄_v). It is positive when the edge moves the surrogate in the
   data's direction, including an overshoot past m_v, which counts as movement toward the data. The overshoot is
@@ -881,12 +883,18 @@ values scatter by up to 0.2σ between seeds on the data (D6 1.07–1.43).
    - `r6_ka2_file`'s hash differs from `r6_ka2_sha256`;
    - E's sampler with cuts (−∞, ∞) on both sides at seed 25 is not bit-identical to `sur_train_rows` at seed 25 (D6,
      DS and D5);
-   - `results/r6_shuf.json`'s `knn` record is missing, has k other than [20, 100] or seeds other than 0–4, or its
-     settings' `r6_n` differs from N;
-   - any kNN value is non-finite;
-   - an acceptance fraction of E or E_D differs from its closed-form expectation (0.95848 DES, 0.99227 CMB; 1 for
-     E_D's CMB side) by more than 0.005. A larger difference means the truncation is not the one described above.
-2. Per variant: "toward" if M_v > 2σ_v; "away" if M_v < −2σ_v; otherwise "none".
+   - `results/r6_shuf.json`'s `knn` record is missing, has k other than [20, 100] or seeds other than 0–4, lacks one
+     of the variants "none", "S", "5d" or a finite value for any seed and k, or its settings' `r6_n` differs from N;
+   - any kNN value of P, E or E_D is non-finite;
+   - an acceptance fraction of E or E_D differs from its closed-form expectation by more than 0.005. A larger
+     difference means the truncation is not the one described above. The expectations are recomputed at run time
+     in full precision from the committed mixtures' Σmν marginals and stored; the 5-decimal values 0.95848 (DES) and
+     0.99227 (CMB) are for display (1 exactly for E_D's CMB side).
+2. Per variant: if |m_v − P̄_v| ≤ 2·s_data,v/√5 (P is not clearly separated from the data's recorded mean, so the
+   direction toward the data is not defined), "none (P within the data's scatter)"; otherwise "toward" if
+   M_v > 2σ_v, "away" if M_v < −2σ_v, and "none" otherwise. For rule 3 both kinds of "none" count as "none". With
+   the referee's two seeds the gaps |m_v − P̄_v| are about 0.12–0.21, against 2·s_data,v/√5 of 0.025–0.044, so this
+   condition is expected to pass (disclosed; not computed for seeds 27–29).
 3. Label: all three "toward" gives **"the edge moves kNN n_σ toward the data"**; all three "none" gives **"no
    movement"**; anything else gives **"mixed (D6: .., DS: .., D5: ..)"**. Numbers in the reported text are rounded to
    three decimals; the decisions use unrounded values.
@@ -910,7 +918,8 @@ Why these choices:
   to the data and to both surrogates; the label is about relative movement, not about any n_σ's true value.
 
 *Reading for T-068's flow part (stated now).*
-- **"The edge moves kNN n_σ toward the data":** the edge is part of what separates the surrogate from the data, so a
+- **"The edge moves kNN n_σ toward the data":** the edge may be one of the reasons the surrogate differs from the
+  data, so a
   flow known-answer test on E (ten seeds, R6-SHUF-KA2's method) is worth running, and its pre-registration will follow
   this one.
 - **"No movement":** within this estimator's resolution, the Σmν edge is not what shortens the surrogate's difference.
@@ -927,7 +936,8 @@ The reading changes no earlier label and is not a statement about the flows' bia
 - For every surrogate and variant: X̄_v and s_X,v; Δ_v,k, M_v with the paired and unpaired σ_v, any overshoot, and the
   per-variant outcome; and the same quantities for E_D against P.
 - The data's m_v and s_data,v.
-- φ_kNN = (n₆ − n_S)/(n₆ − n₅) at k = 100, from the five-seed means, for P, E, E_D and the data.
+- φ_kNN = (n₆ − n_S)/(n₆ − n₅) at k = 100, from the five-seed means, for P, E, E_D and the data; omitted, with the
+  reason, if |n₆ − n₅| < 10⁻³ or a value is non-finite.
 - The plain surrogate's values at seeds 25 and 26, next to the referee's.
 
 *Expected outcome (stated now).* The truncation removes little mass (about 4% DES, 1% CMB), but it removes it where
