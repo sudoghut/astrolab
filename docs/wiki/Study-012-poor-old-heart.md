@@ -872,12 +872,14 @@ set of descriptive checks of the two open questions; it changes no label.
   statistic (V0: 3 < R_apo < 7 kpc, mean) give 0.305 and 0.695. The referee (post hoc) points out three things:
   - V8 differs from R22's sample and statistic, and different mechanisms carry the two points;
   - point A is matched by almost every variant;
-  - V8 misses R22's third number, "∼0.3 at [M/H]=−1.3" (Section III.3).
+  - V8 misses narrowly R22's third number, "∼0.3 at [M/H]=−1.3" (Section III.3): −1.3 is a bin edge; the
+    referee's value centred on −1.3 is 0.356–0.365 (referee), just outside the 0.05 tolerance.
   So "matched by V8" is not a physical explanation.
 - **The count definition.** Under the registered parallax convention (0.02 mas zero point, R0 = 8.2 kpc), an
   R_GC < 4 kpc cut gives 15,612 (3D) or 20,065 (cylindrical) stars below −1.5. Neither is ∼18,000, so the subset
-  label is "not supported". But the file's own positions use d = 1/ϖ with no zero point and astropy's
-  R0 = 8.122 kpc, z_sun = 20.8 pc, and under that convention the cylindrical count is 18,077. Over zero points
+  label is "not supported". But the referee found (post hoc) that the file's own positions use d = 1/ϖ with no
+  zero point and astropy's R0 = 8.122 kpc, z_sun = 20.8 pc; under that convention the cylindrical count is
+  18,077 (referee). Over zero points
   of 0–0.04 mas the counts span about 13.8k–21k (referee). The question is therefore undetermined by distance
   systematics. A forward-modelled count is registered as T-072.
 
@@ -1395,11 +1397,11 @@ exact ⟨m, c, a, pg⟩
   （0.275 与 0.897）。R22 所述的样本与统计量（V0：3 < R_apo < 7 kpc，均值）给出 0.305 与 0.695。审稿人（事后）指出三点：
   - V8 在样本与统计量上都不同于 R22，两个点由不同的机制吻合；
   - A 点几乎所有变体都吻合；
-  - V8 不符合 R22 的第三个数字"∼0.3 at [M/H]=−1.3"（第 III.3 节）。
+  - V8 以很小的差距没有符合 R22 的第三个数字"∼0.3 at [M/H]=−1.3"（第 III.3 节）：−1.3 是箱边；审稿人以 −1.3 为中心算得 0.356–0.365（审稿），刚好超出 0.05 的容差。
   所以"与 V8 吻合"不是物理解释。
 - **计数的定义。** 按登记的视差约定（零点 0.02 mas，R0 = 8.2 kpc），R_GC < 4 kpc 的截断在 −1.5 以下给出 15,612 颗（三维）或 20,065 颗（柱坐标），
-  都不是约 18,000，所以子集标签为"不支持"。但文件自身的位置用 d = 1/ϖ、不加零点，并采用 astropy 的 R0 = 8.122 kpc、z_sun = 20.8 pc；按这个约定，
-  柱坐标计数为 18,077 颗。零点取 0–0.04 mas 时计数约在 13.8k–21k 之间（审稿）。因此这个问题由距离的系统误差决定，无法判定。
+  都不是约 18,000，所以子集标签为"不支持"。但审稿人（事后）发现文件自身的位置用 d = 1/ϖ、不加零点，并采用 astropy 的 R0 = 8.122 kpc、z_sun = 20.8 pc；按这个约定，
+  柱坐标计数为 18,077 颗（审稿）。零点取 0–0.04 mas 时计数约在 13.8k–21k 之间（审稿）。因此这个问题由距离的系统误差决定，无法判定。
   正向建模的计数登记为 T-072。
 
 ### 术语表
