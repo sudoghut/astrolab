@@ -1466,16 +1466,14 @@ the data's recorded five-seed kNN mean, and changes no earlier label.
   0.027), so every direction is defined; no overshoot. Per-seed Δ for D6 (seeds 25–29): +0.078, +0.068, −0.004, +0.022,
   +0.105; for DS: +0.021, +0.020, +0.147, +0.070, −0.068; for D5: −0.052, +0.060, −0.120, +0.077, −0.093.
 - φ_kNN = (n₆ − n_S)/(n₆ − n₅) from the means at k = 100: P 0.640, E 0.607, E_D 0.620, data 0.639.
-- The plain surrogate at seeds 25 and 26 reproduces the R6-SHUF-KA2 referee's values (k = 20 / 100): D6 1.355/1.325
+- The plain surrogate at seeds 25 and 26 reproduces the R6-SHUF-KA2 referee's values (k = 20 / 100): D6 1.355/1.324
   and 1.377/1.311 (referee 1.36/1.32, 1.38/1.31), DS 0.771/0.716 and 0.839/0.776 (0.77/0.72, 0.84/0.78), D5
-  0.179/0.364 and 0.404/0.320 (0.18/0.36, 0.40/0.32). The k = 20 values are in the results file.
+  0.179/0.364 and 0.404/0.319 (0.18/0.36, 0.40/0.32). The k = 20 values are in the results file.
 - *Post-hoc reading (2026-11-29, after the referee; section 6; not a label).* The label stands, but the D6 "toward" is
   marginal: M/σ = 2.73, below t₀.₉₇₅,₄ = 2.78 and the Bonferroni threshold over three variants (3.96), with σ itself
   uncertain by about 35% at 4 degrees of freedom; E_D, which differs from E only by the 0.8% CMB cut, gives D6 "none".
-  D6 and DS move by the same share of their gaps (27% and 24%; difference 0.016 ± 0.040), so the edge closes at most
-  about a quarter of the kNN gap and E stays 0.15, 0.12 and 0.16 below the data. φ_kNN does not move toward the data
-  (P already 0.640 against 0.639). The data's kNN target is itself strongly k-dependent while the surrogates are flat
-  in k (referee). So the Σmν edge is not the main cause of the surrogate's shorter difference, and a flow test on E is
+  D6 and DS move by the same share of their gaps (27% and 24%; their M differ by 0.016 ± 0.040 in n_σ), so the edge closes about a quarter of the kNN gap (D6 27% ± 10%, DS 24% ± 22% of the gap, paired seed scatter) and E stays 0.15, 0.12 and 0.16 below the data. φ_kNN does not move toward the data
+  (P already 0.640 against 0.639). The data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k (referee). So the Σmν edge is not the main cause of the surrogate's shorter difference, and a flow test on E is
   of limited value; T-068's flow part stays open (section 7).
 
 ## 6. Referee notes
@@ -1613,8 +1611,8 @@ label changes):
 | # | Point | Verified | Action |
 |---|---|---|---|
 | 1 | **D6 "toward" is marginal.** M/σ = 2.73 < t₀.₉₇₅,₄ = 2.78; the Bonferroni threshold over three variants is 3.96; σ carries about 35% relative uncertainty with 4 degrees of freedom. E_D, which differs only by the 0.8% CMB cut, gives D6 "none" (M 0.061, σ 0.031). | Yes, from `r6_ka3_knn.json` (per-seed Δ for D6 +0.078, +0.068, −0.004, +0.022, +0.105) | Accepted, post hoc; reported with the label in section 5 |
-| 2 | **The edge closes about a quarter of the gap at most.** D6 and DS move by the same share (27% and 24%; difference 0.016 ± 0.040); about three quarters remain (E 0.15, 0.12 and 0.16 below the data). | Yes | Accepted; the Σmν edge is not the main cause |
-| 3 | **The data's kNN target is not trustworthy.** The data's kNN is strongly k-dependent (D6 1.247 at k = 20 against 1.527 at k = 100) while the surrogates are flat in k; the referee's discreteness resampling (rows repeated as in the chains) did not reproduce the data's k pattern. | k-dependence yes (from `r6_shuf.json`); the resampling is the referee's, not in any results file | Accepted; leads to the recommended prerequisite in section 7 |
+| 2 | **The edge closes about a quarter of the gap.** D6 and DS move by the same share (27% and 24%; their M differ by 0.016 ± 0.040 in n_σ; D6 27% ± 10%, DS 24% ± 22% of the gap, paired seed scatter); about three quarters remain (E 0.15, 0.12 and 0.16 below the data). | Yes | Accepted; the Σmν edge is not the main cause |
+| 3 | **The data's kNN target is not trustworthy.** The data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k; the referee's discreteness resampling (rows repeated as in the chains) did not reproduce the data's k pattern. | k-dependence yes (from `r6_shuf.json`); the resampling is the referee's, not in any results file | Accepted; leads to the recommended prerequisite in section 7 |
 | 4 | Pairing gives little variance reduction (per-variant correlation of P and E across seeds +0.54, +0.35, −0.81). | Yes | Disclosed in section 2.11 (partial correlation); no change |
 | 5 | φ_kNN does not move toward the data: P 0.640, E 0.607, data 0.639. | Yes | Accepted |
 | 6 | Code minors: rows are rebuilt three times per seed (once per variant; wasteful, harmless); coincidences between values come from the n_σ grid of the estimator; the 0.005 acceptance tolerance is about 8 standard errors of the sampled fraction. | Yes | Noted; no change |
@@ -1645,8 +1643,7 @@ label changes):
    disagree (Δb = −0.071, 4.3σ_Δ), so the bias for the data is not determined to better than about ±0.05–0.07 (post hoc,
    referee): the label would be lost if the data's bias exceeded about +0.03. The surrogate has no hard Σmν prior edge;
    a test on one that keeps it is T-068. Its kNN pre-check (R6-SHUF-KA3-KNN, 2026-11-29) is "mixed" (D6 toward,
-   marginally); post hoc, the edge closes at most about a quarter of the kNN gap and the data's kNN target is itself
-   k-dependent, so T-068's flow part stays open. Recommended before any flow test: the referee's test (e), about 20
+   marginally); post hoc, the edge closes about a quarter of the kNN gap and the data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k, so T-068's flow part stays open. Recommended before any flow test: the referee's test (e), about 20
    seeds, k ∈ {20, 50, 100, 200}, and P and E matched to the data's row discreteness.
 2. How much does the S8 difference change with a lensing-inclusive or Planck-PR4-based CMB
    (D26 reports 1.0σ in full space against Planck 2018 alone)?
