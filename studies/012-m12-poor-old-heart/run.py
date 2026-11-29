@@ -125,7 +125,7 @@ PARAMS = {
     "chk_frame_tol_deg": 1.0,
     "chk_frame_r0_grid": [7.5, 9.0, 0.05],
     # running
-    "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
+    "parts": ["chk"],
     "timing_evals": 5,
     "stop_after_hours": 10.0,          # pause (checkpointed) after this long; 0 = no limit
     "checkpoint_subdir": "s012_checkpoints",
