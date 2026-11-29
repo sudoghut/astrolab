@@ -142,6 +142,15 @@ def test_frame_unclear_when_none_or_two_conventions_fit():
     assert fr["label"] == "unclear"
 
 
+def test_frame_unclear_without_finite_rows():
+    l, b, _ = _stars(5)
+    nan = np.full(5, np.nan)
+    fr = X.frame_test(nan, nan, nan, l, b, 8.2, [8.2], 1.0)
+    assert fr["label"] == "unclear" and fr["n_stars"] == 0 and fr["chosen_form"] is None
+    assert all(v is None for v in fr["convention_median_deg"].values())
+    json.dumps(fr, allow_nan=False)                              # valid JSON: no NaN
+
+
 def test_h_radius_with_negative_sign():
     form = {"conv": "H", "s": -1, "R0": 8.2, "z_sun": 0.0, "mirror": False}
     r3, rc = X.galcen_radii(np.array([-8.2]), np.array([0.0]), np.array([0.0]), form)
