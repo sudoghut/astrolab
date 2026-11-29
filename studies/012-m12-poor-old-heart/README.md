@@ -559,7 +559,9 @@ the data.
     stars below −1.5 (17,100–18,900) but more than 71% of those below −2 (over 4,000 of 5,606), so the most
     metal-poor stars would have to be about 1.15–1.3 times more centrally concentrated. "Supported" is
     therefore a priori unlikely.
-  The labels below are built so that none of them is decided by these numbers alone (S7, Part B).
+  The overall labels below are not determined by these numbers (S7, Part B). Single predetermined comparisons
+  remain, such as S0's agreement with ">4,000", which is why such statements serve only as consistency
+  statements.
 - None of the variants below has been computed by us. No new data are needed.
 
 **R22's numbers compared** (verified verbatim on arxiv.org/html/2209.02722v1, section 6):
@@ -601,8 +603,11 @@ steps of 0.05 kpc (the value that minimises the median angle; reported).
 - A convention is **accepted** if its median angular difference is below 1° and no other convention is also
   below 1°. The fixed-R0 and free-R0 forms of one convention count as one convention. Each Galactocentric
   convention is also tried with z_sun = 20.8 pc (the Sun above the plane, with the matching tilt of the
-  Galactic plane, as in astropy's Galactocentric frame) next to z_sun = 0; these too are forms of the same
-  convention.
+  Galactic plane) next to z_sun = 0; these too are forms of the same convention. The exact transform is
+  astropy's Galactocentric frame with galcen_distance = R0, z_sun = 20.8 pc, roll = 0 and the default
+  galcen_v_sun (irrelevant for positions); its tilt is the rotation by θ = arcsin(z_sun/R0) about the y axis.
+  The accepted form (z_sun and R0) is used both for the angle test and for the R_GC cuts on the kinematics
+  file's positions. S7 uses (l, b, d) directly with R0 = 8.2 kpc and no tilt.
 - Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, V9, S2, S3, S4, S5) is "not computable
   (frame unclear)". S7 does not depend on it.
 - Every median is reported. The Zenodo record's description is the prior and is quoted in section 5; it does
@@ -698,12 +703,18 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
 
 **Implementation and cost.**
 - **A part `"chk"` in `run.py`, run alone as a formal run.**
-  - `main()` and the formal-run guard (`FORMAL_FIXED`) currently refuse parts other than the six, and formal
-    runs take no `--set`.
-  - The mechanism is a temporary committed PARAMS edit, `"parts": ["chk"]`, reset to the six parts right after
-    the run and logged, as with `first_download`.
-  - The guard and the tests allow exactly two values of `parts`: the six parts, and `["chk"]` with
-    `chk_boot` ≥ 200.
+  - Today the code cannot run it: `main()` requires the six formal parts (`FORMAL_FIXED`, checked in `main()`),
+    `test_s012_run.py` asserts `PARAMS["parts"]` equals them, and `main()` always calls `timing_estimate`,
+    builds the checkpoint store, saves `load` and `summary`, and in a formal run calls `finish_checkpoints`
+    and `remove_paused_records`. Formal runs take no `--set`.
+  - The implementation must therefore first: (1) add a dedicated chk branch in `main()`, taken right after the
+    load checks and before timing, the store and any checkpoint handling; (2) revise `FORMAL_FIXED`, the
+    formal-run validation and the tests so that exactly two values of `parts` are accepted: the six parts, or
+    `["chk"]` with every `chk_*` at its pre-registered value (below) and `chk_boot` ≥ 200; (3) make the chk
+    branch skip timing, checkpoints and the formal clean-up, and save only `r22_chk.json` with the record
+    suffix `_chk`. This implementation passes the dual gate before the run.
+  - The trigger is then a temporary committed PARAMS edit, `"parts": ["chk"]`, reset to the six parts right
+    after the run and logged, as with `first_download`.
 - **What the chk path does not do.** It does not call `timing_estimate`, the checkpoint store,
   `finish_checkpoints` (which deletes the formal checkpoint folders) or `remove_paused_records`. It does not
   save `load.json` or `summary.json`.
