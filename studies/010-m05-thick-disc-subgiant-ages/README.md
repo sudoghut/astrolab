@@ -1437,12 +1437,13 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     time per mock.
   - *Label A (fixed now), per (g, variant, bin).* "the gap-free sharp-edge null reproduces the data's dip" if in its e = r·τ
     set (the single pre-specified mechanism; the e = r·A set is reported only) at least m mocks have a valley with d ≤ the data's d (m = 3 with n_A = 50, m = 2 with
-    n_A = 30; equivalently the set's q_s ≤ the data's d), else "the gap-free sharp-edge null does not reproduce the
+    n_A = 30; when q_s exists, i.e. at least 3 mocks have a valley, this is equivalent to q_s ≤ the data's d;
+    q_s is undefined otherwise and only the count rule applies), else "the gap-free sharp-edge null does not reproduce the
     data's dip". *Threshold:* 3 of 50 (2 of 30) is 2.1's own null convention (d* is the 3rd smallest null d per set, about
     5%), so "reproduces" means the data's dip would fail 2.1's rule against this null. A 0.10 rate would demand twice what 2.1 tolerates and is not
     used. *Failures, in this order, per (g, variant, bin), in the e = r·τ set:* a generator failure (`RuntimeError` of the catalogue
     or latent sampler) gives "not evaluable (generator)" and stops its further mocks; a non-finite d, valley, k or
-    pass rate gives "not evaluable (non-finite)". These take precedence over the label. With n_A not in {50, 30}
+    pass rate gives "not evaluable (non-finite)". These take precedence over the label. With n_A not in {50, 30} (this takes precedence over the not-evaluable outcomes)
     no label is given.
   - *Reading A (fixed now), for the deciding bin [−0.5, −0.3) of term N and Full, per variant.* If the null is
     "not matched to the data": no reading. Else "reproduces" at some g → **the deciding dip is what
@@ -1494,10 +1495,11 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   - *Rule B (fixed now), per variant and bin, on T5_old.* Let n_w and n_n be the wide- and narrow-truth mocks whose
     three stages all succeeded. p = (1 + #{wide mocks with T5_old ≥ T5_old,data}) / (n_w + 1) (one-sided). Power =
     the fraction of narrow mocks j whose own p_j = (1 + #{wide mocks with T5_old ≥ T_j}) / (n_w + 1) is below
-    0.05. Labels, in this order: (1) **"not evaluable (data fits)"** if the data's stages failed or a data statistic is
+    0.05. Labels, in this order: (0) no label at all if n_B is not in {50, 30} (this takes precedence over every
+    outcome, the not-evaluable ones included); (1) **"not evaluable (data fits)"** if the data's stages failed or a data statistic is
     below −10⁻⁶ (check (a)), **"not evaluable (generator)"** if a set has a generator failure, **"not
     evaluable (fits)"** if a set has more than 5 mocks with a failed stage (`RuntimeError` or a non-finite NLL;
-    failed mocks are recorded and left out), and no label if n_B is not in {50, 30}; (2) **"the data prefer a
+    failed mocks are recorded and left out); (2) **"the data prefer a
     narrow component beyond floor collapse"** if p < 0.05; (3) **"undetermined (power)"** if power < 0.80 (2.1's
     `power_needed`); (4) **"consistent with floor collapse"** otherwise. T5_all and T4_all are reported with the
     same p and power, without labels. The smallest attainable p is 1/(n_w + 1) (about 0.02 with 50, 0.03 with 30).
