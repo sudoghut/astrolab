@@ -219,5 +219,17 @@
    0.03902685066330902
   ]
  },
+ "R2_RE_SN": {
+  "status": "evaluated",
+  "label": "not determinable by this method (power)",
+  "D": 2.0720334305365213,
+  "c": 4.0,
+  "c_rule": "4",
+  "false_positive_rate": 0.02,
+  "tau_s": 0.072290406823075,
+  "tau_h": 0.013134338839186176,
+  "tau_common": 0.032201660312483844,
+  "qualifier_B": "not identifiable"
+ },
  "runtime_s": 33374.32105920001
 }
