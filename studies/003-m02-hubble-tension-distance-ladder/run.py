@@ -1110,7 +1110,16 @@ def csn_preflight(ctx, P):
         if not sum_path.exists():
             raise RuntimeError("R2-RE-SN updates summary.json's R2_RE_SN key: run the full study first")
         onehost.summary_with_key(sum_path.read_text(encoding="utf-8"), "R2_RE_SN", None)
-    return recorded_reml_grid(), recorded_nu_stage1()
+    return recorded_reml_record(), recorded_nu_stage1()
+
+
+def recorded_reml_record():
+    """R2-RE's saved REML record (tau grid and grid_m2l): R2-RE-SN's reproduction check R1."""
+    path = Path(__file__).parent / "results" / "r2_re.json"
+    if not path.exists():
+        raise RuntimeError("R2-RE-SN needs results/r2_re.json (R2-RE's REML grid): run the full study first")
+    reml = json.loads(path.read_text(encoding="utf-8"))["reml"]
+    return {"grid": reml["grid"], "grid_m2l": reml["grid_m2l"]}
 
 
 def run_csn_only(ctx, P, L, y, C, nz, cls, col_host, pre):
@@ -1120,7 +1129,9 @@ def run_csn_only(ctx, P, L, y, C, nz, cls, col_host, pre):
     table6_mb = {}
     for h, s_, mb, *_ in TABLE6:
         table6_mb.setdefault(h, []).append(mb)
-    fns = {"reml_tau": reml_tau, "fit": fit}
+    # the mock record and the known-answer outcome are written before the data's J (status "mocks done"); the
+    # final save below rewrites the same file
+    fns = {"reml_tau": reml_tau, "fit": fit, "save_partial": lambda rec: ctx.save("r2_re_sn", rec)}
     out = csn.run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, ctx.log, rec_r2re, rec_nu,
                   {"NH": NH, "C_MB": C_MB, "C_H0": C_H0})
     sum_path = ctx.results / "summary.json"

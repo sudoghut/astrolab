@@ -37,6 +37,7 @@ PREREGISTERED = {
 }
 RUN_SWITCHES = ("csn_check", "csn_only", "csn_rerun_reason")     # not part of the fixed-value comparison
 N_CAL_EXPECTED, N_HF_EXPECTED, N_ROWS_A_EXPECTED, N_SN_EXPECTED = 77, 277, 3489, 42
+N_HF_GROUPS_EXPECTED = 242           # R2-RE-NU's main grouping (recorded)
 HF_GROUP_CORR = 0.3                 # R2-RE-NU's main grouping
 R0_RTOL = 1e-10
 R3_ATOL = 1e-10
@@ -115,6 +116,10 @@ def table6_groups(host_rows, host_names, table6_mb, y, C, tol, margin):
         mbs = list(table6_mb[name])
         k = len(mbs)
         rec = {"host": name, "n_rows": len(rows), "n_sn_table6": k}
+        if len(rows) < k:
+            problems.append(f"{name}: {len(rows)} rows cannot form {k} groups")
+            per_host.append(rec)
+            continue
         if k == 1:
             groups.append(np.array(rows))
             rec.update({"n_groups": 1, "match": abs(float(np.mean(y[rows])) - mbs[0])})
@@ -241,7 +246,7 @@ def minimise_d(f2, tmax, step):
     return {"D": D, "tau_s": two_at[0], "tau_h": two_at[1], "tau_common": best1[1],
             "m2l_two": two, "m2l_common": best1[0], "refined_2d": refined2, "refine_error_2d": err2,
             "refined_1d": refined1, "refine_error_1d": err1,
-            "bound": bool(any(t > tmax - BOUND_TOL for t in at)),
+            "bound": bool(any(t >= tmax - BOUND_TOL for t in at)),
             "profile_s": [float(v) for v in vals2.min(axis=1)], "profile_h": [float(v) for v in vals2.min(axis=0)],
             "grid": [float(t) for t in g]}
 
@@ -365,6 +370,9 @@ def known_answer(mres, P):
         rep[inj].update({"frac_D_ge_4": float(np.mean(d >= P["csn_d_crit"])) if d.size else None,
                          "frac_D_ge_c": float(np.mean(d >= c)) if d.size else None,
                          "D_quantiles_5_50_95": [float(v) for v in np.quantile(d, [0.05, 0.5, 0.95])] if d.size else None})
+        for key in ("tau_s", "tau_h", "tau_common"):
+            t = np.asarray([m[key] for m in incl[inj]])
+            rep[inj][f"{key}_quantiles_5_50_95"] = [float(v) for v in np.quantile(t, [0.05, 0.5, 0.95])] if t.size else None
     fp = max(float(np.mean(np.asarray(D[k]) >= c)) if len(D[k]) else 0.0 for k in ("N3", "N5"))
     outcome = None
     if max(rep["N3"]["excluded_frac"], rep["N5"]["excluded_frac"]) > P["csn_mock_excl_max"]:
@@ -402,8 +410,22 @@ def label_of(problem, bound, outcome, D, c):
 
 
 # ---------------------------------------------------------------- the block
+class Unevaluable(Exception):
+    """A label-1 reason found after the structural checks (positive definiteness, rank)."""
+
+
+def pd(where, fn, *args, **kw):
+    """Call fn; a LinAlgError (a failed Cholesky factorisation) becomes the label-1 reason
+    "positive definiteness: <where>"."""
+    try:
+        return fn(*args, **kw)
+    except np.linalg.LinAlgError as e:
+        raise Unevaluable(f"positive definiteness: {where}") from e
+
+
 def build(L, y, C, rows_a, cls, nz, NH, C_MB, C_H0):
-    """Row sets, the Cepheid-only GLS, r, Sigma and the structural checks. Returns (b, problems)."""
+    """Row sets, the Cepheid-only GLS, r, Sigma and the structural checks. Returns (b, problems); b is None when a
+    structure or rank check fails (nothing is factorised then). Raises Unevaluable on a failed factorisation."""
     rows_a = np.asarray(rows_a)
     in_a = np.zeros(len(y), bool)
     in_a[rows_a] = True
@@ -420,21 +442,23 @@ def build(L, y, C, rows_a, cls, nz, NH, C_MB, C_H0):
     cols = [k for k in range(L.shape[1]) if k not in (C_MB, C_H0) and np.any(nz[c, k])]
     if np.any(nz[np.ix_(c, [C_MB, C_H0])]):
         probs.append("structure: a Cepheid-side row has M0_B or 5 log H0")
-    if any(j not in cols for j in range(NH)):
-        probs.append("rank: a host has no Cepheid-side row")
+    ceph = cls["ceph"]
+    if any(not np.any(nz[:, j] & ceph & in_a) for j in range(NH)):          # coverage by Cepheid rows only
+        probs.append("rank: a host has no Cepheid row")
     s_other = np.setdiff1d(np.arange(L.shape[1]), list(range(NH)) + [C_MB])
     if np.any(nz[np.ix_(s, s_other)]):
         probs.append("structure: a calibrator row has a column other than M0_B and its host")
+    if probs:
+        return None, probs
     Xc = L[np.ix_(c, cols)]
     Ccc = C[np.ix_(c, c)]
-    Kc = linalg.cholesky(Ccc, lower=True)
+    Kc = pd("C on the Cepheid side", linalg.cholesky, Ccc, lower=True)
     Wc = linalg.solve_triangular(Kc, Xc, lower=True)
     sv = np.linalg.svd(Wc, compute_uv=False)
-    rank_ok = bool(sv.min() > 1e-8 * sv.max())
-    if not rank_ok:
-        probs.append("rank: the Cepheid-side design is rank deficient")
+    if not sv.min() > 1e-8 * sv.max():
+        return None, [f"rank: the Cepheid-side design is rank deficient (singular value ratio {sv.min() / sv.max():.1e})"]
     F = Wc.T @ Wc
-    cfF = linalg.cho_factor(0.5 * (F + F.T), lower=True)
+    cfF = pd("the Cepheid-side normal matrix", linalg.cho_factor, 0.5 * (F + F.T), lower=True)
     CiXc = linalg.cho_solve((Kc, True), Xc)
     G = linalg.cho_solve(cfF, CiXc.T)                    # p x n_c
     A = L[np.ix_(s, cols)]
@@ -444,9 +468,8 @@ def build(L, y, C, rows_a, cls, nz, NH, C_MB, C_H0):
     Sigma = Css + A @ G @ Ccc @ G.T @ A.T
     Sigma = 0.5 * (Sigma + Sigma.T)
     b = {"s": s, "h": h, "c": c, "cols": cols, "G": G, "A": A, "mu": mu, "r": r, "Sigma": Sigma, "Css": Css,
-         "C_sh": C[np.ix_(s, h)], "C_hh": C[np.ix_(h, h)], "y_h": y[h], "rank_ok": rank_ok,
-         "sv_ratio": float(sv.min() / sv.max())}
-    return b, probs
+         "C_sh": C[np.ix_(s, h)], "C_hh": C[np.ix_(h, h)], "y_h": y[h], "sv_ratio": float(sv.min() / sv.max())}
+    return b, []
 
 
 def r0_check(b, C, rows_a):
@@ -465,7 +488,7 @@ def r0_check(b, C, rows_a):
 
 def r3_check(b, M, Caa, seed, y_template, rows_a, residual_fn):
     """Three full-system null mocks y = K_C eps through the residual code against M K_C eps (code consistency)."""
-    K = linalg.cholesky(Caa, lower=True)
+    K = pd("C on rows_a (R3)", linalg.cholesky, Caa, lower=True)
     out = []
     for i in range(3):
         eps = np.random.default_rng(seed + i).standard_normal(len(rows_a))
@@ -477,44 +500,67 @@ def r3_check(b, M, Caa, seed, y_template, rows_a, residual_fn):
     return {"max_abs_diff": max(out), "ok": bool(max(out) <= R3_ATOL)}
 
 
-def grid_repro(f, recorded, tau_ref_recorded, fns):
-    """f on the recorded grid (0, ..., 0.50): f(tau_i) - f(0) against recorded_i - recorded_0, and tau_hat."""
+def grid_repro(f, recorded, tau_ref_recorded, fns, recorded_taus=None):
+    """f on the recorded grid (0, ..., 0.50): f(tau_i) - f(0) against recorded_i - recorded_0, and tau_hat. The
+    recorded grid must have 51 values (and, when given, its tau values must equal grid_of(0.5, 0.01))."""
     g = grid_of(*REPRO_GRID)
-    vals = np.array([f(t) for t in g])
     rec = np.asarray(recorded, float)
+    if rec.shape != g.shape or (recorded_taus is not None and not np.allclose(recorded_taus, g, atol=1e-12, rtol=0)):
+        return {"ok": False, "max_grid_dev": None, "problem": "recorded grid is not tau = 0, 0.01, ..., 0.50"}
+    vals = np.array([f(t) for t in g])
     dev = float(np.max(np.abs((vals - vals[0]) - (rec - rec[0]))))
     est = fns["reml_tau"](f, REPRO_GRID[0], REPRO_GRID[1], interval=False)
     ok = bool(dev <= shape.GRID_ATOL and abs(est["tau_hat"] - tau_ref_recorded) <= shape.TAU_OBS_ATOL)
     return {"max_grid_dev": dev, "tau_hat": est["tau_hat"], "tau_recorded": tau_ref_recorded, "ok": ok}
 
 
+def _not_evaluable(out, problem, t0):
+    out["checks"]["problem"] = problem
+    out.update({"label": label_of(problem, False, None, 0.0, 4.0), "status": "not evaluable",
+                "seconds": CLOCK() - t0})
+    return out
+
+
 def run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, rec_nu, consts):
-    """The R2-RE-SN block (one stage). rec_r2re: R2-RE's recorded REML grid; rec_nu: R2-RE-NU's Stage-1 record
-    (grid_m2l, tau_hat); consts: NH, C_MB, C_H0, and `full_q` (R2-RE's baseline GLS host distances, for the
-    full-system sensitivity) through fns["fit"]."""
+    """The R2-RE-SN block (one stage). rec_r2re: R2-RE's recorded REML record ({"grid", "grid_m2l"}); rec_nu:
+    R2-RE-NU's Stage-1 record (grid_m2l, tau_hat); consts: NH, C_MB, C_H0. fns: reml_tau, fit, and optionally
+    save_partial (called with the record once the mocks are done, before the data's J)."""
     t0 = CLOCK()
+    out = {"stage": "full", "settings": json_like(settings_of(P)), "checks": {}}
+    try:
+        return _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, rec_nu, consts, out, t0)
+    except Unevaluable as e:
+        log(f"R2-RE-SN: not evaluable ({e})")
+        return _not_evaluable(out, str(e), t0)
+
+
+def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, rec_nu, consts, out, t0):
     NH, C_MB, C_H0 = consts["NH"], consts["C_MB"], consts["C_H0"]
     tmax, step = P["csn_grid_max"], P["csn_grid_step"]
-    out = {"stage": "full", "settings": json_like(settings_of(P)), "checks": {}}
     b, probs = build(L, y, C, rows_a, cls, nz, NH, C_MB, C_H0)
-    out["checks"]["structure"] = {"problems": list(probs), "sv_ratio": b["sv_ratio"],
-                                  "n_cal": len(b["s"]), "n_hf": len(b["h"]), "n_ceph_side": len(b["c"])}
-    problem = probs[0] if probs else None
+    out["checks"]["structure"] = {"problems": list(probs), "sv_ratio": None if b is None else b["sv_ratio"]}
+    if b is None:
+        log(f"R2-RE-SN: not evaluable ({probs[0]})")
+        return _not_evaluable(out, probs[0], t0)
+    out["checks"]["structure"].update({"n_cal": len(b["s"]), "n_hf": len(b["h"]), "n_ceph_side": len(b["c"])})
+    problem = None
     # grouping (Table 6 identities) and the HF groups
     host_rows = [np.flatnonzero(cls["calib"] & nz[:, j]) for j in range(NH)]
     groups, per_host, gprob = table6_groups(host_rows, col_host, table6_mb, y, C, P["csn_m0b_tol"],
                                             P["csn_m0b_margin"])
-    out["checks"]["grouping"] = {"n_groups": len(groups), "multi_sn_hosts": [h for h in per_host
-                                                                             if h["n_sn_table6"] > 1],
-                                 "problem": gprob}
+    hf_groups = nu.hf_groups(C, b["h"], HF_GROUP_CORR)
+    if gprob is None and len(groups) != N_SN_EXPECTED:
+        gprob = f"grouping: {len(groups)} calibrator SN groups, expected {N_SN_EXPECTED}"
+    if gprob is None and len(hf_groups) != N_HF_GROUPS_EXPECTED:
+        gprob = f"grouping: {len(hf_groups)} Hubble-flow groups, expected {N_HF_GROUPS_EXPECTED} (R2-RE-NU)"
+    out["checks"]["grouping"] = {"n_groups": len(groups), "n_hf_groups": len(hf_groups),
+                                 "multi_sn_hosts": [h for h in per_host if h["n_sn_table6"] > 1], "problem": gprob}
     problem = problem or gprob
     pos_s = {int(r): k for k, r in enumerate(b["s"])}
     pos_h = {int(r): k for k, r in enumerate(b["h"])}
     Zs = design(len(b["s"]), [[pos_s[int(r)] for r in g] for g in groups])
     ZH = design(len(b["s"]), [[pos_s[int(r)] for r in hr] for hr in host_rows])
-    hf_groups = nu.hf_groups(C, b["h"], HF_GROUP_CORR)
     Zh = design(len(b["h"]), [[pos_h[int(r)] for r in g] for g in hf_groups])
-    out["checks"]["n_hf_groups"] = len(hf_groups)
     # R0
     r0, M, Caa = r0_check(b, C, rows_a)
     out["checks"]["R0"] = r0
@@ -529,39 +575,41 @@ def run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, re
         problem = problem or "reproduction: R3 residual code"
     K = contrast_basis(len(b["h"]))
     # R1: R2-RE from the conditional host-grouped REML (tau_h = 0)
-    rt0, Sc0 = conditional(b["r"], b["y_h"], b["Sigma"], b["C_sh"], b["C_hh"], K)
+    rt0, Sc0 = pd("K^T C_hh K (R1)", conditional, b["r"], b["y_h"], b["Sigma"], b["C_sh"], b["C_hh"], K)
     one = np.ones((len(b["s"]), 1))
     HH = ZH @ ZH.T
-    r1 = grid_repro(lambda t: reml_dense(rt0, one, Sc0 + t * t * HH), rec_r2re, shape.RECORDED_TAU_OBS, fns)
+    r1 = pd("the conditional calibrator covariance (R1)", grid_repro,
+            lambda t: reml_dense(rt0, one, Sc0 + t * t * HH), rec_r2re["grid_m2l"], shape.RECORDED_TAU_OBS, fns,
+            recorded_taus=rec_r2re.get("grid"))
     out["checks"]["R1"] = r1
     if not r1["ok"]:
         problem = problem or "reproduction: R1 (R2-RE)"
     st = Stack(b["Sigma"], b["C_sh"], b["C_hh"], Zs, Zh)
     u = np.concatenate([b["r"], b["y_h"]])
-    r2 = grid_repro(lambda t: st.J(u, 0.0, t), rec_nu["grid_m2l"], float(rec_nu["tau_hat"]), fns)
+    r2 = pd("W (R2)", grid_repro, lambda t: st.J(u, 0.0, t), rec_nu["grid_m2l"], float(rec_nu["tau_hat"]), fns)
     out["checks"]["R2"] = r2
     if not r2["ok"]:
         problem = problem or "reproduction: R2 (R2-RE-NU)"
     out["checks"]["problem"] = problem
-    log(f"R2-RE-SN checks: {problem or 'all passed'} (R0 {r0['rel_diff']:.1e}, R1 dev {r1['max_grid_dev']:.1e}, "
-        f"R2 dev {r2['max_grid_dev']:.1e}, groups {len(groups)}, HF groups {len(hf_groups)})")
+    fmt = lambda v: "n/a" if v is None else f"{v:.1e}"
+    log(f"R2-RE-SN checks: {problem or 'all passed'} (R0 {r0['rel_diff']:.1e}, R1 dev {fmt(r1['max_grid_dev'])}, "
+        f"R2 dev {fmt(r2['max_grid_dev'])}, groups {len(groups)}, HF groups {len(hf_groups)})")
     if problem:
-        out.update({"label": label_of(problem, False, None, 0.0, 4.0), "status": "not evaluable",
-                    "seconds": CLOCK() - t0})
-        return out
-    # known-answer mocks (no y read)
-    KW = linalg.cholesky(st.W, lower=True)
-    Bmap, Scb = b_maps(b["Sigma"], b["C_sh"], b["C_hh"] + P["csn_tau_hf_ref"] ** 2 * (Zh @ Zh.T), K)
+        return _not_evaluable(out, problem, t0)
+    # known-answer mocks (no y read), written to the record before the data's J
+    KW = pd("W (mocks)", linalg.cholesky, st.W, lower=True)
+    Bmap, Scb = pd("K^T C_hh K at tau_h ref", b_maps, b["Sigma"], b["C_sh"],
+                   b["C_hh"] + P["csn_tau_hf_ref"] ** 2 * (Zh @ Zh.T), K)
     mres = {k: [] for k in INJECTIONS}
     for s_ in range(P["csn_n_mocks"]):
         draws = mock_draws(P["csn_mock_seeds"], s_, st.ns + st.nh, Zs.shape[1], Zh.shape[1], ZH.shape[1])
         for inj in INJECTIONS:
             us = mock_u(inj, KW, st.ns, Zs, Zh, ZH, draws, P)
-            d = minimise_d(lambda a, c_: st.J(us, a, c_), tmax, step)
+            d = pd("V (mock)", minimise_d, lambda a, c_: st.J(us, a, c_), tmax, step)
             m = {"D": d["D"], "bound": d["bound"], "tau_s": d["tau_s"], "tau_h": d["tau_h"],
                  "tau_common": d["tau_common"], "B": None}
             if inj in ("P", "H") and not d["bound"]:
-                m["B"] = b_profile(Bmap @ us, Scb, ZH, Zs, tmax, step, P["csn_tau_ref"])["value"]
+                m["B"] = pd("V (mock, B)", b_profile, Bmap @ us, Scb, ZH, Zs, tmax, step, P["csn_tau_ref"])["value"]
             mres[inj].append(m)
         if s_ % 20 == 19:
             log(f"R2-RE-SN mocks: {s_ + 1}/{P['csn_n_mocks']} ({CLOCK() - t0:.0f} s)")
@@ -571,11 +619,13 @@ def run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, re
                     for k in INJECTIONS}
     log(f"R2-RE-SN known answer: {outcome or 'passed'}; c = {ka['c']:.3f} ({ka['c_rule']}); "
         f"false-positive rate {ka['false_positive_rate']:.3f}; P power {ka['injections']['P']['frac_D_ge_c']}")
+    if fns.get("save_partial"):
+        fns["save_partial"](dict(out, stage="mocks done", status="mocks done", seconds=CLOCK() - t0))
     # the data
-    dd = minimise_d(lambda a, c_: st.J(u, a, c_), tmax, step)
-    rt, Sc = conditional(b["r"], b["y_h"], b["Sigma"], b["C_sh"],
-                         b["C_hh"] + P["csn_tau_hf_ref"] ** 2 * (Zh @ Zh.T), K)
-    bq = b_profile(rt, Sc, ZH, Zs, tmax, step, P["csn_tau_ref"])
+    dd = pd("V (data)", minimise_d, lambda a, c_: st.J(u, a, c_), tmax, step)
+    rt, Sc = pd("K^T C_hh K (data, B)", conditional, b["r"], b["y_h"], b["Sigma"], b["C_sh"],
+                b["C_hh"] + P["csn_tau_hf_ref"] ** 2 * (Zh @ Zh.T), K)
+    bq = pd("V (data, B)", b_profile, rt, Sc, ZH, Zs, tmax, step, P["csn_tau_ref"])
     if ka["b_override"]:
         bq["value_as_computed"] = bq["value"]
         bq["value"] = ka["b_override"]
@@ -584,15 +634,18 @@ def run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, re
     Wbd = st.W.copy()
     Wbd[:st.ns, st.ns:] = 0.0
     Wbd[st.ns:, :st.ns] = 0.0
-    d_nocoup = minimise_d(lambda a, c_: st.J(u, a, c_, W=Wbd), tmax, step)
+    d_nocoup = pd("W without coupling", minimise_d, lambda a, c_: st.J(u, a, c_, W=Wbd), tmax, step)
     stH = Stack(b["Sigma"], b["C_sh"], b["C_hh"], ZH, Zh)
-    d_host = minimise_d(lambda a, c_: stH.J(u, a, c_), tmax, step)
+    d_host = pd("V (host groups)", minimise_d, lambda a, c_: stH.J(u, a, c_), tmax, step)
     st_ign = Stack(b["Css"], b["C_sh"], b["C_hh"], Zs, Zh)
-    d_ign = minimise_d(lambda a, c_: st_ign.J(u, a, c_), tmax, step)
+    d_ign = pd("V (Sigma = C_ss)", minimise_d, lambda a, c_: st_ign.J(u, a, c_), tmax, step)
     q = fns["fit"](L, y, C, rows_a)["q"]                  # R2-RE's baseline GLS (C, tau = 0) on rows_a
+    # every host distance is fitted there: each host has Cepheid rows in rows_a (checked in build)
+    if np.any(np.isnan(q[:NH])):
+        raise RuntimeError("R2-RE's baseline GLS left a host distance unfitted: a bug (build checks coverage)")
     r_full = y[b["s"]] - L[np.ix_(b["s"], np.arange(NH))] @ q[:NH]
     u_full = np.concatenate([r_full, b["y_h"]])
-    d_full = minimise_d(lambda a, c_: st_ign.J(u_full, a, c_), tmax, step)
+    d_full = pd("V (full-system distances)", minimise_d, lambda a, c_: st_ign.J(u_full, a, c_), tmax, step)
     strip = lambda d: {k: v for k, v in d.items() if k not in ("profile_s", "profile_h", "grid")}
     out.update({
         "status": "evaluated", "label": label, "D": dd["D"], "c": ka["c"], "c_rule": ka["c_rule"],
