@@ -557,7 +557,7 @@ S 有 149 个点。否则运行停止，标为"not evaluable (reweighting)"。(b
   （第 (4)–(6) 列约 45 分钟，T5 及其已知答案检查几分钟）；B 部分约 0.7 小时。单核合计约 3.5–6 小时（R-CONV）加
   0.7 小时（T8-P）。快速查看：`--set parts='["conv"]' conv_indices='[0, 9]' mcmc_steps=1500 mcmc_burn=500`
   （连同重跑约 25 分钟，标明为子集）。
-- **R-WCTL（README 4.12，事后）。** 正式步骤：在 R-DIAG 之后（`results/rdiag.json` 必须存在），把 `PARAMS` 中的 `"parts"` 设为 `["wctl"]`（提交，并在 `log.md` 中记一行），运行 `python -m astrolab run 011-m11-radcliffe-wave-oscillation`，然后在提交结果的同一提交中把 `parts` 改回默认值。它写出 `results/rwctl.json`，只改动 `summary.json` 的 `R_WCTL` 键。
+- **R-WCTL（README 4.12，事后）。** 正式步骤：在 R-DIAG 之后（`results/rdiag.json` 必须存在），把 `PARAMS` 中的 `"parts"` 设为 `["wctl"]`（提交，并在 `log.md` 中记一行），运行 `python -m astrolab run 011-m11-radcliffe-wave-oscillation`，然后在提交结果的同一提交中把 `parts` 改回默认值。它写出 `results/rwctl.json`，只改动 `summary.json` 的 `R_WCTL` 键。四条链在一个核上约 20–50 分钟；与其他部分一样，用满 `stop_after_hours` 后暂停（有检查点），以同样的 PARAMS 与代码再次启动时从检查点继续。
 - **R-DIAG（README 4.11，事后）。** 正式步骤：在 R-CONV 之后（`results/rconv.json` 与 `summary.json` 必须存在），把 `PARAMS` 中的
   `"parts"` 设为 `["diag"]`（提交，并在 `log.md` 写一行），运行 `python -m astrolab run 011-m11-radcliffe-wave-oscillation`，
   每次在 `stop_after_hours` 暂停后重跑，直到完成（从 `s011_checkpoints/diag/<key>` 续跑，完成后删除该目录）；最后把 `parts`

@@ -28,12 +28,19 @@ def log_half_width(par):
 
 
 def n_eff(chain):
-    return chain["n_walkers"] * (chain["n_steps"] - chain["n_burn"]) / chain["tau_max"]
+    """walkers x post-burn steps / tau_max; NaN unless tau_max is finite and positive."""
+    tau = chain.get("tau_max")
+    if not (_finite(tau) and tau > 0):
+        return float("nan")
+    return chain["n_walkers"] * (chain["n_steps"] - chain["n_burn"]) / tau
 
 
 def median_se(par, chain):
-    """e_X = 1.2533 h_X / sqrt(N_eff,X)."""
-    return MEDIAN_SE * half_width(par) / math.sqrt(n_eff(chain))
+    """e_X = 1.2533 h_X / sqrt(N_eff,X); NaN when N_eff is not defined."""
+    n = n_eff(chain)
+    if not (math.isfinite(n) and n > 0):
+        return float("nan")
+    return MEDIAN_SE * half_width(par) / math.sqrt(n)
 
 
 def _finite(x):
@@ -102,9 +109,9 @@ def legs(m_f, m_s, m_w, m_s79, var_f, var_s, var_w, var_s79):
 def label(f_f, f_s, s_ff, s_fs, shift, h_k24, *, lo=1 / 3, hi=2 / 3, over=4 / 3, shift_min=0.5, sigma_max=0.33):
     """README 4.12 labels and flags, for one parameter. `shift` = m_S - m_F (physical); h_k24 = the mean of K24's
     two column-(3) half-widths. Returns (label, reason)."""
-    if abs(shift) < shift_min * h_k24:
+    if not abs(shift) >= shift_min * h_k24:          # also catches NaN
         return "undetermined", "floor"
-    if s_ff > sigma_max or s_fs > sigma_max:
+    if not (s_ff <= sigma_max and s_fs <= sigma_max):   # NaN sigma_f counts as too large
         return "undetermined", "sigma_f"
     if f_f >= hi and f_s >= hi:
         base = "weight explains the shift"
@@ -160,13 +167,19 @@ def evaluate_legs(records, k24_table, P):
         var = {x: max(e[x] ** 2, seed[x]) for x in ("F", "S")}
         m_w = 0.5 * (m["W1"] + m["W2"])
         m_s79 = 0.5 * (m["S79a"] + m["S79b"])
-        lg = legs(m["F"], m["S"], m_w, m_s79, var["F"], var["S"], var_w, var_s79)
         hk = 0.5 * (k24_table[q][1] + k24_table[q][2])
-        lab, why = label(lg["f_F"], lg["f_S"], lg["sigma_fF"], lg["sigma_fS"], m["S"] - m["F"], hk,
-                         lo=P["rwctl_f_lo"], hi=P["rwctl_f_hi"], over=P["rwctl_f_over"],
-                         shift_min=P["rwctl_shift_min"], sigma_max=P["rwctl_sigma_f_max"])
+        shift = m["S"] - m["F"]
+        if shift == 0 or not abs(shift) >= P["rwctl_shift_min"] * hk:   # the floor first: never divide by ~0
+            nan = float("nan")
+            lg = {"f_F": nan, "f_S": nan, "sigma_fF": nan, "sigma_fS": nan}
+            lab, why = "undetermined", "floor"
+        else:
+            lg = legs(m["F"], m["S"], m_w, m_s79, var["F"], var["S"], var_w, var_s79)
+            lab, why = label(lg["f_F"], lg["f_S"], lg["sigma_fF"], lg["sigma_fS"], shift, hk,
+                             lo=P["rwctl_f_lo"], hi=P["rwctl_f_hi"], over=P["rwctl_f_over"],
+                             shift_min=P["rwctl_shift_min"], sigma_max=P["rwctl_sigma_f_max"])
         labels[q] = lab
         out[q] = {"medians": m, "half_widths": h, "median_se": e, "seed_variance": seed, "variance": var,
                   "var_W": var_w, "var_S79": var_s79, "m_W": m_w, "m_S79": m_s79, "h_K24": hk,
-                  "shift_S_minus_F": m["S"] - m["F"], "label": lab, "label_reason": why} | lg
+                  "shift_S_minus_F": shift, "label": lab, "label_reason": why} | lg
     return {"per_parameter": out, "labels": labels, "reading": reading(labels)}
