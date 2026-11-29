@@ -1861,8 +1861,8 @@ elements are:
 *Expected outcome (stated now).* **"Not determinable by this method (power)" is the most likely label.** Under
 injection (P) the expected D is about 2.5 (item 7). As a rough heuristic only (a non-centrality approximation, not
 exact for a boundary-constrained variance-component statistic), the chance of D ≥ 4 is about 0.35, below the
-required 0.50; the mocks determine the registered power outcome. If the power check passes after all, "consistent with a common SN-side scatter"
-is next (D ≈ 2.5 < 4). The block is run anyway: it is cheap (30–45 min), and it measures the power instead of
+required 0.50; the mocks determine the registered power outcome. If the power check passes after all,
+"consistent with a common SN-side scatter" is next (D ≈ 2.5 < 4). The block is run anyway: it is cheap (30–45 min), and it measures the power instead of
 guessing it. Qualifier B is expected to be "not identifiable".
 
 *Design.*
@@ -1961,8 +1961,8 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
   - (b) The fraction with D ≥ c is at least 0.50 under (P).
   - If (a) fails, the outcome is **"not determinable by this method (calibration)"**. Otherwise, if (b) fails, it is
     **"not determinable by this method (power)"**.
-- **Reported:** per injection, the fractions with D ≥ 4 and with D ≥ c, the quantiles of D and of the minimisers, and qualifier B's
-  distribution under (P) and (H).
+- **Reported:** per injection, the fractions with D ≥ 4 and with D ≥ c, the quantiles of D and of the minimisers,
+  and qualifier B's distribution under (P) and (H).
 
 *Labels, fixed now (exactly one applies, in this order).*
 1. **"not evaluable (<reason>)"**: a check fails (grouping, reproduction, rank or positive definiteness; the reason
