@@ -429,6 +429,26 @@ class OneD:
         ll, g = self.ll_p(p, grad=True)
         return -ll, -(J @ g)
 
+    def fit_mixture_min(self, K, starts, bounds_for=None):
+        """README 2.11 (R1-FLOOR2 part B): like fit_mixture, but the result is the minimum over all starts
+        (no tie rule) and the bounds may depend on the start: bounds_for(theta) -> bounds list (default: the
+        model's mixture_param_bounds). Each start is clipped to its own bounds. The chosen result carries the
+        bounds it used as .bounds_used."""
+        best = None
+        for th0 in starts:
+            th0 = np.asarray(th0, float)
+            bounds = bounds_for(th0) if bounds_for is not None else mixture_param_bounds(K, self.sigma_floor)
+            th0 = np.clip(th0, [b[0] for b in bounds], [b[1] for b in bounds])
+            r = minimize(self.mix_negll, th0, args=(K,), jac=True, method="L-BFGS-B", bounds=bounds)
+            if not np.isfinite(r.fun):
+                continue
+            if best is None or r.fun < best.fun:
+                best = r
+                best.bounds_used = bounds
+        if best is None:
+            raise RuntimeError("all optimiser starts gave a non-finite objective")
+        return best
+
     def fit_mixture(self, K, starts):
         bounds = mixture_param_bounds(K, self.sigma_floor)
         best = None
