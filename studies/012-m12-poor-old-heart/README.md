@@ -610,7 +610,10 @@ steps of 0.05 kpc (the value that minimises the median angle; reported).
   file's positions. S7 uses (l, b, d) directly with R0 = 8.2 kpc and no tilt.
   Within an accepted convention, the form used is the one with the lowest median angular difference; ties
   within 0.01° go to R0 = 8.2 kpc fixed, then to z_sun = 0. That single form is used for every R_GC cut (V5,
-  V6, V9, S2–S5); the chosen form and every form's median are reported.
+  V6, V9, S2–S5); the chosen form and every form's median are reported. If H (heliocentric) is accepted, its
+  form for the R_GC cuts is: the Sun at R0 = 8.2 kpc from the Centre and z_sun = 0, with the Centre along +x
+  (x_gc = x − R0, y_gc = y, z_gc = z), after checking that l = 0 maps to +x; if l = 0 maps to −x, the mirrored
+  sign is used (x_gc = −x − R0). Its y-mirrored form flips y_gc, which does not change r or R.
 - Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, V9, S2, S3, S4, S5) is "not computable
   (frame unclear)". S7 does not depend on it.
 - Every median is reported. The Zenodo record's description is the prior and is quoted in section 5; it does
@@ -656,9 +659,9 @@ to V0. It is a consistency check, not a candidate explanation: it is reported on
 - The overall **curve label**, checked in this order:
   - **"no gap at the quoted points"**, if V0 matches R22;
   - **"matched by …"**, if V0 does not, and one or more of V1–V6, V8, V9 match R22 (all are listed);
-  - **"partly matched by …"**, if no variant matches R22, but one of V1–V6, V8, V9 either matches one of the two points
-    while V0 matches neither, or has summed |diff| ≤ 0.5 × V0's summed |diff| over the two points (all are
-    listed);
+  - **"partly matched by …"**, if no variant matches R22, but one of V1–V6, V8, V9 either (i) matches at least
+    one point that V0 does not match, or (ii) has summed |diff| ≤ 0.5 × V0's summed |diff| over the two points,
+    route (ii) applying only when both sums are finite and V0's sum is positive (all are listed);
   - **"not matched"**, otherwise.
 - A missing or non-finite value (for example V2 with no qualifying pixel, or an empty R_GC bin) cannot match a
   point and cannot satisfy the summed-distance test.
@@ -715,7 +718,8 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
   - The implementation must therefore first: (1) add a dedicated chk branch in `main()`, taken right after the
     load checks and before timing, the store and any checkpoint handling; (2) revise `FORMAL_FIXED`, the
     formal-run validation and the tests so that exactly two values of `parts` are accepted: the six parts, or
-    `["chk"]` with every `chk_*` at its pre-registered value (below) and `chk_boot` ≥ 200; (3) make the chk
+    `["chk"]` with every `chk_*` other than `chk_boot` equal to its registered value (below) and `chk_boot` any
+    integer ≥ 200; (3) make the chk
     branch skip timing, checkpoints and the formal clean-up, and save only `r22_chk.json` with the record
     suffix `_chk`; (4) give the chk branch its own stop path: if `load_and_check` must run first, the chk
     branch calls it inside its own `try`, and on any `StopRun` or check failure it writes only `r22_chk.json`
