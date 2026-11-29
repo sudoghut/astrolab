@@ -525,6 +525,7 @@ S 有 149 个点。否则运行停止，标为"not evaluable (reweighting)"。(b
 | `parts` = `["diag"]` | README 4.11 的事后诊断 R-DIAG（A 部分逐云项；B 部分重建的视线样本 S，及 S_all 与 S+PT；C 部分 K24 公布的曲线；D 部分 s 的起点自由（含参照链 c-ref）与 z☉ = 20.8 pc；解读）；与 `conv` 一样单独运行 | 正式运行时单独运行；只有探索时可与 `conv` / `t8p` 一起 | 两张表加 R-DIAG 的三个文件（Zucker 2020、Alves 2020 连接视线、K24 的曲线；经 `ctx.http` 共 113,017 字节，首次运行后进入缓存）；需要 `results/rconv.json` |
 | `rdiag_member_k`、`rdiag_member_floor_pc`、`rdiag_pt_names`、`rdiag_s_all_n`、`rdiag_pt_n` | R-DIAG B 部分：每个轴的容差 k max(spread, floor)（3、5 pc）、闸门 max(spread, floor)、S+PT 加入的名称，以及停止检查（S_all = 169，S+PT − S = 28） | 探索时 k 取 2–4、floor > 0（至多 20 pc）；k 与 floor 只改变 S，所以停止检查仍然通过（只有改动 `rdiag_pt_names` 才会改变 S+PT − S，此时需要新的 `rdiag_pt_n`） | 只用缓存 |
 | `rdiag_map_prior_draws`、`rdiag_top_n`、`rdiag_c_prior_pc`、`rdiag_c_scale_pc`、`rdiag_cref_s0_prior_pc`、`rdiag_c_halfwidth_max_pc`、`rdiag_zsun_pc`、`rdiag_d6_max`、`rdiag_m6_max`、`rdiag_curve_*` | R-DIAG 的 A、C、D 部分与解读：最大后验（MAP）的起点数（2 + 19）、最大的十个 Δᵢ、c ~ U(−400, 400) pc（也是 C 部分 c 的边界）及尺度 100 pc、c-ref 的平坦 s₀ U(−1,000, 3,000)、由数据决定的上限 100 pc、z☉ 20.8 pc、D₆ ≤ 8.781 与 M₆ ≤ 3.192、曲线标签阈值 5 / 15 / 20 pc 与 10%（预注册的值，README 4.11） | 只在探索时改动 | 只用缓存 |
+| `parts` = `["wctl"]`、`rwctl_ratio`、`rwctl_seeds`、`rwctl_f_hi`、`rwctl_f_lo`、`rwctl_f_over`、`rwctl_shift_min`、`rwctl_sigma_f_max`、`rwctl_check_draws` | README 4.12 的事后权重对照 R-WCTL：W（79 个正式行，权重 × 149/79）与 S79（样本 S，权重 × 79/149），各两个种子；`rwctl_ratio` = [S 的点数, 正式行数] = [149, 79]，四条链的名称，标签阈值 2/3、1/3、4/3，0.5 h_K24 下限，σ_f ≤ 0.33 与 20 个检查抽样（预注册的值）；与 `diag` 一样单独运行 | 正式运行时单独运行（在 R-DIAG 之后）；阈值只在探索时改动 | 只用缓存（两张表与 S 所需的三个 R-DIAG 文件）；需要 `results/rconv.json` 与 `results/rdiag.json` |
 | `conv_indices` | R-CONV 拟合哪些约定（编号 = 基线·4 + σ·2 + 权重；基线 L、C、Y、X；σ F、P；权重 W、R） | 探索时任意子集；正式运行需要全部 16 种 | 只用缓存 |
 | `conv_seed_offset`、`conv_min_count`、`conv_repro_count`、`conv_width_range`、`t8p_bound_frac` | R-CONV 的种子与选择规则、T8-P 的边界规则（预注册的值，README 4.10） | 只在探索时改动 | 只用缓存 |
 | `variants` | 运行哪些 T6 变体 | 十个名字的任意子集 | 只用缓存 |
@@ -556,6 +557,7 @@ S 有 149 个点。否则运行停止，标为"not evaluable (reweighting)"。(b
   （第 (4)–(6) 列约 45 分钟，T5 及其已知答案检查几分钟）；B 部分约 0.7 小时。单核合计约 3.5–6 小时（R-CONV）加
   0.7 小时（T8-P）。快速查看：`--set parts='["conv"]' conv_indices='[0, 9]' mcmc_steps=1500 mcmc_burn=500`
   （连同重跑约 25 分钟，标明为子集）。
+- **R-WCTL（README 4.12，事后）。** 正式步骤：在 R-DIAG 之后（`results/rdiag.json` 必须存在），把 `PARAMS` 中的 `"parts"` 设为 `["wctl"]`（提交，并在 `log.md` 中记一行），运行 `python -m astrolab run 011-m11-radcliffe-wave-oscillation`，然后在提交结果的同一提交中把 `parts` 改回默认值。它写出 `results/rwctl.json`，只改动 `summary.json` 的 `R_WCTL` 键。
 - **R-DIAG（README 4.11，事后）。** 正式步骤：在 R-CONV 之后（`results/rconv.json` 与 `summary.json` 必须存在），把 `PARAMS` 中的
   `"parts"` 设为 `["diag"]`（提交，并在 `log.md` 写一行），运行 `python -m astrolab run 011-m11-radcliffe-wave-oscillation`，
   每次在 `stop_after_hours` 暂停后重跑，直到完成（从 `s011_checkpoints/diag/<key>` 续跑，完成后删除该目录）；最后把 `parts`

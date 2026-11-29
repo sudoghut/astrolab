@@ -12,7 +12,8 @@ and code. Results are written only when every requested part has finished.
 
 The post-hoc parts of README 4.10 (T-056) run alone: PARAMS["parts"] = ["conv"] (R-CONV) or ["t8p"] (T8-P)
 write rconv.json / t8p.json and only the R_CONV / T8_P keys of summary.json (main_standalone). So does README
-4.11's R-DIAG (T-061): PARAMS["parts"] = ["diag"] writes rdiag.json and the R_DIAG key.
+4.11's R-DIAG (T-061): PARAMS["parts"] = ["diag"] writes rdiag.json and the R_DIAG key, and README 4.12's
+R-WCTL (T-065): PARAMS["parts"] = ["wctl"] writes rwctl.json and the R_WCTL key.
 """
 import hashlib
 import json
@@ -31,6 +32,7 @@ import diag011 as D
 import fit011 as F
 import stats011 as S
 import wave011 as W
+import wctl011 as WC
 
 CLUSTERS_URL = "https://dataverse.harvard.edu/api/access/datafile/7211931"
 CLOUDS_URL = "https://dataverse.harvard.edu/api/access/datafile/7211929"
@@ -133,9 +135,18 @@ PARAMS = {
     "rdiag_curve_match_p95_pc": 15.0,
     "rdiag_curve_approx_median_pc": 20.0,     # "approximately matches" if median <= 20 pc
     "rdiag_curve_excl_frac": 0.10,            # suffix when more than 10% of the points are excluded in x-y
+    # R-WCTL (README 4.12, T-065, post hoc); run alone with parts ["wctl"]
+    "rwctl_ratio": [149, 79],                 # [points of S, formal rows]; r = 149/79: W = formal x r, S79 = S x 1/r
+    "rwctl_seeds": ["rwctl_W1", "rwctl_W2", "rwctl_S79a", "rwctl_S79b"],
+    "rwctl_f_hi": 2.0 / 3.0,                  # "weight explains" if both legs >= 2/3
+    "rwctl_f_lo": 1.0 / 3.0,                  # "sample explains" if both legs <= 1/3
+    "rwctl_f_over": 4.0 / 3.0,                # overshoot flag
+    "rwctl_shift_min": 0.5,                   # S's shift must be >= 0.5 h_K24 (judgement threshold)
+    "rwctl_sigma_f_max": 0.33,                # undetermined if either sigma_f > 0.33
+    "rwctl_check_draws": 20,                  # check (a): v_P and 20 prior draws
     # load check (README 3)
     "load_check_max_abs_vz": 3.0,
-    # running ("conv", "t8p" and "diag" are standalone parts, README 4.10, 4.11 and section 8)
+    # running ("conv", "t8p", "diag" and "wctl" are standalone parts, README 4.10-4.12 and section 8)
     "parts": ["t1t2", "t3", "t4", "t5", "t6", "t7", "t8"],
     "timing_evals": 100,
     "stop_after_hours": 10.0,                 # pause (checkpointed) after this long; 0 = no limit
@@ -887,8 +898,9 @@ def compare_variants(main_labels, main_reduced, variants):
 # the v_z divisor fixed at 74). Standalone parts: run alone, write rconv.json / t8p.json and only the
 # R_CONV / T8_P keys of summary.json; every other results file is left untouched.
 
-STANDALONE = ("conv", "t8p", "diag")
-STANDALONE_KEYS = {"conv": ("rconv", "R_CONV"), "t8p": ("t8p", "T8_P"), "diag": ("rdiag", "R_DIAG")}
+STANDALONE = ("conv", "t8p", "diag", "wctl")
+STANDALONE_KEYS = {"conv": ("rconv", "R_CONV"), "t8p": ("t8p", "T8_P"), "diag": ("rdiag", "R_DIAG"),
+                   "wctl": ("rwctl", "R_WCTL")}
 
 
 def conv_seed(P, index):
@@ -1393,6 +1405,132 @@ def diag_summary(rd):
             "chain_short": rd["chain_short"]}
 
 
+# =============================================================================================
+# README 4.12 (T-065, post hoc): R-WCTL, a weight control for R-DIAG's sample S. Standalone part "wctl": the
+# 2 x 2 design (formal rows or S) x (total weight 79 or 149). F and S are read from rconv.json / rdiag.json; W (the
+# formal rows with weights x 149/79) and S79 (S with weights x 79/149) are run with two seeds each.
+
+def wctl_not_evaluable(reason, problems, extra=None):
+    return {"post_hoc": True, "status": f"not evaluable ({reason})", "reading": f"not evaluable ({reason})",
+            "problems": problems} | (extra or {})
+
+
+def wctl_records(rdiag_path, rconv_path, free, n_s=149):
+    """README 4.12 check (b): the F and S records and their fields. Returns (F, S, rdiag, problems)."""
+    probs = []
+    rd = rc = None
+    try:
+        rd = json.loads(Path(rdiag_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        probs.append(f"{Path(rdiag_path).name} missing or unreadable")
+    try:
+        rc = json.loads(Path(rconv_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        probs.append(f"{Path(rconv_path).name} missing or unreadable")
+    srec = frec = None
+    if rd is not None:
+        srec = ((rd.get("part_b") or {}).get("fits") or {}).get("S")
+        probs += WC.check_record(srec, "rdiag part_b.fits.S", free=free, n_points=n_s)
+    if rc is not None:
+        rows = [r for r in rc.get("conventions") or [] if r.get("index") == 0]
+        frec = rows[0] if rows else None
+        if frec is not None and frec.get("name") != "L-F-W":
+            probs.append("rconv convention 0 is not named L-F-W")
+        probs += WC.check_record(frec, "rconv convention 0", free=free)
+    return frec, srec, rd, probs
+
+
+def wctl_check_a(P, m79, mconv, mS, mW, mS79, v_P, lnl_P_record, s_points_record, num, den):
+    """README 4.12 check (a). Returns a list of problems (empty if every identity holds)."""
+    probs = []
+    r = num / den
+    th_P = m79.theta_of(v_P)
+    lp = m79.loglike(th_P)
+    if lnl_P_record is None or not WC.rel_equal(lp, float(lnl_P_record), 1e-9):
+        probs.append(f"formal lnL at v_P {lp!r} != rdiag part_a.vectors.P.lnL {lnl_P_record!r}")
+    rng = rng_for(P["seed"], "rwctl_check")
+    pts = [th_P] + [m79.prior_draw(rng) for _ in range(int(P["rwctl_check_draws"]))]
+    for i, th in enumerate(pts):
+        l79, lc, ls, lw, ls79 = (m.loglike(th) for m in (m79, mconv, mS, mW, mS79))
+        if not (l79 == lc or (np.isnan(l79) and np.isnan(lc))):
+            probs.append(f"point {i}: conv_models convention 0 lnL {lc!r} != mods['col3'] {l79!r}")
+        if not WC.rel_equal(lw, r * l79, 1e-12):
+            probs.append(f"point {i}: W lnL {lw!r} != r x formal {r * l79!r}")
+        if not WC.rel_equal(ls79, ls / r, 1e-12):
+            probs.append(f"point {i}: S79 lnL {ls79!r} != S lnL / r {ls / r!r}")
+        if mW.logprior(th) != m79.logprior(th) or mS79.logprior(th) != mS.logprior(th):
+            probs.append(f"point {i}: log priors differ")
+    if abs(float(np.sum(mW.w_co)) - num) > 1e-9 or abs(float(np.sum(mS79.w_co)) - den) > 1e-9:
+        probs.append(f"weight sums {float(np.sum(mW.w_co))!r} / {float(np.sum(mS79.w_co))!r} != {num} / {den}")
+    if mS.data.n_clouds != num or m79.data.n_clouds != den:
+        probs.append(f"S has {mS.data.n_clouds} points and the formal fit {m79.data.n_clouds}, not {num} and {den}")
+    pts_rec = s_points_record or []
+    ours = np.column_stack([mS.data.ox, mS.data.oy, mS.data.oz, mS.w_co])
+    rec = np.array([[q["x"], q["y"], q["z"], q["weight"]] for q in pts_rec], float).reshape(-1, 4)
+    if ours.shape != rec.shape or not np.all(np.abs(ours - rec) <= 1e-9):
+        probs.append("rebuilt S points/weights differ from rdiag part_b.samples.S.points")
+    return probs
+
+
+def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, rconv_path=None):
+    """README 4.12: checks (b) and (a), the four new chains, the legs, labels and reading."""
+    rdiag_path = rdiag_path or HERE / "results" / "rdiag.json"
+    rconv_path = rconv_path or HERE / "results" / "rconv.json"
+    num, den = (int(x) for x in P["rwctl_ratio"])
+    r = num / den
+    m79 = mods["col3"]
+    free = list(m79.setup.free)
+    frec, srec, rd, probs = wctl_records(rdiag_path, rconv_path, free, n_s=num)
+    if probs:
+        ctx.log(f"R-WCTL records: {probs}")
+        return wctl_not_evaluable("records", probs)
+    mconv = conv_models(P, data, grid, W.convention(0))["col3"]
+    ds = diag_sample_data(inputs["samples"]["S"])
+    _, wS = W.fixed_weights(ds, grid, P["bandwidth_pc"])
+    mS = W.Model(setups(P)["col3"], ds, grid, None, wS)
+    mW = m79.clone(w_clouds=m79.w_co * r)
+    mS79 = mS.clone(w_clouds=mS.w_co / r)
+    lnl_P = (((rd.get("part_a") or {}).get("vectors") or {}).get("P") or {}).get("lnL")
+    s_pts = (((rd.get("part_b") or {}).get("samples") or {}).get("S") or {}).get("points")
+    probs = wctl_check_a(P, m79, mconv, mS, mW, mS79, formal["v_P"], lnl_P, s_pts, num, den)
+    if probs:
+        ctx.log(f"R-WCTL check (a): {probs}")
+        return wctl_not_evaluable("reweighting", probs)
+    ctx.log(f"R-WCTL checks (a), (b) passed; r = {num}/{den}")
+    names = list(P["rwctl_seeds"])
+    models = {names[0]: mW, names[1]: mW, names[2]: mS79, names[3]: mS79}
+    whats = {names[0]: "with weights x 149/79", names[1]: "with weights x 149/79",
+             names[2]: "with sample S and weights x 79/149", names[3]: "with sample S and weights x 79/149"}
+    keys = dict(zip(names, ("W1", "W2", "S79a", "S79b")))
+    fits = {}
+    for name in names:
+        res = mcmc(P, store, name, models[name], W.k24_vector(3), ctx)
+        row = diag_fit_row(P, models[name], res, whats[name])
+        row["n_points"] = int(models[name].data.n_clouds)
+        row["weight_sum"] = float(np.sum(models[name].w_co))
+        fits[keys[name]] = row
+        ctx.log(f"R-WCTL {keys[name]}: {row['label']} (count {row['count']}, D6 {row['D6']:.3f})")
+    records = {"F": frec, "S": srec} | fits
+    ev = WC.evaluate_legs(records, W.K24_TABLE2[3], P)
+    ratios = {k: WC.prior_ratio(v["parameters"], W.PRIOR_GAUSS) for k, v in records.items()}
+    d6 = {"F": D.d6_m6(frec["sigma_scaled_differences"])[0], "S": srec["D6"]} | {k: v["D6"] for k, v in fits.items()}
+    ctx.log(f"R-WCTL reading: {ev['reading']}")
+    return {"post_hoc": True, "status": "evaluated", "reading": ev["reading"], "labels": ev["labels"],
+            "legs": ev["per_parameter"], "fits": fits, "D6": d6, "halfwidth_over_prior_sigma": ratios,
+            "ratio": [num, den], "checks": {"a": "passed", "b": "passed"},
+            "chain_short": [k for k, v in fits.items() if v["chain"]["chain_short"]],
+            "note": "post hoc (README 4.12); R-DIAG's reading and every other label stay as recorded"}
+
+
+def wctl_summary(rw):
+    if rw.get("status") != "evaluated":
+        return {"status": rw["status"], "reading": rw["reading"]}
+    return {"status": "evaluated", "reading": rw["reading"], "labels": rw["labels"],
+            "f": {q: {"f_F": v["f_F"], "f_S": v["f_S"], "sigma_fF": v["sigma_fF"], "sigma_fS": v["sigma_fS"]}
+                  for q, v in rw["legs"].items()},
+            "D6": rw["D6"], "chain_short": rw["chain_short"]}
+
+
 def _dump(o):
     from astrolab.results import to_jsonable
     return json.dumps(to_jsonable(o), indent=1, ensure_ascii=False)
@@ -1423,20 +1561,21 @@ def standalone_tag(parts):
 
 
 def check_standalone(P, parts, formal):
-    """README 4.10, 4.11: 'conv', 't8p' and 'diag' run alone; a formal run takes one of them, R-CONV with all 16
-    conventions."""
+    """README 4.10-4.12: 'conv', 't8p', 'diag' and 'wctl' run alone; a formal run takes one of them, R-CONV with all
+    16 conventions."""
     other = sorted(set(parts) - set(STANDALONE))
     if other:
-        raise ValueError(f"parts {sorted(set(STANDALONE) & set(parts))} run alone (README 4.10, 4.11), not with {other}")
+        raise ValueError(f"parts {sorted(set(STANDALONE) & set(parts))} run alone (README 4.10-4.12), not with {other}")
     if formal and len(parts) != 1:
-        raise ValueError("a formal run takes one standalone part at a time: parts ['conv'], ['t8p'] or ['diag']")
+        raise ValueError("a formal run takes one standalone part at a time: parts ['conv'], ['t8p'], ['diag'] or "
+                         "['wctl']")
     if formal and "conv" in parts and sorted(int(i) for i in P["conv_indices"]) != list(range(16)):
         raise ValueError("the formal R-CONV run uses all 16 conventions (conv_indices = 0..15)")
 
 
 def main_standalone(ctx, P, parts):
-    """README 4.10, 4.11: parts 'conv', 't8p' and/or 'diag' (one at a time in a formal run). Other parts' results
-    are read, never written; summary.json changes only in its R_CONV / T8_P / R_DIAG key."""
+    """README 4.10-4.12: parts 'conv', 't8p', 'diag' and/or 'wctl' (one at a time in a formal run). Other parts'
+    results are read, never written; summary.json changes only in its R_CONV / T8_P / R_DIAG / R_WCTL key."""
     from astrolab import config
 
     formal = is_formal_run(ctx)
@@ -1454,7 +1593,7 @@ def main_standalone(ctx, P, parts):
     cl, co, shas = load_tables(ctx)
     check_columns(cl, co)
     diag_tables = diag_in = diag_formal = None
-    if "diag" in parts:                          # README 4.11: the three files of R-DIAG (113,017 bytes)
+    if "diag" in parts or "wctl" in parts:       # README 4.11: the three files of R-DIAG (113,017 bytes); 4.12: S
         diag_tables = load_diag_tables(ctx)
         shas = shas + diag_tables["shas"]
     grid = W.Grid(int(P["grid_n"]), float(P["u_min"]), float(P["u_max"]))
@@ -1469,7 +1608,7 @@ def main_standalone(ctx, P, parts):
         diag_formal = diag_formal_reference(P, HERE / "results" / "rconv.json")
     key = F.checkpoint_key({k: v for k, v in P.items() if k not in _RUN_ONLY} | {"standalone_parts": tag},
                            [HERE / "run.py", HERE / "wave011.py", HERE / "fit011.py", HERE / "stats011.py",
-                            HERE / "diag011.py"], shas)
+                            HERE / "diag011.py", HERE / "wctl011.py"], shas)
     stop = float(P["stop_after_hours"]) * 3600 if P["stop_after_hours"] else None
     store = F.Store(checkpoint_root(config.cache_dir(), P, ctx) / tag, key, stop)
     ctx.log(f"checkpoints ({'formal run' if formal else 'exploration'}, {tag}): {store.dir}")
@@ -1481,13 +1620,16 @@ def main_standalone(ctx, P, parts):
             files["t8p"] = t8p_run(P, store, mods, ctx)
         if "diag" in parts:
             files["rdiag"] = diag_run(P, store, data, grid, mods, diag_tables, diag_in, diag_formal, ctx)
+        if "wctl" in parts:
+            files["rwctl"] = wctl_run(P, store, data, grid, mods, diag_in, diag_formal, ctx)
     except F.Paused as e:
         ctx.log(f"PAUSED: {e}")
         ctx.record_suffix = "_" + tag + "paused"     # keep the records of the last complete run
         return {"status": "paused", "reason": str(e), "checkpoints": str(store.dir)}
     values = {"rconv": conv_summary(files["rconv"]) if "rconv" in files else None,
               "t8p": t8p_summary(files["t8p"]) if "t8p" in files else None,
-              "rdiag": diag_summary(files["rdiag"]) if "rdiag" in files else None}
+              "rdiag": diag_summary(files["rdiag"]) if "rdiag" in files else None,
+              "rwctl": wctl_summary(files["rwctl"]) if "rwctl" in files else None}
     if sum_path.exists():
         text = sum_path.read_text(encoding="utf-8")
         new = None
