@@ -739,3 +739,66 @@ def errmm_reading_b(verdicts, failed, ref, nboot, max_fail, threshold=0.80):
         return None, ERRMM_FITS
     frac = sum(1 for v, x in zip(verdicts, failed) if not x and v == ref) / float(nboot)
     return frac, ("stable under resampling" if frac >= threshold - 1e-12 else "unstable")
+
+
+# ---------------------------------------------------------------------------------------------
+# R1-FLOOR (README 2.10, T-067 step 1): labels and readings (pure)
+# ---------------------------------------------------------------------------------------------
+FLOOR_FIT_FAIL = "not evaluable (fit failure)"
+FLOOR_LABELS = {
+    ("reproduced", "reproduced"):
+        "verdict at 2.81 unchanged (reproduced; uncalibrated: d* and power at this floor not computed)",
+    ("not reproduced", "not reproduced"):
+        "verdict at 2.81 unchanged (not reproduced, or undetermined: power at this floor not computed)",
+    ("reproduced", "not reproduced"):
+        "no longer reproduced (not reproduced, or undetermined: power at this floor not computed)",
+    ("not reproduced", "reproduced"):
+        "changes to reproduced (uncalibrated: d* and power at this floor not computed)",
+}
+
+
+def floor_label(errcal_verdict, verdict):
+    """<L> of one floor, relative to R1-ERRCAL's verdict at 2.81 (not to the other floor); verdict None means
+    the floor is not evaluable (fit failure)."""
+    if verdict is None:
+        return FLOOR_FIT_FAIL
+    key = (errcal_verdict, verdict)
+    if key not in FLOOR_LABELS:
+        raise ValueError(f"R1-FLOOR: no label for R1-ERRCAL {errcal_verdict!r} and floor verdict {verdict!r}")
+    return FLOOR_LABELS[key]
+
+
+def floor_variant_label(floors, labels):
+    """'floor 0.2 Gyr: <L>; floor 0.3 Gyr: <L>'."""
+    return "; ".join(f"floor {ffmt(s)} Gyr: {labels[s]}" for s in floors)
+
+
+def floor_reading(errcal_verdict, verdicts):
+    """README 2.10 reading from R1-ERRCAL's verdict at 2.81 and [(floor, verdict or None)] in floor order
+    (None: not evaluable). Returns None if no floor is evaluable."""
+    ev = [(s, v) for s, v in verdicts if v is not None]
+    if not ev:
+        return None
+    if errcal_verdict == "not reproduced":
+        rep = [s for s, v in ev if v == "reproduced"]
+        if rep:
+            return ("uncalibrated change: the dips get deeper at a wider floor (reproduced at floor "
+                    + ", ".join(f"{ffmt(s)} Gyr" for s in rep) + "); not a verdict without nulls at that floor")
+        return "unchanged"
+    if errcal_verdict != "reproduced":
+        raise ValueError(f"R1-FLOOR: unexpected R1-ERRCAL verdict {errcal_verdict!r}")
+    if len(ev) == 1:
+        s, v = ev[0]
+        if v == "reproduced":
+            return f"not floor-driven up to {ffmt(s)} Gyr (uncalibrated)"
+        return f"rests on the floor up to {ffmt(s)} Gyr"
+    (s1, v1), (s2, v2) = ev[0], ev[-1]
+    if v1 == "reproduced" and v2 == "reproduced":
+        return (f"not floor-driven up to {ffmt(s2)} Gyr (a necessary condition only: d* and power at these floors "
+                "are not calibrated)")
+    if v1 != "reproduced" and v2 != "reproduced":
+        return ("rests on the width floor (the loss of 'reproduced' is decided by the data alone; 'not reproduced' "
+                "vs 'undetermined' is not)")
+    if v1 == "reproduced":
+        return f"rests on the floor between {ffmt(s1)} and {ffmt(s2)} Gyr"
+    return "floor-sensitive, non-monotone"

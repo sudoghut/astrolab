@@ -394,7 +394,17 @@ def floored_terms(w, num, den=None):
 # --------------------------------------------------------------------------------------------
 # 1-D likelihood (one latent distribution for all cells)
 # --------------------------------------------------------------------------------------------
+def mixture_param_bounds(K, sigma_floor=0.1):
+    """L-BFGS-B bounds of a K-component mixture theta (means, log widths, logits): means in [-5, 25] Gyr,
+    sigma in [sigma_floor, 10] Gyr (README 2.10: sigma_floor 0.1 except in R1-FLOOR), logits in [-12, 12]."""
+    return [(-5.0, 25.0)] * K + [(np.log(sigma_floor), np.log(10.0))] * K + [(-12.0, 12.0)] * (K - 1)
+
+
 class OneD:
+    # README 2.10 (T-067): lower bound of every mixture component's sigma (Gyr); fit_mixture uses
+    # np.log(sigma_floor), so the default 0.1 gives exactly the bound used by every earlier fit.
+    sigma_floor = 0.1
+
     def __init__(self, grid, cells, *, f=1.0, truncate=True, dtype=np.float64, sel="cut", ptab=None):
         self.grid = grid
         self.cells = cells
@@ -420,7 +430,7 @@ class OneD:
         return -ll, -(J @ g)
 
     def fit_mixture(self, K, starts):
-        bounds = [(-5.0, 25.0)] * K + [(np.log(0.1), np.log(10.0))] * K + [(-12.0, 12.0)] * (K - 1)
+        bounds = mixture_param_bounds(K, self.sigma_floor)
         best = None
         for th0 in starts:
             th0 = np.clip(th0, [b[0] for b in bounds], [b[1] for b in bounds])

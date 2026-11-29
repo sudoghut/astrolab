@@ -26,6 +26,9 @@ R1-ERRCAL  calibration of R1 under enlarged age errors with the error scale in t
 R1-ERRMM  checks of R1-ERRCAL at f = 2.81: null mocks drawn with true errors g x e_Age (g = 1.0, 1.5) and
     fitted with 2.81 (mismatched-f null), and a bootstrap of the data's valley depth (README 2.9, T-064;
     PARAMS["parts"] = ["errmm"], results r1_errmm.json, records provenance_errmm/run_info_errmm).
+R1-FLOOR  refit of R1-ERRCAL's nine data fits at f = 2.81 with the components' width floor raised to 0.2 and
+    0.3 Gyr (README 2.10, T-067 step 1; PARAMS["parts"] = ["floor"], results r1_floor.json, records
+    provenance_floor/run_info_floor).
 """
 from __future__ import annotations
 
@@ -82,7 +85,8 @@ PARAMS = {
     # (README 2.5 R-SEL re-test, T-031; r1_sel/r34_sel/sel.json) or "selfit" alone (README 2.6
     # R1-SEL-FIT, T-049; r1_selfit.json) alone, or "err" alone (README 2.7 R1-ERR, T-054; r1_err.json),
     # or "errcal" alone (README 2.8 R1-ERRCAL, T-059; r1_errcal.json), or "errmm" alone (README 2.9 R1-ERRMM,
-    # T-064; r1_errmm.json); no part overwrites another part's files
+    # T-064; r1_errmm.json), or "floor" alone (README 2.10 R1-FLOOR, T-067; r1_floor.json); no part overwrites
+    # another part's files
     "parts": ["err"],
     # R-SEL (README 2.5): pass tables (SEL-0), power floor and edge loop (SEL-3), mocks and stop (SEL-8)
     "sel_slices": [[-1.2, -0.6], [-0.6, 0.0], [0.0, 0.5]], "sel_pass_width": 1.0,
@@ -103,6 +107,9 @@ PARAMS = {
     "errmm_pairs": [[1.0, 2.81], [1.5, 2.81]], "errmm_bins": [0, 1, 2], "errmm_n_mock": 50,
     "errmm_seed_tag": 64, "errmm_seed_tag_indep": 164, "errmm_n_boot": 100, "errmm_boot_f": 2.81,
     "errmm_boot_tag": 65, "errmm_boot_tag_indep": 165, "errmm_boot_max_fail": 5, "errmm_stop_h": 16.0,
+    # R1-FLOOR (README 2.10, T-067 step 1): raised width floors (Gyr), metal-poor bins, fit scale; results
+    # r1_floor.json
+    "floor_sigma": [0.2, 0.3], "floor_bins": [0, 1, 2], "floor_f": 2.81,
 }
 
 
@@ -436,9 +443,9 @@ def fit_mixB(C, model, seq=None, th=None, rng=None):
 def main(ctx):
     P = dict(PARAMS)
     parts = list(P["parts"])
-    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm") for x in parts):
+    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor") for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
-                         f"'errmm'], got {parts}")
+                         f"'errmm', 'floor'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['selfit'] runs alone (it reads r1_sel.json and keeps its own records)")
     if "err" in parts and len(parts) > 1:
@@ -450,6 +457,9 @@ def main(ctx):
     if "errmm" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['errmm'] runs alone (it reads r1_sel.json, r1_selfit.json, r1_err.json and "
                          "r1_errcal.json and keeps its own records)")
+    if "floor" in parts and len(parts) > 1:
+        raise ValueError("PARAMS['parts'] = ['floor'] runs alone (it reads r1_selfit.json, r1_err.json, r1_errcal.json "
+                         "and r1_errmm.json and keeps its own records)")
     out = {}
     if "orig" in parts:
         out = main_orig(ctx, P)
@@ -464,6 +474,8 @@ def main(ctx):
         out = main_errcal(ctx, P)
     if "errmm" in parts:
         out = main_errmm(ctx, P)
+    if "floor" in parts:
+        out = main_floor(ctx, P)
     return out
 
 
@@ -1856,7 +1868,7 @@ def mock_scaled(C, D, kind, mech, rngs, pools, nstart, f, fit_f):
     return res
 
 
-def r1_data_refit(C, df, F, b, variant, coef, f, nulls=False):
+def r1_data_refit(C, df, F, b, variant, coef, f, nulls=False, floor=None):
     """README 2.7 companion data refit: the R1 data fit of one metal-poor bin and variant with the error
     scale f in the likelihood (run.onedim with f); 40 starts on default_rng([seed, 1000 + b, code, 50,
     round(100 f)]); K = 1..kmax by BIC and the K = 5 rule. No power model.
@@ -1864,7 +1876,10 @@ def r1_data_refit(C, df, F, b, variant, coef, f, nulls=False):
     R1-ERR's companion refits), the two null families are fitted with f on the same stream
     (r1_null_fits), and the result also carries what the R1-ERRCAL mocks need: the young-side edge and
     peaks, the fits per K, the null parameters, and (private) the mock fit starts per K (with K = 5 if
-    fitted) and the latent density."""
+    fitted) and the latent density.
+    floor (README 2.10, R1-FLOOR): the components' sigma lower bound in every K = 1-5 fit (m0.OneD.sigma_floor);
+    with floor set (and nulls False) the result also carries the edge, peaks, cap, the fits and NLL per K, the
+    K = 5 fit and the convergence flags. floor=0.1 is the default bound exactly."""
     P = C.P
     lo, hi = P["r1_bins"][b]
     feh = df["feh"].to_numpy()
@@ -1872,6 +1887,8 @@ def r1_data_refit(C, df, F, b, variant, coef, f, nulls=False):
     m = (F["s15"] if s15 else F["valid"]) & (feh >= lo) & (feh < hi)
     model = onedim(C, df["age"].to_numpy()[m], df["eage"].to_numpy()[m], s15, f=f, sel=R1_SEL_MODE[variant],
                    ptab=coef if variant == "S15E" else None)
+    if floor is not None:
+        model.sigma_floor = float(floor)
     w = model.cells.w
     rng = np.random.default_rng([P["seed"], 1000 + b, selaux.R1_CODES[variant], 50, int(round(100 * f))])
     fits = fit_mixtures(C, model, model.cells.A, w, P["kmax"], nstart=P["nstart_r1_data"], rng=rng)
@@ -1880,6 +1897,13 @@ def r1_data_refit(C, df, F, b, variant, coef, f, nulls=False):
     out = {"f": float(f), "variant": variant, "bin": [lo, hi], "n": int(m.sum()), "d": float(v["d"]),
            "k": int(v["k"]), "valley": bool(v["valley"]), "d_lt_d_cap": bool(v["d"] < P["d_cap"]),
            "valley_t": v["t"], "bic": {str(k): float(x) for k, x in bics.items()}}
+    if floor is not None and not nulls:
+        out.update({"floor": float(floor), "edge": v["edge"], "peaks": v["peaks"], "cap": bool(v["cap"]),
+                    "fits": {str(K): [float(x) for x in th] for K, (th, _) in fits.items()},
+                    "nll": {str(K): float(nll) for K, (_, nll) in fits.items()},
+                    "k5": None if k5 is None else [float(x) for x in k5],
+                    "mix_converged": {str(k): bool(x) for k, x in model.converged.items()},
+                    "k5_converged": v.get("k5_converged")})
     if nulls:
         starts = {K: th for K, (th, _) in fits.items()}
         if k5 is not None:
@@ -2471,12 +2495,13 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
 ERRMM_READ = ("r1_sel", "r1_selfit", "r1_err", "r1_errcal")
 
 
-def mixture_bounds(th, K, tol=1e-6):
+def mixture_bounds(th, K, tol=1e-6, floor=0.1):
     """README 2.9: components of a K-component mixture theta (means, log widths, logits; m0.fit_mixture) at
-    each bound: log sigma within tol of ln 0.1 or ln 10, mu within tol of -5 or 25 Gyr."""
+    each bound: log sigma within tol of ln floor (0.1 Gyr unless README 2.10 raises it) or ln 10, mu within tol
+    of -5 or 25 Gyr."""
     th = np.asarray(th, float)
     mu, ls = th[:K], th[K:2 * K]
-    return {"n_sig_lo": int(np.sum(np.abs(ls - np.log(0.1)) <= tol)),
+    return {"n_sig_lo": int(np.sum(np.abs(ls - np.log(floor)) <= tol)),
             "n_sig_hi": int(np.sum(np.abs(ls - np.log(10.0)) <= tol)),
             "n_mu_lo": int(np.sum(np.abs(mu + 5.0) <= tol)), "n_mu_hi": int(np.sum(np.abs(mu - 25.0) <= tol))}
 
@@ -2547,6 +2572,266 @@ def errmm_boot_fit(C, D, Ap, Ep, variant, rngs_fit, nstart, f):
     return res
 
 
+# =============================================================================================
+# R1-FLOOR (README 2.10, T-067 step 1)
+# =============================================================================================
+FLOOR_READ = ("r1_selfit", "r1_err", "r1_errcal", "r1_errmm")
+FLOOR_DNLL_TOL = 1e-6
+
+
+def floor_fit_failed(x):
+    """README 2.10 failure rule: a RuntimeError (x is None), a non-finite d or K, or, when the refit has a
+    valley, a non-finite valley age or edge. A refit without a valley (d = 1, no age, no edge) is valid."""
+    if x is None:
+        return True
+    fin = lambda v: v is not None and isinstance(v, (int, float)) and np.isfinite(v)
+    if not fin(x.get("d")) or not fin(x.get("k")):
+        return True
+    if x.get("valley"):
+        return not (fin(x.get("valley_t")) and fin(x.get("edge")))
+    return False
+
+
+def floor_check_a(x, rec, tol_d=1e-9, tol_th=1e-6):
+    """README 2.10 check (a) for one (variant, bin): the refit at the default floor against R1-ERRCAL's data fit
+    at 2.81 (r1_errcal.json data_fits["2.81"][variant][bin]): d (absolute 1e-9), K, valley age and edge exactly,
+    the chosen K's parameters (absolute 1e-6) and the star count. Returns the mismatching fields."""
+    bad = []
+    if int(x["n"]) != int(rec["n"]):
+        bad.append("n")
+    if not abs(float(x["d"]) - float(rec["d"])) <= tol_d:
+        bad.append("d")
+    if int(x["k"]) != int(rec["k"]):
+        bad.append("k")
+    if x.get("valley_t") != rec.get("valley_t"):
+        bad.append("valley_t")
+    if x.get("edge") != rec.get("edge"):
+        bad.append("edge")
+    k = str(int(rec["k"]))
+    a, r = x.get("fits", {}).get(k), rec.get("fits", {}).get(k)
+    if a is None or r is None or len(a) != len(r) or not np.all(np.abs(np.asarray(a) - np.asarray(r)) <= tol_th):
+        bad.append("theta")
+    return bad
+
+
+def floor_components(th, K):
+    th = np.asarray(th, float)
+    mu, sig = th[:K], np.exp(th[K:2 * K])
+    z = np.concatenate([th[2 * K:], [0.0]])
+    w = np.exp(z - z.max())
+    w = w / w.sum()
+    return [{"mu": float(m), "sigma": float(s), "weight": float(x)} for m, s, x in zip(mu, sig, w)]
+
+
+def floor_boot_note(d_s, d_base, boot_bin, cap):
+    """README 2.10 reporting only: a crossing of the cap relative to the fit at 0.1 with |d_s - cap| <
+    (p84 - p16)/2 (R1-ERRMM bootstrap of that bin and variant at the 0.1 floor); if p84 = 1, that is stated."""
+    crosses = (d_s < cap) != (d_base < cap)
+    if not crosses or boot_bin is None:
+        return {"crosses_cap": bool(crosses), "within_boot_halfwidth": None, "note": None}
+    p16, _, p84 = boot_bin["d_pct_16_50_84"]
+    if p84 >= 1.0:
+        return {"crosses_cap": True, "within_boot_halfwidth": None,
+                "note": "bootstrap p84 = 1 (replicates without a valley): no range"}
+    half = (p84 - p16) / 2.0
+    return {"crosses_cap": True, "within_boot_halfwidth": bool(abs(d_s - cap) < half), "half_range": float(half),
+            "note": None}
+
+
+def floor_evaluate(P, base, refits, times, rcal, rfit, rmm):
+    """README 2.10 decision rule, labels and readings (pure: no fits, no files).
+    base: (variant, bin) -> refit at the default floor (check (a) passed); refits: (s, variant, bin) -> refit
+    dict or None (RuntimeError); times: same keys -> wall time (s)."""
+    floors = [float(s) for s in P["floor_sigma"]]
+    bins = [int(b) for b in P["floor_bins"]]
+    Ff = selaux.ffmt(P["floor_f"])
+    cap = float(P["d_cap"])
+    names = {b: bin_name(P, b) for b in range(len(P["r1_bins"]))}
+    variants = {}
+    for v in selaux.R1_VARIANTS:
+        rb = rfit["variants"][v]["bins"]
+        cal = {x["bin_name"]: x for x in rcal["variants"][v]["per_f"][Ff]["bins"]}
+        cal_v = rcal["variants"][v]["verdicts"][Ff]
+        boot = {x["bin_name"]: x for x in (rmm.get("bootstrap", {}).get(v, {}).get("bins") or [])}
+        per_floor, verdicts = {}, {}
+        for s in floors:
+            rows, mp = [], {}
+            failed = any(floor_fit_failed(refits.get((s, v, b))) for b in bins)
+            for b in bins:
+                x, x0 = refits.get((s, v, b)), base[(v, b)]
+                row = {"bin": list(P["r1_bins"][b]), "bin_name": names[b], "wall_s": times.get((s, v, b)),
+                       "fit_fail": floor_fit_failed(x)}
+                if x is not None:
+                    K = int(x["k"])
+                    th = x["fits"][str(K)]
+                    nll_s = float(x["nll"][str(K)])
+                    nll_0 = float(x0["nll"][str(K)])
+                    nll_b = float(x0["nll"][str(int(x0["k"]))])
+                    dnll = nll_s - nll_0
+                    row.update({
+                        "d": x["d"], "delta_d": float(x["d"] - x0["d"]), "valley": bool(x["valley"]),
+                        "valley_t": x["valley_t"], "edge": x.get("edge"), "peaks": x.get("peaks"), "k": K,
+                        "bic": x["bic"], "components": floor_components(th, K),
+                        "bounds": mixture_bounds(th, K, floor=s), "mix_converged": x["mix_converged"],
+                        "k5_converged": x.get("k5_converged"), "cap": bool(x["cap"]),
+                        "nll": nll_s, "nll_same_k_at_0p1": nll_0, "dnll_same_k": float(dnll),
+                        "local_optimum_flag": bool(dnll < -FLOOR_DNLL_TOL),
+                        "k_at_0p1": int(x0["k"]), "dnll_vs_0p1_fit": float(nll_s - nll_b),
+                        "k_changed": K != int(x0["k"]), "cap_changed": bool(x["cap"]) != bool(x0["cap"]),
+                        "almost_disjoint_at_0p1": bool(x0["valley"] and x0["d"] < cap),
+                        **floor_boot_note(float(x["d"]), float(x0["d"]), boot.get(names[b]), cap)})
+                    row["almost_disjoint"] = bool(x["valley"] and x["d"] < cap) if not row["fit_fail"] else None
+                rows.append(row)
+                if not failed:
+                    mp[b] = {"bin": list(P["r1_bins"][b]), "bin_name": names[b],
+                             "resolvable": bool(cal[names[b]]["resolvable"]),
+                             "almost_disjoint": bool(x["valley"] and x["d"] < cap),
+                             "edge": x.get("edge") if x["valley"] else None, "d": x["d"]}
+            key = selaux.ffmt(s)
+            if failed:
+                verdicts[s] = None
+                per_floor[key] = {"status": selaux.FLOOR_FIT_FAIL, "verdict": None,
+                                  "label": selaux.FLOOR_FIT_FAIL, "bins": rows}
+                continue
+            vb = _verdict_bins(P, rb, names, mp)
+            verdict, med = selaux.r1_verdict(vb, P["min_bins"], P["edge_range"])
+            verdicts[s] = verdict
+            lost = [r["bin_name"] for r in rows if r["almost_disjoint_at_0p1"] and not r["almost_disjoint"]]
+            per_floor[key] = {"status": "evaluated", "verdict": verdict, "median_edge": med,
+                              "label": selaux.floor_label(cal_v, verdict),
+                              "almost_disjoint_bins": [names[b] for b in bins if mp[b]["almost_disjoint"]],
+                              "bins_no_longer_almost_disjoint": lost,
+                              "bins_k_or_cap_changed": [r["bin_name"] for r in rows
+                                                        if r.get("k_changed") or r.get("cap_changed")],
+                              "n_resolvable": sum(1 for x in vb if x["resolvable"]), "bins": rows}
+        label = selaux.floor_variant_label(floors, {s: per_floor[selaux.ffmt(s)]["label"] for s in floors})
+        reading = selaux.floor_reading(cal_v, [(s, verdicts[s]) for s in floors])
+        variants[v] = {"errcal_verdict": cal_v, "per_floor": per_floor, "label": label, "reading": reading}
+    return variants
+
+
+def main_floor(ctx, P, recorded=None, refit=None):
+    """R1-FLOOR (README 2.10, T-067 step 1). Writes r1_floor.json; r1_selfit.json, r1_err.json, r1_errcal.json
+    and r1_errmm.json are read, never written. recorded (tests): name -> dict in place of results/<name>.json;
+    refit (tests): function (variant, bin, floor) -> refit dict, in place of the data fit."""
+    t_start = time.time()
+    if hasattr(ctx, "record_suffix"):
+        ctx.record_suffix = "_floor"             # provenance_floor.json, run_info_floor.json
+    floors = [float(s) for s in P["floor_sigma"]]
+    bins = [int(b) for b in P["floor_bins"]]
+    Ff = float(P["floor_f"])
+    if recorded is not None:
+        R = recorded
+        hashes = {n: None for n in FLOOR_READ}
+    else:
+        R = {n: json.loads((HERE / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FLOOR_READ}
+        hashes = {n: _sha256(HERE / "results" / f"{n}.json") for n in FLOOR_READ}
+    rfit, rerr, rcal, rmm = R["r1_selfit"], R["r1_err"], R["r1_errcal"], R["r1_errmm"]
+    if refit is None:
+        C = Ctx(P)
+        df = load(ctx, P)
+        Fl = flags(df, P)
+        A_all, E_all = df["age"].to_numpy(), df["eage"].to_numpy()
+        feh = df["feh"].to_numpy()
+        assert len(df) == P["n_rows"], f"row count {len(df)} != {P['n_rows']}"
+        with np.errstate(divide="ignore", invalid="ignore"):
+            rel_all = E_all / A_all
+        Fl = dict(Fl, s15=Fl["s15"] & (A_all > 0))   # as R1-ERR, R1-ERRCAL and R1-ERRMM
+        coefs = {}
+        for b in bins:
+            lo, hi = P["r1_bins"][b]
+            mask = Fl["valid"] & (feh >= lo) & (feh < hi)
+            coefs[b] = m0.pass_coefs(_pass_table(P, A_all[mask], rel_all[mask], None, 1))
+
+        def refit(v, b, s):
+            return r1_data_refit(C, df, Fl, b, v, coefs[b], Ff, floor=s)
+    out = {"status": None, "floors": floors, "bins": bins, "f": Ff, "d_cap": float(P["d_cap"]),
+           "inputs_sha256": hashes,
+           "threads": {**{k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")},
+                       "cpu_count": os.cpu_count(),
+                       "note": "environment variables of the run (null: the libraries chose their own thread "
+                               "counts); README 2.10 check (a) needs the settings recorded in r1_errcal.json"}}
+    # ---- check (a): inputs, thread settings, then the nine fits at the default floor
+    bad = []
+    if rcal.get("status") != "evaluated":
+        bad.append(f"r1_errcal.status={rcal.get('status')!r}")
+    if not floor_params_ok(P, rcal.get("params", {})):
+        bad.append("r1_errcal.params")
+    tcal = {k: (rcal.get("threads") or {}).get(k) for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")}
+    if tcal != {k: out["threads"][k] for k in tcal}:
+        bad.append("threads")
+    Fk = selaux.ffmt(Ff)
+    if Fk not in rcal.get("data_fits", {}):
+        bad.append(f"r1_errcal.data_fits.{Fk}")
+    base, check_rows = {}, []
+    if not bad:
+        for v in selaux.R1_VARIANTS:
+            for i, b in enumerate(rcal["bins"]):
+                if b not in bins:
+                    continue
+                rec = rcal["data_fits"][Fk][v][i]
+                t0 = time.time()
+                x = refit(v, b, 0.1)
+                wall = time.time() - t0
+                mism = floor_check_a(x, rec)
+                mism += [m.split(".")[-1] for m in errcal_data_check(x, rerr, P, b)]
+                base[(v, b)] = x
+                check_rows.append({"variant": v, "bin": list(P["r1_bins"][b]), "mismatches": sorted(set(mism)),
+                                   "wall_s": wall})
+                bad += [f"{v}_{b}.{m}" for m in sorted(set(mism))]
+                ctx.log(f"R1-FLOOR check (a) {v} bin {b}: K={x['k']} d={x['d']:.6f} ({wall:.0f} s)"
+                        f"{' MISMATCH ' + str(mism) if mism else ''}")
+        if not bad:
+            names = {b: bin_name(P, b) for b in range(len(P["r1_bins"]))}
+            for v in selaux.R1_VARIANTS:
+                rb = rfit["variants"][v]["bins"]
+                cal = {x["bin_name"]: x for x in rcal["variants"][v]["per_f"][Fk]["bins"]}
+                mp = {b: {"bin": list(P["r1_bins"][b]), "bin_name": names[b],
+                          "resolvable": bool(cal[names[b]]["resolvable"]),
+                          "almost_disjoint": bool(base[(v, b)]["valley"] and base[(v, b)]["d"] < float(P["d_cap"])),
+                          "edge": base[(v, b)].get("edge"), "d": base[(v, b)]["d"]} for b in bins}
+                ver = selaux.r1_verdict(_verdict_bins(P, rb, names, mp), P["min_bins"], P["edge_range"])[0]
+                if ver != rcal["variants"][v]["verdicts"][Fk]:
+                    bad.append(f"{v}.verdict")
+    out["checks"] = {"input_and_fit_mismatches": bad, "check_a_fits": check_rows}
+    if bad:
+        out["status"] = "not evaluable (reproduction): inputs or fits at the default floor differ from the recorded results"
+        out["label"] = selaux.ERRCAL_REPRODUCTION
+        out["labels"] = {v: selaux.ERRCAL_REPRODUCTION for v in selaux.R1_VARIANTS}
+        out["readings"] = {v: None for v in selaux.R1_VARIANTS}
+        out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+        ctx.save("r1_floor", out)
+        return {"R1-FLOOR": out["label"], "status": out["status"]}
+    # ---- the refits at the raised floors
+    refits, times = {}, {}
+    for s in floors:
+        for v in selaux.R1_VARIANTS:
+            for b in bins:
+                t0 = time.time()
+                try:
+                    x = refit(v, b, s)
+                except RuntimeError as e:
+                    ctx.log(f"R1-FLOOR floor {s} {v} bin {b}: fit failure ({e})")
+                    x = None
+                times[(s, v, b)] = time.time() - t0
+                refits[(s, v, b)] = x
+                if x is not None:
+                    ctx.log(f"R1-FLOOR floor {s} {v} bin {b}: K={x['k']} d={x['d']:.4f} valley={x['valley']} "
+                            f"edge={x.get('edge')} ({times[(s, v, b)]:.0f} s)")
+    variants = floor_evaluate(P, base, refits, times, rcal, rfit, rmm)
+    out["base_fits"] = {v: [{k: base[(v, b)][k] for k in ("d", "k", "valley", "valley_t", "edge", "cap", "nll")}
+                            for b in bins] for v in selaux.R1_VARIANTS}
+    out["variants"] = variants
+    out["labels"] = {v: variants[v]["label"] for v in selaux.R1_VARIANTS}
+    out["readings"] = {v: variants[v]["reading"] for v in selaux.R1_VARIANTS}
+    out["label"] = out["labels"]["S15E"]
+    out["status"] = "evaluated"
+    out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+    ctx.save("r1_floor", out)
+    ctx.log(f"R1-FLOOR: " + "; ".join(f"{v}: {out['labels'][v]} -> {out['readings'][v]}" for v in selaux.R1_VARIANTS))
+    return {"R1-FLOOR": out["label"], "labels": out["labels"], "readings": out["readings"], "status": out["status"]}
+
+
 def _sha256(path):
     import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -2562,11 +2847,23 @@ def errmm_boot_left_s(b_left, a_times, b_times):
     return sum(n * (float(np.mean(a_times[v])) if a_times.get(v) else mean_all) for v, n in b_left.items() if n)
 
 
-def errmm_params_ok(P, rec_params):
-    """README 2.9 check (a): r1_errcal.json's params equal the current PARAMS except parts and errmm_* keys."""
-    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith("errmm_")}
+def params_ok_except(P, rec_params, prefixes):
+    """The recorded params equal the current PARAMS except parts and the keys starting with one of prefixes
+    (keys added by later parts, which the recorded run could not have)."""
+    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(tuple(prefixes))}
     return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
         json.dumps(keep(rec_params), sort_keys=True)
+
+
+def errmm_params_ok(P, rec_params):
+    """README 2.9 check (a): r1_errcal.json's params equal the current PARAMS except parts and errmm_* keys
+    (and floor_* keys, added by README 2.10 after R1-ERRCAL ran)."""
+    return params_ok_except(P, rec_params, ("errmm_", "floor_"))
+
+
+def floor_params_ok(P, rec_params):
+    """README 2.10 check (a): r1_errcal.json's params equal the current PARAMS except parts, errmm_* and floor_*."""
+    return params_ok_except(P, rec_params, ("errmm_", "floor_"))
 
 
 def errmm_starts(x, kmax):
