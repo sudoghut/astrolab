@@ -30,6 +30,12 @@ NOMOVE = "no movement"
 MIXED = "mixed"
 P_IN_SCATTER = "none (P within the data's scatter)"
 
+# The R6-SHUF-KA2 referee's kNN values on the plain surrogate's training rows (seeds 25 and 26; k = 20, 100),
+# computed outside the run (README 2.11 "Seen before"); reported next to ours, not used by any rule.
+REFEREE_PLAIN = {"source": "R6-SHUF-KA2 referee (2026-11-24), outside the run",
+                 "25": {"D6": [1.36, 1.32], "DS": [0.77, 0.72], "D5": [0.18, 0.36]},
+                 "26": {"D6": [1.38, 1.31], "DS": [0.84, 0.78], "D5": [0.40, 0.32]}}
+
 
 # ------------------------------------------------------------------ inputs ----
 def load(path, sha256):
@@ -186,18 +192,19 @@ def reading(lab, outcomes):
 
 # ------------------------------------------------------------------- run ----
 def run(sur, data, n, seeds, ks, offsets, des_range, cmb_min, accept_tol, flowshift, log=print):
-    """All of README 2.11 given the checked inputs: rule 1, the kNN values, the outcomes and the label."""
+    """All of README 2.11 given the inputs. Rule 1 in the README's order: the surrogate's hash (sur), E's sampler with
+    infinite cuts against sur_train_rows, the data kNN record (data); then, draw by draw, the acceptance fraction
+    (checked before that draw's kNN call) and the kNN values' finiteness. Then the outcomes and the label."""
     def fail(reason, **extra):
-        out = {"label": NE, "reason": reason, **extra}
+        out = {"label": NE, "reason": reason, "referee_plain": REFEREE_PLAIN, **extra}
         out["summary"] = {"label": NE, "reason": reason}
         return out
 
+    if K_PRIMARY not in list(ks):
+        return fail(f"k = {K_PRIMARY} not among r6_ka3_knn_k")
     if not sur["ok"]:
         return fail(sur["reason"])
-    if not data["ok"]:
-        return fail(data["reason"])
     inf = (-math.inf, math.inf)
-    # rule 1: E's sampler with infinite cuts at the first seed is bit-identical to sur_train_rows
     ka2 = {"mixtures": sur["mixtures"], "scale": sur["scale"], "offsets": list(offsets)}
     k0 = seeds[0]
     for v in ("6", "S", "5"):
@@ -205,6 +212,8 @@ def run(sur, data, n, seeds, ks, offsets, des_range, cmb_min, accept_tol, flowsh
         ref = flowshift.sur_train_rows(ka2, n, v, k0)
         if mine.shape != ref.shape or not np.array_equal(mine, ref):
             return fail(f"E's sampler with infinite cuts at seed {k0} differs from sur_train_rows ({v})")
+    if not data["ok"]:
+        return fail(data["reason"])
     des_cut = mnu_bounds_z(sur, des_range[0], des_range[1])
     cmb_cut = mnu_bounds_z(sur, cmb_min, None)
     expect = {"des": expected_acceptance(sur["mixtures"]["des_3x2pt"], *des_cut),
@@ -213,30 +222,27 @@ def run(sur, data, n, seeds, ks, offsets, des_range, cmb_min, accept_tol, flowsh
     expect_of = {"E": expect, "E_D": {"des": expect["des"], "cmb": 1.0}}
     values = {s: {name: {str(kk): [] for kk in ks} for name, _, _ in VARIANTS} for s in surrogates}
     acceptance = {s: [] for s in ("E", "E_D")}
+    record = {"expected_acceptance": expect_of, "acceptance": acceptance, "values": values,
+              "data_values_k100": data["values"]}
     t0 = time.time()
     for s, (cd, cc) in surrogates.items():
         for k in seeds:
             for name, v, _ in VARIANTS:
                 rows, acc = edge_rows(sur, n, k, offsets, v, cd, cc, flowshift)
                 if s != "P" and v == "6":
-                    acceptance[s].append({"seed": k, **{side: acc[side]["fraction"] for side in ("des", "cmb")}})
+                    a = {"seed": k, **{side: acc[side]["fraction"] for side in ("des", "cmb")}}
+                    acceptance[s].append(a)
+                    for side in ("des", "cmb"):
+                        if abs(a[side] - expect_of[s][side]) > accept_tol:
+                            return fail(f"{s} {side} acceptance {a[side]:.5f} at seed {k} differs from "
+                                        f"{expect_of[s][side]:.5f} by more than {accept_tol}", **record)
                 vals = flowshift.knn_nsigma_multi(rows, list(ks))
+                if not all(_finite(float(x)) for x in vals):
+                    return fail(f"non-finite kNN value ({s}, {name}, seed {k})", **record)
                 for kk, x in zip(ks, vals):
                     values[s][name][str(kk)].append(float(x))
             log(f"R6-SHUF-KA3-KNN: {s} seed {k} done ({time.time() - t0:.0f} s)")
-    record = {"expected_acceptance": expect, "acceptance": acceptance, "values": values,
-              "data_values_k100": data["values"], "seconds": round(time.time() - t0, 1)}
-    for s in ("E", "E_D"):
-        for a in acceptance[s]:
-            for side in ("des", "cmb"):
-                if abs(a[side] - expect_of[s][side]) > accept_tol:
-                    return fail(f"{s} {side} acceptance {a[side]:.5f} at seed {a['seed']} differs from "
-                                f"{expect_of[s][side]:.5f} by more than {accept_tol}", **record)
-    for s in values:
-        for name in values[s]:
-            for kk in values[s][name]:
-                if not all(_finite(x) for x in values[s][name][kk]):
-                    return fail(f"non-finite kNN value ({s}, {name}, k = {kk})", **record)
+    record["seconds"] = round(time.time() - t0, 1)
     kp = str(K_PRIMARY)
     outcomes = {name: outcome(values["P"][name][kp], values["E"][name][kp], data["values"][name])
                 for name, _, _ in VARIANTS}
@@ -247,7 +253,7 @@ def run(sur, data, n, seeds, ks, offsets, des_range, cmb_min, accept_tol, flowsh
     means["data"] = {name: float(np.mean(data["values"][name])) for name, _, _ in VARIANTS}
     phi = {s: phi_knn(means[s]["D6"], means[s]["DS"], means[s]["D5"]) for s in means}
     out = {"label": lab, "reason": None, **record, "outcomes": outcomes, "outcomes_E_D": outcomes_ed,
-           "means_k100": means, "phi_knn": phi, "reading": reading(lab, outcomes),
+           "means_k100": means, "phi_knn": phi, "reading": reading(lab, outcomes), "referee_plain": REFEREE_PLAIN,
            "note": "descriptive; the kNN estimator is not calibrated (README 2.8); relative to the recorded data mean"}
     out["summary"] = {"label": lab, "per_variant": {v: outcomes[v]["outcome"] for v in outcomes},
                       "M": {v: outcomes[v]["M"] for v in outcomes},

@@ -198,3 +198,57 @@ def test_timed_full_size_knn_call(capsys):
     with capsys.disabled():
         print(f"\n[R6-SHUF-KA3-KNN] one 100,000-row knn_nsigma_multi call: {dt:.1f} s")
     assert all(math.isfinite(v) for v in vals) and dt < 600
+
+
+# ---- failure paths through run() (README 2.11 rule 1) and the guard through main() ----
+import types
+
+DATA_OK = {"ok": True, "values": {"D6": [1.53] * 4 + [1.54], "DS": [0.87] * 4 + [0.88], "D5": [0.50] * 4 + [0.51]}}
+
+
+def _fake_fs(**over):
+    ns = types.SimpleNamespace(sur_sample=fs.sur_sample, sur_train_rows=fs.sur_train_rows,
+                               knn_nsigma_multi=fs.knn_nsigma_multi)
+    for k, v in over.items():
+        setattr(ns, k, v)
+    return ns
+
+
+def _run(sur=SUR, data=DATA_OK, ks=(20, 100), flow=fs, tol=0.03):
+    return ka3.run(sur, data, 2000, [25], list(ks), OFFSETS, [0.06, 0.6], 0.06, tol, flow, log=lambda *a: None)
+
+
+def test_run_failure_paths():
+    bad_hash = ka3.load(HERE / "surrogate_t063.json", "0" * 64)
+    out = _run(sur=bad_hash)
+    assert out["label"] == ka3.NE and "hash" in out["reason"]
+    assert _run(ks=(20,))["reason"] == "k = 100 not among r6_ka3_knn_k"
+    shifted = _fake_fs(sur_train_rows=lambda ka2, n, v, k: fs.sur_train_rows(ka2, n, v, k) + 1e-12)
+    out = _run(flow=shifted)
+    assert out["label"] == ka3.NE and "infinite cuts" in out["reason"]
+    nan_knn = _fake_fs(knn_nsigma_multi=lambda x, ks: [float("nan")] * len(ks))
+    out = _run(flow=nan_knn)
+    assert out["label"] == ka3.NE and "non-finite" in out["reason"]
+    # rule order: the identity is checked before the data record
+    assert "infinite cuts" in _run(data={"ok": False, "reason": "data"}, flow=shifted)["reason"]
+    # the stored expectations include E_D's CMB side (1) and the referee's values are carried
+    ok = _run()
+    assert ok["expected_acceptance"]["E_D"]["cmb"] == 1.0 and ok["referee_plain"]["25"]["D6"] == [1.36, 1.32]
+
+
+@pytest.mark.parametrize("flags", [{"r6_ka3_knn": True, "r6_ka2": True}, {"r6_ka3_knn": True, "r6_retrain": True},
+                                   {"r6_ka2": True, "r6_ka": True}, {"r6_ka": True, "r6_shuf_retrain": True}])
+def test_guard_raises_in_main_before_any_work(monkeypatch, flags):
+    sys.path.insert(0, str(HERE))
+    try:
+        run = _import("run")
+    finally:
+        sys.path.remove(str(HERE))
+    for k, v in flags.items():
+        monkeypatch.setitem(run.PARAMS, k, v)
+
+    def boom(*a, **k):
+        raise AssertionError("work started before the guard")
+    monkeypatch.setattr(run, "_fetch", boom)
+    with pytest.raises(ValueError):
+        run.main(types.SimpleNamespace())
