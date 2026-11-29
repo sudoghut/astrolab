@@ -144,13 +144,16 @@ def test_ppc_distances_and_classes():
 # reduction rule
 
 def test_reduction_decision():
-    # 4 grid sets + closure + 2 completeness sets at 100 each, 50 s per mock, 1 h already spent
-    full = T.reduction_decision(3600, 50, 4, 100, 50, 2, 15)
-    assert full["reduced"] is False and full["comp_q"] == "all" and full["projected_h"] == pytest.approx(1 + 700 * 50 / 3600)
-    one = T.reduction_decision(3600, 80, 4, 100, 50, 2, 15)          # 1 h + 700 x 80 s > 15 h; 1 h + 600 x 80 s < 15 h
+    # 4 grid sets x 100 + closure 100 + 2 completeness sets x 100 = 700 Part B mocks, 10 already done
+    # (their time is in spent_s), 50 s per mock, 1 h spent
+    full = T.reduction_decision(3600, 50, 4, 100, 100, 100, 50, 2, 15, done_b=10)
+    assert full["reduced"] is False and full["comp_q"] == "all"
+    assert full["projected_h"] == pytest.approx(1 + 690 * 50 / 3600)
+    one = T.reduction_decision(3600, 80, 4, 100, 100, 100, 50, 2, 15, done_b=10)   # 690 x 80 s > 14 h; 590 x 80 s < 14 h
     assert one["comp_q"] == "q = 1.0 only" and one["n_b"] == 100 and not one["reduced"]
-    red = T.reduction_decision(3600, 100, 4, 100, 50, 2, 15)
-    assert red["reduced"] and red["n_b"] == 50 and red["comp_q"] == "q = 1.0 only"
+    red = T.reduction_decision(3600, 100, 4, 100, 100, 100, 50, 2, 15, done_b=10)
+    assert red["reduced"] and red["n_b"] == red["n_close_b"] == red["n_comp"] == 50 and red["comp_q"] == "q = 1.0 only"
+    assert red["projected_h"] == pytest.approx(1 + (50 * 4 + 50 + 50 - 10) * 100 / 3600)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -164,14 +167,21 @@ TINY = {"parts": ["t2cal"], "t2cal_sigma_grid": [2.7, 3.0, 3.3], "t2cal_n_sigma"
 FORMAL_FILES = ("summary", "load", "t1", "t2", "t3", "t4", "t5", "t6", "r22_chk")
 
 
+T2_OVERRIDE = {}
+
+
 def _setup_t2cal(tmp_path, monkeypatch, **kw):
     run, ctx = trun._setup(tmp_path, monkeypatch)
     for k, v in (TINY | kw).items():
         monkeypatch.setitem(run.PARAMS, k, v)
     rec = tmp_path / "t2.json"
-    rec.write_text(json.dumps({"mocks": {"extinction": {"a": 0.3, "b_d": 5.0}},
-                               "t2a": {"fits": {"ii": {"sigma": 2.5}}, "mock_bias": {"ii": {"median_sigma": 2.4}}},
-                               "t2b": {"data": {"flat": {"theta": [3.0, 0.5]}}}}), encoding="utf-8")
+    params = {k: v for k, v in run.PARAMS.items()
+              if k not in run._RUN_ONLY and not k.startswith(("t2cal_", "chk_"))}
+    t2 = {"mocks": {"extinction": {"a": 0.3, "b_d": 5.0}},
+          "t2a": {"fits": {"ii": {"sigma": T2_OVERRIDE.get("sigma", 2.5)}},
+                  "mock_bias": {"ii": {"median_sigma": 2.4}}},
+          "t2b": {"data": {"flat": {"theta": [3.0, T2_OVERRIDE.get("q", 0.5)]}}}, "params": params}
+    rec.write_text(json.dumps(t2), encoding="utf-8")
     monkeypatch.setattr(run, "t2_record_path", lambda: rec)
     before = {}
     for name in FORMAL_FILES:
@@ -269,3 +279,150 @@ def test_parts_guard(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="README 4.15"):
         run.main(formal)
     assert not (tmp_path / "results").exists()
+
+
+def test_t2cal_records_params_must_match(tmp_path, monkeypatch):
+    run, ctx, before = _setup_t2cal(tmp_path, monkeypatch)
+    rec = run.t2_record_path()
+    t2 = json.loads(rec.read_text(encoding="utf-8"))
+    t2["params"]["R0_kpc"] = 8.0
+    rec.write_text(json.dumps(t2), encoding="utf-8")
+    out = run.main(ctx)
+    assert out["status"] == "not evaluable" and "PARAMS differ" in out["reason"]
+    _unchanged(ctx, before)
+
+
+# ---------------------------------------------------------------------------------------------
+# run-level paths with deterministic fake fits: recovered sigma = 0.8 x true, recovered q = 0.8 x true,
+# flattened sigma = 0.8 x the mocks' sigma; every fit takes 1 s; OFF shifts a named set.
+
+OFF = {}
+
+
+def _fake(run, monkeypatch):
+    OFF.clear()
+
+    def gen_sim(P, mi, name, i, n_target, sigma, q, bmin=0.0, completeness=False):
+        return lambda: {"name": name, "i": i, "sigma": sigma, "q": q, "comp": completeness}
+
+    def fit_a(P, k, gen):
+        def f():
+            g = gen()
+            v = 0.8 * g["sigma"] + 1e-4 * (g["i"] - 0.5) + OFF.get(g["name"].split("_")[1], 0.0)
+            return {"i": v, "ii": v, "colour": [1.0] * 8, "secs": 1.0}
+        return f
+
+    def fit_b(P, k, gen, rng):
+        def f():
+            g = gen()
+            key = g["name"].split("_")[1]
+            q = 0.8 * g["q"] + 1e-4 * (g["i"] - 0.5) + OFF.get(key, 0.0)
+            return {"q": q, "sigma_flat": 0.8 * g["sigma"] * OFF.get(key + "_sf", 1.0), "sigma_sph": 1.0,
+                    "secs": 1.0}
+        return f
+
+    def ppc_mocks(P, mi, tag_, n, n_target, sigma, q, bmin):
+        rng = np.random.default_rng(0)
+        return [T.ppc_columns(np.zeros(50), rng.uniform(-30, 30, 50), rng.normal(0.1, 0.02, 50),
+                              rng.normal(13, 1, 50), rng.normal(2, 0.3, 50)) for _ in range(n)]
+    monkeypatch.setattr(run, "gen_sim", gen_sim)
+    monkeypatch.setattr(run, "t2cal_fit_a", fit_a)
+    monkeypatch.setattr(run, "t2cal_fit_b", fit_b)
+    monkeypatch.setattr(run, "_ppc_mocks", ppc_mocks)
+
+
+def _run_fake(tmp_path, monkeypatch, sigma=2.5, q=0.5, **kw):
+    T2_OVERRIDE.clear()
+    T2_OVERRIDE.update({"sigma": sigma, "q": q})
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    run, ctx, before = _setup_t2cal(tmp_path, monkeypatch, **kw)
+    T2_OVERRIDE.clear()
+    _fake(run, monkeypatch)
+    return run, ctx, before
+
+
+def _res(ctx):
+    return json.loads((ctx.results / "t2cal.json").read_text(encoding="utf-8"))
+
+
+PPC_OFF = {"t2cal_ks_good": 1.0, "t2cal_ks_bad": 1.0}
+
+
+def test_fake_full_path_and_projection_accounting(tmp_path, monkeypatch):
+    run, ctx, before = _run_fake(tmp_path, monkeypatch, **PPC_OFF)
+    run.main(ctx)
+    res = _res(ctx)
+    assert res["part_a"]["belt_pct"]["point"] == pytest.approx(2.5 / 0.8, abs=1e-3)
+    lab = res["labels"]
+    assert lab["sigma_true"] == "different from 2.7 kpc"
+    assert lab["q_true"] == "flattened (calibrated; formal completeness model rejected as the cause)"
+    assert lab["f5"] == "most within 5 kpc (calibrated; statistical interval only)"     # f5_sph(3.125) = 0.525
+    # projection at the call site: A 3 x 2 + closure 2 = 8 s, first B mocks min(10, 2) = 2 s -> spent 10 s;
+    # remaining B = 3 x 2 + 2 + 2 x 2 - 2 = 10 mocks x 1 s -> 20 s in all
+    dec = res["part_b"]["reduction"]
+    assert dec["done_b_at_decision"] == 2
+    assert dec["projected_h"] == pytest.approx(20 / 3600)
+    _unchanged(ctx, before)
+
+
+def test_fake_reduction_forced(tmp_path, monkeypatch):
+    run, ctx, before = _run_fake(tmp_path, monkeypatch, t2cal_reduce_h=1e-9, t2cal_n_reduced=2, **PPC_OFF)
+    run.main(ctx)
+    res = _res(ctx)
+    assert res["part_b"]["reduction"]["reduced"] and res["part_b"]["band_for_labels"] == "normal"
+    assert res["labels"]["q_true"].endswith("(2 mocks per set)")
+    assert set(res["completeness_arm"]["sets"]) == {"1"}
+
+
+def test_fake_check_b_failure(tmp_path, monkeypatch):
+    run, ctx, _ = _run_fake(tmp_path, monkeypatch, t2cal_rep_tol_kpc=0.001)
+    run.main(ctx)
+    res = _res(ctx)
+    assert res["status"] == "not evaluable (replication)"
+    assert all(v == "not evaluable (replication)" for v in res["labels"].values())
+
+
+def test_fake_closure_failures_and_check_c(tmp_path, monkeypatch):
+    run, ctx, _ = _run_fake(tmp_path / "a", monkeypatch, t2cal_close_tol=[0.005, 0.005], t2cal_sigq_tol=0.03,
+                            **PPC_OFF)
+    OFF.update({"sclose": 0.05, "qclose": 0.05})
+    run.main(ctx)
+    lab = _res(ctx)["labels"]
+    assert lab["sigma_true"] == lab["f5"] == "undetermined (interpolation)"
+    assert lab["q_true"] == "undetermined (interpolation)"
+    run2, ctx2, _ = _run_fake(tmp_path / "c", monkeypatch, t2cal_sigq_tol=0.03, **PPC_OFF)
+    OFF.update({"qclose_sf": 1.1})
+    run2.main(ctx2)
+    assert _res(ctx2)["labels"]["q_true"] == "undetermined (σ_q mismatch)"
+
+
+def test_fake_no_point_fallbacks(tmp_path, monkeypatch):
+    run, ctx, _ = _run_fake(tmp_path, monkeypatch, sigma=5.0, q=0.95, **PPC_OFF)
+    run.main(ctx)
+    res = _res(ctx)
+    assert res["part_a"]["belt_pct"]["point"] is None and "closure" not in res["part_a"]
+    assert res["labels"]["sigma_true"] == "different from 2.7 kpc"          # the open interval still decides
+    assert res["part_b"]["kappa"] == pytest.approx(2.7 / 2.4)
+    assert res["labels"]["q_true"] == "undetermined (no q point value) (conditional: mock realism not checked)"
+    assert res["part_b"]["check_c_no_point"]["grid_end"] == 1.0              # the grid end nearest q-hat
+    assert res["ppc"]["flattened"] is None
+
+
+def test_boundaries():
+    # sigma band edges are inclusive for "consistent"
+    assert T.sigma_label(None, True, E(2.4), E(3.0)) == "consistent with 2.7 kpc"
+    assert T.sigma_label(None, True, E(3.0), E(3.2)) == "undetermined"
+    # f5 = 0.5 exactly is neither above nor below
+    assert T.f5_label("x", True, E(0.5), E(0.6)) == "undetermined"
+    assert T.f5_label("x", True, E(0.4), E(0.5)) == "undetermined"
+    # q = 0.8 exactly is not below 0.8
+    ok = dict(checks=None, has_point=True, check_c_ok=True, closure_ok=True, lower=E(0.5), upper=E(0.8),
+              completeness_ok=True)
+    assert T.q_label(**ok) == "undetermined"
+    # D exactly at the thresholds
+    d = {"plx": 0.05, "g": 0.05, "bp_rp": 0.05, "abs_b": 0.0}
+    assert T.ppc_classify(d, T.PPC_JUDGED_SPH, 0.05, 0.10) == "realism established"
+    assert T.ppc_classify(d | {"plx": 0.10}, T.PPC_JUDGED_SPH, 0.05, 0.10) == "marginal"
+    # an estimate exactly at a grid end is closed
+    b = T.belt([2.7, 3.0], [_summ(2.2), _summ(2.5)], 2.25, "pct")         # the first high-curve value is 2.25
+    assert b["lower"] == {"value": 2.7, "open": None}
