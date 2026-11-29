@@ -21,6 +21,7 @@ from scipy import linalg, optimize
 from astrolab import infer
 
 import n5584
+import csn
 import nu
 import onehost
 import rob
@@ -92,6 +93,18 @@ PARAMS = {
     "nu_profile_m": [0.5, 0.75, 1, 1.5, 2], "nu_profile_seed": 770_000, "nu_vbase_seed": 820_000,
     "nu_group_sens_seed": 830_000,
     "nu_rerun_reason": "",      # a formal rerun after a formal outcome needs a reason, also present in log.md
+    # R2-RE-SN (README section 2, addendum 2026-11-29, T-066): a common SN-side scatter for the calibrator and
+    # Hubble-flow SNe; reported, non-decisive. Runs only standalone: csn_check and csn_only are the run-control
+    # switches (both true only for the formal run, back to false afterwards); every other csn_* value is fixed
+    # (csn.PREREGISTERED); a full study run copies R2_RE_SN from r2_re_sn.json
+    "csn_check": False, "csn_only": False,
+    "csn_tau_ref": 0.0766988, "csn_tau_hf_ref": 0.0142024,
+    "csn_d_crit": 4.0, "csn_fp_switch": 0.10, "csn_mock_excl_max": 0.05, "csn_grid_max": 0.30,
+    "csn_grid_step": 0.01, "csn_m0b_tol": 0.005, "csn_m0b_margin": 0.005,
+    "csn_n_mocks": 200, "csn_null_taus": [0.03, 0.05], "csn_null_max_frac": 0.25, "csn_power_min_frac": 0.5,
+    "csn_b_calib_max_frac": 0.25,
+    "csn_mock_seeds": {"eps": 1_300_000, "cal": 1_310_000, "hf": 1_320_000, "host": 1_330_000, "full": 1_340_000},
+    "csn_rerun_reason": "",     # a formal rerun after a formal outcome needs a reason, also present in log.md
 }
 
 DR = "PantheonPlusSH0ES/DataRelease/main/SH0ES_Data/"
@@ -1058,6 +1071,74 @@ def run_nu_only(ctx, P, L, y, C, nz, cls, pre):
     return new
 
 
+# ---------------------------------------------------------------- R2-RE-SN (addendum 2026-11-29, T-066)
+def formal_csn_done(path=None):
+    """The formal results/r2_re_sn.json exists."""
+    return shape.formal_outcome(shape.STUDY_DIR / "results" / "r2_re_sn.json" if path is None else path)
+
+
+def recorded_nu_stage1():
+    """R2-RE-NU's committed Stage-1 record (grid_m2l, tau_hat): R2-RE-SN's reproduction check R2."""
+    path = shape.STUDY_DIR / "results" / "r2_re_nu_check.json"
+    if not path.exists():
+        raise RuntimeError("R2-RE-SN needs R2-RE-NU's results/r2_re_nu_check.json")
+    return json.loads(path.read_text(encoding="utf-8"))["stage1"]["main"]
+
+
+def csn_preflight(ctx, P):
+    """The guard of a csn_only run, before any data is loaded (README section 2, R2-RE-SN, "Switch and code")."""
+    if not P["csn_check"]:
+        raise ValueError("csn_only needs csn_check = true")
+    exploring = getattr(ctx, "max_save_bytes", None) is not None
+    if exploring and not formal_csn_done():
+        raise RuntimeError("an exploration may run R2-RE-SN only after the formal results/r2_re_sn.json is "
+                           "committed (README section 8)")
+    if not exploring:
+        bad = csn.preregistered_problems(P)
+        if bad:
+            raise RuntimeError("R2-RE-SN formal run refused: PARAMS differ from the fixed values (" + ", ".join(bad)
+                               + ")")
+        thr = nu.one_thread_problems()
+        if thr:
+            raise RuntimeError("R2-RE-SN formal run refused: a formal run uses one thread (" + ", ".join(thr) + ")")
+        why = P["csn_rerun_reason"]
+        has_reason = bool(isinstance(why, str) and why.strip() and why in study_log_text())
+        if formal_csn_done(ctx.results / "r2_re_sn.json") and not has_reason:
+            raise RuntimeError("results/r2_re_sn.json already holds a formal R2-RE-SN outcome: a rerun needs PARAMS "
+                               "csn_rerun_reason, a non-empty text also present in log.md")
+        sum_path = ctx.results / "summary.json"
+        if not sum_path.exists():
+            raise RuntimeError("R2-RE-SN updates summary.json's R2_RE_SN key: run the full study first")
+        onehost.summary_with_key(sum_path.read_text(encoding="utf-8"), "R2_RE_SN", None)
+    return recorded_reml_grid(), recorded_nu_stage1()
+
+
+def run_csn_only(ctx, P, L, y, C, nz, cls, col_host, pre):
+    """The standalone R2-RE-SN block after host identification: r2_re_sn.json and summary.json's R2_RE_SN key."""
+    rec_r2re, rec_nu = pre
+    rows_a, _ = anchor_rows(nz, cls, y)
+    table6_mb = {}
+    for h, s_, mb, *_ in TABLE6:
+        table6_mb.setdefault(h, []).append(mb)
+    fns = {"reml_tau": reml_tau, "fit": fit}
+    out = csn.run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, ctx.log, rec_r2re, rec_nu,
+                  {"NH": NH, "C_MB": C_MB, "C_H0": C_H0})
+    sum_path = ctx.results / "summary.json"
+    new = (onehost.summary_with_key(sum_path.read_text(encoding="utf-8"), "R2_RE_SN", csn.summary(out))
+           if sum_path.exists() else {"R2_RE_SN": csn.summary(out)})
+    ctx.save("r2_re_sn", out)          # only after the summary check passed: no half-written result
+    ctx.save("summary", new)
+    return new
+
+
+def csn_summary_from_file(results):
+    """summary.json's R2_RE_SN in a full study run (R2-RE-SN runs only standalone): from r2_re_sn.json if present."""
+    path = Path(results) / "r2_re_sn.json"
+    if path.exists():
+        return csn.summary(json.loads(path.read_text(encoding="utf-8")))
+    return {"status": "not run (standalone only, README R2-RE-SN)"}
+
+
 def nu_summary_from_file(results):
     """summary.json's R2_RE_NU in a full study run (R2-RE-NU runs only standalone): from r2_re_nu.json if present."""
     path = Path(results) / "r2_re_nu.json"
@@ -1155,6 +1236,17 @@ def main(ctx):
         raise ValueError("nu_only cannot be combined with d_only, g_only, gt_only or gtp_only")
     if P["nu_check"] and not nu_only:
         raise ValueError("R2-RE-NU runs only standalone: nu_check = true needs nu_only = true (README section 8)")
+    csn_only = bool(P["csn_only"])
+    if csn_only and (d_only or g_only or gt_only or gtp_only or nu_only):
+        raise ValueError("csn_only cannot be combined with d_only, g_only, gt_only, gtp_only or nu_only")
+    if P["csn_check"] and not csn_only:
+        raise ValueError("R2-RE-SN runs only standalone: csn_check = true needs csn_only = true (README section 8)")
+    csn_pre = None
+    if csn_only:
+        # standalone R2-RE-SN (README section 2, addendum 2026-11-29, T-066): r2_re_sn.json and summary.json's
+        # R2_RE_SN key (records provenance_csn / run_info_csn)
+        ctx.record_suffix = "_csn"
+        csn_pre = csn_preflight(ctx, P)
     nu_pre = None
     if nu_only:
         # standalone R2-RE-NU (README section 2, addendum 2026-11-24, T-062): check stage -> r2_re_nu_check.json
@@ -1241,7 +1333,7 @@ def main(ctx):
             onehost.summary_with_key(sum_path.read_text(encoding="utf-8"), "R2_RE_D", None)
         elif getattr(ctx, "max_save_bytes", None) is None:      # an exploration starts from an empty folder
             raise RuntimeError("d_only updates summary.json's R2_RE_D key: run the full study first")
-    save = (lambda name, obj: None) if (d_only or g_only or gt_only or gtp_only or nu_only) else ctx.save
+    save = (lambda name, obj: None) if (d_only or g_only or gt_only or gtp_only or nu_only or csn_only) else ctx.save
     C, L, y, lsq = load(ctx)
     hosts = [h for h, *_ in TABLE6]
     hosts = list(dict.fromkeys(hosts))
@@ -1405,6 +1497,8 @@ def main(ctx):
         return run_gtp_only(ctx, P, L, y, C, nz, cls, col_host, ident, gtp_pre)
     if nu_only:             # standalone R2-RE-NU
         return run_nu_only(ctx, P, L, y, C, nz, cls, nu_pre)
+    if csn_only:            # standalone R2-RE-SN
+        return run_csn_only(ctx, P, L, y, C, nz, cls, col_host, csn_pre)
 
     # ---- R2 anchor step
     rows_a, achk = anchor_rows(nz, cls, y)
@@ -1754,6 +1848,7 @@ def main(ctx):
         "R2_RE_GT": shape.gt_summary(gt_out),
         "R2_RE_GTP": gtp_summary_from_file(ctx.results),
         "R2_RE_NU": nu_summary_from_file(ctx.results),
+        "R2_RE_SN": csn_summary_from_file(ctx.results),
         "runtime_s": time.perf_counter() - t0,
     }
     ctx.save("summary", summary)
