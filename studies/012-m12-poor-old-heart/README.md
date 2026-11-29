@@ -617,10 +617,11 @@ tan θ = z_sun/R0. The same rule applies to G−, G+ and their y-mirror forms. F
 astropy's Galactocentric frame is G− in this notation, with roll = 0 and galcen_distance = √(R0² + z_sun²); that
 distance puts the Sun at (−R0, 0, z_sun), and astropy's sin θ = z_sun/galcen_distance is the same angle as
 tan θ = z_sun/R0. The default galcen_v_sun does not matter for positions. astropy is used only in an offline test,
-which checks the hand-written mapping against it to 1e-9 in direction.
+which checks the hand-written mapping against it to 1e-9 in direction. Both use the same direction convention:
+unit vectors, and the angle between two directions as arccos of their dot product, clipped to [−1, 1].
 - A convention is **accepted** if its median angular difference is below 1° and no other convention is also
   below 1°. All forms of one convention (fixed or free R0, z_sun 0 or 20.8 pc, and for H the sign s) count as
-  one convention.
+  one convention, and a convention's median is the minimum of its forms' medians.
 - Within an accepted convention, the form used is the one with the lowest median angular difference. Ties
   within 0.01° are broken in this order: the fixed R0 = 8.2 kpc form; then z_sun = 0; then, among free-R0 forms,
   the smaller R0; then the convention order H, G−, G+; then unmirrored before mirrored. That single form is
@@ -707,7 +708,9 @@ and BP < 15.5 already hold for every row (L6), so they are not a variant.
   - "∼X" agrees within X ± 5%;
   - "almost/nearly 100,000" agrees within 90,000–99,999;
   - ">X" agrees above X.
-  A **secondary** label applies ±10% to "∼X" (the other forms are unchanged) and is reported alongside.
+  A **secondary** label applies ±10% to "∼X" and is reported alongside; "almost/nearly 100,000" keeps
+  90,000–99,999 and ">X" keeps "above X" in both tiers. The same rules apply to every statement, including the
+  Fig. 4 caption's ∼5,000 and ∼20,000 and Section IV's ∼20,000 and ∼70,000.
 - **Subset label**, from primary labels and S0 and S7 only, statement by statement. A statement **supports the
   subset reading** if S7r or S7R agrees with it and S0 does not. The statements that can support it are the
   abstract's ∼18,000 and III.2's ∼18,000. III.2's ">4,000" and "almost 100,000" cannot: S0 already agrees with
