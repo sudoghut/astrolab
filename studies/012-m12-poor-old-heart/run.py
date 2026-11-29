@@ -29,6 +29,7 @@ import kin012 as K
 import model012 as M
 import stats012 as S
 import store012 as C
+import t2cal012 as T
 
 HERE = Path(__file__).resolve().parent
 FILES = {
@@ -124,6 +125,23 @@ PARAMS = {
     "chk_boot": 200,
     "chk_frame_tol_deg": 1.0,
     "chk_frame_r0_grid": [7.5, 9.0, 0.05],
+    # T2-CAL (README 4.15, T-069): used only by parts == ["t2cal"]
+    "t2cal_sigma_grid": [2.7, 3.0, 3.3, 3.6],
+    "t2cal_n_sigma": 100,
+    "t2cal_q_grid": [0.4, 0.5, 0.7, 1.0],
+    "t2cal_n_q": 100,
+    "t2cal_n_close": 100,
+    "t2cal_n_comp": 100,
+    "t2cal_comp_q": [1.0, 0.7],
+    "t2cal_n_ppc": 5,
+    "t2cal_ks_good": 0.05,
+    "t2cal_ks_bad": 0.10,
+    "t2cal_rep_tol_kpc": 0.005,
+    "t2cal_close_tol": [0.005, 0.005],
+    "t2cal_sigq_tol": 0.03,
+    "t2cal_reduce_h": 15,
+    "t2cal_n_reduced": 50,
+    "t2cal_ext": [3.6, 2.5],
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
@@ -158,6 +176,15 @@ CHK_REGISTERED = {"chk_extra_bin": [-1.6, -1.4], "chk_tol": 0.05, "chk_rapo_pixe
                   "chk_pixel_min": 20, "chk_rgc_kpc": 4.0, "chk_frame_tol_deg": 1.0,
                   "chk_frame_r0_grid": [7.5, 9.0, 0.05]}
 CHK_BOOT_FLOOR = 200
+# README 4.15: a formal T2-CAL run is parts == ["t2cal"] with these registered values and every FORMAL_FIXED
+# value except parts.
+T2CAL_PARTS = ["t2cal"]
+T2CAL_REGISTERED = {"t2cal_sigma_grid": [2.7, 3.0, 3.3, 3.6], "t2cal_n_sigma": 100,
+                    "t2cal_q_grid": [0.4, 0.5, 0.7, 1.0], "t2cal_n_q": 100, "t2cal_n_close": 100,
+                    "t2cal_n_comp": 100, "t2cal_comp_q": [1.0, 0.7], "t2cal_n_ppc": 5, "t2cal_ks_good": 0.05,
+                    "t2cal_ks_bad": 0.10, "t2cal_rep_tol_kpc": 0.005, "t2cal_close_tol": [0.005, 0.005],
+                    "t2cal_sigq_tol": 0.03, "t2cal_reduce_h": 15, "t2cal_n_reduced": 50,
+                    "t2cal_ext": [3.6, 2.5]}
 
 
 def rng_for(seed, name):
@@ -893,6 +920,10 @@ def main(ctx):
         return main_chk(ctx, P)
     if "chk" in P["parts"]:
         raise ValueError('R22-CHK runs alone: parts = ["chk"] (README 4.14)')
+    if list(P["parts"]) == T2CAL_PARTS:
+        return main_t2cal(ctx, P)
+    if "t2cal" in P["parts"]:
+        raise ValueError('T2-CAL runs alone: parts = ["t2cal"] (README 4.15)')
     parts = set(P["parts"])
     formal = is_formal_run(ctx)
     if formal:
@@ -1180,3 +1211,295 @@ def remove_paused_records(ctx):
             p.unlink()
             removed.append(name)
     return removed
+
+
+# =============================================================================================
+# T2-CAL (README 4.15, T-069): its own branch, dispatched at the top of main(). It writes only
+# results/t2cal.json (records with the suffix _t2cal) and never load.json, summary.json, t1-t6 or
+# r22_chk.json. StopRun and check failures are saved as "not evaluable"; unexpected exceptions propagate.
+
+class T2calStop(Exception):
+    """A T2-CAL record check failed (saved as not evaluable)."""
+
+
+def check_t2cal_params(P):
+    off = {k: P[k] for k, v in T2CAL_REGISTERED.items() if P[k] != v}
+    off |= {k: P[k] for k, v in FORMAL_FIXED.items() if k != "parts" and P[k] != v}
+    if P["first_download"] is not False:
+        off["first_download"] = P["first_download"]
+    if off:
+        raise ValueError(f"a formal T2-CAL run needs the registered t2cal_* and FORMAL_FIXED values of README 4.15: {off}")
+
+
+def t2cal_root(P, ctx):
+    """Formal: <cache>/<subdir>/t2cal; explorations: <cache>/<subdir>/explore/<name>/t2cal."""
+    return checkpoint_root(_cache_dir(), P, ctx) / "t2cal"
+
+
+def t2cal_key(P, data_ids):
+    return C.checkpoint_key({k: v for k, v in P.items() if k not in _RUN_ONLY},
+                            [HERE / f for f in ("data012.py", "model012.py", "kin012.py", "stats012.py",
+                                                "store012.py", "t2cal012.py")], data_ids,
+                            params_source=HERE / "run.py")
+
+
+def main_t2cal(ctx, P):
+    if is_formal_run(ctx):
+        check_t2cal_params(P)           # raises before anything is read: nothing is written
+    ctx.record_suffix = "_t2cal"
+    try:
+        paths = fetch_files(ctx, dict(P, first_download=False))      # cache only (README 4.15)
+        mh, kin, joined, load = load_and_check(paths, P, ctx)
+        if load["L2"]["t2_columns_missing"]:
+            raise D.StopRun(f"L2: T2 columns missing: {load['L2']['t2_columns_missing']}")
+        rec = t2cal_records(ctx, P)
+    except (D.StopRun, T2calStop) as e:
+        out = {"status": "not evaluable", "reason": f"stopped: {e.args[0]}", "params": P}
+        ctx.save("t2cal", out)
+        ctx.log(f"T2-CAL not evaluable: {e.args[0]}")
+        return {"status": out["status"], "reason": out["reason"]}
+    store = C.Store(t2cal_root(P, ctx), t2cal_key(P, [load["L1"][k]["md5"] for k in FILES]),
+                    float(P["stop_after_hours"]) * 3600 if P["stop_after_hours"] else None)
+    ctx.log(f"T2-CAL checkpoints: {checkpoint_label(store.dir)}")
+    try:
+        res = run_t2cal(P, ctx, store, mh, load, rec)
+    except C.Paused as e:
+        out = {"status": "paused", "reason": str(e), "checkpoints": checkpoint_label(store.dir),
+               "progress": {"computed_this_session": store.computed}, "params": P}
+        ctx.save("t2cal", out)
+        ctx.log(f"T2-CAL PAUSED: {e}")
+        return {"status": "paused", "reason": str(e)}
+    except T2calStop as e:
+        out = {"status": "not evaluable", "reason": f"stopped: {e.args[0]}", "params": P}
+        ctx.save("t2cal", out)
+        return {"status": out["status"], "reason": out["reason"]}
+    res["checkpoints"] = checkpoint_label(store.dir)
+    ctx.save("t2cal", res | {"params": P})
+    size = store.size_bytes()
+    ok = store.remove_all()        # README 4.15: the t2cal key folder is deleted after a complete run
+    ctx.log(f"T2-CAL checkpoints {'removed' if ok else 'could NOT be removed'} ({size / 1024 ** 2:.1f} MB)")
+    return {"status": res["status"], "labels": res["labels"]}
+
+
+def t2_record_path():
+    """The committed formal T2 record (results/t2.json); tests patch this."""
+    return HERE / "results" / "t2.json"
+
+
+def t2cal_records(ctx, P):
+    """The formal T2 record the calibration refers to (README 4.15 'Seen before' and 'Common settings')."""
+    import json
+    p = Path(t2_record_path())
+    if not p.exists():
+        raise T2calStop("records: results/t2.json missing")
+    t2 = json.loads(p.read_text(encoding="utf-8"))
+    try:
+        ext = [t2["mocks"]["extinction"]["a"], t2["mocks"]["extinction"]["b_d"]]
+        rec = {"ext": ext, "sigma_hat_ii": float(t2["t2a"]["fits"]["ii"]["sigma"]),
+               "formal_median_ii": float(t2["t2a"]["mock_bias"]["ii"]["median_sigma"]),
+               "flat_sigma": float(t2["t2b"]["data"]["flat"]["theta"][0]),
+               "q_hat": float(t2["t2b"]["data"]["flat"]["theta"][1])}
+    except (KeyError, TypeError, IndexError) as e:
+        raise T2calStop(f"records: t2.json lacks {e}") from None
+    if [float(x) for x in ext] != [float(x) for x in P["t2cal_ext"]]:
+        raise T2calStop(f"records: t2.json extinction {ext} differs from t2cal_ext {P['t2cal_ext']}")
+    return rec
+
+
+def _timed(fn):
+    import time
+    t0 = time.perf_counter()
+    out = fn()
+    out["secs"] = time.perf_counter() - t0
+    return out
+
+
+def t2cal_fit_a(P, k, gen):
+    def run():
+        sim = gen()
+        out = {v: M.fit_sigma(lik_from_sim(sim, v, P, k), bounds=tuple(P["sigma_bounds_kpc"]))["sigma"]
+               for v in ("i", "ii")}
+        out["colour"] = M.colour_stats(sim["b"], sim["bp_rp"]).tolist()
+        return out
+    return lambda: _timed(run)
+
+
+def t2cal_fit_b(P, k, gen, rng):
+    def run():
+        sim = gen()
+        s1 = M.step1(lik_from_sim(sim, "ii", P, k), rng, n_starts=P["t2b_starts"], profile=False)
+        return {"q": float(s1["flat"]["theta"][1]), "sigma_flat": float(s1["flat"]["theta"][0]),
+                "sigma_sph": float(s1["sph"]["sigma"])}
+    return lambda: _timed(run)
+
+
+def _set(store, P, mi, k, kind, tag_, n, n_target, sigma, q, bmin=0.0, completeness=False):
+    """One mock set, each mock checkpointed by name (deterministic stream per mock)."""
+    out = []
+    for i in range(n):
+        name = f"t2cal_{tag_}"
+        gen = gen_sim(P, mi, name, i, n_target, sigma, q, bmin, completeness)
+        if kind == "a":
+            fit = t2cal_fit_a(P, k, gen)
+        else:
+            fit = t2cal_fit_b(P, k, gen, rng_for(P["seed"], f"{name}_{i}_starts"))
+        out.append(store.cached(f"{name}_{i}_K{k}", fit))
+    return out
+
+
+def _ppc_mocks(P, mi, tag_, n, n_target, sigma, q, bmin):
+    cols = []
+    for i in range(n):
+        sim = gen_sim(P, mi, f"t2cal_{tag_}", i, n_target, sigma, q, bmin)()
+        cols.append(T.ppc_columns(sim["l"], sim["b"], sim["plx"], sim["g"], sim["bp_rp"]))
+    return cols
+
+
+def _summ(store_list, key):
+    return T.set_summary([m[key] for m in store_list])
+
+
+def run_t2cal(P, ctx, store, mh, load, rec):
+    lo, hi = P["t2_mh_range"]
+    arr = t2_arrays(mh, lo, hi)
+    n = int(arr["l"].size)
+    bmin = float(P["t2b_bmin_deg"])
+    m5 = np.abs(arr["b"]) >= bmin
+    nb5 = int(m5.sum())
+    lf, errs, mrec = mock_inputs(mh, P)
+    mi = {"lf": lf, "errs": errs, "ext": tuple(float(x) for x in P["t2cal_ext"]), "declared": sim_cuts(load)}
+    k = int(P["grid_nodes"])
+    good, bad = float(P["t2cal_ks_good"]), float(P["t2cal_ks_bad"])
+    data_stats = M.colour_stats(arr["b"], arr["bp_rp"])
+    out = {"status": "evaluated", "sample": {"n": n, "n_b_ge_5": nb5}, "records": rec, "mock_inputs": mrec}
+    spent = 0.0
+
+    # --- Part A: the sigma grid
+    sg = [float(x) for x in P["t2cal_sigma_grid"]]
+    A = {}
+    for sv in sg:
+        A[sv] = _set(store, P, mi, k, "a", f"sigma_{sv:g}", int(P["t2cal_n_sigma"]), n, sv, 1.0)
+        spent += sum(m["secs"] for m in A[sv])
+    a_sets = {}
+    for sv in sg:
+        col = np.nanmedian(np.array([m["colour"] for m in A[sv]], float), axis=0)
+        a_sets[f"{sv:g}"] = {"ii": _summ(A[sv], "ii"), "i": _summ(A[sv], "i"),
+                             "n_at_bound_ii": int(sum(M.at_bound(m["ii"], *P["sigma_bounds_kpc"]) for m in A[sv])),
+                             "colour_ssd_vs_data": M.colour_ssd(col, data_stats)}
+    beltA = T.belt(sg, [a_sets[f"{sv:g}"]["ii"] for sv in sg], rec["sigma_hat_ii"], "pct")
+    beltA_n = T.belt(sg, [a_sets[f"{sv:g}"]["ii"] for sv in sg], rec["sigma_hat_ii"], "normal")
+    rep_med = a_sets[f"{sg[0]:g}"]["ii"]["median"] if sg[0] == 2.7 else None
+    check_b = rep_med is not None and abs(rep_med - rec["formal_median_ii"]) <= float(P["t2cal_rep_tol_kpc"])
+    checks_a = None if beltA["monotone"] else "non-monotone calibration"
+    global_b = None if check_b else "replication"
+    out["part_a"] = {"sets": a_sets, "belt_pct": beltA, "belt_normal": beltA_n,
+                     "check_a": beltA["monotone"], "check_b": {"passed": bool(check_b), "median_2_7": rep_med,
+                                                               "formal_median": rec["formal_median_ii"]}}
+    sig_pt = beltA.get("point")
+    closeA = None
+    if global_b is None and checks_a is None and sig_pt is not None:
+        cs = _set(store, P, mi, k, "a", "sclose", int(P["t2cal_n_close"]), n, sig_pt, 1.0)
+        spent += sum(m["secs"] for m in cs)
+        med = T.set_summary([m["ii"] for m in cs])
+        closeA = abs(med["median"] - rec["sigma_hat_ii"]) <= float(P["t2cal_close_tol"][0])
+        out["part_a"]["closure"] = {"sigma": sig_pt, "summary": med, "passed": bool(closeA)}
+
+    if global_b is not None:
+        labs = {lab: f"not evaluable ({global_b})" for lab in ("sigma_true", "f5", "q_true")}
+        out["labels"] = labs
+        out["status"] = "evaluated (check (b) failed)"
+        return out
+
+    # --- Part B: the q grid
+    kappa = (sig_pt / rec["sigma_hat_ii"]) if sig_pt is not None else (2.7 / rec["formal_median_ii"])
+    sig_q = rec["flat_sigma"] * kappa
+    qg = [float(x) for x in P["t2cal_q_grid"]]
+    n_full = int(P["t2cal_n_q"])
+    first = _set(store, P, mi, k, "b", f"q_{qg[0]:g}", min(10, n_full), nb5, sig_q, qg[0], bmin)
+    if store.has("t2cal_reduction"):
+        dec = store.get("t2cal_reduction")
+    else:
+        per_b = float(np.mean([m["secs"] for m in first]))
+        dec = T.reduction_decision(spent + sum(m["secs"] for m in first), per_b, len(qg), n_full,
+                                   int(P["t2cal_n_reduced"]), len(P["t2cal_comp_q"]), float(P["t2cal_reduce_h"]))
+        dec["per_b_mock_s"] = per_b
+        store.put("t2cal_reduction", dec)
+    nb = int(dec["n_b"])
+    band_b = "normal" if dec["reduced"] else "pct"
+    B = {qv: _set(store, P, mi, k, "b", f"q_{qv:g}", nb, nb5, sig_q, qv, bmin) for qv in qg}
+    spent += sum(m["secs"] for qv in qg for m in B[qv])
+    b_sets = {f"{qv:g}": {"q": _summ(B[qv], "q"), "sigma_flat": _summ(B[qv], "sigma_flat")} for qv in qg}
+    beltB = T.belt(qg, [b_sets[f"{qv:g}"]["q"] for qv in qg], rec["q_hat"], "pct")
+    beltB_n = T.belt(qg, [b_sets[f"{qv:g}"]["q"] for qv in qg], rec["q_hat"], "normal")
+    beltB_use = beltB_n if dec["reduced"] else beltB
+    q_pt = beltB_use.get("point")
+    checks_b = None if beltB_use["monotone"] else "non-monotone calibration"
+    out["part_b"] = {"sigma_q": sig_q, "kappa": kappa, "reduction": dec, "n_per_set": nb, "band_for_labels": band_b,
+                     "sets": b_sets, "belt_pct": beltB, "belt_normal": beltB_n, "check_a": beltB_use["monotone"]}
+    closeB = None
+    check_c = None
+    if checks_b is None and q_pt is not None:
+        cq = _set(store, P, mi, k, "b", "qclose", nb, nb5, sig_q, q_pt, bmin)
+        sq = T.set_summary([m["q"] for m in cq])
+        sf = T.set_summary([m["sigma_flat"] for m in cq])
+        closeB = abs(sq["median"] - rec["q_hat"]) <= float(P["t2cal_close_tol"][1])
+        check_c = abs(sf["median"] / rec["flat_sigma"] - 1.0) <= float(P["t2cal_sigq_tol"])
+        ratio = float(np.median([sig_q / m["sigma_flat"] for m in cq]))
+        out["part_b"]["closure"] = {"q": q_pt, "q_summary": sq, "sigma_flat_summary": sf, "passed": bool(closeB),
+                                    "check_c": {"passed": bool(check_c), "median_sigma_flat": sf["median"]}}
+        out["f5_flat_reported"] = {"sigma_fl": rec["flat_sigma"] * ratio, "q": q_pt,
+                                   "f5": M.f5_flat(rec["flat_sigma"] * ratio, q_pt)}
+    elif checks_b is None:
+        near = min(qg, key=lambda qv: abs(qv - rec["q_hat"]))
+        sf = b_sets[f"{near:g}"]["sigma_flat"]
+        out["part_b"]["check_c_no_point"] = {"grid_end": near, "median_sigma_flat": sf["median"],
+                                             "within_tol": abs(sf["median"] / rec["flat_sigma"] - 1.0)
+                                             <= float(P["t2cal_sigq_tol"])}
+
+    # --- the completeness arm
+    comp_qs = [float(x) for x in P["t2cal_comp_q"]]
+    if dec["comp_q"] != "all":
+        comp_qs = comp_qs[:1]
+    comp = {}
+    for qv in comp_qs:
+        cs = _set(store, P, mi, k, "b", f"qc{qv:.1f}", nb, nb5, sig_q, qv, bmin, completeness=True)
+        sm = T.set_summary([m["q"] for m in cs])
+        lb = (sm["median"] - T.Z95 * T.MAD_TO_SIGMA * sm["mad"]) if dec["reduced"] else sm["p2_5"]
+        comp[f"{qv:g}"] = {"summary": sm, "lower_bound": lb}
+    comp_ok = rec["q_hat"] < comp[f"{comp_qs[0]:g}"]["lower_bound"]
+    out["completeness_arm"] = {"sets": comp, "data_below_q1_lower_bound": bool(comp_ok)}
+
+    # --- f5 (calibrated, spherical)
+    if beltA["monotone"]:
+        f_lo, f_hi = T.f5_interval(M.f5_sph, beltA["lower"], beltA["upper"])
+        out["f5"] = {"point": (M.f5_sph(sig_pt) if sig_pt is not None else None), "lower": f_lo, "upper": f_hi}
+    # --- PPCs
+    data_all = T.ppc_columns(arr["l"], arr["b"], arr["parallax"], arr["g"], arr["bp_rp"])
+    data_5 = {kk: v[m5] for kk, v in data_all.items()}
+    npp = int(P["t2cal_n_ppc"])
+    s_ppc = sig_pt if sig_pt is not None else 2.7 * rec["sigma_hat_ii"] / rec["formal_median_ii"]
+    sph = T.ppc(data_all, _ppc_mocks(P, mi, "ppcs", npp, n, s_ppc, 1.0, 0.0), T.PPC_JUDGED_SPH,
+                T.PPC_B_BINS_SPH, good, bad, per_bin_plx=True) | {"sigma": s_ppc}
+    flat = None
+    if q_pt is not None:
+        flat = T.ppc(data_5, _ppc_mocks(P, mi, "ppcf", npp, nb5, sig_q, q_pt, bmin), T.PPC_JUDGED_FLAT,
+                     T.PPC_B_BINS_FLAT, good, bad) | {"sigma": sig_q, "q": q_pt}
+    y30 = _ppc_mocks(P, mi, "sigma_3", npp, n, 3.0, 1.0, 0.0) if 3.0 in sg else None
+    y33 = _ppc_mocks(P, mi, "sigma_3.3", npp, n, 3.3, 1.0, 0.0) if 3.3 in sg else None
+    yard = (T.ks_d(np.concatenate([m["plx"] for m in y30]), np.concatenate([m["plx"] for m in y33]))
+            if y30 and y33 else None)
+    out["ppc"] = {"spherical": sph, "flattened": flat, "yardstick_d_plx_3_0_vs_3_3": yard}
+
+    # --- labels and tags
+    lab_s = T.sigma_label(checks_a, closeA if sig_pt is not None else None, beltA.get("lower"), beltA.get("upper")) \
+        if checks_a is None else f"not evaluable ({checks_a})"
+    lab_f = T.f5_label(lab_s, closeA if sig_pt is not None else None, out["f5"]["lower"], out["f5"]["upper"]) \
+        if checks_a is None else lab_s
+    lab_q = (T.q_label(checks_b, q_pt is not None, check_c, closeB, beltB_use.get("lower"), beltB_use.get("upper"),
+                       comp_ok) if checks_b is None else f"not evaluable ({checks_b})")
+    out["labels"] = {"sigma_true": T.tag(lab_s, sph["class"]), "f5": T.tag(lab_f, sph["class"]),
+                     "q_true": T.tag(lab_q, flat["class"] if flat else None), "ppc_spherical": sph["class"],
+                     "ppc_flattened": flat["class"] if flat else "not run (no q point value)"}
+    out["compute_hours"] = round(spent / 3600.0, 3)
+    ctx.log(f"T2-CAL: {out['labels']}")
+    return out
