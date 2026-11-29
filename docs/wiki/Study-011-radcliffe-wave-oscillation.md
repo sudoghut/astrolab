@@ -868,9 +868,9 @@ run took about 10.5 hours (paused at 10 h as pre-registered and resumed); number
   79 formal rows the total weight of the 149-point sample, and the 149-point sample the weight of 79, shows that the
   extra weight explains part of the gain: for the envelope width δ, 19% on the formal sample and 49% on the
   reconstructed one (shares not additive; they change with the prior width; referee, post hoc), so the answer depends on the path. The reason, pointed out by the referee, is that the counted
-  parameters are strongly influenced by K24's priors (δ and γ mostly prior-held): the clouds-only comparison mostly tests our likelihood
-  plus K24's priors against K24's result, and the partial reproduction depends on how wide those priors are and on how
-  many points the fit counts. Where the likelihood alone would put δ and φ is the next question (T-074).
+  parameters are strongly influenced by K24's priors (δ and γ mostly prior-held): the clouds-only comparison is strongly influenced by K24's
+  priors, and the partial reproduction depends on how wide those priors are and on the total weight the fit gives the
+  data. Where the likelihood alone would put δ and φ is the next question (T-074).
 
 ### Glossary
 
@@ -1287,7 +1287,7 @@ K24 在扣除银河系自转后拟合一个刚体的盘面内速度：v_x,plane 
 - *这意味着什么。* K24 的数据与模型确实给出 B ≈ 0.84 和似然对行波的偏好，但这一偏好依赖少数星团（主要是猎户座区域）与核加权；直接的相位检验与 b̂ 检验无法判定。论文明说的"星团的 v_z 图样显示行波"（第二部分环节 C）只在这种不稳健的形式下得到支持。
 - *2026-11-22 更新（T-056，事后）。* **对 K24 方法部分的任何读法都不能复现他们只用云的拟合：** 十六种约定（弯曲基线的四种形式，σ 固定为 47 pc 或由云的平方距离的离散得到，权重固定或重算）都使六个参数中同样两个落在 K24 的范围内（包络峰值的位置 s₀，以及波长缩短的快慢 γ），偏移也相同（包络宽度 δ 约短 2σ，相位 φ 约大 3–4σ，第一个锚点约偏 2σ）。所以差别是它们共有的：在数据、似然，或者它们都没有改变的某个约定中（s = 0 在曲线上的位置、太阳的竖直偏移）；K24 与我们一样只拟合有速度测量的云，云是否相同是下一步要核对的（T-061）。**速度除数固定时（T8-P），ω₀ "由先验决定"：** 在宽先验下数据偏好 59 (+12/−10) km s⁻¹ kpc⁻¹，约束与 K24 的先验相当；该先验（中心 91）把结果拉到 71，接近 K24 的 67.7。所以在我们除数固定的拟合中，先验与数据分量相当；固定 B = 1 时，ω₀ 主要跟随星团速度与高度振幅之比，不是局部密度的干净量度。
 - *2026-11-24 更新（T-061，事后）。* **云的样本是原因的一部分。** K24 很可能用的是单条视线（sightline）的位置（Zucker 等 2020 与 Alves 等 2020），而我们的 79 行把同一个云的几条视线合并成一个点。按预注册的成员规则重建 K24 的样本（149 个点）后，只用云的拟合中落在 K24 范围内的形状参数从 6 个中 2 个增加到 3 个（加上 Perseus 与 Taurus 为 4 个），主要来自包络宽度 δ；相位 φ 与第一个锚点仍然偏离。这一改善可能有一部分只是 149 个点相对先验的更大总权重（对照检验已登记，T-065）。让 s 的起点自由无济于事：审稿人证明它与改变 p、γ、φ、s₀ 精确等价，所以只反映先验，该标签已撤回。把太阳的高度平移 20.8 pc 使拟合更差。我们的曲线在 K24 中位数处与 K24 公布的曲线在银道面内相差不到 1 pc，所以我们的曲线几何（基线、锚点、Λ）与 K24 的一致；剩下的差别大部分在连接视线（bridging sightlines）中，而它们在两个样本中相同。
-- *2026-11-29 更新（T-065，事后）。* **权重与样本都有作用，K24 的先验分量很重。** 让 79 个正式行拥有 149 点样本的总权重、让 149 点样本拥有 79 的权重，结果显示额外的权重解释了改善的一部分：对包络宽度 δ，在正式样本上占 19%，在重建样本上占 49%（份额不可加，随先验宽度而变；审稿，事后），所以答案依赖路径。审稿人指出的原因是，计数参数受 K24 先验影响很大（δ 与 γ 主要由先验约束）：只用云的比较主要检验的是我们的似然加上 K24 的先验，与 K24 的结果相比，部分复现取决于这些先验有多宽，以及拟合计入多少个点。仅凭似然时 δ 与 φ 在哪里，是下一个问题（T-074）。
+- *2026-11-29 更新（T-065，事后）。* **权重与样本都有作用，K24 的先验分量很重。** 让 79 个正式行拥有 149 点样本的总权重、让 149 点样本拥有 79 的权重，结果显示额外的权重解释了改善的一部分：对包络宽度 δ，在正式样本上占 19%，在重建样本上占 49%（份额不可加，随先验宽度而变；审稿，事后），所以答案依赖路径。审稿人指出的原因是，计数参数受 K24 先验影响很大（δ 与 γ 主要由先验约束）：只用云的比较很大程度上受 K24 先验影响，部分复现取决于这些先验有多宽，以及拟合给数据的总权重。仅凭似然时 δ 与 φ 在哪里，是下一个问题（T-074）。
 
 ### 术语表
 
