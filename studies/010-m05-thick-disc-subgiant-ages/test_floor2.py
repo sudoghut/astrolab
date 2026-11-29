@@ -124,7 +124,7 @@ def test_three_stages_nest_and_give_nonnegative_statistics():
     for K in (4, 5):                                   # stage 1 respects the wide floor on every component
         assert np.all(np.exp(fits[1][K][0][K:2 * K]) >= 0.3 * (1 - 1e-9))
     summ = run.floor2_summary(C, fits, model.cells.nstar, 8.5, 0.3)
-    assert set(summ) >= {"T5_old", "T5_all", "T4_all", "k_1", "d_3", "n_sig_lo_2", "pinned", "collapse"}
+    assert set(summ) >= {"T5_old", "T5_all", "T4_all", "k_1", "d_3", "n_sig_lo_2", "n_sig_lo01_2", "pinned", "collapse"}
     assert all(not isinstance(v, (dict, list)) for v in summ.values())
     with pytest.raises(RuntimeError, match="no old-assigned start"):
         run.floor2_stages(C, model, {1: {}, 2: {}, 3: {}}, 24.9, rngs, 2, 0.3)

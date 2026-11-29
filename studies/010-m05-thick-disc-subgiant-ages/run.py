@@ -3053,7 +3053,8 @@ def floor2_summary(C, fits, n, t_v, wide):
     st = floor2_stats(fits)
     sh = {m: floor2_shape(C, fits[m], n, floor=(wide if m in (1, 2) else 0.1)) for m in (1, 2, 3)}
     collapse = bool(sh[3]["n_sig_lo"] >= 1 and sh[3]["valley"] and sh[3]["d"] < C.P["d_cap"])
-    out = {**st, "pinned": floor2_pinned(fits[2], n, t_v, wide), "collapse": collapse, "stage_fail": False}
+    out = {**st, "pinned": floor2_pinned(fits[2], n, t_v, wide), "collapse": collapse, "stage_fail": False,
+           "n_sig_lo01_2": floor2_shape(C, fits[2], n, floor=0.1)["n_sig_lo"]}     # stage 2 at the 0.1 floor (young side)
     for m in (1, 2, 3):                       # flat scalars (checkpoint records hold scalars only)
         out.update({f"k_{m}": sh[m]["k"], f"d_{m}": sh[m]["d"], f"valley_{m}": sh[m]["valley"],
                     **{f"{x}_{m}": sh[m][x] for x in ("n_sig_lo", "n_sig_hi", "n_mu_lo", "n_mu_hi")}})

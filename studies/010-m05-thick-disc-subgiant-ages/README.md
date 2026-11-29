@@ -1443,7 +1443,8 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     5%), so "reproduces" means the data's dip would fail 2.1's rule against this null. A 0.10 rate would demand twice what 2.1 tolerates and is not
     used. *Failures, in this order, per (g, variant, bin), in the e = r·τ set:* a generator failure (`RuntimeError` of the catalogue
     or latent sampler) gives "not evaluable (generator)" and stops its further mocks; a non-finite d, valley, k or
-    pass rate gives "not evaluable (non-finite)". These take precedence over the label. With n_A not in {50, 30} (this takes precedence over the not-evaluable outcomes)
+    pass rate gives "not evaluable (non-finite)". *Clarification (2026-11-29, before any run):* an e = r·τ set with fewer than n_A mocks and no generator
+    failure gives "not evaluable (incomplete)", a defensive guard. These take precedence over the label. With n_A not in {50, 30} (this takes precedence over the not-evaluable outcomes)
     no label is given.
   - *Reading A (fixed now), for the deciding bin [−0.5, −0.3) of term N and Full, per variant.* If the null is
     "not matched to the data": no reading. Else "reproduces" at some g → **the deciding dip is what
