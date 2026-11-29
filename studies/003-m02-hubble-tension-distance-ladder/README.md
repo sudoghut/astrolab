@@ -1862,8 +1862,8 @@ elements are:
 injection (P) the expected D is about 2.5 (item 7). As a rough heuristic only (a non-centrality approximation, not
 exact for a boundary-constrained variance-component statistic), the chance of D ≥ 4 is about 0.35, below the
 required 0.50; the mocks determine the registered power outcome. If the power check passes after all,
-"consistent with a common SN-side scatter" is next (D ≈ 2.5 < 4). The block is run anyway: it is cheap (30–45 min), and it measures the power instead of
-guessing it. Qualifier B is expected to be "not identifiable".
+"consistent with a common SN-side scatter" is next (D ≈ 2.5 < 4). The block is run anyway: it is cheap (30–45 min),
+and it measures the power instead of guessing it. Qualifier B is expected to be "not identifiable".
 
 *Design.*
 - **Rows and inputs.** R2-RE's NGC 4258-only system `rows_a` (3,489 rows) and its row classes:
