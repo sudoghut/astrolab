@@ -1312,8 +1312,10 @@ separately.
   wall time of the fit, and the NLL of the chosen K fit together with the NLL of the same K at 0.1 (the
   likelihood cost of the wider floor). ΔNLL should be ≥ 0, as the bound only shrinks the parameter space; a
   value below −10⁻⁶ is reported and flagged as a local optimum of one of the two fits, without changing any
-  label. Where a bin's d crosses 0.25 by less than the 16–84% range of R1-ERRMM's bootstrap of that bin and
-  variant at 0.1, this is stated (reporting only). Per variant and floor: the verdict, the almost-disjoint bins
+  label. Where a bin's d at s crosses 0.25 (relative to the fit at 0.1) with
+  |d_s − 0.25| < (p84 − p16)/2, p16 and p84 from `r1_errmm.json` `bootstrap.<variant>.bins[i].d_pct_16_50_84` (the
+  bootstrap of that bin and variant at the 0.1 floor), this is stated (reporting only); if p84 = 1 (replicates
+  without a valley), this is stated instead of a range. Per variant and floor: the verdict, the almost-disjoint bins
   and the median edge.
 
 - **Check (a).** Before the refits, the nine fits are run through the new code path with the floor at its
