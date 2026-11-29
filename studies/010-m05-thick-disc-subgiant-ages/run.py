@@ -2618,11 +2618,9 @@ def floor_check_a(x, rec, tol_d=1e-9, tol_th=1e-6):
 
 
 def floor_components(th, K):
-    th = np.asarray(th, float)
-    mu, sig = th[:K], np.exp(th[K:2 * K])
-    z = np.concatenate([th[2 * K:], [0.0]])
-    w = np.exp(z - z.max())
-    w = w / w.sum()
+    """(mu, sigma, weight) of each component, by the likelihood's own convention (m0.mix_unpack: the first
+    component carries the reference logit 0)."""
+    mu, sig, w = m0.mix_unpack(np.asarray(th, float), K)
     return [{"mu": float(m), "sigma": float(s), "weight": float(x)} for m, s, x in zip(mu, sig, w)]
 
 
@@ -2679,6 +2677,7 @@ def floor_evaluate(P, base, refits, times, rcal, rfit, rmm):
                         "bic": x["bic"], "components": floor_components(th, K),
                         "bounds": mixture_bounds(th, K, floor=s), "mix_converged": x["mix_converged"],
                         "k5_converged": x.get("k5_converged"), "cap": bool(x["cap"]),
+                        "k5_fit": x.get("k5"),                 # K = 5 parameters (audit; README 2.10 K = 5 rule)
                         "nll": nll_s, "nll_same_k_at_0p1": nll_0, "dnll_same_k": float(dnll),
                         "local_optimum_flag": bool(dnll < -FLOOR_DNLL_TOL),
                         "k_at_0p1": int(x0["k"]), "dnll_vs_0p1_fit": float(nll_s - nll_b),
