@@ -112,6 +112,10 @@ def frame_test(x, y, z, l_deg, b_deg, R0_fixed, r0_grid, tol_deg):
     u = unit_lb(l_deg, b_deg)
     ok = np.all(np.isfinite(u), axis=1) & np.isfinite(x) & np.isfinite(y) & np.isfinite(z)
     x, y, z, u = np.asarray(x, float)[ok], np.asarray(y, float)[ok], np.asarray(z, float)[ok], u[ok]
+    if not ok.any():
+        return {"n_stars": 0, "forms": [], "convention_median_deg": {c: None for c in CONVENTIONS},
+                "accepted": None, "label": "unclear", "chosen_form": None,
+                "reason": "no joined star with finite positions and direction"}
     out = []
     for f in _forms(R0_fixed, r0_grid):
         if f["r0_free"]:
@@ -149,7 +153,8 @@ def bins(centers, width, extra):
 
 
 def in_bin(mh, lo, hi):
-    return (mh >= lo - 1e-9) & (mh < hi - 1e-9)
+    """The registered half-open bin lo <= [M/H] < hi."""
+    return (mh >= lo) & (mh < hi)
 
 
 def pixel_average(f, rapo, edges, n_min):
