@@ -1788,6 +1788,210 @@ above changes.
    [lower end, ∞) for the scale condition (0.0767 counts as inside if it is at least the lower end), and this is reported
    as `upper_end: "not determined"`. A lower end that is not determined is label 1, as registered.
 
+### Addendum 2026-11-29: R2-RE-SN, the calibrator supernovae against their Cepheid distances, SN side only (T-066), pre-registered before any of these fits
+
+*Why.* R2-RE's host-level excess (τ̂ = 0.0767 mag, 68% interval 0.048–0.105) is an offset shared by a host's
+calibrator SN rows. In the full system it cannot be placed: the same offset on the host's Cepheid rows gives an
+identical τ̂ and z' (section 5, R2-RE), because the two indicators add up to the host-distance column. R2-RE-NU (T-062)
+found no per-SN excess in the Hubble flow beyond C (τ̂_HF = 0.0142 mag, [0, 0.039]). Its referee (section 6, R2-RE-NU
+points 3 and 7) asked for the like-for-like test: REML on the 77 calibrator SN rows alone, SN side only, with the
+same group-per-SN design. This addendum fixes that test in advance. **It is reported and non-decisive: it changes no
+verdict, label, reading, sub-label, gloss or statement of R2 through R2-RE-NU, and R2-RE's row stays the headline.**
+
+*What the SN rows alone can and cannot separate (stated now).* Let the host distances μ_j be fitted from the Cepheid
+side only. The residual of a calibrator SN row is then SN minus Cepheid distance. A host-level excess in it can come
+from the Cepheid side (an error in host j's Cepheid distance shared by all its SNe), from the host, or from the SNe;
+the SN rows cannot tell these apart. Two comparisons can:
+- **(A) Against the Hubble flow.** If the calibrator SNe scatter about their Cepheid distances by more than C allows,
+  at a scale that the Hubble flow (same C model, same per-SN design) disfavours, the excess is specific to the
+  calibrators. It is then on the Cepheid/host side, or in calibrator-specific SN behaviour (Wojtak & Hjorth 2022,
+  arXiv:2206.08160, verified by the R2-RE referee). (A) does not separate these two.
+- **(B) Within hosts.** The only purely SN-side contrast is between different SNe of the same host, which share one
+  Cepheid distance. R22 Table 6 (typed into `run.py`) lists 42 SNe in 37 hosts. Four hosts have more than one SN:
+  N1448 (2), N3147 (3), N5468 (2), N5643 (2). That gives five within-host contrasts, so (B) has little power. It is a
+  qualifier, and "not identifiable" is its expected outcome.
+
+*Seen before this addendum.* Everything in sections 5–7 and log.md. In particular, on the 77 calibrator SN rows:
+1. R2-RE's τ̂ = 0.0767 (0.048–0.105) and Δ(−2ℓ_R) = 3.50 at τ = 0.
+2. R2-RE's leave-one-host-out χ² of the 77 rows: 64.9 under C and 52.4 under V(τ̂). Per host (`r2_re.json`
+   `loo_chi2.C`): N5584 12.48 on 4 rows, N2525 5.84 and N1015 5.39 on 3 rows each, N3982 4.25 on 1 row. That statistic
+   refits the system without host j's SN rows, so host j's distance comes from its Cepheids. It is close to the
+   statistic below, but approximate (it ignores the cross-covariance of a host's SN rows with the kept rows).
+3. R2-RE-ROB's and R2-RE-N5584's τ̂ without single hosts (sections 5 and 6), in particular the large leverage of N5584.
+4. The R2-RE-NU validation of the SN grouping on these rows (section 2, R2-RE-NU item 3). The 77 rows belong to 42 SNe.
+   At correlation > 0.3 they form 41 components, two of them through a cross-host pair (largest 0.327). At > 0.45 they
+   form 49 components and none spans two hosts.
+5. The Hubble-flow REML grid recorded by R2-RE-NU (`r2_re_nu_check.json`, `stage1.main.grid_m2l`). Δ(−2ℓ_R,HF) relative
+   to its minimum is 0.29 at τ = 0.03, 1.10 at 0.04, 2.72 at 0.05, 5.36 at 0.06, 9.13 at 0.07 and 14.08 at 0.08. **So
+   the threshold Δ_HF ≥ 4 below corresponds to τ ≳ 0.055 mag** (linear interpolation 0.0549). It was chosen knowing
+   this.
+
+No REML, χ² or residual statistic has been computed on the 77 calibrator SN rows with Cepheid-only distances, with the
+group-per-SN design, or with the propagated covariance below. No within-host contrast has been computed. The number of
+groups that the within-host grouping below produces has not been computed. No code for this addendum exists.
+
+*Expected outcome (stated now).* Item 2 (64.9 for 77 rows) suggests that, against Cepheid-only distances, the
+calibrator SNe show no clear excess. **Label 3 ("no excess of the calibrator SNe over their Cepheid distances") is
+therefore the most likely outcome.** Label 4 is next. Qualifier B is expected to be "not identifiable".
+
+*Design.*
+- **Rows.** R2-RE's NGC 4258-only system `rows_a` (3,489 rows) and its row classes:
+  - 77 calibrator SN rows (`calib`: a non-zero in the M⁰_B column and in exactly one host column);
+  - 277 Hubble-flow rows (`hflow`);
+  - the rest, the Cepheid rows and the constraint rows of that system ("Cepheid side").
+  The cached FITS files of section 3 are the only inputs: y, L and C, the same objects as R2-RE. Cache only, no
+  download.
+- **Cepheid-only distances.** A GLS fit on the Cepheid side alone: `rows_a` without the 77 calibrator SN rows and
+  without the 277 Hubble-flow rows. The M⁰_B and 5 log H0 columns are dropped, because only SN rows carry them. Every
+  other column of L that has a non-zero on these rows is fitted, including the 37 host distances μ₀,j. The fit gives
+  μ̂_c = G y_c (G the GLS operator on the Cepheid-side rows c) and Cov(μ̂_c). *Check:* the Cepheid-side design has full
+  column rank (smallest singular value of the whitened design above 10⁻⁸ of the largest), and each of the 37 hosts has
+  at least one Cepheid row.
+- **SN-side residuals.** r = y_s − A μ̂_c on the 77 rows s, with A the host-distance block of L on those rows (one +1
+  per row). The model is r = 1·M + Z b + e, with M a free offset (it plays M⁰_B's role).
+- **Covariance of e (choice, fixed now).**
+  - *Primary, propagated:* Σ = C_ss − A G C_cs − C_sc Gᵀ Aᵀ + A G C_cc Gᵀ Aᵀ. This is the exact covariance of
+    y_s − A G y_c under C; the cross terms vanish if C has no SN–Cepheid block. The Cepheid distances are uncertain at
+    a few hundredths of a magnitude, so ignoring their errors would read Cepheid measurement noise as excess SN
+    scatter. The propagated form is the like-for-like counterpart of the Hubble-flow fit, where C is the whole error
+    model.
+  - *Sensitivity, ignored:* Σ = C_ss (distances treated as exact).
+  - *Sensitivity, full-system distances:* the host distances from R2-RE's baseline GLS on all of `rows_a` (C, τ = 0),
+    as T-066's wording says, with Σ = C_ss. These distances partly fit the SN rows themselves, so this variant is
+    biased towards less scatter.
+  Both sensitivities are reported only.
+- **SN groups.** Connected components of the graph whose edges join two calibrator SN rows **of the same host** with a
+  correlation in C above **0.3**. Cross-host edges are dropped, which removes the two false merges of item 4. *Count
+  check:* |n_g − 42| ≤ 2 (42 SNe, R22 Table 6). Within each multi-SN host, n_g,j is also compared with Table 6's
+  count, and differences are reported. If the count check fails, the outcome is label 1 ("grouping"). Z is the
+  77 × n_g group design.
+- **Host design** (for B and a sensitivity). Z_H is the 77 × 37 host indicator, R2-RE's h_j restricted to these rows.
+
+*Stage A, per-SN excess.*
+- **Model.** V(τ) = Σ + τ² Z Zᵀ.
+- **Estimate.** −2ℓ_R(τ) = log det V + log det(1ᵀV⁻¹1) + rᵀ(V⁻¹ − V⁻¹1(1ᵀV⁻¹1)⁻¹1ᵀV⁻¹)r. τ̂_cal is found by R2-RE's
+  procedure, unchanged: grid 0, 0.01, …, 0.50 mag, bounded refinement (xatol 10⁻⁵), the better of the refined and the
+  grid minimum. The zero rule is τ̂ < 10⁻³. The bound rule is τ̂ > 0.5 − 10⁻³, which gives label 1 "bound".
+- **Interval.** As R2-RE: the 68% interval is where −2ℓ_R exceeds its minimum by 1, found by `brentq` at the nearest
+  crossing on each side. The lower end is 0 when −2ℓ_R(0) is within 1 of the minimum. The upper end is "> 0.5" if not
+  reached. A lower end that is "not determined" (the root search fails) gives label 1.
+- **Comparison with the Hubble flow.** Δ_HF(τ̂_cal) = −2ℓ_R,HF(τ̂_cal) − min_τ(−2ℓ_R,HF). It is computed exactly with
+  R2-RE-NU's Stage-1 machinery: main grouping at 0.3, C base, the reduced form g(τ²I) of `nu.py`, and min_τ from the
+  same refined search as R2-RE-NU. *Check:* R2-RE-NU's recorded τ̂_HF (0.0142) and grid are reproduced within
+  `shape.TAU_OBS_ATOL` and `shape.GRID_ATOL`.
+- **Reported with it.**
+  - τ̂_cal and its interval, Δ(−2ℓ_R) at τ = 0, and Δ_HF(τ̂_cal).
+  - Whether 0.0767 lies inside τ̂_cal's interval.
+  - The same fit with host groups (V = Σ + τ² Z_H Z_Hᵀ), for comparison with R2-RE's host-level τ̂.
+  - The two covariance sensitivities.
+  - τ̂_cal without N5584's rows.
+
+*Stage B, within hosts (qualifier).*
+- **Model.** V(τ_H, τ_W) = Σ + τ_H² Z_H Z_Hᵀ + τ_W² Z Zᵀ. In single-SN hosts τ_H and τ_W are confounded; τ_W is
+  identified only through the four multi-SN hosts.
+- **Profile.** −2ℓ_R on the grid τ_H, τ_W ∈ {0, 0.01, …, 0.30} (31 × 31). The profile for τ_W is
+  p(τ_W) = min over τ_H. τ̂_W is its grid minimiser. The 68% interval is where p exceeds its minimum by 1, with the
+  endpoints found by linear interpolation between grid points. The lower end is 0 if p(0) is within 1 of the minimum.
+  The upper end is "> 0.30" if not reached. τ̂_W or τ̂_H at 0.30 is reported as "at the grid edge".
+- **Qualifier, fixed now (exactly one applies, in this order).**
+  - **B1 "within-host SN excess"**: the lower end of τ_W's interval is above 0.
+  - **B2 "no within-host SN excess of R2-RE's size"**: the lower end is 0 and the upper end is below 0.0767.
+  - **B3 "not identifiable"** otherwise.
+  - If the known-answer check (below) shows B1 in more than 10% of the host-level mocks (injection H, τ_W = 0), B is
+    reported as **"not identifiable (calibration)"** whatever the data give.
+
+*Known-answer check (computed before any data residual; it uses only Σ, the designs and the seeds, never y).*
+- **Mocks.** Mocks of the reduced system r_s = 1·M + K ε_s + (injection), with K the lower Cholesky factor of Σ
+  (primary) and ε_s = `default_rng(1_300_000 + s).standard_normal(77)`, s = 0, …, 199. Three injections, all with
+  ε_s in common:
+  - **(0) null**: no effect.
+  - **(S) per-SN**: b = 0.0767·`default_rng(1_310_000 + s).standard_normal(n_g)` on Z.
+  - **(H) per-host**: b = 0.0767·`default_rng(1_320_000 + s).standard_normal(37)` on Z_H.
+- **In each mock.** Stage A's τ̂ and interval, and Stage B's qualifier.
+- **Pass rule, fixed now.**
+  - (a) Under (0), the interval's lower end is above 0 in at most 25% of mocks. The nominal rate at the boundary is
+    about 16%.
+  - (b) Under (S), the interval's lower end is above 0 in at least 50% of mocks.
+  - If (a) fails, the outcome is **"not determinable by this method (calibration)"**. If (b) fails, it is
+    **"not determinable by this method (power)"**.
+- **Reported.**
+  - The fraction of mocks with lower end > 0, the quantiles of τ̂, and the fraction with Δ_HF(τ̂_s) ≥ 4, per injection.
+  - Under (S) and (H), the distribution of B1/B2/B3. This shows whether B can tell a per-SN effect from a per-host
+    one.
+
+*Labels for Stage A, fixed now (exactly one applies, in this order).*
+1. **"not evaluable (<reason>)"**: a check fails (the reason names it), the bound rule fires, or the lower end is not
+   determined.
+2. **"not determinable by this method (calibration | power)"**: the known-answer check fails.
+3. **"no excess of the calibrator SNe over their Cepheid distances"**: the lower end of τ̂_cal's 68% interval is 0.
+4. **"calibrator-specific excess (Hubble flow disfavours this scale)"**: the lower end is above 0 and
+   Δ_HF(τ̂_cal) ≥ 4.
+5. **"excess compatible with the Hubble flow"**: the lower end is above 0 and Δ_HF(τ̂_cal) < 4.
+
+*Why these thresholds.* The 68% rule (Δ = 1) and the zero and bound rules are R2-RE's and R2-RE-NU's, so τ̂_cal is
+read exactly as the two scales it is compared with. Δ_HF ≥ 4 is a 2σ disfavour, the usual two-sided 95% level. From
+item 5 it corresponds to τ ≳ 0.055 mag, so "calibrator-specific" means a calibrator SN scatter that the Hubble flow
+under the same C model disfavours at about 2σ or more. 0.0767 in B2 is R2-RE's τ̂, the scale the question is about.
+The 25% and 50% of the known-answer check allow for the boundary behaviour of the interval and require that a
+per-SN effect of R2-RE's size be seen at least half the time.
+
+*Reading, fixed now (reported, non-decisive).*
+- Label 3: "against Cepheid-only distances with their errors propagated, the calibrator SNe show no per-SN excess over
+  C; R2-RE's 0.077 mag is not reproduced as an SN-minus-Cepheid scatter. Where it comes from in the full-system REML
+  stays open."
+- Label 4 with B1: "the excess is calibrator-specific and at least partly within hosts (SN side)".
+- Label 4 with B2: "the excess is calibrator-specific and not between SNe of one host (it points to the Cepheid/host
+  side or to a shared calibrator-SN offset per host)".
+- Label 4 with B3: "the excess is calibrator-specific; its side is not determined by these data".
+- Label 5: "the calibrator excess is of a size the Hubble flow does not exclude; a generic SN-side scatter is not ruled
+  out".
+- These readings are conditional on C's SN scatter model, which is the same for the calibrators and the Hubble flow.
+
+*Data and runtime.* Cache only, no download. The Cepheid-only GLS is one Cholesky of about 3,135 × 3,135 (about
+0.3 s), and the full-system variant one of 3,489 × 3,489. Stage A on 77 rows takes milliseconds per evaluation. Stage B
+is 961 evaluations at 77 × 77, under a second. The Hubble-flow comparison reuses `nu.py`'s reduced form, about 1 min
+including its reproduction check. The known-answer check is 600 mocks × (Stage A plus Stage B), a few minutes. Data
+loading and host identification take 2–3 min. **Total about 10 min**, single-threaded. One stage: the mocks never read
+y, and they are computed and written to the record before the data fits.
+
+*Checks (a failure gives label 1 with the reason).*
+- Row classes: 77 calibrator, 277 Hubble-flow and 3,489 rows in `rows_a`.
+- R2-RE's τ̂_obs is reproduced within `shape.TAU_OBS_ATOL`.
+- The Cepheid-only design has full rank and every host has Cepheid rows.
+- Σ is positive definite (Cholesky succeeds) for each of the three covariance choices.
+- The grouping count check.
+- Every SN group lies within one host (by construction; asserted).
+- The R2-RE-NU reproduction.
+- For the first three null mocks, Stage A's τ̂ from the dense formula above equals that from an independent
+  implementation (Woodbury reduced form) within 10⁻⁸.
+
+*Switch and code.* The parameters, with values fixed now:
+- `PARAMS["sn_check"]`: false by default. It is true with `sn_only` = true only for the formal run, and set back
+  afterwards with a dated note in log.md. The block never runs in a full study run, which copies `R2_RE_SN` from an
+  existing `r2_re_sn.json`.
+- `"sn_tau_ref": 0.0766988`, `"sn_hf_delta": 4.0`, `"sn_group_corr": 0.3`, `"sn_count_tol": 2`,
+  `"sn_grid_b_max": 0.30`, `"sn_n_mocks": 200`, `"sn_null_max_frac": 0.25`, `"sn_power_min_frac": 0.5`,
+  `"sn_b_calib_max_frac": 0.10`, `"sn_mock_seeds": {"eps": 1_300_000, "sn": 1_310_000, "host": 1_320_000}`,
+  `"sn_rerun_reason": ""`.
+- Seeds 1,300,000–1,320,199 collide with none used before (the highest so far is 1,199,099, R2-RE-NU).
+- A formal run uses one thread and refuses to start unless the `sn_*` values equal those above.
+- Result: `results/r2_re_sn.json` (under 1 MB), with the key `R2_RE_SN` in `summary.json` (every other key
+  byte-identical).
+- Code: a new module `sn.py`, offline tests on synthetic inputs (the propagated covariance against a direct simulation
+  of y_s − A G y_c; the REML against a dense reference; the grouping and its count check; the label order and the pass
+  rule), a conclusion check, a web section and section 8 knobs. None of this exists yet.
+
+*What changes in section 5.*
+- A new subsection "R2-RE-SN" with:
+  - the checks;
+  - τ̂_cal and its interval, Δ_HF(τ̂_cal), and the label;
+  - Stage B's profile and qualifier;
+  - the known-answer table;
+  - the three covariance choices and the host-grouped and leave-N5584-out fits.
+- R2-RE's post-hoc sentence (R2-RE-NU) and the open question of section 7 gain one sentence with the label.
+- Post hoc in one respect: the route, the thresholds and the within-host qualifier were chosen after R2-RE-NU's result
+  and after seeing items 1–5, though before any calibrator-only SN fit.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
