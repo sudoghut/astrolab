@@ -464,7 +464,8 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
   "undetermined (beyond the grid)"。
 - **退路。** 没有 σ 点值时（估计值在中位数曲线范围之外）：跳过 A 部分闭合组，σ 与 f₅ 标签依据开端区间；
   σ_q = 3.735 × 2.7/2.211；f₅ 区间在这一侧为开端；球对称后验预测检查在 σ = 2.7 × 2.713/2.211 处进行。没有 q 点值时：q 闭合组
-  与扁化后验预测检查不运行（写明），检查 (c) 在最靠近 q̂ 的网格端点那一组上计算（只报告），q 标签为"undetermined (σ_q mismatch)"。
+  与扁化后验预测检查不运行（写明），检查 (c) 在最靠近 q̂ 的网格端点那一组上计算（只报告），q 标签为"undetermined (no q point value)"。这一情形是有意保守的：
+  没有点值时，q 闭合检查与扁化后验预测检查都无法进行。
 - **检查 (b)，重复性。** A 部分 2.7 这一组必须在 0.005 kpc（约为两个 100 个模拟中位数之差的标准误差的 3.4 倍，每个中位数的标准误差约 0.001）以内重现正式中位数 2.211 kpc；
   否则 T2-CAL 的所有标签为"not evaluable (replication)"。
 - **检查 (c)，σ_q**（S4）。在 q 闭合组（σ_q 与 q 点值处）中，扁化 σ̂ 的中位数必须在数据 3.735 kpc 的 3% 以内；否则 q 标签为
@@ -473,7 +474,7 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
   "undetermined (interpolation)"。B 部分闭合组的 q̂ 中位数必须在 0.397 的 0.005 以内；否则 q 标签为
   "undetermined (interpolation)"。
 - **f₅。** 校准后的球对称 f₅ 是 σ 点值处的 `f5_sph`，区间取自 σ 区间的两端（f₅ 随 σ 递减；σ 的开端给出 f₅ 的开端）。
-  只报告、不给标签：在 σ_fl = 3.735 × median(σ_q/σ̂_fl)（取与 q 点值最近的 q 组）和 q 点值处的扁化 f₅（`f5_flat`）。
+  只报告、不给标签：在 σ_fl = 3.735 × median(σ_q/σ̂_fl)（取 q 闭合组）和 q 点值处的扁化 f₅（`f5_flat`）；没有 q 点值时不报告。
 
 **后验预测检查（PPC）**（S2）。每个标签由它自己那组模拟的后验预测检查标注。
 - **球对称后验预测检查**（标注 σ_true 与 f₅）：在 σ 点值处、全部天区的 5 个球对称模拟（随机流 `t2cal_ppcs_<i>`），合并后与
@@ -484,7 +485,8 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
 - 对每个参与判断的量算两样本 Kolmogorov–Smirnov 距离 D。约 30,000 颗星时任何 p 值都极小，所以每个检查直接用 D：参与判断的
   D 都 ≤ 0.05 时为 **realism established**；任一 > 0.10 时为 **realism not established**；其余为 **marginal**。一并报告：四个量
   在 |b| 分箱中的中位数（球对称检查用 0–5°、5–10°、10–20°、20–30°；扁化检查用 5–10°、10–20°、20–30°），以及作为标尺，A 部分
-  3.0 与 3.3 kpc 两组合并模拟之间的 D(ϖ)（σ 变化 0.3 kpc 对 D 的作用）。
+  3.0 与 3.3 kpc 两组合并模拟之间的 D(ϖ)（σ 变化 0.3 kpc 对 D 的作用）。球对称检查另在合并值旁报告各 |b| 分箱内的 D(ϖ)，
+  只作说明。
 - **标注。** 某个标签的后验预测检查不是"established"时，标签后加"(conditional: mock realism <marginal | not established>)"。
   没有 q 点值时不运行扁化检查，q 标签后加"(conditional: mock realism not checked)"。
 
@@ -497,8 +499,8 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
   **most within 5 kpc (calibrated; statistical interval only)**；完全低于 0.5 时为
   **not most within 5 kpc (calibrated; statistical interval only)**；其余为 **undetermined**。用球对称模型，是因为 T2b 的形状
   无法判定（第 5 节）。
-- **q_true（B 部分）。** B 部分检查 (a) 失败或检查 (b) 失败时为 **not evaluable (…)**；检查 (c) 失败或没有 q 点值时为
-  **undetermined (σ_q mismatch)**；q 闭合检查失败时为 **undetermined (interpolation)**；网格内一侧不足以判定时为
+- **q_true（B 部分）。** B 部分检查 (a) 失败或检查 (b) 失败时为 **not evaluable (…)**；没有 q 点值时为
+  **undetermined (no q point value)**；检查 (c) 失败时为 **undetermined (σ_q mismatch)**；q 闭合检查失败时为 **undetermined (interpolation)**；网格内一侧不足以判定时为
   **undetermined (beyond the grid)**；数据的 q̂ = 0.397 不低于 q = 1.0 完备性组的下界（2.5 百分位数；缩减为每组 50 个模拟后改用
   正态近似下界 中位数 − 1.96 × 1.4826 × MAD）时为 **undetermined (completeness)**；校准后的 95% 区间完全低于 0.8（T2b 的阈值）时为
   **flattened (calibrated; formal completeness model rejected as the cause)**；其余为 **undetermined**。（"prolate"不作为标签：
@@ -511,8 +513,8 @@ T2-CAL 给出**自己的新标签**。它不改变 T1–T6 的任何标签，也
 四个标准误差；q 的容差（0.005）与检查 (c) 的 3%（约 0.1 kpc）是判断性的阈值。它们都在生成任何模拟之前定下。
 
 **预期结果**（现在写下的猜测）：σ_true 约 3.2 kpc，所以为"different from 2.7 kpc"；f₅ 接近 0.5，所以很可能为"undetermined"；
-q_true 约 0.5，完备性分支很可能让 0.397 仍低于其 2.5 百分位数，所以为"flattened (calibrated)"；后验预测检查无法预料，因为审稿人
-认为消光拟合较差。
+q_true 约 0.5，完备性分支很可能让 0.397 仍低于其 2.5 百分位数，所以为"flattened (calibrated; formal completeness model rejected as the cause)"；
+两个后验预测检查（球对称与扁化）都无法预料，因为审稿人认为消光拟合较差。
 
 **运行。**
 - 独立的 `"t2cal"` 部分，仿照 R22-CHK：`main()` 在开头分派，与 `main_chk` 一样；正式运行只接受三种 `parts` 取值（六个部分、

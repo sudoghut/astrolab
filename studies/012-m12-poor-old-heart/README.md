@@ -872,11 +872,11 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   is skipped and the σ and f₅ labels rest on the open interval; σ_q = 3.735 × 2.7/2.211; the f₅ interval is
   open-ended on that side; the spherical PPC runs at σ = 2.7 × 2.713/2.211. With no q point value: the q closure
   set and the flattened PPC are not run (stated), check (c) is computed on the q grid set at the grid end
-  nearest q̂ (reported), and the q label is "undetermined (σ_q mismatch)".
+  nearest q̂ (reported), and the q label is "undetermined (no q point value)". This case is deliberately
+  conservative: without a point value neither the q closure check nor the flattened PPC can be run.
 - **Check (b), replication.** Part A's 2.7 set must reproduce the formal median 2.211 kpc to within 0.005 kpc
   (about 3.4 standard errors of the difference of two 100-mock medians, each with a standard error of about
-  0.001); otherwise every T2-CAL label is "not evaluable
-  (replication)".
+  0.001); otherwise every T2-CAL label is "not evaluable (replication)".
 - **Check (c), σ_q** (S4). In the q closure set (at σ_q and the q point value), the median flattened σ̂ must
   lie within 3% of the data's 3.735 kpc; otherwise the q label is "undetermined (σ_q mismatch)".
 - **Closure checks** (S1). The Part A closure set's median σ̂ must lie within 0.005 kpc of 2.713; otherwise the
@@ -884,7 +884,8 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   of 0.397; otherwise the q label is "undetermined (interpolation)".
 - **f₅.** The calibrated spherical f₅ is `f5_sph` at the σ point value, with its interval from the σ interval
   ends (f₅ decreases with σ; an open σ end gives an open f₅ end). Reported without a label: the flattened f₅
-  (`f5_flat`) at σ_fl = 3.735 × median(σ_q/σ̂_fl) of the q set nearest the q point value, and at the q point.
+  (`f5_flat`) at σ_fl = 3.735 × median(σ_q/σ̂_fl) of the q closure set, and at the q point; with no q point
+  value it is not reported.
 
 **Posterior-predictive checks (PPC)** (S2). Each label is tagged by the PPC of its own mocks.
 - **Spherical PPC** (tags σ_true and f₅): five spherical mocks at the σ point value over the full footprint
@@ -899,6 +900,7 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   any judged D > 0.10; **marginal** otherwise. Reported with each: the medians of the four quantities in |b| bins
   (0–5°, 5–10°, 10–20°, 20–30° for the spherical PPC; 5–10°, 10–20°, 20–30° for the flattened PPC), and as a
   yardstick D(ϖ) between the pooled Part A sets at 3.0 and 3.3 kpc (what a 0.3 kpc change in σ does to D).
+  For the spherical PPC, D(ϖ) within each |b| bin is reported next to the pooled value, as a note only.
 - **Tags.** When a label's PPC is not "established", the label is followed by "(conditional: mock realism
   <marginal | not established>)". With no q point value the flattened PPC is not run and the q label is followed
   by "(conditional: mock realism not checked)".
@@ -914,7 +916,8 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   within 5 kpc (calibrated; statistical interval only)** if entirely below; **undetermined** otherwise. The
   spherical model is used because T2b's shape is undetermined (section 5).
 - **q_true (Part B).** **not evaluable (…)** if check (a) fails for Part B or check (b) fails; **undetermined
-  (σ_q mismatch)** if check (c) fails or there is no q point value; **undetermined (interpolation)** if the q
+  (no q point value)** if there is no q point value; **undetermined (σ_q mismatch)** if check (c) fails;
+  **undetermined (interpolation)** if the q
   closure check fails; **undetermined (beyond the grid)** if the in-grid side does not decide; **undetermined
   (completeness)** if the data's q̂ = 0.397 is not below the lower bound of the q = 1.0 completeness set (its
   2.5th percentile; after a reduction to 50 mocks, its normal-approximation lower bound median − 1.96 × 1.4826 ×
@@ -932,7 +935,8 @@ closure tolerance in σ (0.005 kpc) is about four standard errors of a 100-mock 
 
 **Expected outcome** (a guess, stated now): σ_true about 3.2 kpc, so "different from 2.7 kpc"; f₅ near 0.5,
 so probably "undetermined"; q_true about 0.5, and the completeness arm probably keeps 0.397 below its 2.5th
-percentile, so "flattened (calibrated)"; the PPC is unknown, because the referee found the extinction fit poor.
+percentile, so "flattened (calibrated; formal completeness model rejected as the cause)"; the PPCs (spherical
+and flattened) are unknown, because the referee found the extinction fit poor.
 
 **Run.**
 - A standalone part `"t2cal"`, following the R22-CHK pattern: `main()` dispatches at its top, like
