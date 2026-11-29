@@ -310,7 +310,8 @@ def reduction_decision(spent_s, per_b_mock_s, n_q_grid, n_full, n_close, n_comp,
     one = total(n_full, n_close, n_comp, 1)
     if one <= limit_h:
         return base | {"projected_h": one, "comp_q": "q = 1.0 only", "reduced": False, "projected_full_h": full}
-    red = total(n_reduced, n_reduced, n_reduced, 1)
-    return {"n_b": n_reduced, "n_close_b": n_reduced, "n_comp": n_reduced, "done_b_at_decision": done_b,
+    n_cl_r, n_cp_r = min(n_close, n_reduced), min(n_comp, n_reduced)
+    red = total(n_reduced, n_cl_r, n_cp_r, 1)
+    return {"n_b": n_reduced, "n_close_b": n_cl_r, "n_comp": n_cp_r, "done_b_at_decision": done_b,
             "projected_h": red, "comp_q": "q = 1.0 only", "reduced": True, "projected_full_h": full,
             "projected_without_q07_h": one}

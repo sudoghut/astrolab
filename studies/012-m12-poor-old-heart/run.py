@@ -1461,7 +1461,7 @@ def run_t2cal(P, ctx, store, mh, load, rec):
         sf = _summ(cq, "sigma_flat", "Part B closure")
         closeB = abs(sq["median"] - rec["q_hat"]) <= float(P["t2cal_close_tol"][1])
         check_c = abs(sf["median"] / rec["flat_sigma"] - 1.0) <= float(P["t2cal_sigq_tol"])
-        ratio = float(np.median([sig_q / m["sigma_flat"] for m in cq]))
+        ratio = float(np.nanmedian([sig_q / m["sigma_flat"] for m in cq]))
         out["part_b"]["closure"] = {"q": q_pt, "q_summary": sq, "sigma_flat_summary": sf, "passed": bool(closeB),
                                     "check_c": {"passed": bool(check_c), "median_sigma_flat": sf["median"]}}
         out["f5_flat_reported"] = {"sigma_fl": rec["flat_sigma"] * ratio, "q": q_pt,
@@ -1503,9 +1503,9 @@ def run_t2cal(P, ctx, store, mh, load, rec):
                      T.PPC_B_BINS_FLAT, good, bad) | {"sigma": sig_q, "q": q_pt}
     # the yardstick pools every mock of the 3.0 and 3.3 sets, regenerated from their streams (no fits)
     na = int(P["t2cal_n_sigma"])
-    y30 = _ppc_mocks(P, mi, "sigma_3", na, n, 3.0, 1.0, 0.0) if 3.0 in sg else None
-    y33 = _ppc_mocks(P, mi, "sigma_3.3", na, n, 3.3, 1.0, 0.0) if 3.3 in sg else None
-    yard = (T.ks_d(np.concatenate([m["plx"] for m in y30]), np.concatenate([m["plx"] for m in y33]))
+    y30 = [m["plx"] for m in _ppc_mocks(P, mi, "sigma_3", na, n, 3.0, 1.0, 0.0)] if 3.0 in sg else None
+    y33 = [m["plx"] for m in _ppc_mocks(P, mi, "sigma_3.3", na, n, 3.3, 1.0, 0.0)] if 3.3 in sg else None
+    yard = (T.ks_d(np.concatenate(y30), np.concatenate(y33))
             if y30 and y33 else None)
     out["ppc"] = {"spherical": sph, "flattened": flat, "yardstick_d_plx_3_0_vs_3_3": yard}
 
