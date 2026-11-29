@@ -117,7 +117,7 @@ PARAMS = {
     # R6-SHUF-KA3-KNN (README 2.11, T-068 kNN part): kNN pre-check of the surrogate with the Sigma m_nu edge restored
     # by rejection (no flows, no TensorFlow). r6_ka3_knn True only for the formal run (R6-R6-SHUF-KA2 read, not rerun);
     # it reuses r6_ka2_file, r6_ka2_sha256, r6_ka2_seed_offsets and r6_n.
-    "r6_ka3_knn": True, "r6_ka3_knn_seeds": [25, 26, 27, 28, 29], "r6_ka3_knn_k": [20, 100],
+    "r6_ka3_knn": False, "r6_ka3_knn_seeds": [25, 26, 27, 28, 29], "r6_ka3_knn_k": [20, 100],
     "r6_ka3_knn_des_range": [0.06, 0.6], "r6_ka3_knn_cmb_min": 0.06,
     "r6_ka3_knn_accept_expected": {"des": 0.95848, "cmb": 0.99227},   # display; recomputed in full at run time
     "r6_ka3_knn_accept_tol": 0.005,

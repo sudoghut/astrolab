@@ -1,7 +1,7 @@
 {
  "study": "008-m03-s8-des-y6-cmb-parameter-difference",
- "finished_at": "2026-11-25T01:39:54+00:00",
- "seconds": 16409.35,
+ "finished_at": "2026-11-29T19:06:30+00:00",
+ "seconds": 298.8,
  "outputs": [
   "formats.json",
   "r1.json",
@@ -9,6 +9,10 @@
   "r3.json",
   "r4.json",
   "r5.json",
-  "r6_ka2.json"
- ]
+  "r6_ka3_knn.json"
+ ],
+ "bytes_charged": 170910687,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
 }
