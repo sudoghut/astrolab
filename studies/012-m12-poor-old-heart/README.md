@@ -538,7 +538,8 @@ the data.
 **Seen before this addendum.**
 - All section 5 numbers, among them:
   - the T1 counts: N_S0 = 5,606 / 30,589 / 100,458 below −2 / −1.5 / −1;
-  - T5's 14,972 kinematics stars below −1.5;
+  - T5's 14,972 kinematics stars below −1.5 (correction 2026-11-29, post hoc: the kinematics subset S1 has 15,063
+    stars below −1.5; 14,972 is T5's count after removing non-finite ecc and R_apo);
   - the T3 bin means 0.168, 0.215, 0.283, 0.341, 0.419, 0.542, 0.695 and 0.818 for the bins centred on
     −2.0 … −0.6 (primary sample).
 - The referee's own computations (section 6):
@@ -552,7 +553,8 @@ the data.
     near the 0.30 edge of the window around R22's 0.25.
   - Given the referee's median remark, V1 may reach "partly matched" through the point at −0.8.
   - In Part B, N_S0(< −2) = 5,606 already agrees with ">4,000".
-  - S2/S3 cannot reach ∼18,000 (window 17,100–18,900), since S1 has only 14,972 stars below −1.5.
+  - S2/S3 cannot reach ∼18,000 (window 17,100–18,900), since S1 has only 14,972 stars below −1.5 (15,063 by
+    the correction above; the argument holds).
   - S4/S5 repeat the referee's disclosed estimate.
   - Two priors on S7: the referee's estimate puts about 60% of the stars below −1.5 within 3D r < 4 kpc (about
     18,500 of 30,589); and T1's N(< −2)/N(< −1.5) = 0.183. "Supported" (below) needs S7 to keep 56–62% of the
@@ -568,7 +570,8 @@ the data.
 - J_φ/J_tot from Section IV: 0.25 at [M/H] = −1.5 and "∼0.9" at −0.8.
   - The referee's Fig. 6 readings (about 0.68 at −1.0 and 0.95 at −0.6) are figure readings, approximate.
   - A value of ∼0.3 at −1.3 from the Fig. 6 caption (paraphrase, not verified verbatim) is reported next to
-    them.
+    them. (Note 2026-11-29: verified verbatim in Section III.3, "which increases gradually to ∼0.3 at
+    [M/H]=−1.3"; it still enters no label.)
   - None of these enters a label.
 - Counts:
   - abstract: ∼18,000 with −2.7 < [M/H] < −1.5;
@@ -859,6 +862,96 @@ Section 6 qualifies both readings (post hoc). They stand as labels.
 - Only 41% of the kinematic metal-poor stars have apocentres below 5 kpc.
 - R22's mass arithmetic, applied to our count, gives 6.1·10⁷ M☉.
 
+### R22-CHK (addendum 4.14, T-070)
+
+Formal run of 2026-11-29 (`parts = ["chk"]`, a temporary committed PARAMS edit, reset afterwards; 53 s; cache
+only). Every number is in `results/r22_chk.json` (records `provenance_chk.json`, `run_info_chk.json`).
+`summary.json`, `load.json` and `t1.json`–`t6.json` are unchanged. R22-CHK changes no T1–T6 label and
+neither reading.
+
+**Not testable (not in the files):** a different [M/H] column (only `mh_xgboost_rgb`), and R22's
+δv_RVS < 5 km/s cut (no RVS-error column).
+
+**Frame test** (1,250,764 joined stars).
+- Medians per convention: H 10.512°, **G− 0.109°**, G+ 11.767°. G− is accepted.
+- The chosen form is the free-R0 form with R0 = 8.1 kpc and z_sun = 20.8 pc (0.109°). The other G− forms:
+  free R0 8.1 kpc with z_sun = 0, 0.199°; fixed R0 8.2 kpc, 0.375° (z_sun = 20.8 pc) and 0.429° (z_sun = 0).
+  The mirrored forms lie at 24.5–27.0°.
+- R_GC for V5, V6, V9 and S2–S5 is therefore the file's own radius about the origin.
+
+**Part A, the curve.** Values per bin (bins named by their centre; the last column is the extra bin):
+
+| Variant | n | −2.0 | −1.8 | −1.6 | −1.4 | −1.2 | −1.0 | −0.8 | −0.6 | [−1.6, −1.4) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V0 (primary, mean (baseline)) | 830,766 | 0.168 | 0.215 | 0.283 | 0.341 | 0.419 | 0.542 | 0.695 | 0.818 | 0.305 |
+| V1 (primary, median) | 830,766 | 0.244 | 0.335 | 0.458 | 0.534 | 0.665 | 0.824 | 0.935 | 0.974 | 0.480 |
+| V2 (primary, R_apo-pixel average) | 830,766 | 0.163 | 0.220 | 0.288 | 0.347 | 0.426 | 0.560 | 0.712 | 0.818 | 0.309 |
+| V3 (all R_apo, mean) | 1,250,764 | 0.148 | 0.179 | 0.235 | 0.259 | 0.342 | 0.461 | 0.623 | 0.767 | 0.247 |
+| V4 (R_apo < 5 kpc, mean) | 414,742 | 0.142 | 0.173 | 0.247 | 0.267 | 0.341 | 0.405 | 0.517 | 0.652 | 0.260 |
+| V5 (3D r < 4 kpc, mean) | 365,371 | 0.117 | 0.147 | 0.204 | 0.216 | 0.279 | 0.368 | 0.491 | 0.626 | 0.210 |
+| V6 (cylindrical R < 4 kpc, mean) | 410,735 | 0.113 | 0.131 | 0.203 | 0.215 | 0.281 | 0.373 | 0.506 | 0.642 | 0.210 |
+| V7 (primary, ϖ/σ_ϖ ≥ 5, mean (reported only)) | 183,692 | 0.168 | 0.215 | 0.283 | 0.341 | 0.419 | 0.542 | 0.695 | 0.818 | 0.305 |
+| V8 (all R_apo, median) | 1,250,764 | 0.160 | 0.189 | 0.267 | 0.292 | 0.456 | 0.693 | 0.897 | 0.967 | 0.275 |
+| V9 (3D r < 4 kpc, median) | 365,371 | 0.102 | 0.135 | 0.212 | 0.210 | 0.334 | 0.506 | 0.701 | 0.860 | 0.208 |
+
+At R22's two quoted points (0.25 at −1.5, using the extra bin; ∼0.9 at −0.8):
+
+| Variant | at −1.5: value ± SE (n) | distance to 0.25 | at −0.8: value ± SE (n) | distance to 0.9 |
+|---|---|---|---|---|
+| V0 | 0.305 ± 0.009 (4,584) | 0.055 | 0.695 ± 0.002 (37,985) | 0.205 |
+| V1 | 0.480 ± 0.019 (4,584) | 0.230 | 0.935 ± 0.001 (37,985) | 0.035 |
+| V2 | 0.309 ± 0.010 (4,584) | 0.059 | 0.712 ± 0.002 (37,985) | 0.188 |
+| V3 | 0.247 ± 0.007 (8,305) | 0.003 | 0.623 ± 0.002 (60,584) | 0.277 |
+| V4 | 0.260 ± 0.009 (3,841) | 0.010 | 0.517 ± 0.003 (34,770) | 0.383 |
+| V5 | 0.210 ± 0.008 (5,108) | 0.040 | 0.491 ± 0.003 (36,272) | 0.409 |
+| V6 | 0.210 ± 0.007 (6,203) | 0.040 | 0.506 ± 0.003 (40,634) | 0.394 |
+| V7 | 0.305 ± 0.010 (4,584) | 0.055 | 0.695 ± 0.002 (37,985) | 0.205 |
+| V8 | 0.275 ± 0.014 (8,305) | 0.025 | 0.897 ± 0.002 (60,584) | 0.003 |
+| V9 | 0.208 ± 0.012 (5,108) | 0.042 | 0.701 ± 0.004 (36,272) | 0.199 |
+
+**Curve label: "matched by V8"** (all R_apo, median: 0.025 and 0.003 from the two points). Point A alone is
+matched by V3, V4, V5, V6, V8 and V9; point B only by V1 and V8. V0 (R22's stated sample and statistic) is 0.055
+and 0.205 away. V7 equals V0 in every bin, as expected for a consistency check.
+
+**Part B, the counts.**
+
+| Sample | N(< −2) | N(< −1.5) | N(< −1) |
+|---|---|---|---|
+| S0 (whole metallicity file) | 5,606 | 30,589 | 100,458 |
+| S1 (kinematics subset) | 2,715 | 15,063 | 50,784 |
+| S2 (S1, 3D r < 4 kpc (file positions)) | 1,521 | 9,126 | 32,080 |
+| S3 (S1, cylindrical R < 4 kpc) | 2,027 | 11,310 | 38,310 |
+| S4 (referee's estimator with S2 (reported only)) | 3,141 | 18,533 | 63,459 |
+| S5 (referee's estimator with S3 (reported only)) | 4,185 | 22,968 | 75,783 |
+| S6 (S0, ϖ/σ_ϖ ≥ 5 (reported only)) | 3,155 | 17,213 | 57,083 |
+| S7r (S0, parallax-based 3D r < 4 kpc) | 2,497 | 15,612 | 55,272 |
+| S7R (S0, parallax-based cylindrical R < 4 kpc) | 3,529 | 20,065 | 67,342 |
+
+S7 excludes 121 stars below −1.5 (707 below −1) with ϖ + 0.02 mas ≤ 0; no star below −0.5 lacks a parallax.
+
+Statements and the samples that agree (S0's comparisons with ">4,000" and "almost 100,000" are predetermined
+and are not new evidence):
+
+| Statement | primary: agrees | secondary only (±10%) |
+|---|---|---|
+| abstract ∼18,000 (−2.7 to −1.5) | S4, S6 | none |
+| III.2 >4,000 (< −2) | S0 (predetermined), S5 | none |
+| III.2 ∼18,000 (< −1.5) | S4, S6 | none |
+| III.2 almost 100,000 (< −1) (S0 disagrees: predetermined) | none | none |
+| Fig. 4 ∼5,000 (< −2) | none | none |
+| Fig. 4 ∼20,000 (< −1.5) | S7R | S4 |
+| Fig. 4 nearly 100,000 (< −1) | none | none |
+| IV ∼20,000 (< −1.5) | S7R | S4 |
+| IV ∼70,000 (< −1) | S7R | S4, S5 |
+
+**Subset label: "not supported"**: neither S7r (15,612) nor S7R (20,065) lies in the 17,100–18,900 window of
+the two ∼18,000 statements. S7R agrees with the whole-sample statements of Fig. 4 (∼20,000) and Section IV
+(∼20,000 and ∼70,000).
+
+**What the labels say, before the referee's points.** One variant, the median over all apocentres, lands on
+both of R22's quoted curve points; R22's stated sample and statistic do not. Under the registered parallax
+convention, an R_GC < 4 kpc cut does not give ∼18,000 stars below −1.5.
+
 ## 6. Referee notes
 
 Independent referee (2026-11-25; a subagent given sections 1–4, the code, the results and the Lean
@@ -901,15 +994,34 @@ Their grounds are weaker than the labels suggest:
 - The quantities R22 put most weight on remain undetermined because of method bias: the population's
   extent and the "most within 5 kpc" fraction.
 
+### Referee, R22-CHK (independent subagent, 2026-11-29)
+
+The referee recomputed every R22-CHK label and found them correct. Every interpretation below is **post hoc,
+2026-11-29** and changes no label. Numbers marked "(referee)" are the referee's computations, not repeated by
+us.
+
+| # | Point | Status |
+|---|---|---|
+| R1 | **Part B is not diagnostic: distance systematics decide it.** The file's positions follow astropy's defaults (R0 = 8.122 kpc, z_sun = 20.8 pc) with d = 1/ϖ_raw and no zero point (median 1/d − ϖ = −7e-7 mas, referee). Under that convention S7R gives 18,077 below −1.5, which agrees with both ∼18,000 statements, so the subset label would read "partly supported" (referee). Across parallax zero points of 0–0.04 mas the S7 counts span about 13.8k–21k (referee's table). 44% of the [M/H] < −1.5 stars have ϖ/σ_ϖ < 5 (1 − 17,213/30,589 from S6). R22 state a 0.02 mas zero point, but the file uses none (referee). | Accepted (post hoc). The registered label "not supported" stands, but it is not evidence against the subset reading: the question is undetermined by distance systematics. A forward-modelled count is registered as T-072. |
+| R2 | **"Matched by V8" is not a physical explanation.** V8 is the median over all R_apo, so it differs from R22's stated sample (3 < R_apo < 7 kpc) and statistic (the mean ratio) in two ways, and different mechanisms carry the two points. Point A is matched by 6 of the 8 label candidates; only point B discriminates. V8 was registered after the referee's remark on medians had been disclosed. V8 fails R22's third number, "∼0.3 at [M/H]=−1.3" (Section III.3; V8 is 0.292 in [−1.5, −1.3) and 0.456 in [−1.3, −1.1)), and no single variant matches all three numbers (referee); R22's own numbers are mutually inconsistent. A metallicity-scale shift would need about 0.5 dex to close the gap (referee). | Accepted (post hoc). The label "matched by V8" stands as registered. |
+| R3 | **A disclosed count was wrong.** Section 4.14 disclosed S1 as 14,972 stars below −1.5; the kinematics subset has 15,063 (14,972 is T5's count after removing non-finite ecc and R_apo). | Corrected with a dated note in 4.14. The argument (S2/S3 cannot reach 17,100) still holds. |
+| R4 | **Minor.** V3, V5, V6, V8 and V9 include stars with NaN R_apo (negligible). The free-R0 value 8.1 kpc is a grid artefact; the file's value is 8.122 kpc (R1). V7 is identical to V0, as expected. | Accepted; no change. |
+| R5 | **The frame test is robust.** G− at 0.109° against 10.5° for the next convention, confirmed independently by the exact 1/ϖ match (R1). | No change. |
+| R6 | **Literature** (referee, not verified here): Lindegren et al. 2021 (arXiv:2012.01742, parallax zero point); Bailer-Jones 2015 (arXiv:1507.02105) and Luri et al. 2018 (arXiv:1804.09376) on distances from parallaxes; GRAVITY Collaboration 2018 (arXiv:1807.09409, R0); Bennett & Bovy 2019 (arXiv:1809.03507, z_sun); Belokurov & Kravtsov 2022 (arXiv:2203.04980). | Noted. |
+
 ## 7. Open questions
 
 - **T-069: a σ-calibrated T2.** A known-answer grid in σ and q, plus a posterior-predictive check of the
   mocks against the data's observed ϖ, G, colour and latitude distributions; or a likelihood that includes
   the luminosity function and the BP < 15.5 limit. This decides T2a's population label, f₅ and "most within
   5 kpc" (section 6, points 3 and 15).
-- **T-070: the J_φ/J_tot curve and the count definition.** Why our curve lies 0.1–0.2 below R22's numbers
-  near −1 (column `mh_xgboost_rgb` against R22's figure, averaging, actions), and whether R22's counts
-  refer to an R_GC < 4 kpc subset (section 6, points 2 and 6).
+- **T-070: the J_φ/J_tot curve and the count definition.** Tested by R22-CHK (section 4.14; results in
+  section 5, referee in section 6, both 2026-11-29). The curve label is "matched by V8" (the median over all
+  apocentres), which is not a physical explanation (referee R2). The subset label is "not supported", but
+  distance systematics decide it (referee R1). Both questions remain open in substance.
+- **T-072: a forward-modelled R_GC < 4 kpc count.** Use the file's own convention (d = 1/ϖ_raw, R0 = 8.122 kpc,
+  z_sun = 20.8 pc), with T2's fitted density convolved with each star's σ_ϖ, reported next to a parallax
+  zero-point band of 0–0.04 mas (referee R1).
 - **Purity against independent spectroscopy** stays untested (section 4.11; Lean `stat_pure`).
 
 ## 8. Exploring via chat
