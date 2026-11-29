@@ -5,6 +5,7 @@
 
 ## 2026-11-29（R1-FLOOR 预注册，T-067 第一步）
 
+- 重跑完成（445 s）：与第一次运行逐项比较，除各拟合的用时（wall_s、runtime_h）外完全相同（d、K、谷、边缘、标签、解读）；修正后的 `components` 权重与新增的 `k5_fit` 入库。`parts` 改回 `["err"]`。
 - 重跑正式步骤（修正只用于报告的成分权重字段之后，按用户授权的判断习惯代为决定）：`parts` 暂设为 `["floor"]`，线程变量不设，与第一次运行同样的 PARAMS；之后核对 d、标签与解读与第一次完全相同。
 - 运行后的错误修正（post-run bug fix）：只作报告的字段 `components[].weight` 的权重错位一个成分（`floor_components` 把参照 logit 放在最后，而似然 `m0.mix_unpack` 放在最前）；改为直接调用 `m0.mix_unpack`，并补测试；d、判定与标签不受影响（它们不用这个字段）。另为审计保存每个提高下限重拟合的 K = 5 参数（`k5_fit`）与上限标志。正式的下限步骤将重跑，以核对 d、标签与解读完全相同。
 - 正式运行完成（2026-11-29，467 s，检查 (a) 通过）：S15E 两个下限都"verdict at 2.81 unchanged (not reproduced, or undetermined…)"，解读"unchanged"；S15N 与 Full 两个下限都"no longer reproduced"，解读"rests on the width floor"（'复现'的丢失由数据单独决定）。下限 0.2 时箱 [−0.5, −0.3) 的 d：S15E 0.317、S15N 0.289、Full 0.278；下限 0.3 时九个拟合的 d 都在 0.25 以上。结果入库，`parts` 改回 `["err"]`。审稿与收尾随后进行。
