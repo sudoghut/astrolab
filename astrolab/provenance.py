@@ -50,14 +50,20 @@ class ProvenanceLog:
         archive = (root, subdir): if the templated form still exceeds SIZE_WARN_BYTES, the full
         templated file is written to root/subdir (outside the project, e.g. the cache directory)
         and `path` gets the digested form (see `digest`), which records the full copy's location
-        relative to root, its sha256 and size. Without archive the full form is written to path."""
+        relative to root, its sha256 and size. Without archive, or if the archive cannot be written,
+        the full form is written to path (with the size warning). root/subdir lies outside the
+        cache's LRU accounting (cache info, prune and clear only see fetch entries), so old archives
+        are kept until removed by hand."""
         path.parent.mkdir(parents=True, exist_ok=True)
         doc = {"generated_at": now_iso(), "inputs": self.records}
         text = json.dumps(doc, indent=2)
         if len(text.encode("utf-8")) > COMPACT_ABOVE_BYTES and compactable(self.records):
             text = _dump_compact(compact(doc))
             if archive is not None and len(text.encode("utf-8")) > SIZE_WARN_BYTES:
-                text = archive_and_digest(text, path.name, *archive)
+                try:
+                    text = archive_and_digest(text, path.name, *archive)
+                except OSError as e:
+                    print(f"WARNING: could not archive the full provenance ({e}); writing it in full")
         path.write_text(text, encoding="utf-8")
         size = len(text.encode("utf-8"))
         if size > SIZE_WARN_BYTES:
@@ -211,7 +217,7 @@ def digest(doc: dict[str, Any], full_location: str, full_text: str) -> dict[str,
 def archive_and_digest(full_text: str, name: str, root: Path, subdir: str) -> str:
     """Write full_text to root/subdir/<stem>-<generated_at>.json and return the digested text."""
     doc = json.loads(full_text)
-    stamp = re.sub(r"[^0-9A-Za-z]", "", doc["generated_at"])
+    stamp = re.sub(r"[^0-9T]", "", doc["generated_at"][:19]) + "Z"   # generated_at is UTC
     rel = f"{subdir.strip('/')}/{Path(name).stem}-{stamp}.json"
     target = Path(root) / rel
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -220,12 +226,20 @@ def archive_and_digest(full_text: str, name: str, root: Path, subdir: str) -> st
 
 
 def matches_digest(digested: dict[str, Any], full_text: str) -> bool:
-    """True if full_text is the full copy the digested doc was made from."""
-    ref = digested["digested_from"]
-    if hashlib.sha256(full_text.encode("utf-8")).hexdigest() == ref["sha256"]:
-        return True
-    # the file may have been rewritten with other line endings; fall back to the content
-    full = json.loads(full_text)
+    """True if full_text is the full copy the digested doc was made from: every record of the
+    digested doc is compared with the full copy (fingerprints for digested parameter lists, equality
+    for everything else). The content is compared rather than the recorded sha256, so a copy whose
+    line endings were rewritten still matches, and an edited digested doc never does. Malformed
+    input gives False."""
+    try:
+        return _matches(digested, json.loads(full_text))
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
+
+
+def _matches(digested: dict[str, Any], full: dict[str, Any]) -> bool:
+    if digested.get("format") != DIGEST_FORMAT:
+        return False
     if full.get("format") != COMPACT_FORMAT or full["generated_at"] != digested["generated_at"]:
         return False
     if full["templates"] != digested["templates"] or full["defaults"] != digested["defaults"]:

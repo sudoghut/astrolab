@@ -103,7 +103,9 @@ def test_digested_write_archives_full_copy_and_expands_with_it(tmp_path, monkeyp
     assert dig["format"] == P.DIGEST_FORMAT
     loc = dig["digested_from"]["location"]
     assert loc.startswith("provenance_full/012-x/provenance-") and not Path(loc).is_absolute()
-    assert str(tmp_path) not in out.read_text(encoding="utf-8")
+    written = out.read_text(encoding="utf-8")
+    for form in (str(tmp_path), tmp_path.as_posix(), json.dumps(str(tmp_path))[1:-1]):
+        assert form not in written
     import hashlib
     raw = (cache / loc).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == dig["digested_from"]["sha256"]   # file bytes as recorded
@@ -155,3 +157,93 @@ def test_short_param_lists_stay_exact_in_the_digested_form():
     dig = P.digest(doc, "full/x.json", text)
     assert all("request_params" in r for r in dig["inputs"])   # every list is shorter than 100
     assert P.matches_digest(dig, text)
+
+
+def test_tampered_digest_or_malformed_full_copy_is_rejected(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 1000)
+    _id_log().write(tmp_path / "p.json", archive=(tmp_path, "full"))
+    dig = json.loads((tmp_path / "p.json").read_text(encoding="utf-8"))
+    full_text = (tmp_path / dig["digested_from"]["location"]).read_bytes().decode("utf-8")
+    assert P.matches_digest(dig, full_text)
+    edited = json.loads(json.dumps(dig))
+    edited["inputs"][0]["rows"] = 1                      # the full copy's bytes still match its sha256
+    assert not P.matches_digest(edited, full_text)
+    for bad in ("not json", "{}", json.dumps({"format": P.COMPACT_FORMAT})):
+        assert not P.matches_digest(dig, bad)
+    with pytest.raises(ValueError, match="does not match"):
+        P.expand(dig, full="{}")
+
+
+def test_raw_record_with_the_digest_key_stays_plain(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 10)
+    log = P.ProvenanceLog()
+    rec = {"source": "x", "request": "1", "request_params_digest": {"count": 1}}
+    log.add(rec)
+    log.write(tmp_path / "p.json", archive=(tmp_path, "full"))
+    out = json.loads((tmp_path / "p.json").read_text(encoding="utf-8"))
+    assert "format" not in out and out["inputs"] == [rec]
+
+
+def test_archive_failure_falls_back_to_the_full_form(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 1000)
+    blocker = tmp_path / "file"
+    blocker.write_text("x", encoding="utf-8")            # a file where the archive directory should be
+    log = _id_log()
+    log.write(tmp_path / "p.json", archive=(blocker, "full"))
+    out = json.loads((tmp_path / "p.json").read_text(encoding="utf-8"))
+    assert out["format"] == P.COMPACT_FORMAT and P.expand(out)["inputs"] == log.records
+    assert "could not archive" in capsys.readouterr().out
+
+
+def test_digested_output_below_the_line_prints_no_warning(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 3000)      # templated form ~ 7 kB, digested ~ 1.5 kB
+    log = _id_log()
+    log.write(tmp_path / "p.json", archive=(tmp_path, "full"))
+    out = (tmp_path / "p.json").read_text(encoding="utf-8")
+    assert json.loads(out)["format"] == P.DIGEST_FORMAT and len(out.encode("utf-8")) < 3000
+    assert "WARNING" not in capsys.readouterr().out
+
+
+def test_study_run_archives_in_the_cache_under_the_study_id(tmp_path, monkeypatch):
+    from astrolab import config, study
+
+    monkeypatch.setattr(config, "STUDIES", tmp_path / "studies")
+    monkeypatch.setattr(config, "TEMPLATE", Path(__file__).parent.parent / "studies" / "_template")
+    cache = tmp_path / "cache"
+    monkeypatch.setattr(config, "cache_dir", lambda: cache)
+    monkeypatch.setattr(P, "COMPACT_ABOVE_BYTES", 100)
+    monkeypatch.setattr(P, "SIZE_WARN_BYTES", 1000)
+    s = study.new("digest", "Digest test", "L3")
+    (s.path / "run.py").write_text(
+        "def main(ctx):\n"
+        "    ctx.record_suffix = '_r5'\n"
+        "    for q in range(3):\n"
+        "        ids = ', '.join(str(10**15 + 1000 * q + i) for i in range(150))\n"
+        "        ctx.provenance.add({'source': 'tap:x', 'request': f'SELECT a FROM t WHERE id IN ({ids})'})\n"
+        "    return {}\n", encoding="utf-8")
+    study.run(s)
+    dig = json.loads((s.results_dir / "provenance_r5.json").read_text(encoding="utf-8"))
+    loc = dig["digested_from"]["location"]
+    assert loc.startswith(f"provenance_full/{s.id}/provenance_r5-") and loc.endswith("Z.json")
+    full = (cache / loc).read_bytes().decode("utf-8")
+    assert len(P.expand(dig, full=full)["inputs"]) == 3
+
+
+def test_study_012_committed_provenance_matches_its_archived_full_copy():
+    import hashlib
+
+    from astrolab import config
+
+    p = Path(__file__).parents[1] / "studies/012-m12-poor-old-heart/results/provenance.json"
+    dig = json.loads(p.read_text(encoding="utf-8"))
+    assert dig["format"] == P.DIGEST_FORMAT and len(dig["inputs"]) == 237
+    full_path = config.cache_dir() / dig["digested_from"]["location"]
+    if not full_path.exists():
+        pytest.skip("the full copy lives in the local astrolab cache only")
+    raw = full_path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == dig["digested_from"]["sha256"]
+    assert len(raw) == dig["digested_from"]["bytes"]
+    assert P.expand(dig, full=raw.decode("utf-8")) == P.expand(json.loads(raw))

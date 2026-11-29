@@ -887,6 +887,9 @@ The formal run finished on 2026-11-24 (three sessions from checkpoints, 23.3 h o
 
 Newest first.
 
+- 2026-11-29: the run's 9.9 MB provenance record is committed in a digested form (T-071, user's choice):
+  `results/provenance.json` (146 kB) keeps every record and fingerprints the long source_id lists; the
+  full file is kept in the astrolab cache. No result changes.
 - 2026-11-25: results added to part 3 (T1–T6, readings "not reproduced" and "challenged", the
   referee's post-hoc qualifications); part 2: `gap_pure` became `stat_pure` (R22 state the tail's purity
   in Section III.2) and `gap_template`'s note now says only its application to this sample is
@@ -1390,6 +1393,7 @@ exact ⟨m, c, a, pg⟩
 
 按时间倒序。
 
+- 2026-11-29：运行的 9.9 MB 来源记录以摘要格式入库（T-071，用户的选择）：`results/provenance.json`（146 kB）保留每条记录，长的 source_id 列表只记指纹；完整文件保存在 astrolab 缓存目录。结果不变。
 - 2026-11-25：第三部分补上结果（T1–T6，读法"未复现"与"受到挑战"，审稿的事后限定）；第二部分：`gap_pure` 改为 `stat_pure`（R22 在第 III.2 节陈述了尾巴的纯度），`gap_template` 的注释改为只有它对本样本的适用性是我们补上的；剩下四个缺口。后续 T-069、T-070。
 - 2026-11-21：预注册审查第 2 轮：第三部分的 T2b 与预注册一致（假阳性检查的范围及其在拟合 σ 处的第二组模拟；q 的剖面似然区间及其构造）。
 - 2026-11-21：预注册审查：T2 的选择项与版本（i）的范围写明。
