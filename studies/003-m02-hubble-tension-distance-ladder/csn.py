@@ -586,7 +586,12 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, r
         problem = problem or "reproduction: R1 (R2-RE)"
     st = Stack(b["Sigma"], b["C_sh"], b["C_hh"], Zs, Zh)
     u = np.concatenate([b["r"], b["y_h"]])
-    r2 = pd("W (R2)", grid_repro, lambda t: st.J(u, 0.0, t), rec_nu["grid_m2l"], float(rec_nu["tau_hat"]), fns)
+    # R2-RE-NU's Stage-1 record holds no tau grid; its grid is nu.TAU_MAX / nu.TAU_STEP (0.5, 0.01), checked here,
+    # and the recorded grid's length (51) is checked in grid_repro
+    if (nu.TAU_MAX, nu.TAU_STEP) != REPRO_GRID:
+        raise RuntimeError(f"R2-RE-NU's tau grid {(nu.TAU_MAX, nu.TAU_STEP)} differs from {REPRO_GRID}")
+    r2 = pd("W (R2)", grid_repro, lambda t: st.J(u, 0.0, t), rec_nu["grid_m2l"], float(rec_nu["tau_hat"]), fns,
+            recorded_taus=list(grid_of(nu.TAU_MAX, nu.TAU_STEP)))
     out["checks"]["R2"] = r2
     if not r2["ok"]:
         problem = problem or "reproduction: R2 (R2-RE-NU)"
@@ -630,31 +635,48 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, fns, log, rec_r2re, r
         bq["value_as_computed"] = bq["value"]
         bq["value"] = ka["b_override"]
     label = label_of(None, dd["bound"], outcome, dd["D"], ka["c"])
-    # reported only
-    Wbd = st.W.copy()
-    Wbd[:st.ns, st.ns:] = 0.0
-    Wbd[st.ns:, :st.ns] = 0.0
-    d_nocoup = pd("W without coupling", minimise_d, lambda a, c_: st.J(u, a, c_, W=Wbd), tmax, step)
-    stH = Stack(b["Sigma"], b["C_sh"], b["C_hh"], ZH, Zh)
-    d_host = pd("V (host groups)", minimise_d, lambda a, c_: stH.J(u, a, c_), tmax, step)
-    st_ign = Stack(b["Css"], b["C_sh"], b["C_hh"], Zs, Zh)
-    d_ign = pd("V (Sigma = C_ss)", minimise_d, lambda a, c_: st_ign.J(u, a, c_), tmax, step)
-    q = fns["fit"](L, y, C, rows_a)["q"]                  # R2-RE's baseline GLS (C, tau = 0) on rows_a
-    # every host distance is fitted there: each host has Cepheid rows in rows_a (checked in build)
-    if np.any(np.isnan(q[:NH])):
-        raise RuntimeError("R2-RE's baseline GLS left a host distance unfitted: a bug (build checks coverage)")
-    r_full = y[b["s"]] - L[np.ix_(b["s"], np.arange(NH))] @ q[:NH]
-    u_full = np.concatenate([r_full, b["y_h"]])
-    d_full = pd("V (full-system distances)", minimise_d, lambda a, c_: st_ign.J(u_full, a, c_), tmax, step)
+    # reported only: a failure in one variant is recorded for that variant and does not affect the label
     strip = lambda d: {k: v for k, v in d.items() if k not in ("profile_s", "profile_h", "grid")}
+
+    def variant(name, fn):
+        try:
+            return strip(fn())
+        except (np.linalg.LinAlgError, Unevaluable) as e:
+            log(f"R2-RE-SN reported variant {name} failed: {e}")
+            return {"error": f"{type(e).__name__}: {e}"}
+
+    def nocoup():
+        Wbd = st.W.copy()
+        Wbd[:st.ns, st.ns:] = 0.0
+        Wbd[st.ns:, :st.ns] = 0.0
+        return minimise_d(lambda a, c_: st.J(u, a, c_, W=Wbd), tmax, step)
+
+    def host():
+        stH = Stack(b["Sigma"], b["C_sh"], b["C_hh"], ZH, Zh)
+        return minimise_d(lambda a, c_: stH.J(u, a, c_), tmax, step)
+
+    st_ign = Stack(b["Css"], b["C_sh"], b["C_hh"], Zs, Zh)
+
+    def ignored():
+        return minimise_d(lambda a, c_: st_ign.J(u, a, c_), tmax, step)
+
+    def full_dist():
+        q = fns["fit"](L, y, C, rows_a)["q"]              # R2-RE's baseline GLS (C, tau = 0) on rows_a
+        # every host distance is fitted there: each host has Cepheid rows in rows_a (checked in build)
+        if np.any(np.isnan(q[:NH])):
+            raise RuntimeError("R2-RE's baseline GLS left a host distance unfitted: a bug (build checks coverage)")
+        r_full = y[b["s"]] - L[np.ix_(b["s"], np.arange(NH))] @ q[:NH]
+        u_full = np.concatenate([r_full, b["y_h"]])
+        return minimise_d(lambda a, c_: st_ign.J(u_full, a, c_), tmax, step)
     out.update({
         "status": "evaluated", "label": label, "D": dd["D"], "c": ka["c"], "c_rule": ka["c_rule"],
         "false_positive_rate": ka["false_positive_rate"], "fit": strip(dd),
         "profiles": {"grid": dd["grid"], "tau_s": dd["profile_s"], "tau_h": dd["profile_h"]},
         "qualifier_B": bq,
-        "reported": {"D_without_coupling": strip(d_nocoup), "D_host_groups": strip(d_host),
-                     "D_sigma_ignored": strip(d_ign),
-                     "D_full_system_distances": strip(d_full)},
+        "reported": {"D_without_coupling": variant("D_without_coupling", nocoup),
+                     "D_host_groups": variant("D_host_groups", host),
+                     "D_sigma_ignored": variant("D_sigma_ignored", ignored),
+                     "D_full_system_distances": variant("D_full_system_distances", full_dist)},
         "seconds": CLOCK() - t0,
     })
     log(f"R2-RE-SN: {label}; D = {dd['D']:.3f} (c = {ka['c']:.3f}); tau_s {dd['tau_s']:.4f}, tau_h "
