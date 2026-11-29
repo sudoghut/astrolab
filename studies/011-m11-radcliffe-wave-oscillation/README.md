@@ -1091,7 +1091,7 @@ both contribute".**
 
 - **Legs.** On the formal-sample path the extra weight reproduces 19% of S's δ shift; on the S path it carries 49%,
   so the δ label is path-dependent (f_F is 4.8σ below 1/3, f_S 7.1σ above it). For φ both legs sit near one half and
-  are not distinguishable. In K24 σ, δ moves from −2.09 (F) to −1.74 / −1.81 (W) and to −0.40 (S), and S79 sits at
+  are not distinguishable. In K24 σ, δ moves from −2.09 (F) to −1.74 / −1.81 (W) and to −0.43 (S), and S79 sits at
   −1.23 / −1.25; φ moves from +3.69 (F) to +3.23 / +3.17 (W) and +2.67 (S), with S79 at +3.24 / +3.31. D₆ of W and
   S79 (9.06–9.21 and 9.00–9.12) lies between F and S, and neither halfway pair reaches S's count of 3.
 - **Prior control.** Posterior half-width / prior σ of the six counted parameters (δ and γ in ln):
@@ -1104,21 +1104,25 @@ both contribute".**
 | S79a / S79b | 0.71 / 0.69 | 0.66 / 0.66 | 0.95 / 0.93 | 0.73 / 0.72 | 0.78 / 0.78 | 0.49 / 0.50 |
 
   Every ratio lies in 0.45–0.96, and none narrows by the √r ≈ 1.37 expected for a likelihood-dominated parameter
-  (A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45), so all six are largely held by the priors.
+  (A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45), so none of the six is likelihood-dominated. In a Gaussian
+  reading (post hoc, referee) the prior's share of the posterior precision is ρ², with ρ the ratio above: δ (0.73–0.93)
+  and γ (0.55–0.93) are mostly held by K24's priors, φ (0.21–0.28), p (0.41–0.47) and s₀ (0.40–0.53) only partly. That
+  reading predicts W's narrowing well: φ 0.53 → 0.41 predicted against 0.45 observed, δ 0.92 → 0.865 against 0.86–0.87.
 - **Chains.** The four new chains were rerun by the rule at 12,000 steps (burn-in 4,000) and all carry the "chain
   short" flag: τ_max 218, 234, 178 and 168, i.e. 34–48τ post-burn; N_eff 1,761, 1,641, 2,152 and 2,287 (F 1,799, S
-  1,573); this session's wall time 990, 976, 1,262 and 1,269 s. The seed spreads (δ 4.6 pc for W, 1.3 pc for S79) are
-  the main part of σ_f for δ.
+  1,573); this session's wall time 990, 976, 1,262 and 1,269 s. The seed terms (W's 4.6 pc spread and the pooled seed
+  variance for F and S) dominate σ_f for δ; S79's term is Monte Carlo error (its seeds differ by 1.3 pc).
 
 **Reading (post hoc, 2026-11-29, after the referee; not a label).** The extra total weight of S explains part of its
 gain, not all of it, and how much depends on the path: for δ, which F's prior holds at its centre, weight alone moves
 F little (19%), while on S's sample weight carries about half. This is what a prior-held parameter does by construction
 (the referee's point b1): the weight and the sample act multiplicatively, so the shares are not additive and would
-change with the prior width. More importantly, the half-width table shows that all six counted parameters are largely
-prior-held in every fit, so column (3)'s count and D₆ largely test our likelihood plus K24's priors against K24's
-posterior; the "partial reproduction" of R-DIAG depends on the prior width and on a total weight (79 or 149) that
+change with the prior width. More importantly, the half-width table shows that none of the six counted parameters is
+likelihood-dominated, and that δ and γ are mostly held by K24's priors, so column (3)'s count and D₆ are strongly
+influenced by those priors: they test our likelihood plus K24's priors against K24's posterior; the "partial reproduction" of R-DIAG depends on the prior width and on a total weight (79 or 149) that
 neither choice makes privileged, while K24's own count of points is not known. By the referee's rough estimate the
-likelihood alone would put δ at about 1,200–1,600 pc under S, beyond K24's value, so more weight would overshoot. A
+likelihood alone would put δ at about 1,200–1,600 pc under S, beyond K24's value, so more weight would probably
+overshoot (indicative). A
 prior-free location of the likelihood and a weight scan are registered as T-074.
 
 ## 6. Referee notes
@@ -1192,11 +1196,11 @@ and label from the records: all match the rules of section 4.12. Triage (post ho
 | # | Point | Verified | Action |
 |---|---|---|---|
 | c | Every number recomputes and the labels are correct; legs computed in ln δ give f_F 0.201 and f_S 0.469 (referee), so the choice of scale does not matter | yes (recomputed from `rwctl.json`) | Noted |
-| b1 | For a prior-held parameter the weight and the sample act multiplicatively (m − μ_prior ≈ w_L(r)(μ_L − μ_prior)), so path-dependence for δ is expected by construction; the interaction f_S − f_F is 0.297 ± 0.044 for δ (real but generic) and 0.11 ± 0.095 for φ (referee); the shares are not additive and would change with a different prior width | the interaction values: yes (from the legs) | **Accepted; the main post-hoc reading** (section 5.3) |
-| b2 | All six counted parameters are largely prior-held (half-width / prior σ 0.45–0.96 in every fit), and none narrowed by √r (A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45); so column (3)'s count and D₆ largely test our likelihood plus K24's priors against K24's posterior, and the "partial reproduction" depends on the prior width and on an arbitrary total weight (K24's own count is unknown). Indicatively, the δ likelihood centre under S is about 1,200–1,600 pc (noisy: 1,598 / 1,216; referee), so more weight would overshoot K24 | the ratios: yes (`rwctl.json`); the likelihood centre is the referee's estimate | **Accepted** (section 5.3); a prior-free location of the likelihood and a weight scan registered as T-074 |
+| b1 | For a prior-held parameter the weight and the sample act multiplicatively (m − μ_prior ≈ w_L(r)(μ_L − μ_prior)), so path-dependence for δ is expected by construction; the interaction f_S − f_F is 0.297 ± 0.044 for δ (real but generic) and 0.109 ± 0.096 for φ (referee); the shares are not additive and would change with a different prior width | the interaction values: yes (from the legs) | **Accepted; the main post-hoc reading** (section 5.3) |
+| b2 | None of the six counted parameters is likelihood-dominated (half-width / prior σ 0.45–0.96 in every fit, no √r narrowing: A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45); δ and γ are mostly held by K24's priors (prior share ≈ 0.55–0.9 in a Gaussian reading), φ, p and s₀ only partly (0.21–0.53); the Gaussian reading predicts W's narrowing (φ 0.41 against 0.45 observed, δ 0.865 against 0.86–0.87); so column (3)'s count and D₆ are strongly influenced by K24's priors and test our likelihood plus those priors against K24's posterior, and the "partial reproduction" depends on the prior width and on an arbitrary total weight (K24's own count is unknown). Indicatively, the δ likelihood centre under S is about 1,200–1,600 pc (noisy: 1,598 / 1,216; referee), so more weight would probably overshoot K24 (indicative) | the ratios: yes (`rwctl.json`); the likelihood centre is the referee's estimate | **Accepted** (section 5.3); a prior-free location of the likelihood and a weight scan registered as T-074 |
 | b3 | "Sample" is compound (positions and per-cloud weights); S79 controls only the total, and neither 79 nor 149 is a privileged total weight | yes (section 4.12's design) | **Accepted limitation** |
 | b4 | f measures location fairly: a pure width artefact would move δ by about 0.3 pc and φ by about 0.006 rad (under 2% and about 10% of the W shifts; referee); the φ shift comes from correlations, not from a one-dimensional pull | the referee's computation | Noted |
-| b5 | Chains run 33–48τ post-burn with N_eff about 1,600–2,300, adequate for medians; all chains start from one tight ball at K24's medians, so an unexplored mode cannot be excluded | yes (`rwctl.json` chain meta) | **Accepted limitation** |
+| b5 | Chains run 34–48τ post-burn with N_eff about 1,600–2,300, adequate for medians; all chains start from one tight ball at K24's medians, so an unexplored mode cannot be excluded | yes (`rwctl.json` chain meta) | **Accepted limitation** |
 | b6 | F and S are single records with a crude seed variance (2 degrees of freedom); with three times the seed SD the δ label is robust and φ's moderately so (referee) | the referee's computation | Noted |
 | b7 | Path-dependence for δ is statistically meaningful (f_F 4.8σ below 1/3, f_S 7.1σ above it); for φ the two legs are indistinguishable | yes | Stated in section 5.3 |
 | a1 | `rwctl_ratio` is tied to the size of S, so it is not a real exploration knob | yes (`run.py`, `wctl_run`) | To be decoupled in T-074 |
@@ -1219,8 +1223,9 @@ and label from the records: all match the rules of section 4.12. Triage (post ho
   degenerate with p, γ, φ and s₀), and a fixed z☉ shift makes it worse. Still open: whether the gain comes from the
   sample or from its larger total kernel weight (T-065), and the 54 bridging sightlines, which carry most of the
   per-object difference at K24's medians. **Partly answered by R-WCTL (2026-11-29, T-065, section 5.3):** weight and
-  sample both contribute, path-dependent for δ (19% on the formal path, 49% on S's); but all six counted parameters are
-  largely held by K24's priors, so the count depends on the prior width and on the total weight. Still open (T-074): where
+  sample both contribute, path-dependent for δ (19% on the formal path, 49% on S's; shares not additive); but the counted
+  parameters are strongly influenced by K24's priors (δ and γ mostly prior-held), so the count depends on the prior width
+  and on the total weight. Still open (T-074): where
   the likelihood alone puts δ, γ and φ for the formal sample and for S (maximum likelihood or MAP without those priors,
   or profiles in ln δ and φ), and a weight scan on S (× 0.5, 1, 2, 4), which first needs `rwctl_ratio` decoupled from the
   size of S (new pre-registration).
