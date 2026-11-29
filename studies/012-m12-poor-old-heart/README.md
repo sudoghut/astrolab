@@ -528,25 +528,40 @@ Sections 1–4.12 are unchanged except as stated here.
 - why our J_φ/J_tot curve lies above R22's number at −1.5 and 0.1–0.2 below it from −1.0 to −0.6;
 - whether R22's counts refer to an R_GC < 4 kpc subset.
 
-R22-CHK is a set of **descriptive diagnostics**. It changes no T1–T6 label and neither reading of section 2. It
-gives labels of its own (below), and section 5 reports them separately. It was written after the formal
-results and the referee's report, so it is pre-registered against the checks, not against the data.
+R22-CHK is a set of **descriptive diagnostics**. It changes no T1–T6 label and neither reading of section 2.
+`results/r22_chk.json` is not read by `stats012.py`, by the summary or by `test_conclusions.py`. Section 5
+reports R22-CHK under its own heading, and section 6 records its referee under its own heading. Any change to
+the earlier post-hoc text of section 6 that R22-CHK prompts is marked post hoc and dated. R22-CHK was written
+after the formal results and the referee's report, so it is pre-registered against the checks, not against
+the data.
 
 **Seen before this addendum.**
-- All section 5 numbers: the T1 counts and the T3 bin means 0.168, 0.215, 0.283, 0.341, 0.419, 0.542, 0.695 and
-  0.818 for the bins centred on −2.0 … −0.6, primary sample.
+- All section 5 numbers, among them:
+  - the T1 counts: N_S0 = 5,606 / 30,589 / 100,458 below −2 / −1.5 / −1;
+  - T5's 14,972 kinematics stars below −1.5;
+  - the T3 bin means 0.168, 0.215, 0.283, 0.341, 0.419, 0.542, 0.695 and 0.818 for the bins centred on
+    −2.0 … −0.6 (primary sample).
 - The referee's own computations (section 6):
-  - about 18,500 below −1.5 for 3D r < 4 kpc;
-  - 4,185 / 22,967 / 75,782 below −2 / −1.5 / −1 for cylindrical R < 4 kpc, both from the kinematics file's
-    R_GC < 4 kpc fraction applied to the full counts;
+  - about 18,500 below −1.5 for 3D r < 4 kpc, and 4,185 / 22,967 / 75,782 below −2 / −1.5 / −1 for cylindrical
+    R < 4 kpc, both from the kinematics file's R_GC < 4 kpc fraction applied to the full counts;
   - "R_apo-pixel averaging changes nothing";
   - per-star medians "fit the metal-rich end but not the metal-poor end";
   - 88% of the kinematic [M/H] < −1.5 stars at r < 5 kpc.
+- What these numbers imply:
+  - V0 in the extra bin [−1.6, −1.4) is predictable from the neighbouring disclosed bins as about 0.31. That is
+    near the 0.30 edge of the window around R22's 0.25.
+  - Given the referee's median remark, V1 may reach "partly matched" through the point at −0.8.
+  - In Part B, N_S0(< −2) = 5,606 already agrees with ">4,000".
+  - S2/S3 cannot reach ∼18,000 (window 17,100–18,900), since S1 has only 14,972 stars below −1.5.
+  - S4/S5 repeat the referee's disclosed estimate.
+  The labels below are built so that none of them is decided by these numbers alone (S7, Part B).
 - None of the variants below has been computed by us. No new data are needed.
 
 **R22's numbers compared** (verified verbatim on arxiv.org/html/2209.02722v1, section 6):
-- J_φ/J_tot from Section IV: 0.25 at [M/H] = −1.5 and "∼0.9" at −0.8. The referee's Fig. 6 readings (about 0.68
-  at −1.0 and 0.95 at −0.6) are figure readings, approximate. They are reported, but they enter no label.
+- J_φ/J_tot from Section IV: 0.25 at [M/H] = −1.5 and "∼0.9" at −0.8.
+  - The referee's Fig. 6 readings (about 0.68 at −1.0 and 0.95 at −0.6) are figure readings, approximate.
+  - The Fig. 6 caption's ∼0.3 at −1.3 is reported next to them.
+  - None of these enters a label.
 - Counts:
   - abstract: ∼18,000 with −2.7 < [M/H] < −1.5;
   - Section III.2: >4,000 below −2, ∼18,000 below −1.5, almost 100,000 below −1;
@@ -565,55 +580,93 @@ So two candidate causes cannot be tested:
 
 These are reported as "not testable (not in the files)".
 
-**Frame of the positions.** The kinematics file's x, y, z are taken as Galactocentric, in kpc, if both hold:
-- the median 3D radius r = √(x² + y² + z²) over all kinematics stars is below 6 kpc;
-- |median x| is below 4 kpc. (Heliocentric positions toward the Centre would put the median x near 6–8 kpc.)
+**Frame of the positions (geometric, distance-free test).** Each joined star's direction (l, b) is computed
+from the metallicity file's ra, dec. It is compared with the direction implied by (x, y, z) under each
+candidate convention:
+- **H:** heliocentric (x towards l = 0, y towards l = 90°);
+- **G−:** Galactocentric with the Sun at (−R0, 0, 0), x towards the Centre (the heliocentric vector is
+  (x + R0, y, z));
+- **G+:** Galactocentric with the Sun at (+R0, 0, 0), x away from the Centre (the heliocentric vector is
+  (R0 − x, y, z) in l, b axes);
+- each of these with y mirrored (y towards l = 270°).
 
-Otherwise every R_GC variant is "not computable (frame unclear)". Both medians are reported. Cylindrical
-R = √(x² + y²).
+The Galactocentric conventions are tried with R0 = 8.2 kpc fixed, and with R0 free on a grid 7.5–9.0 kpc in
+steps of 0.05 kpc (the value that minimises the median angle; reported).
+- A convention is **accepted** if its median angular difference is below 1° and no other convention is also
+  below 1°. The fixed-R0 and free-R0 forms of one convention count as one convention.
+- Otherwise the frame is **unclear**, and every R_GC variant (V5, V6, S2, S3, S4, S5) is "not computable
+  (frame unclear)". S7 does not depend on it.
+- Every median is reported. The Zenodo record's description is the prior and is quoted in section 5; it does
+  not override the test.
+- R_GC in the accepted frame: 3D r and cylindrical R about the Centre.
 
-**Part A, the curve.** ⟨J_φ/J_tot⟩ uses the same ratio, sign and joined sample as T3 (section 4.5). Values are
-computed in T3's 8 bins and in one extra bin, [−1.6, −1.4), for R22's point at −1.5. R22's point at −0.8 uses
-T3's bin [−0.9, −0.7). For each variant and bin we report:
+**Part A, the curve.** ⟨J_φ/J_tot⟩ uses the same ratio (J_tot = √(J_R² + J_φ² + J_z²)), sign and joined sample
+as T3 (section 4.5). V0 is R22's stated sample (3 < R_apo < 7 kpc) and statistic (the mean ratio). A match by
+another variant therefore reproduces R22's numbers with a different sample or statistic; it does not explain
+them.
+
+Values are computed in T3's 8 bins and in one extra bin, [−1.6, −1.4), for R22's point at −1.5. R22's point
+at −0.8 uses T3's bin [−0.9, −0.7). For each variant and bin we report:
 - the value;
 - the number of stars;
-- a bootstrap standard error (200 resamples of stars; seed tag "chk").
+- a bootstrap standard error (resamples of stars, `chk_boot` = 200, a floor; one random stream per variant,
+  `rng_for(seed, "chk_<variant>")`);
+- the distance |value − R22| at both points.
 
 | Variant | Sample | Statistic |
 |---|---|---|
 | V0 (baseline) | primary, 3 < R_apo < 7 kpc | mean |
 | V1 | primary | median |
-| V2 | primary | R_apo-pixel average: within each bin, mean in R_apo pixels of 0.5 kpc; the unweighted average over pixels with ≥ 20 stars |
+| V2 | primary | R_apo-pixel average: within each bin, the mean in the 8 pixels [3.0, 3.5), [3.5, 4.0), …, [6.5, 7.0) kpc, then the unweighted average over the pixels with ≥ 20 stars. If no pixel in a bin has ≥ 20 stars, the value is not computed there and V2 cannot match that point |
 | V3 | all R_apo | mean |
 | V4 | R_apo < 5 kpc | mean |
 | V5 | 3D r < 4 kpc (all R_apo) | mean |
 | V6 | cylindrical R < 4 kpc (all R_apo) | mean |
-| V7 | primary with raw ϖ/σ_ϖ ≥ 5 (R22 Section II.2; parallaxes from the Gaia addition, every bin lies below −0.5) | mean |
+| V7 | primary with raw ϖ/σ_ϖ ≥ 5 (parallaxes from the Gaia addition; every bin lies below −0.5) | mean |
 | V8 | all R_apo | median |
 | V9 | 3D r < 4 kpc (all R_apo) | median |
 
+V7 uses the raw parallax and ≥ 5: R22 write "≥ 5" in Section II.2 and "> 5" in II.4, and the difference is
+immaterial at this precision. The kinematics file should already carry R22's cut, so V7 is expected to be close
+to V0. It is a consistency check, not a candidate explanation.
+
 **Part A labels.**
-- A variant **matches** R22 if its values in [−1.6, −1.4) and [−0.9, −0.7) are both within 0.05 of 0.25 and
-  0.9. This allows about one bin step of the curve near −1, plus the approximation in "∼0.9".
+- A variant **matches a point** if |value − R22| ≤ `chk_tol` = 0.05. It **matches R22** if it matches both
+  points: 0.25 in [−1.6, −1.4) and 0.9 in [−0.9, −0.7).
+  - 0.05 is about one bin step of the curve near −1.5 (the disclosed means rise 0.058 from −1.6 to −1.4).
+  - It is about a third of one bin step near −1 (0.15).
+  - It also covers the rounding in "∼0.9".
 - The overall **curve label**, checked in this order:
-  - **"explained by …"**, if V0 does not match and one or more of V1–V9 match (all are listed);
-  - **"no gap at the quoted points"**, if V0 matches;
-  - **"partly explained by …"**, if no variant matches but one of V1–V9 either matches one of the two points
-    while V0 matches neither, or halves V0's summed absolute difference at the two points (all are listed);
-  - **"not explained"**, otherwise.
+  - **"no gap at the quoted points"**, if V0 matches R22;
+  - **"matched by …"**, if V0 does not, and one or more of V1–V9 match R22 (all are listed);
+  - **"partly matched by …"**, if no variant matches R22, but one of V1–V9 either matches one of the two points
+    while V0 matches neither, or has summed |diff| ≤ 0.5 × V0's summed |diff| over the two points (all are
+    listed);
+  - **"not matched"**, otherwise.
 - No variant outside the table is labelled. Further combinations are explorations (section 8).
 
-**Part B, the counts.** N([M/H] < −2), N(< −1.5) and N(< −1) are computed in these samples:
-- **S0** the whole metallicity file (= T1);
-- **S1** the kinematics subset (joined rows);
-- **S2** S1 with 3D r < 4 kpc;
-- **S3** S1 with cylindrical R < 4 kpc;
-- **S4** the referee's estimator, N_S0 × N_S2/N_S1 per threshold (3D);
-- **S5** the same estimator with S3 (cylindrical);
-- **S6** S0 with raw ϖ/σ_ϖ ≥ 5. Stars below −0.5 without a parallax fail the cut; their number is reported.
+**Part B, the counts.** N([M/H] < −2), N(< −1.5) and N(< −1) are computed in these samples.
+
+*Labelled samples:*
+- **S0**: the whole metallicity file (= T1).
+- **S7**: S0 with a parallax-based R_GC < 4 kpc, in two forms, 3D (S7r) and cylindrical (S7R).
+  - The distance is d = 1/(ϖ + 0.02 mas). The direction is (l, b) from ra, dec. R0 = 8.2 kpc and the Sun is in
+    the plane (section 4.1).
+  - Every S0 star below −0.5 has a parallax from the Gaia addition (469,041 rows, none unmatched), so all three
+    thresholds are covered.
+  - Stars with ϖ_corr ≤ 0 count as outside, and their number is reported separately. So is the number with no
+    parallax (none expected).
+
+*Reported only (no label, for the reasons under "Seen before this addendum"):*
+- **S1**: the kinematics subset (joined rows).
+- **S2**: S1 with 3D r < 4 kpc (file positions).
+- **S3**: S1 with cylindrical R < 4 kpc.
+- **S4**: the referee's estimator, N_S0 × N_S2/N_S1 per threshold.
+- **S5**: the same estimator with S3.
+- **S6**: S0 with raw ϖ/σ_ϖ ≥ 5. Stars below −0.5 without a parallax fail the cut.
 
 Since no star lies below −2.7 (L7), the abstract's −2.7 < [M/H] < −1.5 equals N(< −1.5). R22's |l|, |b| < 30°
-and BP < 15.5 are already satisfied by every row (L6), so they are not a variant.
+and BP < 15.5 already hold for every row (L6), so they are not a variant.
 
 **Part B labels.**
 - Each pair (statement, sample) gets a **primary** label with T1's tolerances, **agrees** or **disagrees**:
@@ -621,40 +674,54 @@ and BP < 15.5 are already satisfied by every row (L6), so they are not a variant
   - "almost/nearly 100,000" agrees within 90,000–99,999;
   - ">X" agrees above X.
   A **secondary** label applies ±10% to "∼X" (the other forms are unchanged) and is reported alongside.
-- The **subset label**, from primary labels only, checked in this order. The three subset statements are the
-  abstract's ∼18,000, III.2's ∼18,000 and III.2's >4,000.
-  - **"R_GC < 4 kpc subset supported"**, if for at least one of S2–S5 all three statements agree, and S0 agrees
-    with none of them;
-  - **"partly supported"**, if at least one of S2–S5 agrees with a statement that S0 does not agree with;
+- **Subset label**, from primary labels and S0 and S7 only, statement by statement. A statement **supports the
+  subset reading** if S7r or S7R agrees with it and S0 does not. The statements considered are the abstract's
+  ∼18,000 and III.2's ∼18,000, >4,000 and "almost 100,000". III.2's ">4,000" cannot support, because S0 already
+  agrees with it. It is used only as a consistency condition below.
+  - **"R_GC < 4 kpc subset supported"**, if one form of S7 (S7r or S7R) supports both ∼18,000 statements and
+    also agrees with ">4,000".
+  - **"partly supported"**, if at least one statement supports the subset reading, but the condition above
+    fails.
   - **"not supported"**, otherwise.
-- For the Fig. 4 caption and Section IV, which name the whole sample, we list the samples whose primary labels
-  agree. No label is given.
+- For the Fig. 4 caption and Section IV, which name the whole sample, we list the samples (S0, S7r, S7R) whose
+  primary labels agree. No label is given.
 
 **Implementation and cost.**
-- A part `"chk"` in `run.py`. It is run alone (`parts = ["chk"]`) as a formal run, which the formal-run guard
-  will allow next to the six-part run.
-- It writes `results/r22_chk.json` (well under 1 MB) and records `provenance_chk.json` and `run_info_chk.json`
-  (`ctx.record_suffix = "_chk"`).
-- No other results file is written. `load.json` and `summary.json` stay as the formal run left them; the load
-  checks are redone in memory, and the L1 MD5s must match.
-- This choice keeps the numbers traceable to `results/` (AGENTS.md section 2). A plain exploration would not
-  commit them.
-- Inputs:
-  - the two Zenodo files from the cache only (no `allow_download`; if the cache has evicted one, the run stops
-    and the user is asked);
-  - the Gaia DR3 addition from the cache. If it was evicted, the same 235 Data Lab queries run again through
-    `ctx.tap` (about 20 MB, within the budget, under the user's consent of 2026-11-23).
-- New PARAMS, each used only by `"chk"`: `chk_extra_bin` [−1.6, −1.4], `chk_tol` 0.05, `chk_rapo_pixel_kpc` 0.5,
-  `chk_pixel_min` 20, `chk_rgc_kpc` 4.0, `chk_boot` 200, `chk_frame_r_max` 6.0 and `chk_frame_x_max` 4.0.
-- Runtime: loading and checking the two files takes a few minutes (section 8); the diagnostics take seconds.
-  Total about 5–10 minutes.
+- **A part `"chk"` in `run.py`, run alone as a formal run.**
+  - `main()` and the formal-run guard (`FORMAL_FIXED`) currently refuse parts other than the six, and formal
+    runs take no `--set`.
+  - The mechanism is a temporary committed PARAMS edit, `"parts": ["chk"]`, reset to the six parts right after
+    the run and logged, as with `first_download`.
+  - The guard and the tests allow exactly two values of `parts`: the six parts, and `["chk"]` with
+    `chk_boot` ≥ 200.
+- **What the chk path does not do.** It does not call `timing_estimate`, the checkpoint store,
+  `finish_checkpoints` (which deletes the formal checkpoint folders) or `remove_paused_records`. It does not
+  save `load.json` or `summary.json`.
+- **Output.** It writes only `results/r22_chk.json` (well under 1 MB) and the records `provenance_chk.json`
+  and `run_info_chk.json` (`ctx.record_suffix = "_chk"`). The load checks are redone in memory, and the L1 MD5s
+  must match.
+- **A new offline test.** A chk run on synthetic files leaves `summary.json`, `load.json` and `t1.json`–
+  `t6.json` byte-identical.
+- **Why a part.** The numbers stay traceable to `results/` (AGENTS.md section 2). A plain exploration would
+  not commit them.
+- **Inputs.**
+  - The two Zenodo files come from the cache only (no `allow_download`). If the cache has evicted one, the run
+    stops and the user is asked.
+  - The Gaia DR3 addition comes from the cache. If it was evicted, the same 235 Data Lab queries run again
+    through `ctx.tap` (about 20 MB, within the budget, under the user's consent of 2026-11-23).
+- **New PARAMS**, each used only by `"chk"`: `chk_extra_bin` [−1.6, −1.4], `chk_tol` 0.05,
+  `chk_rapo_pixels` [3.0, 7.0, 0.5], `chk_pixel_min` 20, `chk_rgc_kpc` 4.0, `chk_boot` 200 (floor 200),
+  `chk_frame_tol_deg` 1.0 and `chk_frame_r0_grid` [7.5, 9.0, 0.05].
+- **Runtime.** Loading and checking the two files takes a few minutes (section 8). The diagnostics and the
+  frame test take seconds to a minute. Total about 5–10 minutes.
 
 **What section 5 reports.**
-- The frame check.
-- The Part A table: every variant × the nine bins, with n and SE; the two quoted points; the referee's Fig. 6
-  readings, marked approximate.
+- The frame test (every convention's median angle, and the free R0).
+- The Part A table: every variant × the nine bins, with n and SE; the distances at the two quoted points; the
+  figure readings, marked approximate.
 - The curve label.
-- The Part B table: every sample × three thresholds, with each statement's primary and secondary labels.
+- The Part B table: every sample × three thresholds, with each statement's primary and secondary labels, and
+  the ϖ_corr ≤ 0 and no-parallax counts.
 - The subset label and the Fig. 4 / Section IV lists.
 - The two "not testable" causes.
 
