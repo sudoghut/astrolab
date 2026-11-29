@@ -1,6 +1,7 @@
 """Provenance: every number must be traceable to a query, a data release and a time."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import asdict, dataclass, field
@@ -41,15 +42,22 @@ class ProvenanceLog:
             rec["label"] = label
         self.records.append(rec)
 
-    def write(self, path: Path) -> None:
+    def write(self, path: Path, archive: tuple[Path, str] | None = None) -> None:
         """Write the log. Small logs keep the plain format ({"generated_at", "inputs"}); a log whose
         plain form would exceed COMPACT_ABOVE_BYTES (a query-heavy study) is written in the
-        lossless templated format, which `expand` turns back into the plain form."""
+        lossless templated format, which `expand` turns back into the plain form.
+
+        archive = (root, subdir): if the templated form still exceeds SIZE_WARN_BYTES, the full
+        templated file is written to root/subdir (outside the project, e.g. the cache directory)
+        and `path` gets the digested form (see `digest`), which records the full copy's location
+        relative to root, its sha256 and size. Without archive the full form is written to path."""
         path.parent.mkdir(parents=True, exist_ok=True)
         doc = {"generated_at": now_iso(), "inputs": self.records}
         text = json.dumps(doc, indent=2)
         if len(text.encode("utf-8")) > COMPACT_ABOVE_BYTES and compactable(self.records):
             text = _dump_compact(compact(doc))
+            if archive is not None and len(text.encode("utf-8")) > SIZE_WARN_BYTES:
+                text = archive_and_digest(text, path.name, *archive)
         path.write_text(text, encoding="utf-8")
         size = len(text.encode("utf-8"))
         if size > SIZE_WARN_BYTES:
@@ -71,7 +79,7 @@ COMPACT_FORMAT = "templated-v1"
 _NUM = re.compile(r"(?<![A-Za-z_\d.])-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")
 _SLOT = re.compile(r"\{\{|\}\}|\{\}")
 _HOIST = ("source", "release")
-_RESERVED = ("request_template", "request_params")
+_RESERVED = ("request_template", "request_params", "request_params_digest")
 HOW_TO_READ = (
     "astrolab.provenance.expand(json) restores the plain records. By hand: a record's request is "
     "templates[request_template] (0-based) with each {} slot filled, in order, by request_params; "
@@ -134,9 +142,17 @@ def compact(doc: dict[str, Any]) -> dict[str, Any]:
             "defaults": defaults, "templates": list(templates), "inputs": out}
 
 
-def expand(doc: dict[str, Any]) -> dict[str, Any]:
-    """The plain form {"generated_at", "inputs": [records with "request"]} of either format. The
-    records are equal to the originals as dicts (the key order may differ)."""
+def expand(doc: dict[str, Any], full: str | None = None) -> dict[str, Any]:
+    """The plain form {"generated_at", "inputs": [records with "request"]} of any format. The
+    records are equal to the originals as dicts (the key order may differ). A digested doc needs
+    the text of its full copy as full (checked against the digests first)."""
+    if doc.get("format") == DIGEST_FORMAT:
+        if full is None:
+            raise ValueError("digested provenance: pass the full copy, "
+                             f"<astrolab cache>/{doc['digested_from']['location']}, as full=")
+        if not matches_digest(doc, full):
+            raise ValueError("the full copy does not match the digested provenance")
+        return expand(json.loads(full))
     if doc.get("format") != COMPACT_FORMAT:
         return doc
     templates, defaults = doc["templates"], doc.get("defaults", {})
@@ -147,6 +163,85 @@ def expand(doc: dict[str, Any]) -> dict[str, Any]:
         r["request"] = _fill(templates[rec["request_template"]], rec["request_params"])
         inputs.append(r)
     return {"generated_at": doc["generated_at"], "inputs": inputs}
+
+
+# ---------------------------------------------------------------------------------------------
+# Digested form (T-071). A templated log can still be megabytes when single requests carry long
+# varying lists (e.g. 469,041 Gaia source_ids in 235 IN (...) queries, study 012). The digested form
+# replaces each request_params list with at least DIGEST_MIN_PARAMS entries by a fingerprint
+# {"count", "sha256", "first", "last"}; every other field is kept. The full templated file is kept
+# outside the project, and the digested file records where (relative to the cache directory, so no
+# local user path enters results/), its sha256 and size. The digested form alone cannot restore
+# those requests: `expand(digested, full=...)` checks the full copy against the digests and
+# expands it.
+
+DIGEST_MIN_PARAMS = 100
+DIGEST_FORMAT = "templated-v1-digested"
+HOW_TO_READ_DIGESTED = (
+    HOW_TO_READ + " Records with request_params_digest instead of request_params are fingerprints: "
+    "count, sha256 of the parameters joined by newlines, first and last parameter. The full file "
+    "(digested_from: location relative to the astrolab cache directory, sha256, bytes) restores "
+    "them: astrolab.provenance.expand(json, full=full_json).")
+
+
+def params_fingerprint(params: list[str]) -> dict[str, Any]:
+    return {"count": len(params), "sha256": hashlib.sha256("\n".join(params).encode("utf-8")).hexdigest(),
+            "first": params[0], "last": params[-1]}
+
+
+def digest(doc: dict[str, Any], full_location: str, full_text: str) -> dict[str, Any]:
+    """The digested form of a templated doc whose full text (as written) is full_text."""
+    if doc.get("format") != COMPACT_FORMAT:
+        raise ValueError("digest needs the templated format")
+    out = []
+    for rec in doc["inputs"]:
+        params = rec["request_params"]
+        if len(params) >= DIGEST_MIN_PARAMS:
+            rec = {k: v for k, v in rec.items() if k != "request_params"}
+            rec["request_params_digest"] = params_fingerprint(params)
+        out.append(rec)
+    data = full_text.encode("utf-8")
+    return {"generated_at": doc["generated_at"], "format": DIGEST_FORMAT,
+            "how_to_read": HOW_TO_READ_DIGESTED,
+            "digested_from": {"location": full_location, "sha256": hashlib.sha256(data).hexdigest(),
+                              "bytes": len(data), "min_params": DIGEST_MIN_PARAMS},
+            "defaults": doc["defaults"], "templates": doc["templates"], "inputs": out}
+
+
+def archive_and_digest(full_text: str, name: str, root: Path, subdir: str) -> str:
+    """Write full_text to root/subdir/<stem>-<generated_at>.json and return the digested text."""
+    doc = json.loads(full_text)
+    stamp = re.sub(r"[^0-9A-Za-z]", "", doc["generated_at"])
+    rel = f"{subdir.strip('/')}/{Path(name).stem}-{stamp}.json"
+    target = Path(root) / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(full_text.encode("utf-8"))  # bytes as hashed (no newline translation)
+    return _dump_compact(digest(doc, rel, full_text))
+
+
+def matches_digest(digested: dict[str, Any], full_text: str) -> bool:
+    """True if full_text is the full copy the digested doc was made from."""
+    ref = digested["digested_from"]
+    if hashlib.sha256(full_text.encode("utf-8")).hexdigest() == ref["sha256"]:
+        return True
+    # the file may have been rewritten with other line endings; fall back to the content
+    full = json.loads(full_text)
+    if full.get("format") != COMPACT_FORMAT or full["generated_at"] != digested["generated_at"]:
+        return False
+    if full["templates"] != digested["templates"] or full["defaults"] != digested["defaults"]:
+        return False
+    if len(full["inputs"]) != len(digested["inputs"]):
+        return False
+    for f, d in zip(full["inputs"], digested["inputs"]):
+        if "request_params_digest" in d:
+            if params_fingerprint(f["request_params"]) != d["request_params_digest"]:
+                return False
+            if {k: v for k, v in f.items() if k != "request_params"} != \
+                    {k: v for k, v in d.items() if k != "request_params_digest"}:
+                return False
+        elif f != d:
+            return False
+    return True
 
 
 def _dump_compact(doc: dict[str, Any]) -> str:

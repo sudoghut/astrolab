@@ -230,9 +230,13 @@ README 第 8 节的入口，用 `python -m astrolab explore` 运行，不属于�
 - 计入 200 MB 研究预算的是 19.8 MB（19,794,952 字节），主要是补充数据的 235 次 Gaia DR3 查询：469,041 个
   id 返回 469,041 行，没有未匹配的。
 - 两个 Zenodo 文件（213.8 MB）按用户 2026-11-21 的同意不计入预算。
-- `provenance.json` 为 9.9 MB，主要是 235 次查询中的 469,041 个 `source_id`，已经是模板压缩格式。它超过结果
-  文件 1 MB 的约定（AGENTS.md 1.1），所以**没有入库**；是否以及如何入库等用户决定。完整文件保存在项目之外：
-  `%LOCALAPPDATA%\astrolab\Cache\s012_provenance_full\provenance_2026-11-24.json`。
+- 运行的来源记录（provenance）在模板压缩格式下为 9.9 MB，主要是 235 次查询中的 469,041 个 `source_id`，超过结果
+  文件 1 MB 的约定（AGENTS.md 1.1）。按用户的决定（2026-11-29，方案 A），核心库新增摘要格式（digested form，T-071，
+  design/029）：`results/provenance.json`（146 kB）保留每条记录与每个字段，但可变参数不少于 100 个的请求只记指纹
+  （个数、sha256、第一个与最后一个参数），不记完整列表（237 条中的 234 条）。完整的模板格式文件保存在项目之外：
+  `<astrolab 缓存目录>/provenance_full/012-m12-poor-old-heart/provenance-20261125T0424540000.json`（10,405,257 字节；其 sha256 与大小记在 `digested_from` 中），
+  `astrolab.provenance.expand(json, full=...)` 先用指纹核对它，再还原每条请求。摘要文件由本次运行自己的记录生成，
+  没有重新运行；以后的正式运行在模板格式超过 1 MB 时自动写出这种格式。
 
 **载入检查（`load.json`）。**
 - L1：两个 MD5 都一致。
