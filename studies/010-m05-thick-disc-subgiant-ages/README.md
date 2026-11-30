@@ -2346,7 +2346,7 @@ negative statistic. Check (a) passed. `r1_floor2.json` 201 kB. The pause and res
 **Part A (label A on the e = r·τ sets).** All 18 (g, variant, bin) read "the gap-free sharp-edge null reproduces
 the data's dip". No sharp-edged latent was matched to the data: ΔNLL_match = 910–1986 in all nine (variant, bin)
 cells against the cutoff 10 (the fill adds 0.41–0.44 / 0.33–0.35 / 0.035–0.040 of the mass in bins [−0.7, −0.5) /
-[−0.5, −0.3) / [−0.3, −0.1), the cliff removes 0.17–0.18 / 0.13 / 0.095–0.097), so reading A gives no reading for
+[−0.5, −0.3) / [−0.3, −0.1), the cliff removes 0.16–0.18 / 0.13 / 0.095–0.097), so reading A gives no reading for
 term N and Full in the deciding bin.
 
 - Every part-A mock fit has a component at the 0.1 Gyr floor (floor rate 1.00 in all 36 sets), and 90–100% have a
@@ -2377,13 +2377,21 @@ term N and Full in the deciding bin.
   10.62 in bin [−0.3, −0.1); T4_all 9.72 / 13.65 / 14.03 and 18.27 / 20.58 / 20.05, equal to R1-FLOOR's same-K
   ΔNLL within 0.006; the recorded-fit T5 agrees with T5_all within 0.003. In bin [−0.5, −0.3) T4_all has p 0.039 /
   0.020 / 0.961 and power 0.00 / 0.14 / 0.04.
-- Truths (BIC chose K = 5 for every truth). Bin [−0.5, −0.3): the wide and narrow truths are the same mixture, with
+- Truths (BIC chose K = 5 for every truth). Bin [−0.5, −0.3): the wide and narrow truths are essentially the same mixture (equal to optimiser precision), with
   the old ridge at μ 10.51–10.53 Gyr and σ 0.405 / 0.334 / 0.311 Gyr (E / N / Full) in both; no component is at
   the 0.1 Gyr floor (the smallest σ, 0.264–0.266 Gyr, is the young 2.7 Gyr peak). Bin [−0.3, −0.1): the wide old
   ridge sits at the 0.3 Gyr bound (μ 9.88–9.92 Gyr), the narrow one at the 0.1 Gyr bound (μ 9.93–9.96 Gyr); both
   truths also carry a component of weight about 0.001 at the μ = 25 Gyr bound.
 - Floor-collapse rates (stage-3 fit at the 0.1 floor with a valley d < 0.25), wide / narrow truth: bin
   [−0.5, −0.3) 0 / 0 (S15E, S15N) and 0.72 / 0.68 (Full); bin [−0.3, −0.1) 0 / 0.10, 0 / 0.08, 0.08 / 0.08.
+- Wide-truth T5_old quantiles (5th / 50th / 95th): bin [−0.5, −0.3) 0.0000 / 0.0011 / 0.33 (S15E), 0.0001 / 0.087 /
+  1.59 (S15N), 0.0001 / 0.063 / 17.8 (Full); bin [−0.3, −0.1) 0.0000 / 0.0032 / 0.72, 0.0000 / 0.0009 / 0.67,
+  0.0000 / 0.0002 / 0.49. Mean time per mock 2.5–6.9 s in part A (3.97 s on average over the sets) and 3.4–7.0 s in
+  the control; part B's per-mock times are not in `r1_floor2.json`. Peak memory 2,934.9 MB.
+- *Records deviation (post hoc).* For each part-A mock `r1_floor2.json` keeps only d and the valley flag, with the
+  per-set summaries; the other per-mock fields listed in 2.11's "Recorded per mock" (valley age, edge, K, use of
+  fit (i), the bound counts) were not written to it. This deviates from 2.11's recording plan; the labels, which use
+  the set counts, are unaffected, and part A is read as uninformative anyway. Recording them is part of T-075.
 
 **Reading (post hoc, 2026-11-30, after the referee; no verdict on XR22's claim; the labels above stay as
 registered).**
@@ -2556,7 +2564,7 @@ recorded. Triage (all post hoc):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | In bin [−0.5, −0.3) the BIC-chosen truths are K = 5 and the wide and narrow truths are the same mixture (old ridge μ 10.51–10.53 Gyr, σ 0.405 / 0.334 / 0.311 Gyr in both), so the power is about 0 by construction; the registered reading ("cannot tell the two truths apart at this sample size") misstates the cause: with K = 5 the fit at the 0.1 floor does not use the floor (T5_old ≈ 0). The 2.1 verdict uses K ≤ 4, where the fit does sit on the floor; the K = 4 cost (T4_old) was not computed | yes (`m0.mix_unpack` on the truths; we add that no component is at the 0.1 floor, the smallest σ being the young peak's 0.264–0.266 Gyr) | **Accepted** (important): label as registered; section 5.7 states the cause; T4_old in T-075 |
+| 1 | In bin [−0.5, −0.3) the BIC-chosen truths are K = 5 and the wide and narrow truths are essentially the same mixture (equal to optimiser precision) (old ridge μ 10.51–10.53 Gyr, σ 0.405 / 0.334 / 0.311 Gyr in both), so the power is about 0 by construction; the registered reading ("cannot tell the two truths apart at this sample size") misstates the cause: with K = 5 the fit at the 0.1 floor does not use the floor (T5_old ≈ 0). The 2.1 verdict uses K ≤ 4, where the fit does sit on the floor; the K = 4 cost (T4_old) was not computed | yes (`m0.mix_unpack` on the truths; we add that no component is at the 0.1 floor, the smallest σ being the young peak's 0.264–0.266 Gyr) | **Accepted** (important): label as registered; section 5.7 states the cause; T4_old in T-075 |
 | 2 | The manual pause and resume are not recorded in `r1_floor2.json` (`mocks.resumed` false, `resumes` empty, `runtime_h` 0.98 and `run_info_floor2.json` cover the second session only; `elapsed_h_total` 4.26 is right): `MockStore` records resumes only after a stop at the 16 h limit. The code was unchanged between the sessions except `parts` (not in the key), the truths were compared exactly on resume and the streams are deterministic, so the numbers are unaffected | yes | **Accepted** as a records limitation; documented in section 5.7 and `log.md`; the fix is in T-075 |
 | 3 | Label A ignores where the valley is. With no matched null, g/F = 0.36 and 0.53 driving floor collapse in 100% of mocks, and no mock valley within 0.5 Gyr of the data's, the 18 "reproduces" labels carry essentially no information about the data's dip | yes | **Accepted**: section 5.7 does not present part A as support for "the dip is an artefact" |
 | 4 | Bin [−0.3, −0.1)'s "prefer a narrow component" may reflect misspecification rather than a narrow population: the data's T5_old is also in the tail of the narrow truth (narrow mocks ≥ data 0 / 1 / 2 of 50), the narrow truth sits on the 0.1 bound, a burst narrower than 0.1 Gyr is implausible, and over-deconvolution (true errors smaller than F·e) or an age pile-up near 9.9 Gyr would give the same | yes (the counts) | **Accepted** (key caveat): the label stands as registered but does not establish a real narrow population; T-075 |
