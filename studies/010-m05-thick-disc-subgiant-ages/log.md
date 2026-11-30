@@ -5,6 +5,7 @@
 
 ## 2026-11-29（R1-FLOOR2 预注册，T-067 第二步）
 
+- 正式运行完成（2026-11-30 10:21，退出码 0）：从检查点恢复一次（暂停见下条），两段会话合计 4.26 h（本段 0.98 h，3,544 s），缩减规则未触发，57 组 × 50 个模拟全部完成、无失败，检查 (a) 无输入或拟合不一致；A 部分 18 个标签都是"the gap-free sharp-edge null reproduces the data's dip"；B 部分箱 [−0.5, −0.3)（S15E/S15N/Full_1）为"undetermined (power)"，箱 [−0.3, −0.1)（_2）为"the data prefer a narrow component beyond floor collapse"。结果 r1_floor2.json（201 kB）、provenance_floor2.json、run_info_floor2.json 与 `parts` 改回 `["err"]` 同一提交。
 - 正式运行按用户要求暂停（2026-11-29 约 17:40，用户："一会儿我想要暂停一下，你是否可以先暂停，然后记录好进度，下次运行的时候可以直接开始"）：停止时已用 3.28 h（会话计时 11,796 s），检查点（checkpoint）中 2,430/2,850 个模拟（A 部分 2,250 个全部完成；后段 600 个中完成约 180 个），缩减规则未触发（首轮投影 5.54 h），未写 stopped.json（不是 16 h 停止规则）。检查点在 `%LOCALAPPDATA%/astrolab/Cache/s010_floor2_mocks/827040e6ebfe5f2dbe8eb074`（4 MB），中断进程留下的锁文件（lock）已在确认进程退出后删除。恢复：在本分支、`parts` 仍为 `["floor2"]`、线程变量不设的情况下重跑 `python -m astrolab run 010`，自动从检查点续跑；用户的上述要求即恢复同意。注意：缓存清理（cache prune/clear）会删掉检查点。
 - 正式运行开始：`parts` 暂设为 `["floor2"]`（运行后与结果同一提交改回 `["err"]`），线程变量不设（与 r1_errcal.json 一致），机器上没有其他研究运行。
 - 代码 Codex 一轮：没有严重问题，代码通过双闸；小问题已改（B 部分数据的 T5_old、T5_all 或 T4_all 不是有限值时在计算 p 与功效之前即为"not evaluable (data fits)"，模拟的统计量不是有限值时算作失败的模拟；端到端测试核对 `main_floor2` 保存的完整 `r1_floor2` 对象的大小与没有私有字段；补测试）。正式运行由协调者触发。
