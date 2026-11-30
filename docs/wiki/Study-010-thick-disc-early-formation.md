@@ -4,10 +4,10 @@
 
 *Paper: Xiang & Rix 2022, "A time-resolved picture of our Milky Way's early formation history", Nature 603, 599, arXiv:2203.12110. Study:
 [`studies/010-m05-thick-disc-subgiant-ages`](https://github.com/sudoghut/astrolab/tree/main/studies/010-m05-thick-disc-subgiant-ages) (web page: [online](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)).
-Status: concluded (2026-11-16). Last updated: 2026-11-29 (see the changelog at the end). The source of this page lives in the main repository at
+Status: concluded (2026-11-16). Last updated: 2026-11-30 (see the changelog at the end). The source of this page lives in the main repository at
 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki); edit it there.*
 
-*中文标题：银河系的盘何时开始形成？二十五万颗亚巨星的年龄。状态：已结束（2026-11-16）。论文：Xiang & Rix 2022，Nature 603, 599，arXiv:2203.12110。研究：[`studies/010-m05-thick-disc-subgiant-ages`](https://github.com/sudoghut/astrolab/tree/main/studies/010-m05-thick-disc-subgiant-ages)（网页：[在线版](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)）。最后更新：2026-11-29（见文末"研究进展"）。本页源文件在主仓库的 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki) 中，请在那里修改。*
+*中文标题：银河系的盘何时开始形成？二十五万颗亚巨星的年龄。状态：已结束（2026-11-16）。论文：Xiang & Rix 2022，Nature 603, 599，arXiv:2203.12110。研究：[`studies/010-m05-thick-disc-subgiant-ages`](https://github.com/sudoghut/astrolab/tree/main/studies/010-m05-thick-disc-subgiant-ages)（网页：[在线版](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)）。最后更新：2026-11-30（见文末"研究进展"）。本页源文件在主仓库的 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki) 中，请在那里修改。*
 
 ---
 
@@ -399,6 +399,22 @@ narrowest allowed component width raised from 0.1 to 0.2 and 0.3 Gyr (README sec
   four-component rule needs the floor; whether the data do is open (step 2). A likelihood-ratio test by parametric bootstrap (a wide and a narrow truth, both floors,
   five components allowed) joins the sharp-edged null in T-067 step 2.
 
+**A sharp-edged null and a likelihood-ratio test of the floor (R1-FLOOR2, T-067 step 2, 2026-11-30).** Two
+simulation checks (README sections 2.11 and 5.7), about 4.3 h.
+
+- **Part A, as registered,** reads "the gap-free sharp-edge null reproduces the data's dip" in all 18 cells. But
+  none of the sharp-edged age distributions fits the data (its likelihood is worse by 910–1986 against an allowed 10),
+  every mock fit collapses onto the narrowest width, and no mock dip lies within 0.5 Gyr of the data's. The referee
+  (post hoc) therefore reads part A as uninformative: it is not evidence that the dip is an artefact.
+- **Part B, as registered:** in the deciding bin [−0.5, −0.3) "undetermined (power)"; in bin [−0.3, −0.1) "the data
+  prefer a narrow component beyond floor collapse" (p = 1/51 in all three variants).
+- **What that means (referee, post hoc).** In the deciding bin, once five components are allowed the best fit no
+  longer needs the narrowest width, so the wide and narrow truths are the same and the test has no power by
+  construction; the four-component cost, which matters for the registered verdict, was not computed. In the next
+  bin the data prefer the narrowest allowed old ridge to a 0.3 Gyr one, but a burst that narrow is implausible and
+  ages fitted with too large an error scale, or an age pile-up near 9.9 Gyr, would give the same result. Follow-up:
+  T-075.
+
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
 reruns any fit with changed parameters (for example the J_φ cut, the error cut or the high-α
 threshold) without touching the formal results; see the study README section 8.
@@ -428,6 +444,11 @@ threshold) without touching the formal results; see the study README section 8.
 
 Newest first.
 
+- 2026-11-30: R1-FLOOR2 (T-067 step 2, pre-registered README 2.11): part A "reproduces" in all 18 cells but no
+  matched null (uninformative, referee); part B "undetermined (power)" in the deciding bin and "the data prefer a
+  narrow component beyond floor collapse" in bin [−0.3, −0.1) (p = 1/51). Referee (post hoc): with K = 5 the
+  deciding bin's best fit needs no floor and the K = 4 cost was not computed; the bin [−0.3, −0.1) preference may
+  come from error-scale misspecification. T-067 done; T-075 registered.
 - 2026-11-29: R1-FLOOR (T-067 step 1, pre-registered README 2.10): the nine 2.81 fits refitted with the width
   floor at 0.2 and 0.3 Gyr; term N and Full "no longer reproduced" at both floors ("rests on the width floor"),
   term E unchanged. Referee: a reported-only weight bug (fixed, rerun identical); all fits at the K = 4 cap and
@@ -642,6 +663,12 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **按登记，** N 项与 Full 在两个下限下都不再复现：箱 [−0.5, −0.3) 中决定性的下凹在 0.2 Gyr 时升到 0.277–0.289、0.3 Gyr 时升到 0.318–0.330，超过 0.25，这只由数据决定。主变体仍为"未复现"。失去的判定读作"未复现"还是"无法判定"仍未确定，因为新下限下的功效没有计算。
 - **但数据还不能区分两种说法（审稿，事后）。** 每个拟合都用到四个成分的上限；在原来下限下记录的五个成分的拟合在决定性的箱 [−0.5, −0.3) 不用任何落在下限的成分，就让下凹保持在 0.25 以下（0.13–0.18）。所以结果说明登记的四成分规则需要这个下限；数据是否需要它尚未确定（第二步）。参数自助法的似然比检验（宽的与窄的真值、两个下限、允许五个成分）与陡峭边缘的零假设一起列入 T-067 第二步。
 
+**陡峭边缘的零假设与下限的似然比检验（R1-FLOOR2，T-067 第二步，2026-11-30）。** 两项模拟检验（README 第 2.11 与 5.7 节），约 4.3 小时。
+
+- **A 部分按登记**在全部 18 格中读作"the gap-free sharp-edge null reproduces the data's dip"。但没有一个陡峭边缘的年龄分布能拟合数据（似然差 910–1986，允许值为 10），每个模拟拟合都塌缩到最窄的宽度，也没有一个模拟的下凹与数据相差 0.5 Gyr 以内。因此审稿人（事后）认为 A 部分没有信息量：它不是"下凹是人为产物"的证据。
+- **B 部分按登记：** 决定性的箱 [−0.5, −0.3) 为"undetermined (power)"；箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（三个变体 p 都是 1/51）。
+- **这意味着什么（审稿，事后）。** 在决定性的箱中，一旦允许五个成分，最好拟合就不再需要最窄的宽度，所以宽真值与窄真值相同，检验按构造没有功效；而对登记判定有意义的四成分代价没有计算。在下一个箱中，数据偏好允许的最窄老脊而不是 0.3 Gyr 的老脊，但这么窄的爆发不合理，用过大的误差尺度拟合年龄、或 9.9 Gyr 附近的年龄堆积也会给出同样的结果。后续：T-075。
+
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
 ### 术语表
@@ -667,6 +694,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 按时间倒序。
 
+- 2026-11-30：R1-FLOOR2（T-067 第二步，预注册见 README 2.11）：A 部分 18 格都是"reproduces"，但没有匹配的零假设（没有信息量，审稿）；B 部分决定性箱为"undetermined (power)"，箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（p = 1/51）。审稿（事后）：允许 K = 5 时决定性箱的最好拟合不需要下限，K = 4 的代价没有计算；箱 [−0.3, −0.1) 的偏好可能来自误差尺度设定错误。T-067 完成；登记 T-075。
 - 2026-11-29：R1-FLOOR（T-067 第一步，预注册见 README 2.10）：把 2.81 下的九个拟合以宽度下限 0.2 与 0.3 Gyr 重拟合；N 项与 Full 两个下限都"no longer reproduced"（"取决于宽度下限"），E 项不变。审稿：只作报告的权重错误（已修正，重跑结果相同）；所有拟合都在 K = 4 上限，K = 5 拟合保留下凹，所以下限塌缩与窄族群尚未区分（事后）；似然比检验加入第二步。
 - 2026-11-24：R1-ERRMM（T-064，预注册见 README 2.9）：f 不匹配的零假设（以 f = 1.0 与 1.5 生成、以 2.81 拟合的 3,600 个模拟）与数据下凹深度的自助法；运行因系统内存不足被终止一次，经用户同意续跑；检查通过。"nulls drawn at f = 1.0: not reproduced; nulls drawn at f = 1.5: not reproduced"（N 项与 Full：复现，对 f 不匹配稳健）；自助法：主变体与 Full 稳定，N 项不稳定（更新第三部分）。独立审稿已做：零假设没有陡峭的老边缘，而拟合有成分落在允许的最窄宽度（事后）；加宽下限的重拟合与陡峭边缘的零假设已登记（T-067）。
 - 2026-11-23：R1-ERRCAL（T-059，预注册见 README 2.8）：把误差尺度放进拟合，在 f = 2.0 与 2.81 下校准 R1（5,400 个模拟；复现检查通过；第一次会话因系统内存不足被终止，经用户同意续跑）。"at f = 2.0: not reproduced; at f = 2.81: not reproduced"（N 项与 Full 在 2.81 复现，余量 0.01–0.02）（更新第三部分）。独立审稿已做；尺度不匹配的检验已登记（T-064）。

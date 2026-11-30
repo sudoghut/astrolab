@@ -2334,6 +2334,83 @@ has a valley):
   and a narrow truth (the floor-0.1 fit), each fitted at both floors with K = 5 allowed or the cap raised, next
   to the sharp-edged null.
 
+### 5.7 R1-FLOOR2: a gap-free sharp-edge null and a likelihood-ratio test of the width floor (T-067 step 2; run 2026-11-29/30)
+
+Pre-registered in section 2.11 (passed the dual gate before any simulation). Formal run `"parts": ["floor2"]`,
+thread variables unset as in R1-ERRCAL. The run was paused by hand at the user's request after 3.28 h (2,430 of
+2,850 mocks checkpointed) and resumed from the checkpoints; 4.26 h in all (second session 0.98 h). The reduction
+rule was not triggered (first projection 5.54 h against the 10 h budget): 57 sets of 50 mocks, none failed, no
+negative statistic. Check (a) passed. `r1_floor2.json` 201 kB. The pause and resume are not recorded in
+`r1_floor2.json` (a records limitation, section 6, R1-FLOOR2 point 2).
+
+**Part A (label A on the e = r·τ sets).** All 18 (g, variant, bin) read "the gap-free sharp-edge null reproduces
+the data's dip". No sharp-edged latent was matched to the data: ΔNLL_match = 910–1986 in all nine (variant, bin)
+cells against the cutoff 10 (the fill adds 0.41–0.44 / 0.33–0.35 / 0.035–0.040 of the mass in bins [−0.7, −0.5) /
+[−0.5, −0.3) / [−0.3, −0.1), the cliff removes 0.17–0.18 / 0.13 / 0.095–0.097), so reading A gives no reading for
+term N and Full in the deciding bin.
+
+- Every part-A mock fit has a component at the 0.1 Gyr floor (floor rate 1.00 in all 36 sets), and 90–100% have a
+  valley with d < 0.25. The mocks' dips are deeper than the data's (q_s 0.000–0.049 against data d 0.054–0.271):
+  in the e = r·τ sets, 41–47 of 50 at g = 1.0 and 12–22 of 50 at g = 1.5 in bin [−0.7, −0.5), and 50 of 50 in the
+  other two bins, have a valley with d ≤ the data's d. No mock valley in any of the 36 sets lies within 0.5 Gyr of
+  the data's valley age.
+- Matched control (g = F = 2.81, e = r·τ, no label): floor rate 0.00–0.18; mocks with a valley and d ≤ the data's
+  d: bin [−0.7, −0.5) 0 of 50 in every variant, bin [−0.5, −0.3) 23 / 2 / 0 (S15E / S15N / Full), bin [−0.3, −0.1)
+  16 / 31 / 0; valleys within 0.5 Gyr of the data's: 0 / 0 / 0, 9 / 2 / 0, 14 / 35 / 0.
+
+**Part B (primary statistic T5_old; 50 wide-truth and 50 narrow-truth mocks per cell, no failed mock, pinned rate
+0 for the data and every set).**
+
+| Bin | Variant | Data T5_old | p | Power | Label B |
+|---|---|---|---|---|---|
+| [−0.5, −0.3) | S15E | 0.00013 | 0.627 | 0.00 | undetermined (power) |
+| [−0.5, −0.3) | S15N | 0.00037 | 0.784 | 0.08 | undetermined (power) |
+| [−0.5, −0.3) | Full | 0.0012 | 0.686 | 0.02 | undetermined (power) |
+| [−0.3, −0.1) | S15E | 7.52 | 0.0196 | 0.54 | the data prefer a narrow component beyond floor collapse |
+| [−0.3, −0.1) | S15N | 10.50 | 0.0196 | 0.68 | the data prefer a narrow component beyond floor collapse |
+| [−0.3, −0.1) | Full | 10.62 | 0.0196 | 0.74 | the data prefer a narrow component beyond floor collapse |
+
+- Reading B (deciding bin, term N and Full, as registered): "the test cannot tell the two truths apart at this
+  sample size", the same for both, so not mixed. Bin [−0.3, −0.1) has no registered reading. p = 0.0196 = 1/51 is
+  the smallest p attainable with 50 mocks.
+- Secondary statistics (no labels): T5_all of the data 1.74 / 1.88 / 1.71 in bin [−0.5, −0.3) and 7.52 / 10.50 /
+  10.62 in bin [−0.3, −0.1); T4_all 9.72 / 13.65 / 14.03 and 18.27 / 20.58 / 20.05, equal to R1-FLOOR's same-K
+  ΔNLL within 0.006; the recorded-fit T5 agrees with T5_all within 0.003. In bin [−0.5, −0.3) T4_all has p 0.039 /
+  0.020 / 0.961 and power 0.00 / 0.14 / 0.04.
+- Truths (BIC chose K = 5 for every truth). Bin [−0.5, −0.3): the wide and narrow truths are the same mixture, with
+  the old ridge at μ 10.51–10.53 Gyr and σ 0.405 / 0.334 / 0.311 Gyr (E / N / Full) in both; no component is at
+  the 0.1 Gyr floor (the smallest σ, 0.264–0.266 Gyr, is the young 2.7 Gyr peak). Bin [−0.3, −0.1): the wide old
+  ridge sits at the 0.3 Gyr bound (μ 9.88–9.92 Gyr), the narrow one at the 0.1 Gyr bound (μ 9.93–9.96 Gyr); both
+  truths also carry a component of weight about 0.001 at the μ = 25 Gyr bound.
+- Floor-collapse rates (stage-3 fit at the 0.1 floor with a valley d < 0.25), wide / narrow truth: bin
+  [−0.5, −0.3) 0 / 0 (S15E, S15N) and 0.72 / 0.68 (Full); bin [−0.3, −0.1) 0 / 0.10, 0 / 0.08, 0.08 / 0.08.
+
+**Reading (post hoc, 2026-11-30, after the referee; no verdict on XR22's claim; the labels above stay as
+registered).**
+- **Part A is uninformative** (referee, point 3). No sharp-edged latent matched the data (ΔNLL_match ≥ 910), the
+  draw scales g/F = 0.36 and 0.53 drive every mock onto the 0.1 floor, and no mock valley lies near the data's
+  valley age; label A counts dips at any age. The 18 "reproduces" labels therefore say essentially nothing about
+  the data's dip and are not evidence that the dip is an artefact.
+- **In the deciding bin [−0.5, −0.3) the floor question is unresolved** (referee, point 1). Once K = 5 is allowed,
+  the best fit at the 0.1 floor does not use the floor (T5_old ≈ 0), so the wide and narrow truths coincide and
+  the power is about 0 by construction; the registered reading ("cannot tell the two truths apart at this sample
+  size") misstates the cause. The 2.1 verdict uses K ≤ 4, where the fit does sit on the 0.1 floor; the cost of
+  widening only the old side at K = 4 (T4_old) was not computed.
+- **In bin [−0.3, −0.1) the data prefer a floor-bound old ridge over a 0.3 Gyr one (p = 1/51), but this does not
+  establish a narrow population** (referee, point 4). The data's T5_old is also in the tail of the narrow truth
+  (narrow mocks with T5_old ≥ the data's: 0, 1 and 2 of 50 for E / N / Full), the narrow truth itself sits on the
+  0.1 Gyr bound, a burst narrower than 0.1 Gyr is astrophysically implausible, and over-deconvolution (true errors
+  smaller than F·e) or an age pile-up near 9.9 Gyr would give the same result. This is registered as T-075.
+- Part B tests the width of the old ridge, not whether the dip exists: both truths come from the data's own fits
+  and already contain the dip (truth valley d 0.13–0.18 in bin [−0.5, −0.3), 0.001–0.02 in [−0.3, −0.1); referee,
+  point 5).
+- The floor results depend on the S15 error cut (referee, point 6): in bin [−0.5, −0.3) the Full sample collapses
+  onto the floor in 72% of wide-truth mocks against 0% in S15N, and its T4_all has p 0.96 against 0.02 in S15N.
+- **Summary.** Part A uninformative (no matched null); in the deciding bin the floor question is unresolved (with
+  K = 5 the best fit needs no floor; the K = 4 floor cost was not tested); in bin [−0.3, −0.1) the data prefer a
+  floor-bound old ridge to a σ = 0.3 Gyr one (p = 1/51), but error-scale misspecification explains this equally
+  well (referee; T-075).
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-16 (a subagent that saw README sections 1-4, the code, the results, the
@@ -2470,6 +2547,25 @@ recorded. Triage:
 | b8 | "Undetermined" vs "not reproduced": XR22's idealised power split (σ_old 0.82 Gyr, a gap from 7.0 to about 10–11.7 Gyr) is not limited by a 0.3 Gyr floor, so power at the raised floor is probably still high, pointing to "not reproduced" rather than "undetermined" | not computed (the referee's argument, post hoc) | Noted; no change (2.10 leaves this open) |
 | e | Most important additional test: a parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1), from a wide truth (the floor-0.3 refit) and a narrow truth (the floor-0.1 fit), fitted at both floors with K = 5 allowed or the cap raised | – | Added to T-067 step 2, next to the sharp-edged null |
 
+### Referee of R1-FLOOR2 (2026-11-30)
+
+The independent referee was a subagent. It saw README sections 1–4 (2.1 and 2.8–2.11 in particular), the code
+(`run.py`, `m0.py`, `selaux.py`, `test_floor2.py`) and the results files (`r1_floor2.json` and the files it reads),
+but not sections 5–8 or `log.md`. It recomputed p and power exactly from the per-mock statistics and found them as
+recorded. Triage (all post hoc):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | In bin [−0.5, −0.3) the BIC-chosen truths are K = 5 and the wide and narrow truths are the same mixture (old ridge μ 10.51–10.53 Gyr, σ 0.405 / 0.334 / 0.311 Gyr in both), so the power is about 0 by construction; the registered reading ("cannot tell the two truths apart at this sample size") misstates the cause: with K = 5 the fit at the 0.1 floor does not use the floor (T5_old ≈ 0). The 2.1 verdict uses K ≤ 4, where the fit does sit on the floor; the K = 4 cost (T4_old) was not computed | yes (`m0.mix_unpack` on the truths; we add that no component is at the 0.1 floor, the smallest σ being the young peak's 0.264–0.266 Gyr) | **Accepted** (important): label as registered; section 5.7 states the cause; T4_old in T-075 |
+| 2 | The manual pause and resume are not recorded in `r1_floor2.json` (`mocks.resumed` false, `resumes` empty, `runtime_h` 0.98 and `run_info_floor2.json` cover the second session only; `elapsed_h_total` 4.26 is right): `MockStore` records resumes only after a stop at the 16 h limit. The code was unchanged between the sessions except `parts` (not in the key), the truths were compared exactly on resume and the streams are deterministic, so the numbers are unaffected | yes | **Accepted** as a records limitation; documented in section 5.7 and `log.md`; the fix is in T-075 |
+| 3 | Label A ignores where the valley is. With no matched null, g/F = 0.36 and 0.53 driving floor collapse in 100% of mocks, and no mock valley within 0.5 Gyr of the data's, the 18 "reproduces" labels carry essentially no information about the data's dip | yes | **Accepted**: section 5.7 does not present part A as support for "the dip is an artefact" |
+| 4 | Bin [−0.3, −0.1)'s "prefer a narrow component" may reflect misspecification rather than a narrow population: the data's T5_old is also in the tail of the narrow truth (narrow mocks ≥ data 0 / 1 / 2 of 50), the narrow truth sits on the 0.1 bound, a burst narrower than 0.1 Gyr is implausible, and over-deconvolution (true errors smaller than F·e) or an age pile-up near 9.9 Gyr would give the same | yes (the counts) | **Accepted** (key caveat): the label stands as registered but does not establish a real narrow population; T-075 |
+| 5 | The truths come from the data's own fits and already contain the dip (truth valley d 0.13–0.18 in bin [−0.5, −0.3), 0.001–0.02 in [−0.3, −0.1)), so part B tests the width of the ridge, not the dip's existence | yes (2.1 valley rule on the truths) | **Accepted** (section 5.7) |
+| 6 | Full and S15N behave differently: in bin [−0.5, −0.3) the wide-truth collapse rate is 0.72 in Full and 0 in S15N, and T4_all has p 0.96 (Full) against 0.02 (S15N, power 0.14); conclusions about the floor depend on the S15 error cut | yes | **Accepted** (section 5.7) |
+| 7 | The split age t_v (R1-ERRCAL's K = 4 valley) differs from the truths' K = 5 valleys; the pinned test would not catch a component just below t_v (pinned rate 0, so inactive); the bin [−0.3, −0.1) truths have a weight-0.001 component at the μ = 25 bound (no practical effect). Nesting, T ≥ 0, the K = 5 embedding, the bounds and the p and power formulas were checked | – | Noted; no change |
+| 8 | Literature: Xiang & Rix 2022 (arXiv:2203.12110, checked by the referee through a search); arXiv:2305.13431, arXiv:2607.02940, Haywood et al. 2016 (arXiv:1601.03989) and Bovy, Hogg & Roweis 2011 (arXiv:0905.2979) not verified (the referee's recollection) | partly | Noted; not used |
+| 9 | Most important additional test, in bin [−0.3, −0.1): decompose the data's T5_old ≈ 10 by star or cell between the stage-2 and stage-3 fits (a few stars with small errors near 9.9 Gyr, or a catalogue age spike?); draw wide-truth (σ = 0.3) mocks at g = 2.0 and 2.4 and fit them at F = 2.81 (over-deconvolution check of the label); record T4_old in the deciding bin; make `MockStore` record manual resumes | – | Registered as T-075 (backlog) |
+
 ## 7. Open questions
 
 - **A selection term consistent with the error mechanism (T-031, done).** Re-tested in section 5.1
@@ -2516,6 +2612,13 @@ recorded. Triage:
   cannot yet tell a fit-bound collapse from a narrow real population. Step 2 (open): the sharp-edged null and a
   parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1) (wide truth: the
   floor-0.3 refit; narrow truth: the floor-0.1 fit; fitted at both floors with K = 5 allowed or the cap raised).
+  **Step 2 done (R1-FLOOR2, 2026-11-30, section 5.7; T-067 closed).** Post hoc (referee): the sharp-edged null was
+  not matched to the data, so part A is uninformative; in the deciding bin [−0.5, −0.3) the floor question stays
+  open (with K = 5 the best fit needs no floor, while the 2.1 verdict uses K ≤ 4 and the K = 4 cost of widening the
+  old side was not computed); in bin [−0.3, −0.1) the data prefer a floor-bound old ridge to a 0.3 Gyr one
+  (p = 1/51), which over-deconvolution or an age pile-up would explain as well. Open, registered as T-075: a per-star
+  decomposition of that preference, wide-truth mocks drawn at g = 2.0 and 2.4 and fitted at 2.81, T4_old in the
+  deciding bin, and resume records in `MockStore`.
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.
