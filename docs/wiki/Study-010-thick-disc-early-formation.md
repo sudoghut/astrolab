@@ -409,8 +409,8 @@ simulation checks (README sections 2.11 and 5.7), about 4.3 h.
 - **Part B, as registered:** in the deciding bin [−0.5, −0.3) "undetermined (power)"; in bin [−0.3, −0.1) "the data
   prefer a narrow component beyond floor collapse" (p = 1/51 in all three variants).
 - **What that means (referee, post hoc).** In the deciding bin, once five components are allowed the best fit no
-  longer needs the narrowest width, so the wide and narrow truths are the same and the test has no power by
-  construction; the four-component cost, which matters for the registered verdict, was not computed. In the next
+  longer needs the narrowest width, so the wide and narrow truths are essentially the same (to optimiser precision) and the test has
+  essentially no power by construction; the four-component cost, which matters for the registered verdict, was not computed. In the next
   bin the data prefer the narrowest allowed old ridge to a 0.3 Gyr one, but a burst that narrow is implausible and
   ages fitted with too large an error scale, or an age pile-up near 9.9 Gyr, would give the same result. Follow-up:
   T-075.
@@ -667,7 +667,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 - **A 部分按登记**在全部 18 格中读作"the gap-free sharp-edge null reproduces the data's dip"。但没有一个陡峭边缘的年龄分布能拟合数据（似然差 910–1986，允许值为 10），每个模拟拟合都塌缩到最窄的宽度，也没有一个模拟的下凹与数据相差 0.5 Gyr 以内。因此审稿人（事后）认为 A 部分没有信息量：它不是"下凹是人为产物"的证据。
 - **B 部分按登记：** 决定性的箱 [−0.5, −0.3) 为"undetermined (power)"；箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（三个变体 p 都是 1/51）。
-- **这意味着什么（审稿，事后）。** 在决定性的箱中，一旦允许五个成分，最好拟合就不再需要最窄的宽度，所以宽真值与窄真值相同，检验按构造没有功效；而对登记判定有意义的四成分代价没有计算。在下一个箱中，数据偏好允许的最窄老脊而不是 0.3 Gyr 的老脊，但这么窄的爆发不合理，用过大的误差尺度拟合年龄、或 9.9 Gyr 附近的年龄堆积也会给出同样的结果。后续：T-075。
+- **这意味着什么（审稿，事后）。** 在决定性的箱中，一旦允许五个成分，最好拟合就不再需要最窄的宽度，所以宽真值与窄真值实质上相同（在优化器精度内），检验按构造几乎没有功效；而对登记判定有意义的四成分代价没有计算。在下一个箱中，数据偏好允许的最窄老脊而不是 0.3 Gyr 的老脊，但这么窄的爆发不合理，用过大的误差尺度拟合年龄、或 9.9 Gyr 附近的年龄堆积也会给出同样的结果。后续：T-075。
 
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
