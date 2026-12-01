@@ -1194,7 +1194,8 @@ projection was 13.29 h ≤ 15 h, so every set has 100 mocks.
   closure set was therefore skipped (fallback of section 4.15).
 
 **f₅ (calibrated, spherical).** Both ends of the interval are open below f5_sph(3.6 kpc) = 0.413. Reported
-without a label: the flattened f₅ is 0.345 at σ_fl = 4.89 kpc and q = 0.436.
+without a label: the flattened f₅ is 0.345 at σ_fl = 4.89 kpc and q = 0.436 (not a calibrated value; see
+section 6, C2).
 
 **Part B, the q grid** (100 mocks per q, |b| ≥ 5°, 29,995 stars per mock). With no σ point value, σ_q =
 3.735 kpc × 2.7/2.2108 = 4.562 kpc (κ = 1.2213, the fallback).
@@ -1207,7 +1208,8 @@ without a label: the flattened f₅ is 0.345 at σ_fl = 4.89 kpc and q = 0.436.
 | 1.0 | 0.698 | [0.680, 0.713] | 3.432 |
 
 - Check (a) passes.
-- The data's q̂ = 0.397 maps to a point value of 0.436, 95% [0.426, 0.447] (normal band [0.427, 0.446]).
+- The data's q̂ = 0.397 maps to a point value of 0.436, 95% [0.426, 0.447] (normal band [0.427, 0.446]) (not a
+  calibrated value; see section 6, C2).
 - The closure set (100 mocks at σ_q and q = 0.436) has median q̂ 0.3985, within 0.005 of 0.397: passed.
 - **Check (c) fails.** The closure set's median flattened σ̂ is 3.486 kpc, 6.7% below the data's 3.735 kpc
   (tolerance 3%).
@@ -1224,7 +1226,7 @@ without a label: the flattened f₅ is 0.345 at σ_fl = 4.89 kpc and q = 0.436.
 | flattened (σ_q = 4.562 kpc, q = 0.436; \|b\| ≥ 5°) | 0.064 | 0.092 | 0.251 | 0.077 | realism not established |
 
 - Each mock's own D(BP − RP) is 0.263–0.267 (spherical) and 0.248–0.254 (flattened).
-- At |b| ≥ 5° the mocks are redder than the data: the median BP − RP is higher by 0.12, 0.21 and 0.24 mag
+- At |b| ≥ 5° the mocks are redder than the data: the median BP − RP is higher by 0.11, 0.21 and 0.24 mag
   (spherical) and 0.12, 0.20 and 0.19 mag (flattened) in the bins 5–10°, 10–20° and 20–30°. At 0–5° the
   difference is 0.01 mag.
 - In the spherical PPC the mocks' median ϖ is lower than the data's by 0.014–0.023 mas in every |b| bin. Its
@@ -1240,7 +1242,7 @@ without a label: the flattened f₅ is 0.345 at σ_fl = 4.89 kpc and q = 0.436.
 
 **What the labels say, before the referee's points.** The calibration maps the data's σ̂ above 2.7 kpc, as
 4.15 expected. But the mapped value lies beyond the grid (> 3.6 kpc), not near the expected 3.2 kpc, so the
-calibrated spherical f₅ is below 0.41. Both PPCs fail on BP − RP, so every label is conditional. q is
+calibrated spherical f₅ is below 0.413. Both PPCs fail on BP − RP, so every label is conditional. q is
 undetermined because the mocks' flattened σ̂ falls 6.7% short of the data's (check (c)).
 
 ## 6. Referee notes
@@ -1309,10 +1311,10 @@ by us.
 
 | # | Point | Status |
 |---|---|---|
-| C1 | **`compute_hours` under-reports.** It sums only Part A, the Part A closure set and the Part B grid (run.py lines 1388–1446 and 1524). The Part B closure set, the completeness sets and the PPCs are not added, so 6.935 h is too low. The wall time was 1.4 + 10.0 + 1.3 h ≈ 12.7 h; the true compute is about 11.5–12.5 h (referee). | Accepted: a records defect with no effect on any label. The statement of 6.9 h is corrected in section 5 and by a correction line in `log.md`. The code fix is T-076 (3). |
+| C1 | **`compute_hours` under-reports.** It sums only Part A, the Part A closure set and the Part B grid (run.py lines 1388–1446 and 1524). The Part B closure set, the completeness sets and the PPCs are not added, so 6.935 h is too low. The wall time was 1.4 + 10.0 + 1.3 h ≈ 12.7 h; the true compute is about 11.5–12.5 h (referee). | Accepted: a records defect with no effect on any label. Section 5 states the under-report; `log.md` has a correction line. The code fix is T-076 (3). |
 | C2 | **The κ rule for σ_q assumed a constant relative bias, and Part A shows it is not constant.** The recovery ratio falls from 0.82 to 0.73 as σ rises, and check (c) caught the mismatch as designed. q̂'s bias also depends on σ: the formal mocks at q = 0.5 and σ = 2.7 kpc gave q̂ 0.406, against 0.447 here at σ_q = 4.56 kpc. That difference is larger than the width of the q interval. | Accepted (post hoc). The q point 0.436 [0.426, 0.447] must not be quoted as a calibrated value. Under the mock model the data (q̂ 0.397) lie far below q = 1 (median q̂ about 0.68–0.70), so "flattened under the mock model" looks robust. That is a post-hoc reading, not the label. T-076 (4) replaces the κ rule. |
 | C3 | **The motivation for the completeness arm is not supported.** Section 4.15 says a completeness falling towards the plane moves q̂ from 1 to about 0.71. At σ_q = 4.56 kpc, q = 1 already gives q̂ 0.698 without thinning and 0.682 with it. The flattening bias is intrinsic to the direction-conditional estimator, and the completeness arm has little power. | Accepted (post hoc). A dated note is added to 4.15; the registered text is unchanged. |
-| C4 | **Both PPCs fail badly, and σ̂ is beyond the grid. The most likely driver is that the Gaussian is the wrong model.** At \|b\| ≥ 5°, where dust is small, the mocks are 0.1–0.2 mag redder in BP − RP (D ≈ 0.25–0.27), and their ϖ is lower by 0.014–0.023 mas in every \|b\| bin. T2b's data prefer a cored power law (ΔBIC 9,539, α = 4.56, section 5), and Kurbatov et al. 2024 (arXiv:2410.22250, abstract verified by the referee) find power laws, with an Aurora slope of −4.5, in the inner Galaxy. So "σ_true > 3.6 kpc" and "f₅ < 0.41" may mean "no Gaussian fits" rather than "the population is wider"; the power-law f₅ was 0.885 [0.851, 0.938]. Further contributors (referee): (a) the LF sample ([M/H] < −1.0) includes redder giants, and the extinction model under-reddens nearby stars; (b) Gaia σ_ϖ is underestimated by up to about 30% (El-Badry, Rix & Heintz 2021, arXiv:2101.05282, verified by the referee); (c) the zero point is degenerate with σ; (d) the estimator's slope of about 0.43 amplifies any σ̂ offset about 2.3-fold, so a σ̂ wrong by about 0.2 kpc (8%) would bring f₅ back to 0.5 (referee); (e) a latitude-dependent selection and GSE contamination (g ≈ 0.14, T5) are absent from the mocks. | Accepted (post hoc), and the main caveat. The labels stand as registered and are already tagged "conditional: mock realism not established". The σ and f₅ results say more about a mismatch between the mocks or the model family and the data than about the population. T-076 (1) tests power-law known-answer mocks; T-076 (2) tests inflated σ_ϖ and zero-point shifts. |
+| C4 | **Both PPCs fail badly, and σ̂ is beyond the grid. The most likely driver is that the Gaussian is the wrong model.** At \|b\| ≥ 5°, where dust is small, the mocks are 0.1–0.2 mag redder in BP − RP (D ≈ 0.25–0.27), and their ϖ is lower by 0.014–0.023 mas in every \|b\| bin. T2b's data prefer a cored power law (ΔBIC 9,539, α = 4.56, section 5), and Kurbatov et al. 2024 (arXiv:2410.22250, abstract verified by the referee) find power laws, with an Aurora slope of −4.5, in the inner Galaxy. So "σ_true > 3.6 kpc" and "f₅ < 0.413" may mean "no Gaussian fits" rather than "the population is wider"; the power-law f₅ was 0.885 [0.851, 0.938]. Further contributors (referee): (a) the LF sample ([M/H] < −1.0) includes redder giants, and the extinction model under-reddens nearby stars; (b) Gaia σ_ϖ is underestimated by up to about 30% (El-Badry, Rix & Heintz 2021, arXiv:2101.05282, verified by the referee); (c) the zero point is degenerate with σ; (d) the estimator's slope of about 0.43 amplifies any σ̂ offset about 2.3-fold, so a σ̂ wrong by about 0.2 kpc (8%) would bring f₅ back to 0.5 (referee); (e) a latitude-dependent selection and GSE contamination (g ≈ 0.14, T5) are absent from the mocks. | Accepted (post hoc), and the main caveat. The labels stand as registered and are already tagged "conditional: mock realism not established". The σ and f₅ results say more about a mismatch between the mocks or the model family and the data than about the population. T-076 (1) tests power-law known-answer mocks; T-076 (2) tests inflated σ_ϖ and zero-point shifts. |
 | C5 | **The run's mechanics are sound.** The resume path is fine: deterministic named streams, a key that hashes the PARAMS, code and data, code unchanged between 676d9b5 and 9c01fe1 except for the parts reset, atomic writes and a persisted reduction decision. The checkpoints were deleted after completion, so reuse across sessions cannot be audited afterwards. The spherical PPC had to run at σ = 3.31 kpc, which explains only about 0.03–0.04 of its D(ϖ) = 0.13 (referee). The belt intervals carry only the mock scatter (about ±0.02 kpc). | Noted. |
 | C6 | **The labels are correct.** The referee recomputed every label from the file; all match 4.15. | No change. |
 | C7 | **Literature.** Rix et al. 2022 (arXiv:2209.02722); Kurbatov et al. 2024 (arXiv:2410.22250, verified by the referee); El-Badry, Rix & Heintz 2021 (arXiv:2101.05282, verified by the referee); Belokurov & Kravtsov 2022 (arXiv:2203.04980); Horta et al. 2021 (arXiv:2007.10374), Arentsen et al. 2020 (arXiv:1910.06337) and Ardern-Arentsen et al. 2024 (arXiv:2312.03847), not verified; Lindegren et al. 2021 (identifier not checked). | Noted. |

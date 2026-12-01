@@ -893,7 +893,7 @@ earlier label.
   - q: "undetermined (σ_q mismatch) (conditional: …)".
 - **Why:**
   - the mocks recover 2.21, 2.36, 2.50 and 2.62 kpc for σ = 2.7, 3.0, 3.3 and 3.6 kpc, and the data's 2.713 kpc lies
-    beyond the grid, so the calibrated σ is "> 3.6 kpc" and the spherical f₅ is below 0.41;
+    beyond the grid, so the calibrated σ is "> 3.6 kpc" and the spherical f₅ is below 0.413;
   - the mocks' flattened σ̂ falls 6.7% short of the data's, which fails check (c) for q;
   - both PPCs fail, mostly on colour (BP − RP D ≈ 0.25; the mocks are 0.1–0.2 mag redder away from the plane).
 - **Referee (post hoc):**
@@ -1438,7 +1438,7 @@ exact ⟨m, c, a, pg⟩
   - q："undetermined (σ_q mismatch) (conditional: …)"。
 - **原因：**
   - 模拟在 σ = 2.7、3.0、3.3、3.6 kpc 处恢复出 2.21、2.36、2.50、2.62 kpc，数据的 2.713 kpc 落在网格之外，所以校准后的 σ 为
-    "> 3.6 kpc"，球对称 f₅ 低于 0.41；
+    "> 3.6 kpc"，球对称 f₅ 低于 0.413；
   - 模拟的扁化 σ̂ 比数据低 6.7%，q 的检查 (c) 不通过；
   - 两个后验预测检查都不通过，主要在颜色上（BP − RP 的 D ≈ 0.25；离开银道面后模拟红 0.1–0.2 mag）。
 - **审稿（事后）：**
