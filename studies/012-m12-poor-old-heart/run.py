@@ -143,7 +143,7 @@ PARAMS = {
     "t2cal_n_reduced": 50,
     "t2cal_ext": [3.6, 2.5],
     # running
-    "parts": ["t2cal"],
+    "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
     "stop_after_hours": 10.0,          # pause (checkpointed) after this long; 0 = no limit
     "checkpoint_subdir": "s012_checkpoints",
