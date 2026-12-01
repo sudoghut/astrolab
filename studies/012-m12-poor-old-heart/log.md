@@ -5,6 +5,7 @@
 
 ## 2026-11-29（T2-CAL 预注册，T-069）
 
+- 正式运行完成（2026-12-01 14:29，退出码 0）：共三段会话（2026-11-30 约 1.4 h 后按用户要求暂停；2026-12-01 03:10 起 10 h 后按 `stop_after_hours` 自动暂停于 q = 0.7 完备性集第 21 个模拟；13:11 续跑 4,669 s 完成），计算用时 6.935 h；缩减规则未触发（10 个 B 部分模拟后投影 13.29 h ≤ 15 h，全部 100 个），检查 (a)(b) 通过（2.7 kpc 模拟中位数 2.2088 对正式值 2.2108）。数据 σ̂_ii = 2.713 kpc，q̂ = 0.397；标签：σ 为"different from 2.7 kpc (conditional: mock realism not established)"，f₅ 为"not most within 5 kpc (calibrated; statistical interval only) (conditional: …)"（上下限都在 0.413 以下开端），q 为"undetermined (σ_q mismatch) (conditional: …)"，两个后验预测检查都是"realism not established"。完成后 t2cal 检查点已删除。结果 t2cal.json（18 kB）、provenance_t2cal.json（146 kB）、run_info_t2cal.json 与 `parts` 改回六个部分同一提交。
 - 正式运行按用户要求暂停（2026-11-30 约 11:00，用户："是否可以帮我暂停一下，我之后再跑"），运行约 1.4 h：检查点（checkpoint）中 A 部分 σ 网格 4 × 100 个模拟全部完成，B 部分 q = 0.4 已完成 6 个；检查点在 `%LOCALAPPDATA%/astrolab/Cache/s012_checkpoints/t2cal/359f663e9319f741f2a4`。恢复：在本分支、`parts` 仍为 `["t2cal"]`、线程变量不设的情况下重跑 `python -m astrolab run 012`，自动从检查点续跑（README 4.15，续跑不需新的同意）。恢复前不要清理缓存。
 - 正式运行开始（2026-11-30）：分支已变基到 main（afee8d2，TODO 由 main 重建），研究测试 166 项通过；`parts` 暂设为 `["t2cal"]`（运行后与结果同一提交改回六个部分），线程变量不设（研究的正式约定），只读缓存；机器上没有其他研究运行。到 `stop_after_hours` = 10 h 时暂停并在下次启动时续跑（README 4.15，续跑不需新的同意）。
 - 代码 Codex 一轮：没有严重问题，T2-CAL 代码通过双闸。补充：测试中对暂停与不可评估两种 `t2cal.json` 也断言小于 1 MB。运行器层面的记录文件名测试没有加：代码闸门 1 第 2 轮认为 `record_suffix` 断言加上 astrolab.study 的通用命名已经足够。正式 t2cal 在 T-067 第二步的正式运行之后开始（短的先跑）。
