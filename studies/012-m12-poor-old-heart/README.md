@@ -851,6 +851,10 @@ extinction point fixed to `t2.json`'s (a = 3.6 mag, b_d = 2.5°); the extinction
   σ_q, 100 mocks (streams `t2cal_qc1.0_<i>`); and the same at q = 0.7 if the runtime rule below allows
   (reported only). Without thinning the q calibration assumes the mocks' completeness; the formal
   false-positive mocks show that a completeness falling towards the plane moves q̂ from 1 to about 0.71.
+  - *Post-hoc note (2026-12-01, referee C3, section 6):* this motivation is not supported. At σ_q = 4.56 kpc,
+    q = 1 gives q̂ 0.698 without thinning and 0.682 with it, so the flattening bias is intrinsic to the
+    direction-conditional estimator, and the completeness arm has little power. The registered text above is
+    unchanged.
 
 **Mapping to true values.**
 - A Neyman belt per part: at each grid point the 2.5th, 50th and 97.5th percentiles of the recovered value,
@@ -1155,6 +1159,90 @@ the two ∼18,000 statements. S7R agrees with the whole-sample statements of Fig
 both of R22's quoted curve points; R22's stated sample and statistic do not. Under the registered parallax
 convention, an R_GC < 4 kpc cut does not give ∼18,000 stars below −1.5.
 
+### T2-CAL (addendum 4.15, T-069)
+
+Formal run of 2026-11-30 to 2026-12-01 (`parts = ["t2cal"]`, a temporary committed PARAMS edit, reset
+afterwards; cache only). It ran in three sessions:
+- 2026-11-30: paused at the user's request after about 1.4 h;
+- 2026-12-01: paused by `stop_after_hours` after 10 h;
+- 2026-12-01: completed after 1.3 h (4,669 s, the only session `run_info_t2cal.json` records).
+
+Wall time was about 12.7 h. The file's `compute_hours` (6.935 h) omits the Part B closure set, the
+completeness sets and the PPCs, so it under-reports the compute (referee C1; the true compute is about
+11.5–12.5 h, referee).
+
+Every number is in `results/t2cal.json` (records `provenance_t2cal.json`, `run_info_t2cal.json`).
+`summary.json`, `load.json`, `t1.json`–`t6.json` and `r22_chk.json` are unchanged. T2-CAL changes no T1–T6
+label and neither reading. The reduction rule did not fire: after the first 10 Part B mocks (66.3 s each) the
+projection was 13.29 h ≤ 15 h, so every set has 100 mocks.
+
+**Part A, the σ grid** (version (ii), 100 mocks per σ, full footprint, 30,589 stars per mock):
+
+| σ_true (kpc) | median σ̂ (ii) | 2.5–97.5% | median σ̂ (i) | colour SSD against the data |
+|---|---|---|---|---|
+| 2.7 | 2.209 | [2.188, 2.227] | 2.196 | 0.323 |
+| 3.0 | 2.359 | [2.333, 2.382] | 2.347 | 0.331 |
+| 3.3 | 2.495 | [2.470, 2.522] | 2.484 | 0.337 |
+| 3.6 | 2.623 | [2.598, 2.650] | 2.613 | 0.343 |
+
+- No mock fit is at a bound.
+- Check (a) passes: every curve increases.
+- Check (b) passes: the 2.7 set's median is 2.2088 kpc, against the formal 2.2108 kpc.
+- The recovery ratio σ̂/σ_true falls from 0.82 at 2.7 kpc to 0.73 at 3.6 kpc.
+- The data's σ̂ = 2.713 kpc lies above the 97.5% curve at 3.6 kpc (2.650). There is no point value, and both
+  ends of the 95% interval are open, "> 3.6 kpc", in the percentile band and in the normal band. The Part A
+  closure set was therefore skipped (fallback of section 4.15).
+
+**f₅ (calibrated, spherical).** Both ends of the interval are open below f5_sph(3.6 kpc) = 0.413. Reported
+without a label: the flattened f₅ is 0.345 at σ_fl = 4.89 kpc and q = 0.436.
+
+**Part B, the q grid** (100 mocks per q, |b| ≥ 5°, 29,995 stars per mock). With no σ point value, σ_q =
+3.735 kpc × 2.7/2.2108 = 4.562 kpc (κ = 1.2213, the fallback).
+
+| q_true | median q̂ | 2.5–97.5% | median flattened σ̂ (kpc) |
+|---|---|---|---|
+| 0.4 | 0.368 | [0.361, 0.377] | 3.510 |
+| 0.5 | 0.447 | [0.437, 0.454] | 3.476 |
+| 0.7 | 0.572 | [0.558, 0.585] | 3.448 |
+| 1.0 | 0.698 | [0.680, 0.713] | 3.432 |
+
+- Check (a) passes.
+- The data's q̂ = 0.397 maps to a point value of 0.436, 95% [0.426, 0.447] (normal band [0.427, 0.446]).
+- The closure set (100 mocks at σ_q and q = 0.436) has median q̂ 0.3985, within 0.005 of 0.397: passed.
+- **Check (c) fails.** The closure set's median flattened σ̂ is 3.486 kpc, 6.7% below the data's 3.735 kpc
+  (tolerance 3%).
+
+**Completeness arm** (σ_q, with the formal completeness thinning). At q = 1.0 the median q̂ is 0.682 and the
+2.5th percentile 0.669; the data's 0.397 lies below it. At q = 0.7 (reported only) the median is 0.560,
+2.5–97.5% [0.548, 0.575].
+
+**PPCs** (five pooled mocks each; D ≤ 0.05 established, D > 0.10 not established):
+
+| PPC | D(ϖ) | D(G) | D(BP − RP) | D(\|b\|) | outcome |
+|---|---|---|---|---|---|
+| spherical (σ = 3.313 kpc, the fallback 2.7 × 2.713/2.211; full footprint) | 0.130 | 0.075 | 0.265 | 0.069 (not judged) | realism not established |
+| flattened (σ_q = 4.562 kpc, q = 0.436; \|b\| ≥ 5°) | 0.064 | 0.092 | 0.251 | 0.077 | realism not established |
+
+- Each mock's own D(BP − RP) is 0.263–0.267 (spherical) and 0.248–0.254 (flattened).
+- At |b| ≥ 5° the mocks are redder than the data: the median BP − RP is higher by 0.12, 0.21 and 0.24 mag
+  (spherical) and 0.12, 0.20 and 0.19 mag (flattened) in the bins 5–10°, 10–20° and 20–30°. At 0–5° the
+  difference is 0.01 mag.
+- In the spherical PPC the mocks' median ϖ is lower than the data's by 0.014–0.023 mas in every |b| bin. Its
+  D(ϖ) within the bins (a note only) is 0.178, 0.128, 0.140 and 0.180 for 0–5°, 5–10°, 10–20° and 20–30°.
+- The yardstick D(ϖ) between the pooled 3.0 and 3.3 kpc sets is 0.019.
+
+**Labels** (as registered):
+- σ_true: **"different from 2.7 kpc (conditional: mock realism not established)"**
+- f₅: **"not most within 5 kpc (calibrated; statistical interval only) (conditional: mock realism not
+  established)"**
+- q_true: **"undetermined (σ_q mismatch) (conditional: mock realism not established)"**
+- spherical and flattened PPC: **"realism not established"**
+
+**What the labels say, before the referee's points.** The calibration maps the data's σ̂ above 2.7 kpc, as
+4.15 expected. But the mapped value lies beyond the grid (> 3.6 kpc), not near the expected 3.2 kpc, so the
+calibrated spherical f₅ is below 0.41. Both PPCs fail on BP − RP, so every label is conditional. q is
+undetermined because the mocks' flattened σ̂ falls 6.7% short of the data's (check (c)).
+
 ## 6. Referee notes
 
 Independent referee (2026-11-25; a subagent given sections 1–4, the code, the results and the Lean
@@ -1212,12 +1300,38 @@ us.
 | R5 | **The frame test is robust.** G− at 0.109° against 10.5° for the next convention, confirmed independently by the exact 1/ϖ match (R1). | No change. |
 | R6 | **Literature** (referee, not verified here): Lindegren et al. 2021 (arXiv:2012.01742, parallax zero point); Bailer-Jones 2015 (arXiv:1507.02105) and Luri et al. 2018 (arXiv:1804.09376) on distances from parallaxes; GRAVITY Collaboration 2018 (arXiv:1807.09409, R0); Bennett & Bovy 2019 (arXiv:1809.03507, z_sun); Belokurov & Kravtsov 2022 (arXiv:2203.04980). | Noted. |
 
+### Referee, T2-CAL (independent subagent, 2026-12-01)
+
+The referee was given the code and the results, not our conclusions. It recomputed every T2-CAL label and
+found them all as registered in 4.15, with no goalposts moved. Every interpretation below is **post hoc,
+2026-12-01** and changes no label. Numbers marked "(referee)" are the referee's own computations, not repeated
+by us.
+
+| # | Point | Status |
+|---|---|---|
+| C1 | **`compute_hours` under-reports.** It sums only Part A, the Part A closure set and the Part B grid (run.py lines 1388–1446 and 1524). The Part B closure set, the completeness sets and the PPCs are not added, so 6.935 h is too low. The wall time was 1.4 + 10.0 + 1.3 h ≈ 12.7 h; the true compute is about 11.5–12.5 h (referee). | Accepted: a records defect with no effect on any label. The statement of 6.9 h is corrected in section 5 and by a correction line in `log.md`. The code fix is T-076 (3). |
+| C2 | **The κ rule for σ_q assumed a constant relative bias, and Part A shows it is not constant.** The recovery ratio falls from 0.82 to 0.73 as σ rises, and check (c) caught the mismatch as designed. q̂'s bias also depends on σ: the formal mocks at q = 0.5 and σ = 2.7 kpc gave q̂ 0.406, against 0.447 here at σ_q = 4.56 kpc. That difference is larger than the width of the q interval. | Accepted (post hoc). The q point 0.436 [0.426, 0.447] must not be quoted as a calibrated value. Under the mock model the data (q̂ 0.397) lie far below q = 1 (median q̂ about 0.68–0.70), so "flattened under the mock model" looks robust. That is a post-hoc reading, not the label. T-076 (4) replaces the κ rule. |
+| C3 | **The motivation for the completeness arm is not supported.** Section 4.15 says a completeness falling towards the plane moves q̂ from 1 to about 0.71. At σ_q = 4.56 kpc, q = 1 already gives q̂ 0.698 without thinning and 0.682 with it. The flattening bias is intrinsic to the direction-conditional estimator, and the completeness arm has little power. | Accepted (post hoc). A dated note is added to 4.15; the registered text is unchanged. |
+| C4 | **Both PPCs fail badly, and σ̂ is beyond the grid. The most likely driver is that the Gaussian is the wrong model.** At \|b\| ≥ 5°, where dust is small, the mocks are 0.1–0.2 mag redder in BP − RP (D ≈ 0.25–0.27), and their ϖ is lower by 0.014–0.023 mas in every \|b\| bin. T2b's data prefer a cored power law (ΔBIC 9,539, α = 4.56, section 5), and Kurbatov et al. 2024 (arXiv:2410.22250, abstract verified by the referee) find power laws, with an Aurora slope of −4.5, in the inner Galaxy. So "σ_true > 3.6 kpc" and "f₅ < 0.41" may mean "no Gaussian fits" rather than "the population is wider"; the power-law f₅ was 0.885 [0.851, 0.938]. Further contributors (referee): (a) the LF sample ([M/H] < −1.0) includes redder giants, and the extinction model under-reddens nearby stars; (b) Gaia σ_ϖ is underestimated by up to about 30% (El-Badry, Rix & Heintz 2021, arXiv:2101.05282, verified by the referee); (c) the zero point is degenerate with σ; (d) the estimator's slope of about 0.43 amplifies any σ̂ offset about 2.3-fold, so a σ̂ wrong by about 0.2 kpc (8%) would bring f₅ back to 0.5 (referee); (e) a latitude-dependent selection and GSE contamination (g ≈ 0.14, T5) are absent from the mocks. | Accepted (post hoc), and the main caveat. The labels stand as registered and are already tagged "conditional: mock realism not established". The σ and f₅ results say more about a mismatch between the mocks or the model family and the data than about the population. T-076 (1) tests power-law known-answer mocks; T-076 (2) tests inflated σ_ϖ and zero-point shifts. |
+| C5 | **The run's mechanics are sound.** The resume path is fine: deterministic named streams, a key that hashes the PARAMS, code and data, code unchanged between 676d9b5 and 9c01fe1 except for the parts reset, atomic writes and a persisted reduction decision. The checkpoints were deleted after completion, so reuse across sessions cannot be audited afterwards. The spherical PPC had to run at σ = 3.31 kpc, which explains only about 0.03–0.04 of its D(ϖ) = 0.13 (referee). The belt intervals carry only the mock scatter (about ±0.02 kpc). | Noted. |
+| C6 | **The labels are correct.** The referee recomputed every label from the file; all match 4.15. | No change. |
+| C7 | **Literature.** Rix et al. 2022 (arXiv:2209.02722); Kurbatov et al. 2024 (arXiv:2410.22250, verified by the referee); El-Badry, Rix & Heintz 2021 (arXiv:2101.05282, verified by the referee); Belokurov & Kravtsov 2022 (arXiv:2203.04980); Horta et al. 2021 (arXiv:2007.10374), Arentsen et al. 2020 (arXiv:1910.06337) and Ardern-Arentsen et al. 2024 (arXiv:2312.03847), not verified; Lindegren et al. 2021 (identifier not checked). | Noted. |
+
+**Reading after the referee (post hoc, 2026-12-01).** The registered labels are σ different from 2.7 kpc, f₅
+not most within 5 kpc and q undetermined (σ_q mismatch), all conditional. Both PPCs fail (BP − RP D ≈ 0.25), so
+the Gaussian calibration does not establish σ or f₅. The referee's most likely explanation is that a single
+Gaussian is the wrong model family; the power-law fit that T2b prefers gives f₅ 0.885. That is T-076.
+
 ## 7. Open questions
 
-- **T-069: a σ-calibrated T2.** A known-answer grid in σ and q, plus a posterior-predictive check of the
-  mocks against the data's observed ϖ, G, colour and latitude distributions; or a likelihood that includes
-  the luminosity function and the BP < 15.5 limit. This decides T2a's population label, f₅ and "most within
-  5 kpc" (section 6, points 3 and 15).
+- **T-076: the model family behind T2.** T2-CAL (T-069; section 4.15, results in section 5, referee in
+  section 6, all 2026-12-01) labelled σ "different from 2.7 kpc", f₅ "not most within 5 kpc" and q
+  "undetermined (σ_q mismatch)". All three are conditional, because both PPCs fail (BP − RP D ≈ 0.25). The
+  referee's most likely explanation (post hoc) is that a single Gaussian is the wrong model family. T-076:
+  - known-answer mocks from the data's best power-law T2b model, asking whether the spherical σ̂ lands near
+    2.713 kpc and whether the PPC distances fall below 0.10;
+  - refits with σ_ϖ inflated and the zero point shifted;
+  - fixes to `compute_hours` and to the σ_q rule.
 - **T-070: the J_φ/J_tot curve and the count definition.** Tested by R22-CHK (section 4.14; results in
   section 5, referee in section 6, both 2026-11-29). The curve label is "matched by V8" (the median over all
   apocentres), which is not a physical explanation (referee R2). The subset label is "not supported", but

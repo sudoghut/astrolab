@@ -883,6 +883,28 @@ set of descriptive checks of the two open questions; it changes no label.
   of 0–0.04 mas the counts span about 13.8k–21k (referee). The question is therefore undetermined by distance
   systematics. A forward-modelled count is registered as T-072.
 
+*T2-CAL (T-069, 2026-12-01; README section 4.15 pre-registration, section 5 results, section 6 referee).* A
+known-answer calibration of T2: mocks on a σ grid (2.7–3.6 kpc) and a q grid (0.4–1.0), a mapping of the data's
+σ̂ and q̂ to true values, and posterior-predictive checks (PPCs) of the mocks against the data. It changes no
+earlier label.
+- **Labels (registered):**
+  - σ: "different from 2.7 kpc (conditional: mock realism not established)";
+  - f₅: "not most within 5 kpc (calibrated; statistical interval only) (conditional: …)";
+  - q: "undetermined (σ_q mismatch) (conditional: …)".
+- **Why:**
+  - the mocks recover 2.21, 2.36, 2.50 and 2.62 kpc for σ = 2.7, 3.0, 3.3 and 3.6 kpc, and the data's 2.713 kpc lies
+    beyond the grid, so the calibrated σ is "> 3.6 kpc" and the spherical f₅ is below 0.41;
+  - the mocks' flattened σ̂ falls 6.7% short of the data's, which fails check (c) for q;
+  - both PPCs fail, mostly on colour (BP − RP D ≈ 0.25; the mocks are 0.1–0.2 mag redder away from the plane).
+- **Referee (post hoc):**
+  - the most likely explanation is that a single Gaussian is the wrong model family; T2b's data prefer a cored
+    power law (ΔBIC 9,539, α = 4.56), whose f₅ is 0.885, and Kurbatov et al. 2024 find power laws in the inner
+    Galaxy. So the σ and f₅ results say more about the model mismatch than about the population;
+  - the q point (0.436) must not be quoted as a calibrated value, because q̂'s bias depends on σ;
+  - the run's recorded compute time (6.9 h) omits some mock sets; the wall time was about 12.7 h.
+
+  Follow-up T-076: power-law known-answer mocks, inflated parallax errors and zero-point shifts.
+
 ### Glossary
 
 | Term | Meaning |
@@ -905,6 +927,9 @@ set of descriptive checks of the two open questions; it changes no label.
 
 Newest first.
 
+- 2026-12-01: T2-CAL (T-069) added to part 3: σ "different from 2.7 kpc", f₅ "not most within 5 kpc", q
+  "undetermined (σ_q mismatch)", all conditional because both posterior-predictive checks fail; the referee (post
+  hoc) points to the wrong model family (a single Gaussian). Follow-up T-076.
 - 2026-11-29: R22-CHK (T-070) added to part 3: the J_φ/J_tot curve is matched only by the median over all
   apocentres (not a physical explanation, referee); the R_GC < 4 kpc subset label is "not supported", but
   distance systematics decide it (18,077 under the file's own convention). Follow-up T-072.
@@ -1404,6 +1429,26 @@ exact ⟨m, c, a, pg⟩
   柱坐标计数为 18,077 颗（审稿）。零点取 0–0.04 mas 时计数约在 13.8k–21k 之间（审稿）。因此这个问题由距离的系统误差决定，无法判定。
   正向建模的计数登记为 T-072。
 
+*T2-CAL（T-069，2026-12-01；README 第 4.15 节预注册，第 5 节结果，第 6 节审稿）。* 对 T2 的已知答案校准：在 σ 网格（2.7–3.6 kpc）
+与 q 网格（0.4–1.0）上生成模拟，把数据的 σ̂ 与 q̂ 映射为真值，并用后验预测检查（posterior-predictive check, PPC）比较模拟与数据。
+它不改变此前的任何标签。
+- **标签（登记）：**
+  - σ："different from 2.7 kpc (conditional: mock realism not established)"；
+  - f₅："not most within 5 kpc (calibrated; statistical interval only) (conditional: …)"；
+  - q："undetermined (σ_q mismatch) (conditional: …)"。
+- **原因：**
+  - 模拟在 σ = 2.7、3.0、3.3、3.6 kpc 处恢复出 2.21、2.36、2.50、2.62 kpc，数据的 2.713 kpc 落在网格之外，所以校准后的 σ 为
+    "> 3.6 kpc"，球对称 f₅ 低于 0.41；
+  - 模拟的扁化 σ̂ 比数据低 6.7%，q 的检查 (c) 不通过；
+  - 两个后验预测检查都不通过，主要在颜色上（BP − RP 的 D ≈ 0.25；离开银道面后模拟红 0.1–0.2 mag）。
+- **审稿（事后）：**
+  - 最可能的解释是单一高斯是错误的模型族；T2b 的数据更支持带核的幂律（ΔBIC 9,539，α = 4.56），其 f₅ 为 0.885，Kurbatov 等 2024
+    也发现内银河是幂律分布。所以 σ 与 f₅ 的结果更多说明的是模型不匹配，而不是族群本身；
+  - q 的点值（0.436）不得作为校准值引用，因为 q̂ 的偏差依赖 σ；
+  - 运行记录的计算用时（6.9 h）漏计了部分模拟组；墙钟时间约 12.7 h。
+
+  后续 T-076：幂律的已知答案模拟、放大的视差误差与零点平移。
+
 ### 术语表
 
 | 术语 | 含义 |
@@ -1426,6 +1471,8 @@ exact ⟨m, c, a, pg⟩
 
 按时间倒序。
 
+- 2026-12-01：第三部分补上 T2-CAL（T-069）：σ 为"different from 2.7 kpc"，f₅ 为"not most within 5 kpc"，q 为
+  "undetermined (σ_q mismatch)"，都因两个后验预测检查不通过而是有条件的；审稿（事后）指向错误的模型族（单一高斯）。后续 T-076。
 - 2026-11-29：第三部分补上 R22-CHK（T-070）：J_φ/J_tot 曲线只与全部远心距上的中位数吻合（不是物理解释，审稿）；R_GC < 4 kpc 的子集标签为"不支持"，但由距离系统误差决定（按文件自身约定为 18,077）。后续 T-072。
 - 2026-11-29：运行的 9.9 MB 来源记录以摘要格式入库（T-071，用户的选择）：`results/provenance.json`（146 kB）保留每条记录，长的 source_id 列表只记指纹；完整文件保存在 astrolab 缓存目录。结果不变。
 - 2026-11-25：第三部分补上结果（T1–T6，读法"未复现"与"受到挑战"，审稿的事后限定）；第二部分：`gap_pure` 改为 `stat_pure`（R22 在第 III.2 节陈述了尾巴的纯度），`gap_template` 的注释改为只有它对本样本的适用性是我们补上的；剩下四个缺口。后续 T-069、T-070。
