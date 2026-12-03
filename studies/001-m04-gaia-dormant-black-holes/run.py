@@ -782,17 +782,24 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                             lum_giant=lum if lum is not None else np.nan)
                             row["t082"] = {**mc, **sel.dark_consistency(mc, m1s), "lum_flame": lum,
                                            "flame_fallback": fb}
-                            if row["t082"]["dark_consistent"]:      # T-083: calibrate the rule on this source
-                                m2r = mc["m2_parallax_free"][base_key]
-                                ms = lambda m: (m, m ** 4)            # main-sequence star, L ~ M^4 (as the rule)
+                        except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
+                            row["t082"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+                        if row["t082"].get("dark_consistent"):       # T-083: calibrate the rule on this source
+                            try:
+                                m2r = row["t082"]["m2_parallax_free"][base_key]
+                                ms = lambda m, k=1.0: (m, k * m ** 4)    # main-sequence star, L ~ M^4 (as the rule)
                                 cfg = {"dark": [(m2r, 0.0)], "ms_pair": [ms(m2r / 2)] * 2,
-                                       "ms_triple": [ms(m2r / 3)] * 3,
-                                       "ns_plus_ms": [(1.4, 0.0), ms(max(m2r - 1.4, 0.1))]}
+                                       "pair_light_x0.5": [ms(m2r / 2, 0.5)] * 2,
+                                       "pair_light_x1.5": [ms(m2r / 2, 1.5)] * 2,
+                                       "pair_light_x2": [ms(m2r / 2, 2.0)] * 2,
+                                       "ms_triple": [ms(m2r / 3)] * 3}
+                                if m2r > 1.5:                         # otherwise not applicable (README)
+                                    cfg["ns_plus_ms"] = [(1.4, 0.0), ms(m2r - 1.4)]
                                 row["t083"] = sel.injection_mocks(
                                     p, bias, post_hoc_params(params)["plx_floor_mas"], m1s, float(m1_4), lum, cfg,
                                     n_mocks=post_hoc_params(params)["t083_n_mocks"])
-                        except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
-                            row["t082"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+                            except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
+                                row["t083"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
                            m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
                            m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
@@ -842,7 +849,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
         t82 = [r for r in f_rows if "t082" in r]   # T-082
         ok = [r for r in t82 if "rho_q" in r["t082"]]
         per = [r for r in ok if r["label"] == "persists"]
-        post["t083"] = {r["source_id"]: r["t083"] for r in f_rows if "t083" in r}   # T-083
+        post["t083"] = {r["source_id"]: {**r["t083"], "reading": sel.t083_reading(r["t083"])}
+                        for r in f_rows if "t083" in r}   # T-083
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
                         "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
                         "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
