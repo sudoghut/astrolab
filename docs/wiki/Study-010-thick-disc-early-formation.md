@@ -414,6 +414,12 @@ simulation checks (README sections 2.11 and 5.7), about 4.3 h.
   bin the data prefer the narrowest allowed old ridge to a 0.3 Gyr one, but a burst that narrow is implausible and
   ages fitted with too large an error scale, or an age pile-up near 9.9 Gyr, would give the same result. Follow-up:
   T-075.
+- **Update 2026-12-03 (T-075, post hoc).** The preference for the narrowest old ridge in the next bin is spread over the
+  ridge's core (thousands of stars, no age pile-up) and is not robust to the error scale: if the true errors are 15%
+  smaller than the scale assumed in the fit, mocks reproduce it about half the time. More importantly for the verdict,
+  in the deciding bin the four-component fit that the verdict uses is a capped model that five components beat clearly
+  (about 160 in BIC), and its use of the narrowest width disappears at smaller error scales (referee). The width-floor
+  line stops; the verdict will be rechecked with the number of components uncapped (T-092).
 
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
 reruns any fit with changed parameters (for example the J_φ cut, the error cut or the high-α
@@ -444,6 +450,9 @@ threshold) without touching the formal results; see the study README section 8.
 
 Newest first.
 
+- 2026-12-03: R1-FLOOR3 (T-075, post hoc): the narrow-ridge preference is spread over the ridge's core and not robust
+  to the error scale; in the deciding bin the four-component verdict rests on a capped model that five components beat
+  by about 160 in BIC (referee). Width-floor line closed; follow-up T-092.
 - 2026-11-30: R1-FLOOR2 (T-067 step 2, pre-registered README 2.11): part A "reproduces" in all 18 cells but no
   matched null (uninformative, referee); part B "undetermined (power)" in the deciding bin and "the data prefer a
   narrow component beyond floor collapse" in bin [−0.3, −0.1) (p = 1/51). Referee (post hoc): with K = 5 the
@@ -668,6 +677,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **A 部分按登记**在全部 18 格中读作"the gap-free sharp-edge null reproduces the data's dip"。但没有一个陡峭边缘的年龄分布能拟合数据（似然差 910–1986，允许值为 10），每个模拟拟合都塌缩到最窄的宽度，也没有一个模拟的下凹与数据相差 0.5 Gyr 以内。因此审稿人（事后）认为 A 部分没有信息量：它不是"下凹是人为产物"的证据。
 - **B 部分按登记：** 决定性的箱 [−0.5, −0.3) 为"undetermined (power)"；箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（三个变体 p 都是 1/51）。
 - **这意味着什么（审稿，事后）。** 在决定性的箱中，一旦允许五个成分，最好拟合就不再需要最窄的宽度，所以宽真值与窄真值实质上相同（在优化器精度内），检验按构造几乎没有功效；而对登记判定有意义的四成分代价没有计算。在下一个箱中，数据偏好允许的最窄老脊而不是 0.3 Gyr 的老脊，但这么窄的爆发不合理，用过大的误差尺度拟合年龄、或 9.9 Gyr 附近的年龄堆积也会给出同样的结果。后续：T-075。
+- **2026-12-03 更新（T-075，事后）。** 下一个箱中对最窄老脊的偏好分散在老脊核心上（数千颗星，没有年龄堆积），而且对误差尺度不稳健：若真实误差比拟合假定的尺度小 15%，模拟约有一半能重现它。对判定更重要的是，在决定性的箱中，判定所用的四成分拟合是被截断的模型，五个成分明显更好（BIC 约低 160），而且误差尺度较小时它对最窄宽度的使用就消失了（审稿）。宽度下限这条线到此为止；判定将在不设成分数上限的情况下重新检查（T-092）。
 
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
@@ -694,6 +704,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 按时间倒序。
 
+- 2026-12-03：R1-FLOOR3（T-075，事后）：对窄老脊的偏好分散在老脊核心上，对误差尺度不稳健；决定性箱中四成分的判定依赖被截断的模型，五个成分的 BIC 约低 160（审稿）。宽度下限这条线结束；后续 T-092。
 - 2026-11-30：R1-FLOOR2（T-067 第二步，预注册见 README 2.11）：A 部分 18 格都是"reproduces"，但没有匹配的零假设（没有信息量，审稿）；B 部分决定性箱为"undetermined (power)"，箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（p = 1/51）。审稿（事后）：允许 K = 5 时决定性箱的最好拟合不需要下限，K = 4 的代价没有计算；箱 [−0.3, −0.1) 的偏好可能来自误差尺度设定错误。T-067 完成；登记 T-075。
 - 2026-11-29：R1-FLOOR（T-067 第一步，预注册见 README 2.10）：把 2.81 下的九个拟合以宽度下限 0.2 与 0.3 Gyr 重拟合；N 项与 Full 两个下限都"no longer reproduced"（"取决于宽度下限"），E 项不变。审稿：只作报告的权重错误（已修正，重跑结果相同）；所有拟合都在 K = 4 上限，K = 5 拟合保留下凹，所以下限塌缩与窄族群尚未区分（事后）；似然比检验加入第二步。
 - 2026-11-24：R1-ERRMM（T-064，预注册见 README 2.9）：f 不匹配的零假设（以 f = 1.0 与 1.5 生成、以 2.81 拟合的 3,600 个模拟）与数据下凹深度的自助法；运行因系统内存不足被终止一次，经用户同意续跑；检查通过。"nulls drawn at f = 1.0: not reproduced; nulls drawn at f = 1.5: not reproduced"（N 项与 Full：复现，对 f 不匹配稳健）；自助法：主变体与 Full 稳定，N 项不稳定（更新第三部分）。独立审稿已做：零假设没有陡峭的老边缘，而拟合有成分落在允许的最窄宽度（事后）；加宽下限的重拟合与陡峭边缘的零假设已登记（T-067）。
