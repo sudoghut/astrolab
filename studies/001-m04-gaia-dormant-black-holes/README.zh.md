@@ -272,8 +272,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 
 - *改正（[V]，2026-12-03 读取）。* DR4 视差偏差页面说，改正后视差为 parallax 减去 `tentative_parallax_bias`（"note the minus sign!"；
   https://www.cosmos.esa.int/web/gaia/dr4-parallax-bias-correction）。该偏差是为单星计算的，但 DR4 休眠黑洞论文（Gaia 合作组 Mazeh 等，
-  arXiv:2612.04279，第 2.1 节）把它用于天体测量双星，并引用了一项验证，说明这样做能改善它们的视差；论文还加了 7 微角秒的高斯噪声，
-  代表偏差本身的不确定度。我们照此处理：轨道解的视差减去同一个源的 `gaia_source.tentative_parallax_bias`，并在视差方差上以平方和加
+  arXiv:2612.04279，第 2.1 节）把它用于天体测量双星，并引用了一项验证（Fabricius 等 2026），说明这样做能改善它们的视差；论文还加了 7 微角秒的高斯噪声，
+  用来计入偏差本身的不确定度。我们照此处理：轨道解的视差减去同一个源的 `gaia_source.tentative_parallax_bias`，并在视差方差上以平方和加
   0.007 mas（`PARAMS["post_hoc"]["plx_floor_mas"]`）。没有偏差值的源如实报告，不做改正。
 - *目标。* 沿用 T-077 的规则（20,000 次抽样，种子 42，第 2 节的 M1，与原论文比较的 2 sigma 规则），标签为"事后通过"或"事后不通过"。
   同时描述性地报告与 DR4 论文 Table 1 质量的偏差（BH1 8.69 ± 0.20、BH2 8.89 ± 0.15、BH3 31.11 +0.62/−0.60 Msun；[V]，取自 arXiv HTML）。
@@ -284,7 +284,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   31.41）；T-078 的读数（+0.03 mas 时 9 个 persists 中剩 4 个）。还没有取过任何偏差值。
 - *预期（现在写明）。* 三个目标都在原论文的 2 sigma 之内；BH1 约比 DR4 论文的 8.69 高 3 sigma（轨道与 M1 都不同）；偏差中位数约 −0.06 mas，
   幸存候选的质量会进一步降低，9 个 persists 中仍高于 3 Msun 的少于 4 个。
-- *数据。* 一次查询：已取 DR4 解的约 60 个源的 `tentative_parallax_bias`（几 kB）。
+- *数据。* 一次查询：已取 DR4 解的源的 `tentative_parallax_bias`（在 S3 停止规则生效时约 60 个，与现在相同；否则至多为 S3 候选的编号，
+  每 500 个一组，几 MB）。
 - 输出：`summary.json` 的 `post_hoc_dr4.r_dr4_bias_corrected` 与 `post_hoc_dr4.f_bias_corrected`；每个目标在 `reproduction.json` 中的
   `post_hoc_dr4_bias_corrected`；每个幸存候选在 `survivors_dr4.json` 中的 `parallax_bias`、`m2_dr4_corrected`。
 

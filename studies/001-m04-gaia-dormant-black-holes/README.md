@@ -308,8 +308,9 @@ drives the high post-hoc masses. This repeats the T-077 rule and the survivor ma
 - *Correction ([V], read 2026-12-03).* The DR4 parallax-bias page says that the corrected parallax is parallax minus
   `tentative_parallax_bias` ("note the minus sign!"; https://www.cosmos.esa.int/web/gaia/dr4-parallax-bias-correction).
   The bias is computed for single stars, but the DR4 dormant-black-hole paper (Gaia Collaboration, Mazeh et al.,
-  arXiv:2612.04279, Sect. 2.1) applies it to astrometric binaries, citing a validation that it improves their
-  parallaxes, and adds Gaussian noise of 7 micro-arcsec for the uncertainty of the bias. We do the same: the orbit
+  arXiv:2612.04279, Sect. 2.1) applies it to astrometric binaries, citing a validation (Fabricius et al. 2026) that
+  it improves their parallaxes, and adds Gaussian noise of 7 micro-arcsec "to take the uncertainty on the parallax
+  bias into account". We do the same: the orbit
   solution's parallax minus the same source's `gaia_source.tentative_parallax_bias`, and 0.007 mas added in
   quadrature to the parallax variance (`PARAMS["post_hoc"]["plx_floor_mas"]`). A source without a bias value is
   reported as such and not corrected.
@@ -326,7 +327,8 @@ drives the high post-hoc masses. This repeats the T-077 rule and the survivor ma
 - *Expected (stated now).* All three targets within 2 sigma of the original papers; BH1 about 3 sigma above the DR4
   paper's 8.69 (different orbits and M1); with a median bias of about −0.06 mas the survivors' masses fall further,
   so fewer than 4 of the 9 persists stay above 3 Msun.
-- *Data.* One query: `tentative_parallax_bias` of the about 60 sources with fetched DR4 solutions (a few kB).
+- *Data.* One query: `tentative_parallax_bias` of the sources with fetched DR4 solutions (about 60 while the S3 stop
+  rule fires, as now; at most the S3 candidates' ids in 500-id chunks otherwise, a few MB).
 - Output: `summary.json` `post_hoc_dr4.r_dr4_bias_corrected` and `post_hoc_dr4.f_bias_corrected`; per target
   `post_hoc_dr4_bias_corrected` in `reproduction.json`; per survivor `parallax_bias`, `m2_dr4_corrected` in
   `survivors_dr4.json`.

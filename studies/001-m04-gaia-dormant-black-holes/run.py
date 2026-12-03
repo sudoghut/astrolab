@@ -539,7 +539,7 @@ def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42, parallax_bias=0.0, pa
                    note="post hoc (T-081: bias-corrected parallax, floor): not the pre-registered R1-R3")
         ref = DR4_PAPER_M2.get(name)
         if ref is not None:
-            sig_ref = ref[1] if m2[1] > ref[0] else ref[2]
+            sig_ref = ref[2] if m2[1] > ref[0] else ref[1]          # (m2, lower, upper): the side towards ours
             rec["vs_dr4_paper"] = {"m2": ref[0], "deviation_sigma": float((m2[1] - ref[0]) / np.hypot(sig, sig_ref))}
     return rec
 
