@@ -458,6 +458,43 @@ Not a criterion; nothing pre-registered changes.
   dark-consistent".)
 - Output: `summary.json` `post_hoc_dr4.t083` (per source); the per-survivor `t083` in `survivors_dr4.json`.
 
+### Post-hoc survey-wide luminous null for the T-082 rule (T-084; written 2026-12-03 after T-083, before it is run)
+
+Not a criterion; nothing pre-registered changes. It answers the T-083 referee (6j items 1, 2, 4, 11): how many of the
+33 AstroSpectroSB1 survivors would the T-082 rule call dark-consistent if every one had a plausible luminous companion?
+
+- *Mocks per survivor* (all 33 evaluated in T-082; all have `lum_flame`). Per mock, the truth is one draw from the
+  source's posterior: (corrected parallax, K, P, e, i) from its covariance block with the 0.007 mas floor, as in
+  `rho_mc`. With the source's base M1 (FLAME, or the DR3 M1 as fallback) this gives a true M2 from the spectroscopic
+  mass function. The true giant luminosity is `lum_flame` x 10^N(0, 0.1 dex). Two companion models:
+  - *luminous (evolution-limited)*: n = max(2, ceil(M2 / M1)) main-sequence stars of M2 / n each (so none is heavier than
+    the giant, the fewest members allowed, hence the brightest such configuration), each with L = c m^4 Lsun, c uniform
+    in [1, 2] per mock (zero-age to roughly terminal-age main sequence; bolometric, conservative for a cool giant);
+  - *dark*: no light (for the power across the sample).
+  The true a0 = a (B − beta) times the true parallax and K follow from Kepler's law (as in T-083). The observed values
+  are the truth plus one noise draw from the covariance block with the floor, plus a parallax systematic delta ~ N(0,
+  sigma_sys) (a bias-correction error), sigma_sys in {0, 0.02} mas. Each mock goes through `rho_mc` (4,000 draws,
+  the catalogue `lum_flame`, the same four M1) and `dark_consistency`, exactly as the data.
+- *Sizes.* 200 mocks per survivor, model and sigma_sys (`PARAMS["post_hoc"]["t084_n_mocks"]`): 26,400 rule
+  evaluations, cache only, no new query.
+- *Readouts.* Per model and sigma_sys: per-source fraction p_s called dark-consistent, the expected count lambda =
+  sum p_s, and P(N >= 1) = 1 − prod (1 − p_s), against the 1 source observed.
+- *Reading fixed now* (luminous model, sigma_sys = 0.02 mas): if P(N >= 1) >= 0.05, "one dark-consistent source among
+  the survivors is what an evolution-limited luminous population would produce"; otherwise "the dark-consistent
+  source is unlikely under the evolution-limited luminous null (P < 0.05)". sigma_sys = 0 and the dark model are reported
+  without a threshold.
+- *Seen before writing this.* T-082 (one source dark-consistent: 5296919570584886016, M2 3.34 Msun, M1 1.54 Msun) and
+  T-083 (its triple of 1.11 Msun stars passes in 0.49 of the mocks). Most survivors have M2 < M1 in at least one M1
+  (25 of 33 pass (ii)).
+- *Expected (stated now).* For survivors with M2 below 2 M1 the null is a pair at least as bright as the rule's pair,
+  so p_s is near 0; for 5296919570584886016 (M2/M1 about 2.2) it is a triple with c in [1, 2], light about 0.3-0.6 of
+  the pair's, so p_s about 0.1-0.4; lambda about 0.2-0.5 and P(N >= 1) above 0.05.
+- *Not modelled.* M1 errors (M1 is held at its base value in the truth), the G-band light, line blending (a damped K),
+  white-dwarf inner companions (fainter, so they would raise p_s: the null is the brightest plausible one, so lambda is
+  a lower bound for luminous companions), and sigma_sys = 0.02 mas is an assumed scale, not a measured one. The rule's
+  binary outcome is used rather than the continuous statistic.
+- Output: `summary.json` `post_hoc_dr4.t084`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

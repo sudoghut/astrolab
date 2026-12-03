@@ -630,3 +630,93 @@ def t083_reading(out, dark_min=0.5, half_min=0.5):
             "not informative" if power != T083_POWER else
             T083_HALF_PASSES if out["pair_light_x0.5"]["frac_dark_consistent"] >= half_min else T083_HALF_EXCLUDED)
     return {"power": power, "light_model_sensitivity": half}
+
+
+# ---------------------------------------------------------------- T-084 (post hoc; not a criterion)
+def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, model, n_mocks=200, n_draws=4000,
+               seed=84000, sigma_sys=0.0, lum_dex=0.1, tams_factor=(1.0, 2.0)):
+    """Survey null for one source: per mock a truth drawn from the source's posterior (corrected parallax, K, P, e, i
+    from the covariance block with the floor), the true M2 from the spectroscopic mass function with m1_true, the true
+    giant luminosity lum_giant * 10^N(0, lum_dex), and a companion that is either dark (model "dark") or
+    n = max(2, ceil(M2 / m1_true)) main-sequence stars of M2 / n with L = c m^4, c ~ U(tams_factor) (model
+    "luminous"). Observed = truth + one noise draw (block with floor) + a parallax systematic N(0, sigma_sys); each
+    mock goes through rho_mc (catalogue lum_giant) and dark_consistency. Returns the fractions."""
+    if model not in ("dark", "luminous"):
+        raise ValueError(f"unknown model {model}")
+    names, cov = orbits.dr4_covariance(row)
+    need = [p for p in RHO_NEED if p in names]
+    if any(p not in need for p in ("parallax", "semi_major_axis", "inclination", "semi_amplitude_primary", "period")):
+        raise ValueError("an AstroSpectroSB1 parameter needed for rho is not fitted")
+    idx = [names.index(p) for p in need]
+    block = cov[np.ix_(idx, idx)].copy()
+    j = need.index("parallax")
+    block[j, j] += float(parallax_floor) ** 2
+    post_mean = np.array([float(row[p]) for p in need])
+    post_mean[j] -= float(parallax_bias)
+    ss = np.random.SeedSequence(seed).spawn(n_mocks + 1)
+    rng = np.random.default_rng(ss[0])
+    cnt = {"dark_consistent": 0, "rho_consistent_with_1": 0, "m2_gt_m1_all": 0, "excludes_inner_pair": 0,
+           "not_evaluable": 0}
+    n_members = []
+    for k in range(n_mocks):
+        t = dict(zip(need, rng.multivariate_normal(post_mean, block)))
+        e = float(np.clip(t["eccentricity"], 0.0, 0.999)) if "eccentricity" in t else 0.0
+        lg = float(lum_giant) * 10 ** rng.normal(0.0, lum_dex)
+        c = rng.uniform(*tams_factor)
+        delta = rng.normal(0.0, sigma_sys) if sigma_sys > 0 else 0.0
+        noise = rng.multivariate_normal(np.zeros(len(need)), block)
+        s_i = abs(np.sin(np.radians(t["inclination"])))
+        kk = abs(t["semi_amplitude_primary"])
+        if t["parallax"] <= 0 or s_i == 0 or t["period"] <= 0:
+            cnt["not_evaluable"] += 1
+            continue
+        f = FSPEC * (1 - e ** 2) ** 1.5 * kk ** 3 * t["period"] / s_i ** 3
+        m2 = float(orbits.companion_mass(f, m1_true))
+        if not np.isfinite(m2) or m2 <= 0:
+            cnt["not_evaluable"] += 1
+            continue
+        if model == "dark":
+            comps = [(m2, 0.0)]
+        else:
+            n = max(2, int(np.ceil(m2 / m1_true)))
+            n_members.append(n)
+            comps = [(m2 / n, c * (m2 / n) ** 4)] * n
+        tr = injected_truth(m1_true, comps, lg, t["parallax"], t["period"], e, abs(t["inclination"]))
+        truth = dict(t)
+        truth.update(semi_major_axis=tr["semi_major_axis"],
+                     semi_amplitude_primary=float(np.sign(t["semi_amplitude_primary"]) or 1.0) * tr["semi_amplitude_primary"],
+                     parallax=t["parallax"] + float(parallax_bias) + delta)
+        obs = np.array([truth[p] for p in need]) + noise
+        mock = dict(row)
+        mock.update(dict(zip(need, obs)))
+        try:
+            mc = rho_mc(mock, parallax_bias, parallax_floor, m1_list, n=n_draws,
+                        seed=int(ss[k + 1].generate_state(1)[0]), lum_giant=lum_giant)
+            dc = dark_consistency(mc, m1_list)
+            for key in ("dark_consistent", "rho_consistent_with_1", "m2_gt_m1_all", "excludes_inner_pair"):
+                cnt[key] += int(dc[key])
+        except (ValueError, np.linalg.LinAlgError):
+            cnt["not_evaluable"] += 1
+    out = {"n_mocks": n_mocks, **{f"frac_{k}": v / n_mocks for k, v in cnt.items()}}
+    if n_members:
+        out["members_median"] = float(np.median(n_members))
+    return out
+
+
+T084_EXPECTED = "one dark-consistent source among the survivors is what an evolution-limited luminous population would produce"
+T084_UNLIKELY = "the dark-consistent source is unlikely under the evolution-limited luminous null (P < 0.05)"
+
+
+def t084_summary(per_source, n_observed):
+    """per_source: {source_id: null_mocks output}. Expected count lambda = sum p_s and P(N >= 1) = 1 - prod(1 - p_s)."""
+    p = {sid: v["frac_dark_consistent"] for sid, v in per_source.items() if "frac_dark_consistent" in v}
+    arr = np.array(list(p.values()), dtype=float)
+    return {"n_sources": len(p), "n_not_evaluable_sources": len(per_source) - len(p),
+            "lambda": float(arr.sum()), "p_at_least_one": float(1 - np.prod(1 - arr)) if len(arr) else 0.0,
+            "n_observed": int(n_observed), "per_source": {k: round(v, 4) for k, v in p.items()}}
+
+
+def t084_reading(summ, p_min=0.05):
+    """README T-084 reading on the luminous model with sigma_sys = 0.02 mas."""
+    return T084_EXPECTED if summ["p_at_least_one"] >= p_min else T084_UNLIKELY
+

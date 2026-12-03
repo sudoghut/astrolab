@@ -762,3 +762,29 @@ def test_t083_reading_and_boundary_pair():
     out = sel.injection_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 50.0, {"pair": [(m2 / 2, (m2 / 2) ** 4)] * 2},
                               n_mocks=40, n_draws=400)
     assert out["pair"]["frac_dark_consistent"] <= 0.15
+
+
+# ---- T-084 (post hoc)
+
+def test_null_mocks_dark_and_luminous():
+    row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-4)
+    m1s = {"m": 1.0}
+    dark = sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "dark", n_mocks=5, n_draws=200, lum_dex=0.0)
+    lum = sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "luminous", n_mocks=5, n_draws=200, lum_dex=0.0)
+    assert dark["frac_not_evaluable"] == 0 and lum["frac_not_evaluable"] == 0
+    # M2 for this orbit with M1 = 1 is well above 2 M1, so the luminous null has >= 3 members, each lighter than M1
+    assert lum["members_median"] >= 3
+    import pytest
+    with pytest.raises(ValueError):
+        sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "bright")
+
+
+def test_t084_summary_and_reading():
+    per = {"a": {"frac_dark_consistent": 0.0}, "b": {"frac_dark_consistent": 0.3},
+           "c": {"status": "not evaluable"}}
+    s = sel.t084_summary(per, 1)
+    assert s["n_sources"] == 2 and s["n_not_evaluable_sources"] == 1
+    assert abs(s["lambda"] - 0.3) < 1e-12 and abs(s["p_at_least_one"] - 0.3) < 1e-12
+    assert sel.t084_reading(s) == sel.T084_EXPECTED
+    assert sel.t084_reading({"p_at_least_one": 0.01}) == sel.T084_UNLIKELY
+
