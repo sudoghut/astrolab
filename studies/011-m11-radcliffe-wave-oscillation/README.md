@@ -873,11 +873,15 @@ column (3)'s count tests our likelihood plus those priors. Cache only; no chains
 
 - *Models.* F: the formal column-(3) model under convention 0 (L-F-W, as R-WCTL's F); S: R-DIAG's sample S with its
   fixed weights (as R-WCTL's S). Both column (3), clouds only.
-- *Prior-free location.* For F and S, the maximum of the log posterior with the Gaussian priors on ln δ, ln γ and φ
-  removed (flat in those three; every other prior kept), by `fit011.optimise` (Nelder-Mead then L-BFGS-B) from K24's
-  column-(3) vector and 7 prior draws (seeded); the best of the 8 is reported with every start's value and the number
-  of starts within 1 of the best (a flat or multimodal objective).
-- *Weight scan.* On S, the full-prior MAP with the weights multiplied by 0.5, 1, 2 and 4 (same starts).
+- *Prior-free location.* For F and S, the maximum of the log posterior with the Gaussian prior terms on ln δ, ln γ
+  and φ removed (the likelihood maximised over those three with no prior term; every other prior kept), by
+  `fit011.optimise` (Nelder-Mead then L-BFGS-B) from K24's column-(3) vector, the same vector with δ = 1,000, 1,500 and
+  2,500 pc (outside K24's δ prior; revised at gate 1 before any fit), and 7 prior draws (seeded); the best of the 11 is
+  reported (φ mapped to the branch nearest its prior mean) with every start's value, the number of starts within 1 of
+  the best, and a runaway flag (|ln δ| > 9 or ln γ < −5). A profile of the same objective with ln δ fixed at 500, 600,
+  700, 797.78, 900, 1,000, 1,200, 1,400, 1,700, 2,000, 2,500 and 3,000 pc shows its width and gives the drop at K24's
+  δ.
+- *Weight scan.* On S, the full-prior MAP with the weights multiplied by 0.5, 1, 2 and 4 (the same 11 starts as S).
 - *Decoupling (referee a1).* R-WCTL's check of S's size now reads `PARAMS["rwctl_n_s"]` (149) instead of the numerator
   of `rwctl_ratio`; R-WCTL's results are unchanged.
 - *Readings fixed now.*

@@ -148,6 +148,9 @@ PARAMS = {
     "rwctl_n_s": 149,                         # T-074 (referee a1): S's size, decoupled from rwctl_ratio
     # R-PFREE (README 4.13, T-074, post hoc); run alone with parts ["pfree"]
     "pfree_n_prior_starts": 7,
+    "pfree_delta_starts_pc": [1000.0, 1500.0, 2500.0],
+    "pfree_profile_delta_pc": [500.0, 600.0, 700.0, 797.78, 900.0, 1000.0, 1200.0, 1400.0, 1700.0, 2000.0, 2500.0,
+                               3000.0],
     "pfree_weight_scales": [0.5, 1.0, 2.0, 4.0],
     # load check (README 3)
     "load_check_max_abs_vz": 3.0,
@@ -1550,14 +1553,26 @@ def pfree_run(P, data, grid, inputs, ctx):
     k24 = W.k24_vector(3)
 
     def starts(m):
-        return [m.theta_of(k24)] + [m.prior_draw(rng) for _ in range(int(P["pfree_n_prior_starts"]))]
+        base = m.theta_of(k24)
+        i = list(m.setup.free).index("ln_delta")
+        wide = []
+        for dlt in P["pfree_delta_starts_pc"]:              # README 4.13: starts outside K24's delta prior
+            x = np.array(base, float)
+            x[i] = math.log(float(dlt))
+            wide.append(x)
+        return [base] + wide + [m.prior_draw(rng) for _ in range(int(P["pfree_n_prior_starts"]))]
 
     nm, lb = P["ml_nm_maxfev"], P["ml_lbfgs_maxfun"]
     t2 = W.K24_TABLE2[3]
     loc = {}
+    st = {"F": starts(mF), "S": starts(mS)}                  # the scan reuses S's list (same starts)
     for name, m in (("F", mF), ("S", mS)):
         t0 = time.time()
-        r = PF.best_fit(m, starts(m), PF.objective_without(m), nm, lb)
+        obj = PF.objective_without(m)
+        r = PF.best_fit(m, st[name], obj, nm, lb)
+        r["profile_delta"] = PF.profile_delta(m, r["theta_array"], obj, P["pfree_profile_delta_pc"], nm, lb)
+        at_k24 = [p["value"] for p in r["profile_delta"] if abs(p["delta"] - t2["delta"][0]) < 1e-6]
+        r["delta_obj_at_k24"] = float(r["value"] - at_k24[0]) if at_k24 else None
         r["labels"] = {"delta": PF.location_label(r["delta"], *t2["delta"]),
                        "phi": PF.location_label(r["phi"], *t2["phi"])}
         r["n_points"] = int(m.data.n_clouds)
@@ -1568,7 +1583,7 @@ def pfree_run(P, data, grid, inputs, ctx):
     scan = {}
     for c in P["pfree_weight_scales"]:
         m = mS.clone(w_clouds=mS.w_co * float(c))
-        r = PF.best_fit(m, starts(m), "post", nm, lb)
+        r = PF.best_fit(m, st["S"], "post", nm, lb)
         r["weight_sum"] = float(np.sum(m.w_co))
         scan[f"{float(c):g}"] = r
         ctx.log(f"R-PFREE scan x{c:g}: delta {r['delta']:.1f} pc, phi {r['phi']:.3f}")

@@ -12,6 +12,8 @@ FREED = ("ln_delta", "ln_gamma", "phi")
 
 def objective_without(model: W.Model, freed=FREED):
     """log posterior minus the Gaussian prior terms of `freed` (README 4.13): a flat prior on those parameters."""
+    for n in freed:
+        assert n not in getattr(model.setup, "uniform", {}), f"{n} has no Gaussian prior in this setup"
     idx = [(i, W.PRIOR_GAUSS[n]) for i, n in enumerate(model.setup.free) if n in freed]
 
     def f(theta):
@@ -30,7 +32,7 @@ def best_fit(model: W.Model, starts, objective, nm_maxfev, lbfgs_maxfun):
         vals.append(r["value"])
         if best is None or r["value"] > best["value"]:
             best = r
-    th = best["theta"]
+    th = F.canonical(model, best["theta"])        # phi mapped to the branch nearest its prior mean
     named = dict(zip(model.setup.free, (float(x) for x in th)))
     out = {"value": float(best["value"]), "start_values": [float(v) for v in vals], "theta": named}
     if "ln_delta" in named:
@@ -41,6 +43,24 @@ def best_fit(model: W.Model, starts, objective, nm_maxfev, lbfgs_maxfun):
         out["phi"] = named["phi"]
     # a second-best start within 1 of the best but far away flags a flat or multimodal objective
     out["n_starts_within_1"] = int(sum(v >= best["value"] - 1.0 for v in vals))
+    out["runaway"] = bool(abs(named.get("ln_delta", 0.0)) > 9.0 or named.get("ln_gamma", 0.0) < -5.0)
+    out["theta_array"] = [float(x) for x in th]
+    return out
+
+
+def profile_delta(model: W.Model, best_theta, objective, deltas, nm_maxfev, lbfgs_maxfun):
+    """README 4.13: the maximum of `objective` with ln delta fixed at each value of `deltas` (pc), started from the
+    best fit with ln delta replaced."""
+    i = list(model.setup.free).index("ln_delta")
+    bnds = F._bounds(model)
+    out = []
+    for dlt in deltas:
+        x0 = np.array(best_theta, float)
+        x0[i] = math.log(dlt)
+        b = list(bnds)
+        b[i] = (x0[i], x0[i])
+        r = F.optimise(model, x0, nm_maxfev=nm_maxfev, lbfgs_maxfun=lbfgs_maxfun, objective=objective, bounds=b)
+        out.append({"delta": float(dlt), "value": float(r["value"])})
     return out
 
 
