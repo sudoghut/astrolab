@@ -36,6 +36,9 @@ PARAMS = {
                  "exclude_types": ["VIMO", "AstroSpectroSB2"],
                  # T-083 (2026-12-03): injection calibration of the T-082 rule (mocks per configuration)
                  "t083_n_mocks": 200,
+                 # T-084 (2026-12-03): survey-wide luminous null (mocks per survivor, model and sigma_sys)
+                 "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
+                 "t084_tams_factor": [1.0, 2.0],
                  # T-081 (2026-12-03): DR4 parallax bias (gaia_source.tentative_parallax_bias, subtracted) and the
                  # 7 micro-arcsec floor of the DR4 dormant-black-hole paper (arXiv:2612.04279, Sect. 2.1)
                  "plx_floor_mas": 0.007},
@@ -507,7 +510,9 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
 
 
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
-                     "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200}
+                     "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200,
+                     "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
+                     "t084_tams_factor": [1.0, 2.0]}
 
 # DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
 # companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
@@ -800,6 +805,21 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                     n_mocks=post_hoc_params(params)["t083_n_mocks"])
                             except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
                                 row["t083"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+                        if "rho_q" in row["t082"] and lum is not None and np.isfinite(lum):   # T-084: survey null
+                            ph = post_hoc_params(params)
+                            row["_t084"] = {}
+                            for mi, model in enumerate(("luminous", "dark")):
+                                for si, sig in enumerate(ph["t084_sigma_sys_mas"]):
+                                    key = f"{model}_sys{sig:g}"
+                                    try:
+                                        row["_t084"][key] = sel.null_mocks(
+                                            p, bias, ph["plx_floor_mas"], m1s, float(m1_4), float(lum), model,
+                                            n_mocks=ph["t084_n_mocks"], sigma_sys=float(sig),
+                                            lum_dex=ph["t084_lum_dex"], tams_factor=tuple(ph["t084_tams_factor"]),
+                                            seed=84000 + 10 * mi + si + 1000 * (int(p["source_id"]) % 100003))
+                                    except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
+                                        row["_t084"][key] = {"status": "not evaluable",
+                                                             "error": f"{type(e).__name__}: {e}"}
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
                            m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
                            m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
@@ -851,6 +871,15 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
         per = [r for r in ok if r["label"] == "persists"]
         post["t083"] = {r["source_id"]: {**r["t083"], "reading": sel.t083_reading(r["t083"])}
                         for r in f_rows if "t083" in r}   # T-083
+        t84 = [r for r in f_rows if "_t084" in r]       # T-084 (kept out of survivors_dr4.json)
+        if t84:
+            keys = list(t84[0]["_t084"].keys())
+            n_obs = sum(r["t082"]["dark_consistent"] for r in ok)
+            post["t084"] = {k: sel.t084_summary({r["source_id"]: r["_t084"][k] for r in t84}, n_obs) for k in keys}
+            prim = "luminous_sys0.02"
+            post["t084"]["reading"] = sel.t084_reading(post["t084"][prim]) if prim in post["t084"] else "not evaluable"
+            for r in t84:
+                del r["_t084"]
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
                         "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
                         "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
