@@ -300,6 +300,37 @@ with the covariance now built from DR4's documented order.
 - Output: `summary.json` `post_hoc_dr4.r_dr4_covariance` and `reproduction.json` (`post_hoc_dr4_covariance` per
   target). The pre-registered verdicts in `summary.dr4.R` are unchanged.
 
+### Post-hoc R1-R3 and survivor masses with the DR4 parallax bias (T-081; written 2026-12-03 after T-077, before this analysis is run)
+
+Not a criterion; nothing pre-registered changes. The T-077 referee found that the uncorrected DR4 parallax probably
+drives the high post-hoc masses. This repeats the T-077 rule and the survivor masses with the bias correction.
+
+- *Correction ([V], read 2026-12-03).* The DR4 parallax-bias page says that the corrected parallax is parallax minus
+  `tentative_parallax_bias` ("note the minus sign!"; https://www.cosmos.esa.int/web/gaia/dr4-parallax-bias-correction).
+  The bias is computed for single stars, but the DR4 dormant-black-hole paper (Gaia Collaboration, Mazeh et al.,
+  arXiv:2612.04279, Sect. 2.1) applies it to astrometric binaries, citing a validation that it improves their
+  parallaxes, and adds Gaussian noise of 7 micro-arcsec for the uncertainty of the bias. We do the same: the orbit
+  solution's parallax minus the same source's `gaia_source.tentative_parallax_bias`, and 0.007 mas added in
+  quadrature to the parallax variance (`PARAMS["post_hoc"]["plx_floor_mas"]`). A source without a bias value is
+  reported as such and not corrected.
+- *Targets.* The T-077 rule (20,000 draws, seed 42, M1 of section 2, the 2 sigma rule against the original papers),
+  labels "post-hoc pass" or "post-hoc fail". Reported descriptively alongside: the deviation from the DR4 paper's
+  Table 1 masses (BH1 8.69 ± 0.20, BH2 8.89 ± 0.15, BH3 31.11 +0.62/−0.60 Msun; [V] from the arXiv HTML), which use
+  improved orbits and their own M1 (0.93, 0.97, 0.81), so a difference there is expected and not a test.
+- *Survivors.* For each matched DR3 survivor, M2 with the bias-corrected parallax (the DR4 orbit, f_M scaled as
+  parallax^-3, and the F-DR4 M1); readouts: the number with M2 > 3 Msun, among the 9 `persists` and the 41
+  `mass-below`, and with the DR3 M1. The labels of F-DR4 are not changed.
+- *Seen before writing this.* The T-077 results and referee (the paper's corrected parallaxes are 0.055-0.061 mas
+  above our raw ones; the referee's recomputed central M2 9.67, 8.53, 31.41); the T-078 readouts (+0.03 mas leaves 4
+  of 9 persists). No bias value has been fetched.
+- *Expected (stated now).* All three targets within 2 sigma of the original papers; BH1 about 3 sigma above the DR4
+  paper's 8.69 (different orbits and M1); with a median bias of about −0.06 mas the survivors' masses fall further,
+  so fewer than 4 of the 9 persists stay above 3 Msun.
+- *Data.* One query: `tentative_parallax_bias` of the about 60 sources with fetched DR4 solutions (a few kB).
+- Output: `summary.json` `post_hoc_dr4.r_dr4_bias_corrected` and `post_hoc_dr4.f_bias_corrected`; per target
+  `post_hoc_dr4_bias_corrected` in `reproduction.json`; per survivor `parallax_bias`, `m2_dr4_corrected` in
+  `survivors_dr4.json`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

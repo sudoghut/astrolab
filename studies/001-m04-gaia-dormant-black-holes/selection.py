@@ -393,3 +393,19 @@ def rv_informative(rows: list, grvs_max: float, weak_below=5) -> dict:
     return {"n_rv_applicable": len(app), "n_rv_informative": len(inf), "n_applicable_grvs_missing": len(missing),
             "n_informative_rv_vetoed": int(sum(bool(r.get("veto_rv")) for r in inf)),
             "rv_half_weak": len(inf) < weak_below}
+
+
+def bias_corrected_counts(rows: list, m2_min: float) -> dict:
+    """T-081: survivors with M2 > m2_min when the DR4 parallax is bias-corrected (rows with has_dr4)."""
+    df = pd.DataFrame([r for r in rows if r.get("has_dr4") and "m2_dr4_corrected" in r])
+    if df.empty:
+        return {"n_matched": 0}
+    fin = np.isfinite(df.m2_dr4_corrected.astype(float))
+    per = df.label == "persists"
+    below = df.label == "mass-below"
+    return {"n_matched": int(len(df)), "n_without_bias": int((~fin).sum()),
+            "median_bias_mas": float(np.nanmedian(df.parallax_bias.astype(float))),
+            "n_m2_gt_min": int((df.m2_dr4_corrected > m2_min).sum()),
+            "persists_m2_gt_min": int((per & (df.m2_dr4_corrected > m2_min)).sum()), "n_persists": int(per.sum()),
+            "mass_below_m2_gt_min": int((below & (df.m2_dr4_corrected > m2_min)).sum()),
+            "n_m2_gt_min_with_dr3_m1": int((df.m2_dr4_corrected_dr3_m1 > m2_min).sum())}

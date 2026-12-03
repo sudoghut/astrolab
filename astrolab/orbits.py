@@ -172,9 +172,12 @@ def dr4_covariance(row) -> tuple[list[str], np.ndarray]:
     return names, cov
 
 
-def sample_companion_mass_dr4(row, m1, m1_err=0.0, n=20000, seed=0):
+def sample_companion_mass_dr4(row, m1, m1_err=0.0, n=20000, seed=0, parallax_bias=0.0, parallax_floor=0.0):
     """Monte Carlo M2 from a DR4 Campbell solution: (parallax, semi_major_axis, period) drawn from their joint
-    covariance, M1 ~ N(m1, m1_err) clipped at 0.05 Msun, as sample_companion_mass does for DR3."""
+    covariance, M1 ~ N(m1, m1_err) clipped at 0.05 Msun, as sample_companion_mass does for DR3.
+
+    parallax_bias [mas]: subtracted from the parallax (DR4: corrected = parallax - tentative_parallax_bias);
+    parallax_floor [mas]: added in quadrature to the parallax variance (uncertainty of the bias)."""
     names, cov = dr4_covariance(row)
     need = ["parallax", "semi_major_axis", "period"]
     missing = [p for p in need if p not in names]
@@ -182,7 +185,9 @@ def sample_companion_mass_dr4(row, m1, m1_err=0.0, n=20000, seed=0):
         raise ValueError(f"parameters not fitted: {missing}")
     idx = [names.index(p) for p in need]
     mean = np.array([row[p] for p in need], dtype=float)
-    block = cov[np.ix_(idx, idx)]
+    mean[0] -= float(parallax_bias)
+    block = cov[np.ix_(idx, idx)].copy()
+    block[0, 0] += float(parallax_floor) ** 2
     np.linalg.cholesky(block)          # the block used must be positive definite, or LinAlgError
     rng = np.random.default_rng(seed)
     s = rng.multivariate_normal(mean, block, size=n)

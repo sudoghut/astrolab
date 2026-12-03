@@ -513,3 +513,43 @@ def test_post_hoc_dr4_mass_type_error_is_not_evaluable():
     bad["bit_index"] = None
     out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", bad, run.TARGETS["Gaia BH1"], n=100)
     assert out["status"] == "not evaluable"
+
+
+# ---- T-081: DR4 parallax bias (post hoc)
+
+def test_fetch_parallax_bias_maps_missing_to_nan():
+    seen = []
+
+    class Ctx(FakeCtx):
+        def tap(self, adql, **kw):
+            seen.append(adql)
+            return pd.DataFrame({"source_id": [NEW, BH1], "tentative_parallax_bias": [-0.05, None]})
+    out = run.fetch_parallax_bias(Ctx({}), "gaiadr4", "Gaia DR4", [NEW, BH1, BH2])
+    assert out[NEW] == -0.05 and np.isnan(out[BH1]) and np.isnan(out[BH2])
+    assert "tentative_parallax_bias FROM gaiadr4.gaia_source" in seen[0]
+
+
+def test_post_hoc_dr4_mass_with_bias_reports_the_dr4_paper_comparison():
+    class Ctx:
+        def log(self, m):
+            pass
+    t = run.TARGETS["Gaia BH1"]
+    raw = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", _campbell_row(), t, n=2000)
+    cor = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", _campbell_row(), t, n=2000, parallax_bias=-0.05,
+                                parallax_floor=0.007)
+    assert cor["m2"][1] < raw["m2"][1]                          # larger corrected parallax -> smaller f_M
+    assert "vs_dr4_paper" in cor and "vs_dr4_paper" not in raw and "T-081" in cor["note"]
+    nan = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", _campbell_row(), t, n=100, parallax_bias=np.nan)
+    assert nan["status"] == "not evaluable" and "bias" in nan["error"]
+
+
+def test_bias_corrected_counts():
+    rows = [dict(has_dr4=True, label="persists", m2_dr4_corrected=3.5, m2_dr4_corrected_dr3_m1=4.0, parallax_bias=-0.06),
+            dict(has_dr4=True, label="persists", m2_dr4_corrected=2.5, m2_dr4_corrected_dr3_m1=3.2, parallax_bias=-0.05),
+            dict(has_dr4=True, label="mass-below", m2_dr4_corrected=np.nan, m2_dr4_corrected_dr3_m1=np.nan,
+                 parallax_bias=np.nan),
+            dict(has_dr4=False, label="solution-gone")]
+    out = sel.bias_corrected_counts(rows, 3.0)
+    assert out == {"n_matched": 3, "n_without_bias": 1, "median_bias_mas": -0.055, "n_m2_gt_min": 1,
+                   "persists_m2_gt_min": 1, "n_persists": 2, "mass_below_m2_gt_min": 0,
+                   "n_m2_gt_min_with_dr3_m1": 2}
