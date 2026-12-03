@@ -382,12 +382,18 @@ quantities with their uncertainties. For every AstroSpectroSB1 survivor with a b
   parallax-free M2 from the spectroscopic mass function f = 1.0361e-7 (1 − e²)^1.5 K³ P / sin³ i (Msun, K in km/s, P in
   days) for M1 in {FLAME, FLAME-spec, 0.7 FLAME, 1.3 FLAME} (survivors) or the paper's M1 (BH3).
 - *Dark-consistent (rule fixed now, from the referee):* (i) the 2.3-97.7% interval of rho contains 1; (ii) the
-  parallax-free median M2 exceeds M1 for every M1 available; (iii) the 2 sigma upper bound on the luminous fraction,
-  beta_max = B (1 − rho_2.3%) with B = M2 / (M1 + M2) (FLAME M1), is below the fraction an inner pair of two M2/2
-  main-sequence stars would give, beta_pair = L_pair / (L_pair + L_giant) with L_pair = 2 (M2/2)^4 Lsun (bolometric,
-  a crude main-sequence relation) and L_giant = `ap_xp.lum_flame`. All three must hold.
+  parallax-free median M2 exceeds M1 for every M1 available; (iii) per draw and for every M1 available, the luminous
+  fraction beta = B (1 − rho) with B = M2 / (M1 + M2) is below the fraction an inner pair of two M2/2 main-sequence
+  stars would give, beta_pair = L_pair / (L_pair + L_giant) with L_pair = 2 (M2/2)^4 Lsun (bolometric, a crude
+  main-sequence relation; conservative against the G band for cool giants) and L_giant = `ap_xp.lum_flame`, in at
+  least 97.725% of the draws. All three must hold. (Revised the same day after the dual gate, before the run: the
+  first draft used the median M2 and the FLAME M1 only.) L_giant depends on the distance, so (iii) is not
+  parallax-free, and its uncertainty is not propagated. Draws with a non-finite rho or a parallax ≤ 0 are dropped
+  and their number recorded (`n_ok`); a source with no valid draw is "not evaluable".
 - *Known answer (BH3).* With the paper's M1 (0.76): passes if rho's interval contains 1 and the parallax-free M2 is
-  within 2 sigma_paper of 32.70. If BH3 fails, the survivor readouts are reported as "known answer failed".
+  within 2 sigma_paper of 32.70 (the original paper's value, as for R3; the DR4 paper's 31.11 uses an improved orbit).
+  `post_hoc_dr4.t082.reading` is "ok", "known answer failed" or "known answer not evaluable"; the survivor readouts
+  are read only if it is "ok".
 - *Readouts.* For the AstroSpectroSB1 survivors: the number evaluated, with rho consistent with 1, and
   dark-consistent; for each persist among them the full record.
 - *Seen before writing this.* The T-079 results and referee (central rho, the referee's linear sigma_rho of about
@@ -395,7 +401,8 @@ quantities with their uncertainties. For every AstroSpectroSB1 survivor with a b
 - *Expected (stated now).* BH3 passes the known answer. Few survivors are dark-consistent; among the persists at
   most 5296919570584886016 (rho 0.97), and it fails (iii) unless its giant is very luminous relative to a 2 x 1.7 Msun
   pair.
-- *Data.* `lum_flame` is added to the T-079 `ap_xp` query (the same about 60 sources).
+- *Data.* `lum_flame` (listed in TAP_SCHEMA for `gaiadr4.ap_xp`) is added to the T-079 `ap_xp` query (the same
+  about 60 sources; the changed query text means one new small query, not cache only).
 - Output: `summary.json` `post_hoc_dr4.t082` (with `known_answer`); per survivor `t082` in `survivors_dr4.json`; BH3
   `t082_known_answer` in `reproduction.json`.
 

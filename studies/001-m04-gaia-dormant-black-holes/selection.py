@@ -492,16 +492,21 @@ FSPEC = 1.0361e-7      # Msun per (km/s)^3 day: f = FSPEC * (1 - e^2)^1.5 * K^3 
 RHO_NEED = ["parallax", "semi_major_axis", "inclination", "semi_amplitude_primary", "eccentricity", "period"]
 
 
-def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42):
+def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_giant=np.nan, excl_frac=0.97725):
     """Draws of rho = (a0 / corrected parallax) / a1_spec and of the parallax-free M2 (spectroscopic f with the
     astrometric inclination) from the joint DR4 covariance of RHO_NEED (orbits.dr4_covariance). A fixed
-    eccentricity (pseudo-circular) is taken as 0 with no spread. Returns quantiles; raises ValueError/LinAlgError."""
+    eccentricity (pseudo-circular) is taken as 0 with no spread. Per draw and per M1, the luminous fraction
+    beta = B (1 - rho) (B = M2 / (M1 + M2)) is compared with beta_pair = L_pair / (L_pair + lum_giant),
+    L_pair = 2 (M2/2)^4 Lsun; the inner pair is excluded for that M1 if beta < beta_pair in at least `excl_frac` of
+    the draws. Raises ValueError (no valid draw, a parameter not fitted) or LinAlgError."""
     names, cov = orbits.dr4_covariance(row)
     need = [p for p in RHO_NEED if p in names]
     if any(p not in names for p in ("parallax", "semi_major_axis", "inclination", "semi_amplitude_primary", "period")):
         raise ValueError("an AstroSpectroSB1 parameter needed for rho is not fitted")
     idx = [names.index(p) for p in need]
     mean = np.array([float(row[p]) for p in need])
+    if not np.all(np.isfinite(mean)):
+        raise ValueError("a parameter needed for rho has no finite value")
     block = cov[np.ix_(idx, idx)].copy()
     j = need.index("parallax")
     mean[j] -= float(parallax_bias)
@@ -510,33 +515,42 @@ def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42):
     d = dict(zip(need, np.random.default_rng(seed).multivariate_normal(mean, block, size=n).T))
     e = np.clip(d["eccentricity"], 0.0, 0.999) if "eccentricity" in d else np.zeros(n)
     s = np.abs(np.sin(np.radians(d["inclination"])))
-    a1_spec = d["semi_amplitude_primary"] * d["period"] * DAY_S * np.sqrt(1 - e ** 2) / (2 * np.pi) / AU_KM / s
+    k = np.abs(d["semi_amplitude_primary"])
+    a1_spec = k * d["period"] * DAY_S * np.sqrt(1 - e ** 2) / (2 * np.pi) / AU_KM / s
     with np.errstate(divide="ignore", invalid="ignore"):
         rho = (d["semi_major_axis"] / d["parallax"]) / a1_spec
-        f_true = FSPEC * (1 - e ** 2) ** 1.5 * np.abs(d["semi_amplitude_primary"]) ** 3 * d["period"] / s ** 3
+        f_true = FSPEC * (1 - e ** 2) ** 1.5 * k ** 3 * d["period"] / s ** 3
     ok = np.isfinite(rho) & np.isfinite(f_true) & (d["parallax"] > 0)
-    q = lambda v, p: [float(x) for x in np.percentile(v[ok], p)]
-    m2 = {k: float(np.median(orbits.companion_mass(f_true[ok], m1))) for k, m1 in m1_list.items()
-          if m1 is not None and np.isfinite(m1)}
-    return {"n_ok": int(ok.sum()), "rho_q": q(rho, [2.275, 15.865, 50, 84.135, 97.725]),
-            "f_spec_true_median": float(np.median(f_true[ok])), "m2_parallax_free": m2}
+    if not ok.any():
+        raise ValueError("no valid Monte Carlo draw (non-finite rho or parallax <= 0)")
+    rho, f_true = rho[ok], f_true[ok]
+    q = lambda v, p: [float(x) for x in np.percentile(v, p)]
+    m2, excl = {}, {}
+    for key, m1 in m1_list.items():
+        if m1 is None or not np.isfinite(m1):
+            continue
+        m2_d = orbits.companion_mass(f_true, m1)
+        m2[key] = float(np.median(m2_d))
+        beta = (m2_d / (m1 + m2_d)) * (1.0 - rho)
+        lp = 2 * (m2_d / 2) ** 4
+        beta_pair = lp / (lp + lum_giant) if np.isfinite(lum_giant) else np.full_like(lp, np.nan)
+        frac = float(np.mean(beta < beta_pair)) if np.isfinite(lum_giant) else np.nan
+        excl[key] = {"frac_beta_below_pair": frac, "beta_q97.7": float(np.percentile(beta, 97.725)),
+                     "beta_pair_q2.3": float(np.percentile(beta_pair, 2.275)) if np.isfinite(lum_giant) else np.nan,
+                     "excluded": bool(np.isfinite(frac) and frac >= excl_frac)}
+    return {"n_ok": int(ok.sum()), "n": int(n), "rho_q": q(rho, [2.275, 15.865, 50, 84.135, 97.725]),
+            "f_spec_true_median": float(np.median(f_true)), "m2_parallax_free": m2, "inner_pair": excl}
 
 
-def dark_consistency(mc, m1_list, lum_giant):
-    """T-082 rule: rho consistent with 1 at 2 sigma; parallax-free M2 > M1 for every M1 given; and the 2 sigma upper
-    bound on the luminous fraction beta = B (1 - rho) excludes an inner pair of two M2/2 main-sequence stars
-    (L = 2 (M2/2)^4 Lsun) next to the giant's lum_flame."""
+def dark_consistency(mc, m1_list, lum_giant=None):
+    """T-082 rule: (i) rho's 2.3-97.7% interval contains 1; (ii) the parallax-free median M2 > M1 for every M1
+    available; (iii) for every M1 available the inner pair is excluded per draw (rho_mc: beta < beta_pair in at
+    least 97.725% of the draws)."""
     lo, hi = mc["rho_q"][0], mc["rho_q"][4]
     rho_ok = bool(lo <= 1.0 <= hi)
     m2 = mc["m2_parallax_free"]
     gt = bool(m2) and all(m2[k] > m1_list[k] for k in m2)
-    ref = m2.get("flame", next(iter(m2.values()), np.nan))
-    m1 = m1_list.get("flame", np.nan)
-    B = ref / (m1 + ref) if np.isfinite(ref) and np.isfinite(m1) else np.nan
-    beta_max = float(B * max(1.0 - lo, 0.0)) if np.isfinite(B) else np.nan
-    lp = 2 * (ref / 2) ** 4 if np.isfinite(ref) else np.nan
-    beta_pair = float(lp / (lp + lum_giant)) if np.isfinite(lp) and lum_giant is not None and np.isfinite(lum_giant) \
-        else np.nan
-    excl = bool(np.isfinite(beta_max) and np.isfinite(beta_pair) and beta_max < beta_pair)
-    return {"rho_consistent_with_1": rho_ok, "m2_gt_m1_all": gt, "beta_max": beta_max, "beta_pair": beta_pair,
-            "excludes_inner_pair": excl, "dark_consistent": bool(rho_ok and gt and excl)}
+    ip = mc.get("inner_pair", {})
+    excl = bool(ip) and all(v["excluded"] for v in ip.values())
+    return {"rho_consistent_with_1": rho_ok, "m2_gt_m1_all": gt, "excludes_inner_pair": excl,
+            "dark_consistent": bool(rho_ok and gt and excl)}

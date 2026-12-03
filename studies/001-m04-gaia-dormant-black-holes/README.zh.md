@@ -326,16 +326,19 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   f = 1.0361e-7 (1 − e²)^1.5 K³ P / sin³ i（Msun，K 以 km/s、P 以天为单位）得到，M1 取 {FLAME、FLAME-spec、0.7 FLAME、1.3 FLAME}（幸存候选）
   或论文的 M1（BH3）。
 - *与暗伴星相容（现在固定的规则，来自审稿）：* (i) rho 的 2.3-97.7% 区间包含 1；(ii) 对每个可用的 M1，不依赖视差的 M2 中位数都大于 M1；
-  (iii) 发光成分比例的 2 sigma 上限 beta_max = B (1 − rho_2.3%)（B = M2 / (M1 + M2)，用 FLAME 的 M1）小于由两颗 M2/2 主序星组成的内层双星会给出的
-  比例 beta_pair = L_pair / (L_pair + L_giant)，其中 L_pair = 2 (M2/2)^4 Lsun（热光度，粗略的主序关系），L_giant = `ap_xp.lum_flame`。三条都须成立。
-- *已知答案（BH3）。* 用论文的 M1（0.76）：若 rho 的区间包含 1，且不依赖视差的 M2 与 32.70 相差在 2 sigma_paper 之内，则通过。若 BH3 不通过，
-  幸存候选的读数报告为"已知答案不通过"。
+  (iii) 逐次抽样、对每个可用的 M1，发光成分比例 beta = B (1 − rho)（B = M2 / (M1 + M2)）小于由两颗 M2/2 主序星组成的内层双星会给出的比例
+  beta_pair = L_pair / (L_pair + L_giant)（L_pair = 2 (M2/2)^4 Lsun，热光度，粗略的主序关系；对冷巨星而言相对 G 波段是保守的；L_giant = `ap_xp.lum_flame`）的
+  抽样至少占 97.725%。三条都须成立。（同日按双闸审查修订，仍在运行之前：初稿只用中位数 M2 与 FLAME 的 M1。）L_giant 依赖距离，所以 (iii) 不是不依赖视差的，
+  其不确定度也没有传播。rho 非有限或视差 ≤ 0 的抽样会被去掉并记录数目（`n_ok`）；没有有效抽样的源为"不可评估"。
+- *已知答案（BH3）。* 用论文的 M1（0.76）：若 rho 的区间包含 1，且不依赖视差的 M2 与 32.70 相差在 2 sigma_paper 之内，则通过（32.70 是原论文的值，与 R3 相同；DR4 论文的 31.11
+  用的是改进轨道）。`post_hoc_dr4.t082.reading` 为"ok"、"known answer failed"或"known answer not evaluable"；只有为"ok"时才解读幸存候选的读数。
 - *读数。* 对 AstroSpectroSB1 幸存候选：评估的数目、rho 与 1 相容的数目、与暗伴星相容的数目；其中每个 persist 给出完整记录。
 - *写作之前已看到的。* T-079 的结果与审稿（中心值 rho、审稿人线性传播的 sigma_rho 约 0.04、由 K 得到的 BH3 约 32.4 Msun）。还没有对 rho 或不依赖视差的
   M2 做过蒙特卡罗。
 - *预期（现在写明）。* BH3 通过已知答案。与暗伴星相容的幸存候选很少；persists 中至多 5296919570584886016（rho 0.97），而除非它的巨星相对于 2 × 1.7 Msun
   的内层双星非常亮，它会在 (iii) 上不通过。
-- *数据。* 在 T-079 的 `ap_xp` 查询中加入 `lum_flame`（同样约 60 个源）。
+- *数据。* 在 T-079 的 `ap_xp` 查询中加入 `lum_flame`（TAP_SCHEMA 中 `gaiadr4.ap_xp` 列有此列；同样约 60 个源；查询文本改变，所以会有一次新的小查询，
+  不是只用缓存）。
 - 输出：`summary.json` 的 `post_hoc_dr4.t082`（含 `known_answer`）；每个幸存候选在 `survivors_dr4.json` 中的 `t082`；BH3 在 `reproduction.json`
   中的 `t082_known_answer`。
 
