@@ -573,6 +573,46 @@ all four lie just above 3 Msun (3.33, 3.22, 3.20, 3.13), three of them have M2 <
 Msun), so an ordinary companion is not excluded, and the fourth (5296919570584886016) has an M1 that changed from 3.30
 to 1.54 Msun between DR3 and DR4. An independent M1 for the persists is T-079.
 
+### 5f. Post-hoc check of the persists' M1 and of a1 (2026-12-03, T-079)
+
+The plan of section 2 (T-079); `summary.json` `post_hoc_dr4.t079`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged.
+
+*(a) The 9 persists, bias-corrected parallax.* With M1 at the FLAME median, 16% and 84% bounds: 4, 4 and 4 with
+M2 > 3 Msun (all 9 have finite FLAME bounds, none falls back to the DR3 M1). 8 of 9 have a FLAME-spec mass; with it,
+1 of the 8 tested stays above 3 Msun (5296919570584886016: M1 1.90, M2 3.41), and 5312973707356934016 is untested
+(no FLAME-spec mass). M2 > M1: 3 with FLAME, 2 with FLAME-spec. FLAME flags: eight of nine carry the output-warning
+digit (C = 1); 6058017496664039168 has '2012' (low-S/N input, evolstage and age removed).
+
+| Persist | FLAME M1 (16-84%) | FLAME-spec M1 | M2 FLAME | M2 FLAME-spec | rho raw / corrected |
+|---|---|---|---|---|---|
+| 2165818043058152576 | 4.54 (4.46-4.61) | 3.46 | 3.22 | 2.79 | – |
+| 2168144330479387008 | 3.78 (3.70-4.03) | 4.10 | 2.52 | 2.63 | 0.78 / 0.68 |
+| 2183428714641582976 | 2.09 (1.90-2.30) | 2.90 | 2.44 | 2.87 | 1.09 / 0.91 |
+| 5296919570584886016 | 1.54 (1.46-1.59) | 1.90 | 3.13 | 3.41 | 1.13 / 0.97 |
+| 5312973707356934016 | 6.50 (6.35-6.65) | – | 3.20 | – | – |
+| 5353676837544003200 | 1.85 (1.75-2.01) | 1.12 | 2.15 | 1.71 | 1.19 / 0.95 |
+| 5595854104759609728 | 4.59 (4.07-4.85) | 3.10 | 3.33 | 2.71 | 1.16 / 0.88 |
+| 5968984130270654208 | 2.98 (2.85-3.29) | 3.45 | 2.67 | 2.87 | – |
+| 6058017496664039168 | 4.77 (4.50-5.10) | 4.48 | 2.87 | 2.77 | 0.89 / 0.85 |
+
+*(b) a1 (AstroSpectroSB1).* rho is **not tied**: none of the 33 survivors' rho_raw is within 0.1% of 1 (median
+1.050, range 0.78-1.27; 10 within 5%); with the corrected parallax the median is 0.945 (0.68-1.06; 14 within 5%).
+BH3: rho_raw 1.021, corrected 0.993. Reading: "not tied: rho with the corrected parallax is reported as a check of
+the parallax". The expectation stated before the run (tied) was wrong.
+
+*Reading (with the referee, 6h; post hoc).* In DR4's AstroSpectroSB1 model K1 and a0 are fitted separately (all 14
+parameters free), so the DR4 addendum's note that the a0-based f_M "is the same quantity" as the a1-based one does
+not hold in DR4; for BH3 the parallax-free route (a1 from K) gives about 32.4 Msun with the raw parallax, close to the
+published 32.70. The corrected rho has an upper envelope near 1 and a one-sided tail below 1, strongest for bright
+giants (6058017496664039168 at about −10 sigma): the signature of luminous companions or triples, and independent
+support for the sign and size of the bias correction. The FLAME 16-84% bounds are model-internal (±2-5%) while FLAME
+and FLAME-spec differ by 20-40% for the same stars, so "4/4/4" says nothing about robustness. No persist is a
+dark-companion candidate: three of the four above 3 Msun have M2 < M1, one shows luminous light in rho, and the last
+(5296919570584886016, rho 0.97, consistent with a dark companion at 1 sigma) cannot exclude an inner binary of two
+stars of about 1.7 Msun (the standard triple false positive). A Monte Carlo over the full covariance of rho (with the
+luminous-light bound 1 − rho) and of the parallax-free M2, with BH3 as the known answer, is registered as T-082.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -722,6 +762,34 @@ sample (T-079).
 8. *Literature*: Lindegren et al. 2026 (DR4 parallax-bias recipe; cited on the ESA page, no arXiv ID; unverified);
    Fabricius et al. 2026 (cited by arXiv:2612.04279; unverified).
 
+### 6h. Referee of the persists' M1 and a1 check (independent subagent, 2026-12-03, T-079)
+
+1. *The a1 formula and units are correct* (recomputed for all 42 AstroSpectroSB1 rows, exact match). **Noted.**
+2. *DR4's AstroSpectroSB1 model is not tied* (all 14 parameters fitted; `semi_major_axis` is the photocentre a0), so
+   the pre-run expectation was wrong and the DR4 addendum's "same quantity" note does not hold in DR4; for BH3 the
+   a1-from-K route gives about 32.4 Msun with the raw parallax. **Accepted** (5f).
+3. *The rho scatter exceeds the quoted errors* (linear propagation without correlations, median sigma_rho 0.037;
+   chi² 290 raw, 390 corrected over 33); the corrected rho has an upper envelope near 1 and a one-sided low tail,
+   strongest for bright giants: luminous companions or triples, not a parallax error; the "kinematic parallax" minus
+   the raw parallax has a median of +0.031 mas (+0.044 to +0.048 for G > 11.5) against the bias of +0.060.
+   **Accepted** (referee's computation; 5f); the README's "a check of the parallax" is a joint check of parallax and
+   darkness.
+4. *The FLAME 16/84% bounds are model-internal (±2-5%)* while FLAME and FLAME-spec differ by 20-40%; the persists are
+   selected on high M1. **Accepted**: "4/4/4" is not a robustness statement.
+5. *FLAME-spec* (GSP-Spec inputs; preliminary calibrated values; models from the main sequence to the RGB tip) is
+   probably better for giants but contaminated by a luminous companion in the composite RVS spectrum (referee's
+   judgement). `flags_flame` "ABCD": eight of nine persists carry C = 1; '2012' means low-S/N input and evolstage/age
+   removed (6058017496664039168). **Noted.**
+6. *No persist is a candidate*; 5296919570584886016 is "a mass-gap-range companion consistent with dark at 1 sigma,
+   unconfirmed"; 5312973707356934016's M1 = 6.50 on the main sequence (BP−RP 1.17, R 5.6 Rsun) is doubtful.
+   **Accepted** (5f).
+7. *Minor*: several `ap_xp`/`ap_rvs` rows per source would be overwritten silently (none in the cache); "1 of 9" should
+   read "1 of 8 tested, 1 untested". **Accepted** (5f); the first noted.
+8. *Literature*: verified this session: the DR4 data model (`nss_two_body_orbit`, `ap_xp`), the DR4 FLAME documentation
+   (16.3.5), arXiv:2612.04279 (requires M2 > M1; none of the checked persists listed). Unverified: Halbwachs et al.
+   2023 (2206.05726), Creevey et al. 2023 (2206.05864), Fouesneau et al. 2023 (2206.05992), Recio-Blanco et al. 2023
+   (2206.05541), Shahaf et al. 2023 (2209.00828), El-Badry et al. 2024 (2403.12146).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -744,6 +812,12 @@ sample (T-079).
 - *2026-12-03 (T-077 referee):* rerun the post-hoc R1-R3 and the T-078 parallax readouts with DR4's
   `tentative_parallax_bias` and a parallax floor, and compare with the original papers and the DR4 dormant-black-hole
   paper (arXiv:2612.04279, verified first) (T-081). *Done 2026-12-03 (5e): all three within 2 sigma.*
+
+- *2026-12-03 (T-079 referee):* a Monte Carlo over the full DR4 covariance of rho (with the luminous-light bound
+  1 − rho) and of the parallax-free M2 from K1, P, e and i for the AstroSpectroSB1 survivors and BH3 (known answer:
+  rho about 1 and about 32-33 Msun); a persist would count as dark-consistent only if rho is consistent with 1 at 2
+  sigma, M2 > M1 over {FLAME, FLAME-spec, ±30%}, and the luminous-light limit excludes a main-sequence companion or an
+  inner pair of mass M2 (T-082).
 
 ## 8. Exploring via chat
 
