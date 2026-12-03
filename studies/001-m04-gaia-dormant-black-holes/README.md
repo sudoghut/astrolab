@@ -664,7 +664,8 @@ Not a criterion; nothing pre-registered changes. It answers the T-087 referee (6
   condition (iii) under the T-082 rule as run, and with T-087's window offset o and o ± its standard error. Flip
   thresholds for the T-082 rule (seed 42, 4,000 draws, the other inputs as run): the first failing point on a 21-point
   grid over the bracket, refined by bisection against the last passing grid point (the Monte Carlo makes the response
-  not strictly monotone, notably for the scatter; the thresholds are for this seed): the rho offset o in [0, 0.1], the
+  not strictly monotone, notably for the scatter; a failing stretch narrower than a grid step, 1/20 of the bracket,
+  can be missed; the thresholds are for this seed): the rho offset o in [0, 0.1], the
   mean parallax shift delta in [0, 0.05] mas, an extra parallax scatter in [0, 0.05] mas and a giant-luminosity
   factor in [1, 3]; "none in range" if the rule passes on the whole grid. Each is also given in units of its own
   uncertainty where one exists: o in units of T-087's standard error, delta and the scatter in units of the source's
