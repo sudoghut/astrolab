@@ -155,7 +155,7 @@ PARAMS = {
     "fwdsc_n_random_starts": 4,
     "fwdsc_pit_dmax": 0.05,
     # running
-    "parts": ["fwdsc"],
+    "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
     "stop_after_hours": 10.0,          # pause (checkpointed) after this long; 0 = no limit
     "checkpoint_subdir": "s012_checkpoints",
