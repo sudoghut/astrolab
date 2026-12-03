@@ -808,7 +808,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                         if "rho_q" in row["t082"] and lum is not None and np.isfinite(lum):   # T-084: survey null
                             ph = post_hoc_params(params)
                             row["_t084"] = {}
-                            for mi, model in enumerate(("luminous", "dark")):
+                            for mi, model in enumerate(("luminous_max", "luminous_equal", "dark")):
                                 for si, sig in enumerate(ph["t084_sigma_sys_mas"]):
                                     key = f"{model}_sys{sig:g}"
                                     try:
@@ -817,7 +817,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                             n_mocks=ph["t084_n_mocks"], sigma_sys=float(sig),
                                             lum_dex=ph["t084_lum_dex"], tams_factor=tuple(ph["t084_tams_factor"]),
                                             seed=84000 + 10 * mi + si + 1000 * (int(p["source_id"]) % 100003))
-                                    except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
+                                    except (ValueError, KeyError, TypeError, ArithmeticError,
+                                            np.linalg.LinAlgError) as e:
                                         row["_t084"][key] = {"status": "not evaluable",
                                                              "error": f"{type(e).__name__}: {e}"}
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
@@ -876,7 +877,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             keys = list(t84[0]["_t084"].keys())
             n_obs = sum(r["t082"]["dark_consistent"] for r in ok)
             post["t084"] = {k: sel.t084_summary({r["source_id"]: r["_t084"][k] for r in t84}, n_obs) for k in keys}
-            prim = "luminous_sys0.02"
+            prim = "luminous_max_sys0.02"
             post["t084"]["reading"] = sel.t084_reading(post["t084"][prim]) if prim in post["t084"] else "not evaluable"
             for r in t84:
                 del r["_t084"]
