@@ -32,6 +32,9 @@
 - **计数（运行手册第 2 步，聚合）**：DR4 屏选 134,063 行（Orbital 96,017、AstroSpectroSB1 18,723、OrbitalPoorlyConstrained 17,053、OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1），超过 50,000 行，按预注册 S1-DR4 不通过、屏选不取数、S3-DR4 不可评估。去掉两个否决类型仍有 114,768 行，结果不取决于类型规则的修订。第一次计数时视图套在三层子查询里，档案馆报 `obtainedDataType is null`；改为 DR4 第一层直接读原表后通过。
 - **第一闸审查**（子智能体）：无严重问题。采纳：FLAME 表与视向速度表的替换明确标为预注册修订；视向速度表重复行单独计数（`ambiguous_rv_sources`），不再连带清空 FLAME；可用列检查加入 `all_source_rvs.source_id`；换算复核（见上）；DR3 查询文本的 sha256 固定测试（与 `main` 逐字节相同）。
 
+- **第二闸审查**（Codex）：无严重问题、无次要问题，第二闸通过。
+- **第 3 步**：`results/` 的 DR3 文件存档到 `results/dr3/`（16 个文件）；正式参数 `PARAMS["release"]` 改为 `"dr4"`（2026-12-03）；`argument/Argument.lean` 中 `num_astro1` 的绑定改为 `results/dr3/summary.json`（来源 T-010 的备注）。
+
 代码：`screen.py`（`orbit_from`、`AP_TABLES`、`ORBIT_RAW_COLUMNS`、`ORBIT_ERR_PARAMS`、DR4 类型）、`run.py`（`core_columns`，按发布选择 AP 表与视向速度表、邻域列、`PARAMS`）、技能脚本 `dr4_query.py`（`types`/`count` 走视图），以及测试（DR3 查询文本不变、换算往返、DR4 查询结构）。
 
 ## 2026-11-14
