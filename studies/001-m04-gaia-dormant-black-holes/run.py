@@ -629,7 +629,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                        f_m_dr3=float(ref.get("f_m", np.nan)), f_m_dr4=c4["f_m"], parallax_dr4=float(p["parallax"]),
                        a0_dr4=c4["a0_mas"],
                        m2_dr4_with_dr3_m1=float(orbits.companion_mass(c4["f_m"], float(ref["m1_used"]))),
-                       grvs_mag=p.get("grvs_mag"), giant="giant" in flag_row(pd.Series(p)), veto_rv=bool(p["veto_rv"]))
+                       grvs_mag=p.get("grvs_mag"), giant="giant" in flag_row(pd.Series(p)), veto_rv=bool(p["veto_rv"]),
+                       flame_dr4_finite=bool(np.isfinite(p.get("mass_flame", np.nan))))
         else:
             row["has_dr4"] = False
         f_rows.append(row)

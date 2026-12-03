@@ -354,6 +354,16 @@ def post_hoc_survivors(rows: list, ph: dict, m2_min: float) -> dict:
     m1_driven = below & (cells["dr4_orbit_dr3_m1"] > m2_min)
     out["a_mass_below"] = {"n": int(below.sum()), "m1_driven": int(m1_driven.sum()),
                            "orbit_driven": int((below & ~m1_driven).sum())}
+    # Added after the T-078 referee (post hoc): the split above depends on the order of the two changes;
+    # the four-way table does not. by_m1: DR3 orbit with DR4 M1 is <= m2_min; by_orbit: DR4 orbit with DR3 M1.
+    by_m1 = cells["dr3_orbit_dr4_m1"] <= m2_min
+    by_orbit = cells["dr4_orbit_dr3_m1"] <= m2_min
+    out["a_mass_below_four_way"] = {"m1_only": int(np.sum(below & by_m1 & ~by_orbit)),
+                                    "orbit_only": int(np.sum(below & ~by_m1 & by_orbit)),
+                                    "either": int(np.sum(below & by_m1 & by_orbit)),
+                                    "both_needed": int(np.sum(below & ~by_m1 & ~by_orbit))}
+    fin = df["flame_dr4_finite"] if "flame_dr4_finite" in df else pd.Series(True, index=df.index)
+    out["a_m1_dr4_fallback_to_dr3"] = int((~fin.astype(bool)).sum())   # DR4 M1 = DR3 M1 by construction
     persists = (df.label == "persists").to_numpy()
     b = {}
     for sgn in (+1, -1):
@@ -379,6 +389,7 @@ def rv_informative(rows: list, grvs_max: float, weak_below=5) -> dict:
     grvs_mag and veto_rv). Counts RV vetoes only (the type veto is not about RV information)."""
     app = [r for r in rows if bool(r.get("rv_veto_applicable"))]
     inf = [r for r in app if r.get("grvs_mag") is not None and np.isfinite(r["grvs_mag"]) and r["grvs_mag"] <= grvs_max]
-    return {"n_rv_applicable": len(app), "n_rv_informative": len(inf),
+    missing = [r for r in app if r.get("grvs_mag") is None or not np.isfinite(r["grvs_mag"])]
+    return {"n_rv_applicable": len(app), "n_rv_informative": len(inf), "n_applicable_grvs_missing": len(missing),
             "n_informative_rv_vetoed": int(sum(bool(r.get("veto_rv")) for r in inf)),
             "rv_half_weak": len(inf) < weak_below}

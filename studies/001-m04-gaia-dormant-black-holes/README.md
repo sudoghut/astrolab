@@ -388,6 +388,29 @@ compares two FLAME versions; neither
 `mass-below` nor `persists` is evidence about a dark companion. The central M2 of BH1 and BH2
 are 8-16% above the published values, mainly through a smaller DR4 parallax (section 6c, item 3).
 
+### 5c. Post-hoc DR4 decomposition (2026-12-03, T-078)
+
+Readouts of the plan in section 2 (`summary.json` `post_hoc_dr4`; per-survivor columns in
+`survivors_dr4.json`). Post hoc and not blind (section 2); no DR4 verdict or label changed.
+
+| Readout | Result |
+|---|---|
+| (a) M2 > 3 by cell, 50 matched survivors | DR3 orbit + DR3 M1: 50; DR3 orbit + DR4 M1: 11; DR4 orbit + DR3 M1: 41; DR4 orbit + DR4 M1: 9 |
+| (a) the 41 `mass-below`, as planned | 32 "M1-driven", 9 "orbit-driven" |
+| (a) the 41, order-independent (added after the referee) | M1 change alone suffices only: 29; orbit change alone only: 2; either alone: 7; both needed: 3 |
+| (b) parallax +0.03 / -0.03 mas | persists above 3: 4 / 9 of 9; matched above 3: 4 / 13 |
+| (b) targets, central M2 [Msun] | BH1 10.36 (+0.03: 9.98; DR3 parallax: 9.89; paper 9.62); BH2 10.28 (9.36; 8.26; paper 8.9); BH3 34.50 (32.77; no DR3 orbit; paper 32.70) |
+| (c) giant M1 = 1.0 / 1.5 Msun (48 of 50 matched flagged giants) | persists above 3: 1 / 2 of 9; persists with M2 > M1: 5 |
+| (d) RV-informative (applicable and G_RVS <= 12) | controls: 3 of 18 applicable, 0 RV-vetoed ("RV half weak"); survivors: 22 of 27, 0 RV-vetoed (1 applicable without `grvs_mag`) |
+| (e) screen without VIMO and AstroSpectroSB2 | 134,035 rows (28 fewer) |
+
+Reading (with the referee, 6d): the DR4 FLAME revision of the giants' M1 is the main reason the
+DR3 survivors fall below 3 Msun (29 by M1 alone, 7 more where either change suffices); the DR4
+orbits alone demote only 2. Of the 9 `persists`, all but one rest on DR4 FLAME M1 of 1.85-6.5 Msun
+and fall below 3 Msun at M1 <= 1.5 Msun; the exception (5296919570584886016, M1 1.54, f_M 2.27) stays
+above 3 Msun at M1 = 1.0 and at +0.03 mas. The parallax arm and the RV readouts are proxies, not
+tests (6d).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -459,6 +482,39 @@ The referee saw the pre-registration, code and results, not our reading. Triage:
 Most important further test (referee): a 2 x 2 decomposition of every survivor's M2 into
 {DR3, DR4 orbit} x {DR3, DR4 M1}, with a parallax-bias arm and an external M1 arm (T-078).
 
+### 6d. Referee of the post-hoc decomposition (independent subagent, 2026-12-03, T-078)
+
+All readouts were recomputed by the referee from the results files and match. Triage:
+
+1. *The planned "M1-driven / orbit-driven" split depends on the order of the counterfactual.*
+   **Accepted, verified, fixed (post hoc):** the order-independent four-way table (29 / 2 / 7 / 3) is
+   added to `post_hoc_dr4` and to 5c; also a count of sources whose DR4 M1 falls back to the DR3 value
+   (0). The "orbit" axis includes the parallax change.
+2. *The parallax arm is not a zero-point test*: the 0.03 mas was measured on the same selected
+   sample (median DR4 - DR3 = -0.035 mas, about -2 times the DR3 error, spread -0.18 to +0.12); in
+   `AstroSpectroSB1` solutions the RV ties a1, so scaling f_M as parallax^-3 overstates their
+   sensitivity (also BH3); a uniform shift ignores the magnitude/colour dependence; the DR3-parallax
+   substitution mixes two fits (BH2 8.26 is about -2 sigma from 8.9). **Accepted as a limitation**;
+   a reference-sample measurement is T-079.
+3. *(d) on the survivors measures their selection*: they had passed the DR3 RV veto by construction,
+   so "0 RV-vetoed" is expected; G_RVS <= 12 is a crude proxy (informativeness depends on the
+   predicted range against the noise); a missing `grvs_mag` counts as not informative (now counted:
+   1 survivor); `dr4.V.rv_half_weak` (False, as pre-registered) and `post_hoc_dr4.d_controls.rv_half_weak`
+   (True, proxy) coexist and must be read as such. **Accepted** (limitations; the count added).
+4. *(c) is neither giant-specific (48 of 50) nor two-sided* (read only on `persists`; at M1 = 2.0, 6
+   matched survivors exceed 3 Msun, 2 of them `mass-below`); 1.0-1.5 Msun is low for luminous giants;
+   `mass_flame_lower/upper` and FLAME flags are unused. **Accepted as a limitation**; an independent M1
+   for the 9 `persists` is T-079.
+5. *`persists` rests on a weak period test* (2168144330479387008: P 1253 -> 1826 d still persists;
+   DR3 periods beyond the DR3 baseline). **Accepted** (as pre-registered; noted).
+6. *Presentation*: causal-sounding labels for an order-dependent split, and "RV half weak" on a proxy.
+   **Accepted**: 5c reports the four-way table and calls (b) and (d) proxies.
+
+Most important next test (referee): check the DR4 M1 of the 9 `persists` independently
+(`mass_flame_lower`, FLAME/GSP-Phot flags, HR-diagram masses, spectroscopic or asteroseismic masses
+where they exist); then measure the DR3 -> DR4 NSS parallax difference on a non-selected reference
+sample (T-079).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -468,12 +524,15 @@ Most important further test (referee): a 2 x 2 decomposition of every survivor's
 - A validated period-alias veto (Gaia scanning-law harmonics) for short-period solutions.
 - BH2: compare with its published DR3-only solution (arXiv:2302.07880) as a tight test like R1b.
 
-- *2026-12-03 (DR4 run):* the 2 x 2 decomposition of the survivors' M2 ({DR3, DR4 orbit} x
+- *2026-12-03 (DR4 run; done in 5c except the known-issue lists):* the 2 x 2 decomposition of the survivors' M2 ({DR3, DR4 orbit} x
   {DR3, DR4 M1}) with a parallax-bias arm and an external M1 arm; per-survivor DR4 M1, parallax
   and f_M in `survivors_dr4.json`; VIMO and AstroSpectroSB2 out of the screen types; RV veto aware
   of the G_RVS coverage; DR4 known-issue lists (T-078). Covariances over Campbell elements so that
   R1-R3 can be evaluated (T-077).
 
+- *2026-12-03 (T-078 referee):* an independent M1 for the 9 `persists` (FLAME lower bound and flags,
+  HR-diagram masses, spectroscopic or asteroseismic masses), and the DR3 -> DR4 NSS parallax
+  difference on a non-selected reference sample matched in G and P (T-079).
 ## 8. Exploring via chat
 
 How a coding agent answers "what if" questions about this study without touching `results/`
