@@ -543,7 +543,7 @@ R1-ERRMM 的判定为"not evaluable (…)"时，该 g 下不给解读。上表�
   1. 分解（S15N，即登记读数的变体）：若贡献最大的 5% 单元至少承担 T5_old 的 50%，为"a few cells"，否则为"spread over many cells"；堆积：若 [9.85, 9.95) 中的比例超过相邻平均值的两倍，
      为"an age pile-up near 9.9 Gyr"，否则为"no pile-up"。
   2. 过度去卷积（S15N 与 Full）：若在 g = 2.0 或 2.4 时至少 5% 的模拟 T5_old >= 数据的值，为"over-deconvolution can produce the data's preference"；否则为
-     "over-deconvolution at g = 2.0-2.4 does not produce it"。若 S15N 与 Full 不同，为"mixed"。
+     "over-deconvolution at g = 2.0-2.4 does not produce it"。若某变体在任一 g 组中失败的模拟（生成或阶段拟合）超过 5 个，该变体为"not evaluable (failed mocks)"，读数也为"not evaluable"；若 S15N 与 Full 不同，为"mixed"。
   3. T4_old 只报告，不设门槛。
 - *写作之前已看到的。* R1-FLOOR2 及其审稿（箱 [−0.3, −0.1) 中数据的 T5_old 为 7.52 / 10.50 / 10.62；宽真值的第 95 百分位为 0.72 / 0.67 / 0.49；真值在 0.3 与 0.1 Gyr 的边界上）。
 - *预期（现在写明）。* T5_old 分散在 9.9 Gyr 附近的许多单元中，没有明显堆积；g = 2.0 时过度去卷积会在部分模拟中产生几的 T5_old，但很少大到 10，所以更可能是"does not produce it"；决定性箱中的 T4_old 在 1–10 量级。
