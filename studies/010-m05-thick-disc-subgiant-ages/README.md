@@ -2468,6 +2468,53 @@ registered).**
   floor-bound old ridge to a σ = 0.3 Gyr one (p = 1/51), but error-scale misspecification explains this equally
   well (referee; T-075).
 
+### 5.8 R1-FLOOR3: where the narrow-component preference comes from (T-075; run 2026-12-03)
+
+Pre-registered in section 2.12 (passed the dual gate before any fit or mock). Formal run `"parts": ["floor3"]` (a
+temporary committed PARAMS edit, reset with the results), cache only, 0.45 h, no failed mock. The data-stage check
+passed (T5_old, T5_all and T4_all equal R1-FLOOR2's; the wide truths reproduce). `r1_floor3.json`.
+
+- *Decomposition (bin [−0.3, −0.1)).* The per-cell contributions sum to T5_old within 1e-11 (7.52 / 10.50 / 10.62 for
+  S15E / S15N / Full). Registered label (S15N): **"a few cells"** (top 5% of cells: share 5.89 of T5_old). By observed
+  age (S15N): +12.7 in [9.5, 10.0), +28.4 in [10.0, 10.5), +12.0 in [10.5, 11.0) Gyr, against −15.1 in [8.5, 9.0), −12.3
+  in [9.0, 9.5) and −15.8 in [11.0, 13.0); the ten largest cells lie at 7.98-10.43 Gyr with errors 0.16-0.22 Gyr.
+- *Pile-up.* 442 S15N stars in [9.85, 9.95) Gyr against a neighbour mean of 465 (largest bin [9.75, 9.85) with 534):
+  **"no pile-up"** (Full: 490 against 496).
+- *Over-deconvolution.* Data-consistent wide truths (old σ at the 0.3 Gyr bound, μ 10.0-10.14 Gyr, weight 0.17-0.22);
+  the data's own T5_old at f = g is 3.49 (g = 2.0) and 0.71 (g = 2.4) for S15N, 3.26 and 0.23 for Full. Fraction of mocks
+  with T5_old ≥ the data's: S15N 0.98 (g = 2.0; mock 5/50/95% 13.0/17.9/21.4) and 0.60 (g = 2.4; 6.4/12.3/16.4); Full 1.00
+  and 0.46. Reading: **"over-deconvolution can produce the data's preference"** (both variants).
+- *T4_old in the deciding bin [−0.5, −0.3).* 7.52 (S15E), 10.92 (S15N), 11.61 (Full).
+- *Records.* `MockStore` now records a manual continuation (not used by R1-FLOOR3, which keeps no checkpoints).
+
+*Against the expectations stated before the run:* no pile-up and the T4_old order (S15E) held, T4_old slightly exceeded
+the stated 1-10 for S15N and Full; "spread over many cells" held in substance (the registered label says "a few cells",
+see below); the over-deconvolution reading had been left uncertain.
+
+*Reading (with the referee, section 6 R1-FLOOR3; post hoc).*
+- **The decomposition label is uninformative by its definition.** T5_old is the small net of large positive and negative
+  sums (+94.2 and −83.7 for S15N, referee), so the share of the top cells exceeds 1 and any cancelling decomposition
+  reads "a few cells". The by-age table shows the real structure: the narrow fit trades the ridge's wings
+  ([8.5, 9.5) and [11, 13) Gyr) for its core ([9.5, 11) Gyr, about 6,700 stars), spread over many stars (half the positive
+  mass needs about 1,500 stars, referee), not a handful of cells or a catalogue spike.
+- **The narrow-component preference is not robust to the error scale.** With true errors 2.4·e (15% below F = 2.81) and a
+  0.3 Gyr ridge, fitting at F gives T5_old at or above the data's about half the time, against a 95th percentile of
+  0.5-0.7 when the errors are right (R1-FLOOR2's control); at g = 2.0 the data lie in the mocks' lower tail, so the
+  reading rests mainly on g = 2.4 (referee). F = 2.81 is a heuristic upper value, not a measured one. So the p = 1/51
+  preference is not evidence for σ < 0.3 Gyr; it says nothing about whether a ridge of about 0.3 Gyr is real (the truths
+  themselves are such a ridge at about 10.0 Gyr, and the data at f = g still prefer σ below 0.3).
+- **T5_old is fragile in f** (S15N: 3.49 / 7.21 / 0.71 / 3.85 / 10.50 / 14.19 at f = 2.0 / 2.2 / 2.4 / 2.6 / 2.81 / 3.0,
+  referee), because the K = 5 surface trades the 7.5 Gyr component's width against the old ridge; T4_old is stable and
+  large (13.7-21.1 over the same f).
+- **The deciding bin's K = 4 verdict uses a capped, misspecified model.** At K = 4 and F = 2.81 forcing the old ridge
+  to σ ≥ 0.3 costs 10.9 (S15N) and 11.6 (Full) in NLL, so the K = 4 fit genuinely uses the floor; but K = 5 beats K = 4
+  by 96 / 112 / 145 in NLL at f = 2.81 / 2.4 / 2.0 (about 160 in BIC), and at f = 2.0 the K = 4 cost vanishes (T4_old
+  0.0, old σ 0.32 Gyr) (referee). So the 2.1 reproduction for S15N and Full rests jointly on the K cap, f = f_max and the
+  0.1 Gyr floor; with K = 5 the dip (d about 0.13-0.18, R1-FLOOR) may survive, but under a rule that was never registered
+  or calibrated.
+- The width-floor line stops here. Follow-up: a calibrated rerun of the deciding bin's 2.1 decision with K chosen by BIC
+  without the cap at 4, across an error-scale ladder, with null mocks from the uncapped fits (T-092).
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-16 (a subagent that saw README sections 1-4, the code, the results, the
@@ -2623,6 +2670,25 @@ recorded. Triage (all post hoc):
 | 8 | Literature: Xiang & Rix 2022 (arXiv:2203.12110, checked by the referee through a search); arXiv:2305.13431, arXiv:2607.02940, Haywood et al. 2016 (arXiv:1601.03989) and Bovy, Hogg & Roweis 2011 (arXiv:0905.2979) not verified (the referee's recollection) | partly | Noted; not used |
 | 9 | Most important additional test, in bin [−0.3, −0.1): decompose the data's T5_old ≈ 10 by star or cell between the stage-2 and stage-3 fits (a few stars with small errors near 9.9 Gyr, or a catalogue age spike?); draw wide-truth (σ = 0.3) mocks at g = 2.0 and 2.4 and fit them at F = 2.81 (over-deconvolution check of the label); record T4_old in the deciding bin; make `MockStore` record manual resumes | – | Registered as T-075 (backlog) |
 
+### Referee of R1-FLOOR3 (2026-12-03)
+
+The independent referee was a subagent with sections 2.1 and 2.8-2.12, sections 5.4-5.7, the code and the results; it
+reran the stages from the cache in scratch scripts (nothing written to the repository) and reproduced `r1_floor3.json`
+at f = 2.81. Triage (post hoc):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | The decomposition share is the top cells' sum over the net T5_old, the small difference of +94.2 and −83.7 (S15N), so any cancelling decomposition reads "a few cells"; the by-age table shows the narrow fit trading the wings for the core over thousands of stars | the by-age table and the label: yes (`r1_floor3.json`); the sums the referee's | **Accepted**: the label stands as registered and is read as uninformative (section 5.8) |
+| 2 | The over-deconvolution rule is one-sided: at g = 2.0 the data lie in the mocks' lower tail (0.98 and 1.00 ≥ data), so the reading rests mainly on g = 2.4 | yes | Accepted (section 5.8) |
+| 3 | T5_old is non-monotone and wide in f (S15N 3.49 / 7.21 / 0.71 / 3.85 / 10.50 / 14.19 at f = 2.0-3.0); T4_old stable (13.7-21.1); no optimiser failure found by cross-starting | the referee's scan | Accepted (section 5.8) |
+| 4 | The truths are not wide: their old σ is on the 0.3 Gyr bound, and the data at f = g still prefer σ < 0.3 | yes (`over_deconvolution_truths`) | Accepted (section 5.8) |
+| 5 | Mock fits start from the data's F fits (R1-FLOOR2's convention), which could favour the narrow optimum | yes | Noted |
+| 6 | `MockStore` logs a replay of a fully finished store as "continued"; the pile-up docstring says "weighted" (counts are used) | yes | Noted (harmless; a finished store is removed by `finish()`) |
+| 7 | The pile-up test cannot see a narrow component blurred to 0.2-0.6 Gyr; the largest neighbour bin [9.75, 9.85) has 534, about 3σ above the mean | yes (the counts) | Noted (section 5.8) |
+| 8 | In the deciding bin K = 5 beats K = 4 by about 160 in BIC; T4_old 10.9 / 3.9 / 0.0 and the K = 4 old σ 0.10 / 0.13 / 0.32 at f = 2.81 / 2.4 / 2.0, so the 2.1 verdict rests on the K cap, f = f_max and the floor | the referee's computation | **Accepted** (section 5.8); follow-up T-092 |
+| 9 | Literature (unverified): Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979; Self & Liang 1987 (boundary likelihood-ratio tests); Shariat, El-Badry & Bhattacharjee 2025 arXiv:2510.08675 | not verified | Noted |
+| 10 | Stop the width-floor line; next: the deciding bin's 2.1 decision with K uncapped (BIC, K up to 6) across f ∈ {2.0, 2.4, 2.81}, with null mocks from the uncapped fits | — | **Accepted**: T-092 |
+
 ## 7. Open questions
 
 - **A selection term consistent with the error mechanism (T-031, done).** Re-tested in section 5.1
@@ -2675,7 +2741,11 @@ recorded. Triage (all post hoc):
   old side was not computed); in bin [−0.3, −0.1) the data prefer a floor-bound old ridge to a 0.3 Gyr one
   (p = 1/51), which over-deconvolution or an age pile-up would explain as well. Open, registered as T-075: a per-star
   decomposition of that preference, wide-truth mocks drawn at g = 2.0 and 2.4 and fitted at 2.81, T4_old in the
-  deciding bin, and resume records in `MockStore`.
+  deciding bin, and resume records in `MockStore`. **Done (R1-FLOOR3, 2026-12-03, section 5.8; T-075 closed):** the
+  narrow-component preference is spread over the ridge's core, with no pile-up, and is not robust to the error scale
+  (over-deconvolution at g = 2.4 reproduces it); the width-floor line stops. In the deciding bin the K = 4 verdict uses a
+  capped model that K = 5 beats by about 160 in BIC; open, registered as T-092: the 2.1 decision there with K uncapped
+  across an error-scale ladder, calibrated with null mocks from the uncapped fits.
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.
