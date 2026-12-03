@@ -1189,7 +1189,7 @@ expectations could not be tested. The inner-triple question, which T-088 had nar
 remains unaddressed.
 
 *Reading (with the referee, 6o; post hoc).* A fair summary: by the T-082 rule 5296919570584886016 is dark-consistent
-with its narrowest margin, and all four flip thresholds, in condition (iii) at the lowest M1 tried (0.7 x FLAME); there it flips at a giant luminosity
+with its narrowest margin in condition (iii) at the lowest M1 tried (0.7 x FLAME), which also sets all four flip thresholds; there it flips at a giant luminosity
 0.056 dex higher, at a mean parallax shift of +0.0075 mas (+0.010 mas if the luminosity is rescaled with the distance;
 12% of the applied −0.061 mas bias correction, so the verdict needs DR4's tentative bias right to about 7.5 µas), at an
 extra scatter of 0.010 mas, or at a rho offset of +0.018; with the nominal FLAME M1 it flips only at a mean shift of 0.047 mas, a scatter of 0.034 mas or a luminosity about twice as high (referee). The thresholds move by about 10-12% with the Monte Carlo seed, and seed
@@ -1584,7 +1584,7 @@ sample (T-079).
    Monte Carlo; the shift is a zero-point systematic, 12% of the −0.061 mas bias correction. **Accepted** (5m).
 3. *The parallax-shift threshold holds the luminosity fixed*: rescaling it with the distance gives 0.0103 mas
    (0.0097-0.0103 over seeds 42-46). **Accepted** (5m).
-4. *Monte Carlo noise*: over 20 seeds the thresholds move by at most about 10% (rho offset 0.0156-0.0194, shift
+4. *Monte Carlo noise*: over 20 seeds the thresholds move by at most about 10% (10-12% from the ranges given) (rho offset 0.0156-0.0194, shift
    0.0069-0.0084, scatter 0.0097-0.0109, luminosity 1.1375-1.1625); seed 42's base fraction 0.998 is about 1.5 sigma
    above the 40,000-draw average 0.9962 ± 0.0004; each threshold is biased high by up to one resolution step.
    **Noted** (5m).
