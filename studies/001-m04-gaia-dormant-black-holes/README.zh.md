@@ -327,9 +327,9 @@ BH2 在 DR4 的主解是只用天体测量的 `Orbital` 解（另有一个 `SB1`
 
 *解读（事后，2026-12-03，审稿之后；不是判据）：* 41 个 `mass-below` 标签几乎完全来自 M1，而不是轨道。
 对匹配上的幸存候选，DR4 轨道的 a0（中位比 0.98）与 P（1.00）基本不变，f_M 上升 10%，但 DR4 FLAME（`ap_xp`）给出的
-M1 中位数只有 DR3 FLAME 值的 0.45 倍（DR3 的巨星质量 3-6 Msun，DR4 多在 1 Msun 附近）。用 DR4 轨道加 DR3 的 M1，
-41 个中有 32 个仍高于 3 Msun（`explore/dr4_mass_below.py`）。因此 F-DR4 主要是在比较两个 FLAME 版本；`mass-below`
-与 `persists` 都不是关于暗伴星的证据。BH1 与 BH2 的中心值 M2 比发表值高 8-15%，主要原因是 DR4 视差变小（第 6c 节第 3 条）。
+M1 中位数只有 DR3 FLAME 值的 0.45 倍（这 41 个中：DR3 的 M1 多为 3-6 Msun，DR4 的 M1 中位数 1.3 Msun，范围 0.84-3.1，约一半在 1 Msun 附近）。用 DR4 轨道加 DR3 的 M1，
+41 个中有 32 个仍高于 3 Msun（`explore/dr4_mass_below.py`）；另外 9 个用哪种 M1 都低于 3 Msun。因此 F-DR4 主要是在比较两个 FLAME 版本；`mass-below`
+与 `persists` 都不是关于暗伴星的证据。BH1 与 BH2 的中心值 M2 比发表值高 8-16%，主要原因是 DR4 视差变小（第 6c 节第 3 条）。
 
 ## 6. 审稿意见（独立子智能体，2026-11-11）
 
@@ -371,8 +371,8 @@ M1 中位数只有 DR3 FLAME 值的 0.45 倍（DR3 的巨星质量 3-6 Msun，DR
 审稿人看到的是预注册、代码与结果，没有看到我们的解读。分拣：
 
 1. *F-DR4 的 `mass-below` 是 M1 效应*（DR3 FLAME 的巨星质量为 3-6 Msun，Creevey 等 2023，arXiv:2206.05870 认为
-   2 Msun 以上不可靠；DR4 FLAME 接近 1 Msun；8 个幸存候选的 DR4 质量为 1.02-1.05 Msun 而半径 27-68 Rsun，可能是网格或先验的边缘，
-   未核实）。**接受，已核实**（`explore/dr4_mass_below.py`：用 DR3 的 M1，41 个中 32 个仍高于 3 Msun）；写入 5b。幸存候选是刚好高于
+   2 Msun 以上不可靠；DR4 FLAME 约一半接近 1 Msun；审稿人数出 8 个幸存候选的 DR4 质量为 1.02-1.05 Msun 而半径 27-68 Rsun，
+   可能是网格或先验的边缘；我们的探索在这一质量范围内找到 9 个；半径与边缘未核实）。**接受，已核实**（`explore/dr4_mass_below.py`：用 DR3 的 M1，41 个中 32 个仍高于 3 Msun）；写入 5b。幸存候选是刚好高于
    3 Msun 时被选中的，重新估计预期会下降（赢家诅咒，winner's curse）。标签不变（按预注册）。
 2. *视向速度否决失去效力*：DR4 给出 `rv_amplitude_robust` 到 G_RVS <= 14（DR3 只给亮星），单次过境的噪声会放大幅度；
    23 个对照中有 12 个观测与预测幅度之比大于 3（最高 15），对它们否决不可能触发。**接受，已核实**（`vetting_controls.json`）。

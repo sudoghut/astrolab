@@ -344,11 +344,13 @@ an `SB1` solution; DR3 had `AstroSpectroSB1`); BH3's is `AstroSpectroSB1` with P
 *Reading (post hoc, 2026-12-03, after the referee; not a criterion):* the 41 `mass-below` labels
 come almost entirely from M1, not from the orbits. For the matched survivors the DR4 orbits keep
 a0 (median ratio 0.98) and P (1.00), and f_M rises by 10%, but DR4 FLAME (`ap_xp`) gives M1 a
-median 0.45 times the DR3 FLAME value (DR3 giant masses of 3-6 Msun, DR4 mostly near 1 Msun). With
+median 0.45 times the DR3 FLAME value (for the 41: DR3 M1 mostly 3-6 Msun, DR4 M1 median 1.3 Msun,
+range 0.84-3.1, about half near 1 Msun). With
 the DR4 orbits and the DR3 M1, 32 of the 41 would stay above 3 Msun
-(`explore/dr4_mass_below.py`). F-DR4 therefore mostly compares two FLAME versions; neither
+(`explore/dr4_mass_below.py`); the other 9 fall below 3 Msun with either M1. F-DR4 therefore mostly
+compares two FLAME versions; neither
 `mass-below` nor `persists` is evidence about a dark companion. The central M2 of BH1 and BH2
-are 8-15% above the published values, mainly through a smaller DR4 parallax (section 6c, item 3).
+are 8-16% above the published values, mainly through a smaller DR4 parallax (section 6c, item 3).
 
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
@@ -390,9 +392,9 @@ premises redundant.
 The referee saw the pre-registration, code and results, not our reading. Triage:
 
 1. *F-DR4 `mass-below` is an M1 effect* (DR3 FLAME giant masses of 3-6 Msun, which Creevey et al.
-   2023, arXiv:2206.05870, call unreliable above 2 Msun, against DR4 FLAME near 1 Msun; 8 survivors
-   have DR4 masses of 1.02-1.05 Msun with radii of 27-68 Rsun, possibly a grid or prior edge, not
-   checked). **Accepted, verified** (`explore/dr4_mass_below.py`: 32 of 41 stay above 3 Msun with
+   2023, arXiv:2206.05870, call unreliable above 2 Msun, against DR4 FLAME about half near 1 Msun;
+   the referee counts 8 survivors with DR4 masses of 1.02-1.05 Msun and radii of 27-68 Rsun, possibly a
+   grid or prior edge; our exploration finds 9 in that mass range; radii and the edge not checked). **Accepted, verified** (`explore/dr4_mass_below.py`: 32 of 41 stay above 3 Msun with
    the DR3 M1); reported in 5b. The survivors were selected just above 3 Msun, so a re-estimate is
    expected to fall (winner's curse). Labels unchanged (as pre-registered).
 2. *The RV veto lost power*: DR4 gives `rv_amplitude_robust` down to G_RVS <= 14 (DR3: the bright

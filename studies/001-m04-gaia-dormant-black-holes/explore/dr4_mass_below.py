@@ -25,6 +25,8 @@ def _load(name, path):
 
 
 def main(ctx):
+    # Reads run.PARAMS at module level: --set overrides do not reach this script. DR3 ids are
+    # queried directly in DR4 (no dr3_neighbourhood fallback; all survivors resolve directly).
     import sys
     sys.path.insert(0, str(HERE))
     run = _load("m04_run_explore", HERE / "run.py")
@@ -45,14 +47,14 @@ def main(ctx):
     for r in surv.itertuples():
         sid = int(r.source_id)
         if sid not in p.index:
-            rows.append({"source_id": str(sid), "found_by_direct_id": False})
+            rows.append({"source_id": str(sid), "has_dr4_primary": False})
             continue
         q = p.loc[sid]
         m1_4 = sel.m1_for(q, r.m1_used)
         c = sel.central_mass(q, m1_4)
         m2_dr3m1 = float(orbits.companion_mass(c["f_m"], float(r.m1_used)))
         rows.append({
-            "source_id": str(sid), "found_by_direct_id": True, "type_dr3": r.nss_solution_type,
+            "source_id": str(sid), "has_dr4_primary": True, "type_dr3": r.nss_solution_type,
             "type_dr4": q.nss_solution_type,
             "m1_dr3": float(r.m1_used), "m1_dr4": float(m1_4), "flame_dr4": float(q.mass_flame),
             "plx_dr3": float(r.parallax), "plx_dr4": float(q.parallax),
@@ -62,10 +64,10 @@ def main(ctx):
             "m2_dr3": float(r.m2), "m2_dr4": c["m2"], "m2_dr4_with_dr3_m1": m2_dr3m1,
         })
     df = pd.DataFrame(rows)
-    ok = df[df.found_by_direct_id]
+    ok = df[df.has_dr4_primary]
     below = ok[ok.m2_dr4 <= 3.0]
     summary = {
-        "n_survivors": len(df), "n_found_direct": int(len(ok)), "n_m2_dr4_le_3": int(len(below)),
+        "n_survivors": len(df), "n_with_dr4_primary": int(len(ok)), "n_m2_dr4_le_3": int(len(below)),
         "of_those_m2_with_dr3_m1_le_3": int((below.m2_dr4_with_dr3_m1 <= 3.0).sum()),
         "median_ratio": {k: float(np.nanmedian(ok[f"{k}_dr4"] / ok[f"{k}_dr3"]))
                          for k in ("m1", "plx", "a0", "p", "fm", "m2")},
