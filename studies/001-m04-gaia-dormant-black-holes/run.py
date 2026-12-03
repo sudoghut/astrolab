@@ -770,12 +770,16 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                ecc_assumed_zero=bool(sb1 and e0),
                                a1_ratio_raw=rho(float(p["parallax"])), a1_ratio=rho(plx_c))
                     if sb1 and np.isfinite(bias):    # T-082 (post hoc): full-covariance Monte Carlo
-                        m1s = {"flame": float(m1_4), "flame_spec": spec,
-                               "flame_x0.7": 0.7 * float(m1_4), "flame_x1.3": 1.3 * float(m1_4)}
+                        fb = row["flame_fallback"]        # M1 falls back to the DR3 value: label it so
+                        base_key = "dr3_m1" if fb else "flame"
+                        m1s = {base_key: float(m1_4), "flame_spec": spec,
+                               f"{base_key}_x0.7": 0.7 * float(m1_4), f"{base_key}_x1.3": 1.3 * float(m1_4)}
+                        lum = fx.get("lum_flame", np.nan)
                         try:
-                            mc = sel.rho_mc(p, bias, post_hoc_params(params)["plx_floor_mas"], m1s)
-                            row["t082"] = {**mc, **sel.dark_consistency(mc, m1s, fx.get("lum_flame", np.nan)),
-                                           "lum_flame": fx.get("lum_flame", np.nan)}
+                            mc = sel.rho_mc(p, bias, post_hoc_params(params)["plx_floor_mas"], m1s,
+                                            lum_giant=lum if lum is not None else np.nan)
+                            row["t082"] = {**mc, **sel.dark_consistency(mc, m1s), "lum_flame": lum,
+                                           "flame_fallback": fb}
                         except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
                             row["t082"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
@@ -831,8 +835,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                         "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
                         "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
                         "persists": [{"source_id": r["source_id"], **{k: r["t082"][k] for k in (
-                            "rho_q", "m2_parallax_free", "rho_consistent_with_1", "m2_gt_m1_all", "beta_max",
-                            "beta_pair", "excludes_inner_pair", "dark_consistent", "lum_flame")}} for r in per]}
+                            "rho_q", "n_ok", "m2_parallax_free", "inner_pair", "rho_consistent_with_1",
+                            "m2_gt_m1_all", "excludes_inner_pair", "dark_consistent", "lum_flame")}} for r in per]}
     return {"R": r, "S1": s1, "S2": s2, "V": v, "F": f, "S3": s3, "_post_hoc": post,
             "resolution": {"n": len(res), "unresolved": int(res.dr4_id.isna().sum()),
                            "neighbourhood": res.attrs.get("neighbourhood", "not used"),
@@ -1056,8 +1060,11 @@ def main(ctx):
         post["r_dr4_covariance"] = {r["name"]: r.get("post_hoc_dr4_covariance") for r in repro}   # T-077
         post["r_dr4_bias_corrected"] = {r["name"]: r.get("post_hoc_dr4_bias_corrected") for r in repro}   # T-081
         if "t082" in post:
-            post["t082"]["known_answer"] = {r["name"]: r.get("t082_known_answer") for r in repro
-                                            if "t082_known_answer" in r}
+            ka = {r["name"]: r.get("t082_known_answer") for r in repro if "t082_known_answer" in r}
+            post["t082"]["known_answer"] = ka
+            bh3 = ka.get("Gaia BH3")
+            post["t082"]["reading"] = ("known answer not evaluable" if not bh3 or "passes" not in bh3
+                                       else "ok" if bh3["passes"] else "known answer failed")
         if "t079" in post:
             post["t079"]["a1_ratio_targets"] = {r["name"]: {"raw": r.get("a1_ratio_raw"),
                                                             "corrected": r.get("a1_ratio_bias_corrected"),

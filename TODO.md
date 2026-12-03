@@ -6,7 +6,7 @@
 
 ## 进行中（Doing）
 
-- [ ] **T-082** M4：研究 001 AstroSpectroSB1 幸存候选与 BH3 的完整协方差蒙特卡罗：用 DR4 `correlations`（`astrolab.orbits.dr4_covariance`）抽样 rho = a1_astro/a1_spec（及发光成分上限 1 − rho）与由 K1、P、e、i 得到的不依赖视差的 M2，以 BH3 为已知答案（rho 约 1、约 32–33 M☉）；persist 只有在 rho 与 1 在 2σ 内相容、M2 在 {FLAME、FLAME-spec、±30%} 下都 > M1、且发光成分上限能排除质量为 M2 的主序伴星或内层双星时才算与暗伴星相容（只用缓存；新的预注册） · 登记 2026-12-03 · 来源 T-079 · 分支 feat/t082-dr4-rho-mc
+- [ ] **T-082** M4：研究 001 AstroSpectroSB1 幸存候选与 BH3 的完整协方差蒙特卡罗：用 DR4 `correlations`（`astrolab.orbits.dr4_covariance`）抽样 rho = a1_astro/a1_spec（及发光成分上限 1 − rho）与由 K1、P、e、i 得到的不依赖视差的 M2，以 BH3 为已知答案（rho 约 1、约 32–33 M☉）；persist 只有在 rho 与 1 在 2σ 内相容、M2 在 {FLAME、FLAME-spec、±30%} 下都 > M1、且发光成分上限能排除质量为 M2 的主序伴星或内层双星时才算与暗伴星相容（一次小的新查询取 `lum_flame`，其余只用缓存；新的预注册） · 登记 2026-12-03 · 来源 T-079 · 分支 feat/t082-dr4-rho-mc
   - 备注：T-079 独立审稿（2026-12-03，研究 001 README 第 6h 节）：改正后 rho 上包络约 1、单向偏低（6058017496664039168 约 −10σ）；5296919570584886016 的 rho 0.97 在 1σ 内与暗伴星相容，但不能排除两颗约 1.7 M☉ 恒星的内层双星。
   - 计划：README 第 2 节写事后计划（运行之前）；`selection` 中加纯函数（不依赖视差的 M2、rho 抽样、发光成分上限与内层双星光比），`run.py` 对 AstroSpectroSB1 幸存候选与 BH3 用 `orbits.dr4_covariance` 抽样（改正后视差加下限），`ap_xp.lum_flame` 作巨星光度；双闸、运行、审稿、收尾、合并。
 

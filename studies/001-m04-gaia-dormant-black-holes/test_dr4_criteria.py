@@ -683,10 +683,41 @@ def test_rho_mc_known_dark_companion():
     assert mc2["rho_q"][2] == pytest.approx(1 / 1.06, rel=1e-4)
 
 
-def test_dark_consistency_rule():
-    mc = {"rho_q": [0.95, 0.98, 1.0, 1.02, 1.05], "m2_parallax_free": {"flame": 8.0, "flame_spec": 7.5}}
-    out = sel.dark_consistency(mc, {"flame": 1.0, "flame_spec": 1.2}, 100.0)
-    assert out["rho_consistent_with_1"] and out["m2_gt_m1_all"] and out["excludes_inner_pair"] and out["dark_consistent"]
-    mc = {"rho_q": [0.80, 0.85, 0.88, 0.91, 0.94], "m2_parallax_free": {"flame": 3.2}}
-    out = sel.dark_consistency(mc, {"flame": 4.5}, 100.0)
-    assert not out["rho_consistent_with_1"] and not out["m2_gt_m1_all"] and not out["dark_consistent"]
+def test_dark_consistency_rule_and_per_draw_pair_exclusion():
+    import pytest
+    from astrolab import orbits
+    row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-6)
+    # rho = 1 exactly: beta = 0 in every draw -> any luminous giant still leaves the pair excluded
+    mc = sel.rho_mc(row, 0.0, 0.0, {"flame": 1.0}, n=400, lum_giant=50.0)
+    ip = mc["inner_pair"]["flame"]
+    assert ip["frac_beta_below_pair"] == 1.0 and ip["excluded"]
+    out = sel.dark_consistency(mc, {"flame": 1.0})
+    assert out["rho_consistent_with_1"] and out["m2_gt_m1_all"] and out["dark_consistent"]
+    # a luminous companion: rho = 1/1.2 (corrected parallax 20% larger) -> beta = B (1 - rho), compare by hand
+    mc2 = sel.rho_mc(row, -0.2, 0.0, {"flame": 1.0}, n=400, lum_giant=1e6)
+    m2 = mc2["m2_parallax_free"]["flame"]
+    beta = m2 / (1.0 + m2) * (1 - 1 / 1.2)
+    lp = 2 * (m2 / 2) ** 4
+    assert mc2["inner_pair"]["flame"]["beta_q97.7"] == pytest.approx(beta, rel=1e-3)
+    assert mc2["inner_pair"]["flame"]["beta_pair_q2.3"] == pytest.approx(lp / (lp + 1e6), rel=1e-3)
+    assert not mc2["inner_pair"]["flame"]["excluded"]                # a very luminous giant hides the pair
+    assert not sel.dark_consistency(mc2, {"flame": 1.0})["dark_consistent"]
+    # missing FLAME-spec is skipped; no luminosity -> not excluded
+    mc3 = sel.rho_mc(row, 0.0, 0.0, {"flame": 1.0, "flame_spec": np.nan}, n=200)
+    assert set(mc3["m2_parallax_free"]) == {"flame"} and not mc3["inner_pair"]["flame"]["excluded"]
+
+
+def test_rho_mc_circular_and_invalid():
+    import pytest
+    from astrolab import orbits
+    row = _sb1_row(e=0.0)
+    names = orbits.DR4_ORDER["AstroSpectroSB1"]
+    n = len(names)
+    keep = [x for x in names if x not in ("arg_periastron", "eccentricity")]
+    row = dict(row, bit_index=32635, corr_vec=np.zeros(len(keep) * (len(keep) - 1) // 2),
+               arg_periastron_error=np.nan, eccentricity_error=np.nan, eccentricity=np.nan)
+    mc = sel.rho_mc(row, 0.0, 0.0, {"m": 1.0}, n=200)
+    assert mc["rho_q"][2] == pytest.approx(1.0, rel=1e-4)
+    bad = dict(_sb1_row(), parallax=np.nan)
+    with pytest.raises(ValueError):
+        sel.rho_mc(bad, 0.0, 0.0, {"m": 1.0}, n=50)
