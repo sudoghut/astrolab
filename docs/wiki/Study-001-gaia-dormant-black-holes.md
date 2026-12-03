@@ -423,8 +423,9 @@ propagated and its parallax bias correction applied, BH1, BH2 and BH3 agree with
 primary masses. One, 5296919570584886016 (a giant with an unseen companion of about 3 Msun), passes a post-hoc
 dark-consistency rule (T-082), but only marginally: its narrowest margin is one condition at the lowest primary mass
 tried, which flips at a giant 0.056 dex brighter or a parallax zero-point error of about 7.5 µas (T-088, referee), and
-the rule cannot distinguish a dark companion from an inner triple of Sun-like stars (T-083). Calibrations of the rule on
-Gaia data (T-084 to T-087) do not change this; a spectrum would. No black-hole or discovery claim is made; the
+the rule cannot distinguish a dark companion from an inner triple of about 1.1 Msun stars (T-083). Calibrations of the rule
+on Gaia data (T-084 to T-087) do not change this, except under T-086's extrapolated error model, which its referee
+judged not robust; a spectrum would. No black-hole or discovery claim is made; the
 post-hoc line on this source stops here (a public-catalogue record is retried in T-089).
 
 ### Glossary
@@ -788,8 +789,8 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 *DR4 运行之后的事后工作（T-077 至 T-088，2026-12-03；README 第 5c–5m 节，第 6 节）。* 传播 DR4 的协方差并做视差偏差改正后，BH1、BH2、BH3 都与原论文在 2 sigma 内相符（9.70、8.55、31.88 M☉）。
 在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认；它们的质量依赖不确定的主星质量。其中 5296919570584886016（一颗带约 3 M☉ 看不见伴星的巨星）通过了事后的暗伴星相容规则（T-082），但只是勉强：
-它的最窄余量是所试最低主星质量下的一条条件，巨星亮 0.056 dex 或视差零点偏约 7.5 µas 即翻转（T-088，审稿），而且规则不能把暗伴星与类太阳星组成的内层三星区分开（T-083）。在 Gaia 数据上对规则的定标
-（T-084 至 T-087）没有改变这一点；光谱才能改变。不作黑洞或发现声明；对该源的事后工作线到此为止（公开星表记录在 T-089 中重试）。
+它的最窄余量是所试最低主星质量下的一条条件，巨星亮 0.056 dex 或视差零点偏约 7.5 µas 即翻转（T-088，审稿），而且规则不能把暗伴星与约 1.1 M☉ 星组成的内层三星区分开（T-083）。在 Gaia 数据上对规则的定标
+（T-084 至 T-087）没有改变这一点，只有 T-086 外推的误差模型例外，而其审稿人认为它不稳健；光谱才能改变。不作黑洞或发现声明；对该源的事后工作线到此为止（公开星表记录在 T-089 中重试）。
 
 ### 术语表
 
