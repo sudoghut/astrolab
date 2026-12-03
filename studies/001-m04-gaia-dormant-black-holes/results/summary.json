@@ -319,6 +319,13 @@
    "m1_driven": 32,
    "orbit_driven": 9
   },
+  "a_mass_below_four_way": {
+   "m1_only": 29,
+   "orbit_only": 2,
+   "either": 7,
+   "both_needed": 3
+  },
+  "a_m1_dr4_fallback_to_dr3": 0,
   "b_parallax_shift": {
    "+0.030": {
     "matched_m2_gt_min": 4,
@@ -342,12 +349,14 @@
   "d_survivors": {
    "n_rv_applicable": 27,
    "n_rv_informative": 22,
+   "n_applicable_grvs_missing": 1,
    "n_informative_rv_vetoed": 0,
    "rv_half_weak": false
   },
   "d_controls": {
    "n_rv_applicable": 18,
    "n_rv_informative": 3,
+   "n_applicable_grvs_missing": 0,
    "n_informative_rv_vetoed": 0,
    "rv_half_weak": true
   },

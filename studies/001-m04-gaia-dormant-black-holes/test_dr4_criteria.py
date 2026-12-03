@@ -381,12 +381,15 @@ def test_post_hoc_survivors_cells_and_drivers():
     out = sel.post_hoc_survivors(rows, ph, 3.0)
     assert out["n_survivors"] == 4 and out["n_matched"] == 3
     assert out["a_mass_below"] == {"n": 2, "m1_driven": 1, "orbit_driven": 1}
+    assert out["a_mass_below_four_way"] == {"m1_only": 1, "orbit_only": 1, "either": 0, "both_needed": 0}
+    assert out["a_m1_dr4_fallback_to_dr3"] == 0
     assert out["a_n_m2_gt_min"]["dr3_orbit_dr3_m1"] == 3 and out["a_n_m2_gt_min"]["dr4_orbit_dr4_m1"] == 1
     # persists at parallax 0.3: +0.03 shrinks f_M by (0.3/0.33)^3 = 0.75 -> M2 about 3.4, still > 3
     assert out["b_parallax_shift"]["+0.030"]["persists_m2_gt_min"] == 1
     assert out["c_giant_m1"]["1"]["persists_m2_gt_min"] == 1 and out["c_n_giants_matched"] == 2
     assert out["c_persists_m2_gt_m1"] == 1
-    assert out["d_survivors"] == {"n_rv_applicable": 2, "n_rv_informative": 1, "n_informative_rv_vetoed": 1,
+    assert out["d_survivors"] == {"n_rv_applicable": 2, "n_rv_informative": 1, "n_applicable_grvs_missing": 0,
+                                  "n_informative_rv_vetoed": 1,
                                   "rv_half_weak": True}
 
 
@@ -451,4 +454,5 @@ def test_rv_informative_handles_missing_grvs():
     rows = [{"rv_veto_applicable": True, "grvs_mag": None}, {"rv_veto_applicable": True, "grvs_mag": np.nan},
             {"rv_veto_applicable": True, "grvs_mag": 12.0, "veto_rv": False}]
     out = sel.rv_informative(rows, 12.0)
-    assert out == {"n_rv_applicable": 3, "n_rv_informative": 1, "n_informative_rv_vetoed": 0, "rv_half_weak": True}
+    assert out == {"n_rv_applicable": 3, "n_rv_informative": 1, "n_applicable_grvs_missing": 2,
+                   "n_informative_rv_vetoed": 0, "rv_half_weak": True}
