@@ -215,7 +215,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 
 ### DR4 结果的事后分解（T-078；写于 2026-12-03，在 DR4 结果与审稿之后、本分析运行之前）
 
-不是判据：DR4 附录的任何判定与标签都不改变。它用运行前在此定义的读数回答审稿人的问题（第 6c 节）。由 `run.py`
+不是判据：DR4 附录的任何判定与标签都不改变。它用运行前在此定义的读数回答审稿人的问题（第 6c 节）；这些读数不是盲测：审稿人已经用缓存数据估计过 (a)-(c)，
+偏移量与 G_RVS 上限也是看到数据后选的，所以它们是可复现的读数，不是检验。由 `run.py`
 在 DR4 运行中计算，所用数据都是运行本来就取的（另加 `all_source_rvs` 的 `grvs_mag` 与一次服务器端计数），保存在
 `summary.json` 的 `post_hoc_dr4` 下，并给 `survivors_dr4.json` 加上逐个幸存候选的列。旋钮：`PARAMS["post_hoc"]`。
 
@@ -224,14 +225,14 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   DR3 f_M（`results/dr3/bh_candidates.json`）；DR4 轨道：DR4 主解的 f_M；DR3 M1：存档的 `m1_used`；DR4 M1：与 F-DR4 相同
   （DR4 FLAME 为有限值时用它，否则用 DR3 的 `m1_used`）。读数：每个格子中 M2 > 3 Msun 的数目；在 F-DR4 为 `mass-below`
   的幸存候选中，"M1 驱动"= M2(DR4 轨道、DR3 M1) > 3，其余为"轨道驱动"。
-- *(b) 视差分支*：DR4 轨道与 DR4 M1，视差分别加 +delta 与 -delta（`plx_shift_mas` = 0.03 mas，审稿人给出的 DR4 - DR3
-  中位偏移；f_M 与视差的 -3 次方成正比）。读数：每种偏移下 M2 > 3 的匹配幸存候选数与 F-DR4 `persists` 数；BH1、BH2、BH3
+- *(b) 视差分支*：DR4 轨道与 DR4 M1，视差分别加 +delta 与 -delta（`plx_shift_mas` = 0.03 mas：DR4 视差比 DR3 中位小 0.03 mas，
+  所以 +delta 朝 DR3 方向移动；两个符号都计算；f_M 与视差的 -3 次方成正比）。读数：每种偏移下 M2 > 3 的匹配幸存候选数与 F-DR4 `persists` 数；BH1、BH2、BH3
   在每种偏移下的中心值 M2，以及 BH1、BH2 用 DR3 视差时的中心值 M2。
 - *(c) 外部 M1 分支*：对按本研究现有规则标为巨星的匹配幸存候选（DR4 FLAME 半径 > 3 Rsun，或 M_G < 3 且 BP-RP > 0.9），
   M1 分别取 `giant_m1` 中的每个值（1.0 与 1.5 Msun），用 DR4 轨道。读数：每个取值下 M2 > 3 的 F-DR4 `persists` 数；
   以及 M2 > M1（DR4 轨道与 M1）的 `persists` 数。
 - *(d) 视向速度的信息量*：视向速度否决适用的对照或幸存候选，若其 `all_source_rvs.grvs_mag` <= `rv_grvs_max`（12.0，
-  约为 DR3 中 `rv_amplitude_robust` 的覆盖范围），记为"视向速度有信息"。读数：有信息的对照数、其中被否决的数目，
+  约为 DR3 中 `rv_amplitude_robust` 的覆盖范围），记为"视向速度有信息"。读数：有信息的对照数、其中被视向速度否决的数目，
   有信息的不足 5 个时记"视向速度一半偏弱"（V-DR4 的阈值）；幸存候选给出同样的计数。
 - *(e) 类型排除*：去掉 `exclude_types` 中类型后筛选的服务器端计数（VIMO：半长轴是变星分量的；AstroSpectroSB2：发光伴星）。
   仅作描述；S1-DR4 不重新判定。

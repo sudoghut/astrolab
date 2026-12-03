@@ -229,7 +229,9 @@ expectation and no discovery claim.
 ### Post-hoc DR4 decomposition (T-078; written 2026-12-03 after the DR4 results and the referee, before this analysis is run)
 
 Not a criterion: no DR4 verdict or label of the DR4 addendum changes. It answers the referee's
-questions (section 6c) with readouts defined here before the code runs. It is computed by
+questions (section 6c) with readouts defined here before the code runs; they are not blind: the referee
+already estimated (a)-(c) from the cached data, and the shift and the G_RVS limit were chosen with the
+data in view, so these are reproducible readouts, not tests. It is computed by
 `run.py` on the DR4 run from data the run already fetches (plus `grvs_mag` from `all_source_rvs`
 and one server-side count) and saved in `summary.json` under `post_hoc_dr4`, with per-survivor
 columns added to `survivors_dr4.json`. Knobs: `PARAMS["post_hoc"]`.
@@ -241,7 +243,8 @@ columns added to `survivors_dr4.json`. Knobs: `PARAMS["post_hoc"]`.
   finite, else the DR3 `m1_used`). Readouts: the number with M2 > 3 Msun in each cell; among the
   F-DR4 `mass-below` survivors, "M1-driven" = M2(DR4 orbit, DR3 M1) > 3 and "orbit-driven" = the rest.
 - *(b) Parallax arm*: DR4 orbit and DR4 M1 with the parallax shifted by +delta and -delta
-  (`plx_shift_mas` = 0.03 mas, the referee's median DR4 - DR3 offset; f_M scales as parallax^-3).
+  (`plx_shift_mas` = 0.03 mas: DR4 parallaxes are smaller than DR3 by a median 0.03 mas, so +delta moves
+  towards DR3; both signs are computed; f_M scales as parallax^-3).
   Readouts: the number of matched survivors and of F-DR4 `persists` with M2 > 3 under each shift;
   the central M2 of BH1, BH2, BH3 under each shift and, for BH1 and BH2, with the DR3 parallax.
 - *(c) External M1 arm*: for matched survivors flagged as giants by the study's existing rule
@@ -251,7 +254,7 @@ columns added to `survivors_dr4.json`. Knobs: `PARAMS["post_hoc"]`.
 - *(d) RV informativeness*: a control or survivor whose RV veto is applicable is "RV-informative"
   if its `all_source_rvs.grvs_mag` <= `rv_grvs_max` (12.0, about the DR3 coverage of
   `rv_amplitude_robust`). Readouts: the number of RV-informative controls, how many of them are
-  vetoed, and "RV half weak" if fewer than 5 are informative (the threshold of V-DR4); the same
+  RV-vetoed, and "RV half weak" if fewer than 5 are informative (the threshold of V-DR4); the same
   counts for the survivors.
 - *(e) Type exclusion*: the server-side count of the screen without the types in
   `exclude_types` (VIMO: the semi-major axis is that of the variable component; AstroSpectroSB2:
