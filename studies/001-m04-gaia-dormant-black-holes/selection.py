@@ -670,7 +670,7 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
                 if err else {})                      # T-084 (err None): the plain T-082 rule
     lum_giant = float(lum_giant) * float(lum_factor)
     post_mean = np.array([float(row[p]) for p in need])
-    post_mean[j] -= float(parallax_bias)
+    post_mean[j] += -float(parallax_bias) + float(err.get("delta_mean", 0.0))   # T-085: truth at parallax_c + delta
     ss = np.random.SeedSequence(seed).spawn(n_mocks + 1)
     rng = np.random.default_rng(ss[0])
     cnt = {"dark_consistent": 0, "rho_consistent_with_1": 0, "m2_gt_m1_all": 0, "excludes_inner_pair": 0,
@@ -813,7 +813,7 @@ def error_model(rows, parallax_floor, n_draws=1000, n_boot=200, seed=85000, z_cl
         bb = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * (r_ - 1)))
         res = (r_ - 1 - X @ bb) / s_
         boots.append((bb[0], bb[1], 1.4826 * np.median(np.abs(res - np.median(res)))))
-    edges = np.percentile(snr, [0, 100 / 3, 200 / 3, 100])
+    edges = np.nanpercentile(snr, [0, 100 / 3, 200 / 3, 100])
     tert = [float(np.median((rho - 1)[(snr >= lo) & (snr <= hi)])) for lo, hi in zip(edges[:-1], edges[1:])]
     B = np.array(boots)
     ci = lambda c: [float(np.percentile(B[:, c], 2.5)), float(np.percentile(B[:, c], 97.5))]
