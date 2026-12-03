@@ -6,14 +6,14 @@
 
 ## 进行中（Doing）
 
+- [ ] **T-002** M4：Gaia DR4 发布日运行 · 登记 2026-11-14 · 截止 2026-12-02 · 前置 T-003、T-011 · 分支 feat/t002-dr4-release-run
+  - 计划：按技能 `gaia-dr4-release-day` 执行（确认模式与解类型、先计数、存档 DR3 结果、`PARAMS["release"] = "dr4"`、`--refresh` 运行），判据见研究 `README.md` 第 2–4 节的 DR4 附录（R1–R3、S1/S2-DR4、V-DR4、51 个幸存候选的 F-DR4 标签、S3-DR4）。Gaia 数据库 2026-11-25 至 12-02 下线，期间不做 DR3 查询。
+  - 备注：DR4 运行后 `results/` 不再有 DR3 的 `post_hoc.R1b_*`，届时把 `argument/Argument.lean` 中 `num_astro1` 的绑定路径改为 `results/dr3/summary.json`，并且与 DR4 的 `results/` 放在同一个 PR 里，否则研究状态为 reproduced 时 Lean 测试会失败（来源 T-010）。
+  - 备注：2026-12-03 开工：TAP_SCHEMA 已列出 `gaiadr4`（含 `nss_two_body_orbit`、`nss_two_body_orbit_supp`、`nss_masses` 等）；按技能第 1 步先做信息隔离下的决定。
 
 ## 下一步（Next）
 
 按优先级排序，最重要的在最上面。
-
-- [ ] **T-002** M4：Gaia DR4 发布日运行 · 登记 2026-11-14 · 截止 2026-12-02 · 前置 T-003、T-011
-  - 计划：按技能 `gaia-dr4-release-day` 执行（确认模式与解类型、先计数、存档 DR3 结果、`PARAMS["release"] = "dr4"`、`--refresh` 运行），判据见研究 `README.md` 第 2–4 节的 DR4 附录（R1–R3、S1/S2-DR4、V-DR4、51 个幸存候选的 F-DR4 标签、S3-DR4）。Gaia 数据库 2026-11-25 至 12-02 下线，期间不做 DR3 查询。
-  - 备注：DR4 运行后 `results/` 不再有 DR3 的 `post_hoc.R1b_*`，届时把 `argument/Argument.lean` 中 `num_astro1` 的绑定路径改为 `results/dr3/summary.json`，并且与 DR4 的 `results/` 放在同一个 PR 里，否则研究状态为 reproduced 时 Lean 测试会失败（来源 T-010）。
 
 ## 待办池（Backlog）
 
