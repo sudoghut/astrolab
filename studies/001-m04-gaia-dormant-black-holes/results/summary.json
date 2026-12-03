@@ -2350,6 +2350,79 @@
    },
    "selection_reading": "T-086's matched delta is not reproduced by the reference selection"
   },
+  "t088": {
+   "margins": {
+    "fractions": {
+     "t082": {
+      "flame": 1.0,
+      "flame_spec": 1.0,
+      "flame_x0.7": 0.998,
+      "flame_x1.3": 1.0
+     },
+     "o": {
+      "flame": 1.0,
+      "flame_spec": 1.0,
+      "flame_x0.7": 0.998,
+      "flame_x1.3": 1.0
+     },
+     "o_minus_se": {
+      "flame": 1.0,
+      "flame_spec": 1.0,
+      "flame_x0.7": 0.999,
+      "flame_x1.3": 1.0
+     },
+     "o_plus_se": {
+      "flame": 1.0,
+      "flame_spec": 1.0,
+      "flame_x0.7": 0.99325,
+      "flame_x1.3": 1.0
+     }
+    },
+    "flip_thresholds": {
+     "rho_offset": 0.0175,
+     "parallax_shift_mas": 0.0075,
+     "parallax_scatter_mas": 0.009687500000000002,
+     "luminosity_factor": 1.1375
+    },
+    "in_uncertainty_units": {
+     "rho_offset": {
+      "value": 2.2329973204032156,
+      "unit": "T-087 standard errors"
+     },
+     "parallax_shift_mas": {
+      "value": 0.8103009106118717,
+      "unit": "parallax errors (with floor)"
+     },
+     "parallax_scatter_mas": {
+      "value": 1.0466386762070012,
+      "unit": "parallax errors (with floor)"
+     },
+     "luminosity_factor": {
+      "value": 0.055951405329149995,
+      "unit": "dex (T-084 assumed 0.1)"
+     }
+    },
+    "reading": "rho_offset 0.0175; parallax_shift_mas 0.0075; parallax_scatter_mas 0.009688; luminosity_factor 1.137"
+   },
+   "record": {
+    "position": {
+     "ra": 137.19676132118937,
+     "dec": -63.96137351520097,
+     "g": 11.485440254211426,
+     "bp_rp": 1.5922832489013672
+    },
+    "galex": {
+     "status": "not evaluable",
+     "error": "RuntimeError: TAP service https://tapvizier.cds.unistra.fr/TAPVizieR/tap kept failing: HTTPSConnectionPool(host='tapvizier.cds.unistra.fr', port=443): Max retries exceeded with url: /TAPVizieR/tap/async (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000177D06D31D0>, 'Connection to tapvizier.cds.unistra.fr timed out. (connect timeout=None)'))"
+    },
+    "uv_reading": "not evaluable",
+    "simbad": {
+     "status": "not evaluable",
+     "error": "_TapHTTPError: TAP HTTP 404: <!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex, nofollow\">\n  <meta name=\"theme-color\" content=\"#f8fafc\">\n  <title>Page unavailable — CDS</title>\n  <style>\n    :root {\n      color-scheme: light;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\n      font-synthesis: none;\n    }\n    * { box-sizing: border-box; }\n    bo"
+    },
+    "simbad_reading": "not evaluable"
+   }
+  },
   "t082": {
    "n": 33,
    "n_evaluated": 33,
