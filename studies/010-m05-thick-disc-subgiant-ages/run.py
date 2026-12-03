@@ -91,7 +91,7 @@ PARAMS = {
     # or "errcal" alone (README 2.8 R1-ERRCAL, T-059; r1_errcal.json), or "errmm" alone (README 2.9 R1-ERRMM,
     # T-064; r1_errmm.json), or "floor" alone (README 2.10 R1-FLOOR, T-067; r1_floor.json), or "floor2" alone
     # (README 2.11 R1-FLOOR2, T-067 step 2; r1_floor2.json); no part overwrites another part's files
-    "parts": ["err"],
+    "parts": ["floor3"],
     # R-SEL (README 2.5): pass tables (SEL-0), power floor and edge loop (SEL-3), mocks and stop (SEL-8)
     "sel_slices": [[-1.2, -0.6], [-0.6, 0.0], [0.0, 0.5]], "sel_pass_width": 1.0,
     "sel_pass_width_alt": 0.5, "sel_n_min": 200,
@@ -4087,6 +4087,9 @@ def main_floor3(ctx, P):
     out["T4_old_deciding_bin"] = {v: data[f"{v}_1"]["T4_old"] for v in selaux.R1_VARIANTS}
     # ---- (1) decomposition and pile-up, bin [-0.3, -0.1)
     out["decomposition"] = {v: floor3_decompose(C, models[(v, 2)], fits_d[(v, 2)], P) for v in selaux.R1_VARIANTS}
+    for v, dcmp in out["decomposition"].items():        # README 2.12: the contributions must sum to T5_old
+        if abs(dcmp["sum_minus_T5_old"]) > 1e-6:
+            dcmp["label"] = "not evaluable (sum check)"
     out["pileup"] = {v: floor3_pileup(ages[(v, 2)], P) for v in selaux.R1_VARIANTS}
     ctx.log(f"R1-FLOOR3 decomposition S15N: {out['decomposition']['S15N']['label']}; "
             f"pile-up: {out['pileup']['S15N']['label']}")
@@ -4108,7 +4111,13 @@ def main_floor3(ctx, P):
             rngs_g = {mm: (np.random.default_rng([seed, int(P["floor3_seed_tag"]), selaux.R1_CODES[v], gi, 900, mm]),
                            np.random.default_rng([seed, int(P["floor3_seed_tag"]), selaux.R1_CODES[v], gi, 901, mm]))
                       for mm in (1, 2, 3)}
-            fits_g = floor2_stages(C, model_g, ostarts[(v, b)], t_v[(v, b)], rngs_g, nstart, wide)
+            try:
+                fits_g = floor2_stages(C, model_g, ostarts[(v, b)], t_v[(v, b)], rngs_g, nstart, wide)
+            except RuntimeError as e:                    # README 2.12: that (variant, g) is not evaluable
+                truth_info[f"{v}_g{g:g}"] = {"status": "not evaluable (truth fit)", "error": str(e)}
+                od[f"{v}_g{g:g}"] = {"n": 0, "fails": n_mock, "data_T5_old": tdata, "frac_ge_data": float("nan"),
+                                    "status": "not evaluable (truth fit)"}
+                continue
             K, th = floor2_best45(fits_g[2], model_g.cells.nstar)
             mu_t, s_t, w_t = m0.mix_unpack(np.asarray(th, float), K)
             truth_info[f"{v}_g{g:g}"] = {"K": int(K), "mu": [float(x) for x in mu_t], "sigma": [float(x) for x in s_t],
