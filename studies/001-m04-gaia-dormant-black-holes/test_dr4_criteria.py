@@ -852,3 +852,26 @@ def test_null_mocks_common_delta_and_outcomes():
                                                         "delta_sd": 0.0})
     assert off["frac_rho_consistent_with_1"] == 1.0
 
+
+# ---- T-086 (post hoc)
+
+def test_zero_correlations_and_snr():
+    row = _sb1_row(err=1e-3)
+    row["corr_vec"] = np.full(len(row["corr_vec"]), 0.3)
+    z = sel.zero_correlations([row])[0]
+    assert np.all(z["corr_vec"] == 0.0) and np.all(row["corr_vec"] == 0.3)
+    assert sel.snr(row, "semi_major_axis", "semi_major_axis_error") == 3.0 / 1e-3
+    assert np.isnan(sel.snr({}, "x", "y"))
+
+
+def test_null_mocks_per_source_term_keeps_main_sequence():
+    row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-4)
+    a = sel.null_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 1.0, "dark", n_mocks=3, n_draws=200, lum_dex=0.0,
+                       err={"noise_scale": 1.0, "rho_scale": 0.0})
+    b = sel.null_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 1.0, "dark", n_mocks=3, n_draws=200, lum_dex=0.0,
+                       err={"noise_scale": 1.0, "rho_scale": 0.0, "per_source_sd": 0.0})
+    assert list(a["_outcomes"]) == list(b["_outcomes"])
+    c = sel.null_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 1.0, "dark", n_mocks=3, n_draws=200, lum_dex=0.0,
+                       err={"noise_scale": 1.0, "rho_scale": 0.0, "delta_sd": 0.01, "per_source_sd": 0.01})
+    assert c["n_not_evaluable"] == 0
+

@@ -39,6 +39,8 @@ PARAMS = {
                  # T-084 (2026-12-03): survey-wide luminous null (mocks per survivor, model and sigma_sys)
                  # T-085 (2026-12-03): measured error model (reference sample) and survey rerun
                  "t085_mod": 11, "t085_f_max": 0.02, "t085_n_mocks": 200,
+                 # T-086 (2026-12-03): matched error model; per-source zero-point term (mas, assumed)
+                 "t086_ps_sd_mas": 0.015, "t086_match_pct": 16,
                  "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                  # light factor c at the zero-age and terminal-age main sequence; c = lo + (hi - lo) (m/M1)^exponent
                  "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
@@ -515,6 +517,7 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
                      "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200,
                      "t085_mod": 11, "t085_f_max": 0.02, "t085_n_mocks": 200,
+                     "t086_ps_sd_mas": 0.015, "t086_match_pct": 16,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                      "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5}
 
@@ -633,6 +636,78 @@ def t085(f_rows, sample, params, ok_rows):
     res85["survey_reading"] = ("not evaluable" if not np.isfinite(pc) or not survey["luminous_equal_cat"]["n_sources"]
                              else sel.T084_EXPECTED if pc >= 0.05 else sel.T084_UNLIKELY)
     return res85
+
+
+def t086(f_rows, sample, params, ok_rows):
+    """T-086 (post hoc): the error model on reference rows matched to the survivors' K and a0 S/N, with and without
+    the catalogue correlations; readings 2 and 3 with the matched (s, delta), s_z = 1 and a per-source zero-point
+    term."""
+    ph = post_hoc_params(params)
+    rows = sample.to_dict("records") if hasattr(sample, "to_dict") else list(sample)
+    cand = [r for r in f_rows if "_t085_args" in r]
+    k_sv = [sel.snr(r["_t085_args"][0], "semi_amplitude_primary", "semi_amplitude_primary_error") for r in cand]
+    a_sv = [sel.snr(r["_t085_args"][0], "semi_major_axis", "semi_major_axis_error") for r in cand]
+    k_cut = float(np.nanpercentile(k_sv, ph["t086_match_pct"])) if cand else float("nan")
+    a_cut = float(np.nanpercentile(a_sv, ph["t086_match_pct"])) if cand else float("nan")
+    matched = [r for r in rows if sel.snr(r, "semi_amplitude_primary", "semi_amplitude_primary_error") >= k_cut
+               and sel.snr(r, "semi_major_axis", "semi_major_axis_error") >= a_cut]
+    em = sel.error_model(matched, ph["plx_floor_mas"])
+    res86 = {"match": {"pct": ph["t086_match_pct"], "k_snr_cut": k_cut, "a0_snr_cut": a_cut, "n_matched": len(matched),
+                       "n_reference": len(rows)},
+             "error_model_matched": em,
+             "error_model_matched_no_corr": sel.error_model(sel.zero_correlations(matched), ph["plx_floor_mas"]),
+             "error_model_all_no_corr": sel.error_model(sel.zero_correlations(rows), ph["plx_floor_mas"]),
+             "error_reading": sel.t085_error_reading(em)}
+    if em.get("status") == "not evaluable":
+        res86["data_reading"] = res86["survey_reading"] = "not evaluable"
+        return res86
+    errs = (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError)
+    common = np.random.default_rng(86086).normal(em["delta_mas"], em["delta_sd_boot"], ph["t085_n_mocks"])
+    n_obs = sum(r["t082"]["dark_consistent"] for r in ok_rows)
+    variants = {"ps": ph["t086_ps_sd_mas"], "ps0": 0.0}
+    data, survey = {}, {}
+    for vname, ps in variants.items():
+        errm = dict(noise_scale=1.0, rho_scale=em["s"], delta_mean=em["delta_mas"],
+                    delta_sd=float(np.hypot(em["delta_sd_boot"], ps)))
+        ids, n_ev, failed = [], 0, []
+        for r in cand:
+            p, bias, m1, lum, m1s = r["_t085_args"]
+            try:
+                mc = sel.rho_mc(p, bias, ph["plx_floor_mas"], m1s, lum_giant=lum, **errm)
+                n_ev += 1
+                if sel.dark_consistency(mc, m1s)["dark_consistent"]:
+                    ids.append(int(r["source_id"]))
+            except errs:
+                failed.append(int(r["source_id"]))
+        data[vname] = {"n_evaluated": n_ev, "n_dark_consistent": len(ids), "dark_consistent": ids, "failed": failed}
+        for model in ("luminous_equal", "luminous_max", "dark"):
+            per = {}
+            for r in cand:
+                p, bias, m1, lum, m1s = r["_t085_args"]
+                try:
+                    per[r["source_id"]] = sel.null_mocks(
+                        p, bias, ph["plx_floor_mas"], m1s, m1, lum, model, n_mocks=ph["t085_n_mocks"],
+                        lum_dex=ph["t084_lum_dex"], tams_factor=tuple(ph["t084_tams_factor"]),
+                        age_exponent=ph["t084_age_exponent"], err={**errm, "per_source_sd": ps},
+                        common_delta=common, seed=86000 + 1000 * (int(p["source_id"]) % 100003))
+                except errs as e:
+                    per[r["source_id"]] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+            outs = {k: x.pop("_outcomes") for k, x in per.items() if "_outcomes" in x}
+            summ = sel.t084_summary(per, n_obs)
+            summ["n_observed_t086_data"] = data[vname]["n_dark_consistent"]
+            summ.update(sel.survey_common(outs))
+            summ["p_at_least_one_zero_upper"] = sel.p_zero_upper(per)
+            survey[f"{model}_{vname}"] = summ
+    res86["data"], res86["survey"] = data, survey
+    evaluated = [int(r["source_id"]) for r in cand]
+    res86["data_reading"] = ("not evaluable" if T085_SID not in evaluated or not data["ps"]["n_evaluated"]
+                             else f"{T085_SID} stays dark-consistent under the matched error model"
+                             if T085_SID in data["ps"]["dark_consistent"]
+                             else f"{T085_SID} does not stay dark-consistent under the matched error model")
+    pc = survey["luminous_equal_ps"]["p_at_least_one_common"]
+    res86["survey_reading"] = ("not evaluable" if not np.isfinite(pc) or not survey["luminous_equal_ps"]["n_sources"]
+                               else sel.T084_EXPECTED if pc >= 0.05 else sel.T084_UNLIKELY)
+    return res86
 
 
 def fetch_parallax_bias(ctx, schema, label, ids):
@@ -975,6 +1050,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                 del row84["_t084"]
         if t085_sample is not None:                    # T-085 (post hoc)
             post["t085"] = t085(f_rows, t085_sample, params, ok)
+            post["t086"] = t086(f_rows, t085_sample, params, ok)   # T-086 (post hoc)
         for row85 in f_rows:
             row85.pop("_t085_args", None)
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
