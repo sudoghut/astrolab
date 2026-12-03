@@ -1,0 +1,30 @@
+"""Offline tests of R22-FWD (README 4.16, T-072)."""
+import numpy as np
+
+import fwd012 as FW
+
+
+def test_precise_parallaxes_give_hard_counts():
+    # a star at the Centre direction with a precise parallax at 8.122 kpc is inside; one at 2 kpc is not
+    l = np.array([0.0, 0.0]); b = np.array([0.0, 0.0])
+    plx = np.array([1 / 8.122, 1 / 2.0]); err = np.array([1e-4, 1e-4])
+    p3, pc = FW.inside_probabilities(l, b, plx, err, "sph", [2.7], 0.0, 8.122, 4.0, k=600)
+    assert p3[0] > 0.99 and p3[1] < 0.01 and pc[0] > 0.99
+
+
+def test_noisy_parallax_pulled_inwards_and_counts():
+    l = np.array([0.0]); b = np.array([0.0])
+    p3_noisy, _ = FW.inside_probabilities(l, b, np.array([1 / 3.0]), np.array([0.2]), "sph", [2.7], 0.0, 8.122)
+    p3_sharp, _ = FW.inside_probabilities(l, b, np.array([1 / 3.0]), np.array([1e-4]), "sph", [2.7], 0.0, 8.122)
+    assert p3_noisy[0] > p3_sharp[0]
+    c = FW.expected_counts(np.array([-2.5, -1.2, -0.5]), np.array([0.5, 1.0, np.nan]))
+    assert c["-2.0"]["expected"] == 0.5 and c["-1.0"]["expected"] == 1.5 and c["-1.0"]["n_without_parallax"] == 0
+    assert c["-1.5"]["sd"] == 0.5
+
+
+def test_window_label_and_models():
+    assert FW.window_label([17500, 18000, 18800]) == "consistent at every zero point"
+    assert FW.window_label([16000, 18000]) == "consistent only at some zero points"
+    assert FW.window_label([20000, 22000]) == "not consistent at any zero point"
+    r2 = np.array([[4.0]]); z2 = np.array([[1.0]])
+    assert np.isclose(FW.log_density("flat", [2.0, 1.0], r2, z2), FW.log_density("sph", [2.0], r2, z2)).all()

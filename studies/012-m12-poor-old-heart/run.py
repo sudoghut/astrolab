@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 import chk012 as X
+import fwd012 as FW
 import data012 as D
 import kin012 as K
 import model012 as M
@@ -142,6 +143,12 @@ PARAMS = {
     "t2cal_reduce_h": 15,
     "t2cal_n_reduced": 50,
     "t2cal_ext": [3.6, 2.5],
+    # R22-FWD (README 4.16, T-072): forward-modelled counts within R_GC < 4 kpc
+    "fwd_R0_kpc": 8.122,
+    "fwd_rgc_kpc": 4.0,
+    "fwd_zp_mas": [0.0, 0.02, 0.04],
+    "fwd_densities": {"sph": [2.7128], "flat": [3.7355, 0.3967], "pow": [1.3909, 4.5585, 0.2285]},
+    "fwd_window": [17100, 18900],
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
@@ -176,6 +183,11 @@ CHK_REGISTERED = {"chk_extra_bin": [-1.6, -1.4], "chk_tol": 0.05, "chk_rapo_pixe
                   "chk_pixel_min": 20, "chk_rgc_kpc": 4.0, "chk_frame_tol_deg": 1.0,
                   "chk_frame_r0_grid": [7.5, 9.0, 0.05]}
 CHK_BOOT_FLOOR = 200
+# README 4.16: a formal R22-FWD run is parts == ["fwd"] with these registered values.
+FWD_PARTS = ["fwd"]
+FWD_REGISTERED = {"fwd_R0_kpc": 8.122, "fwd_rgc_kpc": 4.0, "fwd_zp_mas": [0.0, 0.02, 0.04],
+                  "fwd_densities": {"sph": [2.7128], "flat": [3.7355, 0.3967], "pow": [1.3909, 4.5585, 0.2285]},
+                  "fwd_window": [17100, 18900], "grid_nodes": 300}
 # README 4.15: a formal T2-CAL run is parts == ["t2cal"] with these registered values and every FORMAL_FIXED
 # value except parts.
 T2CAL_PARTS = ["t2cal"]
@@ -922,6 +934,10 @@ def main(ctx):
         raise ValueError('R22-CHK runs alone: parts = ["chk"] (README 4.14)')
     if list(P["parts"]) == T2CAL_PARTS:
         return main_t2cal(ctx, P)
+    if list(P["parts"]) == FWD_PARTS:
+        return main_fwd(ctx, P)
+    if "fwd" in P["parts"]:
+        raise ValueError('R22-FWD runs alone: parts = ["fwd"] (README 4.16)')
     if "t2cal" in P["parts"]:
         raise ValueError('T2-CAL runs alone: parts = ["t2cal"] (README 4.15)')
     parts = set(P["parts"])
@@ -974,6 +990,47 @@ def main(ctx):
 # R22-CHK (README 4.14, T-070): its own branch, taken before timing, the checkpoint store and any
 # checkpoint handling; it writes only results/r22_chk.json (records with the suffix _chk) and never
 # load.json, summary.json or t1-t6, also when a load check stops.
+
+def main_fwd(ctx, P):
+    """R22-FWD (README 4.16, T-072): writes only results/r_fwd.json (records with the suffix _fwd)."""
+    if is_formal_run(ctx):
+        off = {k: P[k] for k, v in FWD_REGISTERED.items() if P[k] != v}
+        if P["first_download"] is not False:
+            off["first_download"] = P["first_download"]
+        if off:
+            raise ValueError(f"a formal R22-FWD run needs the registered fwd_* values of README 4.16: {off}")
+    ctx.record_suffix = "_fwd"
+    try:
+        paths = fetch_files(ctx, dict(P, first_download=False))      # cache only (README 4.16)
+        mh, kin, joined, load = load_and_check(paths, P, ctx)
+    except D.StopRun as e:
+        out = {"status": "not evaluable", "reason": f"stopped at load: {e.args[0]}", "params": P}
+        ctx.save("r_fwd", out)
+        return {"status": out["status"], "reason": out["reason"]}
+    res = run_fwd(P, mh)
+    ctx.save("r_fwd", res | {"params": P})
+    return {"status": res["status"], "label": res["label"]}
+
+
+def run_fwd(P, mh):
+    mhv = mh["mh"].to_numpy(float)
+    l, b = mh["l"].to_numpy(float), mh["b"].to_numpy(float)
+    if "parallax" not in mh.columns or "parallax_error" not in mh.columns:
+        return {"status": "not evaluable", "label": "not evaluable", "reason": "no parallaxes in the files"}
+    plx, err = mh["parallax"].to_numpy(float), mh["parallax_error"].to_numpy(float)
+    keep = mhv < max(FW.THRESHOLDS)
+    tables = {}
+    for model, theta in P["fwd_densities"].items():
+        for zp in P["fwd_zp_mas"]:
+            p3, pc = FW.inside_probabilities(l[keep], b[keep], plx[keep], err[keep], model, theta, float(zp),
+                                             float(P["fwd_R0_kpc"]), float(P["fwd_rgc_kpc"]), k=int(P["grid_nodes"]))
+            tables[f"{model}_zp{zp:g}"] = {"r3d": FW.expected_counts(mhv[keep], p3),
+                                           "rcyl": FW.expected_counts(mhv[keep], pc)}
+    prim = [tables[f"sph_zp{zp:g}"]["rcyl"]["-1.5"]["expected"] for zp in P["fwd_zp_mas"]]
+    lo, hi = P["fwd_window"]
+    label = FW.window_label(prim, lo, hi)
+    return {"status": "evaluated", "label": label, "primary_expected_below_m1.5_rcyl": prim, "tables": tables}
+
 
 def check_chk_params(P):
     off = {k: P[k] for k, v in CHK_REGISTERED.items() if P[k] != v}
