@@ -1608,7 +1608,8 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
      exceeds twice the neighbours' mean, otherwise "no pile-up".
   2. Over-deconvolution (S15N and Full): if at g = 2.0 or 2.4 at least 5% of the mocks have T5_old >= the data's,
      "over-deconvolution can produce the data's preference"; otherwise "over-deconvolution at g = 2.0-2.4 does not
-     produce it". "Mixed" if S15N and Full differ.
+     produce it". A variant with more than 5 failed mocks (generation or stage fit) in either g set is "not evaluable
+     (failed mocks)", and the reading is then "not evaluable"; "mixed" if S15N and Full differ.
   3. T4_old is reported without a threshold.
 - *Seen before writing this.* R1-FLOOR2 and its referee (data T5_old 7.52 / 10.50 / 10.62 in bin [−0.3, −0.1); wide-truth
   95th percentiles 0.72 / 0.67 / 0.49; the truths on the 0.3 and 0.1 Gyr bounds).

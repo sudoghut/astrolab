@@ -3517,7 +3517,8 @@ def errmm_boot_left_s(b_left, a_times, b_times):
 def params_ok_except(P, rec_params, prefixes):
     """The recorded params equal the current PARAMS except parts and the keys starting with one of prefixes
     (keys added by later parts, which the recorded run could not have)."""
-    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(tuple(prefixes))}
+    later = tuple(prefixes) + ("floor3_",)          # floor3_* added by README 2.12 (T-075) after every recorded run
+    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(later)}
     return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
         json.dumps(keep(rec_params), sort_keys=True)
 
@@ -4116,14 +4117,21 @@ def main_floor3(ctx, P):
     out["over_deconvolution"] = od
     fmin = float(P["floor3_frac_min"])
     per_v = {}
+    maxf = int(P["floor2_max_fail"])
     for v in P["floor3_variants"]:
-        fr = [od[f"{v}_g{g:g}"]["frac_ge_data"] for g in P["floor3_g"]]
-        per_v[v] = ("over-deconvolution can produce the data's preference" if any(np.isfinite(x) and x >= fmin for x in fr)
-                    else "over-deconvolution at g = 2.0-2.4 does not produce it")
+        sets_v = [od[f"{v}_g{g:g}"] for g in P["floor3_g"]]
+        fr = [x["frac_ge_data"] for x in sets_v]
+        if any(x["fails"] > maxf for x in sets_v):          # README 2.12: too many failed mocks
+            per_v[v] = "not evaluable (failed mocks)"
+        else:
+            per_v[v] = ("over-deconvolution can produce the data's preference"
+                        if any(np.isfinite(x) and x >= fmin for x in fr)
+                        else "over-deconvolution at g = 2.0-2.4 does not produce it")
     vals = list(per_v.values())
     out["readings"] = {"decomposition_S15N": out["decomposition"]["S15N"]["label"],
                        "pileup_S15N": out["pileup"]["S15N"]["label"],
-                       "over_deconvolution": vals[0] if all(x == vals[0] for x in vals) else "mixed",
+                       "over_deconvolution": ("not evaluable" if any(x.startswith("not evaluable") for x in vals)
+                                              else vals[0] if all(x == vals[0] for x in vals) else "mixed"),
                        "over_deconvolution_by_variant": per_v}
     out.update({"status": "evaluated", "runtime_h": (time.time() - t_start) / 3600, "params": P})
     ctx.save("r1_floor3", out)
