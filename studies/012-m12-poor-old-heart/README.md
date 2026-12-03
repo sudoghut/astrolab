@@ -1030,7 +1030,8 @@ parallaxes; no new data; section 3 unchanged).
 - *Not modelled.* The luminosity function (a star's apparent magnitude carries distance information not used here);
   the misfit of every prior's shape for the selected, flux-limited sample (a density centred on the Galactic Centre
   cannot reproduce a fall-off centred on the Sun; T2-CAL's mocks); a metallicity dependence of the density for
-  −1.5 < [M/H] < −1 (T2's reference fit gives σ about 2.59 kpc there, so the −1 counts are likely high); the posterior is
+  −1.5 < [M/H] < −1 (T2's reference fit gives σ about 2.59 kpc there, so the −1 counts are likely high; corrected
+  2026-12-03 after the run: a narrower prior raises the inside count, so they are likely low, by about 1%, referee F4); the posterior is
   applied to every star in the file with a parallax, including those failing T2's luminosity and ϖ_raw < 1 mas cuts
   (nearby, precise; negligible for the inside counts); the file's z_sun.
 - *Formal run.* `parts = ["fwd"]` (a temporary committed PARAMS edit, reset afterwards, as for R22-CHK); it writes
@@ -1291,6 +1292,46 @@ section 6, C2).
 calibrated spherical f₅ is below 0.413. Both PPCs fail on BP − RP, so every label is conditional. q is
 undetermined because the mocks' flattened σ̂ falls 6.7% short of the data's (check (c)).
 
+### R22-FWD (addendum 4.16, T-072)
+
+Formal run of 2026-12-03 (`parts = ["fwd"]`, a temporary committed PARAMS edit, reset afterwards; 26 s; cache only).
+Every number is in `results/r_fwd.json` (records `provenance_fwd.json`, `run_info_fwd.json`); no other result file
+changed. 100,458 stars below −1 counted (30,589 below −1.5; none lacks a parallax).
+
+Expected counts below −1.5 within cylindrical R < 4 kpc (rounded; Poisson-binomial SD about 50):
+
+| Density | zp 0 | zp 0.02 | zp 0.04 | label |
+|---|---|---|---|---|
+| sph σ 2.7128 | 20,640 | 21,896 | 22,138 | not consistent at any zero point |
+| sph σ 3.6 | 18,510 | 20,325 | 21,070 | consistent only at some zero points |
+| flat | 20,640 | 21,815 | 21,947 | not consistent at any zero point |
+| pow | 19,086 | 20,779 | 21,264 | not consistent at any zero point |
+
+Spread over the densities: 18,510-20,640 (zp 0), 20,325-21,896 (0.02), 21,070-22,138 (0.04). The 3D counts (r < 4
+kpc) are 13,246-17,149; below −2, 3,255-3,989 (cylindrical); below −1, 62,229-73,515 (cylindrical).
+
+**Reading: "undetermined (density)"** (the labels differ; no zero point straddles the window). It rests on the σ =
+3.6 kpc sphere at zp 0 (18,510); without it, the three fitted densities agree on "not consistent at any zero point"
+(the power law at zp 0 misses the window by 186).
+
+*Against the expectations stated before the run:* the four densities disagreeing ("undetermined (density)") held;
+the counts lying above the raw S7 counts at the same zero point held for σ 2.7128 but failed marginally for σ 3.6
+(20,325 against 20,344 at 0.02 and 21,070 against 21,093 at 0.04, cylindrical, the naive counts recomputed at R0 =
+8.122 by the referee; 13,246 against 13,738 in 3D at zp 0).
+
+*Reading (with the referee, R22-FWD referee section; post hoc).* The label mostly reflects one design choice: the
+densities were fitted at zp = 0.02 and reused at 0 and 0.04. Refitting the spherical σ at each zero point (version
+(ii) likelihood) gives σ = 3.509, 2.713, 2.425 kpc and counts 18,685, 21,896, 22,580; a refitted power law gives
+18,130 at zp 0; so with self-consistent priors the expected true count is about 18,000 only if zp ≈ 0 (the file's
+convention), and about 20,300-22,600 at the more plausible 0.02-0.04 mas, closer to R22's "∼20,000" (Fig. 4, Section
+IV) (referee). The spherical σ 2.71 prior is badly miscalibrated for the observed parallaxes (its top decile of the
+probability integral transform holds 9,899 stars against 3,058 expected), which biases its count high; the power law is
+nearly calibrated (referee). Stars with ϖ/σ_ϖ > 5 contribute 12,100-12,900 under every prior, the noisy ones 6,000-9,600
+set by the prior (referee). A ±0.1 dex shift of the metallicity scale moves the −1.5 count by about ±25-30% (T4),
+which dwarfs every term here. So R22-FWD neither supports nor refutes the subset reading of "∼18,000": a naive 1/ϖ count
+and a model-expected true count are different quantities; the subset reading needs zp ≈ 0, which matches the file but
+not R22's stated 0.02 mas. Follow-up: self-consistent priors per zero point with a calibration check (T-090).
+
 ## 6. Referee notes
 
 Independent referee (2026-11-25; a subagent given sections 1–4, the code, the results and the Lean
@@ -1370,7 +1411,26 @@ not most within 5 kpc and q undetermined (σ_q mismatch), all conditional. Both 
 the Gaussian calibration does not establish σ or f₅. The referee's most likely explanation is that a single
 Gaussian is the wrong model family; the power-law fit that T2b prefers gives f₅ 0.885. That is T-076.
 
+### Referee, R22-FWD (independent subagent, 2026-12-03)
+
+| # | Point | Status |
+|---|---|---|
+| F1 | **No code bug changes a number**; the grid converges (k = 300/600/1200: 20,640.4/20,640.1/20,639.6; 0.05-50 kpc: 20,638). | No change. |
+| F2 | **The prior is not self-consistent with the zero point**: refits give σ 3.509/2.713/2.425 kpc and counts 18,685/21,896/22,580 (zp 0/0.02/0.04); a refitted power law 18,130 at zp 0; with refits, sph and pow read "consistent only at some zero points". | Accepted (post hoc, section 5): T-090. |
+| F3 | **The Poisson-binomial SD (about 50) is no error bar**: the systematics are 20-80 times larger. | Noted (it was kept out of the label). |
+| F4 | **A wording error in 4.16 "Not modelled"**: a narrower prior raises the inside count, so the −1 counts are likely low, not high (σ 2.59 gives 51,709 against 51,114 for −1.5 to −1 at zp 0.02, about 1%). | Accepted: dated note in 4.16. |
+| F5 | **Systematics**: the zero point dominates (about 1-3k per 0.02 mas; self-consistent 18.1k-22.6k); the σ 2.71 prior is miscalibrated (PIT top decile 9,899 against 3,058), biasing high, the power law nearly calibrated; R0 ±0.1 kpc moves the count by about ∓300; the metallicity scale (±0.1 dex) by ±25-30%; the omitted luminosity function matters only through the prior's misfit. | Accepted (section 5). |
+| F6 | **Expectations and a forking path**: "undetermined (density)" held; "above the raw S7 counts" failed marginally for σ 3.6; the cylindrical form was chosen as S7R, whose naive count had matched; in 3D the reading is also undetermined (from below). | Accepted (section 5). |
+| F7 | **Comparability**: a naive 1/ϖ count and a model-expected true count differ; the subset reading needs zp ≈ 0 (the file's), against R22's stated 0.02 and Lindegren et al.; nothing here is evidence against R22. | Accepted (section 5). |
+| F8 | **Literature** (unverified): Rix et al. arXiv:2209.02722; Lindegren et al. 2012.01742; Zinn 2012.01916; Huang et al. 2101.09691; Bailer-Jones 1507.02105, Bailer-Jones et al. 2012.05220; Anderson et al. 1706.05055; Andrae et al. 2302.02611; El-Badry, Rix & Heintz 2101.05282; Kurbatov et al. 2410.22250. | Noted. |
+| F9 | **Most important additional test**: refit each density at each zero point (or the zero point jointly with the power law), report a PIT of ϖ_obs for every prior, recount, in 3D too; about 2 minutes, cache only, as a dated post-hoc variant. | Accepted: T-090. |
+
 ## 7. Open questions
+
+- **T-090: self-consistent priors for R22-FWD.** R22-FWD (T-072, 2026-12-03) read "undetermined (density)", but its
+  densities were fitted at zp = 0.02 and reused at 0 and 0.04 (referee F2): refit each density at each zero point (or the
+  zero point jointly with the power law), report a probability integral transform of the observed parallaxes for every
+  prior, and recount (cylindrical and 3D).
 
 - **T-076: the model family behind T2.** T2-CAL (T-069; section 4.15, results in section 5, referee in
   section 6, all 2026-12-01) labelled σ "different from 2.7 kpc", f₅ "not most within 5 kpc" and q
