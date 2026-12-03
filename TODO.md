@@ -6,6 +6,9 @@
 
 ## 进行中（Doing）
 
+- [ ] **T-077** M4：研究 001 在 DR4 上的协方差：让 `astrolab/orbits.py` 按 DR4 `bit_index` 的参数顺序（坎贝尔根数：a0、ω、Ω、i、e、P、T）从 `correlations` 重建协方差并传播到 M2，以评估 R1–R3（核心库改动，单独审查；`covariance_trusted` 的改动按预注册在正式 DR4 运行之后作出时须同时报告此前的运行） · 登记 2026-12-03 · 来源 T-002 · 分支 feat/t077-dr4-campbell-covariance
+  - 备注：DR4 文档写明 `correlations` 为按列存储的上三角，顺序见 `bit_index`（Orbital：ra、dec、parallax、pmra、pmdec、semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron）；DPAC 发布了 DR4 版 nsstools（gitlab.obspm.fr/gaia/nsstools-dr4）。
+  - 计划：(1) `astrolab/orbits.py` 加 DR4 坎贝尔根数的参数顺序（按 DR4 数据模型 `bit_index` 表，Circular/Faceon 的位算术已核对）与从 `correlations` 重建协方差、对 (parallax, semi_major_axis, period) 抽样得到 M2 的函数（核心库改动，双闸）；(2) 研究 001 的 DR4 视图与取数加入坎贝尔根数及其误差（DR3 文本不变）；(3) README 写事后 R1–R3（T-077）的规则：与预注册 R1–R3 相同的 2σ 规则，但因信息隔离之后不能把 `covariance_trusted` 改为 True，结果标为事后、预注册的 R1–R3 仍为不可评估；(4) 运行、独立审稿、收尾、合并。
 
 ## 下一步（Next）
 
@@ -27,8 +30,6 @@
   - 备注：R1-FLOOR2 独立审稿（2026-11-30，研究 010 README 第 6 节第 1、2、4、9 点）：决定性箱中允许 K = 5 时宽、窄真值相同，K = 4 的代价没有计算；箱 [−0.3, −0.1) 的"偏好窄成分"（p = 1/51）可能来自误差尺度设定错误或年龄堆积；暂停与续跑没有记在 r1_floor2.json 中
 - [ ] **T-076** M12：研究 012 T2-CAL 的模型族检验：(1) 用数据最佳的幂律 T2b 模型（或 Aurora 加晕两分量）生成版本 (ii) 的已知答案模拟，光度函数限于 [M/H] < −1.5 或重新定色，看球对称 σ̂ 是否落在 2.713 kpc 附近、D(ϖ) 与 D(BP − RP) 是否降到 0.10 以下；(2) 便宜的配套：σ_ϖ 放大 1.1–1.3 倍、零点平移 ±0.02 mas 后重拟合数据的 σ̂；(3) 修正 `compute_hours`，计入 B 部分闭合组、完备性组与后验预测检查；(4) 用 A 部分随 σ 变化的恢复关系替换 σ_q 的 κ 规则（新的预注册） · 登记 2026-12-01 · 来源 T-069
   - 备注：T2-CAL 独立审稿（2026-12-01，研究 012 README 第 6 节 C1、C2、C4）：两个后验预测检查都不通过（BP − RP 的 D 为 0.265 与 0.251），数据 σ̂ 落在网格之外（> 3.6 kpc）；最可能的原因是单一高斯是错误的模型族（T2b 更支持带核的幂律，ΔBIC 9,539，α = 4.56，f₅ 0.885；Kurbatov 等 2024，arXiv:2410.22250）。
-- [ ] **T-077** M4：研究 001 在 DR4 上的协方差：让 `astrolab/orbits.py` 按 DR4 `bit_index` 的参数顺序（坎贝尔根数：a0、ω、Ω、i、e、P、T）从 `correlations` 重建协方差并传播到 M2，以评估 R1–R3（核心库改动，单独审查；`covariance_trusted` 的改动按预注册在正式 DR4 运行之后作出时须同时报告此前的运行） · 登记 2026-12-03 · 来源 T-002
-  - 备注：DR4 文档写明 `correlations` 为按列存储的上三角，顺序见 `bit_index`（Orbital：ra、dec、parallax、pmra、pmdec、semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron）；DPAC 发布了 DR4 版 nsstools（gitlab.obspm.fr/gaia/nsstools-dr4）。
 - [ ] **T-079** M4：研究 001 的 9 个 DR4 persists 的独立 M1 与参考样本上的视差差异：对 9 个 persists 用 FLAME 下限与标志、赫罗图位置（M_G 与 BP − RP 对等龄线）以及已有的光谱或星震质量（如 APOGEE、GALAH）重算 M2；并在按 G 与 P 匹配、未经选择的 NSS 参考样本上用服务器端聚合测量 DR3 → DR4 视差差异（新的预注册） · 登记 2026-12-03 · 来源 T-078
   - 备注：T-078 独立审稿（2026-12-03，研究 001 README 第 6d 节）：9 个 persists 中 8 个依赖 1.85–6.5 M☉ 的 DR4 FLAME M1，M1 取 1.0 M☉ 时 8 个降到 3 M☉ 以下（取 1.5 时 7 个）；幸存候选的 DR4 − DR3 视差中位差 −0.035 mas 是在被选样本上量出的。
 - [ ] **T-080** M2：研究 003 一个偏移宿主对弥散定标散布的联合检验：统计量纳入宿主选择（D 与单个宿主留一后 D 的最小值），替代模型不按数据调参（偏移宿主随机抽取，δ 抽取或逐模拟重拟合；弥散的 (P) 及厚尾版本），每种注入至少 500 个模拟；次要项：按数据（造父变星一侧 χ²、哈勃流 REML）加权的归一化扫描（新的预注册） · 登记 2026-12-03 · 来源 T-073
