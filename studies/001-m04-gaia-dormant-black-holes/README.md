@@ -575,6 +575,43 @@ the parallax-correction error (sigma_sys = 0.02 mas, independent per source); he
   line-blending caveats of T-084 stand.
 - Output: `summary.json` `post_hoc_dr4.t085` (error model, data re-evaluation, survey).
 
+### Post-hoc error model in the survivors' regime and rerun (T-086; written 2026-12-03 after T-085, before it is run)
+
+Not a criterion; nothing pre-registered changes. It answers the T-085 referee (6l items 1-3, 6, 7, 13). Cache only:
+the T-085 reference sample (2,738 rows) is reused, no new query.
+
+- *Matched reference rows.* Rows whose K S/N (|K| / sigma_K) and a0 S/N (a0 / sigma_a0) are both at least the 16th
+  percentile of the same quantities over the 33 AstroSpectroSB1 survivors (computed in `run.py` from the survivors'
+  DR4 solutions; the cut values are reported).
+- *Error model* (`error_model` as in T-085) on the matched rows, with the catalogue correlations and with them set to
+  zero; also on all rows with them set to zero.
+- *Primary model for readings 2 and 3:* the matched (s, delta), no noise scaling (s_z = 1: the scatter is not
+  rescaled, since s_z < 1 rests on the unexplained catalogue correlations and was measured on rho only), the common
+  delta_k ~ N(delta, its bootstrap spread) as in T-085, plus a per-source parallax zero-point term N(0, sigma_ps) drawn
+  independently for each source and mock, sigma_ps = 0.015 mas (`PARAMS["post_hoc"]["t086_ps_sd_mas"]`; an assumed
+  scale of zero-point variation with position, magnitude and colour, from the literature the T-085 referee cited,
+  unverified). The rule adds sigma_ps² and the bootstrap variance of delta to the parallax variance, shifts it by
+  delta and divides rho by 1 + s; the mocks are generated and analysed with the same model (as in T-085).
+- *Readings fixed now.*
+  1. Error model (matched rows, with the correlations): T-085's reading 1 and tolerances.
+  2. Data: "5296919570584886016 stays dark-consistent under the matched error model", "does not stay ...", or "not
+     evaluable" (catalogue `lum_flame`); the count of dark-consistent survivors is reported.
+  3. Survey: luminous_equal, the primary model, common-mode P(N >= 1) against 0.05 with T-084's strings ("cannot
+     exclude" is near certain given T-083).
+- *Also reported, without thresholds.* luminous_max and dark; the same with sigma_ps = 0; the matched error model
+  without the correlations and the all-row one without them.
+- *Sizes.* About 2,738 x 3 rule evaluations for the error models, 2 variants x 3 models x 33 x 200 = 39,600 for the
+  survey; cache only.
+- *Seen before writing this.* T-085's results and its referee's numbers (on K S/N > 15, 1,186 rows: s = −0.0027,
+  delta = +0.0022 mas, s_z = 0.82; s_z 0.95 with the correlations zeroed on all rows).
+- *Expected (stated now).* Matched reading 1 "adequate" (close to the referee's K S/N > 15 numbers); s_z with the
+  correlations zeroed near 1; 5296919570584886016 probably stays dark-consistent, though the added parallax variance
+  (0.015 mas on a corrected parallax of about 0.41 mas) widens its rho and may push condition (iii) below 97.7%; the
+  survey reads "cannot exclude", with a dark mean count back near T-084's 2.7.
+- *Not modelled.* sigma_ps is assumed, not measured; the matched rows still differ from the survivors in a0 and K
+  themselves; the T-084 and T-085 caveats (G band, line blending, luminosity) stand.
+- Output: `summary.json` `post_hoc_dr4.t086`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

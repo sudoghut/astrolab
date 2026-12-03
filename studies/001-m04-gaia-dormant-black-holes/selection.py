@@ -666,6 +666,8 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     block[j, j] += float(parallax_floor) ** 2
     err = err or {}
     noise_scale, rho_scale = float(err.get("noise_scale", 1.0)), float(err.get("rho_scale", 0.0))
+    ps_sd = float(err.get("per_source_sd", 0.0))        # T-086: per-source zero-point term (generation only)
+    rng_ps = np.random.default_rng(np.random.SeedSequence([seed, 86])) if ps_sd > 0 else None
     analysis = ({k: float(err[k]) for k in ("noise_scale", "rho_scale", "delta_mean", "delta_sd") if k in err}
                 if err else {})                      # T-084 (err None): the plain T-082 rule
     lum_giant = float(lum_giant) * float(lum_factor)
@@ -685,6 +687,8 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
         noise = rng.multivariate_normal(np.zeros(len(need)), block) * noise_scale
         if common_delta is not None:
             delta = -float(common_delta[k])      # observed parallax_c = parallax_true - delta_k
+        if rng_ps is not None:
+            delta -= rng_ps.normal(0.0, ps_sd)
         s_i = abs(np.sin(np.radians(t["inclination"])))
         kk = abs(t["semi_amplitude_primary"])
         if t["parallax"] <= 0 or s_i == 0 or t["period"] <= 0:
@@ -862,4 +866,24 @@ def p_zero_upper(per_source_out):
         p = v["frac_dark_consistent"]
         ps.append(1 - 0.05 ** (1 / max(n_ev, 1)) if p == 0 else p)
     return float(1 - np.prod(1 - np.array(ps))) if ps else float("nan")
+
+
+# ---------------------------------------------------------------- T-086 (post hoc; not a criterion)
+def zero_correlations(rows):
+    """Copies of `rows` with the catalogue correlations set to zero (fitted pairs stay finite, fixed ones NaN)."""
+    out = []
+    for r in rows:
+        c = np.ma.filled(np.ma.asarray(r["corr_vec"], dtype=float), np.nan)
+        z = dict(r)
+        z["corr_vec"] = np.where(np.isfinite(c), 0.0, np.nan)
+        out.append(z)
+    return out
+
+
+def snr(row, value, error):
+    try:
+        v, e = abs(float(row[value])), float(row[error])
+    except (KeyError, TypeError, ValueError):
+        return float("nan")
+    return v / e if e > 0 else float("nan")
 
