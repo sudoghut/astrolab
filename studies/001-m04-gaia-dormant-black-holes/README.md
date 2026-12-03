@@ -463,17 +463,21 @@ Not a criterion; nothing pre-registered changes.
 Not a criterion; nothing pre-registered changes. It answers the T-083 referee (6j items 1, 2, 4, 11): how many of the
 33 AstroSpectroSB1 survivors would the T-082 rule call dark-consistent if every one had a plausible luminous companion?
 (Revised at gate 1 before any run: the first draft used only the equal split, which is the faintest split, not the
-brightest, and whose reading would have passed by construction given T-083.)
+brightest, and whose reading would have passed by construction given T-083; the second drew c uniformly in [1, 2]
+instead of from the coeval age.)
 
 - *Mocks per survivor* (all 33 evaluated in T-082; all have `lum_flame`). Per mock, the truth is one draw from the
   source's posterior: (corrected parallax, K, P, e, i) from its covariance block with the 0.007 mas floor, as in
   `rho_mc`. With the source's base M1 (FLAME, or the DR3 M1 as fallback) this gives a true M2 from the spectroscopic
   mass function. The true giant luminosity is `lum_flame` x 10^N(0, 0.1 dex). Main-sequence members have L = c m^4
-  Lsun, c uniform in [1, 2] per mock (zero-age to roughly terminal-age main sequence). Three companion models, none
-  with a member heavier than the giant:
+  Lsun with c = 1 + (m / M1)^2.5: a companion coeval with the giant has used a fraction (m / M1)^2.5 of its
+  main-sequence life (lifetime proportional to M^−2.5), and its light grows roughly linearly from c = 1 at the zero-age
+  to c = 2 at the terminal-age main sequence, so a member at M1 is at the end of the main sequence (c = 2). Three
+  companion models, none with a member heavier than the giant:
   - *luminous_max*: floor(M2 / M1) stars of M1 plus one star of the remainder (a single star of M2 if M2 <= M1). L is
     convex in m, so at fixed total mass this is the brightest split allowed by stellar evolution;
-  - *luminous_equal*: n = max(2, ceil(M2 / M1)) stars of M2 / n (the faintest split with the fewest members);
+  - *luminous_equal*: n = max(2, ceil(M2 / M1)) stars of M2 / n (the equal split with the fewest members allowed:
+    faintest for that number of members; more members would be fainter still);
   - *dark*: no light (the power across the sample).
   The true a0 = a (B − beta) times the true parallax and K follow from Kepler's law (as in T-083). The observed values
   are the truth plus one noise draw from the covariance block with the floor, plus a parallax systematic delta ~ N(0,
@@ -493,14 +497,16 @@ brightest, and whose reading would have passed by construction given T-083.)
 - *Seen before writing this.* T-082 (one source dark-consistent: 5296919570584886016, M2 3.34 Msun, M1 1.54 Msun) and
   T-083 (its equal triple of 1.11 Msun stars passes in 0.49 of the mocks; a pair with half the rule's light in 0.11,
   with the rule's light in 0.005). 25 of 33 survivors pass (ii) in the data.
-- *Expected (stated now).* For survivors with M2 below M1 the null is one star brighter than the rule's pair, so p_s
-  is about 0. For 5296919570584886016, luminous_max is two stars of 1.54 Msun plus one of 0.26 Msun, carrying
-  0.72-1.44 of the pair's light, so p_s is about 0.005-0.05 (between T-083's x0.5 and x1 points). P(N >= 1) for
-  luminous_max is therefore near the 0.05 threshold: the outcome is genuinely uncertain. luminous_equal: p_s about
-  0.1-0.4 for that source, P(N >= 1) above 0.05.
+- *Expected (stated now).* For survivors with M2 up to 2 M1 luminous_max is one star (M2 <= M1) or a star of M1 plus
+  a remainder, at least as bright as the rule's pair, so p_s is about 0. For 5296919570584886016, luminous_max is two
+  stars of 1.54 Msun (c = 2) plus one of 0.26 Msun, about 1.44 times the pair's light, so p_s is below T-083's 0.005
+  at 1x; P(N >= 1) for luminous_max is expected below 0.05 ("unlikely"), though posterior draws with a smaller M2 or a
+  brighter giant could raise it. luminous_equal: three stars of 1.11 Msun at c about 1.44, about 0.42 of the pair's
+  light, so p_s about 0.1-0.3 for that source and P(N >= 1) above 0.05.
 - *Not modelled.* M1 errors (M1 is held at its base value in the truth); the G-band light (for a cool giant and a hotter
   main-sequence companion the G-band light ratio exceeds the bolometric one, so the bolometric null is too faint and
-  favours "not unlikely"); line blending (a damped K); white-dwarf inner companions and higher multiplicity (fainter);
+  favours "not unlikely"); a red-clump giant may have had a higher initial mass than its current M1 (mass lost on the
+  red-giant branch), which would allow slightly heavier, brighter members (also favours "not unlikely"); line blending (a damped K); white-dwarf inner companions and higher multiplicity (fainter);
   sigma_sys = 0.02 mas is an assumed scale, not a measured one. The rule's binary outcome is used rather than the
   continuous statistic.
 - Output: `summary.json` `post_hoc_dr4.t084`.

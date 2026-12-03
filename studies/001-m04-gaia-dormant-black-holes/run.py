@@ -38,7 +38,7 @@ PARAMS = {
                  "t083_n_mocks": 200,
                  # T-084 (2026-12-03): survey-wide luminous null (mocks per survivor, model and sigma_sys)
                  "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
-                 "t084_tams_factor": [1.0, 2.0],
+                 "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
                  # T-081 (2026-12-03): DR4 parallax bias (gaia_source.tentative_parallax_bias, subtracted) and the
                  # 7 micro-arcsec floor of the DR4 dormant-black-hole paper (arXiv:2612.04279, Sect. 2.1)
                  "plx_floor_mas": 0.007},
@@ -512,7 +512,7 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
                      "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
-                     "t084_tams_factor": [1.0, 2.0]}
+                     "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5}
 
 # DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
 # companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
@@ -816,6 +816,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                             p, bias, ph["plx_floor_mas"], m1s, float(m1_4), float(lum), model,
                                             n_mocks=ph["t084_n_mocks"], sigma_sys=float(sig),
                                             lum_dex=ph["t084_lum_dex"], tams_factor=tuple(ph["t084_tams_factor"]),
+                                            age_exponent=ph["t084_age_exponent"],
                                             seed=84000 + 10 * mi + si + 1000 * (int(p["source_id"]) % 100003))
                                     except (ValueError, KeyError, TypeError, ArithmeticError,
                                             np.linalg.LinAlgError) as e:

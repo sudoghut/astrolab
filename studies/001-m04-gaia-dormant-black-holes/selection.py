@@ -634,11 +634,12 @@ def t083_reading(out, dark_min=0.5, half_min=0.5):
 
 # ---------------------------------------------------------------- T-084 (post hoc; not a criterion)
 def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, model, n_mocks=200, n_draws=4000,
-               seed=84000, sigma_sys=0.0, lum_dex=0.1, tams_factor=(1.0, 2.0)):
+               seed=84000, sigma_sys=0.0, lum_dex=0.1, tams_factor=(1.0, 2.0), age_exponent=2.5):
     """Survey null for one source: per mock a truth drawn from the source's posterior (corrected parallax, K, P, e, i
     from the covariance block with the floor), the true M2 from the spectroscopic mass function with m1_true, the true
     giant luminosity lum_giant * 10^N(0, lum_dex), and a companion that is either dark (model "dark") or
-    n = max(2, ceil(M2 / m1_true)) main-sequence stars of M2 / n with L = c m^4, c ~ U(tams_factor) (model
+    main-sequence stars with L = c m^4, c = lo + (hi - lo) (m / m1_true)^age_exponent (coeval with the giant;
+    (lo, hi) = tams_factor): n = max(2, ceil(M2 / m1_true)) stars of M2 / n (model
     "luminous_equal"), or floor(M2 / m1_true) stars of m1_true plus the remainder (model "luminous_max", the brightest
     split allowed). Observed = truth + one noise draw (block with floor) + a parallax systematic N(0, sigma_sys); each
     mock goes through rho_mc (catalogue lum_giant) and dark_consistency. Returns the fractions."""
@@ -663,7 +664,6 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
         t = dict(zip(need, rng.multivariate_normal(post_mean, block)))
         e = float(np.clip(t["eccentricity"], 0.0, 0.999)) if "eccentricity" in t else 0.0
         lg = float(lum_giant) * 10 ** rng.normal(0.0, lum_dex)
-        c = rng.uniform(*tams_factor)
         delta = rng.normal(0.0, sigma_sys) if sigma_sys > 0 else 0.0
         noise = rng.multivariate_normal(np.zeros(len(need)), block)
         s_i = abs(np.sin(np.radians(t["inclination"])))
@@ -680,13 +680,14 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
             comps = [(m2, 0.0)]
         elif model == "luminous_equal":
             n = max(2, int(np.ceil(m2 / m1_true)))
-            comps = [(m2 / n, c * (m2 / n) ** 4)] * n
+            masses = [m2 / n] * n
         else:                                   # luminous_max: members at M1 plus the remainder (brightest split)
             k_full = int(np.floor(m2 / m1_true))
             rem = m2 - k_full * m1_true
             masses = [m1_true] * k_full + ([rem] if rem > 1e-9 else [])
-            comps = [(m, c * m ** 4) for m in masses]
         if model != "dark":
+            lo, hi = tams_factor
+            comps = [(m, (lo + (hi - lo) * min(m / m1_true, 1.0) ** age_exponent) * m ** 4) for m in masses]
             n_members.append(len(comps))
         tr = injected_truth(m1_true, comps, lg, t["parallax"], t["period"], e, abs(t["inclination"]))
         truth = dict(t)
