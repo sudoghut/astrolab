@@ -1370,7 +1370,7 @@ not R22's stated 0.02 mas. Follow-up: self-consistent priors per zero point with
 ### R22-FWD-SC (addendum 4.17, T-090)
 
 Formal run of 2026-12-03 (`parts = ["fwdsc"]`, a temporary committed PARAMS edit, reset afterwards; cache only). Every
-number is in `results/r_fwd_sc.json`; no other result file changed.
+number is in `results/r_fwd_sc.json`; no earlier result file changed.
 
 Refits (version (ii), R0 = 8.2 kpc): spherical σ 3.509 / 2.713 / 2.425 kpc at zp 0 / 0.02 / 0.04 mas; flattened (σ, q)
 (4.587, 0.451) / (3.735, 0.397) / (3.419, 0.327); power law (r_c, α, q) (3.0, 3.959, 0.211) / (1.391, 4.559, 0.228) /
@@ -1400,11 +1400,9 @@ q fixed at 0.4, 0.6 or 1.0 it is 18,953-19,213, outside the window (referee); so
 needs an extremely flattened power law at zp ≈ 0, and q ≈ 0.2 for the metal-poor heart likely absorbs latitude-dependent
 selection or extinction that the model omits. The likelihood prefers zp ≈ +0.005 mas over 0.02-0.04 (also for the other
 densities), which is not credible as a measurement against Lindegren et al.'s 0.02-0.04 mas and reads as misspecification
-(referee). The PIT ordering tracks that preference but its differences (0.003-0.007) are below a KS critical value of about
-0.008 at n ≈ 30,000, so no fit is calibrated in a test sense (referee). In 3D the window is reached at zp 0.04 (17,249-17,797)
+(referee). The PIT ordering tracks that preference but its differences (0.003-0.007) are below a KS critical value of about 0.008 at n ≈ 30,000, so the PIT cannot tell the zero points apart, and every D (>= 0.020) is above that value, so no fit is calibrated in a test sense (referee). In 3D the window is reached at zp 0.04 (17,249-17,797)
 and missed at zp 0, so the zero point that supports "∼18,000" flips with the radius definition. Conclusion: the subset reading
-of R22's "∼18,000" is neither supported nor refuted; every remaining lever (zero point, q, 3D or cylindrical, error scale)
-moves the count by 1-4k and the metallicity scale by 25-30%, none pinned down without modelling the luminosity function and
+of R22's "∼18,000" is neither supported nor refuted; the remaining levers move the count by about 0.25-5k (error scale about 0.25k, zero point and q 1-4k, 3D against cylindrical 4-5k) and the metallicity scale by 25-30%, none pinned down without modelling the luminosity function and
 selection, which this study does not do. Nothing here is evidence against R22. The post-hoc count checks stop here.
 
 ## 6. Referee notes
@@ -1512,7 +1510,7 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 | G6 | **Forking path in the geometry**: in 3D the window is reached at zp 0.04 by all three densities and missed at zp 0. | Accepted (section 5). |
 | G7 | **Expectations**: both readings as expected; not anticipated the flattened Gaussian uncalibrated and the qualifier on both. | Accepted (section 5). |
 | G8 | **Literature** (unverified): Rix et al. arXiv:2209.02722; Lindegren et al. 2012.01742; Zinn 2012.01916; Huang et al. 2101.09691; El-Badry, Rix & Heintz 2101.05282; Maíz Apellániz 2110.01475; Andrae et al. 2302.02611; Gneiting, Balabdaoui & Raftery 2007, JRSS-B 69, 243. | Noted. |
-| G9 | **Stop here**: a joint fit of the power law with zp and an error scale under a Lindegren-like prior would likely give about 18,000-22,000, not discriminating; every lever moves the count by 1-4k against the metallicity scale's 25-30%. | Accepted: no follow-up registered; the count checks stop. |
+| G9 | **Stop here**: a joint fit of the power law with zp and an error scale under a Lindegren-like prior would likely give about 18,000-22,000, not discriminating; the levers move the count by about 0.25-5k against the metallicity scale's 25-30%. | Accepted: no follow-up registered; the count checks stop. |
 
 ## 7. Open questions
 
@@ -1520,7 +1518,7 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
   densities were fitted at zp = 0.02 and reused at 0 and 0.04 (referee F2): refit each density at each zero point (or the
   zero point jointly with the power law), report a probability integral transform of the observed parallaxes for every
   prior, and recount (cylindrical and 3D). *Done 2026-12-03 (section 5 R22-FWD-SC): the window is reached only at zp 0
-  (cylindrical) with an extremely flattened power law, or at zp 0.04 in 3D; the subset reading is neither supported nor
+  (cylindrical; with the only calibrated prior, an extremely flattened power law), or at zp 0.04 in 3D; the subset reading is neither supported nor
   refuted; the post-hoc count checks stop here.*
 
 - **T-076: the model family behind T2.** T2-CAL (T-069; section 4.15, results in section 5, referee in
