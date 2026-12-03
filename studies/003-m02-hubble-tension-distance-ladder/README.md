@@ -2921,7 +2921,8 @@ of SN groups: 2.498 (0.0767, 0.0130, 0.0336). D with Σ = C_ss (Cepheid distance
   0.9/1.1 gives 1.15/2.78 (referee's computation; not in the results file). The Hubble-flow τ̂_h ≈ 0 is largely built
   in by BS21's tuning to the Hubble-diagram scatter, and host-level Cepheid errors missing from C_cc would enter τ̂_s.
   The sensitivity of D to a joint rescaling, and a one-offset-host null at N5584's recorded offset, are registered as
-  T-073. The Σ = C_ss variant (D 8.28) shows the same point from the other side.
+  T-073. The Σ = C_ss variant (D 8.28) shows the same point from the other side. *(2026-12-03: done as R2-RE-SN-SC,
+  below; the rescaling table is now in its record.)*
 - No test on these data does much better (referee: a one-sided √D·sign test at 1.645 has power 0.36, 0.335 when
   calibrated); the data's D sits at the 58th/70th percentile of D under (P)/(H), so it discriminates neither way.
 
@@ -2938,7 +2939,8 @@ mocks.
 **(a) Rescaling grid.** D ranges from 0.000 to 7.87 over the 45 points; 5 points give D ≥ 4: (a, b, c) = (0.5, 0.8,
 0.9) 4.08, (0.5, 0.8, 1) 6.05, (0.5, 0.8, 1.1) 7.87, (0.5, 1, 1.1) 5.26, (1, 0.8, 1.1) 4.76. Along the axes: a = 0.5,
 1, 1.5, 2, 3 → 3.95, 2.07, 1.01, 0.41, 0.005; b = 0.8, 1, 1.2 → 3.54, 2.07, 1.09; c = 0.9, 1, 1.1 → 1.14, 2.07, 2.81
-(the referee's R2-RE-SN numbers, now recorded). **Reading (a): "R2-RE-SN's D depends on C's relative normalisation
+(recorded values; they replace the referee's approximate R2-RE-SN numbers, which agree on the a axis and within
+0.04 on b and c). **Reading (a): "R2-RE-SN's D depends on C's relative normalisation
 within the scanned range".**
 
 **(b) Leave one host out.** D without N5584 = 0.0003 (τ̂_s 0.0152, τ̂_h 0.0132); without any other host 1.26–2.71.
@@ -2951,24 +2953,30 @@ within the scanned range".**
 | O14 (N5584 δ̂ + 0.0142) | 0.029 / 2.21 / 8.17 | 0.000 / 0.067 / 1.79 | 0.275 | 0.485 / 0.28 | yes |
 | O31 (N5584 δ̂ + 0.0314) | 0.018 / 1.98 / 7.80 | 0.000 / 0.142 / 2.24 | 0.14 | 0.51 / 0.15 | yes |
 
+Also recorded: the zero mass of D is 0.045 (P), 0.015 (O14), 0.005 (O31); the 5/50/95% quantiles of
+D − D_(−N5584) are −0.71/−0.04/1.21 (P), −0.33/1.81/7.22 (O14), −0.74/1.57/6.85 (O31). The full 45-point grid with
+the minimisers is in `grid.points`, leave-one-out per host in `loo.hosts`.
+
 **Reading: "D and its N5584-out value do not separate one offset host from a diffuse calibrator scatter"**
 (reading 2). Under (P) the data's D_(−N5584) percentile is exactly 0.050 (10 of 200 mocks at 0, the next at 0.0031),
 inside only because the band is closed, as the expected-outcome text warned.
 
-- **Read (post hoc, 2026-12-03, after the referee; not a reading).** The registered rule compares marginals and
+- **Post-hoc interpretation (2026-12-03, after the referee; not part of the registered reading).** The registered rule compares marginals and
   removes the one host the data single out. Correcting for that choice (the smallest D over single-host removals) the
   data's percentile under (P) is about 0.20 (referee, 83 mocks), so "inside (P)" is robust and the edge is an
   artefact. The joint pattern does separate the injections: D ≥ 1.5 together with D_(−N5584) ≤ 10⁻³ occurs in 0 of
   200 (P) mocks, 34 of 200 (O14) and 23 of 200 (O31) (from the record); with any single host removed, the referee
-  finds 0 of 83 (P) against 29% (O14). That favours one offset host by a likelihood ratio of very roughly 10–25, with
-  the caveat that (O) is tuned to these data (δ̂ fitted on N5584 and placed on it). A test with the host choice built
+  finds 0 of 83 (P) against 29% (O14). That favours one offset host: from the record alone, 0 of 200 under (P) bounds the ratio
+  of frequencies at roughly ≥ 8–11 (rule of three; the referee's rougher estimate is 10–25), with the caveat that (O) is tuned to these data (δ̂ fitted on N5584 and placed on it). A test with the host choice built
   in and untuned alternatives is registered as T-080.
-- **(a) is not a plausible-normalisation statement (referee, post hoc).** The points that remove D (a = 2, 3) are
-  disfavoured by the data's own REML (worse than a = 1 by 4.4 and 8.1 in −2ℓ_R, from the record), and a uniform a far
-  from 1 is excluded by the Cepheid-side χ²/dof = 1.049 (referee); the best grid point is the corner (0.5, 0.8, 0.9),
-  8.9 better than (1, 1, 1) and with D = 4.08. b ≠ c is itself an alternative explanation (different SN error scales
-  for calibrators and Hubble flow), not a nuisance. So "depends on C's normalisation" is literally true, but the
-  normalisations that remove D are not favoured.
+- **(a): the likelihood does not settle which normalisation holds (post hoc, referee and gate-1 review).** Along
+  the a axis the D-removing points are worse than a = 1 (−2ℓ_R +4.4 at a = 2, +8.1 at a = 3, from the record), and a
+  uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049 (referee). Off the axis this does not hold:
+  (2, 0.8, 0.9) has D = 0.47 and −2ℓ_R 1.83 better than (1, 1, 1), and (1.5, 1, 0.9) has D = 0.45 and 1.53 better.
+  Every point with D < 0.5 is at least 7.1 worse than the best grid point, the corner (0.5, 0.8, 0.9) with D = 4.08,
+  but that point lies at the edge of the scanned range. So D depends on C's normalisation, and the data's own
+  likelihood over this grid does not single out a normalisation that keeps or removes D. b ≠ c is itself an
+  alternative explanation (different SN error scales for calibrators and the Hubble flow), not a nuisance.
 - The coupling C_sh does not matter (D changes by < 0.25 with unscaled or zero C_sh; referee).
 
 ## 6. Referee notes
@@ -3163,7 +3171,7 @@ changes):
 |---|---|---|---|
 | 1 | The label is robust: P's power is 44/200 (95% CI 0.165–0.284), far below 0.50; B: 16/200 = 0.08 B1 under (H), no override, τ_W interval [0, 0.0904] → B3 | yes (`known_answer.injections`, `qualifier_B`) | Noted |
 | 2 | D is driven by N5584: leave-one-host-out D = 0.000 without N5584 (τ̂_s 0.015 ≈ τ̂_h 0.013), 1.26–2.71 without any other host; D = 2.07 (p about 0.06–0.12) is driven by N5584; with power 0.22 and leave-one-out not calibrated under (P), this locates D's contribution but does not show that a diffuse calibrator per-SN scatter is absent; one offset host versus diffuse scatter stays undetermined, as in R2-RE-D/G/GT, in agreement with R2-RE-N5584's one-outlying-host consistency; (P) is a diffuse alternative; the data's D is concentrated in one host | the referee's computation (not in the results file) | **Accepted, the main reading** (section 5, post hoc) |
-| 3 | D is more sensitive to the covariance scales than to sampling noise: propagated Cepheid term ×0.5/×1.5/×2/×3 → D 3.95/1.01/0.41/0.005; C_ss ×0.8/×1.2 → 3.50/1.07; C_hh ×0.9/×1.1 → 1.15/2.78; τ̂_h ≈ 0 is largely built in by BS21's tuning; host-level Cepheid errors missing from C_cc would enter τ̂_s, so D tests C's relative normalisation at the 10–20% level as much as SN physics | the referee's rescaling table (not in the results file); the Σ = C_ss variant (D 8.28) is in the record | **Accepted**; a pre-specified rescaling sensitivity and a one-offset-host null registered as T-073 |
+| 3 | D is more sensitive to the covariance scales than to sampling noise: propagated Cepheid term ×0.5/×1.5/×2/×3 → D 3.95/1.01/0.41/0.005; C_ss ×0.8/×1.2 → 3.50/1.07; C_hh ×0.9/×1.1 → 1.15/2.78; τ̂_h ≈ 0 is largely built in by BS21's tuning; host-level Cepheid errors missing from C_cc would enter τ̂_s, so D tests C's relative normalisation at the 10–20% level as much as SN physics | the referee's rescaling table (not in the results file; recorded since 2026-12-03 in `r2_re_sn_sc.json` `grid.axes`); the Σ = C_ss variant (D 8.28) is in the record | **Accepted**; a pre-specified rescaling sensitivity and a one-offset-host null registered as T-073 |
 | 4 | The coupling C_sh does not matter (D 2.13 without it) | yes (`reported.D_without_coupling`) | Noted |
 | 5 | No test on these data does much better: one-sided √D·sign at 1.645 has power 0.36 (0.335 calibrated); the data sit at the 58th/70th percentile under (P)/(H) | the referee's computation | **Accepted**; section 5 |
 | 6 | The per-SN design matters little (host-grouped D 2.50); B has about 32% power for B1 under (P) (64/200) | yes (`reported.D_host_groups`, `B_counts`) | Noted |
@@ -3182,7 +3190,7 @@ changes):
 | 1 | The marginal rule discards the joint information and ignores that N5584 was chosen by the data: with the choice corrected the data's (P) percentile is about 0.20; the joint pattern (D ≥ 1.5 with D_(−N5584) ≤ 10⁻³) is 0/200 under (P) against 34/200 (O14) and 23/200 (O31); with any single host removed 0/83 (P) against 29% (O14) | the joint counts from the record (yes); the look-elsewhere values are the referee's (83 and 41 mocks) | **Accepted**: section 5, post hoc; a host-choice-aware joint test with untuned alternatives registered as T-080 |
 | 2 | (O) is tuned to the data (δ̂ fitted on N5584 and placed on it; (P)'s 0.0767 fitted with N5584 in), so "inside (O)" is close to guaranteed | yes (by construction) | **Accepted limitation**; part of T-080 (offset host drawn at random, δ drawn or refitted) |
 | 3 | The marginals have little power: D alone does not discriminate; D_(−N5584) only through its zero mass (0.05 against 0.275/0.14); one mock decides the (P) edge | yes (`table`) | **Accepted**; section 5 |
-| 4 | The grid is not weighted by plausibility: the D-removing points a = 2, 3 are worse than a = 1 by 4.4/8.1 in −2ℓ_R; the best point is the corner (0.5, 0.8, 0.9), 8.9 better, with D = 4.08; a uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049; b ≠ c is an alternative hypothesis | the REML values from the record (yes); the χ² is the referee's | **Accepted**: section 5, post hoc; a data-weighted normalisation scan is part of T-080's secondary item |
+| 4 | The grid is not weighted by plausibility: the D-removing points a = 2, 3 are worse than a = 1 by 4.4/8.1 in −2ℓ_R; the best point is the corner (0.5, 0.8, 0.9), 8.9 better, with D = 4.08; a uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049; b ≠ c is an alternative hypothesis | the REML values from the record (yes, along the a axis); off the axis, gate-1 review found small-D points as good as or better than (1, 1, 1) (e.g. (2, 0.8, 0.9): D 0.47, −1.83) | **Accepted in part**: section 5, post hoc, reworded: the likelihood over the grid does not settle the normalisation; a data-weighted normalisation scan is part of T-080's secondary item |
 | 5 | The coupling scaled by √(bc) does not matter (D changes by < 0.25 with unscaled or zero C_sh) | the referee's computation | Noted |
 | 6 | N5584's host-mean residual is 0.313 ± 0.100 mag (z = 3.1); one such host among 37 has a chance of about 3–7% | the referee's computation | Noted |
 | 7 | Literature: Riess et al. 2023 (arXiv:2307.15806, JWST): N5584's Cepheid distance and SN are about 2–2.5σ (about 0.25 mag) from the mean, SN 2007af normal and low-reddening, JWST and HST Cepheids agree [verified by the referee]; Javanmardi et al. 2021 (arXiv:2102.12489): an independent HST re-reduction of N5584's Cepheids agrees with SH0ES [snippet only]; a 2025 R_V study of N5584 [unverified] | as marked | Noted |
@@ -3247,7 +3255,10 @@ changes):
   like-for-like comparison R2-RE-SN (T-066, 2026-11-29): **not determinable by this method (power)** (D = 2.07,
   power 0.22); post hoc (referee), D is driven by N5584 (D = 0 without it) and is sensitive at the 10–20% level to
   C's relative normalisation; a pre-specified rescaling sensitivity and a one-offset-host null at N5584's recorded
-  offset are registered as T-073.
+  offset are registered as T-073. R2-RE-SN-SC (T-073, 2026-12-03): D depends on C's normalisation and the grid's
+  likelihood does not settle which holds; D = 0.0003 without N5584; the registered marginal comparison does not
+  separate one offset host from diffuse scatter (post hoc, with injections tuned to the data, the joint pattern
+  favours one offset host); a host-choice-aware test with untuned alternatives is registered as T-080.
 
 - *2026-12-03 (R2-RE-SN-SC referee):* a joint test of one offset host against diffuse calibrator scatter with the
   host choice built in (T = D together with the smallest D over single-host removals) and untuned alternatives
