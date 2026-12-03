@@ -713,8 +713,8 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     return out
 
 
-T084_EXPECTED = "one dark-consistent source among the survivors is not unlikely under the brightest evolution-limited luminous null"
-T084_UNLIKELY = "the dark-consistent source is unlikely under the brightest evolution-limited luminous null (P < 0.05)"
+T084_EXPECTED = "the rule cannot exclude a coeval equal-split luminous companion across the survivors"
+T084_UNLIKELY = "even a coeval equal-split luminous companion is unlikely to produce the dark-consistent source (P < 0.05)"
 
 
 def t084_summary(per_source, n_observed):
@@ -729,7 +729,7 @@ def t084_summary(per_source, n_observed):
 
 
 def t084_reading(summ, p_min=0.05):
-    """README T-084 reading on luminous_max with sigma_sys = 0.02 mas."""
+    """README T-084 reading on luminous_equal with sigma_sys = 0.02 mas."""
     if not summ.get("n_sources"):
         return "not evaluable"
     return T084_EXPECTED if summ["p_at_least_one"] >= p_min else T084_UNLIKELY

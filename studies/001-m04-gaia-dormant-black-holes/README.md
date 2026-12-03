@@ -488,12 +488,16 @@ instead of from the coeval age.)
 - *Readouts.* Per model and sigma_sys: per-source fraction p_s of the evaluable mocks called dark-consistent (the
   not-evaluable count is reported), the expected count lambda = sum p_s, and P(N >= 1) = 1 − prod (1 − p_s), against
   the 1 source observed.
-- *Reading fixed now* (luminous_max, sigma_sys = 0.02 mas): if P(N >= 1) >= 0.05, "one dark-consistent source among
-  the survivors is not unlikely under the brightest evolution-limited luminous null"; otherwise "the dark-consistent
-  source is unlikely under the brightest evolution-limited luminous null (P < 0.05)"; "not evaluable" if no source is
-  evaluable. Only the "unlikely" outcome would be informative against luminous companions; the dark model can produce
-  the observed count as well. luminous_equal (whose P(N >= 1) is near certain to exceed 0.05 given T-083's 0.49 for
-  the equal triple) and sigma_sys = 0 are reported without a threshold.
+- *The two luminous models bracket the plausible luminous companions* (luminous_max the bright end, luminous_equal
+  the faint end among the fewest members; more members or white dwarfs are fainter still). Every luminous_max
+  configuration is at least as bright as the rule's own pair, so its P(N >= 1) is expected below 0.05 from the rule's
+  construction (condition (iii)) and says nothing against luminous companions in general; it is reported without a
+  threshold.
+- *Reading fixed now* (luminous_equal, sigma_sys = 0.02 mas; revised at gate 1 round 3, before any run): if
+  P(N >= 1) >= 0.05, "the rule cannot exclude a coeval equal-split luminous companion across the survivors"; otherwise
+  "even a coeval equal-split luminous companion is unlikely to produce the dark-consistent source (P < 0.05)"; "not
+  evaluable" if no source is evaluable. The dark model can produce the observed count as well, so neither outcome
+  is evidence for a dark companion. luminous_max and sigma_sys = 0 are reported without a threshold.
 - *Seen before writing this.* T-082 (one source dark-consistent: 5296919570584886016, M2 3.34 Msun, M1 1.54 Msun) and
   T-083 (its equal triple of 1.11 Msun stars passes in 0.49 of the mocks; a pair with half the rule's light in 0.11,
   with the rule's light in 0.005). 25 of 33 survivors pass (ii) in the data.
@@ -507,7 +511,9 @@ instead of from the coeval age.)
   main-sequence companion the G-band light ratio exceeds the bolometric one, so the bolometric null is too faint and
   favours "not unlikely"); a red-clump giant may have had a higher initial mass than its current M1 (mass lost on the
   red-giant branch), which would allow slightly heavier, brighter members (also favours "not unlikely"); line blending (a damped K); white-dwarf inner companions and higher multiplicity (fainter);
-  sigma_sys = 0.02 mas is an assumed scale, not a measured one. The rule's binary outcome is used rather than the
+  a giant is older than tau(M1) by its post-main-sequence time and L_TAMS / L_ZAMS is about 2-2.5 for 1-1.5 Msun, so
+  members near M1 are slightly brighter than modelled (favours "unlikely" for luminous_max); sigma_sys = 0.02 mas is an
+  assumed scale, not a measured one. The rule's binary outcome is used rather than the
   continuous statistic.
 - Output: `summary.json` `post_hoc_dr4.t084`.
 

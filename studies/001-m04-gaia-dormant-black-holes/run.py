@@ -38,6 +38,7 @@ PARAMS = {
                  "t083_n_mocks": 200,
                  # T-084 (2026-12-03): survey-wide luminous null (mocks per survivor, model and sigma_sys)
                  "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
+                 # light factor c at the zero-age and terminal-age main sequence; c = lo + (hi - lo) (m/M1)^exponent
                  "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
                  # T-081 (2026-12-03): DR4 parallax bias (gaia_source.tentative_parallax_bias, subtracted) and the
                  # 7 micro-arcsec floor of the DR4 dormant-black-hole paper (arXiv:2612.04279, Sect. 2.1)
@@ -878,7 +879,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             keys = list(t84[0]["_t084"].keys())
             n_obs = sum(r["t082"]["dark_consistent"] for r in ok)
             post["t084"] = {k: sel.t084_summary({r["source_id"]: r["_t084"][k] for r in t84}, n_obs) for k in keys}
-            prim = "luminous_max_sys0.02"
+            prim = "luminous_equal_sys0.02"
             post["t084"]["reading"] = sel.t084_reading(post["t084"][prim]) if prim in post["t084"] else "not evaluable"
             for r in t84:
                 del r["_t084"]
