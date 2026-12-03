@@ -26,9 +26,11 @@ def log_density(model, theta, r2, z2):
 
 
 def inside_probabilities(l_deg, b_deg, plx_raw, plx_err, model, theta, zp, R0, rgc=4.0, k=300, dmin=0.2,
-                         dmax=30.0, chunk=4096):
-    """Per-star posterior probabilities P(r < rgc) (3D) and P(R < rgc) (cylindrical); NaN where the parallax or
-    its error is missing or the error is not positive."""
+                         dmax=30.0, chunk=4096, R0_density=None):
+    """Per-star posterior probabilities P(r < rgc) (3D) and P(R < rgc) (cylindrical) about a Centre at R0; the
+    density is evaluated about R0_density (the R0 it was fitted with; default R0). NaN where the parallax or its
+    error is missing or the error is not positive."""
+    R0d = R0 if R0_density is None else R0_density
     d, plx, w = dist_grid(dmin, dmax, k)
     l = np.radians(np.asarray(l_deg, float))
     b = np.radians(np.asarray(b_deg, float))
@@ -46,7 +48,8 @@ def inside_probabilities(l_deg, b_deg, plx_raw, plx_err, model, theta, zp, R0, r
         dd = d[None, :]
         r2 = dd * dd - 2.0 * dd * R0 * cb * cl + R0 * R0
         z2 = (dd * sb) ** 2
-        logp = (base[None, :] + log_density(model, theta, r2, z2)
+        r2d = dd * dd - 2.0 * dd * R0d * cb * cl + R0d * R0d
+        logp = (base[None, :] + log_density(model, theta, r2d, z2)
                 - 0.5 * ((pc[ii][:, None] - plx[None, :]) / s[ii][:, None]) ** 2)
         logp -= logp.max(axis=1, keepdims=True)
         wt = np.exp(logp)
@@ -75,3 +78,10 @@ def window_label(values, lo=17100.0, hi=18900.0):
     if any(inside):
         return "consistent only at some zero points"
     return "not consistent at any zero point"
+
+
+def density_gate(labels):
+    """README 4.16: the reading stands only if every density gives the same window label."""
+    vals = list(labels.values())
+    return vals[0] if vals and all(v == vals[0] for v in vals) else "undetermined (density)"
+
