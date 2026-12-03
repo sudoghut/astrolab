@@ -531,7 +531,7 @@ forecast "about 3 sigma" (the forecast used about sigma_paper alone; the archive
 *Reading (with the referee, 6g; post hoc).* The bias correction removes the T-077 offsets: our corrected parallaxes
 equal the DR4 paper's to ≤ 0.002 mas for BH1 and BH2 (0.009 for BH3, whose improved orbit changes its parallax), and
 the T-077 "BH2 post-hoc fail" disappears. The post-hoc pass of BH1 is weak: its sigma (about 0.8) cannot separate
-9.62 from the DR4 paper's 8.69. The "4 of 9 persists" is a fragile central-value count set by M1, not by the parallax:
+the original paper's 9.62 from the DR4 paper's 8.69. The "4 of 9 persists" is a fragile central-value count set by M1, not by the parallax:
 all four lie just above 3 Msun (3.33, 3.22, 3.20, 3.13), three of them have M2 < M1 (DR4 FLAME M1 4.59, 4.54, 6.50
 Msun), so an ordinary companion is not excluded, and the fourth (5296919570584886016) has an M1 that changed from 3.30
 to 1.54 Msun between DR3 and DR4. An independent M1 for the persists is T-079.
@@ -672,7 +672,7 @@ sample (T-079).
    central values (as planned). **Noted** (5e).
 2. *The "4 of 9 persists" is driven by M1, not the parallax* (27 with the DR3 M1; the four are just above 3 Msun; 3 of
    4 have M2 < M1; the fourth's M1 changed 3.30 → 1.54). **Accepted** (5e); T-079.
-3. *For AstroSpectroSB1 solutions (BH3, 30 of 50 survivors, 6 of 9 persists) scaling f_M as parallax^-3 at fixed a0
+3. *For AstroSpectroSB1 solutions (BH3, 33 of 50 survivors (the referee said 30; recounted), 6 of 9 persists) scaling f_M as parallax^-3 at fixed a0
    may be inconsistent with the joint fit* (whether a0 and K are tied is unverified). **Accepted as a limitation**; a
    parallax-free check from K, P, e and i is added to T-079.
 4. *A single-star bias on an orbit solution's parallax*: justified by the DR4 paper (Fabricius et al. 2026) for
