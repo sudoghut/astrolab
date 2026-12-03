@@ -887,3 +887,85 @@ def snr(row, value, error):
         return float("nan")
     return v / e if e > 0 else float("nan")
 
+
+# ---------------------------------------------------------------- T-087 (post hoc; not a criterion)
+def rho_stats(rows, parallax_floor, n_draws=1000, seed=85000):
+    """Per reference row (with `tentative_parallax_bias`): median rho, sigma_rho (half the 16-84% width), corrected
+    parallax and K S/N, as in error_model (same seeds). Rows that fail are skipped."""
+    out = []
+    for k, row in enumerate(rows):
+        try:
+            b = float(row["tentative_parallax_bias"])
+            mc = rho_mc(row, b, parallax_floor, {"x": 1.5}, n=n_draws, seed=seed + k)
+        except (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError):
+            continue
+        q = mc["rho_q"]
+        sig = 0.5 * (q[3] - q[1])
+        plx_c = float(row["parallax"]) - b
+        if np.isfinite(q[2]) and sig > 0 and plx_c > 0:
+            out.append((q[2], sig, plx_c, snr(row, "semi_amplitude_primary", "semi_amplitude_primary_error")))
+    return np.array(out) if out else np.zeros((0, 4))
+
+
+def window_offset(stats, plx_target, k_cut, fracs=(0.3, 0.5), min_n=30):
+    """Weighted mean of rho - 1 over reference rows with corrected parallax within +-frac of plx_target and K S/N
+    >= k_cut (the first frac with at least min_n rows)."""
+    for frac in fracs:
+        if not len(stats):
+            break
+        m = (np.abs(stats[:, 2] / plx_target - 1) <= frac) & (stats[:, 3] >= k_cut)
+        if m.sum() >= min_n:
+            w = 1.0 / stats[m, 1] ** 2
+            o = float(np.sum(w * (stats[m, 0] - 1)) / np.sum(w))
+            return {"offset": o, "se": float(np.sqrt(1.0 / np.sum(w))), "n": int(m.sum()), "frac": frac}
+    return {"status": "not evaluable"}
+
+
+def selection_mock(rows, parallax_floor, f_max, k_cut, a0_cut=None, seed=87000):
+    """Reference rows as rho = 1 truths (a0 = a1_spec x corrected parallax), one noise draw each from the RHO_NEED
+    block with the floor, re-selected on the noisy f / sin^3 i < f_max, K S/N >= k_cut and (if given) a0 S/N >= a0_cut.
+    Returns the selected mock rows."""
+    rng = np.random.default_rng(seed)
+    sel_rows = []
+    for row in rows:
+        try:
+            names, cov = orbits.dr4_covariance(row)
+            need = [p for p in RHO_NEED if p in names]
+            idx = [names.index(p) for p in need]
+            block = cov[np.ix_(idx, idx)].copy()
+            j = need.index("parallax")
+            block[j, j] += float(parallax_floor) ** 2
+            b = float(row["tentative_parallax_bias"])
+            e = float(np.clip(row["eccentricity"], 0, 0.999)) if "eccentricity" in need else 0.0
+            si = abs(np.sin(np.radians(float(row["inclination"]))))
+            k = abs(float(row["semi_amplitude_primary"]))
+            a1 = k * float(row["period"]) * DAY_S * np.sqrt(1 - e ** 2) / (2 * np.pi) / AU_KM / si
+            truth = {p: float(row[p]) for p in need}
+            truth["semi_major_axis"] = a1 * (float(row["parallax"]) - b)
+            obs = rng.multivariate_normal(np.array([truth[p] for p in need]), block)
+        except (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError):
+            continue
+        mock = dict(row)
+        mock.update(dict(zip(need, obs)))
+        en = float(np.clip(mock.get("eccentricity", 0.0), 0, 0.999)) if "eccentricity" in need else 0.0
+        sn = abs(np.sin(np.radians(float(mock["inclination"]))))
+        if sn == 0:
+            continue
+        f = FSPEC * (1 - en ** 2) ** 1.5 * abs(float(mock["semi_amplitude_primary"])) ** 3 * float(mock["period"]) / sn ** 3
+        if not (f < f_max and snr(mock, "semi_amplitude_primary", "semi_amplitude_primary_error") >= k_cut):
+            continue
+        if a0_cut is not None and not snr(mock, "semi_major_axis", "semi_major_axis_error") >= a0_cut:
+            continue
+        sel_rows.append(mock)
+    return sel_rows
+
+
+T087_REPRODUCED = "T-086's matched delta is reproduced by the reference selection"
+T087_NOT_REPRODUCED = "T-086's matched delta is not reproduced by the reference selection"
+
+
+def t087_selection_reading(em, delta_min=0.009):
+    if em.get("status") == "not evaluable":
+        return "not evaluable"
+    return (T087_REPRODUCED if em["delta_mas"] >= delta_min and em["delta_ci95"][0] > 0 else T087_NOT_REPRODUCED)
+

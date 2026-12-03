@@ -616,6 +616,39 @@ the T-085 reference sample (2,738 rows) is reused, no new query.
   themselves; the T-084 and T-085 caveats (G band, line blending, luminosity) stand.
 - Output: `summary.json` `post_hoc_dr4.t086`.
 
+### Post-hoc rule offset in the survivors' parallax windows and a selection mock (T-087; written 2026-12-03 after T-086, before it is run)
+
+Not a criterion; nothing pre-registered changes. It answers the T-086 referee (6m items 1, 3, 9). Cache only (the
+T-085 reference sample, 2,738 rows).
+
+- *Window offset.* For each of the 33 survivors, the reference rows whose corrected parallax is within ±30% of the
+  survivor's and whose K S/N is at least 18.6 (T-086's matched K cut; no a0 S/N cut). If fewer than 30 rows qualify the
+  window widens to ±50%; below 30 even then, that survivor is "not evaluable". The offset o is the weighted mean of
+  rho − 1 (weights 1 / sigma_rho², per-row rho as in T-085), with its standard error; the window's size is reported.
+- *Data.* The T-082 rule re-applied to each survivor with rho divided by 1 + o (its own window), no other change
+  (catalogue errors, the 0.007 mas floor, catalogue `lum_flame`); also with o ± its standard error.
+- *Selection mock.* Each reference row is taken as a truth with rho = 1 (its a0 replaced by a1_spec x corrected
+  parallax from its own K, P, e, i), given one noise draw from its covariance block with the floor, and re-selected on
+  the noisy values: f / sin³ i < 0.02 and K S/N >= 18.6, with and without a0 S/N >= 40.7. The T-085 error model is
+  fitted to each selected mock set.
+- *Readings fixed now.*
+  1. Data: "5296919570584886016 stays dark-consistent with its parallax-window offset", "does not stay ...", or "not
+     evaluable".
+  2. Selection: if the mock with the a0 S/N cut gives delta >= 0.009 mas (half T-086's matched +0.0178) with a 95%
+     interval excluding 0, "T-086's matched delta is reproduced by the reference selection"; otherwise "not
+     reproduced".
+- *Also reported, without thresholds.* The offsets of all survivors (median, range); the count of dark-consistent
+  survivors; the mock without the a0 cut; the data reading at o ± its standard error.
+- *Sizes.* 2,738 rule evaluations for the per-row rho, 33 x 3 for the data, two mock fits; cache only, a few minutes.
+- *Seen before writing this.* T-086 and its referee's quick window (parallax 0.3-0.6 mas, K S/N >= 18.6: rho − 1 =
+  −0.0002 ± 0.0069, 151 rows; +0.035 ± 0.019 with the a0 S/N >= 40.7 cut, 23 rows).
+- *Expected (stated now).* The window offset of 5296919570584886016 near 0, so it stays dark-consistent; the selection
+  mock with the a0 cut reproduces a positive delta ("reproduced"), the one without it does not.
+- *Not modelled.* The mock's truths are reference rows already selected on their observed f (a second selection on
+  noisy values approximates the first); the window offset assumes the reference giants share the survivors' error
+  behaviour at the same parallax; a single offset per window, no per-source zero-point term.
+- Output: `summary.json` `post_hoc_dr4.t087`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

@@ -875,3 +875,27 @@ def test_null_mocks_per_source_term_keeps_main_sequence():
                        err={"noise_scale": 1.0, "rho_scale": 0.0, "delta_sd": 0.01, "per_source_sd": 0.01})
     assert c["n_not_evaluable"] == 0
 
+
+# ---- T-087 (post hoc)
+
+def test_window_offset_and_rule():
+    st = np.array([[1.01, 0.01, 1.0, 30.0]] * 40 + [[0.5, 0.01, 3.0, 30.0]] * 40 + [[0.5, 0.01, 1.0, 5.0]] * 40)
+    w = sel.window_offset(st, 1.0, 18.6)
+    assert w["n"] == 40 and abs(w["offset"] - 0.01) < 1e-12 and w["frac"] == 0.3
+    assert sel.window_offset(st, 10.0, 18.6)["status"] == "not evaluable"
+    assert sel.t087_selection_reading({"delta_mas": 0.01, "delta_ci95": [0.002, 0.02]}) == sel.T087_REPRODUCED
+    assert sel.t087_selection_reading({"delta_mas": 0.01, "delta_ci95": [-0.002, 0.02]}) == sel.T087_NOT_REPRODUCED
+
+
+def test_selection_mock_truth_rho_one():
+    rows = []
+    for k in range(5):
+        r = _sb1_row(a1=0.05, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-7)
+        r["semi_major_axis"] = 9.9                 # replaced by the rho = 1 truth
+        r["tentative_parallax_bias"] = 0.0
+        r["semi_amplitude_primary_error"] = 1e-4
+        rows.append(r)
+    out = sel.selection_mock(rows, 0.0, 1.0, 0.0)
+    assert len(out) == 5
+    assert abs(out[0]["semi_major_axis"] - 0.05) < 1e-4
+
