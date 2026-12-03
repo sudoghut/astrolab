@@ -49,7 +49,7 @@ def best_fit(model: W.Model, starts, objective, nm_maxfev, lbfgs_maxfun):
 
 
 def profile_delta(model: W.Model, best_theta, objective, deltas, nm_maxfev, lbfgs_maxfun):
-    """README 4.13: the maximum of `objective` with ln delta fixed at each value of `deltas` (pc), started from the
+    """README 4.13: the maximum of `objective` with delta fixed at each value of `deltas` (pc; ln delta held), started from the
     best fit with ln delta replaced."""
     i = list(model.setup.free).index("ln_delta")
     bnds = F._bounds(model)

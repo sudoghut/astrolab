@@ -155,7 +155,7 @@ PARAMS = {
     # load check (README 3)
     "load_check_max_abs_vz": 3.0,
     # running ("conv", "t8p", "diag" and "wctl" are standalone parts, README 4.10-4.12 and section 8)
-    "parts": ["t1t2", "t3", "t4", "t5", "t6", "t7", "t8"],
+    "parts": ["pfree"],
     "timing_evals": 100,
     "stop_after_hours": 10.0,                 # pause (checkpointed) after this long; 0 = no limit
     "checkpoint_subdir": "s011_checkpoints",
@@ -1572,7 +1572,8 @@ def pfree_run(P, data, grid, inputs, ctx):
         r = PF.best_fit(m, st[name], obj, nm, lb)
         r["profile_delta"] = PF.profile_delta(m, r["theta_array"], obj, P["pfree_profile_delta_pc"], nm, lb)
         at_k24 = [p["value"] for p in r["profile_delta"] if abs(p["delta"] - t2["delta"][0]) < 1e-6]
-        r["delta_obj_at_k24"] = float(r["value"] - at_k24[0]) if at_k24 else None
+        r["delta_obj_at_k24"] = float(r["value"] - at_k24[0]) if at_k24 else None   # an upper bound
+        r["profile_exceeds_best"] = bool(max(p["value"] for p in r["profile_delta"]) > r["value"] + 1e-6)
         r["labels"] = {"delta": PF.location_label(r["delta"], *t2["delta"]),
                        "phi": PF.location_label(r["phi"], *t2["phi"])}
         r["n_points"] = int(m.data.n_clouds)

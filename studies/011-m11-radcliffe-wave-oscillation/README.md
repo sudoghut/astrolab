@@ -878,9 +878,10 @@ column (3)'s count tests our likelihood plus those priors. Cache only; no chains
   `fit011.optimise` (Nelder-Mead then L-BFGS-B) from K24's column-(3) vector, the same vector with δ = 1,000, 1,500 and
   2,500 pc (outside K24's δ prior; revised at gate 1 before any fit), and 7 prior draws (seeded); the best of the 11 is
   reported (φ mapped to the branch nearest its prior mean) with every start's value, the number of starts within 1 of
-  the best, and a runaway flag (|ln δ| > 9 or ln γ < −5). A profile of the same objective with ln δ fixed at 500, 600,
-  700, 797.78, 900, 1,000, 1,200, 1,400, 1,700, 2,000, 2,500 and 3,000 pc shows its width and gives the drop at K24's
-  δ.
+  the best, and a runaway flag (|ln δ| > 9 or ln γ < −5). A profile of the same objective with δ fixed at 500, 600,
+  700, 797.78, 900, 1,000, 1,200, 1,400, 1,700, 2,000, 2,500 and 3,000 pc (one optimisation per point from the best
+  fit) shows its width and gives the drop at K24's δ, an upper bound on the true drop; a profile value above the best
+  fit is flagged (the best fit missed the optimum).
 - *Weight scan.* On S, the full-prior MAP with the weights multiplied by 0.5, 1, 2 and 4 (the same 11 starts as S).
 - *Decoupling (referee a1).* R-WCTL's check of S's size now reads `PARAMS["rwctl_n_s"]` (149) instead of the numerator
   of `rwctl_ratio`; R-WCTL's results are unchanged.
