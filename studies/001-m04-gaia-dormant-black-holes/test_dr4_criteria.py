@@ -824,7 +824,12 @@ def test_error_model_recovers_injected_offsets():
     assert em["s"] == pytest.approx(-0.03, abs=5e-3)
     assert abs(em["delta_mas"]) < 0.01
     assert sel.t085_error_reading(em).startswith(sel.T085_INADEQUATE)
-    assert sel.t085_error_reading({"s_ci95": [-0.01, 0.01], "delta_ci95": [-0.01, 0.01], "s_z": 1.0}) == sel.T085_ADEQUATE
+    assert sel.t085_error_reading({"s_ci95": [-0.01, 0.01], "delta_ci95": [-0.01, 0.01], "s_z": 1.0, "s": 0.0,
+                                   "delta_mas": 0.0}) == sel.T085_ADEQUATE
+    # a tiny but significant offset passes by the practical tolerance
+    assert sel.t085_error_reading({"s_ci95": [-0.006, -0.004], "delta_ci95": [0.001, 0.003], "s_z": 1.1, "s": -0.005,
+                                   "delta_mas": 0.002}) == sel.T085_ADEQUATE
+    assert len(em["median_rho_minus_1_by_a0_snr_tertile"]) == 3
     assert sel.error_model(rows[:5], 0.0)["status"] == "not evaluable"
 
 
@@ -841,4 +846,9 @@ def test_null_mocks_common_delta_and_outcomes():
     out = sel.null_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 1.0, "dark", n_mocks=4, n_draws=200, lum_dex=0.0,
                          common_delta=np.zeros(4), err={"noise_scale": 1.0, "rho_scale": 0.0})
     assert len(out["_outcomes"]) == 4 and set(np.unique(out["_outcomes"])) <= {-1, 0, 1}
+    # the same error model in generation and analysis: a dark companion with a scale offset is still recovered
+    off = sel.null_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 1.0, "dark", n_mocks=4, n_draws=200, lum_dex=0.0,
+                         common_delta=np.zeros(4), err={"noise_scale": 1.0, "rho_scale": -0.2, "delta_mean": 0.0,
+                                                        "delta_sd": 0.0})
+    assert off["frac_rho_consistent_with_1"] == 1.0
 
