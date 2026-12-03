@@ -775,6 +775,11 @@ def test_null_mocks_dark_and_luminous():
     assert dark["n_not_evaluable"] == 0 and lum["n_not_evaluable"] == 0 and mx["n_not_evaluable"] == 0
     # M2 for this orbit with M1 = 1 is well above 2 M1, so the luminous nulls have >= 3 members, none heavier than M1
     assert lum["members_median"] >= 3 and mx["members_median"] >= 3
+    # a low-K orbit with M2 < M1: luminous_max is a single star of M2
+    low = _sb1_row(a1=0.3, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-4)
+    low["semi_amplitude_primary"] = 2.0
+    one = sel.null_mocks(low, 0.0, 0.0, {"m": 1.5}, 1.5, 1.0, "luminous_max", n_mocks=3, n_draws=200, lum_dex=0.0)
+    assert one["members_median"] == 1
     import pytest
     with pytest.raises(ValueError):
         sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "bright")
