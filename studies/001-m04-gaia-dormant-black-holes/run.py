@@ -102,9 +102,13 @@ def _release_of_schema(schema):
 
 def core_columns(release):
     """CORE_COLUMNS under the release's physical table and column names (TAP_SCHEMA check)."""
-    return {"gaia_source": CORE_COLUMNS["gaia_source"],
-            AP_TABLES[release]: CORE_COLUMNS["astrophysical_parameters"],
-            "nss_two_body_orbit": ORBIT_RAW_COLUMNS.get(release) or CORE_COLUMNS["nss_two_body_orbit"]}
+    out = {"gaia_source": CORE_COLUMNS["gaia_source"],
+           AP_TABLES[release]: CORE_COLUMNS["astrophysical_parameters"],
+           "nss_two_body_orbit": ORBIT_RAW_COLUMNS.get(release) or CORE_COLUMNS["nss_two_body_orbit"]}
+    rv_table = RELEASES[release].get("rv_amplitude_table", "gaia_source")
+    if rv_table != "gaia_source":
+        out[rv_table] = ["source_id"]   # join key of the RV table
+    return out
 
 
 # Orbit columns identifying one solution (a LEFT JOIN that doubles a row repeats these exactly).
@@ -299,12 +303,28 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
     # its FLAME values as absent (ambiguous). Distinct solutions, even of the same type, all stay:
     # R-sel chooses between them, never the server's row order (README DR4 addendum).
     dup = df.duplicated(SOLUTION_KEY, keep=False)
-    n_amb = int(df.source_id[dup].nunique())
+    n_amb, n_amb_rv = int(df.source_id[dup].nunique()), 0
     if dup.any():
-        for c in OPTIONAL_COLUMNS["astrophysical_parameters"] + (["rv_amplitude_robust"] if rv_sep else []):
-            df.loc[dup, c] = np.nan
+        flame_cols = OPTIONAL_COLUMNS["astrophysical_parameters"]
+        if rv_sep:
+            # DR4: two LEFT JOINs (FLAME, RV table) can double a row; blank only the side that differs
+            # within the doubled group, and count FLAME and RV ambiguity separately.
+            g = df[dup].groupby(SOLUTION_KEY, dropna=False)
+            def differs(cols):
+                return g[cols].nunique(dropna=False).gt(1).any(axis=1)
+            fl, rv = differs(flame_cols), differs(["rv_amplitude_robust"])
+            key = pd.MultiIndex.from_frame(df[SOLUTION_KEY])
+            fl_rows = dup & key.isin(fl[fl].index)
+            rv_rows = dup & key.isin(rv[rv].index)
+            df.loc[fl_rows, flame_cols] = np.nan
+            df.loc[rv_rows, "rv_amplitude_robust"] = np.nan
+            n_amb, n_amb_rv = int(df.source_id[fl_rows].nunique()), int(df.source_id[rv_rows].nunique())
+        else:
+            for c in flame_cols:
+                df.loc[dup, c] = np.nan
         df = df.drop_duplicates(SOLUTION_KEY).reset_index(drop=True)
     df.attrs["ambiguous_flame_sources"] = n_amb
+    df.attrs["ambiguous_rv_sources"] = n_amb_rv
     if len(df):
         _, a0, fm = sel.solution_m2(df, 1.0)
         df["a0_mas"], df["f_m"] = a0, fm
@@ -647,6 +667,7 @@ def main(ctx):
     rv_col = rel.get("rv_amplitude_column", "rv_amplitude_robust")
     sol = fetch_solutions(ctx, schema, label, want, "vetting", optional, rv_col)
     ambiguous_flame = sol.attrs.get("ambiguous_flame_sources", 0)
+    ambiguous_rv = sol.attrs.get("ambiguous_rv_sources", 0)
     s3_sol, s3_count = None, 0
     if release != "dr3" and cand is not None:
         extra = set(cand.source_id.astype("int64")) - set(sol.source_id if not sol.empty else [])
@@ -654,6 +675,7 @@ def main(ctx):
         if s3_count <= SCREEN_ROWS_MAX:
             more = fetch_solutions(ctx, schema, label, extra, "screen candidates", optional, rv_col) if extra else sol.iloc[:0]
             ambiguous_flame += more.attrs.get("ambiguous_flame_sources", 0)
+            ambiguous_rv += more.attrs.get("ambiguous_rv_sources", 0)
             sol = pd.concat([sol, more], ignore_index=True) if len(more) else sol   # extra excludes ids in sol
             s3_sol = True
     sol = sel.apply_vetoes(sol, unval, params["rv_ratio_min"], rel["rv_veto"])
@@ -686,6 +708,7 @@ def main(ctx):
     summary = {"release": release, "params": params, "astrometric_types": list(rel["astrometric_types"]),
                "release_constants": rel, "optional_columns": sorted(optional) if optional is not None else "all",
                "ambiguous_flame_sources": {"screen": int(ambiguous_screen), "solutions": int(ambiguous_flame)},
+               "ambiguous_rv_sources": int(ambiguous_rv),
                "sources_with_same_type_solutions": _capped_list(
                    [{"source_id": str(i), "type": t} for (i, t), n in
                     sol.groupby(["source_id", "nss_solution_type"]).size().items() if n > 1] if len(sol) else [])}

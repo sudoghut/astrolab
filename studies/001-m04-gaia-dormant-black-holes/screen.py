@@ -54,9 +54,10 @@ _PLAIN = ["source_id", "ra", "ra_error", "dec", "dec_error", "parallax", "parall
           "pmdec", "pmdec_error", "center_of_mass_velocity", "center_of_mass_velocity_error", "eccentricity",
           "eccentricity_error", "period", "period_error", "t_periastron", "t_periastron_error", "significance",
           "flags", "bit_index"]
+_RENAMED = {"nss_solution_type": "solution_type", "goodness_of_fit": "gof", "corr_vec": "correlations"}  # DR4 names
 ORBIT_VIEW_COLUMNS = {
     "dr4": (_PLAIN
-            + ["solution_type AS nss_solution_type", "gof AS goodness_of_fit", "correlations AS corr_vec"]
+            + [f"{v} AS {k}" for k, v in _RENAMED.items()]
             + [f"COALESCE({x}_thiele_innes, {e}) AS {x}_thiele_innes" for x, e in _DR4_TI.items()]
             + [f"{x}_thiele_innes_error" for x in _DR4_TI]),
 }
@@ -88,12 +89,24 @@ _COLS = "source_id, nss_solution_type, period, period_error, eccentricity, paral
 def mass_function_subquery(release="dr3", plx_snr_min=5.0) -> str:
     s = SCHEMAS[release]
     types = ", ".join(f"'{t}'" for t in ASTROMETRIC_TYPES[release])
-    q1 = (
-        f"SELECT {_COLS}, a_thiele_innes AS ta, b_thiele_innes AS tb, f_thiele_innes AS tf, "
-        f"COALESCE(g_thiele_innes, -a_thiele_innes*f_thiele_innes/b_thiele_innes) AS tg "
-        f"FROM {orbit_from(release)}{' AS o' if release in ORBIT_VIEW_COLUMNS else ''} "
-        f"WHERE nss_solution_type IN ({types}) AND parallax > 0 AND parallax/parallax_error > {plx_snr_min}"
-    )
+    if release in ORBIT_VIEW_COLUMNS:
+        # DR4: read the raw table directly (renamed columns, Campbell -> Thiele-Innes as in the view).
+        # The view as one more nesting level makes the archive fail ("obtainedDataType is null").
+        cols = ", ".join(f"{_RENAMED[c.strip()]} AS {c.strip()}" if c.strip() in _RENAMED else c.strip()
+                         for c in _COLS.split(","))
+        ti = ", ".join(f"COALESCE({x}_thiele_innes, {e}) AS t{x}" for x, e in _DR4_TI.items())
+        q1 = (
+            f"SELECT {cols}, {ti} FROM {s}.nss_two_body_orbit "
+            f"WHERE {_RENAMED['nss_solution_type']} IN ({types}) AND parallax > 0 "
+            f"AND parallax/parallax_error > {plx_snr_min}"
+        )
+    else:
+        q1 = (
+            f"SELECT {_COLS}, a_thiele_innes AS ta, b_thiele_innes AS tb, f_thiele_innes AS tf, "
+            f"COALESCE(g_thiele_innes, -a_thiele_innes*f_thiele_innes/b_thiele_innes) AS tg "
+            f"FROM {s}.nss_two_body_orbit "
+            f"WHERE nss_solution_type IN ({types}) AND parallax > 0 AND parallax/parallax_error > {plx_snr_min}"
+        )
     u = "0.5*(q1.ta*q1.ta+q1.tb*q1.tb+q1.tf*q1.tf+q1.tg*q1.tg)"
     v = "(q1.ta*q1.tg-q1.tb*q1.tf)"
     cols1 = ", ".join(f"q1.{c.strip()}" for c in _COLS.split(","))
