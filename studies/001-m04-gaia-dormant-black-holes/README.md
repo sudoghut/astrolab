@@ -226,6 +226,39 @@ primary. Their ids are saved in full (in their own result files, so each stays u
 against literature published after DR3 (including the Gaia DR4 release papers). No prior
 expectation and no discovery claim.
 
+### Post-hoc DR4 decomposition (T-078; written 2026-12-03 after the DR4 results and the referee, before this analysis is run)
+
+Not a criterion: no DR4 verdict or label of the DR4 addendum changes. It answers the referee's
+questions (section 6c) with readouts defined here before the code runs. It is computed by
+`run.py` on the DR4 run from data the run already fetches (plus `grvs_mag` from `all_source_rvs`
+and one server-side count) and saved in `summary.json` under `post_hoc_dr4`, with per-survivor
+columns added to `survivors_dr4.json`. Knobs: `PARAMS["post_hoc"]`.
+
+- *Sample*: the 51 DR3 survivors (F-DR4); the matched set is those with a DR4 primary solution.
+- *(a) 2 x 2 decomposition*: for each matched survivor, M2 in four cells, {DR3 orbit, DR4 orbit}
+  x {DR3 M1, DR4 M1}. DR3 orbit: the archived DR3 f_M (`results/dr3/bh_candidates.json`); DR4
+  orbit: f_M of the DR4 primary; DR3 M1: the archived `m1_used`; DR4 M1: as in F-DR4 (DR4 FLAME if
+  finite, else the DR3 `m1_used`). Readouts: the number with M2 > 3 Msun in each cell; among the
+  F-DR4 `mass-below` survivors, "M1-driven" = M2(DR4 orbit, DR3 M1) > 3 and "orbit-driven" = the rest.
+- *(b) Parallax arm*: DR4 orbit and DR4 M1 with the parallax shifted by +delta and -delta
+  (`plx_shift_mas` = 0.03 mas, the referee's median DR4 - DR3 offset; f_M scales as parallax^-3).
+  Readouts: the number of matched survivors and of F-DR4 `persists` with M2 > 3 under each shift;
+  the central M2 of BH1, BH2, BH3 under each shift and, for BH1 and BH2, with the DR3 parallax.
+- *(c) External M1 arm*: for matched survivors flagged as giants by the study's existing rule
+  (DR4 FLAME radius > 3 Rsun, or M_G < 3 and BP-RP > 0.9), M1 set to each value of `giant_m1`
+  (1.0 and 1.5 Msun) with the DR4 orbit. Readout: the number of F-DR4 `persists` with M2 > 3 for
+  each value; also the number of `persists` with M2 > M1 (DR4 orbit and M1).
+- *(d) RV informativeness*: a control or survivor whose RV veto is applicable is "RV-informative"
+  if its `all_source_rvs.grvs_mag` <= `rv_grvs_max` (12.0, about the DR3 coverage of
+  `rv_amplitude_robust`). Readouts: the number of RV-informative controls, how many of them are
+  vetoed, and "RV half weak" if fewer than 5 are informative (the threshold of V-DR4); the same
+  counts for the survivors.
+- *(e) Type exclusion*: the server-side count of the screen without the types in
+  `exclude_types` (VIMO: the semi-major axis is that of the variable component; AstroSpectroSB2:
+  luminous companion). Descriptive; S1-DR4 is not re-judged.
+- DR4 known-issue lists (560 solutions to exclude, 686 with swapped components) are checked only if
+  DPAC publishes them as an archive table or a small file; otherwise "not checked" is reported.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |
@@ -451,6 +484,7 @@ How a coding agent answers "what if" questions about this study without touching
 | `m2_bh_min` | M2 above which a screen row is a candidate [Msun] | 2-10 | new vetting query (the candidate id list changes), small |
 | `rv_ratio_min` | RV veto threshold (observed / predicted RV range) | 0.2-1.0 | cache only |
 | `unvalidated_types` | solution types vetoed as not validated | any subset of `screen.ASTROMETRIC_TYPES[release]` (DR3: Orbital, AstroSpectroSB1, OrbitalTargetedSearch(Validated), OrbitalAlternative(Validated)) | cache only |
+| `post_hoc` | knobs of the post-hoc DR4 decomposition (T-078; readouts only): `plx_shift_mas`, `giant_m1`, `rv_grvs_max`, `exclude_types` | shift 0-0.05 mas; giant M1 0.8-2 Msun; G_RVS 10-14; any subset of the DR4 types | cache only, except `exclude_types` (one server-side count) |
 
 - Rerun with an override: `python -m astrolab explore 001 --tag <topic> --set KEY=VALUE`
   (outputs in `explore/<date>-<topic>/`, not committed; seconds from cache). A list is passed as JSON,

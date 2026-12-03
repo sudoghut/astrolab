@@ -213,6 +213,30 @@ M2 > 3 Msun（FLAME M1，缺失时取 1 Msun）筛选行、且解析之后不属
 DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有先验
 预期，也不作发现声明。
 
+### DR4 结果的事后分解（T-078；写于 2026-12-03，在 DR4 结果与审稿之后、本分析运行之前）
+
+不是判据：DR4 附录的任何判定与标签都不改变。它用运行前在此定义的读数回答审稿人的问题（第 6c 节）。由 `run.py`
+在 DR4 运行中计算，所用数据都是运行本来就取的（另加 `all_source_rvs` 的 `grvs_mag` 与一次服务器端计数），保存在
+`summary.json` 的 `post_hoc_dr4` 下，并给 `survivors_dr4.json` 加上逐个幸存候选的列。旋钮：`PARAMS["post_hoc"]`。
+
+- *样本*：51 个 DR3 幸存候选（F-DR4）；匹配集是有 DR4 主解的那些。
+- *(a) 2 x 2 分解*：对每个匹配的幸存候选，在四个格子中计算 M2：{DR3 轨道、DR4 轨道} x {DR3 M1、DR4 M1}。DR3 轨道：存档的
+  DR3 f_M（`results/dr3/bh_candidates.json`）；DR4 轨道：DR4 主解的 f_M；DR3 M1：存档的 `m1_used`；DR4 M1：与 F-DR4 相同
+  （DR4 FLAME 为有限值时用它，否则用 DR3 的 `m1_used`）。读数：每个格子中 M2 > 3 Msun 的数目；在 F-DR4 为 `mass-below`
+  的幸存候选中，"M1 驱动"= M2(DR4 轨道、DR3 M1) > 3，其余为"轨道驱动"。
+- *(b) 视差分支*：DR4 轨道与 DR4 M1，视差分别加 +delta 与 -delta（`plx_shift_mas` = 0.03 mas，审稿人给出的 DR4 - DR3
+  中位偏移；f_M 与视差的 -3 次方成正比）。读数：每种偏移下 M2 > 3 的匹配幸存候选数与 F-DR4 `persists` 数；BH1、BH2、BH3
+  在每种偏移下的中心值 M2，以及 BH1、BH2 用 DR3 视差时的中心值 M2。
+- *(c) 外部 M1 分支*：对按本研究现有规则标为巨星的匹配幸存候选（DR4 FLAME 半径 > 3 Rsun，或 M_G < 3 且 BP-RP > 0.9），
+  M1 分别取 `giant_m1` 中的每个值（1.0 与 1.5 Msun），用 DR4 轨道。读数：每个取值下 M2 > 3 的 F-DR4 `persists` 数；
+  以及 M2 > M1（DR4 轨道与 M1）的 `persists` 数。
+- *(d) 视向速度的信息量*：视向速度否决适用的对照或幸存候选，若其 `all_source_rvs.grvs_mag` <= `rv_grvs_max`（12.0，
+  约为 DR3 中 `rv_amplitude_robust` 的覆盖范围），记为"视向速度有信息"。读数：有信息的对照数、其中被否决的数目，
+  有信息的不足 5 个时记"视向速度一半偏弱"（V-DR4 的阈值）；幸存候选给出同样的计数。
+- *(e) 类型排除*：去掉 `exclude_types` 中类型后筛选的服务器端计数（VIMO：半长轴是变星分量的；AstroSpectroSB2：发光伴星）。
+  仅作描述；S1-DR4 不重新判定。
+- DR4 已知问题列表（560 个应排除的解、686 个主次分量对调的解）只在 DPAC 以档案表或小文件形式发布时核对；否则报告"未核对"。
+
 ## 3. 数据（附大小估计）
 
 | 输入 | 来源 | 选择条件 | 预估行数 / 大小 |
@@ -416,6 +440,7 @@ M1 分支（T-078）。
 | `m2_bh_min` | 筛选行成为候选体的 M2 下限 [Msun] | 2-10 | 新的审核查询（候选体 id 列表改变），数据量小 |
 | `rv_ratio_min` | 视向速度否决阈值（观测 / 预测视向速度范围） | 0.2-1.0 | 只用缓存 |
 | `unvalidated_types` | 作为未验证而否决的解类型 | `screen.ASTROMETRIC_TYPES[release]` 的任意子集（DR3：Orbital、AstroSpectroSB1、OrbitalTargetedSearch(Validated)、OrbitalAlternative(Validated)） | 只用缓存 |
+| `post_hoc` | DR4 事后分解的旋钮（T-078；只有读数）：`plx_shift_mas`、`giant_m1`、`rv_grvs_max`、`exclude_types` | 偏移 0-0.05 mas；巨星 M1 0.8-2 Msun；G_RVS 10-14；DR4 类型的任意子集 | 只用缓存，`exclude_types` 除外（一次服务器端计数） |
 
 - 带覆盖值重跑：`python -m astrolab explore 001 --tag <topic> --set KEY=VALUE`
   （输出在 `explore/<date>-<topic>/`，不入库；从缓存运行只需几秒）。列表以 JSON 传入，
