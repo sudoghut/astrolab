@@ -981,3 +981,21 @@ def t087_selection_reading(deltas, delta_min=0.009, min_positive=19):
     return (T087_REPRODUCED if np.median(d) >= delta_min and int((d > 0).sum()) >= min_positive
             else T087_NOT_REPRODUCED)
 
+
+# ---------------------------------------------------------------- T-088 (post hoc; not a criterion)
+def flip_threshold(passes, lo, hi, tol_frac=0.01):
+    """Smallest value in [lo, hi] at which passes(value) turns False, by bisection (assumes one crossing);
+    None if passes(hi) is still True; lo if passes(lo) is already False."""
+    if not passes(lo):
+        return float(lo)
+    if passes(hi):
+        return None
+    a, b = float(lo), float(hi)
+    while b - a > tol_frac * (hi - lo):
+        m = 0.5 * (a + b)
+        if passes(m):
+            a = m
+        else:
+            b = m
+    return float(b)
+

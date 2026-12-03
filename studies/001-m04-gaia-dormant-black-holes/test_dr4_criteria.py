@@ -904,3 +904,11 @@ def test_selection_mock_truth_rho_one():
     assert len(out) == 5
     assert abs(out[0]["semi_major_axis"] - 0.05) < 1e-4
 
+
+# ---- T-088 (post hoc)
+
+def test_flip_threshold():
+    assert abs(sel.flip_threshold(lambda v: v < 0.3, 0.0, 1.0) - 0.3) <= 0.011
+    assert sel.flip_threshold(lambda v: True, 0.0, 1.0) is None
+    assert sel.flip_threshold(lambda v: False, 0.0, 1.0) == 0.0
+

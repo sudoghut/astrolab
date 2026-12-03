@@ -656,6 +656,34 @@ T-085 reference sample, 2,738 rows).
   behaviour at the same parallax; a single offset per window, no per-source zero-point term.
 - Output: `summary.json` `post_hoc_dr4.t087`.
 
+### Post-hoc margins of 5296919570584886016 and a public-catalogue record (T-088; written 2026-12-03 after T-087, before it is run)
+
+Not a criterion; nothing pre-registered changes. It answers the T-087 referee (6n items 1, 8, 10).
+
+- *Margins (cache only).* For 5296919570584886016 and each of the four M1, the inner-pair exclusion fraction of
+  condition (iii) under the T-082 rule as run, and with T-087's window offset o and o ± its standard error. Flip
+  thresholds for the T-082 rule (seed 42, 4,000 draws, bisection to 1% of the bracket, the other inputs as run): the
+  rho offset o in [0, 0.1], the mean parallax shift delta in [0, 0.05] mas, an extra parallax scatter in [0, 0.05] mas
+  and a giant-luminosity factor in [1, 3]; "none in range" if the rule still passes at the end of the bracket.
+- *Public-catalogue record (three single-row queries, about 10 kB).* The source's DR3 position (`gaiadr3.gaia_source`,
+  by source_id); GALEX GR6+7 (VizieR `II/335/gr6x7`) within 5 arcsec: NUV and FUV magnitudes if detected; SIMBAD:
+  object type, spectral type and the number of references, if listed.
+- *Readings fixed now* (descriptive, no model):
+  1. Margins: "the closest flip threshold is <quantity> at <value>" (the threshold nearest its no-change value
+     relative to its bracket).
+  2. Ultraviolet: "GALEX detects the source in the NUV", "GALEX covers no detection within 5 arcsec", or "not
+     evaluable" (query failure). No inference about an inner triple is drawn: a quantitative ultraviolet test would
+     need stellar-atmosphere models of a cool giant and of the companions, which are not among this project's verified
+     inputs; blackbody estimates put the triple's NUV contribution at about 0.4 mag, inside their own error.
+  3. SIMBAD: "SIMBAD lists a spectral type", "SIMBAD lists the source without a spectral type", or "SIMBAD does not
+     list the source".
+- *Seen before writing this.* T-082 to T-087 and their referees' flip estimates (o +0.017, delta +0.0073 mas, scatter
+  0.0095 mas, luminosity x 1.14, for M1 = 0.7 x FLAME). No catalogue entry of the source has been looked at.
+- *Expected (stated now).* The closest threshold is the extra parallax scatter or the luminosity factor; GALEX NUV
+  detection is uncertain (G about 12, a cool giant at b about −9 degrees); SIMBAD lists the source, probably without a
+  spectral type.
+- Output: `summary.json` `post_hoc_dr4.t088`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |
@@ -682,6 +710,7 @@ function is evaluated on the server.
 | Target, control and survivor solutions | DR4 `nss_two_body_orbit` JOIN `gaia_source` LEFT JOIN `astrophysical_parameters` | the resolved ids | < 500 rows |
 | Screen | same query as DR3 on the DR4 schema | same cuts | counted on release day; DR3 gave 3,343. Above 50,000: S1-DR4 fails and is recorded first (run-book step 2) |
 | Post-hoc T-085 reference sample (2026-12-03) | DR4 `nss_two_body_orbit` JOIN `gaia_source` (async) | AstroSpectroSB1 giants with f / sin³ i < 0.02 Msun, `MOD(source_id, 11) = 0` (section 2, T-085) | counted: 2,738 rows (29,315 without the subsample), about 3 MB |
+| Post-hoc T-088 public-catalogue record (2026-12-03) | `gaiadr3.gaia_source` by id; VizieR `II/335/gr6x7` (GALEX) and SIMBAD cones of 5 arcsec | 5296919570584886016 only (section 2, T-088) | 3 single-row queries, about 10 kB |
 | DR3 reference values | `results/dr3/` (archived DR3 run: periods and their errors, a0, M1 used; `reference_ids.json` with DR3 position and G of the 109 ids, fetched in the DR3 rerun before 2026-11-25) | committed files | < 1 MB |
 
 The release-day count and its size estimate (rows x ~300 bytes) are written into this table
