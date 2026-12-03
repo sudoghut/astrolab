@@ -444,6 +444,11 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
+- 2026-12-03: post hoc (T-084), a survey-wide test of the same rule: if every one of the 33 candidates had an ordinary
+  companion made of equal main-sequence stars of the giant's age, the rule would still call at least one of them
+  "consistent with a dark companion" with probability 0.26-0.39, and about 2.7 if all were dark; the single source
+  observed therefore says nothing either way. The test leans on that one source and on an assumed size of the
+  parallax-correction error, which is to be measured next (T-085).
 - 2026-12-03: post hoc (T-083), a calibration of that rule by simulated systems: it recognises a dark companion
   (94% of simulations, an optimistic figure: the source was picked from 33 and systematics were not simulated) and rejects an equal pair of main-sequence stars, but a pair that heavy (each star heavier than
   the giant) is unlikely anyway, and a more plausible inner triple of 1.1 Msun stars passes in about half of the
@@ -766,6 +771,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-03：事后（T-084），对同一规则做全样本检验：如果 33 个候选个个都有一个由与巨星同龄、等质量主序星组成的普通伴星，规则仍会以 0.26–0.39 的概率把至少一个判为"与暗伴星相容"；若全是暗伴星，预期约 2.7 个；所以观测到的这一个在哪个方向上都说明不了什么。这一检验主要依赖那一个源和一个假定的视差改正误差大小，下一步将实测这个误差（T-085）。
 - 2026-12-03：事后（T-083），用模拟系统校准这条规则：它能认出暗伴星（94% 的模拟，这是偏乐观的数字：这个源是从 33 个中挑出来的，系统项也没有模拟），并能拒绝一对等质量主序星；但这样重的一对（每颗都比巨星重）本来就不太可能，而更合理的 1.1 M☉ 内层三星约有一半的模拟能通过；所以对 5296919570584886016，规则不能排除发光的三星，它只在这个狭义上"与暗伴星相容"（不作黑洞声明；全样本检验见 T-084）。DR4 文档确认了列顺序，所以 K 的相关不是顺序错误；K 为什么与视差正相关仍未解释。
 - 2026-12-03：事后（T-082），在传播轨道协方差、并以 BH3 检验通过的前提下，有一个源（5296919570584886016）按预设规则与暗伴星相容：在所述假设下，有一个约 3 M☉ 的看不见的伴星，其光度低于一对等质量主序星（巨星光度未传播不确定度，DR4 中 K 附近的相关仍待核实，T-083）；这不能排除其他发光组合，伴星在质量间隙、低于 DR4 论文 5 M☉ 的门槛，不作黑洞声明（校准见 T-083）。
 - 2026-12-03：事后（T-079），在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认：它们的质量依赖不确定的主星质量（两种 Gaia 质量估计相差可达 40%），9 个中 6 个的伴星比主星轻，视向速度与天体测量的轨道尺度比较显示其中几个有发光成分；有 1 个（5296919570584886016）仍与约 3.1-3.4 M☉ 的暗伴星相容，但不能排除内层双星（T-082）。这一比较也支持视差偏差改正。
