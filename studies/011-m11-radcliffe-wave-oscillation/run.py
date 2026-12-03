@@ -33,6 +33,7 @@ import fit011 as F
 import stats011 as S
 import wave011 as W
 import wctl011 as WC
+import pfree011 as PF
 
 CLUSTERS_URL = "https://dataverse.harvard.edu/api/access/datafile/7211931"
 CLOUDS_URL = "https://dataverse.harvard.edu/api/access/datafile/7211929"
@@ -144,6 +145,10 @@ PARAMS = {
     "rwctl_shift_min": 0.5,                   # S's shift must be >= 0.5 h_K24 (judgement threshold)
     "rwctl_sigma_f_max": 0.33,                # undetermined if either sigma_f > 0.33
     "rwctl_check_draws": 20,                  # check (a): v_P and 20 prior draws
+    "rwctl_n_s": 149,                         # T-074 (referee a1): S's size, decoupled from rwctl_ratio
+    # R-PFREE (README 4.13, T-074, post hoc); run alone with parts ["pfree"]
+    "pfree_n_prior_starts": 7,
+    "pfree_weight_scales": [0.5, 1.0, 2.0, 4.0],
     # load check (README 3)
     "load_check_max_abs_vz": 3.0,
     # running ("conv", "t8p", "diag" and "wctl" are standalone parts, README 4.10-4.12 and section 8)
@@ -898,9 +903,9 @@ def compare_variants(main_labels, main_reduced, variants):
 # the v_z divisor fixed at 74). Standalone parts: run alone, write rconv.json / t8p.json and only the
 # R_CONV / T8_P keys of summary.json; every other results file is left untouched.
 
-STANDALONE = ("conv", "t8p", "diag", "wctl")
+STANDALONE = ("conv", "t8p", "diag", "wctl", "pfree")
 STANDALONE_KEYS = {"conv": ("rconv", "R_CONV"), "t8p": ("t8p", "T8_P"), "diag": ("rdiag", "R_DIAG"),
-                   "wctl": ("rwctl", "R_WCTL")}
+                   "wctl": ("rwctl", "R_WCTL"), "pfree": ("rpfree", "R_PFREE")}
 
 
 def conv_seed(P, index):
@@ -1480,7 +1485,7 @@ def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, r
     r = num / den
     m79 = mods["col3"]
     free = list(m79.setup.free)
-    frec, srec, rd, probs = wctl_records(rdiag_path, rconv_path, free, n_s=num)
+    frec, srec, rd, probs = wctl_records(rdiag_path, rconv_path, free, n_s=int(P["rwctl_n_s"]))
     if not probs and (formal is None or "error" in formal):
         probs = [f"formal reference: {(formal or {}).get('error', 'missing')}"]
     if probs:
@@ -1535,6 +1540,54 @@ def wctl_run(P, store, data, grid, mods, inputs, formal, ctx, rdiag_path=None, r
             "note": "post hoc (README 4.12); R-DIAG's reading and every other label stay as recorded"}
 
 
+def pfree_run(P, data, grid, inputs, ctx):
+    """README 4.13 (T-074, post hoc): prior-free locations on F and S, and the weight scan on S."""
+    mF = conv_models(P, data, grid, W.convention(0))["col3"]
+    ds = diag_sample_data(inputs["samples"]["S"])
+    _, wS = W.fixed_weights(ds, grid, P["bandwidth_pc"])
+    mS = W.Model(setups(P)["col3"], ds, grid, None, wS)
+    rng = rng_for(P["seed"], "pfree")
+    k24 = W.k24_vector(3)
+
+    def starts(m):
+        return [m.theta_of(k24)] + [m.prior_draw(rng) for _ in range(int(P["pfree_n_prior_starts"]))]
+
+    nm, lb = P["ml_nm_maxfev"], P["ml_lbfgs_maxfun"]
+    t2 = W.K24_TABLE2[3]
+    loc = {}
+    for name, m in (("F", mF), ("S", mS)):
+        t0 = time.time()
+        r = PF.best_fit(m, starts(m), PF.objective_without(m), nm, lb)
+        r["labels"] = {"delta": PF.location_label(r["delta"], *t2["delta"]),
+                       "phi": PF.location_label(r["phi"], *t2["phi"])}
+        r["n_points"] = int(m.data.n_clouds)
+        r["weight_sum"] = float(np.sum(m.w_co))
+        r["elapsed_s"] = round(time.time() - t0, 1)
+        loc[name] = r
+        ctx.log(f"R-PFREE {name}: delta {r['delta']:.1f} pc ({r['labels']['delta']}), phi {r['phi']:.3f}")
+    scan = {}
+    for c in P["pfree_weight_scales"]:
+        m = mS.clone(w_clouds=mS.w_co * float(c))
+        r = PF.best_fit(m, starts(m), "post", nm, lb)
+        r["weight_sum"] = float(np.sum(m.w_co))
+        scan[f"{float(c):g}"] = r
+        ctx.log(f"R-PFREE scan x{c:g}: delta {r['delta']:.1f} pc, phi {r['phi']:.3f}")
+    reading2 = PF.overshoot_label(scan, t2["delta"][0], t2["delta"][1])
+    return {"post_hoc": True, "status": "evaluated", "reading_location_S": loc["S"]["labels"],
+            "reading_weight_scan": reading2, "location": loc, "weight_scan": scan,
+            "k24_column3": {"delta": list(t2["delta"]), "phi": list(t2["phi"])},
+            "note": "post hoc (README 4.13); every other label stays as recorded"}
+
+
+def pfree_summary(rp):
+    if rp.get("status") != "evaluated":
+        return {"status": rp.get("status")}
+    return {"status": "evaluated", "reading_location_S": rp["reading_location_S"],
+            "reading_weight_scan": rp["reading_weight_scan"],
+            "delta": {k: v["delta"] for k, v in rp["location"].items()},
+            "scan_delta": {k: v["delta"] for k, v in rp["weight_scan"].items()}}
+
+
 def wctl_summary(rw):
     if rw.get("status") != "evaluated":
         return {"status": rw["status"], "reading": rw["reading"]}
@@ -1580,8 +1633,8 @@ def check_standalone(P, parts, formal):
     if other:
         raise ValueError(f"parts {sorted(set(STANDALONE) & set(parts))} run alone (README 4.10-4.12), not with {other}")
     if formal and len(parts) != 1:
-        raise ValueError("a formal run takes one standalone part at a time: parts ['conv'], ['t8p'], ['diag'] or "
-                         "['wctl']")
+        raise ValueError("a formal run takes one standalone part at a time: parts ['conv'], ['t8p'], ['diag'], "
+                         "['wctl'] or ['pfree']")
     if formal and "conv" in parts and sorted(int(i) for i in P["conv_indices"]) != list(range(16)):
         raise ValueError("the formal R-CONV run uses all 16 conventions (conv_indices = 0..15)")
 
@@ -1606,7 +1659,7 @@ def main_standalone(ctx, P, parts):
     cl, co, shas = load_tables(ctx)
     check_columns(cl, co)
     diag_tables = diag_in = diag_formal = None
-    if "diag" in parts or "wctl" in parts:       # README 4.11: the three files of R-DIAG (113,017 bytes); 4.12: S
+    if "diag" in parts or "wctl" in parts or "pfree" in parts:   # README 4.11-4.13: R-DIAG's files and S
         diag_tables = load_diag_tables(ctx)
         shas = shas + diag_tables["shas"]
     grid = W.Grid(int(P["grid_n"]), float(P["u_min"]), float(P["u_max"]))
@@ -1640,6 +1693,8 @@ def main_standalone(ctx, P, parts):
             files["rdiag"] = diag_run(P, store, data, grid, mods, diag_tables, diag_in, diag_formal, ctx)
         if "wctl" in parts:
             files["rwctl"] = wctl_run(P, store, data, grid, mods, diag_in, diag_formal, ctx)
+        if "pfree" in parts:
+            files["rpfree"] = pfree_run(P, data, grid, diag_in, ctx)
     except F.Paused as e:
         ctx.log(f"PAUSED: {e}")
         ctx.record_suffix = "_" + tag + "paused"     # keep the records of the last complete run
@@ -1647,7 +1702,8 @@ def main_standalone(ctx, P, parts):
     values = {"rconv": conv_summary(files["rconv"]) if "rconv" in files else None,
               "t8p": t8p_summary(files["t8p"]) if "t8p" in files else None,
               "rdiag": diag_summary(files["rdiag"]) if "rdiag" in files else None,
-              "rwctl": wctl_summary(files["rwctl"]) if "rwctl" in files else None}
+              "rwctl": wctl_summary(files["rwctl"]) if "rwctl" in files else None,
+              "rpfree": pfree_summary(files["rpfree"]) if "rpfree" in files else None}
     if sum_path.exists():
         text = sum_path.read_text(encoding="utf-8")
         new = None
