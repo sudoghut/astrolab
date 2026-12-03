@@ -739,7 +739,7 @@ The plan of section 2 (T-083); `summary.json` `post_hoc_dr4.t083`. The pre-regis
 post-hoc readouts are unchanged.
 
 *(A), (C).* The column order of DR4's AstroSpectroSB1 solutions matches the data model's `bit_index` table, so the K
-correlations of 6i are not an order error. How they arise is only inferred: eq. 11.110 ties the model's K to the
+correlations of 6i are not an order error. How they arise is only inferred: eq. 11.110 writes the model's K in terms of the
 astrometry, but a K derived that way would correlate negatively with the parallax, while all 42 cached rows are
 positive, so that sign stays unexplained. The DR4 known-issue lists do not apply.
 
