@@ -1160,6 +1160,41 @@ likelihood alone would put δ at about 1,200–1,600 pc under S, beyond K24's va
 overshoot (indicative). A
 prior-free location of the likelihood and a weight scan are registered as T-074.
 
+### 5.4 R-PFREE (post hoc, addendum 4.13, T-074; run 2026-12-03)
+
+A standalone run (`parts` ["pfree"], a temporary committed PARAMS edit, reset with the results), cache only, 556 s.
+Numbers: `results/rpfree.json`, `summary.json` key `R_PFREE` (the summary is otherwise unchanged, checked). All post
+hoc; every earlier label stays as recorded.
+
+| Fit | δ (pc) | γ | φ (rad) | s₀ (pc) | Starts within 1 of the best | Drop of the δ profile at K24's 797.78 pc | Labels |
+|---|---|---|---|---|---|---|---|
+| F, no δ/γ/φ priors | 563.2 | 1.370 | 1.016 | 632 | 11 of 11 | 1.72 | δ below K24, φ above K24 |
+| S, no δ/γ/φ priors | 1,260.7 | 1.491 | 0.120 | 333 | 3 of 11 | 4.14 | δ above K24, φ near K24 |
+
+Weight scan on S (full priors, MAP): δ 703.8 / 756.2 / 906.8 / 1,043.9 pc and φ 0.485 / 0.349 / 0.076 / −0.013 rad for
+weights x0.5 / 1 / 2 / 4. No fit is flagged as a runaway; no profile point exceeds its best fit.
+
+**Readings (section 4.13): location (S) "δ above K24, φ near K24"; weight scan "more weight overshoots K24's δ".**
+Against the expectations stated before the run: S's δ above K24 (1,261 pc, inside the referee's 1,200-1,600), F's δ
+below S's, and the scan's δ rising and overshooting held; S's φ "above K24" failed ("near", 0.02 rad inside the
+threshold).
+
+*Reading (with the referee, R-PFREE referee section; post hoc).* "Prior-free" here frees only δ, γ and φ; s₀'s prior
+(680 ± 200 pc) stays, and δ and s₀ trade off strongly in K24's Lorentzian envelope (over the scan s₀ falls from 682 to
+249 pc as δ rises). With s₀'s prior also removed, S's δ moves to 1,635 pc and F's to 1,020 pc, so F's label would flip to
+"above K24"; with A and p freed too the fit runs away (referee). The δ locations are therefore properties of the
+likelihood plus s₀'s prior, not of the likelihood alone. With that caveat: F's likelihood prefers δ below K24 (drop below
+1 for about 450-750 pc) and S's above (below 0.5 for about 1,100-1,450 pc), and K24's 798 pc is a compromise between
+prior and likelihood in our pipeline, not where either sample's likelihood sits. The drop of 4.14 at K24's δ for S is a
+good upper bound (re-optimised from four starts 3.96-4.40, referee); taken at face value about 2.9σ, but the kernel
+weights' effective number (81 of 149 for S) and pseudo-replicated sightlines (95 sightlines from 25 cloud rows) make a
+fair figure about 2σ or less (referee, approximate). The weight scan is the same profile seen through tempering: a
+Gaussian product of the ln δ prior and a likelihood centred at ln 1,261 predicts 744 / 805 / 891 / 994 pc (referee), and
+K24's 798 pc corresponds to about x1.3 of our total weight. So R-DIAG's "partly reproduced" label stands as computed, but
+its δ contribution is a coincidence of prior and weight, not evidence that S recovers K24's sample or likelihood. Without
+priors δ is not identified separately from s₀ (and A), and K24's weights and count are unknown; the post-hoc line on
+column (3) stops here.
+
 ## 6. Referee notes
 
 ### Referee of the formal run (2026-11-21)
@@ -1242,6 +1277,24 @@ and label from the records: all match the rules of section 4.12. Triage (post ho
 | a2 | N_eff uses τ_max for every parameter, which is conservative | yes | Noted |
 | d | Literature (unverified): Lele et al. 2007 (data cloning), Friel & Pettitt 2008 (power posterior), Miller & Dunson 2019 (coarsened posteriors) | not verified | Noted |
 
+### Referee of R-PFREE (2026-12-03)
+
+The independent referee was a subagent with the code, sections 4.11-4.13 and the results, rebuilding F and S from the
+cache in scratch scripts (nothing saved). Triage (post hoc, 2026-12-03):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| p1 | "Prior-free" frees only δ, γ, φ; δ and s₀ trade off (scan s₀ 682 → 249 pc); with s₀'s prior removed S's δ is 1,635 pc and F's 1,020 pc (F's label flips); with A and p freed the fit runs away | s₀ in the scan: yes (`rpfree.json`); the rest the referee's | **Accepted; the main caveat** (section 5.4) |
+| p2 | `n_starts_within_1` keeps values, not end points, so modes are not distinguished | yes | Noted |
+| p3 | One optimisation per profile point from the best fit; from distant starts it falls short by 2 or more; re-optimised at K24's δ from four starts the drop is 3.96-4.40, so 4.14 is a good upper bound | the referee's computation | Noted (section 5.4) |
+| p4 | The readings use different thresholds (2σ for the location, 1σ for overshoot): x2 (907 pc) passes the overshoot rule but would not pass the location rule | yes | Noted (as registered) |
+| p5 | Significance: about 2.9σ at face value, about 2σ or less after the kernel weights' effective number (81 of 149; F 48 of 79) and pseudo-replicated sightlines (95 from 25 cloud rows); the fixed σ = 47 pc is conservative (fitted 37.7-38.3 pc) | the referee's computation | Accepted (section 5.4, approximate) |
+| p6 | The weight scan is tempering of the same profile (Gaussian product predicts 744/805/891/994 pc); K24's 798 pc ≈ x1.3 | the referee's computation | Accepted (section 5.4) |
+| p7 | Expectations: S δ above, F below S, scan overshoots held; S φ above failed (by 0.02 rad) | yes | Stated (section 5.4) |
+| p8 | R-DIAG's "partly reproduced" stands as computed, but its δ contribution is a coincidence of prior and weight | interpretation | **Accepted** (section 5.4) |
+| p9 | Literature (unverified): Konietzka et al. 2024 (number uncertain); Alves et al. arXiv:2001.08748; Zucker et al. 2001.00591; Huber 1967, White 1982 (sandwich variances); Miller & Dunson arXiv:1506.06101 | not verified | Noted |
+| p10 | Next: a 2D (δ, s₀) profile would show whether K24's (798, 483) lies on the ridge; or stop once the s₀ caveat is written | — | Stop: the caveat is written (section 5.4); no follow-up registered |
+
 ## 7. Open questions
 
 - Which convention reproduces K24's clouds-only fit (column (3))? Candidates: the curve starting at
@@ -1263,7 +1316,10 @@ and label from the records: all match the rules of section 4.12. Triage (post ho
   and on the total weight. Still open (T-074): where
   the likelihood alone puts δ, γ and φ for the formal sample and for S (maximum likelihood or MAP without those priors,
   or profiles in ln δ and φ), and a weight scan on S (× 0.5, 1, 2, 4), which first needs `rwctl_ratio` decoupled from the
-  size of S (new pre-registration).
+  size of S (new pre-registration). **Answered by R-PFREE (2026-12-03, T-074, section 5.4):** with δ, γ and φ freed
+  (s₀'s prior kept) F's likelihood prefers δ about 563 pc and S's about 1,261 pc, so K24's 798 pc is a prior-likelihood
+  compromise in our pipeline, and more weight overshoots it; the locations depend on s₀'s prior (δ and s₀ are
+  degenerate), so the post-hoc line on column (3) stops here.
 - T8 needs a likelihood that is proper in ω₀ when the v_z divisor is fitted (for example an untruncated
   velocity term, or a fixed divisor with ω₀ entering only through the frequency); as pre-registered it
   is uninformative (section 6, point 1). **Answered by T8-P (2026-11-22, T-056, section 5.1):** with the divisor
