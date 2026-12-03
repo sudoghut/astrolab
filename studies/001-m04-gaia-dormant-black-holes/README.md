@@ -811,7 +811,7 @@ sample (T-079).
 
 - *2026-12-03 (T-078 referee):* an independent M1 for the 9 `persists` (FLAME lower bound and flags,
   HR-diagram masses, spectroscopic or asteroseismic masses), and the DR3 -> DR4 NSS parallax
-  difference on a non-selected reference sample matched in G and P (T-079). *Done 2026-12-03 (5f): the M1 part done; the reference-sample part dropped in favour of the bias correction of T-081; follow-up T-082.*
+  difference on a non-selected reference sample matched in G and P (T-079). *Done 2026-12-03 (5f): the M1 part done with FLAME bounds/flags and FLAME-spec (other mass routes not attempted); the reference-sample part dropped in favour of the bias correction of T-081; follow-up T-082.*
 
 - *2026-12-03 (T-077 referee):* rerun the post-hoc R1-R3 and the T-078 parallax readouts with DR4's
   `tentative_parallax_bias` and a parallax floor, and compare with the original papers and the DR4 dormant-black-hole
