@@ -891,6 +891,12 @@ run took about 10.5 hours (paused at 10 h as pre-registered and resumed); number
 
 Newest first.
 
+- 2026-12-03: post hoc (R-PFREE, T-074), where the data alone (without K24's priors on the envelope width δ, the
+  frequency factor and the phase) would put the clouds-only fit: about 563 pc for our formal sample and about 1,260 pc
+  for the per-sightline sample, against K24's 798 pc, so K24's value is a compromise between prior and data in our
+  pipeline, and giving the data more weight moves the fit past it. The referee notes that this still depends on the
+  prior of a correlated parameter (the envelope centre s₀; without it both samples move up), so the earlier "partly
+  reproduced" result for the width is a coincidence of prior and weight. This line of checks stops here.
 - 2026-11-29: R-WCTL (T-065, post hoc): a weight control finds that weight and sample both contribute to R-DIAG's gain (path-dependent for δ: 19% on the formal sample, 49% on the reconstructed one; shares not additive; they change with the prior width; referee, post hoc); the counted parameters are strongly influenced by K24's priors (δ and γ mostly prior-held), so the partial reproduction depends on the prior width and the total weight; part 3 updated; independent referee done; follow-up T-074.
 - 2026-11-24: R-DIAG (T-061, post hoc): with K24's per-sightline cloud sample column (3) is partly reproduced (3–4 of 6; part may be the larger total weight, T-065); the origin of s is exactly degenerate and its label withdrawn; our curve matches K24's published curve; part 3 updated; independent referee done.
 - 2026-11-22: R-CONV and T8-P (T-056, post hoc): column (3) not reproduced under any of 16 conventions; T8-P prior-driven (data 59 km/s/kpc); part 3 updated; independent referee done; per-cloud diagnostic registered (T-061).
@@ -1308,6 +1314,7 @@ K24 在扣除银河系自转后拟合一个刚体的盘面内速度：v_x,plane 
 
 按时间倒序。
 
+- 2026-12-03：事后（R-PFREE，T-074），只凭数据（不用 K24 对包络宽度 δ、频率因子与相位的先验）时只用云的拟合会落在哪里：我们的正式样本约 563 pc，逐条视线的样本约 1,260 pc，而 K24 为 798 pc；所以在我们的流程中 K24 的值是先验与数据的折中，给数据更多权重会使拟合越过它。审稿人指出，这仍依赖一个相关参数（包络中心 s₀）的先验（去掉它两个样本都会上移），所以早先宽度"部分复现"的结果是先验与权重的巧合。这一系列检验到此为止。
 - 2026-11-29：R-WCTL（T-065，事后）：权重对照发现权重与样本都对 R-DIAG 的改善有贡献（δ 依赖路径：正式样本上 19%，重建样本上 49%；份额不可加，随先验宽度而变；审稿，事后）；计数参数受 K24 先验影响很大（δ 与 γ 主要由先验约束），所以部分复现取决于先验宽度与总权重；更新第三部分；独立审稿已做；后续 T-074。
 - 2026-11-24：R-DIAG（T-061，事后）：用 K24 逐条视线的云样本时第 (3) 列部分复现（6 个中 3–4 个；可能部分来自更大的总权重，T-065）；s 的起点精确简并，其标签撤回；我们的曲线与 K24 公布的曲线吻合；更新第三部分；独立审稿已做。
 - 2026-11-22：R-CONV 与 T8-P（T-056，事后）：16 种约定下第 (3) 列都未复现；T8-P 由先验决定（数据偏好 59 km/s/kpc）；更新第三部分；独立审稿已做；逐云诊断登记为 T-061。
