@@ -738,8 +738,10 @@ calibrated. A calibration of (iii) by injection and that check are registered as
 The plan of section 2 (T-083); `summary.json` `post_hoc_dr4.t083`. The pre-registered DR4 verdicts and the other
 post-hoc readouts are unchanged.
 
-*(A), (C).* In DR4's AstroSpectroSB1 model K is tied to the astrometry (eq. 11.110) and the column order is the one we
-use, so the K correlations of 6i are the parameterisation, not an order error; the DR4 known-issue lists do not apply.
+*(A), (C).* The column order of DR4's AstroSpectroSB1 solutions matches the data model's `bit_index` table, so the K
+correlations of 6i are not an order error. How they arise is only inferred: eq. 11.110 ties the model's K to the
+astrometry, but a K derived that way would correlate negatively with the parallax, while all 42 cached rows are
+positive, so that sign stays unexplained. The DR4 known-issue lists do not apply.
 
 *(B) 5296919570584886016* (the only source the rule passes; M1 1.54 Msun FLAME, M2 3.34 Msun, lum_flame 126 Lsun),
 200 mocks per configuration, fractions of mocks:
@@ -1047,8 +1049,8 @@ sample (T-079).
   measuring how often each is called dark-consistent; check the DR4 AstroSpectroSB1 parameterisation and correlation
   order around K (the anomalous corr(i, K) and corr(parallax, K)); check the DR4 known-issue lists for the survivors
   (T-083). A high-resolution spectrum of 5296919570584886016 would be decisive but is outside this project. *Done
-  2026-12-03 (5h): the rule has power for a dark companion but does not separate it from an inner triple; K is tied to
-  the astrometry in DR4's model; the known-issue lists do not apply.*
+  2026-12-03 (5h): the rule has power for a dark companion but does not separate it from an inner triple; the column
+  order around K is right (the sign of corr(parallax, K) unexplained); the known-issue lists do not apply.*
 
 - *2026-12-03 (T-083 referee):* an evolution-limited luminous null (main-sequence members at or below M1, isochrone
   G-band light, triples and white-dwarf inner systems), truths from the posteriors, systematics (rho offset,
