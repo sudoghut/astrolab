@@ -9,7 +9,19 @@
   "unvalidated_types": [
    "OrbitalAlternative",
    "OrbitalPoorlyConstrained"
-  ]
+  ],
+  "post_hoc": {
+   "plx_shift_mas": 0.03,
+   "giant_m1": [
+    1.0,
+    1.5
+   ],
+   "rv_grvs_max": 12.0,
+   "exclude_types": [
+    "VIMO",
+    "AstroSpectroSB2"
+   ]
+  }
  },
  "astrometric_types": [
   "AstroSpectroSB1",
@@ -292,6 +304,85 @@
    "neighbourhood": "gaiadr4.dr3_neighbourhood: 2 matched",
    "reasons": {}
   }
+ },
+ "post_hoc_dr4": {
+  "n_survivors": 51,
+  "n_matched": 50,
+  "a_n_m2_gt_min": {
+   "dr3_orbit_dr3_m1": 50,
+   "dr3_orbit_dr4_m1": 11,
+   "dr4_orbit_dr3_m1": 41,
+   "dr4_orbit_dr4_m1": 9
+  },
+  "a_mass_below": {
+   "n": 41,
+   "m1_driven": 32,
+   "orbit_driven": 9
+  },
+  "b_parallax_shift": {
+   "+0.030": {
+    "matched_m2_gt_min": 4,
+    "persists_m2_gt_min": 4
+   },
+   "-0.030": {
+    "matched_m2_gt_min": 13,
+    "persists_m2_gt_min": 9
+   }
+  },
+  "c_giant_m1": {
+   "1": {
+    "persists_m2_gt_min": 1
+   },
+   "1.5": {
+    "persists_m2_gt_min": 2
+   }
+  },
+  "c_n_giants_matched": 48,
+  "c_persists_m2_gt_m1": 5,
+  "d_survivors": {
+   "n_rv_applicable": 27,
+   "n_rv_informative": 22,
+   "n_informative_rv_vetoed": 0,
+   "rv_half_weak": false
+  },
+  "d_controls": {
+   "n_rv_applicable": 18,
+   "n_rv_informative": 3,
+   "n_informative_rv_vetoed": 0,
+   "rv_half_weak": true
+  },
+  "b_targets": {
+   "Gaia BH1": {
+    "m2_central": 10.358386904372107,
+    "parallax_dr4": 2.0584289088645567,
+    "m2_plx+0.030": 9.980373415065905,
+    "m2_plx-0.030": 10.75856938510979,
+    "parallax_dr3": 2.0954515888832432,
+    "m2_with_dr3_parallax": 9.89491736906308
+   },
+   "Gaia BH2": {
+    "m2_central": 10.278443569297918,
+    "parallax_dr4": 0.7868444460081286,
+    "m2_plx+0.030": 9.358195856811939,
+    "m2_plx-0.030": 11.345806107589329,
+    "parallax_dr3": 0.8591918579064037,
+    "m2_with_dr3_parallax": 8.261992937477917
+   },
+   "Gaia BH3": {
+    "m2_central": 34.49839595113092,
+    "parallax_dr4": 1.6598970710388363,
+    "m2_plx+0.030": 32.767986507432,
+    "m2_plx-0.030": 36.35829941691397
+   }
+  },
+  "e_screen_rows_without": {
+   "excluded": [
+    "VIMO",
+    "AstroSpectroSB2"
+   ],
+   "rows": 134035
+  },
+  "note": "Post-hoc (T-078, README section 2 'Post-hoc DR4 decomposition'); readouts only, no DR4 verdict or label changes. DR4 known-issue lists: not checked (not published as an archive table)."
  },
  "post_hoc": {
   "note": "Added 2026-11-11 after referee review; not pre-registered. Controls judged on their primary solution from 2026-11-14 (no DR3 verdict or count changes).",
