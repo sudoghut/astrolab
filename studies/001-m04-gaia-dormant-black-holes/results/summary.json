@@ -20,7 +20,8 @@
    "exclude_types": [
     "VIMO",
     "AstroSpectroSB2"
-   ]
+   ],
+   "plx_floor_mas": 0.007
   }
  },
  "astrometric_types": [
@@ -360,6 +361,16 @@
    "n_informative_rv_vetoed": 0,
    "rv_half_weak": true
   },
+  "f_bias_corrected": {
+   "n_matched": 50,
+   "n_without_bias": 0,
+   "median_bias_mas": -0.059791061979597764,
+   "n_m2_gt_min": 4,
+   "persists_m2_gt_min": 4,
+   "n_persists": 9,
+   "mass_below_m2_gt_min": 0,
+   "n_m2_gt_min_with_dr3_m1": 27
+  },
   "b_targets": {
    "Gaia BH1": {
     "m2_central": 10.358386904372107,
@@ -474,6 +485,116 @@
     "n": 20000,
     "seed": 42,
     "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"
+   }
+  },
+  "r_dr4_bias_corrected": {
+   "Gaia BH1": {
+    "status": "computed",
+    "m2": [
+     8.911911392842608,
+     9.701234980843237,
+     10.522379982937009
+    ],
+    "f_m": [
+     7.315091562901396,
+     8.081971741204015,
+     8.874767695952496
+    ],
+    "a0_mas": [
+     2.6107325374773915,
+     2.696094547963506,
+     2.779328012553238
+    ],
+    "parallax": [
+     2.097852466152667,
+     2.1122207753884483,
+     2.1266819038166878
+    ],
+    "deviation_sigma": 0.09845382304958855,
+    "sigma_combined": 0.8251074293206685,
+    "pass_2sigma": true,
+    "label": "post-hoc pass",
+    "n": 20000,
+    "seed": 42,
+    "note": "post hoc (T-081: bias-corrected parallax, floor): not the pre-registered R1-R3",
+    "parallax_bias": -0.05384551524471551,
+    "parallax_floor": 0.007,
+    "vs_dr4_paper": {
+     "m2": 8.69,
+     "deviation_sigma": 1.2187957679830337
+    }
+   },
+   "Gaia BH2": {
+    "status": "computed",
+    "m2": [
+     8.176278024826974,
+     8.548191774482227,
+     8.921092885597535
+    ],
+    "f_m": [
+     6.51813022683543,
+     6.75440013588604,
+     6.996488929844992
+    ],
+    "a0_mas": [
+     3.6803660028872716,
+     3.6887889476786624,
+     3.6974337447975114
+    ],
+    "parallax": [
+     0.8376827922857822,
+     0.8472230029455234,
+     0.8570348967567247
+    ],
+    "deviation_sigma": -0.7356732610074009,
+    "sigma_combined": 0.47821260356264905,
+    "pass_2sigma": true,
+    "label": "post-hoc pass",
+    "n": 20000,
+    "seed": 42,
+    "note": "post hoc (T-081: bias-corrected parallax, floor): not the pre-registered R1-R3",
+    "parallax_bias": -0.060452205234006046,
+    "parallax_floor": 0.007,
+    "vs_dr4_paper": {
+     "m2": 8.89,
+     "deviation_sigma": -0.8513675778845669
+    }
+   },
+   "Gaia BH3": {
+    "status": "computed",
+    "m2": [
+     31.144460077439767,
+     31.883092128848958,
+     32.64386922294427
+    ],
+    "f_m": [
+     29.68629350423368,
+     30.41556140182084,
+     31.17462272829246
+    ],
+    "a0_mas": [
+     26.389739188702535,
+     26.88658278015202,
+     27.379253602693485
+    ],
+    "parallax": [
+     1.693341879934727,
+     1.7061081358366965,
+     1.7189340597466858
+    ],
+    "deviation_sigma": -0.7352501244967957,
+    "sigma_combined": 1.1110611803162032,
+    "pass_2sigma": true,
+    "label": "post-hoc pass",
+    "n": 20000,
+    "seed": 42,
+    "note": "post hoc (T-081: bias-corrected parallax, floor): not the pre-registered R1-R3",
+    "parallax_bias": -0.046244365257830024,
+    "parallax_floor": 0.007,
+    "vs_dr4_paper": {
+     "m2": 31.11,
+     "deviation_sigma": 0.7946590249783793
+    }
    }
   },
   "e_screen_rows_without": {
