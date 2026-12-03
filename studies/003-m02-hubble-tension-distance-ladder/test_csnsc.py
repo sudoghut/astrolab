@@ -72,7 +72,11 @@ def test_mock_o_adds_offset_on_the_host_rows_only():
 
 
 def test_percentile_inside_and_readings():
-    assert csnsc.percentile([0, 0, 1, 2], 0.0) == 0.5
+    assert csnsc.percentile([0, 0, 1, 2], 0.0) == 0.25                   # mid-rank: half of the 2 ties
+    assert csnsc.percentile([0, 0, 1, 2], 1.5) == 0.75
+    assert csnsc.percentile([0.0] * 9 + [1.0] * 191, 0.0) == 0.0225      # R2-RE-SN's P zero mass (S-1 case)
+    assert csnsc.percentile([0.0] * 9 + [1.0] * 191, 5e-7) == 0.0225     # within the tie tolerance
+    assert csnsc.zero_mass([0, 1e-7, 0.5, 2]) == 0.5
     assert csnsc.inside(0.5, 0.05, [0.05, 0.95]) and not csnsc.inside(0.5, 0.97, [0.05, 0.95])
     assert not csnsc.inside(None, 0.5, [0.05, 0.95])
     r = csnsc.reading_c
@@ -149,3 +153,87 @@ def test_s1_failure_is_not_evaluable(ladder, monkeypatch):
     out = csnsc.run(lad["L"], lad["y"], lad["C"], lad["rows_a"], lad["cls"], lad["nz"], names, t6, P,
                     lambda m: None, {"D": 99.0, "mocks": {"P": [{"D": 0.0}]}}, test_sn._consts())
     assert out["status"] == "not evaluable" and "S1" in out["checks"]["problem"]
+
+
+def _summary_file(tmp_path):
+    return tmp_path
+
+
+def test_csc_summary_from_file(tmp_path):
+    assert RUN.csc_summary_from_file(tmp_path)["status"].startswith("not run")
+    (tmp_path / "r2_re_sn_sc.json").write_text(json.dumps({"status": "evaluated", "reading": "x", "reading_a": "y"}),
+                                               encoding="utf-8")
+    assert RUN.csc_summary_from_file(tmp_path)["reading"] == "x"
+
+
+def test_preflight_refusals(tmp_path, monkeypatch):
+    class Ctx:
+        results = tmp_path
+
+        def log(self, m):
+            pass
+    P = dict(RUN.PARAMS, csc_check=True, csc_only=True)
+    monkeypatch.setenv("OMP_NUM_THREADS", "1")
+    monkeypatch.setenv("MKL_NUM_THREADS", "1")
+    monkeypatch.setenv("OPENBLAS_NUM_THREADS", "1")
+    with pytest.raises(ValueError, match="csc_check"):
+        RUN.csc_preflight(Ctx(), dict(P, csc_check=False))
+    with pytest.raises(RuntimeError, match="fixed values"):
+        RUN.csc_preflight(Ctx(), dict(P, csc_delta=0.3))
+    with pytest.raises(RuntimeError, match="fixed values"):
+        RUN.csc_preflight(Ctx(), dict(P, csn_n_mocks=10))
+    with pytest.raises(RuntimeError, match="run the full study first"):
+        RUN.csc_preflight(Ctx(), P)                      # no summary.json in tmp_path
+    (tmp_path / "summary.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "r2_re_sn_sc.json").write_text(json.dumps({"stage": "full", "settings": {}}), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="csc_rerun_reason"):
+        RUN.csc_preflight(Ctx(), P)
+    monkeypatch.setenv("OMP_NUM_THREADS", "4")
+    with pytest.raises(RuntimeError, match="one thread"):
+        RUN.csc_preflight(Ctx(), P)
+
+
+def test_preflight_exploration_reads_the_study_record(tmp_path, monkeypatch):
+    class Ctx:
+        results = tmp_path
+        max_save_bytes = 10 ** 6
+    monkeypatch.setattr(RUN, "formal_csc_done", lambda path=None: True)
+    rec = RUN.csc_preflight(Ctx(), dict(RUN.PARAMS, csc_check=True, csc_only=True))
+    assert rec["status"] == "evaluated" and "mocks" in rec        # from the study's results/, not tmp_path
+
+
+def test_p_mocks_equal_csn_mock_u():
+    ns, nh = 5, 4
+    KW = np.tril(np.ones((ns + nh, ns + nh))) * 0.1 + np.eye(ns + nh)
+    Zs = csn.design(ns, [[0, 1], [2], [3, 4]])
+    Zh = csn.design(nh, [[0], [1], [2, 3]])
+    ZH = csn.design(ns, [[0, 1, 2], [3, 4]])
+    P = dict(RUN.PARAMS)
+    draws = csn.mock_draws(P["csn_mock_seeds"], 7, ns + nh, 3, 3, 2)
+    a = csn.mock_u("P", KW, ns, Zs, Zh, ZH, draws, P)
+    o = csnsc.mock_o(KW, ns, Zs, Zh, np.zeros(ns), draws, 0.0, P["csn_tau_hf_ref"])
+    eps, bc, bh, _ = draws
+    assert np.allclose(a[ns:], o[ns:])                     # same HF part at tau_hf
+    assert np.allclose(a[:ns] - (KW @ eps)[:ns], P["csn_tau_ref"] * (Zs @ bc))
+
+
+def test_s3_failure_without_offset_host(ladder, monkeypatch):
+    lad = ladder
+    test_sn._small_expected(monkeypatch, lad)
+    P = {**RUN.PARAMS, **csn.PREREGISTERED, "csn_n_mocks": 1, "csn_grid_step": 0.1}
+    out = csnsc.run(lad["L"], lad["y"], lad["C"], lad["rows_a"], lad["cls"], lad["nz"], lad["names"], lad["t6"], P,
+                    lambda m: None, {"D": 0.0, "mocks": {"P": [{"D": 0.0}]}}, test_sn._consts())
+    assert out["status"] == "not evaluable" and out["checks"]["problem"].startswith("S3")
+
+
+def test_s2_failure_is_not_evaluable(ladder, monkeypatch):
+    lad = ladder
+    names = list(lad["names"])
+    names[5] = csnsc.OFFSET_HOST
+    t6 = {(csnsc.OFFSET_HOST if k == lad["names"][5] else k): v for k, v in lad["t6"].items()}
+    sn_out, _ = test_sn._run_small(dict(lad, names=names, t6=t6), monkeypatch, n_mocks=2, repro_ok=True)
+    bad = dict(sn_out, mocks={"P": [{"D": m["D"] + 1.0} for m in sn_out["mocks"]["P"]]})
+    P = {**RUN.PARAMS, **csn.PREREGISTERED, "csn_n_mocks": 2, "csn_grid_step": 0.1}
+    out = csnsc.run(lad["L"], lad["y"], lad["C"], lad["rows_a"], lad["cls"], lad["nz"], names, t6, P,
+                    lambda m: None, bad, test_sn._consts())
+    assert out["status"] == "not evaluable" and out["checks"]["problem"].startswith("S2")
