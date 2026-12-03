@@ -231,5 +231,21 @@
   "tau_common": 0.032201660312483844,
   "qualifier_B": "not identifiable"
  },
+ "R2_RE_SN_SC": {
+  "status": "evaluated",
+  "reading": "D and its N5584-out value do not separate one offset host from a diffuse calibrator scatter",
+  "reading_a": "R2-RE-SN's D depends on C's relative normalisation within the scanned range",
+  "grid_n_ge_4": 5,
+  "grid_D_min": 0.0,
+  "grid_D_max": 7.866251495966026,
+  "D_without_N5584": 0.0003076230855185713,
+  "loo_others_min": 1.2553056536871736,
+  "loo_others_max": 2.7133780689205196,
+  "inside": {
+   "P": true,
+   "O14": true,
+   "O31": true
+  }
+ },
  "runtime_s": 33374.32105920001
 }
