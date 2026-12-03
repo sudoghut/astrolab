@@ -444,6 +444,10 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
+- 2026-12-03: post hoc (T-082), with the full uncertainties and BH3 as a check that passes, one source
+  (5296919570584886016) has an unseen companion of about 3 Msun whose light is below that of one equal-mass pair of
+  main-sequence stars; this does not exclude other luminous configurations, the companion is in the mass gap and below
+  the DR4 paper's 5 Msun threshold, and no black-hole claim is made (calibration T-083).
 - 2026-12-03: post hoc (T-079), none of the 9 DR3 candidates that persist on DR4 is confirmed: their masses depend on
   uncertain primary masses (two Gaia mass estimates differ by up to 40%), six of the nine have a companion lighter than
   the star, and the RV-versus-astrometry size check shows luminous light in several; one (5296919570584886016) stays
@@ -754,6 +758,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-03：事后（T-082），在计入全部不确定度、并以 BH3 检验通过的前提下，有一个源（5296919570584886016）有一个约 3 M☉ 的看不见的伴星，其光度低于一对等质量主序星；这不能排除其他发光组合，伴星在质量间隙、低于 DR4 论文 5 M☉ 的门槛，不作黑洞声明（校准见 T-083）。
 - 2026-12-03：事后（T-079），在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认：它们的质量依赖不确定的主星质量（两种 Gaia 质量估计相差可达 40%），9 个中 6 个的伴星比主星轻，视向速度与天体测量的轨道尺度比较显示其中几个有发光成分；有 1 个（5296919570584886016）仍与约 3.1-3.4 M☉ 的暗伴星相容，但不能排除内层双星（T-082）。这一比较也支持视差偏差改正。
 - 2026-12-03：事后，用 DR4 视差偏差改正后（T-081），三个黑洞都与原论文在 2 sigma 内相符（BH1 9.70、BH2 8.55、BH3 31.88 M☉；我们的改正后视差与 DR4 休眠黑洞论文相符）；9 个剩余的 DR3 候选中 4 个仍刚好高于 3 M☉，由 DR4 的主星质量决定（其中 3 个主星质量很大）。
 - 2026-12-03：用 DR4 协方差做事后 R1-R3（T-077）：BH1 与 BH3 与原论文相差在 2 sigma 之内，BH2 高 2.9 sigma；审稿认为这很可能主要来自未改正的 DR4 视差（待零点改正后的重跑 T-081 核实）。
