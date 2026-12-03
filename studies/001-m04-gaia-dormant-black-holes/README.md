@@ -497,7 +497,11 @@ instead of from the coeval age.)
   P(N >= 1) >= 0.05, "the rule cannot exclude a coeval equal-split luminous companion across the survivors"; otherwise
   "even a coeval equal-split luminous companion is unlikely to produce the dark-consistent source (P < 0.05)"; "not
   evaluable" if no source is evaluable. The dark model can produce the observed count as well, so neither outcome
-  is evidence for a dark companion. luminous_max and sigma_sys = 0 are reported without a threshold.
+  is evidence for a dark companion. luminous_max and sigma_sys = 0 are reported without a threshold. Given T-083
+  (the equal triple at about 0.42 of the pair's light sits below the x0.5 point, 0.11), "cannot exclude" is near
+  certain before the run; the survey null adds the numbers: lambda and the other survivors' p_s, robustness to
+  sigma_sys and to posterior-drawn truth, and the luminous_max end of the bracket. P(N >= 1) is also reported with each
+  p_s moved by its binomial error (± sqrt(p (1 − p) / n)), so a reading near the threshold can be seen to be fragile.
 - *Seen before writing this.* T-082 (one source dark-consistent: 5296919570584886016, M2 3.34 Msun, M1 1.54 Msun) and
   T-083 (its equal triple of 1.11 Msun stars passes in 0.49 of the mocks; a pair with half the rule's light in 0.11,
   with the rule's light in 0.005). 25 of 33 survivors pass (ii) in the data.
@@ -509,10 +513,11 @@ instead of from the coeval age.)
   light, so p_s about 0.1-0.3 for that source and P(N >= 1) above 0.05.
 - *Not modelled.* M1 errors (M1 is held at its base value in the truth); the G-band light (for a cool giant and a hotter
   main-sequence companion the G-band light ratio exceeds the bolometric one, so the bolometric null is too faint and
-  favours "not unlikely"); a red-clump giant may have had a higher initial mass than its current M1 (mass lost on the
-  red-giant branch), which would allow slightly heavier, brighter members (also favours "not unlikely"); line blending (a damped K); white-dwarf inner companions and higher multiplicity (fainter);
+  favours "cannot exclude"); a red-clump giant may have had a higher initial mass than its current M1 (mass lost on the
+  red-giant branch), which would allow slightly heavier, brighter members (also favours "cannot exclude"); line blending (a damped K); white-dwarf inner companions and higher multiplicity (fainter);
   a giant is older than tau(M1) by its post-main-sequence time and L_TAMS / L_ZAMS is about 2-2.5 for 1-1.5 Msun, so
-  members near M1 are slightly brighter than modelled (favours "unlikely" for luminous_max); sigma_sys = 0.02 mas is an
+  members near M1 (and the 1.11 Msun members of luminous_equal) are slightly brighter than modelled (favours
+  "unlikely" for both luminous models); sigma_sys = 0.02 mas is an
   assumed scale, not a measured one. The rule's binary outcome is used rather than the
   continuous statistic.
 - Output: `summary.json` `post_hoc_dr4.t084`.

@@ -786,11 +786,12 @@ def test_null_mocks_dark_and_luminous():
 
 
 def test_t084_summary_and_reading():
-    per = {"a": {"frac_dark_consistent": 0.0}, "b": {"frac_dark_consistent": 0.3},
+    per = {"a": {"frac_dark_consistent": 0.0, "n_mocks": 100}, "b": {"frac_dark_consistent": 0.3, "n_mocks": 100},
            "c": {"status": "not evaluable"}}
     s = sel.t084_summary(per, 1)
     assert s["n_sources"] == 2 and s["n_not_evaluable_sources"] == 1
     assert abs(s["lambda"] - 0.3) < 1e-12 and abs(s["p_at_least_one"] - 0.3) < 1e-12
+    assert s["p_at_least_one_binomial_lo"] < 0.3 < s["p_at_least_one_binomial_hi"]
     assert sel.t084_reading(s) == sel.T084_EXPECTED
     assert sel.t084_reading({"n_sources": 5, "p_at_least_one": 0.01}) == sel.T084_UNLIKELY
     assert sel.t084_reading(sel.t084_summary({}, 1)) == "not evaluable"

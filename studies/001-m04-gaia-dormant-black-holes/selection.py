@@ -722,8 +722,13 @@ def t084_summary(per_source, n_observed):
     p = {sid: v["frac_dark_consistent"] for sid, v in per_source.items()
          if "frac_dark_consistent" in v and np.isfinite(v["frac_dark_consistent"])}
     arr = np.array(list(p.values()), dtype=float)
+    n_ev = np.array([per_source[s]["n_mocks"] - per_source[s].get("n_not_evaluable", 0) for s in p], dtype=float)
+    se = np.sqrt(arr * (1 - arr) / np.maximum(n_ev, 1)) if len(arr) else arr
+    p_lo, p_hi = np.clip(arr - se, 0, 1), np.clip(arr + se, 0, 1)
     return {"n_sources": len(p), "n_not_evaluable_sources": len(per_source) - len(p),
             "lambda": float(arr.sum()), "p_at_least_one": float(1 - np.prod(1 - arr)) if len(arr) else 0.0,
+            "p_at_least_one_binomial_lo": float(1 - np.prod(1 - p_lo)) if len(arr) else 0.0,
+            "p_at_least_one_binomial_hi": float(1 - np.prod(1 - p_hi)) if len(arr) else 0.0,
             "n_observed": int(n_observed), "per_source": {k: round(v, 4) for k, v in p.items()},
             "n_mocks_not_evaluable": int(sum(v.get("n_not_evaluable", 0) for v in per_source.values()))}
 
