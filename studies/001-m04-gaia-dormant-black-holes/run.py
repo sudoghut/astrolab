@@ -647,20 +647,33 @@ def t086(f_rows, sample, params, ok_rows):
     cand = [r for r in f_rows if "_t085_args" in r]
     k_sv = [sel.snr(r["_t085_args"][0], "semi_amplitude_primary", "semi_amplitude_primary_error") for r in cand]
     a_sv = [sel.snr(r["_t085_args"][0], "semi_major_axis", "semi_major_axis_error") for r in cand]
-    k_cut = float(np.nanpercentile(k_sv, ph["t086_match_pct"])) if cand else float("nan")
-    a_cut = float(np.nanpercentile(a_sv, ph["t086_match_pct"])) if cand else float("nan")
-    matched = [r for r in rows if sel.snr(r, "semi_amplitude_primary", "semi_amplitude_primary_error") >= k_cut
-               and sel.snr(r, "semi_major_axis", "semi_major_axis_error") >= a_cut]
-    em = sel.error_model(matched, ph["plx_floor_mas"])
-    res86 = {"match": {"pct": ph["t086_match_pct"], "k_snr_cut": k_cut, "a0_snr_cut": a_cut, "n_matched": len(matched),
+    pct_used, matched, k_cut, a_cut = None, [], float("nan"), float("nan")
+    for pct in [ph["t086_match_pct"]] + [x for x in (10, 5, 0) if x < ph["t086_match_pct"]]:
+        if not cand:
+            break
+        k_cut = float(np.nanpercentile(k_sv, pct))
+        a_cut = float(np.nanpercentile(a_sv, pct))
+        matched = [r for r in rows if sel.snr(r, "semi_amplitude_primary", "semi_amplitude_primary_error") >= k_cut
+                   and sel.snr(r, "semi_major_axis", "semi_major_axis_error") >= a_cut]
+        pct_used = pct
+        if len(matched) >= 100:
+            break
+    em = (sel.error_model(matched, ph["plx_floor_mas"]) if len(matched) >= 100
+          else {"status": "not evaluable", "n_ok": len(matched)})
+    res86 = {"match": {"pct_used": pct_used, "k_snr_cut": k_cut, "a0_snr_cut": a_cut, "n_matched": len(matched),
                        "n_reference": len(rows)},
              "error_model_matched": em,
              "error_model_matched_no_corr": sel.error_model(sel.zero_correlations(matched), ph["plx_floor_mas"]),
              "error_model_all_no_corr": sel.error_model(sel.zero_correlations(rows), ph["plx_floor_mas"]),
              "error_reading": sel.t085_error_reading(em)}
-    if em.get("status") == "not evaluable":
-        res86["data_reading"] = res86["survey_reading"] = "not evaluable"
-        return res86
+    if em.get("status") == "not evaluable":       # README: fall back to T-085's all-row (s, delta)
+        em = sel.error_model(rows, ph["plx_floor_mas"])
+        res86["fallback_all_rows"] = True
+        if em.get("status") == "not evaluable":
+            res86["data_reading"] = res86["survey_reading"] = "not evaluable"
+            return res86
+    else:
+        res86["ci_widths"] = {"s": em["s_ci95"][1] - em["s_ci95"][0], "delta": em["delta_ci95"][1] - em["delta_ci95"][0]}
     errs = (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError)
     common = np.random.default_rng(86086).normal(em["delta_mas"], em["delta_sd_boot"], ph["t085_n_mocks"])
     n_obs = sum(r["t082"]["dark_consistent"] for r in ok_rows)
@@ -701,6 +714,7 @@ def t086(f_rows, sample, params, ok_rows):
     res86["data"], res86["survey"] = data, survey
     evaluated = [int(r["source_id"]) for r in cand]
     res86["data_reading"] = ("not evaluable" if T085_SID not in evaluated or not data["ps"]["n_evaluated"]
+                             or T085_SID in data["ps"]["failed"]
                              else f"{T085_SID} stays dark-consistent under the matched error model"
                              if T085_SID in data["ps"]["dark_consistent"]
                              else f"{T085_SID} does not stay dark-consistent under the matched error model")

@@ -582,11 +582,14 @@ the T-085 reference sample (2,738 rows) is reused, no new query.
 
 - *Matched reference rows.* Rows whose K S/N (|K| / sigma_K) and a0 S/N (a0 / sigma_a0) are both at least the 16th
   percentile of the same quantities over the 33 AstroSpectroSB1 survivors (computed in `run.py` from the survivors'
-  DR4 solutions; the cut values are reported).
+  DR4 solutions; the cut values are reported). If fewer than 100 rows match, the percentile is lowered through 10, 5
+  and 0 until at least 100 do (the percentile used is reported); with fewer than 100 even at 0, reading 1 is "not
+  evaluable" and readings 2 and 3 use T-085's all-row (s, delta). The interval widths are reported next to reading 1.
 - *Error model* (`error_model` as in T-085) on the matched rows, with the catalogue correlations and with them set to
   zero; also on all rows with them set to zero.
 - *Primary model for readings 2 and 3:* the matched (s, delta), no noise scaling (s_z = 1: the scatter is not
-  rescaled, since s_z < 1 rests on the unexplained catalogue correlations and was measured on rho only), the common
+  rescaled, since s_z < 1 rests on the unexplained catalogue correlations and was measured on rho only; s_z = 1 stays
+  primary even if the matched s_z comes out above 1, which then understates the scatter and is reported), the common
   delta_k ~ N(delta, its bootstrap spread) as in T-085, plus a per-source parallax zero-point term N(0, sigma_ps) drawn
   independently for each source and mock, sigma_ps = 0.015 mas (`PARAMS["post_hoc"]["t086_ps_sd_mas"]`; an assumed
   scale of zero-point variation with position, magnitude and colour, from the literature the T-085 referee cited,
@@ -608,7 +611,8 @@ the T-085 reference sample (2,738 rows) is reused, no new query.
   correlations zeroed near 1; 5296919570584886016 probably stays dark-consistent, though the added parallax variance
   (0.015 mas on a corrected parallax of about 0.41 mas) widens its rho and may push condition (iii) below 97.7%; the
   survey reads "cannot exclude", with a dark mean count back near T-084's 2.7.
-- *Not modelled.* sigma_ps is assumed, not measured; the matched rows still differ from the survivors in a0 and K
+- *Not modelled.* sigma_ps is assumed, not measured, and partly double counts zero-point scatter already in the
+  reference residuals (conservative: it widens rho); the matched rows still differ from the survivors in a0 and K
   themselves; the T-084 and T-085 caveats (G band, line blending, luminosity) stand.
 - Output: `summary.json` `post_hoc_dr4.t086`.
 
