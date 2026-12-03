@@ -721,3 +721,27 @@ def test_rho_mc_circular_and_invalid():
     bad = dict(_sb1_row(), parallax=np.nan)
     with pytest.raises(ValueError):
         sel.rho_mc(bad, 0.0, 0.0, {"m": 1.0}, n=50)
+
+
+# ---- T-083 (post hoc)
+
+def test_injected_truth_dark_and_luminous():
+    import pytest
+    from astrolab import orbits
+    tr = sel.injected_truth(1.0, [(3.0, 0.0)], 100.0, 1.0, 800.0, 0.2, 60.0)
+    assert tr["beta"] == 0.0 and tr["semi_major_axis"] == pytest.approx(tr["a1_au"] * 1.0)   # dark: a0 = a1
+    # rho of the truth is 1 for a dark companion
+    rho = sel.a1_ratio(tr["semi_major_axis"], 1.0, tr["semi_amplitude_primary"], 800.0, 0.2, 60.0)
+    assert rho == pytest.approx(1.0, rel=1e-9)
+    lum = sel.injected_truth(1.0, [(1.5, 5.0), (1.5, 5.0)], 100.0, 1.0, 800.0, 0.2, 60.0)
+    rho_l = sel.a1_ratio(lum["semi_major_axis"], 1.0, lum["semi_amplitude_primary"], 800.0, 0.2, 60.0)
+    assert rho_l == pytest.approx(1 - lum["beta"] / lum["B"], rel=1e-9)
+
+
+def test_injection_mocks_separate_dark_from_bright_pair():
+    row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-4)
+    m1s = {"flame": 1.0}
+    out = sel.injection_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0,
+                              {"dark": [(3.0, 0.0)], "bright": [(1.5, 50.0), (1.5, 50.0)]}, n_mocks=5, n_draws=200)
+    assert out["dark"]["frac_dark_consistent"] == 1.0
+    assert out["bright"]["frac_dark_consistent"] == 0.0
