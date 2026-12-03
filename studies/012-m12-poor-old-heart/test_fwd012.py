@@ -46,3 +46,17 @@ def test_off_plane_and_density_gate():
     assert FW.density_gate({"a": "x", "b": "x"}) == "x"
     assert FW.density_gate({"a": "x", "b": "y"}) == "undetermined (density)"
 
+
+def test_straddling_and_two_centres():
+    assert FW.window_label([16000, 20000]) == "consistent only at some zero points"
+    assert FW.density_gate({"a": "not consistent at any zero point", "b": "not consistent at any zero point"},
+                           {"0": [16000, 20000]}) == "undetermined (density)"
+    assert FW.density_gate({"a": "not consistent at any zero point"}, {"0": [20000, 21000]}) == \
+        "not consistent at any zero point"
+    # the density centre (R0_density) moves the posterior; the count boundary stays at R0
+    l = np.array([0.0]); b = np.array([0.0])
+    a, _ = FW.inside_probabilities(l, b, np.array([1 / 5.0]), np.array([0.05]), "sph", [2.7], 0.0, 8.122)
+    c, _ = FW.inside_probabilities(l, b, np.array([1 / 5.0]), np.array([0.05]), "sph", [2.7], 0.0, 8.122,
+                                   R0_density=9.0)
+    assert abs(a[0] - c[0]) > 1e-3
+

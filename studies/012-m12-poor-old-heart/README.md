@@ -999,13 +999,14 @@ parallaxes; no new data; section 3 unchanged).
 
 - *Posterior per star.* For each star in the metallicity file with a parallax: on the T2a grid (300 nodes, 0.2-30 kpc),
   the posterior over its true parallax is n(ϖ) ∝ ϖ⁻⁴ ρ(r, z) (the T2 line-of-sight prior) times N(ϖ_raw + zp; ϖ,
-  σ_ϖ). Selection on observed quantities cancels in this posterior; the luminosity function is not in the prior (as in
-  T2a). The probabilities P(r < 4 kpc) (3D) and P(R < 4 kpc) (cylindrical) are summed over the stars below −2, −1.5 and
+  σ_ϖ). It conditions on the parallax alone: selection that depends only on the parallax cancels, but the magnitude
+  and luminosity cuts carry distance information through the luminosity function, which is not modelled (as in T2a),
+  so the count can be biased by it. The probabilities P(r < 4 kpc) (3D) and P(R < 4 kpc) (cylindrical) are summed over the stars below −2, −1.5 and
   −1, with a Poisson-binomial standard deviation.
 - *Densities, fixed from `results/t2.json` (revised at gate 1, before any count).* Four effective priors for the
   selected stars, each fitted to (or bracketing) the [M/H] < −1.5 stars and used for every threshold: the T2a version
-  (ii) spherical Gaussian, σ = 2.7128 kpc; a wider spherical Gaussian, σ = 3.6 kpc (T-069's T2-CAL puts the data's σ̂
-  above its σ = 3.6 kpc curve); T2b's flattened Gaussian (σ = 3.7355 kpc, q = 0.3967) and power law (r_c = 1.3909 kpc,
+  (ii) spherical Gaussian, σ = 2.7128 kpc; a wider spherical Gaussian, σ = 3.6 kpc (a sensitivity bound, not a fit:
+  T-069's T2-CAL puts the data's σ̂ above its σ = 3.6 kpc curve, ignoring the flux limit); T2b's flattened Gaussian (σ = 3.7355 kpc, q = 0.3967) and power law (r_c = 1.3909 kpc,
   α = 4.5585, q = 0.2285), whose shape label is "undetermined (checks failed)". The posterior of a star with a noisy
   parallax is largely its prior, so the density choice can decide the count.
 - *Convention.* The file's own (R22-CHK R1): radii counted about R0 = 8.122 kpc, the Sun in the plane (the file's
@@ -1013,8 +1014,11 @@ parallaxes; no new data; section 3 unchanged).
   densities are evaluated about R0 = 8.2 kpc, the value they were fitted with.
 - *Reading fixed now* (cylindrical R < 4 kpc, below −1.5, as S7R). For each density, over the three zero points: if
   every expected count lies in R22-CHK's window 17,100-18,900 for the two "∼18,000" statements, "consistent at every
-  zero point"; if some do, "consistent only at some zero points"; otherwise "not consistent at any zero point". The
-  reading is that label if all four densities give the same label, otherwise "undetermined (density)". "Consistent"
+  zero point"; if some do, or the counts lie on both sides of the window (the zero points sample a continuum),
+  "consistent only at some zero points"; otherwise "not consistent at any zero point". The reading is
+  "undetermined (density)" if, at some zero point, the four densities' counts lie on both sides of the window or if
+  the four labels differ; otherwise the common label. The spread (minimum and maximum over the densities at each zero
+  point) is reported next to the window. "Consistent"
   means that R22's number matches the model-expected true count, not that R22's (naive 1/ϖ) procedure is reproduced.
   The 3D version and the other thresholds are reported without a label; the Poisson-binomial SD is reported but does
   not enter the label (it ignores the density's own uncertainty).
