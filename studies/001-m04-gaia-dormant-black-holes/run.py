@@ -858,7 +858,7 @@ def t088_record(ctx, label):
             rec["uv_reading"] = "not evaluable"
         else:
             nuv = [r["nuvmag"] for r in rows if r.get("nuvmag") is not None]
-            rec["uv_reading"] = ("GALEX detects the source in the NUV" if nuv
+            rec["uv_reading"] = ("GALEX has an NUV detection within 5 arcsec (separation recorded)" if nuv
                                  else "no GALEX row within 5 arcsec (not observed or not detected; the catalogue "
                                       "lists detections only)" if not rows
                                  else "GALEX rows within 5 arcsec without an NUV magnitude")
