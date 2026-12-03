@@ -370,7 +370,7 @@ def test_post_hoc_survivors_cells_and_drivers():
     rows = [  # M1-driven mass-below: big DR3 M1, small DR4 M1, same orbit
         dict(has_dr4=True, label="mass-below", f_m_dr3=fm_for(3.5, 5.0), f_m_dr4=fm_for(3.5, 5.0), m1_dr3=5.0,
              m1_dr4=1.0, parallax_dr4=1.0, m2_dr4=float(orbits.companion_mass(fm_for(3.5, 5.0), 1.0)), giant=True,
-             rv_veto_applicable=True, grvs_mag=11.0, vetoed=False),
+             rv_veto_applicable=True, grvs_mag=11.0, veto_rv=True),
         # orbit-driven mass-below: the DR4 orbit is small with either M1
         dict(has_dr4=True, label="mass-below", f_m_dr3=fm_for(3.5, 1.0), f_m_dr4=fm_for(2.0, 1.0), m1_dr3=1.0,
              m1_dr4=1.0, parallax_dr4=1.0, m2_dr4=2.0, giant=False, rv_veto_applicable=True, grvs_mag=13.5),
@@ -386,7 +386,7 @@ def test_post_hoc_survivors_cells_and_drivers():
     assert out["b_parallax_shift"]["+0.030"]["persists_m2_gt_min"] == 1
     assert out["c_giant_m1"]["1"]["persists_m2_gt_min"] == 1 and out["c_n_giants_matched"] == 2
     assert out["c_persists_m2_gt_m1"] == 1
-    assert out["d_survivors"] == {"n_rv_applicable": 2, "n_rv_informative": 1, "n_informative_vetoed": 0,
+    assert out["d_survivors"] == {"n_rv_applicable": 2, "n_rv_informative": 1, "n_informative_rv_vetoed": 1,
                                   "rv_half_weak": True}
 
 
@@ -398,3 +398,57 @@ def test_dr4_criteria_returns_post_hoc_block(tmp_path):
     assert {"n_survivors", "n_matched", "d_controls"} <= set(post)
     assert all("has_dr4" in r for r in f_rows)
     assert all({"m1_dr4", "f_m_dr4", "parallax_dr4", "a0_dr4", "giant"} <= set(r) for r in f_rows if r["has_dr4"])
+
+
+def test_post_hoc_targets_shift_sign_and_dr3_parallax(tmp_path):
+    (tmp_path / "reproduction.json").write_text(json.dumps([
+        {"name": "Gaia BH1", "parallax_mas": 2.0}, {"name": "Gaia BH3", "parallax_mas": None}]), encoding="utf-8")
+    repro = [{"name": "Gaia BH1", "status": "computed", "f_m": [None, 8.0, None], "parallax_mas": 1.9, "m1": 0.93,
+              "m2": [None, 9.9, None]},
+             {"name": "Gaia BH3", "status": "computed", "f_m": [None, 33.0, None], "parallax_mas": 1.66, "m1": 0.76,
+              "m2": [None, 34.5, None]},
+             {"name": "Gaia BH2", "status": "unresolved"}]
+    out = run.post_hoc_targets(repro, tmp_path, 0.03)
+    assert set(out) == {"Gaia BH1", "Gaia BH3"}
+    b1 = out["Gaia BH1"]
+    assert b1["m2_plx+0.030"] < b1["m2_central"] < b1["m2_plx-0.030"]     # larger parallax -> smaller f_M
+    from astrolab import orbits
+    expect = float(orbits.companion_mass(8.0 * (1.9 / 2.0) ** 3, 0.93))
+    assert np.isclose(b1["m2_with_dr3_parallax"], expect)
+    assert "m2_with_dr3_parallax" not in out["Gaia BH3"]                  # no DR3 orbit
+
+
+def test_screen_types_override_only_changes_the_type_list():
+    from screen import screen_from_where, ASTROMETRIC_TYPES
+    for rel in ("dr3", "dr4"):
+        assert screen_from_where(rel) == screen_from_where(rel, types=None)
+    keep = [t for t in ASTROMETRIC_TYPES["dr4"] if t not in ("VIMO", "AstroSpectroSB2")]
+    q = screen_from_where("dr4", types=keep)
+    assert "'VIMO'" not in q and "'AstroSpectroSB2'" not in q and "'AstroSpectroSB1'" in q
+
+
+def test_post_hoc_params_merge_partial_override():
+    ph = run.post_hoc_params({"post_hoc": {"plx_shift_mas": 0.05}})
+    assert ph["plx_shift_mas"] == 0.05 and ph["giant_m1"] == [1.0, 1.5] and ph["rv_grvs_max"] == 12.0
+
+
+def test_fetch_solutions_dr4_grvs_only_differs_keeps_rv_amplitude():
+    seen = []
+
+    class Ctx(FakeCtx):
+        def tap(self, adql, **kw):
+            seen.append(adql)
+            return pd.DataFrame([solution(NEW, rv_amplitude_robust=10.0, grvs_mag=11.0),
+                                 solution(NEW, rv_amplitude_robust=10.0, grvs_mag=11.5)])
+    df = run.fetch_solutions(Ctx({}), "gaiadr4", "Gaia DR4", [NEW], "x")
+    assert "rv.grvs_mag AS grvs_mag" in seen[0]
+    r = df.iloc[0]
+    assert len(df) == 1 and r.rv_amplitude_robust == 10.0 and np.isnan(r.grvs_mag)
+    assert df.attrs["ambiguous_rv_sources"] == 0
+
+
+def test_rv_informative_handles_missing_grvs():
+    rows = [{"rv_veto_applicable": True, "grvs_mag": None}, {"rv_veto_applicable": True, "grvs_mag": np.nan},
+            {"rv_veto_applicable": True, "grvs_mag": 12.0, "veto_rv": False}]
+    out = sel.rv_informative(rows, 12.0)
+    assert out == {"n_rv_applicable": 3, "n_rv_informative": 1, "n_informative_rv_vetoed": 0, "rv_half_weak": True}

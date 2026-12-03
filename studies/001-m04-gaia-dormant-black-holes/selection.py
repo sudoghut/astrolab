@@ -376,9 +376,9 @@ def post_hoc_survivors(rows: list, ph: dict, m2_min: float) -> dict:
 
 def rv_informative(rows: list, grvs_max: float, weak_below=5) -> dict:
     """RV-informative = RV veto applicable and grvs_mag <= grvs_max (rows: dicts with rv_veto_applicable,
-    grvs_mag and optionally vetoed)."""
+    grvs_mag and veto_rv). Counts RV vetoes only (the type veto is not about RV information)."""
     app = [r for r in rows if bool(r.get("rv_veto_applicable"))]
     inf = [r for r in app if r.get("grvs_mag") is not None and np.isfinite(r["grvs_mag"]) and r["grvs_mag"] <= grvs_max]
     return {"n_rv_applicable": len(app), "n_rv_informative": len(inf),
-            "n_informative_vetoed": int(sum(bool(r.get("vetoed")) for r in inf)),
+            "n_informative_rv_vetoed": int(sum(bool(r.get("veto_rv")) for r in inf)),
             "rv_half_weak": len(inf) < weak_below}
