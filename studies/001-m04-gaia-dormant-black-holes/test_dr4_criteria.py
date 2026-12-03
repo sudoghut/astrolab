@@ -456,3 +456,40 @@ def test_rv_informative_handles_missing_grvs():
     out = sel.rv_informative(rows, 12.0)
     assert out == {"n_rv_applicable": 3, "n_rv_informative": 1, "n_applicable_grvs_missing": 2,
                    "n_informative_rv_vetoed": 0, "rv_half_weak": True}
+
+
+# ---- post-hoc R1-R3 with the DR4 covariance (T-077; not a criterion)
+
+def _campbell_row():
+    from astrolab import orbits
+    names = orbits.DR4_ORDER["Orbital"]
+    n = len(names)
+    row = {"nss_solution_type": "Orbital", "bit_index": 8191,
+           "corr_vec": np.zeros(n * (n - 1) // 2), "parallax": 2.0, "semi_major_axis": 2.7, "period": 185.3}
+    for nm in names:
+        row.setdefault(nm, 1.0)
+        row[f"{nm}_error"] = 0.01
+    return pd.Series(row)
+
+
+def test_post_hoc_dr4_mass_computed_and_failure():
+    class Ctx:
+        def log(self, m):
+            pass
+    t = run.TARGETS["Gaia BH1"]
+    out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", _campbell_row(), t, n=2000)
+    assert out["status"] == "computed" and len(out["m2"]) == 3 and out["m2"][0] < out["m2"][1] < out["m2"][2]
+    assert out["pass_2sigma"] == (abs(out["deviation_sigma"]) < 2) and "post hoc" in out["note"]
+    bad = _campbell_row()
+    bad["corr_vec"] = np.zeros(3)
+    out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", bad, t, n=100)
+    assert out["status"] == "not evaluable" and "finite entries" in out["error"]
+
+
+def test_dr4_view_exposes_campbell_errors_and_dr3_is_unchanged():
+    from screen import orbit_from, ORBIT_ERR_PARAMS
+    v = orbit_from("dr4")
+    for c in ("semi_major_axis_error", "inclination_error", "arg_periastron", "pos_ascending_node_error",
+              "semi_amplitude_primary_error"):
+        assert c in v
+    assert "semi_major_axis" in ORBIT_ERR_PARAMS["dr4"] and "semi_major_axis" not in ORBIT_ERR_PARAMS["dr3"]

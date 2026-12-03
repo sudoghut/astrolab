@@ -53,3 +53,83 @@ def test_covariance_matches_official_nsstools(stype):
     ref = nsstools.NssSource(pd.DataFrame([row])).covmat()
     assert ours_names == list(ref.index) == names
     np.testing.assert_allclose(ours, ref.to_numpy())
+
+
+# ---------------------------------------------------------------- Gaia DR4 Campbell elements (T-077)
+def test_dr4_parameters_follow_the_data_model_bits():
+    full = orbits.dr4_parameters("Orbital", 8191)
+    assert full == orbits.DR4_ORDER["Orbital"] and len(full) == 12
+    # data-model rows: Orbital Circular 8155 (arg_periastron and eccentricity fixed), Faceon 8167
+    # (pos_ascending_node and inclination fixed), AstroSpectroSB1 Circular 32635
+    circ = orbits.dr4_parameters("Orbital", 8155)
+    assert "arg_periastron" not in circ and "eccentricity" not in circ and len(circ) == 10
+    face = orbits.dr4_parameters("Orbital", 8167)
+    assert "pos_ascending_node" not in face and "inclination" not in face and len(face) == 10
+    sb1 = orbits.dr4_parameters("AstroSpectroSB1", 32635)
+    assert "arg_periastron" not in sb1 and "eccentricity" not in sb1 and len(sb1) == 12
+    assert len(orbits.dr4_parameters("AstroSpectroSB1", 32767)) == 14
+    with pytest.raises(ValueError):
+        orbits.dr4_parameters("Orbital", 32767)          # wrong width
+    with pytest.raises(ValueError):
+        orbits.dr4_parameters("SB1", 127)                 # no astrometric order
+
+
+def _dr4_row(seed=0):
+    rng = np.random.default_rng(seed)
+    names = orbits.DR4_ORDER["Orbital"]
+    n = len(names)
+    A = rng.standard_normal((n, n))
+    cov = A @ A.T + n * np.eye(n)
+    errs = np.sqrt(np.diag(cov))
+    corr = cov / np.outer(errs, errs)
+    vec = [corr[i, j] for j in range(n) for i in range(j)]          # column-major upper triangle
+    row = {"nss_solution_type": "Orbital", "bit_index": 8191, "corr_vec": np.ma.masked_array(vec)}
+    for k, nm in enumerate(names):
+        row[nm] = 1.0 + k
+        row[f"{nm}_error"] = errs[k]
+    return row, cov
+
+
+def test_dr4_covariance_rebuilds_the_matrix():
+    row, cov = _dr4_row()
+    names, got = orbits.dr4_covariance(row)
+    assert names == orbits.DR4_ORDER["Orbital"]
+    assert np.allclose(got, cov)
+
+
+def test_dr4_covariance_drops_nan_entries_of_fixed_parameters():
+    row, cov = _dr4_row(1)
+    names = orbits.DR4_ORDER["Orbital"]
+    keep = [k for k, nm in enumerate(names) if nm not in ("arg_periastron", "eccentricity")]
+    sub = cov[np.ix_(keep, keep)]
+    e = np.sqrt(np.diag(sub))
+    c = sub / np.outer(e, e)
+    n = len(names)
+    full = np.full((n, n), np.nan)
+    for a, i in enumerate(keep):
+        for b, j in enumerate(keep):
+            full[i, j] = c[a, b]
+    vec = [full[i, j] for j in range(n) for i in range(j)]
+    row = dict(row, bit_index=8155, corr_vec=np.array(vec))
+    for nm in ("arg_periastron", "eccentricity"):
+        row[f"{nm}_error"] = np.nan
+    got_names, got = orbits.dr4_covariance(row)
+    assert got_names == [names[k] for k in keep] and np.allclose(got, sub)
+
+
+def test_dr4_covariance_length_and_error_checks():
+    row, _ = _dr4_row()
+    with pytest.raises(ValueError, match="finite entries"):
+        orbits.dr4_covariance(dict(row, corr_vec=np.asarray(row["corr_vec"])[:-1]))
+    with pytest.raises(ValueError, match="finite error"):
+        orbits.dr4_covariance(dict(row, parallax_error=np.nan))
+
+
+def test_sample_companion_mass_dr4_centres_on_the_central_value():
+    row, _ = _dr4_row(2)
+    names = orbits.DR4_ORDER["Orbital"]
+    small = {f"{nm}_error": 1e-6 for nm in names}
+    row = dict(row, **small, parallax=2.0, semi_major_axis=3.0, period=185.0)
+    out = orbits.sample_companion_mass_dr4(row, 0.93, 0.0, n=2000, seed=3)
+    fm = orbits.mass_function(3.0, 2.0, 185.0)
+    assert np.median(out["m2"]) == pytest.approx(float(orbits.companion_mass(fm, 0.93)), rel=1e-4)

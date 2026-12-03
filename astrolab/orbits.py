@@ -8,6 +8,13 @@
 - Covariance from ``corr_vec``: parameter order per ``nss_solution_type`` as in
   the official Gaia DPAC package ``nsstools`` (classes.py, _fields/covmat);
   upper triangle, column-major; parameters with non-finite errors are not fitted.
+- Gaia DR4 publishes Campbell elements (semi_major_axis a0 [mas], arg_periastron,
+  pos_ascending_node, inclination [deg]) for its astrometric orbits; the order of the
+  parameters in ``correlations`` is given by the DR4 data model (``bit_index``: the bits
+  after the leading 1 are the parameters in this order, Least Significant Bit last;
+  a cleared bit is a parameter kept fixed, with NaN correlations). ``dr4_parameters``,
+  ``dr4_covariance`` and ``sample_companion_mass_dr4`` use it (T-077); f_M needs only
+  parallax, a0 and period, so no Thiele-Innes conversion of the covariance is needed.
 """
 from __future__ import annotations
 
@@ -103,6 +110,73 @@ def sample_companion_mass(row: pd.Series, m1, m1_err=0.0, n=20000, seed=0):
     s = rng.multivariate_normal(mean, cov[np.ix_(idx, idx)], size=n)
     plx, A, B, F, G, P = s.T
     a0 = a0_mas(A, B, F, G)
+    fm = mass_function(a0, plx, P)
+    m1s = np.clip(rng.normal(m1, m1_err, n), 0.05, None)
+    return {"a0_mas": a0, "f_m": fm, "m2": companion_mass(fm, m1s), "parallax": plx, "period": P}
+
+
+# ---------------------------------------------------------------- Gaia DR4 (Campbell elements; T-077)
+_DR4_ASTRO = ["ra", "dec", "parallax", "pmra", "pmdec", "semi_major_axis", "arg_periastron",
+              "pos_ascending_node", "inclination"]
+# Gaia DR4 data model, nss_two_body_orbit, field bit_index (Elliptical rows): the parameter order
+DR4_ORDER = {
+    "Orbital": _DR4_ASTRO + ["eccentricity", "period", "t_periastron"],
+    "OrbitalPoorlyConstrained": _DR4_ASTRO + ["eccentricity", "period", "t_periastron"],
+    "AstroSpectroSB1": _DR4_ASTRO + ["semi_amplitude_primary", "center_of_mass_velocity", "eccentricity", "period",
+                                     "t_periastron"],
+}
+
+
+def dr4_parameters(solution_type: str, bit_index: int) -> list[str]:
+    """The fitted DR4 parameters of one solution, in correlation order: the bits of bit_index after the leading 1
+    (Most Significant Bit) map to DR4_ORDER[solution_type], the last parameter to the Least Significant Bit; a 0 bit
+    is a parameter kept fixed. Raises ValueError for another type or a bit_index of the wrong width."""
+    if solution_type not in DR4_ORDER:
+        raise ValueError(f"no DR4 Campbell parameter order for solution type {solution_type!r}")
+    names = DR4_ORDER[solution_type]
+    b = int(bit_index)
+    m = len(names)
+    if b >> m != 1:
+        raise ValueError(f"bit_index {b} does not have {m} parameter bits after a leading 1 ({solution_type})")
+    return [n for k, n in enumerate(names) if (b >> (m - 1 - k)) & 1]
+
+
+def dr4_covariance(row) -> tuple[list[str], np.ndarray]:
+    """Covariance of the fitted DR4 parameters from `correlations` (column-major upper triangle over the fitted
+    parameters; NaN entries are those of fixed parameters and are dropped) and the *_error columns."""
+    names = dr4_parameters(row["nss_solution_type"], row["bit_index"])
+    errs = np.array([row[f"{n}_error"] for n in names], dtype=float)
+    if not np.all(np.isfinite(errs)):
+        bad = [n for n, e in zip(names, errs) if not np.isfinite(e)]
+        raise ValueError(f"fitted parameters without a finite error: {bad}")
+    corr = np.ma.filled(np.ma.asarray(row["corr_vec"], dtype=float), np.nan)
+    corr = corr[np.isfinite(corr)]
+    n = len(names)
+    if len(corr) != n * (n - 1) // 2:
+        raise ValueError(f"correlations has {len(corr)} finite entries, expected {n * (n - 1) // 2} for {n} params")
+    cov = np.diag(errs**2)
+    k = 0
+    for j in range(n):
+        for i in range(j):
+            cov[i, j] = cov[j, i] = corr[k] * errs[i] * errs[j]
+            k += 1
+    np.linalg.cholesky(cov)            # positive definite, or LinAlgError
+    return names, cov
+
+
+def sample_companion_mass_dr4(row, m1, m1_err=0.0, n=20000, seed=0):
+    """Monte Carlo M2 from a DR4 Campbell solution: (parallax, semi_major_axis, period) drawn from their joint
+    covariance, M1 ~ N(m1, m1_err) clipped at 0.05 Msun, as sample_companion_mass does for DR3."""
+    names, cov = dr4_covariance(row)
+    need = ["parallax", "semi_major_axis", "period"]
+    missing = [p for p in need if p not in names]
+    if missing:
+        raise ValueError(f"parameters not fitted: {missing}")
+    idx = [names.index(p) for p in need]
+    mean = np.array([row[p] for p in need], dtype=float)
+    rng = np.random.default_rng(seed)
+    s = rng.multivariate_normal(mean, cov[np.ix_(idx, idx)], size=n)
+    plx, a0, P = s.T
     fm = mass_function(a0, plx, P)
     m1s = np.clip(rng.normal(m1, m1_err, n), 0.05, None)
     return {"a0_mas": a0, "f_m": fm, "m2": companion_mass(fm, m1s), "parallax": plx, "period": P}

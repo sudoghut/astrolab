@@ -414,8 +414,11 @@ def ns_recall(ctx, release, label, screen_df):
 # ---------------------------------------------------------------------------------------------
 # Targets (R1-R3)
 
-def reproduce_targets(ctx, params, rel, id_map, sol, positions):
-    """id_map: name -> source_id in this release (None: unresolved). sol: vetted solutions."""
+def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=False):
+    """id_map: name -> source_id in this release (None: unresolved). sol: vetted solutions.
+
+    post_hoc_dr4: also the post-hoc DR4-covariance Monte Carlo (T-077; README section 2, "Post-hoc R1-R3 with the
+    DR4 covariance"), stored under rec["post_hoc_dr4_covariance"]; it never sets the pre-registered verdict."""
     label = rel["label"]
     prim = sel.primary_solutions(sol, params["unvalidated_types"], rel["astrometric_types"]) if not sol.empty else sol
     out, targets = [], []
@@ -468,6 +471,8 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions):
                        deviation_sigma=None, pass_2sigma=None, evaluable=False,
                        note=f"{why}: central values only (README DR4 addendum)")
             ctx.log(f"{name}: central M2 = {c['m2']:.2f} ({why}; not evaluable)")
+        if post_hoc_dr4:
+            rec["post_hoc_dr4_covariance"] = post_hoc_dr4_mass(ctx, name, row, t)
         out.append(rec)
     return out, targets
 
@@ -478,6 +483,26 @@ POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max
 
 def post_hoc_params(params):
     return {**POST_HOC_DEFAULTS, **(params.get("post_hoc") or {})}
+
+
+def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42):
+    """T-077, post hoc: R1-R3's rule with the DR4 covariance over Campbell elements (astrolab.orbits)."""
+    try:
+        mc = orbits.sample_companion_mass_dr4(row, t["m1"], t["m1_err"], n=n, seed=seed)
+    except (ValueError, KeyError, np.linalg.LinAlgError) as e:
+        ctx.log(f"{name}: post-hoc DR4 covariance failed ({type(e).__name__}: {e})")
+        return {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+    q = lambda a: [float(x) for x in np.percentile(a, [16, 50, 84])]
+    m2 = q(mc["m2"])
+    sig = 0.5 * (m2[2] - m2[0])
+    comb = float(np.hypot(sig, t["m2_paper_err"]))
+    dev = (m2[1] - t["m2_paper"]) / comb
+    ctx.log(f"{name}: post-hoc DR4 covariance M2 = {m2[1]:.2f} (+{m2[2] - m2[1]:.2f}/-{m2[1] - m2[0]:.2f}) vs paper "
+            f"{t['m2_paper']} -> {dev:+.2f} sigma")
+    return {"status": "computed", "m2": m2, "f_m": q(mc["f_m"]), "a0_mas": q(mc["a0_mas"]),
+            "parallax": q(mc["parallax"]), "deviation_sigma": float(dev), "sigma_combined": comb,
+            "pass_2sigma": bool(abs(dev) < 2), "n": n, "seed": seed,
+            "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"}
 
 
 def post_hoc_targets(repro, ref_dir, shift):
@@ -736,7 +761,8 @@ def main(ctx):
     if s3_sol is True:
         s3_sol = sol
 
-    repro, targets = reproduce_targets(ctx, params, rel, id_map, sol, target_positions(ctx, schema, label, id_map))
+    repro, targets = reproduce_targets(ctx, params, rel, id_map, sol, target_positions(ctx, schema, label, id_map),
+                                       post_hoc_dr4=(release == "dr4"))
     out["targets"], out["reproduction"] = targets, repro
 
     # Controls: vetoed if the primary solution is vetoed (README s5 note 2026-11-14). Ids in this release.
@@ -885,6 +911,7 @@ def main(ctx):
         post = dr4.pop("_post_hoc")
         ph = post_hoc_params(params)
         post["b_targets"] = post_hoc_targets(repro, ref_dir, ph["plx_shift_mas"])
+        post["r_dr4_covariance"] = {r["name"]: r.get("post_hoc_dr4_covariance") for r in repro}   # T-077
         keep_types = [t for t in rel["astrometric_types"] if t not in ph["exclude_types"]]
         post["e_screen_rows_without"] = {"excluded": ph["exclude_types"], "rows": ctx.count(
             screen_from_where(release, params["fm_min"], params["plx_snr_min"], types=keep_types))}
