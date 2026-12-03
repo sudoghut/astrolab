@@ -30,7 +30,37 @@
   "deviation_sigma": null,
   "pass_2sigma": null,
   "evaluable": false,
-  "note": "covariance not trusted for this release: central values only (README DR4 addendum)"
+  "note": "covariance not trusted for this release: central values only (README DR4 addendum)",
+  "post_hoc_dr4_covariance": {
+   "status": "computed",
+   "m2": [
+    9.517329340823686,
+    10.366424653176054,
+    11.245926567346023
+   ],
+   "f_m": [
+    7.905354034203329,
+    8.730983520765015,
+    9.58402050614141
+   ],
+   "a0_mas": [
+    2.6107298559843506,
+    2.69609592155334,
+    2.7793244750742843
+   ],
+   "parallax": [
+    2.045839297531871,
+    2.0584026654108754,
+    2.071036834985146
+   ],
+   "deviation_sigma": 0.8454781824699547,
+   "sigma_combined": 0.8828431870299387,
+   "pass_2sigma": true,
+   "label": "post-hoc pass",
+   "n": 20000,
+   "seed": 42,
+   "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"
+  }
  },
  {
   "name": "Gaia BH2",
@@ -64,7 +94,37 @@
   "deviation_sigma": null,
   "pass_2sigma": null,
   "evaluable": false,
-  "note": "covariance not trusted for this release: central values only (README DR4 addendum)"
+  "note": "covariance not trusted for this release: central values only (README DR4 addendum)",
+  "post_hoc_dr4_covariance": {
+   "status": "computed",
+   "m2": [
+    9.902133526991904,
+    10.274593559245666,
+    10.654995797640241
+   ],
+   "f_m": [
+    8.198497011763282,
+    8.431641095606464,
+    8.675064760829635
+   ],
+   "a0_mas": [
+    3.680376061132665,
+    3.6889016387256506,
+    3.697386224983774
+   ],
+   "parallax": [
+    0.779895431429002,
+    0.786871975784164,
+    0.7938118509743779
+   ],
+   "deviation_sigma": 2.8556890300333313,
+   "sigma_combined": 0.4813526769858487,
+   "pass_2sigma": false,
+   "label": "post-hoc fail",
+   "n": 20000,
+   "seed": 42,
+   "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"
+  }
  },
  {
   "name": "Gaia BH3",
@@ -97,6 +157,36 @@
   "deviation_sigma": null,
   "pass_2sigma": null,
   "evaluable": false,
-  "note": "covariance not trusted for this release: central values only (README DR4 addendum)"
+  "note": "covariance not trusted for this release: central values only (README DR4 addendum)",
+  "post_hoc_dr4_covariance": {
+   "status": "computed",
+   "m2": [
+    33.79839925975146,
+    34.49571147795382,
+    35.22038131953733
+   ],
+   "f_m": [
+    32.33642676179933,
+    33.02485123311922,
+    33.74396028851426
+   ],
+   "a0_mas": [
+    26.391083891829435,
+    26.88574707147802,
+    27.38139727329662
+   ],
+   "parallax": [
+    1.6491893676134608,
+    1.6599598140963614,
+    1.6705942719803457
+   ],
+   "deviation_sigma": 1.6545535502471842,
+   "sigma_combined": 1.08531481358554,
+   "pass_2sigma": true,
+   "label": "post-hoc pass",
+   "n": 20000,
+   "seed": 42,
+   "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"
+  }
  }
 ]
