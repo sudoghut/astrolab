@@ -983,14 +983,16 @@ def t087_selection_reading(deltas, delta_min=0.009, min_positive=19):
 
 
 # ---------------------------------------------------------------- T-088 (post hoc; not a criterion)
-def flip_threshold(passes, lo, hi, tol_frac=0.01):
-    """Smallest value in [lo, hi] at which passes(value) turns False, by bisection (assumes one crossing);
-    None if passes(hi) is still True; lo if passes(lo) is already False."""
-    if not passes(lo):
-        return float(lo)
-    if passes(hi):
+def flip_threshold(passes, lo, hi, tol_frac=0.01, n_grid=21):
+    """First value in [lo, hi] at which passes(value) is False: the first failing point of an n_grid grid, refined by
+    bisection against the last passing grid point; None if every grid point passes; lo if passes(lo) is False."""
+    grid = np.linspace(lo, hi, n_grid)
+    first = next((k for k, v in enumerate(grid) if not passes(float(v))), None)
+    if first is None:
         return None
-    a, b = float(lo), float(hi)
+    if first == 0:
+        return float(lo)
+    a, b = float(grid[first - 1]), float(grid[first])
     while b - a > tol_frac * (hi - lo):
         m = 0.5 * (a + b)
         if passes(m):

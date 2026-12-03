@@ -793,11 +793,18 @@ def t088_margins(f_rows, params, t087_res):
     row = next((r for r in f_rows if "_t085_args" in r and int(r["source_id"]) == T085_SID), None)
     if row is None:
         return {"status": "not evaluable"}
+    try:
+        return _t088_margins(row, ph, t087_res)
+    except (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError) as e:
+        return {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+
+
+def _t088_margins(row, ph, t087_res):
     p, bias, m1, lum, m1s = row["_t085_args"]
     floor = ph["plx_floor_mas"]
     fr = lambda **kw: {k: v["frac_beta_below_pair"] for k, v in sel.rho_mc(p, bias, floor, m1s, **kw)["inner_pair"].items()}
     res88 = {"fractions": {"t082": fr(lum_giant=lum)}}
-    w = (t087_res or {}).get("windows", {}).get(str(T085_SID), {})
+    w = (t087_res or {}).get("windows", {}).get(str(T085_SID), {})   # T-087 offsets (stored to 6 decimals)
     if "offset" in w:
         for key, o in (("o", w["offset"]), ("o_minus_se", w["offset"] - w["se"]), ("o_plus_se", w["offset"] + w["se"])):
             res88["fractions"][key] = fr(lum_giant=lum, rho_scale=o)
@@ -811,12 +818,16 @@ def t088_margins(f_rows, params, t087_res):
                 "luminosity_factor": (1.0, 3.0, lambda v: dc(lum_giant=lum * v))}
     thr = {k: sel.flip_threshold(f, lo, hi) for k, (lo, hi, f) in brackets.items()}
     res88["flip_thresholds"] = thr
-    rel = {k: (v - brackets[k][0]) / (brackets[k][1] - brackets[k][0]) for k, v in thr.items() if v is not None}
-    if rel:
-        k = min(rel, key=rel.get)
-        res88["reading"] = f"the closest flip threshold is {k} at {thr[k]:.4g}"
-    else:
-        res88["reading"] = "no flip threshold in range"
+    plx_err = float(np.hypot(float(p["parallax_error"]), floor))
+    units = {"rho_offset": ("T-087 standard errors", w.get("se")),
+             "parallax_shift_mas": ("parallax errors (with floor)", plx_err),
+             "parallax_scatter_mas": ("parallax errors (with floor)", plx_err)}
+    res88["in_uncertainty_units"] = {k: (None if thr[k] is None or not u else {"value": thr[k] / u, "unit": name})
+                                     for k, (name, u) in units.items()}
+    lf = thr["luminosity_factor"]
+    res88["in_uncertainty_units"]["luminosity_factor"] = (None if lf is None else
+                                                          {"value": float(np.log10(lf)), "unit": "dex (T-084 assumed 0.1)"})
+    res88["reading"] = "; ".join(f"{k} {('none in range' if v is None else f'{v:.4g}')}" for k, v in thr.items())
     return res88
 
 
@@ -829,24 +840,38 @@ def t088_record(ctx, label):
         ra, dec = float(pos.ra.iloc[0]), float(pos.dec.iloc[0])
         rec["position"] = {"ra": ra, "dec": dec, "g": float(pos.phot_g_mean_mag.iloc[0]), "bp_rp": float(pos.bp_rp.iloc[0])}
     except Exception as e:   # noqa: BLE001 (any query failure is recorded, never fatal)
+        if "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__:
+            raise
         rec["position"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
         rec["uv_reading"] = rec["simbad_reading"] = "not evaluable"
         return rec
     try:
-        gx = ctx.tap(f"SELECT * FROM \"II/335/gr6x7\" WHERE 1 = CONTAINS(POINT('ICRS', RAJ2000, DEJ2000), "
-                     f"CIRCLE('ICRS', {ra}, {dec}, {5 / 3600}))", "vizier", label="T-088 GALEX", max_rows=20)
-        cols = [c for c in gx.columns if c.lower() in ("nuvmag", "e_nuvmag", "fuvmag", "e_fuvmag", "raj2000", "dej2000")]
-        rows = [{c: (None if pd.isna(v) else float(v)) for c, v in r.items()} for r in gx[cols].to_dict("records")]
+        gx = ctx.tap(f"SELECT RAJ2000, DEJ2000, NUVmag, e_NUVmag, FUVmag, e_FUVmag FROM \"II/335/gr6x7\" "
+                     f"WHERE 1 = CONTAINS(POINT('ICRS', RAJ2000, DEJ2000), CIRCLE('ICRS', {ra}, {dec}, {5 / 3600}))",
+                     "vizier", label="T-088 GALEX", max_rows=20)
+        low = {c.lower(): c for c in gx.columns}
+        rows = [{k: (None if pd.isna(r[c]) else float(r[c])) for k, c in low.items()} for _, r in gx.iterrows()]
         rec["galex"] = {"n_rows": len(rows), "rows": rows}
-        nuv = [r.get("NUVmag") for r in rows if r.get("NUVmag") is not None]
-        rec["uv_reading"] = ("GALEX detects the source in the NUV" if nuv
-                             else "GALEX has no NUV detection within 5 arcsec")
+        if rows and "nuvmag" not in low:
+            rec["uv_reading"] = "not evaluable"
+        else:
+            nuv = [r["nuvmag"] for r in rows if r.get("nuvmag") is not None]
+            rec["uv_reading"] = ("GALEX detects the source in the NUV" if nuv
+                                 else "no GALEX row within 5 arcsec (not observed or not detected; the catalogue "
+                                      "lists detections only)" if not rows
+                                 else "GALEX rows within 5 arcsec without an NUV magnitude")
     except Exception as e:   # noqa: BLE001
+        if "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__:
+            raise
         rec["galex"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
         rec["uv_reading"] = "not evaluable"
     try:
         sb = ctx.tap(f"SELECT b.main_id, b.otype, b.sp_type, b.nbref FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
                      f"WHERE i.id = 'Gaia DR3 {T085_SID}'", "simbad", label="T-088 SIMBAD", max_rows=5)
+        if not len(sb):                                   # fallback: a 5 arcsec cone on SIMBAD positions
+            sb = ctx.tap(f"SELECT main_id, otype, sp_type, nbref FROM basic WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), "
+                         f"CIRCLE('ICRS', {ra}, {dec}, {5 / 3600}))", "simbad", label="T-088 SIMBAD cone", max_rows=5)
+            rec["simbad_by"] = "cone"
         if len(sb):
             r = sb.iloc[0]
             sp = None if pd.isna(r.sp_type) or not str(r.sp_type).strip() else str(r.sp_type)
@@ -858,6 +883,8 @@ def t088_record(ctx, label):
             rec["simbad"] = {"n_rows": 0}
             rec["simbad_reading"] = "SIMBAD does not list the source"
     except Exception as e:   # noqa: BLE001
+        if "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__:
+            raise
         rec["simbad"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
         rec["simbad_reading"] = "not evaluable"
     return rec
