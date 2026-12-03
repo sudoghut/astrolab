@@ -955,8 +955,7 @@ rest failed: s is −0.7%, not a few percent; the model fails on delta, not on s
 raise the data's rho at about 1 mas (s raises it by about 0.7%, delta lowers it by about 0.8%; arithmetic, not stored); and the reference sample's rho is above 1, the
 opposite of the survivors' median 0.946.
 
-*Reading (with the referee, 6l; post hoc).* The reference sample does not reproduce the survivors' low rho, so that
-offset is not a calibration error of the rule: it points to companion light or to effects specific to the survivors.
+*Reading (with the referee, 6l; post hoc).* The reference sample does not reproduce the survivors' low rho, so that offset is not explained by a calibration error of the rule measured on this reference sample: it points to companion light or to effects specific to the survivors.
 The referee suggests the measured delta is a selection effect of the reference sample, not a parallax error (to be
 tested in T-086): rho − 1 falls with the K signal-to-noise ratio (+0.075, +0.046, +0.006 below 8, 8-15, above 15,
 referee) and falls towards the f cut (the proposed mechanism is not confirmed), and on the 1,186 rows with K S/N > 15
