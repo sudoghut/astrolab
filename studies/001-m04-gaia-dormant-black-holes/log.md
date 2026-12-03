@@ -12,7 +12,7 @@
 - **参考历元**：`gaia_source.ref_epoch` 的最小与最大值都是 2017.5，`epoch_gap_yr` = 1.5，与预设相同。
 - **轨道表的列**：DR4 把 `nss_solution_type` 改名为 `solution_type`（另有 `subtype`），`goodness_of_fit` 改为 `gof`，`corr_vec` 改为 `correlations`，没有 C/H。文档写明天体测量轨道发布坎贝尔根数（Campbell elements）而不是 Thiele-Innes 常数。
   - 处理：`screen.orbit_from` 视图恢复 DR3 列名，按 DR3 约定换算 A、B、F、G。
-  - 换算的聚合检查：132,616 个 `OrbitalAlternative` 上换算值与发布值完全一致；所有类型上 AG − BF = a0² cos i，最大相对差 7e-16。
+  - 换算的聚合检查：全部 132,616 个 `OrbitalAlternative` 上换算值与发布值的最大绝对差为 3e-13 mas（常数最大约 467 mas）；所有类型上 AG − BF = a0² cos i，最大相对差 7e-16；六个类型都没有角度为空的解，合计 4,339,110 与逐类型计数相符。（第一次检查报告的"相对差为 0"是除以 a0 后的数值，经第一闸审查指出后重做，结论不变。）
   - 档案馆的 ADQL 不接受 `NULL` 常量与 `CASE`，所以 DR4 查询不选 C/H，缺的列在 pandas 中补 NaN。
 - **天体测量类型（预注册改动）**：
   - 字面规则（原表中 `COUNT(a_thiele_innes) > 0`）只给出 `OrbitalAlternative`：`Orbital`（3,411,353）、`AstroSpectroSB1`（253,233）等发布的是坎贝尔根数。
@@ -28,6 +28,9 @@
 - **交叉匹配表**：`dr3_neighbourhood`，DR4 编号在 `source_id`（预设的 `dr4_source_id` 有误，已改），`angular_distance` 以 mas 为单位；文档说一个 DR4 源可能有零个、一个或多个 DR3 对应。
 - **协方差**：`correlations` 的参数顺序在 `bit_index` 表中有文档，DPAC 也发布了 DR4 版 nsstools；但参数是坎贝尔根数，`astrolab.orbits` 传播的是 Thiele-Innes 协方差。所以 `covariance_trusted` 保持 False，R1–R3 不可评估。扩展 `orbits.py` 属于核心库改动，另行登记。
 - **DR4 新表 `bh_two_body_orbit`**：DR4 性能验证论文中的休眠黑洞与候选（文档）。不在预注册中，本次不使用。
+
+- **计数（运行手册第 2 步，聚合）**：DR4 屏选 134,063 行（Orbital 96,017、AstroSpectroSB1 18,723、OrbitalPoorlyConstrained 17,053、OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1），超过 50,000 行，按预注册 S1-DR4 不通过、屏选不取数、S3-DR4 不可评估。去掉两个否决类型仍有 114,768 行，结果不取决于类型规则的修订。第一次计数时视图套在三层子查询里，档案馆报 `obtainedDataType is null`；改为 DR4 第一层直接读原表后通过。
+- **第一闸审查**（子智能体）：无严重问题。采纳：FLAME 表与视向速度表的替换明确标为预注册修订；视向速度表重复行单独计数（`ambiguous_rv_sources`），不再连带清空 FLAME；可用列检查加入 `all_source_rvs.source_id`；换算复核（见上）；DR3 查询文本的 sha256 固定测试（与 `main` 逐字节相同）。
 
 代码：`screen.py`（`orbit_from`、`AP_TABLES`、`ORBIT_RAW_COLUMNS`、`ORBIT_ERR_PARAMS`、DR4 类型）、`run.py`（`core_columns`，按发布选择 AP 表与视向速度表、邻域列、`PARAMS`）、技能脚本 `dr4_query.py`（`types`/`count` 走视图），以及测试（DR3 查询文本不变、换算往返、DR4 查询结构）。
 

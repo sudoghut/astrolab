@@ -125,9 +125,11 @@ DR4 was found to differ from DR3 in ways the addendum anticipated only in part:
   elements (`semi_major_axis` a0 [mas], `inclination`, `arg_periastron`, `pos_ascending_node`) for
   the astrometric orbits (DR4 documentation 11.2.4.3.1); only `OrbitalAlternative` keeps the
   Thiele-Innes constants. The run reads the table through a view (`screen.orbit_from`) that restores
-  the DR3 names and converts Campbell to Thiele-Innes with the DR3 convention; on the 132,616
-  `OrbitalAlternative` rows the converted constants equal the published ones (largest relative
-  difference 0), and AG - BF = a0^2 cos i holds to 1e-15 on every type (aggregate checks).
+  the DR3 names and converts Campbell to Thiele-Innes with the DR3 convention; on all 132,616
+  `OrbitalAlternative` rows the converted constants agree with the published ones to 3e-13 mas
+  (largest absolute difference; the constants reach 467 mas), and AG - BF = a0^2 cos i holds to
+  1e-15 on every type (aggregate checks). No angle is NULL for these six types (aggregate counts),
+  so no solution drops out of the conversion.
 - **Amendment to the astrometric-type rule (pre-registration change, before source-level data).**
   The literal rule (types whose tally shows published Thiele-Innes constants) gives
   `OrbitalAlternative` alone, because DR4 publishes Campbell elements for the other astrometric
@@ -139,10 +141,15 @@ DR4 was found to differ from DR3 in ways the addendum anticipated only in part:
   (the documentation calls these "bonus" solutions with significance < 5, a significant portion of
   which may be noise) and `OrbitalAlternative` ("mainly for low S/N systems"; DR3's non-validated
   type). DR4 has no `OrbitalTargetedSearch` type. The DR3 value is kept in `results/dr3/summary.json`.
-- FLAME: DR4 has no `astrophysical_parameters` table; the FLAME columns (same names; FLAME with
-  GSP-Phot inputs, as in DR3) are in `ap_xp`, which takes its place (`screen.AP_TABLES`).
-- RV amplitude: `rv_amplitude_robust` (same definition) moved from `gaia_source` to
-  `all_source_rvs`; it is read from there (`RELEASES["dr4"]["rv_amplitude_table"]`).
+- **Amendment (FLAME table).** The addendum says a missing `astrophysical_parameters` table stops the
+  run for a release-day decision. DR4 has no such table; the FLAME columns (same names; FLAME with
+  GSP-Phot inputs, as in DR3) are in `ap_xp`, which takes its place (`screen.AP_TABLES`). The
+  decision changes M1 (and so M2 and the `mass-below` label) relative to stopping.
+- **Amendment (RV table).** `rv_amplitude_robust` (same name and definition) moved from
+  `gaia_source` to `all_source_rvs`; the addendum's "documented successor" clause covers a renamed
+  column, and is extended here to a moved one: it is read from `all_source_rvs`
+  (`RELEASES["dr4"]["rv_amplitude_table"]`). Several RV rows for one source make its RV amplitude
+  absent (counted as `ambiguous_rv_sources`), so the RV veto is not applicable to it.
 - Cross-match: `dr3_neighbourhood` with `dr3_source_id`, the DR4 id in `source_id` (not
   `dr4_source_id` as assumed) and `angular_distance` in mas.
 - `covariance_trusted` stays False: the `correlations` order is documented (`bit_index`), but it
@@ -249,6 +256,15 @@ function is evaluated on the server.
 The release-day count and its size estimate (rows x ~300 bytes) are written into this table
 before the screen is fetched. Result files stay under 1 MB (AGENTS.md section 1): the screen
 points are thinned in `run.py` when the screen is large (design plan 008, section 2.4).
+
+*Release-day count (2026-12-03, run-book step 2, server-side aggregates only):* the DR4 screen
+(six astrometric types through the orbit view, `parallax_over_error > 5`, `f_M > 0.25`) has
+**134,063 rows** (~40 MB at ~300 bytes/row), of 4,339,110 astrometric solutions. This is above
+50,000, so by the pre-registered rule S1-DR4 fails, the screen is not fetched and S3-DR4 is "not
+evaluable"; there is no post-hoc narrowing. By type (descriptive): Orbital 96,017,
+AstroSpectroSB1 18,723, OrbitalPoorlyConstrained 17,053, OrbitalAlternative 2,242, VIMO 27,
+AstroSpectroSB2 1. Without the two vetoed types the count would still be 114,768, so the outcome
+does not depend on the type-rule amendment.
 
 ## 4. Method
 

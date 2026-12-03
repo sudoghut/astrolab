@@ -121,8 +121,9 @@ DR4 数据之前提交）。* DR4 与 DR3 的差别只有一部分在附录的�
   （Campbell elements：`semi_major_axis` a0 [mas]、`inclination`、`arg_periastron`、`pos_ascending_node`；
   DR4 文档 11.2.4.3.1），只有 `OrbitalAlternative` 保留 Thiele-Innes 常数。运行通过一个视图
   （`screen.orbit_from`）读取该表：恢复 DR3 列名，并按 DR3 的约定把坎贝尔根数换算成 Thiele-Innes 常数。
-  在 132,616 个 `OrbitalAlternative` 行上，换算值与发布值相同（最大相对差为 0）；所有类型上
-  AG - BF = a0^2 cos i 成立到 1e-15（聚合检查）。
+  在全部 132,616 个 `OrbitalAlternative` 行上，换算值与发布值的最大绝对差为 3e-13 mas（常数最大约
+  467 mas）；所有类型上 AG - BF = a0^2 cos i 成立到 1e-15（聚合检查）。这六个类型没有角度为空的解
+  （聚合计数），所以换算不会丢掉解。
 - **天体测量类型规则的修订（预注册改动，在源级数据之前）。** 照字面执行规则（计数显示有已发布
   Thiele-Innes 常数的类型）只得到 `OrbitalAlternative`，因为 DR4 为其他天体测量轨道发布坎贝尔根数；
   规则写作时假定 DR4 沿用 DR3 的参数化。改为在视图上执行（已发布或换算得到的 Thiele-Innes 常数），
@@ -131,10 +132,13 @@ DR4 数据之前提交）。* DR4 与 DR3 的差别只有一部分在附录的�
 - 未验证类型（`PARAMS["unvalidated_types"]`，正式参数）：`OrbitalPoorlyConstrained`（文档称之为
   显著性 < 5 的"附加"解，其中相当一部分可能只是噪声）与 `OrbitalAlternative`（"主要用于低信噪比系统"；
   DR3 中的未验证类型）。DR4 没有 `OrbitalTargetedSearch` 类型。DR3 的取值保存在 `results/dr3/summary.json`。
-- FLAME：DR4 没有 `astrophysical_parameters` 表；FLAME 列（同名；与 DR3 一样以 GSP-Phot 参数为输入）
-  在 `ap_xp` 中，由它替代（`screen.AP_TABLES`）。
-- 视向速度幅度（RV amplitude）：`rv_amplitude_robust`（定义相同）从 `gaia_source` 移到了
-  `all_source_rvs`，从那里读取（`RELEASES["dr4"]["rv_amplitude_table"]`）。
+- **修订（FLAME 表）。** 附录规定缺少 `astrophysical_parameters` 表时运行停止，等待发布日决定。DR4 没有
+  这张表；FLAME 列（同名；与 DR3 一样以 GSP-Phot 参数为输入）在 `ap_xp` 中，由它替代
+  （`screen.AP_TABLES`）。与停止相比，这一决定改变了 M1（因而改变 M2 与 `mass-below` 标签）。
+- **修订（视向速度表）。** `rv_amplitude_robust`（名称与定义相同）从 `gaia_source` 移到了
+  `all_source_rvs`；附录的"已文档化后继"条款针对改名的列，这里扩展到移表的列：从 `all_source_rvs` 读取
+  （`RELEASES["dr4"]["rv_amplitude_table"]`）。一个源有多行视向速度记录时，其视向速度幅度视为缺失
+  （计入 `ambiguous_rv_sources`），视向速度否决对它不适用。
 - 交叉匹配：`dr3_neighbourhood`，含 `dr3_source_id`、DR4 编号列 `source_id`（不是预设的
   `dr4_source_id`）与以 mas 为单位的 `angular_distance`。
 - `covariance_trusted` 保持 False：`correlations` 的参数顺序有文档（`bit_index`），但它针对坎贝尔根数，
@@ -239,6 +243,13 @@ DR3 表共有约 443k 个解；我们从不下载它。质量
 发布日的计数及其大小估计（行数 x 约 300 字节）在获取筛选结果之前
 写入此表。结果文件保持在 1 MB 以下（AGENTS.md 第 1 节）：筛选很大时，
 `run.py` 会对筛选点做抽稀（设计计划 008，第 2.4 节）。
+
+*发布日计数（2026-12-03，运行手册第 2 步，只用服务器端聚合）：* DR4 屏选（通过轨道视图的六个天体测量类型、
+`parallax_over_error > 5`、`f_M > 0.25`）共 **134,063 行**（按每行约 300 字节约 40 MB），天体测量解总数
+4,339,110。超过 50,000，因此按预注册规则 S1-DR4 不通过，屏选不取数，S3-DR4 为"不可评估"；不做事后收窄。
+按类型（描述性）：Orbital 96,017、AstroSpectroSB1 18,723、OrbitalPoorlyConstrained 17,053、
+OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1。去掉两个被否决的类型仍有 114,768 行，所以这一结果
+不取决于类型规则的修订。
 
 ## 4. 方法
 

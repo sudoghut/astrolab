@@ -252,7 +252,10 @@ def test_dr3_orbit_queries_unchanged_by_the_dr4_view():
     q = mass_function_subquery("dr3")
     assert "FROM gaiadr3.nss_two_body_orbit WHERE nss_solution_type IN (" in q and "RADIANS" not in q
     q4 = mass_function_subquery("dr4")
-    assert "FROM gaiadr4.nss_two_body_orbit) AS o WHERE nss_solution_type IN (" in q4
+    # DR4 q1 reads the raw table (one nesting level fewer: the archive rejected the view inside q1-q3)
+    assert "FROM gaiadr4.nss_two_body_orbit WHERE solution_type IN (" in q4 and ") AS o" not in q4
+    assert "solution_type AS nss_solution_type" in q4 and "gof AS goodness_of_fit" in q4
+    assert "COALESCE(g_thiele_innes, -semi_major_axis*" in q4 and "AS tg FROM" in q4
     v = orbit_from("dr4")
     for x in ("solution_type AS nss_solution_type", "gof AS goodness_of_fit", "correlations AS corr_vec",
               "COALESCE(a_thiele_innes, ", "g_thiele_innes_error"):
@@ -302,3 +305,52 @@ def test_fetch_solutions_dr4_query_uses_view_and_moved_tables():
     run.fetch_solutions(Ctx({}), "gaiadr3", "Gaia DR3", [NEW], "x")
     assert "FROM gaiadr3.nss_two_body_orbit AS o" in seen[0] and "o.c_thiele_innes" in seen[0]
     assert "gaiadr3.astrophysical_parameters AS ap" in seen[0] and "all_source_rvs" not in seen[0]
+
+
+# sha256 of the DR3 query texts built by main before the DR4 changes (2026-12-03): DR3 must stay
+# byte-identical (cache keys, results/dr3).
+DR3_QUERY_SHA256 = {
+    "mass_function_subquery": "fccd6d6288deca8847b8646d4566b29a62d03ca6ada117a3c1c97dee98e8dc39",
+    "screen_adql": "ef349302c7354f0e992b0b352071d0940a80983bf1a97f2871940102a7b2ebb5",
+    "screen_from_where": "0c68c2acd937198f1c0ffbe3781c0cc702e3ac69cd408cb19c005d441fe51813",
+    "fetch_solutions": "d151f6bf58c56839e52b112e89d1734327d4a048d5f9898994da89147d26b45e",
+}
+
+
+def test_dr3_query_texts_byte_identical():
+    import hashlib
+    from screen import mass_function_subquery, screen_adql, screen_from_where
+    seen = []
+
+    class Ctx(FakeCtx):
+        def tap(self, adql, **kw):
+            seen.append(adql)
+            return pd.DataFrame([solution(NEW)])
+    run.fetch_solutions(Ctx({}), "gaiadr3", "Gaia DR3", [5870569352746779008, 4318465066420528000], "x")
+    texts = {"mass_function_subquery": mass_function_subquery("dr3"), "screen_adql": screen_adql("dr3"),
+             "screen_from_where": screen_from_where("dr3"), "fetch_solutions": seen[0]}
+    for k, v in texts.items():
+        assert hashlib.sha256(v.encode()).hexdigest() == DR3_QUERY_SHA256[k], k
+
+
+def test_dr4_unvalidated_types_are_astrometric_types():
+    assert set(run.PARAMS["unvalidated_types"]) <= set(run.ASTROMETRIC_TYPES["dr4"])
+    assert "OrbitalTargetedSearch" not in run.ASTROMETRIC_TYPES["dr4"]
+
+
+def test_core_columns_dr4_include_rv_table_key():
+    core = run.core_columns("dr4")
+    assert core["all_source_rvs"] == ["source_id"] and "ap_xp" in core and "astrophysical_parameters" not in core
+    assert "all_source_rvs" not in run.core_columns("dr3")
+
+
+def test_fetch_solutions_dr4_doubled_rv_rows_blank_rv_only():
+    rows = pd.DataFrame([solution(NEW, rv_amplitude_robust=10.0), solution(NEW, rv_amplitude_robust=12.0),
+                         solution(BH1, mass_flame=1.0), solution(BH1, mass_flame=2.0),
+                         solution(BH3, rv_amplitude_robust=5.0)])
+    df = run.fetch_solutions(FakeCtx({"nss_two_body_orbit": rows}), "gaiadr4", "Gaia DR4", [NEW, BH1, BH3], "x")
+    n, b, c = (df[df.source_id == i].iloc[0] for i in (NEW, BH1, BH3))
+    assert np.isnan(n.rv_amplitude_robust) and n.mass_flame == 1.0          # RV ambiguous, FLAME kept
+    assert np.isnan(b.mass_flame)                                            # FLAME ambiguous
+    assert c.rv_amplitude_robust == 5.0 and c.mass_flame == 1.0              # not doubled: untouched
+    assert df.attrs["ambiguous_rv_sources"] == 1 and df.attrs["ambiguous_flame_sources"] == 1
