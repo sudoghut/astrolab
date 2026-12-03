@@ -1092,6 +1092,44 @@ matched model, and the matched model is probably biased. No black-hole or discov
 measured directly in the survivors' parallax window, with a mock of the reference selection to test the proposed
 mechanism, pre-registered before any rerun (T-087).
 
+### 5l. Post-hoc rule offset in the survivors' parallax windows and a selection mock (2026-12-03, T-087)
+
+The plan of section 2 (T-087); `summary.json` `post_hoc_dr4.t087`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged (checked: the summary is identical apart from `t087` and its parameters).
+
+*Window offsets* (cuts K S/N >= 18.62, T-086's values; all 33 windows evaluable at ±30%): median +0.0008, range
+−0.0048 to +0.0083. For 5296919570584886016: o = +0.0003 ± 0.0078 (119 rows, Birge ratio 0.83, median +0.0036).
+
+*Data* (reading 1): **"5296919570584886016 stays dark-consistent with its parallax-window offset"**; it is the only
+dark-consistent survivor, also at o ± its standard error.
+
+*Selection mock* (reading 2): with the a0 S/N cut the median delta over 20 realisations is +0.0036 mas, positive in 14
+of 20 (predicted rho excess at 0.414 mas +0.007, against T-086's +0.033); without it −0.0015 mas, positive in 6:
+**"T-086's matched delta is not reproduced by the reference selection"**.
+
+*Against the expectations stated before the run:* the window offset near 0 and the source staying dark-consistent
+held; the mock without the a0 cut not reproducing held; the mock with the a0 cut reproducing failed (about a fifth of
+T-086's excess).
+
+*Reading (with the referee, 6n; post hoc).* The selection makes a small positive delta, and T-086's +0.0178 sits near
+the 95th percentile of the mock realisations (1 of 20 above it), so it is most simply that small bias plus a
+fluctuation of about 2 sigma (referee); understated catalogue errors or the s-delta degeneracy may contribute. The
+window offset is a fair, if anything conservative, calibration for this source (its K S/N 19.4 and sigma_rho about 0.10
+match the window; the reference sample's steep trend of rho with K S/N is an f-cut artefact the survivor does not
+share, referee). Across T-082 to T-087 5296919570584886016 is dark-consistent by the rule except under T-086's
+extrapolated model; the condition closest to failing is always (iii) for M1 = 0.7 x FLAME (fraction 0.995-0.998
+against 0.977). It would fail at a rho offset of +0.017 (about 2 standard errors from the window value; robust), a
+mean parallax shift of +0.0073 mas, an extra per-source parallax scatter of 0.0095 mas (within the 0.01-0.015 mas
+discussed in the literature; fragile), or a giant luminosity 1.14 times lum_flame (+0.055 dex; fragile; about 1.56
+times if lum_flame used the uncorrected parallax, unverified) (all referee, seed 42). The luminosity sensitivity quoted
+in 5g and 6i (0.977 at 2 L) does not apply to this M1 and understated the fragility. So the status is "marginally
+dark-consistent by the rule", and the rule does not separate it from an inner triple (T-083). Further calibration on
+Gaia's orbit catalogue cannot settle it (it cannot constrain the per-source parallax term at 0.01 mas, the luminosity
+or the triple alternative, referee); the decisive test is a spectrum (lines of a luminous companion), outside this
+project. No black-hole or discovery claim. Follow-up within reach: store the (iii) margins and the flip thresholds,
+and check the source's ultraviolet and spectral energy distribution in public photometry by a single-row query
+(T-088).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1435,6 +1473,39 @@ sample (T-079).
    0.02 plus the a0 S/N cut) to confirm the +delta / parallax signature, pre-registered before any rerun.
    **Accepted**: T-087.
 
+### 6n. Referee of the parallax-window offset and selection mock (independent subagent, 2026-12-03, T-087)
+
+1. *The (iii) margins are not stored*: only pass or fail per variant; the referee's values for 0.7 x FLAME are 0.998 at
+   o and 0.993 at o + SE. **Accepted**: T-088.
+2. *Code*: `window_offset` checks min_n before clipping (harmless: all windows >= 49 rows, at most one clipped); the
+   Birge ratio is 0.78-0.92 in every window, so the SE is never inflated; seeds 1-5 give 0.9953-0.9973 for the
+   0.7 x FLAME fraction (margin about 0.02); the selection-mock test only checks the truth a0; the readings are
+   evaluated as written. **Noted.**
+3. *The window offset is fair for this source, if anything conservative*: K S/N 19.4, sigma_rho about 0.10 against the
+   window's 22.8 and 0.092; the window offset depends on the K S/N choice (weighted −0.003 to +0.018, unweighted +0.009
+   to +0.044 for 18.6-22 down to 12-18.6), a reference-sample artefact of the f cut on a noisy K that a mock reproduces
+   and that the survivor does not share. **Accepted** (5l).
+4. *The survivor's own a0 selection* (M2 3.13 near the 3 Msun threshold) biases rho by about +0.3% (rough estimate, not
+   run), well below the +1.7% at which it would fail. **Noted.**
+5. *T-086's matched delta*: near the 95th percentile of the mock (1 of 20 above it), so a small selection bias plus a
+   2-sigma fluctuation; re-selecting at f < 0.01 (truths can scatter in) disfavours the f x a0 mechanism (mock −0.0010
+   and −0.0035 mas against data +0.024 and +0.0125); understated errors or the s-delta degeneracy may explain the rest.
+   **Accepted** (5l).
+6. *The window cannot test what decides (iii)*: parallax-driven rho scatter (uncorrelated with M2); the window's chi² /
+   dof barely changes with a 0-0.01 mas per-source term. **Accepted** (5l).
+7. *Expectations*: the mock with the a0 cut reproducing failed; the others held. **Accepted** (5l).
+8. *Robustness of 5296919570584886016*: dark-consistent under T-082 to T-085 and T-087, not under T-086's extrapolated
+   model; (iii) for 0.7 x FLAME fails at o = +0.017, delta = +0.0073 mas, sigma_ps = 0.0095 mas or L x 1.14 (x 1.56 if
+   lum_flame used the uncorrected parallax); noise x 1.3 still gives 0.9875; the 5g / 6i luminosity figure cannot apply
+   to this M1. **Accepted** (5l; the 5g / 6i figure is corrected there).
+9. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742, 2012.03380; Vasiliev & Baumgardt
+   2102.09568; Maíz Apellániz 2110.01475; Halbwachs et al. 2206.05726; Arenou et al. 2206.05595; Shahaf et al.
+   2209.00828; El-Badry et al. 2209.06833; Gaia Collaboration (BH3) 2404.10486. **Noted** (to verify before citing).
+10. *Next step*: further Gaia calibration is unlikely to change the conclusion; decisive are multi-epoch high-resolution
+    spectra (outside this project); within reach, a single-row ultraviolet (GALEX or Swift) or spectral-energy check
+    for a triple of about 1.1 Msun stars next to the K giant, and storing the margins and flip thresholds.
+    **Accepted**: T-088 (spectra outside the project).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1493,7 +1564,14 @@ sample (T-079).
 
 - *2026-12-03 (T-086 referee):* measure the rule's offset directly in each survivor's parallax window (K S/N matched,
   no a0 S/N cut), with a mock of the reference selection (f / sin³ i < 0.02 plus an a0 S/N cut) to test whether the
-  cut alone produces a +delta / parallax signature; pre-register, then rerun reading 2 (T-087).
+  cut alone produces a +delta / parallax signature; pre-register, then rerun reading 2 (T-087). *Done 2026-12-03
+  (5l): the source stays dark-consistent with its window offset; the selection reproduces only part of T-086's delta;
+  the Gaia-calibration line is closed (it cannot settle the source).*
+
+- *2026-12-03 (T-087 referee):* store the condition (iii) margins and the flip thresholds (o, delta, sigma_ps, L) for
+  5296919570584886016; check its ultraviolet (GALEX, Swift) and spectral energy distribution in public photometry by a
+  single-row query for an inner triple of about 1.1 Msun stars (T-088). Multi-epoch high-resolution spectra would be
+  decisive but are outside this project.
 
 ## 8. Exploring via chat
 
