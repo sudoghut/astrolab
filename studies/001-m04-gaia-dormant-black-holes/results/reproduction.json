@@ -297,6 +297,32 @@
    }
   },
   "a1_ratio_raw": 1.0205648566923646,
+  "t082_known_answer": {
+   "n_ok": 4000,
+   "n": 4000,
+   "rho_q": [
+    0.9558029525171213,
+    0.9735688170579606,
+    0.993302785802316,
+    1.0126729381537567,
+    1.0352187337136405
+   ],
+   "f_spec_true_median": 31.056221580105465,
+   "m2_parallax_free": {
+    "paper": 32.52455763911905
+   },
+   "inner_pair": {
+    "paper": {
+     "frac_beta_below_pair": null,
+     "beta_q97.7": 0.04329344432900309,
+     "beta_pair_q2.3": null,
+     "excluded": false
+    }
+   },
+   "rho_consistent_with_1": true,
+   "m2_dev_paper_sigma": -0.2139540986353053,
+   "passes": true
+  },
   "a1_ratio_bias_corrected": 0.9929028041812736
  }
 ]
