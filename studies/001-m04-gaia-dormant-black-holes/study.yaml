@@ -1,4 +1,4 @@
-title: "M4: Gaia dormant black holes - DR3 reproduction and DR4-ready screen"
+title: "M4: Gaia dormant black holes - DR3 reproduction and DR4 screen"
 title_zh: "M4：Gaia 休眠黑洞——DR3 复现与面向 DR4 的筛选"
 id: "001-m04-gaia-dormant-black-holes"
 level: L4
@@ -20,5 +20,7 @@ footprint:
     targets:                     # coordinates are resolved from Gaia in results/targets.json
       - {name: "Gaia BH1", gaia_dr3: 4373465352415301632, note: "Dormant black hole orbiting a Sun-like star. From DR3 astrometry alone the study finds a companion of 13.3 (+2.9/-2.3) Msun, against 9.62 +/- 0.18 published (R1 passes, with low power).", note_zh: "绕一颗类太阳恒星运动的休眠黑洞。只用 DR3 天体测量，本研究得到伴星质量 13.3（+2.9/−2.3）M☉，论文值 9.62 ± 0.18（R1 通过，功效低）。"}
       - {name: "Gaia BH2", gaia_dr3: 5870569352746779008, note: "Dormant black hole orbiting a red giant. From DR3 astrometry alone the study finds 8.52 (+0.61/-0.56) Msun, against 8.9 +/- 0.3 published (R2 passes).", note_zh: "绕一颗红巨星运动的休眠黑洞。只用 DR3 天体测量，本研究得到 8.52（+0.61/−0.56）M☉，论文值 8.9 ± 0.3（R2 通过）。"}
-      - {name: "Gaia BH3", gaia_dr3: 4318465066420528000, note: "Dormant black hole of about 33 Msun announced from Gaia DR4 pre-release data; it has no DR3 orbit, so the study tests it on DR4 release day (R3, 2026-12-02).", note_zh: "由 Gaia DR4 预发布数据宣布的约 33 M☉ 休眠黑洞；DR3 中没有它的轨道解，所以本研究在 DR4 发布日检验它（R3，2026-12-02）。"}
-  data: [gaiadr3.nss_two_body_orbit, gaiadr3.gaia_source, gaiadr3.astrophysical_parameters]
+      - {name: "Gaia BH3", gaia_dr3: 4318465066420528000, note: "Dormant black hole of about 33 Msun announced from Gaia DR4 pre-release data; no DR3 orbit. Its DR4 AstroSpectroSB1 solution gives a central 34.5 Msun against 32.70 +/- 0.82 published (shorter DR4 period); R3 is not evaluable because the DR4 covariance is not yet propagated (2026-12-03).", note_zh: "由 Gaia DR4 预发布数据宣布的约 33 M☉ 休眠黑洞；DR3 中没有轨道解。它的 DR4 `AstroSpectroSB1` 解给出中心值 34.5 M☉，论文值 32.70 ± 0.82（DR4 周期更短）；DR4 协方差尚未传播，R3 不可评估（2026-12-03）。"}
+  data: [gaiadr3.nss_two_body_orbit, gaiadr3.gaia_source, gaiadr3.astrophysical_parameters,
+         gaiadr4.nss_two_body_orbit, gaiadr4.gaia_source, gaiadr4.ap_xp, gaiadr4.all_source_rvs,
+         gaiadr4.dr3_neighbourhood]

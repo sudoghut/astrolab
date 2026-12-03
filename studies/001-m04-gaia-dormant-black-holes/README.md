@@ -321,6 +321,35 @@ Post-hoc additions (after the referee review, NOT pre-registered; marked * on th
   rows. On DR3 this changes no number: no control row was vetoed and BH1/BH2 have one solution each.
 - 0 rows are lost to NULL a0 in the server-side computation.
 
+### 5b. DR4 run (2026-12-03, T-002)
+
+Formal run of the DR4 addendum (`results/`; DR3 archived in `results/dr3/`), with the release-day
+decisions and amendments of section 2 (note 2026-12-03). 126 s; all result files < 21 kB.
+
+| Criterion | Verdict | Numbers |
+|---|---|---|
+| Resolution | 109/109 resolved | 107 by direct id, 2 through `dr3_neighbourhood`; 0 unresolved |
+| R1-R3 | not evaluable | `covariance_trusted` = False (DR4 correlations over Campbell elements). Central M2: BH1 10.36 (paper 9.62 +/- 0.18), BH2 10.28 (8.9 +/- 0.3), BH3 34.50 (32.70 +/- 0.82) Msun |
+| S1-DR4 | fail | screen 134,063 rows >= 50,000 (screen not fetched); the target part holds (all three M2 > 3) |
+| S2-DR4 | pass | 20/20 NS candidates with a DR4 solution pass the cuts (needed 18; 20/21 have a solution) |
+| V-DR4 | pass | 0 of 23 controls vetoed; RV veto applicable to 18 (see 6c, item 2) |
+| F-DR4 (51 survivors) | 9 persists, 41 mass-below, 1 solution-gone | 0 unresolved, type-vetoed, insufficient, rv-vetoed or period-changed |
+| S3-DR4 | not evaluable | screen not fetched (S1-DR4 bound) |
+
+Data quirks: `rows_dropped_null_a0` = 0; no ambiguous FLAME or RV rows; no source with two
+solutions of the same type. BH2's DR4 primary is an astrometry-only `Orbital` solution (it also has
+an `SB1` solution; DR3 had `AstroSpectroSB1`); BH3's is `AstroSpectroSB1` with P = 4142.9 +/- 96.4 d
+(paper 4253.1 d).
+
+*Reading (post hoc, 2026-12-03, after the referee; not a criterion):* the 41 `mass-below` labels
+come almost entirely from M1, not from the orbits. For the matched survivors the DR4 orbits keep
+a0 (median ratio 0.98) and P (1.00), and f_M rises by 10%, but DR4 FLAME (`ap_xp`) gives M1 a
+median 0.45 times the DR3 FLAME value (DR3 giant masses of 3-6 Msun, DR4 mostly near 1 Msun). With
+the DR4 orbits and the DR3 M1, 32 of the 41 would stay above 3 Msun
+(`explore/dr4_mass_below.py`). F-DR4 therefore mostly compares two FLAME versions; neither
+`mass-below` nor `persists` is evidence about a dark companion. The central M2 of BH1 and BH2
+are 8-15% above the published values, mainly through a smaller DR4 parallax (section 6c, item 3).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -356,14 +385,56 @@ from `tests/test_lean_arguments.py`, not our article. Triage:
 Verdicts after the fixes: `explicit_insufficient` (GAP `gap_few3`), `stated_insufficient`, 8 BH1 mass-route
 premises redundant.
 
+### 6c. Referee of the DR4 run (independent subagent, 2026-12-03)
+
+The referee saw the pre-registration, code and results, not our reading. Triage:
+
+1. *F-DR4 `mass-below` is an M1 effect* (DR3 FLAME giant masses of 3-6 Msun, which Creevey et al.
+   2023, arXiv:2206.05870, call unreliable above 2 Msun, against DR4 FLAME near 1 Msun; 8 survivors
+   have DR4 masses of 1.02-1.05 Msun with radii of 27-68 Rsun, possibly a grid or prior edge, not
+   checked). **Accepted, verified** (`explore/dr4_mass_below.py`: 32 of 41 stay above 3 Msun with
+   the DR3 M1); reported in 5b. The survivors were selected just above 3 Msun, so a re-estimate is
+   expected to fall (winner's curse). Labels unchanged (as pre-registered).
+2. *The RV veto lost power*: DR4 gives `rv_amplitude_robust` down to G_RVS <= 14 (DR3: the bright
+   stars only), where single-transit noise inflates the range; 12 of 23 controls have an observed
+   over predicted range above 3 (up to 15), so for them the veto cannot fire. **Accepted, verified**
+   (`vetting_controls.json`). Post hoc (2026-12-03): the RV half of V-DR4 is reported as weak
+   although 18 controls are formally applicable (`rv_half_weak` = False as computed); the
+   "same definition" wording of the RV amendment is completed by this coverage change.
+3. *BH1/BH2 central M2 high through the parallax*: DR4 parallaxes are smaller (BH1 2.095 -> 2.058,
+   BH2 0.859 -> 0.787 mas; the matched survivors' median ratio 0.96); f_M scales as parallax^-3,
+   and neither run applies a parallax zero-point. BH3 agrees in a1 and is high only through its
+   shorter period (about 1 sigma in P). **Accepted as a limitation**; a parallax-bias arm is
+   part of T-078. R1-R3 remain "not evaluable" as pre-registered (T-077 for the covariance); the
+   central values must not be read as consistent.
+4. *VIMO (semi-major axis of the variable component) and AstroSpectroSB2 (luminous companion)
+   are not dark-companion f_M inputs*, yet the amended type rule includes them. **Accepted**; no
+   effect on any verdict (screen not fetched; no target, control or survivor uses them). To be
+   excluded before any later screen run (T-078).
+5. *Reporting*: `survivors_dr4.json` lacks the DR4 M1, parallax and f_M (accepted, T-078; the
+   exploration script reproduces them); the label order puts `mass-below` before `period-changed`
+   (as pre-registered: noted); DR4 known issues (560 solutions to be excluded, 686 with swapped
+   components) not cross-checked against the 9 `persists` and the targets (T-078). The
+   Campbell -> Thiele-Innes conversion, the id resolution and the information barrier (commit
+   times and cache retrieval times) were checked and found correct.
+
+Most important further test (referee): a 2 x 2 decomposition of every survivor's M2 into
+{DR3, DR4 orbit} x {DR3, DR4 M1}, with a parallax-bias arm and an external M1 arm (T-078).
+
 ## 7. Open questions
 
-- DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
+- *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
   use DR4 epoch astrometry/RVs to test the 51 surviving (giant / low-significance) candidates.
 - Add AMRF triage (Shahaf et al.) to separate triples and luminous companions; validate on controls.
 - Propagate parallax uncertainty into f_M for the screen (Eddington bias at parallax S/N 5-20).
 - A validated period-alias veto (Gaia scanning-law harmonics) for short-period solutions.
 - BH2: compare with its published DR3-only solution (arXiv:2302.07880) as a tight test like R1b.
+
+- *2026-12-03 (DR4 run):* the 2 x 2 decomposition of the survivors' M2 ({DR3, DR4 orbit} x
+  {DR3, DR4 M1}) with a parallax-bias arm and an external M1 arm; per-survivor DR4 M1, parallax
+  and f_M in `survivors_dr4.json`; VIMO and AstroSpectroSB2 out of the screen types; RV veto aware
+  of the G_RVS coverage; DR4 known-issue lists (T-078). Covariances over Campbell elements so that
+  R1-R3 can be evaluated (T-077).
 
 ## 8. Exploring via chat
 
@@ -398,3 +469,7 @@ How a coding agent answers "what if" questions about this study without touching
 - Findings that change what we know go into `log.md` and the wiki article
   ([Study-001-gaia-dormant-black-holes](https://github.com/sudoghut/astrolab/wiki/Study-001-gaia-dormant-black-holes))
   on a branch.
+
+*Script (2026-12-03, T-002):* `python -m astrolab explore 001 --tag dr4-mass-below --script
+explore/dr4_mass_below.py` compares the 51 DR3 survivors' DR3 reference rows with their primary
+DR4 solutions (M1, parallax, a0, P, f_M, M2 with either M1); one small DR4 query (~54 rows).

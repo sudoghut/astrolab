@@ -6,10 +6,6 @@
 
 ## 进行中（Doing）
 
-- [ ] **T-002** M4：Gaia DR4 发布日运行 · 登记 2026-11-14 · 截止 2026-12-02 · 前置 T-003、T-011 · 分支 feat/t002-dr4-release-run
-  - 计划：按技能 `gaia-dr4-release-day` 执行（确认模式与解类型、先计数、存档 DR3 结果、`PARAMS["release"] = "dr4"`、`--refresh` 运行），判据见研究 `README.md` 第 2–4 节的 DR4 附录（R1–R3、S1/S2-DR4、V-DR4、51 个幸存候选的 F-DR4 标签、S3-DR4）。Gaia 数据库 2026-11-25 至 12-02 下线，期间不做 DR3 查询。
-  - 备注：DR4 运行后 `results/` 不再有 DR3 的 `post_hoc.R1b_*`，届时把 `argument/Argument.lean` 中 `num_astro1` 的绑定路径改为 `results/dr3/summary.json`，并且与 DR4 的 `results/` 放在同一个 PR 里，否则研究状态为 reproduced 时 Lean 测试会失败（来源 T-010）。
-  - 备注：2026-12-03 开工：TAP_SCHEMA 已列出 `gaiadr4`（含 `nss_two_body_orbit`、`nss_two_body_orbit_supp`、`nss_masses` 等）；按技能第 1 步先做信息隔离下的决定。
 
 ## 下一步（Next）
 
@@ -36,3 +32,5 @@
   - 备注：T2-CAL 独立审稿（2026-12-01，研究 012 README 第 6 节 C1、C2、C4）：两个后验预测检查都不通过（BP − RP 的 D 为 0.265 与 0.251），数据 σ̂ 落在网格之外（> 3.6 kpc）；最可能的原因是单一高斯是错误的模型族（T2b 更支持带核的幂律，ΔBIC 9,539，α = 4.56，f₅ 0.885；Kurbatov 等 2024，arXiv:2410.22250）。
 - [ ] **T-077** M4：研究 001 在 DR4 上的协方差：让 `astrolab/orbits.py` 按 DR4 `bit_index` 的参数顺序（坎贝尔根数：a0、ω、Ω、i、e、P、T）从 `correlations` 重建协方差并传播到 M2，以评估 R1–R3（核心库改动，单独审查；`covariance_trusted` 的改动按预注册在正式 DR4 运行之后作出时须同时报告此前的运行） · 登记 2026-12-03 · 来源 T-002
   - 备注：DR4 文档写明 `correlations` 为按列存储的上三角，顺序见 `bit_index`（Orbital：ra、dec、parallax、pmra、pmdec、semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron）；DPAC 发布了 DR4 版 nsstools（gitlab.obspm.fr/gaia/nsstools-dr4）。
+- [ ] **T-078** M4：研究 001 DR4 结果的事后分解与报告改进：把 51 个幸存候选的 M2 分解为 {DR3、DR4 轨道} × {DR3、DR4 M1} 的 2 × 2 网格，加视差偏差分支（DR4 暂行视差偏差改正或 ±0.03 mas）与外部 M1 分支（有星震或光谱质量的用之，否则 R > 10 R☉ 的巨星取 1–1.5 M☉）；在 `survivors_dr4.json` 中加入每个幸存候选的 DR4 M1、视差、a0 与 f_M；把 VIMO 与 AstroSpectroSB2 移出筛选类型；视向速度否决考虑 G_RVS 覆盖范围；用 DR4 已知问题列表核对 9 个 persists 与目标（事后分析，新的预注册） · 登记 2026-12-03 · 来源 T-002
+  - 备注：DR4 运行独立审稿（2026-12-03，研究 001 README 第 6c 节）：用 DR3 的 M1，41 个 mass-below 中 32 个仍高于 3 M☉；M1 取 1 时 9 个 persists 中 8 个降到 3 以下，视差加 0.03 mas 时 5 个；23 个对照中 12 个视向速度幅度比 > 3。

@@ -306,6 +306,31 @@ OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1。去掉两个被否决�
   被否决即算。在 DR3 上这不改变任何数字：没有对照行被否决，BH1/BH2 各只有一个解。
 - 服务器端计算中因 a0 为 NULL 丢失的行为 0。
 
+### 5b. DR4 运行（2026-12-03，T-002）
+
+DR4 附录的正式运行（`results/`；DR3 结果存档在 `results/dr3/`），采用第 2 节注明 2026-12-03 的发布日决定与修订。
+用时 126 秒；所有结果文件 < 21 kB。
+
+| 判据 | 判定 | 数字 |
+|---|---|---|
+| 编号解析 | 109/109 解析 | 107 个按编号直接解析，2 个通过 `dr3_neighbourhood`；0 个未解析 |
+| R1-R3 | 不可评估 | `covariance_trusted` = False（DR4 的相关系数针对坎贝尔根数）。中心值 M2：BH1 10.36（论文 9.62 +/- 0.18）、BH2 10.28（8.9 +/- 0.3）、BH3 34.50（32.70 +/- 0.82）Msun |
+| S1-DR4 | 不通过 | 筛选 134,063 行 >= 50,000（未取筛选结果）；目标部分成立（三个 M2 都 > 3） |
+| S2-DR4 | 通过 | 有 DR4 解的 20/20 个中子星候选通过切割（需要 18；21 个中有 20 个有解） |
+| V-DR4 | 通过 | 23 个对照无一被否决；视向速度否决适用于 18 个（见 6c 第 2 条） |
+| F-DR4（51 个幸存候选） | 9 个 persists、41 个 mass-below、1 个 solution-gone | unresolved、type-vetoed、insufficient、rv-vetoed、period-changed 均为 0 |
+| S3-DR4 | 不可评估 | 未取筛选结果（S1-DR4 上限） |
+
+数据特殊情况：`rows_dropped_null_a0` = 0；没有含糊的 FLAME 或视向速度行；没有一个源有两个同类型的解。
+BH2 在 DR4 的主解是只用天体测量的 `Orbital` 解（另有一个 `SB1` 解；DR3 为 `AstroSpectroSB1`）；BH3 的主解是
+`AstroSpectroSB1`，P = 4142.9 +/- 96.4 d（论文 4253.1 d）。
+
+*解读（事后，2026-12-03，审稿之后；不是判据）：* 41 个 `mass-below` 标签几乎完全来自 M1，而不是轨道。
+对匹配上的幸存候选，DR4 轨道的 a0（中位比 0.98）与 P（1.00）基本不变，f_M 上升 10%，但 DR4 FLAME（`ap_xp`）给出的
+M1 中位数只有 DR3 FLAME 值的 0.45 倍（DR3 的巨星质量 3-6 Msun，DR4 多在 1 Msun 附近）。用 DR4 轨道加 DR3 的 M1，
+41 个中有 32 个仍高于 3 Msun（`explore/dr4_mass_below.py`）。因此 F-DR4 主要是在比较两个 FLAME 版本；`mass-below`
+与 `persists` 都不是关于暗伴星的证据。BH1 与 BH2 的中心值 M2 比发表值高 8-15%，主要原因是 DR4 视差变小（第 6c 节第 3 条）。
+
 ## 6. 审稿意见（独立子智能体，2026-11-11）
 
 审稿报告的处置（triage）（已核实 = 我们对照代码、结果或论文原文检查过）：
@@ -341,14 +366,42 @@ OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1。去掉两个被否决�
 修正后的判定：`explicit_insufficient`（GAP `gap_few3`）、`stated_insufficient`，8 个 BH1 质量路径
 前提为多余。
 
+### 6c. DR4 运行的审稿（独立子智能体，2026-12-03）
+
+审稿人看到的是预注册、代码与结果，没有看到我们的解读。分拣：
+
+1. *F-DR4 的 `mass-below` 是 M1 效应*（DR3 FLAME 的巨星质量为 3-6 Msun，Creevey 等 2023，arXiv:2206.05870 认为
+   2 Msun 以上不可靠；DR4 FLAME 接近 1 Msun；8 个幸存候选的 DR4 质量为 1.02-1.05 Msun 而半径 27-68 Rsun，可能是网格或先验的边缘，
+   未核实）。**接受，已核实**（`explore/dr4_mass_below.py`：用 DR3 的 M1，41 个中 32 个仍高于 3 Msun）；写入 5b。幸存候选是刚好高于
+   3 Msun 时被选中的，重新估计预期会下降（赢家诅咒，winner's curse）。标签不变（按预注册）。
+2. *视向速度否决失去效力*：DR4 给出 `rv_amplitude_robust` 到 G_RVS <= 14（DR3 只给亮星），单次过境的噪声会放大幅度；
+   23 个对照中有 12 个观测与预测幅度之比大于 3（最高 15），对它们否决不可能触发。**接受，已核实**（`vetting_controls.json`）。
+   事后（2026-12-03）：V-DR4 的视向速度一半报告为偏弱，尽管形式上有 18 个对照适用（按计算 `rv_half_weak` = False）；
+   视向速度修订中"定义相同"的说法由这一覆盖范围的变化补全。
+3. *BH1/BH2 中心值 M2 因视差偏高*：DR4 视差更小（BH1 2.095 -> 2.058，BH2 0.859 -> 0.787 mas；匹配上的幸存候选中位比 0.96）；
+   f_M 与视差的 -3 次方成正比，两次运行都没有做视差零点改正。BH3 的 a1 一致，偏高只因为周期更短（P 约 1 sigma）。
+   **作为局限接受**；视差偏差的检验分支属于 T-078。R1-R3 按预注册仍为"不可评估"（协方差见 T-077）；中心值不能读作"一致"。
+4. *VIMO（变星分量的半长轴）与 AstroSpectroSB2（发光伴星）不是暗伴星 f_M 的合适输入*，但修订后的类型规则包含了它们。
+   **接受**；不影响任何判定（未取筛选结果；目标、对照与幸存候选都没有用到它们）。以后的筛选运行之前要排除（T-078）。
+5. *报告方面*：`survivors_dr4.json` 缺少 DR4 的 M1、视差与 f_M（接受，T-078；探索脚本可以复现）；标签顺序把 `mass-below`
+   排在 `period-changed` 之前（按预注册，记录在此）；DR4 已知问题（560 个应排除的解、686 个主次分量对调的解）未与 9 个
+   `persists` 与目标交叉核对（T-078）。坎贝尔到 Thiele-Innes 的换算、编号解析与信息隔离（提交时间与缓存取数时间）经检查无误。
+
+审稿人认为最重要的进一步检验：把每个幸存候选的 M2 分解为 {DR3、DR4 轨道} x {DR3、DR4 M1} 的 2 x 2 网格，加上视差偏差分支与外部
+M1 分支（T-078）。
+
 ## 7. 开放问题
 
-- DR4 发布日（2026-12-02）：通过 TAP_SCHEMA 确认 schema，运行筛选与否决，并
+- *已于 2026-12-03 完成（5b）：* DR4 发布日（2026-12-02）：通过 TAP_SCHEMA 确认 schema，运行筛选与否决，并
   用 DR4 历元天体测量/视向速度检验 51 个幸存（巨星 / 低显著性）候选体。
 - 加入 AMRF 处置（Shahaf et al.），区分三体系统与发光伴星；在对照上验证。
 - 在筛选中把视差不确定度传递到 f_M（视差信噪比 5-20 时的 Eddington 偏差）。
 - 为短周期解建立经过验证的周期混叠否决（Gaia 扫描规律（scanning law）的谐波）。
 - BH2：与其已发表的仅 DR3 解（arXiv:2302.07880）比较，作为类似 R1b 的严格检验。
+
+- *2026-12-03（DR4 运行）：* 幸存候选 M2 的 2 x 2 分解（{DR3、DR4 轨道} x {DR3、DR4 M1}），加视差偏差分支与外部 M1 分支；
+  在 `survivors_dr4.json` 中给出每个幸存候选的 DR4 M1、视差与 f_M；把 VIMO 与 AstroSpectroSB2 移出筛选类型；视向速度否决考虑
+  G_RVS 覆盖范围；DR4 已知问题列表（T-078）。基于坎贝尔根数的协方差，使 R1-R3 可以评估（T-077）。
 
 ## 8. 对话探索
 
@@ -383,3 +436,7 @@ OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1。去掉两个被否决�
 - 改变我们认识的发现写进 `log.md` 和 Wiki 文章
   （[Study-001-gaia-dormant-black-holes](https://github.com/sudoghut/astrolab/wiki/Study-001-gaia-dormant-black-holes)），
   在分支上进行。
+
+*脚本（2026-12-03，T-002）：* `python -m astrolab explore 001 --tag dr4-mass-below --script
+explore/dr4_mass_below.py` 把 51 个 DR3 幸存候选的 DR3 参考行与它们的 DR4 主解并排比较（M1、视差、a0、P、f_M，以及分别用两种 M1
+算出的 M2）；一次很小的 DR4 查询（约 54 行）。
