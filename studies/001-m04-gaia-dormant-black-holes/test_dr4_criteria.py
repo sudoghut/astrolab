@@ -770,10 +770,11 @@ def test_null_mocks_dark_and_luminous():
     row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-4)
     m1s = {"m": 1.0}
     dark = sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "dark", n_mocks=5, n_draws=200, lum_dex=0.0)
-    lum = sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "luminous", n_mocks=5, n_draws=200, lum_dex=0.0)
-    assert dark["frac_not_evaluable"] == 0 and lum["frac_not_evaluable"] == 0
-    # M2 for this orbit with M1 = 1 is well above 2 M1, so the luminous null has >= 3 members, each lighter than M1
-    assert lum["members_median"] >= 3
+    lum = sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "luminous_equal", n_mocks=5, n_draws=200, lum_dex=0.0)
+    mx = sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "luminous_max", n_mocks=5, n_draws=200, lum_dex=0.0)
+    assert dark["n_not_evaluable"] == 0 and lum["n_not_evaluable"] == 0 and mx["n_not_evaluable"] == 0
+    # M2 for this orbit with M1 = 1 is well above 2 M1, so the luminous nulls have >= 3 members, none heavier than M1
+    assert lum["members_median"] >= 3 and mx["members_median"] >= 3
     import pytest
     with pytest.raises(ValueError):
         sel.null_mocks(row, 0.0, 0.0, m1s, 1.0, 1.0, "bright")
@@ -786,5 +787,6 @@ def test_t084_summary_and_reading():
     assert s["n_sources"] == 2 and s["n_not_evaluable_sources"] == 1
     assert abs(s["lambda"] - 0.3) < 1e-12 and abs(s["p_at_least_one"] - 0.3) < 1e-12
     assert sel.t084_reading(s) == sel.T084_EXPECTED
-    assert sel.t084_reading({"p_at_least_one": 0.01}) == sel.T084_UNLIKELY
+    assert sel.t084_reading({"n_sources": 5, "p_at_least_one": 0.01}) == sel.T084_UNLIKELY
+    assert sel.t084_reading(sel.t084_summary({}, 1)) == "not evaluable"
 

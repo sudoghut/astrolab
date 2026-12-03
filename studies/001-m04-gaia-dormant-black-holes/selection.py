@@ -639,9 +639,10 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     from the covariance block with the floor), the true M2 from the spectroscopic mass function with m1_true, the true
     giant luminosity lum_giant * 10^N(0, lum_dex), and a companion that is either dark (model "dark") or
     n = max(2, ceil(M2 / m1_true)) main-sequence stars of M2 / n with L = c m^4, c ~ U(tams_factor) (model
-    "luminous"). Observed = truth + one noise draw (block with floor) + a parallax systematic N(0, sigma_sys); each
+    "luminous_equal"), or floor(M2 / m1_true) stars of m1_true plus the remainder (model "luminous_max", the brightest
+    split allowed). Observed = truth + one noise draw (block with floor) + a parallax systematic N(0, sigma_sys); each
     mock goes through rho_mc (catalogue lum_giant) and dark_consistency. Returns the fractions."""
-    if model not in ("dark", "luminous"):
+    if model not in ("dark", "luminous_equal", "luminous_max"):
         raise ValueError(f"unknown model {model}")
     names, cov = orbits.dr4_covariance(row)
     need = [p for p in RHO_NEED if p in names]
@@ -677,10 +678,16 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
             continue
         if model == "dark":
             comps = [(m2, 0.0)]
-        else:
+        elif model == "luminous_equal":
             n = max(2, int(np.ceil(m2 / m1_true)))
-            n_members.append(n)
             comps = [(m2 / n, c * (m2 / n) ** 4)] * n
+        else:                                   # luminous_max: members at M1 plus the remainder (brightest split)
+            k_full = int(np.floor(m2 / m1_true))
+            rem = m2 - k_full * m1_true
+            masses = [m1_true] * k_full + ([rem] if rem > 1e-9 else [])
+            comps = [(m, c * m ** 4) for m in masses]
+        if model != "dark":
+            n_members.append(len(comps))
         tr = injected_truth(m1_true, comps, lg, t["parallax"], t["period"], e, abs(t["inclination"]))
         truth = dict(t)
         truth.update(semi_major_axis=tr["semi_major_axis"],
@@ -697,26 +704,32 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
                 cnt[key] += int(dc[key])
         except (ValueError, np.linalg.LinAlgError):
             cnt["not_evaluable"] += 1
-    out = {"n_mocks": n_mocks, **{f"frac_{k}": v / n_mocks for k, v in cnt.items()}}
+    n_eval = n_mocks - cnt["not_evaluable"]   # fractions over the evaluable mocks; the rest are counted
+    out = {"n_mocks": n_mocks, "n_not_evaluable": cnt["not_evaluable"],
+           **{f"frac_{k}": (v / n_eval if n_eval else float("nan")) for k, v in cnt.items() if k != "not_evaluable"}}
     if n_members:
         out["members_median"] = float(np.median(n_members))
     return out
 
 
-T084_EXPECTED = "one dark-consistent source among the survivors is what an evolution-limited luminous population would produce"
-T084_UNLIKELY = "the dark-consistent source is unlikely under the evolution-limited luminous null (P < 0.05)"
+T084_EXPECTED = "one dark-consistent source among the survivors is not unlikely under the brightest evolution-limited luminous null"
+T084_UNLIKELY = "the dark-consistent source is unlikely under the brightest evolution-limited luminous null (P < 0.05)"
 
 
 def t084_summary(per_source, n_observed):
     """per_source: {source_id: null_mocks output}. Expected count lambda = sum p_s and P(N >= 1) = 1 - prod(1 - p_s)."""
-    p = {sid: v["frac_dark_consistent"] for sid, v in per_source.items() if "frac_dark_consistent" in v}
+    p = {sid: v["frac_dark_consistent"] for sid, v in per_source.items()
+         if "frac_dark_consistent" in v and np.isfinite(v["frac_dark_consistent"])}
     arr = np.array(list(p.values()), dtype=float)
     return {"n_sources": len(p), "n_not_evaluable_sources": len(per_source) - len(p),
             "lambda": float(arr.sum()), "p_at_least_one": float(1 - np.prod(1 - arr)) if len(arr) else 0.0,
-            "n_observed": int(n_observed), "per_source": {k: round(v, 4) for k, v in p.items()}}
+            "n_observed": int(n_observed), "per_source": {k: round(v, 4) for k, v in p.items()},
+            "n_mocks_not_evaluable": int(sum(v.get("n_not_evaluable", 0) for v in per_source.values()))}
 
 
 def t084_reading(summ, p_min=0.05):
-    """README T-084 reading on the luminous model with sigma_sys = 0.02 mas."""
+    """README T-084 reading on luminous_max with sigma_sys = 0.02 mas."""
+    if not summ.get("n_sources"):
+        return "not evaluable"
     return T084_EXPECTED if summ["p_at_least_one"] >= p_min else T084_UNLIKELY
 
