@@ -615,14 +615,17 @@ def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_gi
     return out
 
 
-T083_SEPARATES = "the rule separates a dark companion from an equal main-sequence pair 1.5 times brighter than the boundary"
-T083_NOT = "the rule does not separate them"
+T083_POWER = "the rule has power for a dark companion on this source"
+T083_NO_POWER = "the rule lacks power on this source"
+T083_HALF_PASSES = "a pair half as bright as L = M^4 would be called dark-consistent"
+T083_HALF_EXCLUDED = "a pair half as bright as L = M^4 would mostly be excluded"
 
 
-def t083_reading(out, dark_min=0.5, bright_max=0.05):
-    """README T-083 reading: dark fraction >= dark_min and the x1.5-light pair's fraction <= bright_max."""
-    if "dark" not in out or "pair_light_x1.5" not in out:
-        return "not evaluable"
-    ok = (out["dark"]["frac_dark_consistent"] >= dark_min
-          and out["pair_light_x1.5"]["frac_dark_consistent"] <= bright_max)
-    return T083_SEPARATES if ok else T083_NOT
+def t083_reading(out, dark_min=0.5, half_min=0.5):
+    """README T-083 readings (pairs at or above the boundary pass at most ~2.3% by construction, so they carry no
+    threshold): power from the dark fraction; light-model sensitivity from the x0.5 pair's fraction."""
+    power = ("not evaluable" if "dark" not in out else
+             T083_POWER if out["dark"]["frac_dark_consistent"] >= dark_min else T083_NO_POWER)
+    half = ("not evaluable" if "pair_light_x0.5" not in out else
+            T083_HALF_PASSES if out["pair_light_x0.5"]["frac_dark_consistent"] >= half_min else T083_HALF_EXCLUDED)
+    return {"power": power, "light_model_sensitivity": half}
