@@ -224,7 +224,7 @@ def wctl_world(tmp_path_factory):
         run.main_standalone(TR._Ctx(res, paths), dict(P, parts=["diag"]), {"diag"})
         chains.clear()
         n_s = json.loads((res / "rdiag.json").read_text(encoding="utf-8"))["part_b"]["fits"]["S"]["n_points"]
-        P = dict(P, rwctl_ratio=[n_s, 79])          # the synthetic S has n_s points (the real one 149)
+        P = dict(P, rwctl_ratio=[n_s, 79], rwctl_n_s=n_s)   # the synthetic S has n_s points (the real one 149)
         old = (res / "summary.json").read_text(encoding="utf-8")
         before = sorted(p.name for p in res.iterdir())
         out["bytes_before"] = {p.name: p.read_bytes() for p in res.iterdir()}

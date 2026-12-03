@@ -866,6 +866,35 @@ default `parts` stays as it is. Tests (synthetic data) and section 8 knobs. None
 meta (τ, N_eff, rerun, chain short); the half-width / prior-σ table for all six fits; m_F, m_S, m_W1, m_W2, m_S79a,
 m_S79b, f_F, f_S, σ_fF and σ_fS for δ and φ; D₆ for all six fits; the two labels and the reading; and the runtime.
 
+### 4.13 Addendum 2026-12-03: R-PFREE, the likelihood's location without K24's δ, γ, φ priors and a weight scan (T-074), pre-registered before any of these fits
+
+Post hoc; changes no label. It answers the R-WCTL referee (b1, b2, a1): δ and γ are mostly held by K24's priors, so
+column (3)'s count tests our likelihood plus those priors. Cache only; no chains (optimisation only).
+
+- *Models.* F: the formal column-(3) model under convention 0 (L-F-W, as R-WCTL's F); S: R-DIAG's sample S with its
+  fixed weights (as R-WCTL's S). Both column (3), clouds only.
+- *Prior-free location.* For F and S, the maximum of the log posterior with the Gaussian priors on ln δ, ln γ and φ
+  removed (flat in those three; every other prior kept), by `fit011.optimise` (Nelder-Mead then L-BFGS-B) from K24's
+  column-(3) vector and 7 prior draws (seeded); the best of the 8 is reported with every start's value and the number
+  of starts within 1 of the best (a flat or multimodal objective).
+- *Weight scan.* On S, the full-prior MAP with the weights multiplied by 0.5, 1, 2 and 4 (same starts).
+- *Decoupling (referee a1).* R-WCTL's check of S's size now reads `PARAMS["rwctl_n_s"]` (149) instead of the numerator
+  of `rwctl_ratio`; R-WCTL's results are unchanged.
+- *Readings fixed now.*
+  1. Location (S, prior-free): δ "above K24" if it exceeds K24's column-(3) median 797.78 pc by more than twice the upper
+     error (67.28 pc), "below K24" if it is lower by more than twice the lower error (62.43 pc), else "near K24"; the
+     same for φ (−0.12, +0.13, −0.14 rad) and for F (reported).
+  2. Weight scan: "more weight overshoots K24's δ" if the full-prior MAP δ at x2 or x4 exceeds 797.78 + 67.28 pc,
+     otherwise "more weight does not overshoot K24's δ".
+- *Seen before writing this.* R-WCTL (F and S posterior medians δ 667.4 and 770.7 pc, φ 0.360 and 0.228 rad) and its
+  referee's rough estimate of S's δ likelihood centre (about 1,200-1,600 pc; noisy).
+- *Expected (stated now).* S: δ "above K24" (near the referee's estimate), φ "above K24"; F: δ below S's; the scan's δ
+  rises with weight and "overshoots".
+- *Not modelled.* A MAP is a point; no interval (the chains of R-WCTL give those under the priors); the objective may be
+  flat in δ without the prior (the start values are reported); K24's own weights and count of points are unknown.
+- *Formal run.* `parts = ["pfree"]` (standalone, as R-WCTL); it writes `results/rpfree.json` and the `R_PFREE` key of
+  `summary.json` only.
+
 ## 5. Results
 
 Formal run of 2026-11-21 (`results/`, page `web/index.html`). It paused at 10 h by the pre-registered
