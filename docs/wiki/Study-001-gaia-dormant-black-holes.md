@@ -444,10 +444,11 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
-- 2026-12-03: post hoc (T-079), none of the remaining DR3 candidates is a dark-companion candidate: their masses
-  depend on uncertain primary masses (FLAME versus FLAME-spec differ by 20-40%), three have a companion lighter than
-  the star, and the RV-versus-astrometry size check shows luminous light in several; it also supports the parallax
-  bias correction (T-082 follows).
+- 2026-12-03: post hoc (T-079), none of the 9 DR3 candidates that persist on DR4 is confirmed: their masses depend on
+  uncertain primary masses (two Gaia mass estimates differ by up to 40%), six of the nine have a companion lighter than
+  the star, and the RV-versus-astrometry size check shows luminous light in several; one (5296919570584886016) stays
+  consistent with a dark companion of about 3.1-3.4 Msun but cannot exclude an inner binary (T-082). The check also
+  supports the parallax bias correction.
 - 2026-12-03: post hoc, with DR4's parallax bias correction (T-081), all three black holes agree with their papers within 2 sigma
   (BH1 9.70, BH2 8.55, BH3 31.88 Msun; our corrected parallaxes match the DR4 dormant-black-hole paper's); 4 of the 9
   remaining DR3 candidates stay just above 3 Msun, set by their DR4 primary masses (three of them large).
@@ -753,7 +754,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
-- 2026-12-03：事后（T-079），剩下的 DR3 候选中没有一个是暗伴星候选：它们的质量依赖不确定的主星质量（FLAME 与 FLAME-spec 相差 20-40%），3 个的伴星比主星轻，视向速度与天体测量的轨道尺度比较显示其中几个有发光成分；这一比较也支持视差偏差改正（后续 T-082）。
+- 2026-12-03：事后（T-079），在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认：它们的质量依赖不确定的主星质量（两种 Gaia 质量估计相差可达 40%），9 个中 6 个的伴星比主星轻，视向速度与天体测量的轨道尺度比较显示其中几个有发光成分；有 1 个（5296919570584886016）仍与约 3.1-3.4 M☉ 的暗伴星相容，但不能排除内层双星（T-082）。这一比较也支持视差偏差改正。
 - 2026-12-03：事后，用 DR4 视差偏差改正后（T-081），三个黑洞都与原论文在 2 sigma 内相符（BH1 9.70、BH2 8.55、BH3 31.88 M☉；我们的改正后视差与 DR4 休眠黑洞论文相符）；9 个剩余的 DR3 候选中 4 个仍刚好高于 3 M☉，由 DR4 的主星质量决定（其中 3 个主星质量很大）。
 - 2026-12-03：用 DR4 协方差做事后 R1-R3（T-077）：BH1 与 BH3 与原论文相差在 2 sigma 之内，BH2 高 2.9 sigma；审稿认为这很可能主要来自未改正的 DR4 视差（待零点改正后的重跑 T-081 核实）。
 - 2026-12-03：事后分解（T-078）：在 DR4 上降到 3 M☉ 以下的 41 个 DR3 候选中，29 个只有主星质量修订才够，只有 DR4 轨道变化才够的 2 个，两者单独都够的 7 个；仍在的 9 个中，除一个外都依赖 1.85-6.5 M☉ 的 DR4 主星质量。
