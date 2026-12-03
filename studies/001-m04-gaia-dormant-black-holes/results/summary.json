@@ -371,6 +371,194 @@
    "mass_below_m2_gt_min": 0,
    "n_m2_gt_min_with_dr3_m1": 27
   },
+  "t079": {
+   "persists": {
+    "n": 9,
+    "m2_gt_min": {
+     "m1_flame": 4,
+     "m1_flame_lower": 4,
+     "m1_flame_upper": 4
+    },
+    "n_flame_bounds_finite": 9,
+    "n_flame_fallback": 0,
+    "with_flame_spec": 8,
+    "m2_gt_min_flame_spec": 1,
+    "m2_gt_m1_flame": 3,
+    "m2_gt_m1_flame_spec": 2,
+    "rows": [
+     {
+      "source_id": "2165818043058152576",
+      "m1_dr4": 4.538960933685303,
+      "m1_flame_lower": 4.456429481506348,
+      "m1_flame_upper": 4.614025115966797,
+      "m1_flame_spec": 3.4631731510162354,
+      "m2_dr4_corrected": 3.2234854285467542,
+      "m2_m1_lower": 3.1917820756137294,
+      "m2_m1_upper": 3.2521342347662725,
+      "m2_m1_flame_spec": 2.791122594050337,
+      "flags_flame": "1000",
+      "evolstage_flame": 457.72613525390625,
+      "flame_fallback": false,
+      "a1_ratio_raw": null,
+      "a1_ratio": null
+     },
+     {
+      "source_id": "2168144330479387008",
+      "m1_dr4": 3.782534599304199,
+      "m1_flame_lower": 3.7008697986602783,
+      "m1_flame_upper": 4.034208297729492,
+      "m1_flame_spec": 4.094867706298828,
+      "m2_dr4_corrected": 2.515843217168224,
+      "m2_m1_lower": 2.486083093331845,
+      "m2_m1_upper": 2.606090680544049,
+      "m2_m1_flame_spec": 2.627526336127814,
+      "flags_flame": "1010",
+      "evolstage_flame": 474.5972900390625,
+      "flame_fallback": false,
+      "a1_ratio_raw": 0.78112337114408,
+      "a1_ratio": 0.6755302789219769
+     },
+     {
+      "source_id": "2183428714641582976",
+      "m1_dr4": 2.09252667427063,
+      "m1_flame_lower": 1.900679111480713,
+      "m1_flame_upper": 2.2988264560699463,
+      "m1_flame_spec": 2.903428554534912,
+      "m2_dr4_corrected": 2.4426199807843734,
+      "m2_m1_lower": 2.333217122743895,
+      "m2_m1_upper": 2.556150890635791,
+      "m2_m1_flame_spec": 2.8687053820753854,
+      "flags_flame": "1000",
+      "evolstage_flame": 940.69580078125,
+      "flame_fallback": false,
+      "a1_ratio_raw": 1.0873822979809693,
+      "a1_ratio": 0.9118163531796488
+     },
+     {
+      "source_id": "5296919570584886016",
+      "m1_dr4": 1.5434848070144653,
+      "m1_flame_lower": 1.462390661239624,
+      "m1_flame_upper": 1.5887987613677979,
+      "m1_flame_spec": 1.9019873142242432,
+      "m2_dr4_corrected": 3.127254832342589,
+      "m2_m1_lower": 3.061242732839402,
+      "m2_m1_upper": 3.1635980181459846,
+      "m2_m1_flame_spec": 3.4052888634217373,
+      "flags_flame": "1010",
+      "evolstage_flame": 1079.7171630859375,
+      "flame_fallback": false,
+      "a1_ratio_raw": 1.1325036307711407,
+      "a1_ratio": 0.9650404719989965
+     },
+     {
+      "source_id": "5312973707356934016",
+      "m1_dr4": 6.501070976257324,
+      "m1_flame_lower": 6.350415229797363,
+      "m1_flame_upper": 6.649077892303467,
+      "m1_flame_spec": null,
+      "m2_dr4_corrected": 3.2015943551750716,
+      "m2_m1_lower": 3.158923880912572,
+      "m2_m1_upper": 3.2431625233477352,
+      "m2_m1_flame_spec": null,
+      "flags_flame": "0010",
+      "evolstage_flame": 247.39596557617188,
+      "flame_fallback": false,
+      "a1_ratio_raw": null,
+      "a1_ratio": null
+     },
+     {
+      "source_id": "5353676837544003200",
+      "m1_dr4": 1.85267972946167,
+      "m1_flame_lower": 1.7531987428665161,
+      "m1_flame_upper": 2.0141355991363525,
+      "m1_flame_spec": 1.1208199262619019,
+      "m2_dr4_corrected": 2.151565043077138,
+      "m2_m1_lower": 2.095467290621801,
+      "m2_m1_upper": 2.2402670795666593,
+      "m2_m1_flame_spec": 1.7057402133841482,
+      "flags_flame": "1010",
+      "evolstage_flame": 1147.381103515625,
+      "flame_fallback": false,
+      "a1_ratio_raw": 1.1934540192616767,
+      "a1_ratio": 0.948143972745156
+     },
+     {
+      "source_id": "5595854104759609728",
+      "m1_dr4": 4.5904669761657715,
+      "m1_flame_lower": 4.066197872161865,
+      "m1_flame_upper": 4.848322868347168,
+      "m1_flame_spec": 3.0963451862335205,
+      "m2_dr4_corrected": 3.3292400908233155,
+      "m2_m1_lower": 3.1205112086294835,
+      "m2_m1_upper": 3.428616231093071,
+      "m2_m1_flame_spec": 2.705520394958302,
+      "flags_flame": "1010",
+      "evolstage_flame": 617.42333984375,
+      "flame_fallback": false,
+      "a1_ratio_raw": 1.1583625347302857,
+      "a1_ratio": 0.8774377140828533
+     },
+     {
+      "source_id": "5968984130270654208",
+      "m1_dr4": 2.9796135425567627,
+      "m1_flame_lower": 2.8450663089752197,
+      "m1_flame_upper": 3.294128894805908,
+      "m1_flame_spec": 3.4453392028808594,
+      "m2_dr4_corrected": 2.665933219843632,
+      "m2_m1_lower": 2.6035806898318055,
+      "m2_m1_upper": 2.8077115806324597,
+      "m2_m1_flame_spec": 2.874059594702763,
+      "flags_flame": "1010",
+      "evolstage_flame": 996.8670043945312,
+      "flame_fallback": false,
+      "a1_ratio_raw": null,
+      "a1_ratio": null
+     },
+     {
+      "source_id": "6058017496664039168",
+      "m1_dr4": 4.7649664878845215,
+      "m1_flame_lower": 4.498773574829102,
+      "m1_flame_upper": 5.097987174987793,
+      "m1_flame_spec": 4.480917930603027,
+      "m2_dr4_corrected": 2.8683752764739543,
+      "m2_m1_lower": 2.7784562222793854,
+      "m2_m1_upper": 2.9782899325939867,
+      "m2_m1_flame_spec": 2.772355038750274,
+      "flags_flame": "2012",
+      "evolstage_flame": null,
+      "flame_fallback": false,
+      "a1_ratio_raw": 0.8896966944040723,
+      "a1_ratio": 0.8479937112389432
+     }
+    ]
+   },
+   "a1_ratio_astrospectrosb1": {
+    "n": 33,
+    "n_finite": 33,
+    "n_tied": 0,
+    "n_ecc_assumed_zero": 0,
+    "raw": {
+     "median": 1.0500068583790152,
+     "min": 0.78112337114408,
+     "max": 1.2674215163526548,
+     "n_within_5pct": 10
+    },
+    "corrected": {
+     "median": 0.9454966027547742,
+     "min": 0.6755302789219769,
+     "max": 1.0557736360582664,
+     "n_within_5pct": 14
+    },
+    "reading": "not tied: rho with the corrected parallax is reported as a check of the parallax"
+   },
+   "a1_ratio_targets": {
+    "Gaia BH3": {
+     "raw": 1.0205648566923646,
+     "corrected": 0.9929028041812736,
+     "reading": "not tied: rho with the corrected parallax is reported as a check of the parallax"
+    }
+   }
+  },
   "b_targets": {
    "Gaia BH1": {
     "m2_central": 10.358386904372107,
