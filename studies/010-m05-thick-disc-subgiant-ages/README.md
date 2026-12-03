@@ -1591,12 +1591,17 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
   log-likelihood terms between the stage-3 and the stage-2 fits that define T5_old (the better of K = 4 and 5 by NLL in
   each stage); the contributions sum to T5_old. Reported: the share of T5_old carried by the 1%, 5% and 10% of cells with
   the largest contribution, the contributions by 0.5 Gyr of observed age, and the ten largest cells (age, error, star
-  weight). Age pile-up check: the weighted fraction of the bin's stars with catalogue ages in [9.85, 9.95) Gyr against
-  the mean of the ten neighbouring 0.1 Gyr bins in [9.35, 10.45).
-- *(2) Over-deconvolution (bin [−0.3, −0.1), S15N and Full, the registered reading's variants).* Mocks from the wide
-  truth (R1-FLOOR2's stage-2 best fit, σ_old at the 0.3 Gyr floor) with true errors g × e for g = 2.0 and 2.4 (smaller
-  than the fit's F = 2.81), R1-FLOOR2's generator and stages fitted at F = 2.81; 50 mocks per (variant, g), seeds
-  `[seed, 75, variant, g index, j]`.
+  weight), and a check that the contributions sum to T5_old. Age pile-up check: the number of the bin's stars with
+  catalogue ages in [9.85, 9.95) Gyr against the mean of the ten neighbouring 0.1 Gyr bins in [9.35, 10.45) (the
+  largest bin is also recorded).
+- *(2) Over-deconvolution (bin [−0.3, −0.1), S15N and Full, the registered reading's variants).* For each g = 2.0 and
+  2.4 (smaller than the fit's F = 2.81), a data-consistent wide truth: the data's stages refitted with the model built
+  at f = g, the stage-2 best fit by BIC (σ_old >= 0.3 Gyr) taken as the truth (revised at gate 1 before any mock: a truth
+  inferred at F and blurred only by g × e would be sharper than the data and collapse by construction). Mocks from it
+  with true errors g × e, R1-FLOOR2's generator, and stages fitted at F = 2.81; 50 mocks per (variant, g), catalogue seeds
+  `[seed, 75, variant, g index, j]`, stage fits `[..., j, m]` and `[..., j, 100 + m]`, the truth's data fits
+  `[seed, 75, variant, g index, 900 / 901, m]`. The truths are recorded. The range is mild (g/F = 0.71 and 0.85); a
+  negative reading covers only mild over-deconvolution.
 - *(3) The K = 4 cost in the deciding bin [−0.5, −0.3).* T4_old = NLL(stage 2, K = 4) − NLL(stage 3, K = 4) for the data,
   every variant (the 2.1 verdict uses K <= 4).
 - *(4) Records.* `MockStore` records a manual pause and resume: a session that finds earlier sessions and finished mocks
@@ -1613,11 +1618,11 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
   3. T4_old is reported without a threshold.
 - *Seen before writing this.* R1-FLOOR2 and its referee (data T5_old 7.52 / 10.50 / 10.62 in bin [−0.3, −0.1); wide-truth
   95th percentiles 0.72 / 0.67 / 0.49; the truths on the 0.3 and 0.1 Gyr bounds).
-- *Expected (stated now).* T5_old spread over many cells near 9.9 Gyr, no strong pile-up; at g = 2.0 over-deconvolution
-  produces T5_old of a few in some mocks but rarely as large as 10, so "does not produce it" is more likely; T4_old in
-  the deciding bin of order 1-10.
-- *Sizes.* No new data; 2 x 2 x 50 = 200 part-B mocks (R1-FLOOR2 measured 3.4-7.0 s per control mock, part-B times not
-  recorded; budget about 2 h); data stages for 6 cells.
+- *Expected (stated now).* T5_old spread over many cells near 9.9 Gyr, no strong pile-up; with data-consistent truths
+  the over-deconvolution reading is uncertain (the data's own T5_old at f = g is not known yet); T4_old in the deciding
+  bin of order 1-10.
+- *Sizes.* No new data; 2 x 2 x 50 = 200 part-B mocks (about 10 s each from R1-FLOOR2's projection; about 1 h, no
+  checkpoints); data stages for 6 cells plus 4 for the truths at f = g.
 - *Not modelled.* Error scales other than 2.0 and 2.4; the pile-up check uses the observed (error-convolved) ages.
 
 ## 3. Data (with size estimate)
