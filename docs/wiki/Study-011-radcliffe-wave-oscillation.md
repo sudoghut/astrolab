@@ -875,8 +875,8 @@ run took about 10.5 hours (paused at 10 h as pre-registered and resumed); number
   K24's priors on δ, the frequency factor γ and the phase φ (other priors kept), the clouds-only fit puts δ at about
   563 pc for our formal sample and about 1,261 pc for the per-sightline sample, against K24's 798 pc; giving the data
   more weight moves the fit past K24's value. This still depends on the prior of the envelope centre s₀, which trades
-  off with δ (without it both samples move up, referee), so the earlier partial reproduction of δ is a coincidence of
-  prior and weight. The post-hoc line on column (3) stops here.
+  off with δ (without it both samples move up, referee), so δ's contribution to the earlier partial reproduction is a
+  coincidence of prior and weight. The post-hoc line on column (3) stops here.
 
 ### Glossary
 
