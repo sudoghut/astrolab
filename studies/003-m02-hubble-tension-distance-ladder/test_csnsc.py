@@ -155,10 +155,6 @@ def test_s1_failure_is_not_evaluable(ladder, monkeypatch):
     assert out["status"] == "not evaluable" and "S1" in out["checks"]["problem"]
 
 
-def _summary_file(tmp_path):
-    return tmp_path
-
-
 def test_csc_summary_from_file(tmp_path):
     assert RUN.csc_summary_from_file(tmp_path)["status"].startswith("not run")
     (tmp_path / "r2_re_sn_sc.json").write_text(json.dumps({"status": "evaluated", "reading": "x", "reading_a": "y"}),
