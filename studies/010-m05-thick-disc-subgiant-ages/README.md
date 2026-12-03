@@ -1600,7 +1600,10 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
   inferred at F and blurred only by g × e would be sharper than the data and collapse by construction). Mocks from it
   with true errors g × e, R1-FLOOR2's generator, and stages fitted at F = 2.81; 50 mocks per (variant, g), catalogue seeds
   `[seed, 75, variant, g index, j]`, stage fits `[..., j, m]` and `[..., j, 100 + m]`, the truth's data fits
-  `[seed, 75, variant, g index, 900 / 901, m]`. The truths are recorded. The range is mild (g/F = 0.71 and 0.85); a
+  `[seed, 75, variant, g index, 900 / 901, m]`. The truths and the data's own T5_old at f = g are recorded; a truth fit
+  that fails makes that (variant, g) "not evaluable (truth fit)" (counted as failed mocks). The reading is to be read
+  with the data's T5_old at f = g: if it is already large, the data prefer a narrow component even under the smaller
+  errors, and "can produce" would not mean the preference comes from over-deconvolution. The range is mild (g/F = 0.71 and 0.85); a
   negative reading covers only mild over-deconvolution.
 - *(3) The K = 4 cost in the deciding bin [−0.5, −0.3).* T4_old = NLL(stage 2, K = 4) − NLL(stage 3, K = 4) for the data,
   every variant (the 2.1 verdict uses K <= 4).
