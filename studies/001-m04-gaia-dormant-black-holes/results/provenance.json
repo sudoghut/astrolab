@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:55:16+00:00",
+  "generated_at": "2026-12-03T18:42:10+00:00",
   "inputs": [
     {
       "source": "tap:gaia",
@@ -121,6 +121,17 @@
       "bytes": 5905,
       "cache_key": "99c8aa03624363319f483b37",
       "label": "FLAME-spec (T-079)"
+    },
+    {
+      "source": "tap:gaia",
+      "request": "SELECT o.source_id, o.solution_type AS nss_solution_type, o.ra, o.ra_error, o.dec, o.dec_error, o.parallax, o.parallax_error, o.pmra, o.pmra_error, o.pmdec, o.pmdec_error, o.semi_major_axis, o.semi_major_axis_error, o.arg_periastron, o.arg_periastron_error, o.pos_ascending_node, o.pos_ascending_node_error, o.inclination, o.inclination_error, o.semi_amplitude_primary, o.semi_amplitude_primary_error, o.center_of_mass_velocity, o.center_of_mass_velocity_error, o.eccentricity, o.eccentricity_error, o.period, o.period_error, o.t_periastron, o.t_periastron_error, o.bit_index, o.correlations AS corr_vec, g.tentative_parallax_bias, g.phot_g_mean_mag, g.bp_rp FROM gaiadr4.nss_two_body_orbit AS o JOIN gaiadr4.gaia_source AS g ON g.source_id = o.source_id WHERE o.solution_type = 'AstroSpectroSB1' AND o.parallax > 0 AND o.parallax / o.parallax_error > 10 AND 1.0361e-7 * POWER(1 - o.eccentricity * o.eccentricity, 1.5) * POWER(ABS(o.semi_amplitude_primary), 3) * o.period / POWER(ABS(SIN(RADIANS(o.inclination))), 3) < 0.02 AND g.bp_rp > 0.9 AND g.phot_g_mean_mag + 5 * LOG10((o.parallax - g.tentative_parallax_bias) / 100) < 2 AND MOD(o.source_id, 11) = 0",
+      "release": "Gaia DR4",
+      "retrieved_at": "2026-12-03T18:36:30+00:00",
+      "sha256": "47353468de968a66d74c1b16261b33adfc100efffdef2b6366db38e645e77b0f",
+      "rows": 2738,
+      "bytes": 2239948,
+      "cache_key": "741099759450fceb02fea105",
+      "label": "T-085 reference sample"
     }
   ]
 }
