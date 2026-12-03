@@ -444,6 +444,13 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
+- 2026-12-03: post hoc (T-086), the error model refitted on reference giants matched to the candidates' signal-to-noise
+  ratio: under that model 5296919570584886016 no longer passes the rule (one of its three conditions, for the lowest
+  primary mass tried, drops just below its threshold), so no candidate passes. The referee finds the change is not
+  robust: the matched giants are much nearer than the candidate, the parallax term is extrapolated, and a direct check
+  at the candidate's distance shows no offset; it is most likely a selection effect. What is robust is that the
+  candidate sits at the edge of the rule. Its status stays open (no black-hole claim); a direct measurement at the
+  candidates' distances is next (T-087).
 - 2026-12-03: post hoc (T-085), the rule's error model measured on about 2,700 Gaia giants whose companions are too
   light to shine. The pre-set reading is "the rule's error model is not adequate" (a small common parallax term), and
   most expectations stated before the run failed: these giants' ratio rho sits slightly above 1, not below, so the
@@ -778,6 +785,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-03：事后（T-086），在与候选信噪比匹配的参考巨星上重新拟合误差模型：在这个模型下 5296919570584886016 不再满足规则（在所试的最低主星质量下，三条条件之一刚好降到门槛以下），因此没有候选满足规则。审稿人认为这一变化不稳健：匹配的巨星比该候选近得多，视差项是外推出来的，而在候选所处距离上的直接检验看不到偏移；它很可能是选择效应。稳健的是该候选处在规则的边缘。它的状态仍未定（不作黑洞声明）；下一步在候选所处距离上直接测量（T-087）。
 - 2026-12-03：事后（T-085），在约 2,700 颗伴星太轻、不会发光的 Gaia 巨星上实测了规则的误差模型。预设的读数是"规则的误差模型不充分"（一个小的共同视差项），运行前写明的预期大多不成立：这些巨星的比值 rho 略高于 1 而不是低于 1，所以候选偏低的 rho 不能用规则的定标误差解释，它指向伴星的光或候选特有的效应。审稿人认为那个小的视差项是这个参考样本的选择效应，将在 T-086 中检验。在实测误差下，5296919570584886016 仍"与暗伴星相容"（不作黑洞声明），全样本仍不能排除发光伴星。
 - 2026-12-03：事后（T-084），对同一规则做全样本检验：如果 33 个候选个个都有一个由与巨星同龄、等质量主序星组成的普通伴星，规则仍会以 0.26–0.39 的概率把至少一个判为"与暗伴星相容"；若全是暗伴星，预期约 2.7 个；所以观测到的这一个在哪个方向上都说明不了什么。这一检验主要依赖那一个源和一个假定的视差改正误差大小，下一步将实测这个误差（T-085）。
 - 2026-12-03：事后（T-083），用模拟系统校准这条规则：它能认出暗伴星（94% 的模拟，这是偏乐观的数字：这个源是从 33 个中挑出来的，系统项也没有模拟），并能拒绝一对等质量主序星；但这样重的一对（每颗都比巨星重）本来就不太可能，而更合理的 1.1 M☉ 内层三星约有一半的模拟能通过；所以对 5296919570584886016，规则不能排除发光的三星，它只在这个狭义上"与暗伴星相容"（不作黑洞声明；全样本检验见 T-084）。DR4 文档确认了列顺序，所以 K 的相关不是顺序错误；K 为什么与视差正相关仍未解释。

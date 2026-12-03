@@ -1011,6 +1011,47 @@ mas), not a position-dependent zero-point scatter, so the clustering concern of 
 black-hole or discovery claim. Follow-up: the error model in the survivors' regime, with and without the
 correlations, with a separate per-source zero-point term, and readings 2 and 3 rerun with it and with s_z = 1 (T-086).
 
+### 5k. Post-hoc error model in the survivors' regime and rerun (2026-12-03, T-086)
+
+The plan of section 2 (T-086); `summary.json` `post_hoc_dr4.t086`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged (checked: the summary is identical apart from `t086` and its parameters).
+
+*Matched rows:* 308 of 2,738 at the 16th percentile (K S/N >= 18.6, a0 S/N >= 40.7). Error model with the
+correlations: s = −0.0100 (95% −0.0171 to −0.0028), delta = +0.0178 mas (0.0070 to 0.0298), s_z = 0.80; without the
+correlations: s = −0.0097, delta = +0.0177 mas, s_z = 0.98; all rows without the correlations: s = −0.0059, delta =
++0.0074 mas, s_z = 0.95. Reading 1: **"the rule's error model is not adequate (common parallax error delta)"** (s
+passes its 0.01 tolerance only on its point value, |s| = 0.00999; its interval excludes 0).
+
+*Data* (reading 2, primary model): **"5296919570584886016 does not stay dark-consistent under the matched error
+model"**; 0 of 33 survivors are dark-consistent, also without the per-source term (sigma_ps = 0).
+
+*Survey* (reading 3, luminous_equal, primary model): common-mode P(N >= 1) = 0.16 (product 0.17, with the p_s = 0
+upper limits 0.42): **"the rule cannot exclude a coeval equal-split luminous companion across the survivors"**.
+Without thresholds: luminous_max 0.045 (sigma_ps = 0: 0.03); dark mean count 2.09 (2.63); p_s of 5296919570584886016
+0.105 (luminous_equal), 0.005 (luminous_max), 0.61 (dark). The survey still compares with T-082's observed 1, while the
+same model gives 0 on the data (`n_observed_t086_data`); under the dark model P(N >= 1) = 0.91, so 0 would be about a
+9% outcome (referee).
+
+*Against the expectations stated before the run:* s_z near 1 without the correlations (0.98) and the survey reading
+held; reading 1 ("adequate" expected), the source staying dark-consistent, and the dark mean count back near 2.7 (2.09
+with sigma_ps, 2.63 without) failed.
+
+*Reading (with the referee, 6m; post hoc).* The change of reading 2 is not robust. Only condition (iii) fails, and
+only for M1 = 0.7 x FLAME (1.08 Msun): its inner-pair exclusion fraction falls from 0.998 (T-082) to 0.914 without and
+0.822 with sigma_ps, against 0.977; conditions (i) and (ii) hold in every variant (referee). The shift alone (s, delta)
+gives 0.931, sigma_ps alone 0.940, s alone 0.999 (referee). The matched rows are matched in S/N but not in parallax
+(median 1.47 mas, only 5 below 0.6 mas; the source is at 0.414 mas), so delta / parallax is extrapolated to the source;
+reference rows at parallax 0.3-0.6 mas with K S/N >= 18.6 give rho − 1 = −0.0002 ± 0.0069 (151 rows), about 4 sigma
+from the matched model's +0.028 there, and the offset appears only when the a0 S/N cut is added, consistent with a
+selection effect of the f cut combined with the a0 S/N cut (referee, mechanism not confirmed). s and delta are
+degenerate (bootstrap correlation −0.88; adding delta lowers chi² by 7.2), and the sign of delta is opposite to the
+over-correction reported for bright stars in DR3 (referee, unverified). What is robust: for the 0.7 x FLAME M1,
+condition (iii) sits near its 97.7% edge, so a 1-3% shift of rho or about 0.01 mas of extra parallax scatter decides
+it. 5296919570584886016's status therefore stays open: "dark-consistent by the rule" under T-082-T-085, not under the
+matched model, and the matched model is probably biased. No black-hole or discovery claim. Follow-up: the offset
+measured directly in the survivors' parallax window, with a mock of the reference selection to test the proposed
+mechanism, pre-registered before any rerun (T-087).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1323,6 +1364,38 @@ sample (T-079).
     and without the correlations, then readings 2 and 3 with s_z = 1 and the matched (s, delta), plus a separate
     per-source zero-point scatter of about 0.01-0.02 mas. **Accepted**: T-086.
 
+### 6m. Referee of the matched error model (independent subagent, 2026-12-03, T-086)
+
+1. *The matched delta is very likely a selection effect, and readings 2 and 3 rest on it*: the matched rows are
+   matched in S/N, not in parallax (median 1.47 mas; the source at 0.414 mas is beyond their 1/parallax range, where
+   the model predicts rho − 1 = +0.033 ± 0.010); rows at 0.3-0.6 mas with K S/N >= 18.6 give −0.0002 ± 0.0069 (151),
+   +0.003 ± 0.009 with a0 S/N >= 20 (63), and +0.035 ± 0.019 only with the a0 S/N >= 40.7 cut (23); proposed
+   mechanism: the f cut is a cut on K, so an a0 S/N cut at fixed parallax keeps rows with a0 high relative to K.
+   **Accepted** (5k); the direct measurement and a selection mock in T-087.
+2. *s and delta are degenerate* (bootstrap −0.88; s alone +0.0007, delta alone +0.0048 mas; delta lowers chi² by 7.2;
+   G and 1/parallax correlate at 0.76); delta persists in subsets (0.016-0.029), as a built-in selection would.
+   **Accepted** (5k).
+3. *Why the source flips*: only (iii), only for 0.7 x FLAME; fractions 0.998 (T-082), 0.931 shift only, 0.869 delta
+   only, 0.999 s only, 0.991 bootstrap variance only, 0.940 with sigma_ps, 0.914 ps0, 0.822 primary; the flip occurs at
+   delta about 0.012-0.013 mas with s = −0.010 and about 0.007 mas with s = 0; it hinges on the functional form (s-only,
+   delta-only and the direct window keep it). **Accepted** (5k: not robust; (iii) near its edge for that M1).
+4. *Literature runs the other way*: DR3's correction is reported to over-correct bright stars (true − corrected < 0),
+   opposite to delta > 0. **Noted** (unverified; DR4's bias documentation not checked).
+5. *Code*: only delta's bootstrap spread is propagated, s fixed and the s-delta covariance ignored (rho spread 0.0138
+   against 0.010 with it; pushes towards failing (iii), small next to the shift); reading 1's s passes by 3e-6 under the
+   tolerance; `n_observed` reports T-082's 1 while reading 2 gives 0; matching on a0 S/N does not control parallax
+   (design flaw). **Accepted** (5k states the tolerance edge and both counts; the design in T-087).
+6. *Expectations*: s_z without correlations and the survey reading held; reading 1, the source and the dark count
+   failed; the stated risk was the added variance, but the shift alone also breaks (iii). **Accepted** (5k).
+7. *Reading 3 is nearly moot*: the same model observes 0; under the dark null 0 is about a 9% outcome. **Noted** (5k).
+8. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742; Riess et al. 2012.08534; Zinn 2101.07252;
+   Huang et al. 2101.09691; Maíz Apellániz 2110.01475; Groenewegen 2106.08128; Arenou et al. 2206.05595; Halbwachs et
+   al. 2206.05726. **Noted** (to verify before citing).
+9. *Most important additional test*: measure the offset directly in each survivor's parallax window (K S/N matched,
+   no a0 S/N cut, or the cut interaction modelled by injection), with a mock of the reference selection (f / sin³ i <
+   0.02 plus the a0 S/N cut) to confirm the +delta / parallax signature, pre-registered before any rerun.
+   **Accepted**: T-087.
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1375,7 +1448,13 @@ sample (T-079).
 
 - *2026-12-03 (T-085 referee):* the error model on reference rows matched to the survivors' K and a0 S/N, with and
   without the catalogue correlations, rho-only scaling instead of all parameters, a separate per-source
-  (position-dependent) zero-point scatter, and readings 2 and 3 rerun with it and with s_z = 1 (T-086).
+  (position-dependent) zero-point scatter, and readings 2 and 3 rerun with it and with s_z = 1 (T-086). *Done
+  2026-12-03 (5k): 5296919570584886016 does not stay dark-consistent under the matched model, but the change is not
+  robust (a delta extrapolated beyond the matched parallaxes, probably a selection effect).*
+
+- *2026-12-03 (T-086 referee):* measure the rule's offset directly in each survivor's parallax window (K S/N matched,
+  no a0 S/N cut), with a mock of the reference selection (f / sin³ i < 0.02 plus an a0 S/N cut) to test whether the
+  cut alone produces a +delta / parallax signature; pre-register, then rerun reading 2 (T-087).
 
 ## 8. Exploring via chat
 
