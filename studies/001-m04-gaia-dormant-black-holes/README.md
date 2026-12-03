@@ -923,7 +923,7 @@ pair they would need is brighter (corr(rho, M2) = −0.95, referee).
 about 3 Msun whose light is below that of one equal-mass main-sequence pair, under stated assumptions. It does not
 exclude an inner triple of main-sequence stars (exclusion fraction 0.62, referee), a neutron star plus a main-sequence
 star, or K damped by a blended companion's lines; (iii) has no known-answer or false-positive calibration; lum_flame
-is not propagated (the fraction falls to 0.977 at 2 L and 0.69 at 3 L, referee); and rho depends on the parallax
+is not propagated (the fraction falls to 0.977 at 2 L and 0.69 at 3 L, referee; for the FLAME M1: for 0.7 x FLAME (iii) fails at about 1.14 L, referee, 5l); and rho depends on the parallax
 bias correction (1.13 with the raw parallax). At 2.9-3.7 Msun the companion is in the mass gap and below the DR4
 dormant-black-hole paper's 5 Msun threshold (the source is not in that paper). No black-hole or discovery claim is
 made. The referee also found that DR4's AstroSpectroSB1 correlations of K with the inclination and the parallax
@@ -1097,7 +1097,7 @@ mechanism, pre-registered before any rerun (T-087).
 The plan of section 2 (T-087); `summary.json` `post_hoc_dr4.t087`. The pre-registered DR4 verdicts and the other
 post-hoc readouts are unchanged (checked: the summary is identical apart from `t087` and its parameters).
 
-*Window offsets* (cuts K S/N >= 18.62, T-086's values; all 33 windows evaluable at ±30%): median +0.0008, range
+*Window offsets* (cuts K S/N >= 18.62, T-086's values; all 33 windows evaluable, 32 at ±30% and one (5595854104759609728) at ±50%): median +0.0008, range
 −0.0048 to +0.0083. For 5296919570584886016: o = +0.0003 ± 0.0078 (119 rows, Birge ratio 0.83, median +0.0036).
 
 *Data* (reading 1): **"5296919570584886016 stays dark-consistent with its parallax-window offset"**; it is the only
@@ -1115,12 +1115,10 @@ T-086's excess).
 the 95th percentile of the mock realisations (1 of 20 above it), so it is most simply that small bias plus a
 fluctuation of about 2 sigma (referee); understated catalogue errors or the s-delta degeneracy may contribute. The
 window offset is a fair, if anything conservative, calibration for this source (its K S/N 19.4 and sigma_rho about 0.10
-match the window; the reference sample's steep trend of rho with K S/N is an f-cut artefact the survivor does not
+match the window; the reference sample's steep trend of rho with K S/N is likely an f-cut artefact (per the referee's mock) the survivor does not
 share, referee). Across T-082 to T-087 5296919570584886016 is dark-consistent by the rule except under T-086's
-extrapolated model; the condition closest to failing is always (iii) for M1 = 0.7 x FLAME (fraction 0.995-0.998
-against 0.977). It would fail at a rho offset of +0.017 (about 2 standard errors from the window value; robust), a
-mean parallax shift of +0.0073 mas, an extra per-source parallax scatter of 0.0095 mas (within the 0.01-0.015 mas
-discussed in the literature; fragile), or a giant luminosity 1.14 times lum_flame (+0.055 dex; fragile; about 1.56
+extrapolated model; the condition closest to failing is always (iii) for M1 = 0.7 x FLAME (fraction 0.995-0.998 against 0.97725, referee). It would fail at a rho offset of +0.017 (about 2 standard errors from the window value; robust), a
+mean parallax shift of +0.0073 mas, an extra per-source parallax scatter of 0.0095 mas (within the 0.01-0.015 mas discussed in the literature, unverified; fragile), or a giant luminosity 1.14 times lum_flame (+0.055 dex; fragile; about 1.56
 times if lum_flame used the uncorrected parallax, unverified) (all referee, seed 42). The luminosity sensitivity quoted
 in 5g and 6i (0.977 at 2 L) does not apply to this M1 and understated the fragility. So the status is "marginally
 dark-consistent by the rule", and the rule does not separate it from an inner triple (T-083). Further calibration on
@@ -1323,7 +1321,7 @@ sample (T-079).
    no false-positive calibration. **Accepted**: injection calibration in T-083.
 4. *K damped by a blended companion's lines* would raise rho towards 1 and lower the parallax-free M2 (about 13%
    damping, f about 0.09 in the RVS band, would turn a pair's rho 0.84 into 0.965). **Accepted as a limitation.**
-5. *lum_flame errors*: fraction 0.977 at 2 L, 0.69 at 3 L; extinction (b about −9 degrees) and a blue companion could
+5. *lum_flame errors*: fraction 0.977 at 2 L, 0.69 at 3 L (for the FLAME M1; for 0.7 x FLAME about 1.14 L, 5l); extinction (b about −9 degrees) and a blue companion could
    bias it low; other biases (the raw-parallax distance, the companion's light) make it high. **Accepted as a
    limitation.**
 6. *The bolometric M^4 relation is conservative for pairs* (G-band beta_pair 0.151 against 0.11), not for item 3.
