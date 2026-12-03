@@ -6,9 +6,6 @@
 
 ## 进行中（Doing）
 
-- [ ] **T-077** M4：研究 001 在 DR4 上的协方差：让 `astrolab/orbits.py` 按 DR4 `bit_index` 的参数顺序（坎贝尔根数：a0、ω、Ω、i、e、P、T）从 `correlations` 重建协方差并传播到 M2，以评估 R1–R3（核心库改动，单独审查；`covariance_trusted` 的改动按预注册在正式 DR4 运行之后作出时须同时报告此前的运行） · 登记 2026-12-03 · 来源 T-002 · 分支 feat/t077-dr4-campbell-covariance
-  - 备注：DR4 文档写明 `correlations` 为按列存储的上三角，顺序见 `bit_index`（Orbital：ra、dec、parallax、pmra、pmdec、semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron）；DPAC 发布了 DR4 版 nsstools（gitlab.obspm.fr/gaia/nsstools-dr4）。
-  - 计划：(1) `astrolab/orbits.py` 加 DR4 坎贝尔根数的参数顺序（按 DR4 数据模型 `bit_index` 表，Circular/Faceon 的位算术已核对）与从 `correlations` 重建协方差、对 (parallax, semi_major_axis, period) 抽样得到 M2 的函数（核心库改动，双闸）；(2) 研究 001 的 DR4 视图与取数加入坎贝尔根数及其误差（DR3 文本不变）；(3) README 写事后 R1–R3（T-077）的规则：与预注册 R1–R3 相同的 2σ 规则，但因信息隔离之后不能把 `covariance_trusted` 改为 True，结果标为事后、预注册的 R1–R3 仍为不可评估；(4) 运行、独立审稿、收尾、合并。
 
 ## 下一步（Next）
 
@@ -34,3 +31,5 @@
   - 备注：T-078 独立审稿（2026-12-03，研究 001 README 第 6d 节）：9 个 persists 中 8 个依赖 1.85–6.5 M☉ 的 DR4 FLAME M1，M1 取 1.0 M☉ 时 8 个降到 3 M☉ 以下（取 1.5 时 7 个）；幸存候选的 DR4 − DR3 视差中位差 −0.035 mas 是在被选样本上量出的。
 - [ ] **T-080** M2：研究 003 一个偏移宿主对弥散定标散布的联合检验：统计量纳入宿主选择（D 与单个宿主留一后 D 的最小值），替代模型不按数据调参（偏移宿主随机抽取，δ 抽取或逐模拟重拟合；弥散的 (P) 及厚尾版本），每种注入至少 500 个模拟；次要项：按数据（造父变星一侧 χ²、哈勃流 REML）加权的归一化扫描（新的预注册） · 登记 2026-12-03 · 来源 T-073
   - 备注：R2-RE-SN-SC 独立审稿（2026-12-03，研究 003 README 第 6 节）：联合模式"D ≥ 1.5 且 D_(−N5584) ≤ 10⁻³"在 (P) 下 0/200、(O14) 34/200；修正宿主选择后数据在 (P) 下的百分位约 0.20；单线程每 1,000 个模拟约 7 小时。
+- [ ] **T-081** M4：研究 001 用 DR4 视差零点改正重做事后 R1-R3 与 T-078 的视差读数：取 `gaiadr4.gaia_source.tentative_parallax_bias`（目标与幸存候选，服务器端小查询），视差加约 7 微角秒下限，重算三个目标的 M2 并与原论文和 DR4 休眠黑洞论文（arXiv:2612.04279，先按文献核实技能核对 Table 1 的视差、a0、P 与 M2）比较；并以改正后的视差重算幸存候选的 M2（新的预注册） · 登记 2026-12-03 · 来源 T-077
+  - 备注：T-077 独立审稿（2026-12-03，研究 001 README 第 6f 节）：审稿人转述该论文的改正后视差比我们的大 0.055–0.061 mas，用它们中心值 M2 约为 9.67、8.53、31.41 M☉，三个都在 2σ 内。
