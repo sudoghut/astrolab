@@ -238,6 +238,31 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   仅作描述；S1-DR4 不重新判定。
 - DR4 已知问题列表（560 个应排除的解、686 个主次分量对调的解）只在 DPAC 以档案表或小文件形式发布时核对；否则报告"未核对"。
 
+### 用 DR4 协方差做事后 R1-R3（T-077；写于 2026-12-03，在 DR4 运行之后、本分析运行之前）
+
+不是判据。DR4 附录规定在 `corr_vec` 顺序得到确认之前 `covariance_trusted = False`，并且在信息隔离之后只允许把它从 True 改为 False，
+不允许改为 True。所以预注册的 R1-R3 永远是"不可评估"。本节以事后检查的形式做同样的比较，协方差按 DR4 文档给出的顺序构建。
+
+- *顺序。* DR4 数据模型（`nss_two_body_orbit` 的 `bit_index` 字段）按类型列出相关参数。Orbital：ra、dec、parallax、pmra、pmdec、
+  semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron。AstroSpectroSB1：前九个，
+  然后 semi_amplitude_primary、center_of_mass_velocity、eccentricity、period、t_periastron。`bit_index` 开头的 1 之后的各位就是这些
+  参数，按此顺序排列（最后一个对应最低位）；为 0 的位是固定参数，其相关系数为 NaN。数据模型中 Circular 与 Faceon 的行（8155、
+  8167、32635）恰好清掉预期的位，这不依赖数据地证实了顺序。`correlations` 是对拟合参数的按列存储上三角
+  （`astrolab.orbits.dr4_covariance`）。
+- *写作之前已看到的。* DR4 运行的中心值 M2（BH1 10.36、BH2 10.28、BH3 34.50），T-078 的读数（换用 DR3 视差时 BH1 9.89、BH2 8.26），
+  以及审稿人的粗略预期（R1 约 2 sigma，R2 超过 2.5 sigma）。还有三个目标的 `bit_index` 与有限相关系数的个数（BH1 与 BH2 为 12 个参数、
+  66 个，Orbital Elliptical；BH3 为 14 个、91 个，AstroSpectroSB1 Elliptical；探索脚本 `dr4_target_correlations.py`）。还没有算过任何
+  基于协方差的 M2。
+- *规则。* 与 R1-R3 相同：从 DR4 的联合协方差抽取 20,000 组 (parallax, semi_major_axis, period)，M1 ~ N(M1, sigma_M1) 取第 2 节的值
+  （种子 42，与 DR3 相同）；sigma_ours 取 16-84% 区间的一半；若 |M2_中位数 - M2_paper| < 2 sigma_combined 则通过，
+  sigma_combined = hypot(sigma_ours, sigma_paper)。标签：BH1、BH2、BH3 各为"事后通过"或"事后不通过"；协方差无法构建时（长度不对、
+  某个拟合参数没有误差、不正定）为"不可评估（原因）"。
+- *预期（现在写明）。* 由中心值与 T-078 的视差读数：BH3 在 2 sigma 之内（其中心值约比论文高 2 个 sigma_paper，sigma_ours 以平方和加入）；
+  BH1 与 BH2 偏高，R2 最可能事后不通过。无论哪种结果，解读都要说明 BH2 在 DR4 的主解只用天体测量，而论文的质量用了视向速度，
+  并且没有做视差零点改正。
+- 输出：`summary.json` 的 `post_hoc_dr4.r_dr4_covariance` 与 `reproduction.json`（每个目标的 `post_hoc_dr4_covariance`）。
+  `summary.dr4.R` 中的预注册判定不变。
+
 ## 3. 数据（附大小估计）
 
 | 输入 | 来源 | 选择条件 | 预估行数 / 大小 |

@@ -262,6 +262,38 @@ columns added to `survivors_dr4.json`. Knobs: `PARAMS["post_hoc"]`.
 - DR4 known-issue lists (560 solutions to exclude, 686 with swapped components) are checked only if
   DPAC publishes them as an archive table or a small file; otherwise "not checked" is reported.
 
+### Post-hoc R1-R3 with the DR4 covariance (T-077; written 2026-12-03 after the DR4 run, before this analysis is run)
+
+Not a criterion. The DR4 addendum fixed `covariance_trusted = False` until the `corr_vec` order was confirmed, and
+it allows that switch to go from True to False only after the information barrier, never to True. So the
+pre-registered R1-R3 stay "not evaluable" for good. This section adds the same comparison as a post-hoc check,
+with the covariance now built from DR4's documented order.
+
+- *Order.* The DR4 data model (`nss_two_body_orbit`, field `bit_index`) lists the correlated parameters per type.
+  Orbital: ra, dec, parallax, pmra, pmdec, semi_major_axis, arg_periastron, pos_ascending_node, inclination,
+  eccentricity, period, t_periastron. AstroSpectroSB1: the first nine, then semi_amplitude_primary,
+  center_of_mass_velocity, eccentricity, period, t_periastron. The bits after the leading 1 of `bit_index` are these
+  parameters in this order (the last one is the Least Significant Bit); a cleared bit is a fixed parameter, and its
+  correlations are NaN. The data model's Circular and Faceon rows (8155, 8167, 32635) clear exactly the expected
+  bits, which confirms the order independently of the data. `correlations` is the column-major upper triangle over
+  the fitted parameters (`astrolab.orbits.dr4_covariance`).
+- *Seen before writing this.* The DR4 run's central M2 (BH1 10.36, BH2 10.28, BH3 34.50), the T-078 readouts (with
+  the DR3 parallax BH1 9.89 and BH2 8.26) and the referee's rough expectation (R1 near 2 sigma, R2 above 2.5 sigma).
+  Also the three targets' `bit_index` and the number of finite correlations (12 parameters and 66 for BH1 and BH2,
+  Orbital Elliptical; 14 and 91 for BH3, AstroSpectroSB1 Elliptical; exploration `dr4_target_correlations.py`).
+  No covariance-based M2 has been computed.
+- *Rule.* The same as R1-R3: M2 from 20,000 draws of (parallax, semi_major_axis, period) from their joint DR4
+  covariance, with M1 ~ N(M1, sigma_M1) of section 2 (seed 42, as in DR3); sigma_ours = half the 16-84%
+  range; pass if |M2_median - M2_paper| < 2 sigma_combined, sigma_combined = hypot(sigma_ours, sigma_paper).
+  Labels: "post-hoc pass" or "post-hoc fail" for each of BH1, BH2 and BH3, or "not evaluable (<reason>)" when the
+  covariance cannot be built (wrong length, a fitted parameter without an error, not positive definite).
+- *Expected (stated now).* From the central values and the T-078 parallax readout: BH3 within 2 sigma (its central
+  value is about 2 sigma_paper high and sigma_ours adds in quadrature); BH1 and BH2 high, with R2 the most likely
+  post-hoc fail. Either way, the reading notes that BH2's DR4 primary is an astrometry-only solution while the
+  paper's mass uses RVs, and that no parallax zero-point is applied.
+- Output: `summary.json` `post_hoc_dr4.r_dr4_covariance` and `reproduction.json` (`post_hoc_dr4_covariance` per
+  target). The pre-registered verdicts in `summary.dr4.R` are unchanged.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

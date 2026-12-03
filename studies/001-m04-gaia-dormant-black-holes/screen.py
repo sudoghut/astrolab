@@ -55,24 +55,27 @@ _PLAIN = ["source_id", "ra", "ra_error", "dec", "dec_error", "parallax", "parall
           "eccentricity_error", "period", "period_error", "t_periastron", "t_periastron_error", "significance",
           "flags", "bit_index"]
 _RENAMED = {"nss_solution_type": "solution_type", "goodness_of_fit": "gof", "corr_vec": "correlations"}  # DR4 names
+# Campbell elements kept under their DR4 names for the DR4 covariance (T-077, astrolab.orbits.dr4_covariance)
+_CAMPBELL = ["semi_major_axis", "arg_periastron", "pos_ascending_node", "inclination", "semi_amplitude_primary"]
 ORBIT_VIEW_COLUMNS = {
     "dr4": (_PLAIN
             + [f"{v} AS {k}" for k, v in _RENAMED.items()]
             + [f"COALESCE({x}_thiele_innes, {e}) AS {x}_thiele_innes" for x, e in _DR4_TI.items()]
-            + [f"{x}_thiele_innes_error" for x in _DR4_TI]),
+            + [f"{x}_thiele_innes_error" for x in _DR4_TI]
+            + [f"{c}{e}" for c in _CAMPBELL for e in ("", "_error")]),
 }
 # Raw columns each release's orbit queries read (checked against TAP_SCHEMA before any source-level data).
 ORBIT_RAW_COLUMNS = {
     "dr3": None,   # run.CORE_COLUMNS (DR3 names)
-    "dr4": _PLAIN + ["solution_type", "gof", "correlations", "semi_major_axis", "inclination", "arg_periastron",
-                     "pos_ascending_node"] + [f"{x}_thiele_innes{e}" for x in "abfg" for e in ("", "_error")],
+    "dr4": _PLAIN + ["solution_type", "gof", "correlations"] + [f"{c}{e}" for c in _CAMPBELL for e in ("", "_error")]
+           + [f"{x}_thiele_innes{e}" for x in "abfg" for e in ("", "_error")],
 }
 # Orbit parameters selected with their errors: DR4 has no C/H Thiele-Innes constants.
 _ERR_ALL = ["ra", "dec", "parallax", "pmra", "pmdec", "a_thiele_innes", "b_thiele_innes", "f_thiele_innes",
             "g_thiele_innes", "c_thiele_innes", "h_thiele_innes", "center_of_mass_velocity",
             "eccentricity", "period", "t_periastron"]
 ORBIT_ERR_PARAMS = {"dr3": _ERR_ALL,
-                    "dr4": [p for p in _ERR_ALL if p not in ("c_thiele_innes", "h_thiele_innes")]}
+                    "dr4": [p for p in _ERR_ALL if p not in ("c_thiele_innes", "h_thiele_innes")] + _CAMPBELL}
 
 
 def orbit_from(release="dr3") -> str:
