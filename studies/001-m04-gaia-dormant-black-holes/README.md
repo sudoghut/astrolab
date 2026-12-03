@@ -333,6 +333,36 @@ drives the high post-hoc masses. This repeats the T-077 rule and the survivor ma
   `post_hoc_dr4_bias_corrected` in `reproduction.json`; per survivor `parallax_bias`, `m2_dr4_corrected` in
   `survivors_dr4.json`.
 
+### Post-hoc check of the persists' M1 and of a1 (T-079; written 2026-12-03 after T-081, before this analysis is run)
+
+Not a criterion; nothing pre-registered changes. The T-078 and T-081 referees found that the 9 F-DR4 `persists` rest
+on large DR4 FLAME M1 values (with the bias-corrected parallax, 4 stay above 3 Msun, three of them with M2 < M1), and
+that scaling f_M with the parallax may be inconsistent for AstroSpectroSB1 solutions. Using the bias-corrected
+parallax of T-081 throughout:
+
+- *(a) Other M1 within Gaia DR4.* For each matched survivor, M2 with M1 at the FLAME (XP) 16% and 84% bounds
+  (`mass_flame_lower/upper`) and with the FLAME mass from RVS spectroscopic parameters (`ap_rvs.mass_flame_spec`,
+  where available); `ap_xp.flags_flame` and `evolstage_flame` are recorded. Readouts on the 9 persists: the number
+  with M2 > 3 Msun at each M1, how many have a FLAME-spec mass, and how many have M2 > M1 (FLAME and FLAME-spec).
+  Not done (stated now): masses from isochrones or from APOGEE/GALAH, which need data from outside the Gaia archive.
+- *(b) a1 from astrometry and from the RV orbit (AstroSpectroSB1).* rho = a1_astro / a1_spec with a1_astro =
+  a0 / corrected parallax (AU) and a1_spec = K P sqrt(1 − e²) / (2 pi sin i) (AU, from `semi_amplitude_primary`,
+  period, eccentricity and inclination); rho = 1 for a dark companion with a consistent parallax. Readouts over the
+  AstroSpectroSB1 survivors (33 of 50) and for BH3: median, range, the number within 5%, and the number within 0.1%.
+  Reading fixed now: if all are within 0.1% the fit ties a0 to K, so rho is not an independent check and the
+  parallax-scaling concern of 6g item 3 stands as a modelling question; otherwise rho is reported as a check of the
+  parallax (and of a luminous companion, which makes rho < 1).
+- *(c) Dropped (stated now).* The reference-sample parallax difference of the original T-079 is replaced by the
+  official bias correction of T-081 (the corrected parallaxes match the DR4 paper's to ≤ 0.009 mas).
+- *Seen before writing this.* The T-078, T-077 and T-081 results and referees (in particular the four persists above
+  3 Msun with M1 4.59, 4.54, 6.50 and 1.54). No FLAME-spec value, flag or rho has been computed.
+- *Expected (stated now).* (a) At the FLAME 16% bound fewer persists stay above 3 Msun; FLAME-spec masses exist for
+  only some of these giants. (b) rho tied at 1 (Gaia's AstroSpectroSB1 model shares the orbit between the astrometric
+  and RV parts), so not independent.
+- *Data.* Two queries: `ap_xp` flags and `ap_rvs` FLAME-spec for the about 60 sources with DR4 solutions (a few kB).
+- Output: `summary.json` `post_hoc_dr4.t079`; per survivor the new fields in `survivors_dr4.json`; BH3's rho in
+  `reproduction.json` (`a1_ratio_bias_corrected`).
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

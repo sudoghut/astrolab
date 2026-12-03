@@ -409,3 +409,54 @@ def bias_corrected_counts(rows: list, m2_min: float) -> dict:
             "persists_m2_gt_min": int((per & (df.m2_dr4_corrected > m2_min)).sum()), "n_persists": int(per.sum()),
             "mass_below_m2_gt_min": int((below & (df.m2_dr4_corrected > m2_min)).sum()),
             "n_m2_gt_min_with_dr3_m1": int((df.m2_dr4_corrected_dr3_m1 > m2_min).sum())}
+
+
+# ---------------------------------------------------------------- T-079 (post hoc; not a criterion)
+AU_KM = 1.495978707e8
+DAY_S = 86400.0
+
+
+def a1_ratio(a0_mas, parallax_mas, k_kms, period_d, ecc, incl_deg):
+    """a1 from the astrometry (a0 / parallax, AU) over a1 from the RV orbit (K P sqrt(1-e^2) / (2 pi sin i), AU).
+    1 for a dark companion whose photocentre is the primary and a consistent parallax; NaN if an input is missing."""
+    vals = [a0_mas, parallax_mas, k_kms, period_d, ecc, incl_deg]
+    if any(v is None or not np.isfinite(float(v)) for v in vals) or parallax_mas <= 0:
+        return np.nan
+    s = abs(np.sin(np.radians(float(incl_deg))))
+    if s <= 0:
+        return np.nan
+    a1_spec = float(k_kms) * float(period_d) * DAY_S * np.sqrt(max(1.0 - float(ecc) ** 2, 0.0)) / (2 * np.pi) / AU_KM / s
+    return float((float(a0_mas) / float(parallax_mas)) / a1_spec)
+
+
+def t079_readouts(rows: list, m2_min: float, tie_tol=1e-3, close=0.05) -> dict:
+    """Readouts over the F-DR4 rows with the T-079 fields (has_dr4)."""
+    df = pd.DataFrame([r for r in rows if r.get("has_dr4") and "m2_m1_lower" in r])
+    if df.empty:
+        return {"n_matched": 0}
+    per = df[df.label == "persists"]
+    def n_gt(col, sub_):
+        v = sub_[col].astype(float)
+        return int((v > m2_min).sum())
+    out = {"persists": {
+        "n": int(len(per)),
+        "m2_gt_min": {"m1_flame": n_gt("m2_dr4_corrected", per), "m1_flame_lower": n_gt("m2_m1_lower", per),
+                      "m1_flame_upper": n_gt("m2_m1_upper", per)},
+        "with_flame_spec": int(np.isfinite(per.m1_flame_spec.astype(float)).sum()),
+        "m2_gt_min_flame_spec": n_gt("m2_m1_flame_spec", per),
+        "m2_gt_m1_flame": int((per.m2_dr4_corrected.astype(float) > per.m1_dr4.astype(float)).sum()),
+        "m2_gt_m1_flame_spec": int((per.m2_m1_flame_spec.astype(float) > per.m1_flame_spec.astype(float)).sum()),
+        "rows": [{k: r[k] for k in ("source_id", "m1_dr4", "m1_flame_lower", "m1_flame_upper", "m1_flame_spec",
+                                    "m2_dr4_corrected", "m2_m1_lower", "m2_m1_upper", "m2_m1_flame_spec",
+                                    "flags_flame", "evolstage_flame", "a1_ratio")} for r in per.to_dict("records")]}}
+    sb1 = df[df.type_dr4 == "AstroSpectroSB1"]
+    rho = sb1.a1_ratio.astype(float)
+    rho = rho[np.isfinite(rho)]
+    out["a1_ratio_astrospectrosb1"] = {
+        "n": int(len(sb1)), "n_finite": int(len(rho)),
+        "median": float(np.median(rho)) if len(rho) else None,
+        "min": float(rho.min()) if len(rho) else None, "max": float(rho.max()) if len(rho) else None,
+        "n_tied": int((np.abs(rho - 1) <= tie_tol).sum()), "n_within_5pct": int((np.abs(rho - 1) <= close).sum()),
+        "reading": ("tied (a0 and K constrained together in the fit): not an independent check"
+                    if len(rho) and bool(np.all(np.abs(rho - 1) <= tie_tol)) else "not tied: an independent check")}
+    return out

@@ -480,6 +480,13 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
                 rec["post_hoc_dr4_bias_corrected"] = post_hoc_dr4_mass(
                     ctx, name, row, t, parallax_bias=plx_bias.get(int(sid), np.nan),
                     parallax_floor=post_hoc_params(params)["plx_floor_mas"])
+                if row.nss_solution_type == "AstroSpectroSB1":          # T-079: parallax-free a1 check
+                    b_ = plx_bias.get(int(sid), np.nan)
+                    e_ = row.get("eccentricity", np.nan)
+                    rec["a1_ratio_bias_corrected"] = sel.a1_ratio(
+                        c["a0_mas"], float(row.parallax) - b_ if np.isfinite(b_) else np.nan,
+                        row.get("semi_amplitude_primary", np.nan), row.period, e_ if np.isfinite(e_) else 0.0,
+                        row.get("inclination", np.nan))
         out.append(rec)
     return out, targets
 
@@ -490,6 +497,32 @@ POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max
 # DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
 # companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
 DR4_PAPER_M2 = {"Gaia BH1": (8.69, 0.20, 0.20), "Gaia BH2": (8.89, 0.15, 0.15), "Gaia BH3": (31.11, 0.60, 0.62)}
+
+
+def fetch_flame_extra(ctx, schema, label, ids):
+    """T-079: FLAME quality and range from ap_xp, and FLAME with GSP-Spec inputs from ap_rvs, for `ids` (DR4).
+    Returns {source_id: dict}; a source absent from a table gets NaN/None for that table's fields."""
+    ids = sorted({int(i) for i in ids})
+    out = {i: {"flags_flame": None, "evolstage_flame": np.nan, "mass_flame_spec": np.nan,
+               "mass_flame_spec_lower": np.nan, "mass_flame_spec_upper": np.nan, "flags_flame_spec": None}
+           for i in ids}
+    for c in _chunks(ids):
+        xp = ctx.tap(f"SELECT source_id, flags_flame, evolstage_flame FROM {schema}.ap_xp WHERE source_id IN "
+                     f"({_ids(c)})", label="FLAME flags (T-079)", release=label, max_rows=len(c) + 10)
+        for r in xp.itertuples():
+            out[int(r.source_id)].update(flags_flame=None if pd.isna(r.flags_flame) else str(r.flags_flame),
+                                         evolstage_flame=float(r.evolstage_flame) if pd.notna(r.evolstage_flame)
+                                         else np.nan)
+        rv = ctx.tap(f"SELECT source_id, mass_flame_spec, mass_flame_spec_lower, mass_flame_spec_upper, flags_flame_spec "
+                     f"FROM {schema}.ap_rvs WHERE source_id IN ({_ids(c)})", label="FLAME-spec (T-079)",
+                     release=label, max_rows=len(c) + 10)
+        for r in rv.itertuples():
+            out[int(r.source_id)].update(
+                mass_flame_spec=float(r.mass_flame_spec) if pd.notna(r.mass_flame_spec) else np.nan,
+                mass_flame_spec_lower=float(r.mass_flame_spec_lower) if pd.notna(r.mass_flame_spec_lower) else np.nan,
+                mass_flame_spec_upper=float(r.mass_flame_spec_upper) if pd.notna(r.mass_flame_spec_upper) else np.nan,
+                flags_flame_spec=None if pd.isna(r.flags_flame_spec) else str(r.flags_flame_spec))
+    return out
 
 
 def fetch_parallax_bias(ctx, schema, label, ids):
@@ -606,7 +639,7 @@ def resolve_dr3_ids(ctx, schema, label, rel, ref_dir, nbs=None):
 
 
 def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, ref_dir, s3_sol, s3_count,
-                 plx_bias=None):
+                 plx_bias=None, flame_extra=None):
     """All DR4 criteria from data already fetched (no network here). Returns (summary, survivors, new_cands).
 
     s3_sol: vetted solutions of the screen sources with M2 > m2_bh_min, or None if the stop rule fired.
@@ -699,6 +732,22 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             if plx_bias is not None:            # T-081: bias-corrected parallax (no label uses it)
                 bias = plx_bias.get(int(p["source_id"]), np.nan)
                 fm_c = float(sel.shifted_fm(c4["f_m"], float(p["parallax"]), -bias)) if np.isfinite(bias) else np.nan
+                if flame_extra is not None:     # T-079 (post hoc): other M1, a1 check
+                    fx = flame_extra.get(int(p["source_id"]), {})
+                    m2_at = lambda m1: (float(orbits.companion_mass(fm_c, m1)) if np.isfinite(fm_c) and m1 is not None
+                                        and np.isfinite(m1) else np.nan)
+                    lo, hi = p.get("mass_flame_lower", np.nan), p.get("mass_flame_upper", np.nan)
+                    spec = fx.get("mass_flame_spec", np.nan)
+                    plx_c = float(p["parallax"]) - bias if np.isfinite(bias) else np.nan
+                    row.update(m1_flame_lower=float(lo) if lo is not None else np.nan,
+                               m1_flame_upper=float(hi) if hi is not None else np.nan, m1_flame_spec=spec,
+                               m2_m1_lower=m2_at(lo), m2_m1_upper=m2_at(hi), m2_m1_flame_spec=m2_at(spec),
+                               flags_flame=fx.get("flags_flame"), evolstage_flame=fx.get("evolstage_flame", np.nan),
+                               a1_ratio=sel.a1_ratio(c4["a0_mas"], plx_c, p.get("semi_amplitude_primary", np.nan),
+                                                     p["period"], p.get("eccentricity", np.nan) if
+                                                     np.isfinite(p.get("eccentricity", np.nan)) else 0.0,
+                                                     p.get("inclination", np.nan))
+                               if p["nss_solution_type"] == "AstroSpectroSB1" else np.nan)
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
                            m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
                            m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
@@ -743,6 +792,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
     post["d_controls"] = post_ctrl
     if plx_bias is not None:                    # T-081
         post["f_bias_corrected"] = sel.bias_corrected_counts(f_rows, m2_min)
+    if flame_extra is not None:                 # T-079
+        post["t079"] = sel.t079_readouts(f_rows, m2_min)
     return {"R": r, "S1": s1, "S2": s2, "V": v, "F": f, "S3": s3, "_post_hoc": post,
             "resolution": {"n": len(res), "unresolved": int(res.dr4_id.isna().sum()),
                            "neighbourhood": res.attrs.get("neighbourhood", "not used"),
@@ -951,8 +1002,9 @@ def main(ctx):
         summary["screen_descriptive"] = dict(screen_desc, note=(
             "Descriptive only: DR3-style counts on this release's screen (raw DR3 ids for the NS recall). "
             "The pre-registered DR4 verdicts are in summary.dr4."))
+        flame_extra = fetch_flame_extra(ctx, schema, label, sol.source_id)          # T-079
         dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count,
-                                             plx_bias=plx_bias)
+                                             plx_bias=plx_bias, flame_extra=flame_extra)
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}
@@ -964,6 +1016,9 @@ def main(ctx):
         post["b_targets"] = post_hoc_targets(repro, ref_dir, ph["plx_shift_mas"])
         post["r_dr4_covariance"] = {r["name"]: r.get("post_hoc_dr4_covariance") for r in repro}   # T-077
         post["r_dr4_bias_corrected"] = {r["name"]: r.get("post_hoc_dr4_bias_corrected") for r in repro}   # T-081
+        if "t079" in post:
+            post["t079"]["a1_ratio_targets"] = {r["name"]: r.get("a1_ratio_bias_corrected") for r in repro
+                                                if "a1_ratio_bias_corrected" in r}
         keep_types = [t for t in rel["astrometric_types"] if t not in ph["exclude_types"]]
         post["e_screen_rows_without"] = {"excluded": ph["exclude_types"], "rows": ctx.count(
             screen_from_where(release, params["fm_min"], params["plx_snr_min"], types=keep_types))}
