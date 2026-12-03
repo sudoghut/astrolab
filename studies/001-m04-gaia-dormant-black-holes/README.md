@@ -603,15 +603,15 @@ the parallax". The expectation stated before the run (tied) was wrong.
 
 *Reading (with the referee, 6h; post hoc).* In DR4's AstroSpectroSB1 model K1 and a0 are fitted separately (all 14
 parameters free), so the DR4 addendum's note that the a0-based f_M "is the same quantity" as the a1-based one does
-not hold in DR4; for BH3, M2 from a1 = K-based (no parallax) is about 32.4 Msun (referee; the raw-parallax 34.50 scaled by
-rho_raw^-3), close to the published 32.70. The corrected rho has an upper envelope near 1 and a one-sided tail below 1, strongest for bright
+not hold in DR4; for BH3, M2 from a1 = K-based (no parallax) is about 32.4 Msun (referee; approximately the raw-parallax 34.50
+scaled by rho_raw^-3), close to the published 32.70. The corrected rho has an upper envelope near 1 and a one-sided tail below 1, strongest for bright
 giants (6058017496664039168 at about −10 sigma, referee): the signature of luminous companions or triples, and
 independent support for the sign and approximate size of the bias correction (referee). The FLAME 16-84% bounds are
 model-internal (−11% to +11% of the median, mostly narrower) while FLAME and FLAME-spec differ by 6-40% for the same
-stars (four of eight by 20% or more), so "4/4/4" says nothing about robustness. No persist is confirmed: of the four
+stars (five of eight by 20% or more), so "4/4/4" says nothing about robustness. No persist is confirmed: of the four
 above 3 Msun, three have M2 < M1 (one of these, 5595854104759609728, also shows luminous light in rho, 0.88), and the
 fourth (5296919570584886016: M2 above 3 Msun with every M1 tried, M2 > M1, rho 0.97, consistent with a dark companion
-at 1 sigma) stays consistent with a dark companion but cannot exclude an inner binary of two stars of about 1.7 Msun
+at 1 sigma) cannot exclude an inner binary of two stars of about 1.7 Msun
 (the standard triple false positive). A Monte Carlo over the full covariance of rho (with the
 luminous-light bound 1 − rho) and of the parallax-free M2, with BH3 as the known answer, is registered as T-082.
 
@@ -777,7 +777,7 @@ sample (T-079).
    **Accepted** (referee's computation; 5f); the README's "a check of the parallax" is a joint check of parallax and
    darkness.
 4. *The FLAME 16/84% bounds are model-internal* (the referee said ±2-5%; recounted: −11% to +11%, mostly narrower)
-   while FLAME and FLAME-spec differ by 6-40% (the referee said 20-40%; four of eight are in that range); the
+   while FLAME and FLAME-spec differ by 6-40% (the referee said 20-40%; five of eight are in that range); the
    persists are selected on high M1. **Accepted**: "4/4/4" is not a robustness statement.
 5. *FLAME-spec* (GSP-Spec inputs; preliminary calibrated values; models from the main sequence to the RGB tip) is
    probably better for giants but contaminated by a luminous companion in the composite RVS spectrum (referee's
@@ -811,7 +811,7 @@ sample (T-079).
 
 - *2026-12-03 (T-078 referee):* an independent M1 for the 9 `persists` (FLAME lower bound and flags,
   HR-diagram masses, spectroscopic or asteroseismic masses), and the DR3 -> DR4 NSS parallax
-  difference on a non-selected reference sample matched in G and P (T-079).
+  difference on a non-selected reference sample matched in G and P (T-079). *Done 2026-12-03 (5f): the M1 part done; the reference-sample part dropped in favour of the bias correction of T-081; follow-up T-082.*
 
 - *2026-12-03 (T-077 referee):* rerun the post-hoc R1-R3 and the T-078 parallax readouts with DR4's
   `tentative_parallax_bias` and a parallax floor, and compare with the original papers and the DR4 dormant-black-hole
