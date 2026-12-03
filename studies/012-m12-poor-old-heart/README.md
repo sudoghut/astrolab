@@ -1055,8 +1055,10 @@ Post hoc; changes no earlier label. It answers the R22-FWD referee (F2, F5, F9):
 - *Readings fixed now* (cylindrical, below −1.5, window 17,100-18,900, R22-FWD's window_label and density_gate over the
   zero points, each density with its own refits):
   1. Over the three refitted densities: the density gate's label.
-  2. Over the calibrated priors only (a density counts if its prior is calibrated at every zero point): the density gate's
-     label; "no calibrated prior" if none is.
+  2. Over the calibrated priors only (a density counts if its prior is calibrated at every zero point; this is not an
+     estimate of the zero point): the density gate's label; "no calibrated prior" if none is.
+  For both, a label other than "undetermined" gets the suffix "(rests on an at-bound or unconverged fit)" if a count
+  inside the window comes from a fit at a bound or (flattened, power law) not converged at any start.
 - *Seen before writing this.* R22-FWD's results and its referee's quick refits (spherical σ 3.509/2.713/2.425 kpc, counts
   18,685/21,896/22,580; power law 18,130/20,727/21,432 with r_c at the 3 kpc bound at zp 0; the spherical σ 2.71 prior's
   PIT top decile 9,899 against 3,058 expected; the power law's PIT nearly uniform). No PIT distance has been computed.
@@ -1064,7 +1066,9 @@ Post hoc; changes no earlier label. It answers the R22-FWD referee (F2, F5, F9):
   "undetermined (density)"; the power law calibrated and the spheres not, so reading 2 "consistent only at some zero
   points", the window reached only near zp 0.
 - *Not modelled.* As R22-FWD (luminosity function, metallicity dependence, z_sun); the zero point is a fixed grid, not
-  fitted; D <= 0.05 is a convention, not a test (with about 30,000 stars any misfit is significant).
+  fitted; D <= 0.05 is a convention, not a test (with about 30,000 stars any misfit is significant), computed in-sample
+  with fitted parameters (biased low), and it also measures underestimated parallax errors and the zero point, not only
+  the density. Runtime: about 1,300 likelihood evaluations per zero point (three T2b-size fit sets), cache only.
 - *Formal run.* `parts = ["fwdsc"]` (a temporary committed PARAMS edit, reset afterwards); it writes only
   `results/r_fwd_sc.json`.
 

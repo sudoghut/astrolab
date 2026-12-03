@@ -1043,12 +1043,13 @@ def run_fwdsc(P, mh):
         z = f"{zp:g}"
         lik_a = lik_from(arr, "ii", Pz, k)
         sph = M.fit_sigma(lik_a)
+        del lik_a
         lik_b = lik_from(arr, "ii", Pz, k, mask5)
         flat = M.fit_nm(lik_b, "flat", [M.first_start("flat", sph["sigma"])]
                         + M.random_starts(rng, "flat", int(P["fwdsc_n_random_starts"])))
         pw = M.fit_nm(lik_b, "pow", [M.first_start("pow", sph["sigma"], flat["theta"])]
                       + M.random_starts(rng, "pow", int(P["fwdsc_n_random_starts"])))
-        del lik_a, lik_b
+        del lik_b
         flat["at_bound"] = any(M.at_bound(v, lo_, hi_) for v, (lo_, hi_) in zip(flat["theta"], M.BOUNDS["flat"]))
         pw["at_bound"] = any(M.at_bound(v, lo_, hi_) for v, (lo_, hi_) in zip(pw["theta"], M.BOUNDS["pow"]))
         dens = {"sph": ("sph", [sph["sigma"]], None), "flat": ("flat", flat["theta"], mask5),
@@ -1057,31 +1058,41 @@ def run_fwdsc(P, mh):
         for name, (model, theta, msk) in dens.items():
             a = arr if msk is None else {kk: v[msk] for kk, v in arr.items() if isinstance(v, np.ndarray)}
             pit = FW.pit_values(a["l"], a["b"], a["parallax"], a["parallax_error"], a["g"], a["bp_rp"], model, theta,
-                                float(zp), float(P["R0_kpc"]), k=k)
+                                float(zp), float(P["R0_kpc"]), k=k, dmin=P["grid_dmin_kpc"], dmax=P["grid_dmax_kpc"])
             pits[f"{name}_zp{z}"] = FW.pit_summary(pit, float(P["fwdsc_pit_dmax"]))
             p3, pc = FW.inside_probabilities(l, b, plx, err, model, theta, float(zp), float(P["fwd_R0_kpc"]),
-                                             float(P["fwd_rgc_kpc"]), k=k, R0_density=float(P["R0_kpc"]))
+                                             float(P["fwd_rgc_kpc"]), k=k, R0_density=float(P["R0_kpc"]),
+                                             dmin=P["grid_dmin_kpc"], dmax=P["grid_dmax_kpc"])
             tables[f"{name}_zp{z}"] = {"r3d": FW.expected_counts(mhv[keep], p3),
                                        "rcyl": FW.expected_counts(mhv[keep], pc)}
     lo_w, hi_w = P["fwd_window"]
     zs = [f"{zp:g}" for zp in P["fwd_zp_mas"]]
 
+    def flagged(n, z):                      # README 4.17: at a bound or not converged
+        f = fits[z][n]
+        return bool(f.get("at_bound")) or (n != "sph" and not f.get("converged", True))
+
     def gate(names):
         if not names:
-            return "no calibrated prior"
+            return "no calibrated prior", {}
         per = {n: FW.window_label([tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] for z in zs], lo_w, hi_w)
                for n in names}
         by_zp = {z: [tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] for n in names] for z in zs}
-        return FW.density_gate(per, by_zp, lo_w, hi_w), per
+        label = FW.density_gate(per, by_zp, lo_w, hi_w)
+        inside_flagged = any(lo_w <= tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] <= hi_w and flagged(n, z)
+                             for n in names for z in zs)
+        if inside_flagged and not label.startswith("undetermined"):
+            label += " (rests on an at-bound or unconverged fit)"
+        return label, per
 
     names = ["sph", "flat", "pow"]
     label_all, per_all = gate(names)
     cal = [n for n in names if all(pits[f"{n}_zp{z}"]["calibrated"] for z in zs)]
-    g2 = gate(cal)
-    label_cal, per_cal = (g2, {}) if isinstance(g2, str) else g2
+    label_cal, per_cal = gate(cal)
     return {"status": "evaluated", "label_all": label_all, "label_calibrated": label_cal, "calibrated_densities": cal,
-            "per_density_all": per_all, "fits": fits, "pit": pits, "tables": tables, "n_t2a": int(arr["l"].size),
-            "n_t2b": int(mask5.sum())}
+            "per_density_all": per_all, "per_density_calibrated": per_cal,
+            "flagged_fits": {z: [n for n in names if flagged(n, z)] for z in zs},
+            "fits": fits, "pit": pits, "tables": tables, "n_t2a": int(arr["l"].size), "n_t2b": int(mask5.sum())}
 
 
 def main_fwd(ctx, P):
