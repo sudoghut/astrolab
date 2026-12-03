@@ -426,6 +426,8 @@ def a1_ratio(a0_mas, parallax_mas, k_kms, period_d, ecc, incl_deg):
     if s <= 0:
         return np.nan
     a1_spec = float(k_kms) * float(period_d) * DAY_S * np.sqrt(max(1.0 - float(ecc) ** 2, 0.0)) / (2 * np.pi) / AU_KM / s
+    if not a1_spec > 0:
+        return np.nan
     return float((float(a0_mas) / float(parallax_mas)) / a1_spec)
 
 
@@ -467,7 +469,8 @@ A1_FREE = "not tied: rho with the corrected parallax is reported as a check of t
 
 
 def a1_readout(raw, corr, n_e0=0, tie_tol=1e-3, close=0.05) -> dict:
-    """The tie test on rho with the archive parallax; the corrected rho is reported only if not tied."""
+    """The tie test on rho with the archive parallax. The corrected rho's statistics are always returned; when the
+    reading is A1_TIED they carry no information (README section 2, T-079)."""
     raw = np.asarray(raw, float)
     corr = np.asarray(corr, float)
     fr = raw[np.isfinite(raw)]

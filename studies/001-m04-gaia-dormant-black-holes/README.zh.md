@@ -313,8 +313,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   单独计数。
 - *数据。* 两次查询：已取 DR4 解的源的 `ap_xp` 标志与 `ap_rvs` FLAME-spec（S3 停止规则生效时约 60 个，与现在相同；否则至多为 S3 候选的编号，
   每 500 个一组，几 MB）。
-- 输出：`summary.json` 的 `post_hoc_dr4.t079`；每个幸存候选的新字段在 `survivors_dr4.json`；BH3 的 rho 在 `reproduction.json`
-  （`a1_ratio_bias_corrected`）。
+- 输出：`summary.json` 的 `post_hoc_dr4.t079`（其中 `a1_ratio_targets` 给出 BH3 的原始与改正后 rho，以及按同一规则得到的它自己的绑定解读）；
+  每个幸存候选的新字段在 `survivors_dr4.json`；BH3 的 `a1_ratio_raw` 与 `a1_ratio_bias_corrected` 在 `reproduction.json`。
 
 ## 3. 数据（附大小估计）
 

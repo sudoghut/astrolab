@@ -366,8 +366,9 @@ parallax of T-081 throughout:
   are counted separately.
 - *Data.* Two queries: `ap_xp` flags and `ap_rvs` FLAME-spec for the sources with fetched DR4 solutions (about 60
   while the S3 stop rule fires, as now; at most the S3 candidates' ids in 500-id chunks otherwise, a few MB).
-- Output: `summary.json` `post_hoc_dr4.t079`; per survivor the new fields in `survivors_dr4.json`; BH3's rho in
-  `reproduction.json` (`a1_ratio_bias_corrected`).
+- Output: `summary.json` `post_hoc_dr4.t079` (with `a1_ratio_targets`: BH3's raw and corrected rho and its own tie
+  reading, by the same rule); per survivor the new fields in `survivors_dr4.json`; BH3's `a1_ratio_raw` and
+  `a1_ratio_bias_corrected` in `reproduction.json`.
 
 ## 3. Data (with size estimate)
 
