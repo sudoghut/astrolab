@@ -840,6 +840,41 @@ the narrow sense of 5g, the rule is no discriminator against an inner triple, an
 made. Follow-up: a luminous null limited by stellar evolution, with truths drawn from the posteriors, over all 33
 AstroSpectroSB1 survivors (T-084).
 
+### 5i. Post-hoc survey-wide luminous null (2026-12-03, T-084)
+
+The plan of section 2 (T-084); `summary.json` `post_hoc_dr4.t084`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged (checked: the summary is identical apart from `t084` and its parameters). 33
+survivors, 200 mocks each per model and sigma_sys, none not evaluable.
+
+| Model | sigma_sys (mas) | lambda | P(N >= 1) (binomial band) | p_s of 5296919570584886016 |
+|---|---|---|---|---|
+| luminous_max | 0 | 0.025 | 0.025 (0.000-0.049) | 0.005 |
+| luminous_max | 0.02 | 0.125 | 0.118 (0.046-0.186) | 0.02 |
+| luminous_equal | 0 | 0.28 | 0.259 (0.196-0.318) | 0.175 |
+| luminous_equal | 0.02 | 0.46 | 0.391 (0.293-0.477) | 0.23 |
+| dark | 0 | 2.83 | 0.981 | 0.69 |
+| dark | 0.02 | 2.70 | 0.969 | 0.62 |
+
+Reading fixed before the run (luminous_equal, sigma_sys 0.02 mas): **"the rule cannot exclude a coeval equal-split
+luminous companion across the survivors"** (P(N >= 1) = 0.39), as expected. Against the other expectations: the
+luminous_equal p_s for 5296919570584886016 (0.175-0.23) held; the luminous_max ones failed at sigma_sys = 0.02 mas
+(P(N >= 1) 0.118, not below 0.05; p_s 0.02 for that source, not below 0.005; 11 sources nonzero), and the plan's
+argument that luminous_max would fall below 0.05 "from the rule's construction" was wrong: condition (iii) bounds each
+source at about 2.3%, not the union over 33 (up to about 0.53), and says nothing about sigma_sys, which lies outside
+the rule's error model (referee).
+
+*Reading (with the referee, 6k; post hoc).* Under the null that each survivor has a coeval main-sequence triple or
+pair of equal stars, the rule calls one or more survivors dark-consistent with probability 0.26-0.39, so the one
+observed is not unusual; under the dark model about 2.7 would be expected. The observed count of 1 discriminates
+neither way (Poisson-binomial P(N = 1) 0.15 all dark against 0.33 all luminous_equal at sigma_sys 0.02, referee).
+The null rests mostly on one source (5296919570584886016 gives half of lambda; the rule has power, dark p_s > 0.25, on
+4 of 33) and on an assumed sigma_sys: from 0 to 0.02 mas P(N >= 1) for luminous_max grows about fivefold. The binomial
+band ignores the 19-28 sources at p_s = 0 (with their 95% upper limits P(N >= 1) would reach 0.36-0.54, referee). The
+truth is drawn from posteriors centred on selected data, so the dark power for the persisting source falls from 0.94
+(T-083, centred) to 0.62-0.69. No black-hole or discovery claim. Follow-up: measure the rule's error model on DR4
+AstroSpectroSB1 giants with a negligible companion light (rho should be 1), then rerun with that offset and scatter,
+common-mode and independent, and paired models (T-085).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1079,6 +1114,40 @@ sample (T-079).
     giant's luminosity, the continuous statistic compared with the observed one, repeated over all 33 survivors to get
     the expected number of false "dark-consistent" sources against the 1 observed. **Accepted**: T-084.
 
+### 6k. Referee of the survey-wide luminous null (independent subagent, 2026-12-03, T-084)
+
+1. *sigma_sys is assumed and drives the result*: the tentative bias corrections are −0.046 to −0.067 mas (17% of the
+   parallax for 5296919570584886016, rho 1.13 raw against 0.97 corrected); 0 to 0.02 mas multiplies luminous_max's
+   P(N >= 1) by about 5 and luminous_equal's lambda by 1.6. **Accepted as a limitation**; measure it (T-085).
+2. *delta is independent per mock and per source*, while a bias-model error is common-mode (all corrections about
+   −0.06 mas) and would cluster false positives. **Accepted**: T-085 (common-mode case).
+3. *The rho offset is not modelled* (median rho of the 33 is 0.946, 28 below 1). **Accepted**: T-085.
+4. *Effectively a one-source test*: dark p_s > 0.25 on 4 of 33; 5296919570584886016 gives 0.23 of lambda 0.46; without
+   it P(N >= 1) for luminous_equal is 0.21 (0.02 mas) and 0.10 (0). **Noted** (5i).
+5. *The count of 1 does not discriminate*: P(N = 1) 0.148 all dark against 0.327 all luminous_equal (sigma_sys 0.02),
+   P(N <= 1) 0.18 against 0.94. **Noted** (5i: not evidence either way).
+6. *Truth from posteriors centred on selected data*, noised again (posterior predictive), and not conditioned on the
+   observed a0: the dark power for the persisting source falls to 0.62-0.69; net direction not established. **Accepted
+   as a limitation.**
+7. *lum_flame's distance*: if FLAME used the uncorrected parallax, L for 5296919570584886016 is high by about 1.38
+   (0.14 dex, above the assumed 0.1 dex), biasing p_s up. **Accepted**: T-085 (giant luminosity consistent with the
+   corrected distance).
+8. *Code*: no sign or formula bug; seeds distinct; but the models are unpaired (no common random numbers: luminous_max
+   above luminous_equal for 5272116340604356736 and 5616598899870232704 at the 1-2/200 level, noise); the binomial band
+   gives zero width at p_s = 0 (19-28 sources; with 95% upper limits P(N >= 1) 0.36-0.54); lg does not scale with the
+   drawn parallax or delta; the truth keeps the unclipped eccentricity draw; a coeval member at M1 would itself be
+   evolving, so luminous_max is not strictly the brightest. **Noted**; pairing and the band in T-085.
+9. *Expectations*: luminous_equal held; luminous_max failed at 0.02 mas, and the "from the rule's construction"
+   argument was wrong (2.3% per source, not over 33; sigma_sys outside the rule's model). **Accepted** (5i).
+10. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742 (zero-point residuals about 0.015 mas);
+    Shahaf et al. 2209.00828; Arenou et al. 2206.05595; El-Badry et al. 2402.06722; Eker et al. 1807.02059 (L about
+    M^4.3 for 1-2.4 Msun); evolstage_flame 1080 for 5296919570584886016 may mean core-helium burning. **Noted** (to
+    verify before citing).
+11. *Most important additional test*: measure the error model on AstroSpectroSB1 giants with a small mass function
+    (rho should be 1) by a server-side query with the same bias correction, then rerun T-084 with that offset and
+    scatter (common-mode and independent) and a giant luminosity consistent with the corrected distance.
+    **Accepted**: T-085.
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1119,7 +1188,13 @@ sample (T-079).
 - *2026-12-03 (T-083 referee):* an evolution-limited luminous null (main-sequence members at or below M1, isochrone
   G-band light, triples and white-dwarf inner systems), truths from the posteriors, systematics (rho offset,
   bias-correction error) injected, over all 33 AstroSpectroSB1 survivors: the expected number of false
-  "dark-consistent" sources against the 1 observed (T-084).
+  "dark-consistent" sources against the 1 observed (T-084). *Done 2026-12-03 (5i): the rule cannot exclude a coeval
+  equal-split luminous companion across the survivors; the count of 1 discriminates neither way.*
+
+- *2026-12-03 (T-084 referee):* measure the rule's error model (rho offset and scatter beyond the formal errors,
+  including a common-mode parallax-bias error) on DR4 AstroSpectroSB1 giants with a small mass function by a
+  server-side query, then rerun the survey null with that error model, paired models (common random numbers), upper
+  limits for p_s = 0 and a giant luminosity consistent with the corrected distance (T-085).
 
 ## 8. Exploring via chat
 
