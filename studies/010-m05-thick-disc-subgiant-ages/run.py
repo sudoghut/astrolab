@@ -460,7 +460,7 @@ def main(ctx):
     if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3")
                         for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
-                         f"'errmm', 'floor', 'floor2'], got {parts}")
+                         f"'errmm', 'floor', 'floor2', 'floor3'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['selfit'] runs alone (it reads r1_sel.json and keeps its own records)")
     if "err" in parts and len(parts) > 1:
@@ -3977,18 +3977,18 @@ def floor3_decompose(C, model, fits, P):
     tot = float(c.sum())
     order = np.argsort(-c)
     n = len(c)
+    frac = float(P["floor3_top_frac"])
     share = {f"top_{q:g}": float(c[order[:max(1, int(np.ceil(q * n)))]].sum() / tot) if tot > 0 else None
-             for q in (0.01, 0.05, 0.10)}
+             for q in sorted({0.01, 0.05, 0.10, frac})}
     A, e, w = model.cells.A, model.cells.e, model.cells.w
     edges = np.arange(np.floor(A.min() * 2) / 2, np.ceil(A.max() * 2) / 2 + 0.5, 0.5)
     by_age = {f"{lo:.1f}-{lo + 0.5:.1f}": float(c[(A >= lo) & (A < lo + 0.5)].sum()) for lo in edges[:-1]
               if np.any((A >= lo) & (A < lo + 0.5))}
     top = [{"age": float(A[i]), "err": float(e[i]), "weight": float(w[i]), "contribution": float(c[i])}
            for i in order[:10]]
-    frac = float(P["floor3_top_frac"])
     label = "a few cells" if (tot > 0 and share[f"top_{frac:g}"] >= float(P["floor3_top_share"])) else \
         "spread over many cells"
-    return {"sum": tot, "K_stage2": K2, "K_stage3": K3, "share": share, "by_age_0.5": by_age, "top10": top,
+    return {"sum": tot, "sum_minus_T5_old": tot - (fits[2][K2][1] - fits[3][K3][1]), "K_stage2": K2, "K_stage3": K3, "share": share, "by_age_0.5": by_age, "top10": top,
             "n_cells": int(n), "label": label}
 
 
@@ -4001,10 +4001,12 @@ def floor3_pileup(age, P):
     counts = np.histogram(age, bins=edges)[0]
     centre = int(np.sum(((age >= a0) & (age < a1))))
     nb = [int(c) for lo, c in zip(edges[:-1], counts) if not (abs(lo - a0) < 1e-6)]
+    imax = int(np.argmax(counts))
     mean_nb = float(np.mean(nb)) if nb else float("nan")
     label = ("an age pile-up near 9.9 Gyr" if mean_nb > 0 and centre > float(P["floor3_pile_factor"]) * mean_nb
              else "no pile-up")
-    return {"n_stars": int(n), "in_window": centre, "neighbour_mean": mean_nb, "neighbours": nb, "label": label}
+    return {"n_stars": int(n), "in_window": centre, "neighbour_mean": mean_nb, "neighbours": nb,
+            "largest_bin": [float(edges[imax]), int(counts[imax])], "label": label}
 
 
 def main_floor3(ctx, P):
@@ -4071,6 +4073,11 @@ def main_floor3(ctx, P):
                     bad.append(f"{v}_{b}.{x}: {st[x]} vs {rec[x]}")
             fits_d[(v, b)] = fits
             data[f"{v}_{b}"] = {**st, "T4_old": float(fits[2][4][1] - fits[3][4][1])}
+            if b == 2:                                   # the truths of R1-FLOOR2 (recorded theta) reproduce
+                Kw, thw = floor2_best45(fits[2], model.cells.nstar)
+                recw = rf2["truths"][f"{v}_{b}"]["wide"]
+                if int(recw["K"]) != int(Kw) or np.max(np.abs(np.asarray(recw["theta"], float) - thw)) > 1e-6:
+                    bad.append(f"{v}_{b}.wide_truth")
     out["checks"] = {"data_stage_mismatches": bad}
     if bad:
         out.update({"status": "not evaluable (reproduction)", "runtime_h": (time.time() - t_start) / 3600, "params": P})
@@ -4086,12 +4093,26 @@ def main_floor3(ctx, P):
     # ---- (2) over-deconvolution mocks
     od = {}
     n_mock = int(P["floor3_n_mock"])
+    truth_info = {}
     for v in P["floor3_variants"]:
         b = 2
-        K, th = floor2_best45(fits_d[(v, b)][2], models[(v, b)].cells.nstar)
         n_sel = int(models[(v, b)].cells.nstar)
         tdata = float(data[f"{v}_{b}"]["T5_old"])
+        lo_b, hi_b = P["r1_bins"][b]
+        msk = (Fl["s15"] if v != "Full" else Fl["valid"]) & (feh >= lo_b) & (feh < hi_b)
         for gi, g in enumerate(P["floor3_g"]):
+            # README 2.12 (revised at gate 1): a data-consistent wide truth, the data's stage-2 best fit with the
+            # model built at f = g (the error scale the mocks are drawn with)
+            model_g = onedim(C, A_all[msk], E_all[msk], v != "Full", f=float(g), sel=R1_SEL_MODE[v],
+                             ptab=coefs[b] if v == "S15E" else None)
+            rngs_g = {mm: (np.random.default_rng([seed, int(P["floor3_seed_tag"]), selaux.R1_CODES[v], gi, 900, mm]),
+                           np.random.default_rng([seed, int(P["floor3_seed_tag"]), selaux.R1_CODES[v], gi, 901, mm]))
+                      for mm in (1, 2, 3)}
+            fits_g = floor2_stages(C, model_g, ostarts[(v, b)], t_v[(v, b)], rngs_g, nstart, wide)
+            K, th = floor2_best45(fits_g[2], model_g.cells.nstar)
+            mu_t, s_t, w_t = m0.mix_unpack(np.asarray(th, float), K)
+            truth_info[f"{v}_g{g:g}"] = {"K": int(K), "mu": [float(x) for x in mu_t], "sigma": [float(x) for x in s_t],
+                                         "weight": [float(x) for x in w_t], "T5_old_at_g": float(floor2_stats(fits_g)["T5_old"])}
             vals, fails, t0 = [], 0, time.time()
             for j in range(n_mock):
                 ss = [seed, int(P["floor3_seed_tag"]), selaux.R1_CODES[v], gi, j]
@@ -4115,6 +4136,7 @@ def main_floor3(ctx, P):
                                 "max": float(arr.max()) if len(arr) else None, "seconds": round(time.time() - t0, 1)}
             ctx.log(f"R1-FLOOR3 over-deconvolution {v} g={g:g}: frac >= data {frac:.3f} (n {len(arr)}, fails {fails})")
     out["over_deconvolution"] = od
+    out["over_deconvolution_truths"] = truth_info
     fmin = float(P["floor3_frac_min"])
     per_v = {}
     maxf = int(P["floor2_max_fail"])
