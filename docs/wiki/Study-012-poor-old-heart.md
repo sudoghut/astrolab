@@ -931,9 +931,9 @@ Newest first.
   uses each star's parallax error and a density model as a prior: the four density models disagree ("undetermined
   (density)"), with expected counts of about 18,500-22,100 depending on the model and the parallax zero point. The
   referee shows that with priors refitted at each zero point the count is about 18,000 only for a zero point of 0 (the
-  data file's convention) and 20,300-22,600 for the more plausible 0.02-0.04 mas, so the "~18,000 within 4 kpc" reading
+  data file's convention) and 20,700-22,600 for the more plausible 0.02-0.04 mas, so the "~18,000 within 4 kpc" reading
   of R22 stays possible but is neither supported nor refuted; the metallicity scale (±0.1 dex moves the count by about
-  25%) matters more. Self-consistent priors are next (T-090).
+  25-30%) matters more. Self-consistent priors are next (T-090).
 - 2026-12-01: T2-CAL (T-069) added to part 3: σ "different from 2.7 kpc", f₅ "not most within 5 kpc", q
   "undetermined (σ_q mismatch)", all conditional because both posterior-predictive checks fail; the referee (post
   hoc) points to the wrong model family (a single Gaussian). Follow-up T-076.
@@ -1478,7 +1478,7 @@ exact ⟨m, c, a, pg⟩
 
 按时间倒序。
 
-- 2026-12-03：事后（R22-FWD，T-072），对银心 4 kpc 内的贫金属星做正向建模计数，用每颗星的视差误差与作为先验的密度模型：四个密度模型不一致（"不确定（密度）"），期望计数约 18,500–22,100，取决于模型与视差零点。审稿人表明，在每个零点重新拟合先验后，只有零点为 0（数据文件的约定）时计数约为 18,000，在更合理的 0.02–0.04 mas 时为 20,300–22,600，所以 R22 的"4 kpc 内约 18,000"这一解读仍有可能，但既不被支持也不被否定；金属丰度标尺更要紧（±0.1 dex 使计数变化约 25%）。下一步是自洽的先验（T-090）。
+- 2026-12-03：事后（R22-FWD，T-072），对银心 4 kpc 内的贫金属星做正向建模计数，用每颗星的视差误差与作为先验的密度模型：四个密度模型不一致（"不确定（密度）"），期望计数约 18,500–22,100，取决于模型与视差零点。审稿人表明，在每个零点重新拟合先验后，只有零点为 0（数据文件的约定）时计数约为 18,000，在更合理的 0.02–0.04 mas 时为 20,700–22,600，所以 R22 的"4 kpc 内约 18,000"这一解读仍有可能，但既不被支持也不被否定；金属丰度标尺更要紧（±0.1 dex 使计数变化约 25–30%）。下一步是自洽的先验（T-090）。
 - 2026-12-01：第三部分补上 T2-CAL（T-069）：σ 为"different from 2.7 kpc"，f₅ 为"not most within 5 kpc"，q 为
   "undetermined (σ_q mismatch)"，都因两个后验预测检查不通过而是有条件的；审稿（事后）指向错误的模型族（单一高斯）。后续 T-076。
 - 2026-11-29：第三部分补上 R22-CHK（T-070）：J_φ/J_tot 曲线只与全部远心距上的中位数吻合（不是物理解释，审稿）；R_GC < 4 kpc 的子集标签为"不支持"，但由距离系统误差决定（按文件自身约定为 18,077）。后续 T-072。
