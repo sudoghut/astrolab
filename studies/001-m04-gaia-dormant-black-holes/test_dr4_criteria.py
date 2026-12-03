@@ -752,7 +752,9 @@ def test_t083_reading_and_boundary_pair():
     out = {"dark": {"frac_dark_consistent": 0.8}, "pair_light_x0.5": {"frac_dark_consistent": 0.6}}
     assert sel.t083_reading(out) == {"power": sel.T083_POWER, "light_model_sensitivity": sel.T083_HALF_PASSES}
     out = {"dark": {"frac_dark_consistent": 0.4}, "pair_light_x0.5": {"frac_dark_consistent": 0.1}}
-    assert sel.t083_reading(out) == {"power": sel.T083_NO_POWER, "light_model_sensitivity": sel.T083_HALF_EXCLUDED}
+    assert sel.t083_reading(out) == {"power": sel.T083_NO_POWER, "light_model_sensitivity": "not informative"}
+    out = {"dark": {"frac_dark_consistent": 0.9}, "pair_light_x0.5": {"frac_dark_consistent": 0.1}}
+    assert sel.t083_reading(out)["light_model_sensitivity"] == sel.T083_HALF_EXCLUDED
     assert sel.t083_reading({"dark": {"frac_dark_consistent": 0.9}})["light_model_sensitivity"] == "not evaluable"
     # a pair exactly at the boundary is called dark-consistent only rarely at realistic noise
     row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=0.01)

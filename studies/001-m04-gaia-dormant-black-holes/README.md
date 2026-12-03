@@ -440,12 +440,13 @@ Not a criterion; nothing pre-registered changes.
   against its own light model only.
 - *Readouts.* Per configuration the fraction called dark-consistent and the fraction passing each condition. The
   rule's power is the dark fraction; its false-positive rate for a configuration is that configuration's fraction.
-  Pairs at or above the boundary (equal pair, x1.5, x2) are called dark-consistent at most about 2.3% of the time by
-  construction (rule (iii) is a one-sided test at that level), so their fractions check the implementation, not the
+  Pairs at or above the boundary (equal pair, x1.5, x2) are called dark-consistent nominally at most about 2.3% of the time
+  (rule (iii) is a one-sided test at that level), so their fractions check the implementation, not the
   rule's discrimination. Readings fixed now (revised twice before the run): power: if the dark fraction is at least
   0.5, "the rule has power for a dark companion on this source"; otherwise "the rule lacks power on this source".
   Light-model sensitivity: if the x0.5 pair's fraction is at least 0.5, "a pair half as bright as L = M^4 would be
-  called dark-consistent"; otherwise "a pair half as bright as L = M^4 would mostly be excluded". The triple and the
+  called dark-consistent"; otherwise "a pair half as bright as L = M^4 would mostly not be called dark-consistent"; read only when
+  the power reading is "has power", otherwise reported as "not informative". The triple and the
   neutron-star configuration are reported without a threshold.
 - *Seen before writing this.* T-082's result and its referee's single-source numbers (an inner triple excluded with
   fraction 0.62, a neutron star plus a main-sequence star not excluded). No mock has been run.
