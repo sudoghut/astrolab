@@ -745,3 +745,18 @@ def test_injection_mocks_separate_dark_from_bright_pair():
                               {"dark": [(3.0, 0.0)], "bright": [(1.5, 50.0), (1.5, 50.0)]}, n_mocks=5, n_draws=200)
     assert out["dark"]["frac_dark_consistent"] == 1.0
     assert out["bright"]["frac_dark_consistent"] == 0.0
+
+
+
+def test_t083_reading_and_boundary_pair():
+    out = {"dark": {"frac_dark_consistent": 0.8}, "pair_light_x1.5": {"frac_dark_consistent": 0.0}}
+    assert sel.t083_reading(out) == sel.T083_SEPARATES
+    assert sel.t083_reading({"dark": {"frac_dark_consistent": 0.4}, "pair_light_x1.5": {"frac_dark_consistent": 0.0}}) \
+        == sel.T083_NOT
+    assert sel.t083_reading({"dark": {"frac_dark_consistent": 0.9}}) == "not evaluable"
+    # a pair exactly at the boundary is called dark-consistent only rarely at realistic noise
+    row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=0.01)
+    m2 = float(sel.orbits.companion_mass(sel.orbits.mass_function(3.0, 1.0, 800.0) * 0 + 3.0 ** 3 / (1 + 3.0) ** 2, 1.0))
+    out = sel.injection_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 50.0, {"pair": [(m2 / 2, (m2 / 2) ** 4)] * 2},
+                              n_mocks=40, n_draws=400)
+    assert out["pair"]["frac_dark_consistent"] <= 0.15

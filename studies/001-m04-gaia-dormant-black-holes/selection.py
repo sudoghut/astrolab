@@ -574,7 +574,7 @@ def injected_truth(m1, comps, lum_giant, parallax_mas, period_d, ecc, incl_deg):
 
 
 def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, configs, n_mocks=200,
-                    n_draws=1000, seed=83000):
+                    n_draws=4000, seed=83000):
     """For each configuration (name -> list of (mass, luminosity)), n_mocks mock rows: the true a0 and K of
     injected_truth with the source's corrected parallax, period, eccentricity and inclination, plus one draw of noise
     from the source's covariance block (RHO_NEED); each mock goes through rho_mc and dark_consistency as the data do.
@@ -582,8 +582,10 @@ def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_gi
     names, cov = orbits.dr4_covariance(row)
     need = [p for p in RHO_NEED if p in names]
     idx = [names.index(p) for p in need]
-    block = cov[np.ix_(idx, idx)]
+    block = cov[np.ix_(idx, idx)].copy()
+    block[need.index("parallax"), need.index("parallax")] += float(parallax_floor) ** 2   # as rho_mc assumes
     plx_true = float(row["parallax"]) - float(parallax_bias)
+    ss = np.random.SeedSequence(seed).spawn(len(configs))
     e = float(row["eccentricity"]) if "eccentricity" in need else 0.0
     out = {}
     for ci, (cname, comps) in enumerate(configs.items()):
@@ -592,7 +594,8 @@ def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_gi
         truth.update(parallax=plx_true + float(parallax_bias), semi_major_axis=tr["semi_major_axis"],
                      semi_amplitude_primary=tr["semi_amplitude_primary"])
         mean = np.array([truth[p] for p in need])
-        rng = np.random.default_rng(seed + 1000 * ci)
+        sub_ss = ss[ci].spawn(n_mocks + 1)
+        rng = np.random.default_rng(sub_ss[0])
         cnt = {"dark_consistent": 0, "rho_consistent_with_1": 0, "m2_gt_m1_all": 0, "excludes_inner_pair": 0,
                "not_evaluable": 0}
         for k in range(n_mocks):
@@ -600,8 +603,8 @@ def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_gi
             mock = dict(row)
             mock.update(dict(zip(need, obs)))
             try:
-                mc = rho_mc(mock, parallax_bias, parallax_floor, m1_list, n=n_draws, seed=seed + 1000 * ci + k + 1,
-                            lum_giant=lum_giant)
+                mc = rho_mc(mock, parallax_bias, parallax_floor, m1_list, n=n_draws,
+                            seed=int(sub_ss[k + 1].generate_state(1)[0]), lum_giant=lum_giant)
                 dc = dark_consistency(mc, m1_list)
                 for key in ("dark_consistent", "rho_consistent_with_1", "m2_gt_m1_all", "excludes_inner_pair"):
                     cnt[key] += int(dc[key])
@@ -610,3 +613,16 @@ def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_gi
         out[cname] = {"truth": {k: round(v, 6) for k, v in tr.items()}, "n_mocks": n_mocks,
                       **{f"frac_{k}": v / n_mocks for k, v in cnt.items()}}
     return out
+
+
+T083_SEPARATES = "the rule separates a dark companion from an equal main-sequence pair 1.5 times brighter than the boundary"
+T083_NOT = "the rule does not separate them"
+
+
+def t083_reading(out, dark_min=0.5, bright_max=0.05):
+    """README T-083 reading: dark fraction >= dark_min and the x1.5-light pair's fraction <= bright_max."""
+    if "dark" not in out or "pair_light_x1.5" not in out:
+        return "not evaluable"
+    ok = (out["dark"]["frac_dark_consistent"] >= dark_min
+          and out["pair_light_x1.5"]["frac_dark_consistent"] <= bright_max)
+    return T083_SEPARATES if ok else T083_NOT
