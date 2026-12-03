@@ -930,6 +930,45 @@ truth is drawn from posteriors centred on selected data, so the dark power for t
 AstroSpectroSB1 giants with a negligible companion light (rho should be 1), then rerun with that offset and scatter,
 common-mode and independent, and paired models (T-085).
 
+### 5j. Post-hoc measured error model and survey rerun (2026-12-03, T-085)
+
+The plan of section 2 (T-085); `summary.json` `post_hoc_dr4.t085`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged (checked: the summary is identical apart from `t085` and its parameters).
+
+*Error model* (2,738 reference rows, all evaluated, 0.07% clipped): median rho − 1 = +0.017; s = −0.0066 (95%
+−0.0107 to −0.0024); delta = +0.0078 mas (0.0049 to 0.0108); s_z = 0.78 (0.74 to 0.81). Median rho − 1 by a0 S/N
+tertile: +0.036, +0.018, +0.009. Reading 1: **"the rule's error model is not adequate (common parallax error
+delta)"** (delta above the 0.005 mas tolerance; s passes only by the tolerance on its point value; s_z passes).
+
+*Data* (reading 2): **"5296919570584886016 stays dark-consistent under the measured error model"**; it is the only
+dark-consistent survivor of 33, with the catalogue luminosity and with the luminosity rescaled to the corrected
+distance.
+
+*Survey* (reading 3, luminous_equal, catalogue luminosity): common-mode P(N >= 1) = 0.32 (per-source product 0.31;
+with the p_s = 0 upper limits 0.51): **"the rule cannot exclude a coeval equal-split luminous companion across the
+survivors"**. Reported without a threshold: luminous_max 0.09 (rescaled luminosity 0.03); dark mean count 3.5
+(rescaled 4.5) against 1 observed; p_s of 5296919570584886016 0.175 (luminous_equal), 0.025 (luminous_max), 0.775
+(dark).
+
+*Against the expectations stated before the run:* the source staying dark-consistent and the survey reading held; the
+rest failed: s is −0.7%, not a few percent; the model fails on delta, not on s; the correction does not raise the
+data's rho (at 1 mas delta lowers it by about 0.8% against s's +0.7%); and the reference sample's rho is above 1, the
+opposite of the survivors' median 0.946.
+
+*Reading (with the referee, 6l; post hoc).* The reference sample does not reproduce the survivors' low rho, so that
+offset is not a calibration error of the rule: it points to companion light or to effects specific to the survivors.
+The measured delta is most likely a selection effect of the reference sample, not a parallax error: rho − 1 falls with
+the K signal-to-noise ratio (+0.075, +0.046, +0.006 below 8, 8-15, above 15) and with the distance from the f cut, and
+on the 1,186 rows with K S/N > 15 (the survivors' regime) the fit gives s = −0.0027, delta = +0.0022 mas, s_z = 0.82,
+which would read "adequate" (referee). s_z < 1 depends on DR4's catalogue correlations (0.95 with them set to zero,
+referee), whose order T-083 checked against the data model but whose positive parallax-K correlation is unexplained; an
+s_z below 1 shrinks the survivors' errors and makes the rule more decisive (dark mean count 3.5-4.5 against 2.7-2.8 in
+T-084), so the survey numbers here are optimistic. 5296919570584886016's status does not hinge on s_z (its inner pair
+is excluded in 99.8-100% of the T-082 draws). The common-mode term used only the bootstrap error of delta (0.0016
+mas), not a position-dependent zero-point scatter, so the clustering concern of 6k item 2 is still untested. No
+black-hole or discovery claim. Follow-up: the error model in the survivors' regime, with and without the
+correlations, with a separate per-source zero-point term, and readings 2 and 3 rerun with it and with s_z = 1 (T-086).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1204,6 +1243,44 @@ sample (T-079).
     scatter (common-mode and independent) and a giant luminosity consistent with the corrected distance.
     **Accepted**: T-085.
 
+### 6l. Referee of the measured error model (independent subagent, 2026-12-03, T-085)
+
+1. *s_z = 0.78 comes from the catalogue correlations*: sigma_rho is a median 1.18 times larger with `corr_vec` than
+   with it zeroed, and s_z is 0.95 with the correlations zeroed (s, delta barely move); the parallax-K correlation
+   (median +0.24) drives it. If the order were wrong, s_z < 1 would be an artefact that makes the rule about 22% more
+   decisive. **Accepted as a limitation**: the order was checked against the DR4 data model in T-083 (verbatim), but
+   the positive parallax-K correlation is unexplained; s_z = 1 and zeroed correlations in T-086.
+2. *s_z is measured on rho but applied to all parameters* (it also narrows the parallax-free M2 posterior).
+   **Accepted**: T-086.
+3. *The common-mode term is not common-mode in practice*: delta_sd_boot (0.0016 mas) is the error of the mean, not a
+   zero-point variation with position, magnitude and colour (about 0.01-0.02 mas); P(N >= 1) common (0.32) is about the
+   product (0.31). **Accepted**: a separate per-source and position-dependent term in T-086.
+4. *s and delta are anti-correlated* (bootstrap −0.81) and constrained near 1/parallax about 1 mas⁻¹; survivors at
+   smaller parallax sit on an extrapolation. **Noted** (stated as not modelled; size not quantified).
+5. *Reading 1's tolerance uses the point value of s* (its interval reaches −0.0107). **Noted** (5j states it).
+6. *delta is most likely a K-noise selection effect*: rho − 1 by K S/N +0.075, +0.046, +0.006 and falling towards the
+   f cut (an Eddington-type bias through K in rho's denominator); f < 0.01 gives s = −0.021, delta = +0.023 mas;
+   K S/N > 15 (1,186 rows) gives s = −0.0027 [−0.0070, +0.0011], delta = +0.0022 [−0.0024, +0.0066] mas, s_z = 0.82,
+   "adequate". **Accepted** (5j); the matched regime in T-086.
+7. *The reference sample is not representative* (small a0 and K, low S/N, selected on rho's denominator). **Accepted**:
+   T-086.
+8. *The survivors' low rho is not reproduced* (reference +0.017): it points to companion light, as expected for
+   M2 > 3 Msun survivors with luminous inner companions. **Accepted** (5j).
+9. *5296919570584886016 is robust to this* (inner pair excluded in 99.8-100% of T-082 draws for all four M1).
+   **Noted** (5j).
+10. *Minor*: M_G without extinction; the eccentricity cut implicit through NULL arithmetic; seeds could collide in
+    principle (not among the 33); mock truth from the unscaled block while the noise is scaled. **Noted.**
+11. *Expectations*: the source and the survey reading held; s's size, the failing part, the direction of the correction
+    and the sign of the reference rho failed. **Accepted** (5j).
+12. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742 and 2012.03380; Zinn 2101.07252; Riess et
+    al. 2012.08534; Huang et al. 2101.09691; Maiz Apellaniz 2110.01475 (parallax errors underestimated, k about 1.1-1.4,
+    spatial floor about 10 µas); Arenou et al. 2206.05595, Babusiaux et al. 2206.05989, Holl et al. 2206.05439,
+    Halbwachs et al. 2206.05726 (NSS validation: uncertainties underestimated); Shahaf et al. 2209.00828; Lucy &
+    Sweeney 1971, AJ 76, 544. **Noted** (to verify before citing).
+13. *Most important additional test*: the error model on reference rows matched to the survivors' K and a0 S/N, with
+    and without the correlations, then readings 2 and 3 with s_z = 1 and the matched (s, delta), plus a separate
+    per-source zero-point scatter of about 0.01-0.02 mas. **Accepted**: T-086.
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1250,7 +1327,13 @@ sample (T-079).
 - *2026-12-03 (T-084 referee):* measure the rule's error model (rho offset and scatter beyond the formal errors,
   including a common-mode parallax-bias error) on DR4 AstroSpectroSB1 giants with a small mass function by a
   server-side query, then rerun the survey null with that error model, paired models (common random numbers), upper
-  limits for p_s = 0 and a giant luminosity consistent with the corrected distance (T-085).
+  limits for p_s = 0 and a giant luminosity consistent with the corrected distance (T-085). *Done 2026-12-03 (5j): the
+  model is "not adequate" on delta, most likely a selection effect of the reference sample; 5296919570584886016 stays
+  dark-consistent; the survey still "cannot exclude".*
+
+- *2026-12-03 (T-085 referee):* the error model on reference rows matched to the survivors' K and a0 S/N, with and
+  without the catalogue correlations, rho-only scaling instead of all parameters, a separate per-source
+  (position-dependent) zero-point scatter, and readings 2 and 3 rerun with it and with s_z = 1 (T-086).
 
 ## 8. Exploring via chat
 
