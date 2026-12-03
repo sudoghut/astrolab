@@ -492,13 +492,17 @@ FSPEC = 1.0361e-7      # Msun per (km/s)^3 day: f = FSPEC * (1 - e^2)^1.5 * K^3 
 RHO_NEED = ["parallax", "semi_major_axis", "inclination", "semi_amplitude_primary", "eccentricity", "period"]
 
 
-def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_giant=np.nan, excl_frac=0.97725):
+def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_giant=np.nan, excl_frac=0.97725,
+           noise_scale=1.0, delta_mean=0.0, delta_sd=0.0, rho_scale=0.0):
     """Draws of rho = (a0 / corrected parallax) / a1_spec and of the parallax-free M2 (spectroscopic f with the
     astrometric inclination) from the joint DR4 covariance of RHO_NEED (orbits.dr4_covariance). A fixed
     eccentricity (pseudo-circular) is taken as 0 with no spread. Per draw and per M1, the luminous fraction
     beta = B (1 - rho) (B = M2 / (M1 + M2)) is compared with beta_pair = L_pair / (L_pair + lum_giant),
     L_pair = 2 (M2/2)^4 Lsun; the inner pair is excluded for that M1 if beta < beta_pair in at least `excl_frac` of
-    the draws. Raises ValueError (no valid draw, a parameter not fitted) or LinAlgError."""
+    the draws. Raises ValueError (no valid draw, a parameter not fitted) or LinAlgError.
+    T-085 error model (defaults leave T-082 unchanged): the block is scaled by noise_scale**2, the corrected parallax
+    is shifted by delta_mean (delta = parallax_true - parallax_c) with delta_sd**2 added to its variance, and rho is
+    divided by 1 + rho_scale."""
     names, cov = orbits.dr4_covariance(row)
     need = [p for p in RHO_NEED if p in names]
     if any(p not in names for p in ("parallax", "semi_major_axis", "inclination", "semi_amplitude_primary", "period")):
@@ -507,10 +511,10 @@ def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_gia
     mean = np.array([float(row[p]) for p in need])
     if not np.all(np.isfinite(mean)):
         raise ValueError("a parameter needed for rho has no finite value")
-    block = cov[np.ix_(idx, idx)].copy()
+    block = cov[np.ix_(idx, idx)].copy() * float(noise_scale) ** 2
     j = need.index("parallax")
-    mean[j] -= float(parallax_bias)
-    block[j, j] += float(parallax_floor) ** 2
+    mean[j] += -float(parallax_bias) + float(delta_mean)
+    block[j, j] += float(parallax_floor) ** 2 + float(delta_sd) ** 2
     np.linalg.cholesky(block)
     d = dict(zip(need, np.random.default_rng(seed).multivariate_normal(mean, block, size=n).T))
     e = np.clip(d["eccentricity"], 0.0, 0.999) if "eccentricity" in d else np.zeros(n)
@@ -518,7 +522,7 @@ def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_gia
     k = np.abs(d["semi_amplitude_primary"])
     a1_spec = k * d["period"] * DAY_S * np.sqrt(1 - e ** 2) / (2 * np.pi) / AU_KM / s
     with np.errstate(divide="ignore", invalid="ignore"):
-        rho = (d["semi_major_axis"] / d["parallax"]) / a1_spec
+        rho = (d["semi_major_axis"] / d["parallax"]) / a1_spec / (1.0 + float(rho_scale))
         f_true = FSPEC * (1 - e ** 2) ** 1.5 * k ** 3 * d["period"] / s ** 3
     ok = np.isfinite(rho) & np.isfinite(f_true) & (d["parallax"] > 0)
     if not ok.any():
@@ -634,7 +638,8 @@ def t083_reading(out, dark_min=0.5, half_min=0.5):
 
 # ---------------------------------------------------------------- T-084 (post hoc; not a criterion)
 def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, model, n_mocks=200, n_draws=4000,
-               seed=84000, sigma_sys=0.0, lum_dex=0.1, tams_factor=(1.0, 2.0), age_exponent=2.5):
+               seed=84000, sigma_sys=0.0, lum_dex=0.1, tams_factor=(1.0, 2.0), age_exponent=2.5,
+               err=None, common_delta=None, lum_factor=1.0):
     """Survey null for one source: per mock a truth drawn from the source's posterior (corrected parallax, K, P, e, i
     from the covariance block with the floor), the true M2 from the spectroscopic mass function with m1_true, the true
     giant luminosity lum_giant * 10^N(0, lum_dex), and a companion that is either dark (model "dark") or
@@ -642,7 +647,10 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     (lo, hi) = tams_factor): n = max(2, ceil(M2 / m1_true)) stars of M2 / n (model
     "luminous_equal"), or floor(M2 / m1_true) stars of m1_true plus the remainder (model "luminous_max", the brightest
     split allowed). Observed = truth + one noise draw (block with floor) + a parallax systematic N(0, sigma_sys); each
-    mock goes through rho_mc (catalogue lum_giant) and dark_consistency. Returns the fractions."""
+    mock goes through rho_mc (catalogue lum_giant) and dark_consistency. Returns the fractions.
+    T-085: err = {"noise_scale", "rho_scale"} scales the mock noise and the observed a0 (x (1 + rho_scale));
+    common_delta[k] (mas, parallax_true - parallax_c, shared by all sources in mock k) replaces sigma_sys;
+    lum_factor rescales the giant luminosity in both the truth and the rule; the per-mock outcomes are returned."""
     if model not in ("dark", "luminous_equal", "luminous_max"):
         raise ValueError(f"unknown model {model}")
     names, cov = orbits.dr4_covariance(row)
@@ -653,6 +661,9 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     block = cov[np.ix_(idx, idx)].copy()
     j = need.index("parallax")
     block[j, j] += float(parallax_floor) ** 2
+    err = err or {}
+    noise_scale, rho_scale = float(err.get("noise_scale", 1.0)), float(err.get("rho_scale", 0.0))
+    lum_giant = float(lum_giant) * float(lum_factor)
     post_mean = np.array([float(row[p]) for p in need])
     post_mean[j] -= float(parallax_bias)
     ss = np.random.SeedSequence(seed).spawn(n_mocks + 1)
@@ -660,21 +671,26 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     cnt = {"dark_consistent": 0, "rho_consistent_with_1": 0, "m2_gt_m1_all": 0, "excludes_inner_pair": 0,
            "not_evaluable": 0}
     n_members = []
+    outcomes = np.zeros(n_mocks, dtype=np.int8)     # 1 dark-consistent, 0 not, -1 not evaluable
     for k in range(n_mocks):
         t = dict(zip(need, rng.multivariate_normal(post_mean, block)))
         e = float(np.clip(t["eccentricity"], 0.0, 0.999)) if "eccentricity" in t else 0.0
         lg = float(lum_giant) * 10 ** rng.normal(0.0, lum_dex)
         delta = rng.normal(0.0, sigma_sys) if sigma_sys > 0 else 0.0
-        noise = rng.multivariate_normal(np.zeros(len(need)), block)
+        noise = rng.multivariate_normal(np.zeros(len(need)), block) * noise_scale
+        if common_delta is not None:
+            delta = -float(common_delta[k])      # observed parallax_c = parallax_true - delta_k
         s_i = abs(np.sin(np.radians(t["inclination"])))
         kk = abs(t["semi_amplitude_primary"])
         if t["parallax"] <= 0 or s_i == 0 or t["period"] <= 0:
             cnt["not_evaluable"] += 1
+            outcomes[k] = -1
             continue
         f = FSPEC * (1 - e ** 2) ** 1.5 * kk ** 3 * t["period"] / s_i ** 3
         m2 = float(orbits.companion_mass(f, m1_true))
         if not np.isfinite(m2) or m2 <= 0:
             cnt["not_evaluable"] += 1
+            outcomes[k] = -1
             continue
         if model == "dark":
             comps = [(m2, 0.0)]
@@ -691,7 +707,7 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
             n_members.append(len(comps))
         tr = injected_truth(m1_true, comps, lg, t["parallax"], t["period"], e, abs(t["inclination"]))
         truth = dict(t)
-        truth.update(semi_major_axis=tr["semi_major_axis"],
+        truth.update(semi_major_axis=tr["semi_major_axis"] * (1.0 + rho_scale),
                      semi_amplitude_primary=float(np.sign(t["semi_amplitude_primary"]) or 1.0) * tr["semi_amplitude_primary"],
                      parallax=t["parallax"] + float(parallax_bias) + delta)
         obs = np.array([truth[p] for p in need]) + noise
@@ -703,13 +719,16 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
             dc = dark_consistency(mc, m1_list)
             for key in ("dark_consistent", "rho_consistent_with_1", "m2_gt_m1_all", "excludes_inner_pair"):
                 cnt[key] += int(dc[key])
+            outcomes[k] = int(dc["dark_consistent"])
         except (ValueError, np.linalg.LinAlgError):
             cnt["not_evaluable"] += 1
+            outcomes[k] = -1
     n_eval = n_mocks - cnt["not_evaluable"]   # fractions over the evaluable mocks; the rest are counted
     out = {"n_mocks": n_mocks, "n_not_evaluable": cnt["not_evaluable"],
            **{f"frac_{k}": (v / n_eval if n_eval else float("nan")) for k, v in cnt.items() if k != "not_evaluable"}}
     if n_members:
         out["members_median"] = float(np.median(n_members))
+    out["_outcomes"] = outcomes            # dropped before results are written
     return out
 
 
@@ -738,4 +757,100 @@ def t084_reading(summ, p_min=0.05):
     if not summ.get("n_sources"):
         return "not evaluable"
     return T084_EXPECTED if summ["p_at_least_one"] >= p_min else T084_UNLIKELY
+
+
+# ---------------------------------------------------------------- T-085 (post hoc; not a criterion)
+def error_model(rows, parallax_floor, n_draws=1000, n_boot=200, seed=85000, z_clip=5.0):
+    """Rule error model from a reference sample whose rho should be 1. Per row (with `tentative_parallax_bias`):
+    rho_mc gives the median rho and sigma_rho (half the 16-84% width), z = (rho - 1) / sigma_rho. Weighted least squares
+    of rho - 1 = s + delta / parallax_c (weights 1 / sigma_rho^2) on rows with |z - median z| <= z_clip; s_z = 1.4826
+    MAD of the residual z; 95% intervals from n_boot bootstrap resamples of the rows."""
+    recs = []
+    for k, row in enumerate(rows):
+        try:
+            b = float(row["tentative_parallax_bias"])
+            mc = rho_mc(row, b, parallax_floor, {"x": 1.5}, n=n_draws, seed=seed + k)
+        except (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError):
+            continue
+        q = mc["rho_q"]
+        sig = 0.5 * (q[3] - q[1])
+        plx_c = float(row["parallax"]) - b
+        if np.isfinite(q[2]) and sig > 0 and plx_c > 0:
+            recs.append((q[2], sig, 1.0 / plx_c))
+    if len(recs) < 10:
+        return {"status": "not evaluable", "n_ok": len(recs)}
+    a = np.array(recs)
+    rho, sig, inv = a[:, 0], a[:, 1], a[:, 2]
+    z = (rho - 1) / sig
+    keep = np.abs(z - np.median(z)) <= z_clip
+
+    def fit(ix):
+        w = 1.0 / sig[ix] ** 2
+        X = np.column_stack([np.ones(ix.sum()), inv[ix]])
+        beta = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * (rho[ix] - 1)))
+        res = (rho[ix] - 1 - X @ beta) / sig[ix]
+        return beta[0], beta[1], 1.4826 * np.median(np.abs(res - np.median(res)))
+
+    s, delta, sz = fit(keep)
+    rng = np.random.default_rng(seed)
+    boots = []
+    idx_all = np.arange(len(rho))
+    for _ in range(n_boot):
+        pick = rng.choice(idx_all, len(idx_all))
+        m = np.zeros(len(rho), dtype=bool)
+        cnt = np.bincount(pick, minlength=len(rho))
+        # weights by multiplicity: repeat rows
+        ix = np.repeat(idx_all, cnt)
+        kk = keep[ix]
+        r_, s_, i_ = rho[ix][kk], sig[ix][kk], inv[ix][kk]
+        w = 1.0 / s_ ** 2
+        X = np.column_stack([np.ones(len(r_)), i_])
+        bb = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * (r_ - 1)))
+        res = (r_ - 1 - X @ bb) / s_
+        boots.append((bb[0], bb[1], 1.4826 * np.median(np.abs(res - np.median(res)))))
+    B = np.array(boots)
+    ci = lambda c: [float(np.percentile(B[:, c], 2.5)), float(np.percentile(B[:, c], 97.5))]
+    return {"n": len(rows), "n_ok": int(len(rho)), "frac_clipped": float(1 - keep.mean()),
+            "median_rho_minus_1": float(np.median(rho - 1)), "median_z": float(np.median(z)),
+            "s": float(s), "s_ci95": ci(0), "delta_mas": float(delta), "delta_ci95": ci(1),
+            "delta_sd_boot": float(np.std(B[:, 1])), "s_z": float(sz), "s_z_ci95": ci(2)}
+
+
+T085_ADEQUATE = "the rule's error model is adequate"
+T085_INADEQUATE = "the rule's error model is not adequate"
+
+
+def t085_error_reading(em, sz_max=1.2):
+    if em.get("status") == "not evaluable":
+        return "not evaluable"
+    fail = []
+    if not (em["s_ci95"][0] <= 0 <= em["s_ci95"][1]):
+        fail.append("scale offset s")
+    if not (em["delta_ci95"][0] <= 0 <= em["delta_ci95"][1]):
+        fail.append("common parallax error delta")
+    if em["s_z"] > sz_max:
+        fail.append("excess scatter s_z")
+    return T085_ADEQUATE if not fail else f"{T085_INADEQUATE} ({', '.join(fail)})"
+
+
+def survey_common(outcomes_by_source):
+    """P(N >= 1) over mock realisations k (outcomes[s][k] = 1/0/-1 not evaluable, counted as 0), with a common-mode
+    error shared across sources in each k; also the mean count."""
+    arr = np.array([np.where(np.asarray(o) == 1, 1, 0) for o in outcomes_by_source.values()])
+    if arr.size == 0:
+        return {"p_at_least_one_common": float("nan"), "mean_count": float("nan")}
+    n_k = arr.sum(axis=0)
+    return {"p_at_least_one_common": float(np.mean(n_k >= 1)), "mean_count": float(n_k.mean())}
+
+
+def p_zero_upper(per_source_out):
+    """P(N >= 1) with every p_s = 0 replaced by its 95% upper limit 1 - 0.05^(1/n_eval)."""
+    ps = []
+    for v in per_source_out.values():
+        if "frac_dark_consistent" not in v or not np.isfinite(v["frac_dark_consistent"]):
+            continue
+        n_ev = v["n_mocks"] - v.get("n_not_evaluable", 0)
+        p = v["frac_dark_consistent"]
+        ps.append(1 - 0.05 ** (1 / max(n_ev, 1)) if p == 0 else p)
+    return float(1 - np.prod(1 - np.array(ps))) if ps else float("nan")
 

@@ -37,6 +37,8 @@ PARAMS = {
                  # T-083 (2026-12-03): injection calibration of the T-082 rule (mocks per configuration)
                  "t083_n_mocks": 200,
                  # T-084 (2026-12-03): survey-wide luminous null (mocks per survivor, model and sigma_sys)
+                 # T-085 (2026-12-03): measured error model (reference sample) and survey rerun
+                 "t085_mod": 23, "t085_f_max": 0.02, "t085_n_mocks": 200,
                  "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                  # light factor c at the zero-age and terminal-age main sequence; c = lo + (hi - lo) (m/M1)^exponent
                  "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
@@ -512,6 +514,7 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
 
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
                      "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200,
+                     "t085_mod": 23, "t085_f_max": 0.02, "t085_n_mocks": 200,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                      "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5}
 
@@ -546,6 +549,87 @@ def fetch_flame_extra(ctx, schema, label, ids):
                 mass_flame_spec_upper=float(r.mass_flame_spec_upper) if pd.notna(r.mass_flame_spec_upper) else np.nan,
                 flags_flame_spec=None if pd.isna(r.flags_flame_spec) else str(r.flags_flame_spec))
     return out
+
+
+T085_PARAMS = ["ra", "dec", "parallax", "pmra", "pmdec", "semi_major_axis", "arg_periastron", "pos_ascending_node",
+               "inclination", "semi_amplitude_primary", "center_of_mass_velocity", "eccentricity", "period",
+               "t_periastron"]
+T085_SID = 5296919570584886016
+
+
+def t085_sample_adql(schema, mod, f_max):
+    """T-085 reference sample (README section 2): AstroSpectroSB1 giants with a small spectroscopic mass function."""
+    cols = ", ".join(f"o.{p}, o.{p}_error" for p in T085_PARAMS)
+    f = ("1.0361e-7 * POWER(1 - o.eccentricity * o.eccentricity, 1.5) * POWER(o.semi_amplitude_primary, 3) "
+         "* o.period")
+    return (f"SELECT o.source_id, o.solution_type AS nss_solution_type, {cols}, o.bit_index, "
+            f"o.correlations AS corr_vec, g.tentative_parallax_bias, g.phot_g_mean_mag, g.bp_rp "
+            f"FROM {schema}.nss_two_body_orbit AS o JOIN {schema}.gaia_source AS g ON g.source_id = o.source_id "
+            f"WHERE o.solution_type = 'AstroSpectroSB1' AND o.parallax > 0 AND o.parallax / o.parallax_error > 10 "
+            f"AND {f} < {f_max} AND g.bp_rp > 0.9 "
+            f"AND g.phot_g_mean_mag + 5 * LOG10((o.parallax - g.tentative_parallax_bias) / 100) < 2 "
+            f"AND MOD(o.source_id, {int(mod)}) = 0")
+
+
+def t085(f_rows, sample, params, ok_rows):
+    """T-085 (post hoc): error model from the reference sample, the T-082 rule re-applied to the data with it, and the
+    T-084 survey null with it (common-mode delta, paired models)."""
+    ph = post_hoc_params(params)
+    rows = sample.to_dict("records") if hasattr(sample, "to_dict") else list(sample)
+    em = sel.error_model(rows, ph["plx_floor_mas"])
+    res85 = {"reference_sample": {"n_rows": len(rows), "mod": ph["t085_mod"], "f_max": ph["t085_f_max"]},
+           "error_model": em, "error_reading": sel.t085_error_reading(em)}
+    if em.get("status") == "not evaluable":
+        res85["data_reading"] = res85["survey_reading"] = "not evaluable"
+        return res85
+    errm = dict(noise_scale=em["s_z"], delta_mean=em["delta_mas"], delta_sd=em["delta_sd_boot"], rho_scale=em["s"])
+    cand = [r for r in f_rows if "_t085_args" in r]
+    fac = lambda p, bias, v: 1.0 if v == "cat" else (float(p["parallax"]) / (float(p["parallax"]) - bias)) ** 2
+    errs = (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError)
+    data = {}
+    for v in ("cat", "corr"):
+        ids, n_ev = [], 0
+        for r in cand:
+            p, bias, m1, lum, m1s = r["_t085_args"]
+            try:
+                mc = sel.rho_mc(p, bias, ph["plx_floor_mas"], m1s, lum_giant=lum * fac(p, bias, v), **errm)
+                n_ev += 1
+                if sel.dark_consistency(mc, m1s)["dark_consistent"]:
+                    ids.append(int(r["source_id"]))
+            except errs:
+                pass
+        data[v] = {"n_evaluated": n_ev, "n_dark_consistent": len(ids), "dark_consistent": ids}
+    res85["data"] = data
+    res85["data_reading"] = (f"{T085_SID} stays dark-consistent under the measured error model"
+                           if T085_SID in data["cat"]["dark_consistent"]
+                           else f"{T085_SID} does not stay dark-consistent under the measured error model")
+    n = ph["t085_n_mocks"]
+    common = np.random.default_rng(85085).normal(em["delta_mas"], em["delta_sd_boot"], n)
+    n_obs = sum(r["t082"]["dark_consistent"] for r in ok_rows)
+    survey = {}
+    for v in ("cat", "corr"):
+        for model in ("luminous_equal", "luminous_max", "dark"):
+            per = {}
+            for r in cand:
+                p, bias, m1, lum, m1s = r["_t085_args"]
+                try:
+                    per[r["source_id"]] = sel.null_mocks(
+                        p, bias, ph["plx_floor_mas"], m1s, m1, lum, model, n_mocks=n, lum_dex=ph["t084_lum_dex"],
+                        tams_factor=tuple(ph["t084_tams_factor"]), age_exponent=ph["t084_age_exponent"],
+                        err={"noise_scale": em["s_z"], "rho_scale": em["s"]}, common_delta=common,
+                        lum_factor=fac(p, bias, v), seed=85000 + 1000 * (int(p["source_id"]) % 100003))
+                except errs as e:
+                    per[r["source_id"]] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+            outs = {k: x.pop("_outcomes") for k, x in per.items() if "_outcomes" in x}
+            summ = sel.t084_summary(per, n_obs)
+            summ.update(sel.survey_common(outs))
+            summ["p_at_least_one_zero_upper"] = sel.p_zero_upper(per)
+            survey[f"{model}_{v}"] = summ
+    res85["survey"] = survey
+    pc = survey["luminous_equal_cat"]["p_at_least_one_common"]
+    res85["survey_reading"] = ("not evaluable" if not np.isfinite(pc) or not survey["luminous_equal_cat"]["n_sources"]
+                             else sel.T084_EXPECTED if pc >= 0.05 else sel.T084_UNLIKELY)
+    return res85
 
 
 def fetch_parallax_bias(ctx, schema, label, ids):
@@ -662,7 +746,7 @@ def resolve_dr3_ids(ctx, schema, label, rel, ref_dir, nbs=None):
 
 
 def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, ref_dir, s3_sol, s3_count,
-                 plx_bias=None, flame_extra=None):
+                 plx_bias=None, flame_extra=None, t085_sample=None):
     """All DR4 criteria from data already fetched (no network here). Returns (summary, survivors, new_cands).
 
     s3_sol: vetted solutions of the screen sources with M2 > m2_bh_min, or None if the stop rule fired.
@@ -823,6 +907,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                             np.linalg.LinAlgError) as e:
                                         row["_t084"][key] = {"status": "not evaluable",
                                                              "error": f"{type(e).__name__}: {e}"}
+                            row["_t085_args"] = (p, bias, float(m1_4), float(lum), m1s)   # T-085, run after the loop
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
                            m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
                            m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
@@ -878,11 +963,17 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
         if t84:
             keys = list(t84[0]["_t084"].keys())
             n_obs = sum(r["t082"]["dark_consistent"] for r in ok)
-            post["t084"] = {k: sel.t084_summary({r["source_id"]: r["_t084"][k] for r in t84}, n_obs) for k in keys}
+            post["t084"] = {k: sel.t084_summary({r["source_id"]: {a: b for a, b in r["_t084"][k].items()
+                                                                  if a != "_outcomes"} for r in t84}, n_obs)
+                            for k in keys}
             prim = "luminous_equal_sys0.02"
             post["t084"]["reading"] = sel.t084_reading(post["t084"][prim]) if prim in post["t084"] else "not evaluable"
             for row84 in t84:                       # not 'r': r holds the R verdicts returned below
                 del row84["_t084"]
+        if t085_sample is not None:                    # T-085 (post hoc)
+            post["t085"] = t085(f_rows, t085_sample, params, ok)
+        for row85 in f_rows:
+            row85.pop("_t085_args", None)
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
                         "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
                         "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
@@ -1098,8 +1189,11 @@ def main(ctx):
             "Descriptive only: DR3-style counts on this release's screen (raw DR3 ids for the NS recall). "
             "The pre-registered DR4 verdicts are in summary.dr4."))
         flame_extra = fetch_flame_extra(ctx, schema, label, sol.source_id)          # T-079
+        ph = post_hoc_params(params)                                                  # T-085 reference sample
+        t085_sample = ctx.tap(t085_sample_adql(schema, ph["t085_mod"], ph["t085_f_max"]),
+                              label="T-085 reference sample", release=label, max_rows=5000, mode="async")
         dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count,
-                                             plx_bias=plx_bias, flame_extra=flame_extra)
+                                             plx_bias=plx_bias, flame_extra=flame_extra, t085_sample=t085_sample)
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}
