@@ -553,3 +553,44 @@ def test_bias_corrected_counts():
     assert out == {"n_matched": 3, "n_without_bias": 1, "median_bias_mas": -0.055, "n_m2_gt_min": 1,
                    "persists_m2_gt_min": 1, "n_persists": 2, "mass_below_m2_gt_min": 0,
                    "n_m2_gt_min_with_dr3_m1": 2}
+
+
+def test_dr4_criteria_survivor_masses_with_parallax_bias(tmp_path):
+    d, res, sol, recs, screen = build(tmp_path)
+    params = dict(run.PARAMS, release="dr4")
+    base, rows0, _ = run.dr4_criteria(params, run.release_constants("dr4"), res, sol, recs, screen, 2, d, sol, len(sol))
+    bias = {int(i): -0.05 for i in sol.source_id}
+    first = next(r for r in rows0 if r.get("has_dr4"))
+    bias[int(first["source_id"])] = np.nan          # a source without a bias value (DR3 id = DR4 id here)
+    out, rows, _ = run.dr4_criteria(params, run.release_constants("dr4"), res, sol, recs, screen, 2, d, sol,
+                                    len(sol), plx_bias=bias)
+    assert {r["source_id"]: r["label"] for r in rows} == {r["source_id"]: r["label"] for r in rows0}   # labels unchanged
+    for r in rows:
+        if not r.get("has_dr4"):
+            continue
+        if r["source_id"] == first["source_id"]:
+            assert np.isnan(r["m2_dr4_corrected"])
+        else:
+            assert r["m2_dr4_corrected"] < r["m2_dr4"]                   # larger corrected parallax -> smaller M2
+    assert out["_post_hoc"]["f_bias_corrected"]["n_without_bias"] == 1
+    assert "f_bias_corrected" not in base["_post_hoc"]
+
+
+def test_dr4_paper_comparison_uses_the_side_towards_ours():
+    import pytest
+    class Ctx:
+        def log(self, m):
+            pass
+    t = run.TARGETS["Gaia BH3"]
+    from astrolab import orbits
+    names = orbits.DR4_ORDER["AstroSpectroSB1"]
+    n = len(names)
+    row = {"nss_solution_type": "AstroSpectroSB1", "bit_index": 32767, "corr_vec": np.zeros(n * (n - 1) // 2)}
+    for nm in names:
+        row[nm] = 1.0
+        row[f"{nm}_error"] = 1e-6
+    row.update(parallax=1.66, semi_major_axis=26.885, period=4142.85)       # M2 above 31.11
+    out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH3", pd.Series(row), t, n=500, parallax_bias=-1e-9)
+    m2, sig = out["m2"][1], 0.5 * (out["m2"][2] - out["m2"][0])
+    assert m2 > 31.11
+    assert out["vs_dr4_paper"]["deviation_sigma"] == pytest.approx((m2 - 31.11) / np.hypot(sig, 0.62))
