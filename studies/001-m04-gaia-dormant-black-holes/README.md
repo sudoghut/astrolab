@@ -652,6 +652,36 @@ at 1 sigma) cannot exclude an inner binary of two stars of about 1.7 Msun
 (the standard triple false positive). A Monte Carlo over the full covariance of rho (with the
 luminous-light bound 1 − rho) and of the parallax-free M2, with BH3 as the known answer, is registered as T-082.
 
+### 5g. Post-hoc Monte Carlo of rho and the parallax-free M2 (2026-12-03, T-082)
+
+The plan of section 2 (T-082); `summary.json` `post_hoc_dr4.t082`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged.
+
+*Known answer.* BH3: rho 0.956-1.035 (2.3-97.7%), parallax-free M2 32.52 Msun (−0.21 sigma_paper from 32.70):
+passes; `reading` "ok".
+
+*Survivors.* All 33 AstroSpectroSB1 survivors evaluated (no dropped draws); 23 have rho consistent with 1; **1 is
+dark-consistent by the rule**: 5296919570584886016 (rho 0.775 / 0.965 / 1.193; parallax-free M2 3.34 with FLAME M1,
+3.63 with FLAME-spec, 2.93 with 0.7 FLAME, 3.71 with 1.3 FLAME, all above M1; lum_flame 126 Lsun; inner pair
+excluded in 99.8-100% of the draws for every M1). The other five AstroSpectroSB1 persists are not: four do not exclude
+an inner pair (2168144330479387008, 2183428714641582976, 5353676837544003200, 5595854104759609728, the last also not
+M2 > M1 for every M1), and 6058017496664039168 has rho 0.81-0.89. The expectation stated before the run (that
+5296919570584886016 would fail (iii)) was wrong: draws with a large K have both a low rho and a large M2, so the
+pair they would need is brighter (corr(rho, M2) = −0.95, referee).
+
+*Reading (with the referee, 6i; post hoc).* "Dark-consistent" here means only: a giant with an unseen companion of
+about 3 Msun whose light is below that of one equal-mass main-sequence pair, under stated assumptions. It does not
+exclude an inner triple of main-sequence stars (exclusion fraction 0.62, referee), a neutron star plus a main-sequence
+star, or K damped by a blended companion's lines; (iii) has no known-answer or false-positive calibration; lum_flame
+is not propagated (the fraction falls to 0.977 at 2 L and 0.69 at 3 L, referee); and rho depends on the parallax
+bias correction (1.13 with the raw parallax). At 2.9-3.7 Msun the companion is in the mass gap and below the DR4
+dormant-black-hole paper's 5 Msun threshold (the source is not in that paper). No black-hole or discovery claim is
+made. The referee also found that DR4's AstroSpectroSB1 correlations of K with the inclination and the parallax
+follow a pattern that should not appear if K came from the RVs alone: either K is tied to the astrometry in the
+model or the assumed order around K is wrong; to be checked (T-083) before any rho interval is quoted as
+calibrated. A calibration of (iii) by injection and that check are registered as T-083; a high-resolution spectrum
+(a second set of lines) would be decisive but is outside this project.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -831,6 +861,32 @@ sample (T-079).
    2023 (2206.05726), Creevey et al. 2023 (2206.05864), Fouesneau et al. 2023 (2206.05992), Recio-Blanco et al. 2023
    (2206.05541), Shahaf et al. 2023 (2209.00828), El-Badry et al. 2024 (2403.12146).
 
+### 6i. Referee of the rho Monte Carlo (independent subagent, 2026-12-03, T-082)
+
+1. *The per-draw rule is correct* (reproduced from cache: rho 0.775/0.965/1.193, fraction 1.0); corr(rho, M2) = −0.95
+   through K/sin i, so the exclusion effectively rests on a0 and the corrected parallax; a diagonal covariance gives
+   the same verdict. **Noted** (5g).
+2. *DR4 AstroSpectroSB1 correlations around K look anomalous* (corr(i, K) changes sign at 90 degrees and grows with
+   |cos i|; corr(parallax, K) positive in all 42 rows, up to 0.97): either K is tied to the astrometry or the order
+   around K is wrong; this widens rho for this source (0.775-1.193 against 0.834-1.115 diagonal). **Accepted**: to be
+   checked (T-083).
+3. *(iii) excludes only one equal-mass main-sequence pair*: an inner triple (fraction 0.62), four stars (0.45), or a
+   neutron star plus a main-sequence star are not excluded; the BH3 known answer never exercises (iii), so (iii) has
+   no false-positive calibration. **Accepted**: injection calibration in T-083.
+4. *K damped by a blended companion's lines* would raise rho towards 1 and lower the parallax-free M2 (about 13%
+   damping, f about 0.09 in the RVS band, would turn a pair's rho 0.84 into 0.965). **Accepted as a limitation.**
+5. *lum_flame errors*: fraction 0.977 at 2 L, 0.69 at 3 L; extinction (b about −9 degrees) and a blue companion could
+   bias it low; other biases (the raw-parallax distance, the companion's light) make it high. **Accepted as a
+   limitation.**
+6. *The bolometric M^4 relation is conservative for pairs* (G-band beta_pair 0.151 against 0.11), not for item 3.
+   **Noted.**
+7. *rho depends on the bias correction* (1.13 with the raw parallax); (iii) survives shifts of +0.01 to +0.06 mas.
+   **Noted.**
+8. *The label*: "a giant with an unseen companion of about 3 Msun whose light is below that of one equal main-sequence
+   pair, under stated assumptions"; no black-hole claim; below the DR4 paper's 5 Msun cut; the source is not in
+   arXiv:2612.04279 ([V], absence). SIMBAD could not be queried; Shahaf et al. (2209.00828, 2309.15143), El-Badry et
+   al. (2402.06722), Arenou et al. (2206.05595) unverified. **Accepted** (5g).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -858,7 +914,13 @@ sample (T-079).
   1 − rho) and of the parallax-free M2 from K1, P, e and i for the AstroSpectroSB1 survivors and BH3 (known answer:
   rho about 1 and about 32-33 Msun); a persist would count as dark-consistent only if rho is consistent with 1 at 2
   sigma, M2 > M1 over {FLAME, FLAME-spec, ±30%}, and the luminous-light limit excludes a main-sequence companion or an
-  inner pair of mass M2 (T-082).
+  inner pair of mass M2 (T-082). *Done 2026-12-03 (5g): one source passes the rule; calibration in T-083.*
+
+- *2026-12-03 (T-082 referee):* calibrate condition (iii) by injecting giant + main-sequence pair, giant + triple and
+  giant + neutron star + main-sequence photocentre signals into the DR4 covariance of the AstroSpectroSB1 survivors and
+  measuring how often each is called dark-consistent; check the DR4 AstroSpectroSB1 parameterisation and correlation
+  order around K (the anomalous corr(i, K) and corr(parallax, K)); check the DR4 known-issue lists for the survivors
+  (T-083). A high-resolution spectrum of 5296919570584886016 would be decisive but is outside this project.
 
 ## 8. Exploring via chat
 
