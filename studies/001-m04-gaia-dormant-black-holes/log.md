@@ -32,7 +32,6 @@
 - Codex 没有意见。
 - 次要意见已改：lambda 份额写为"一半到八分之五"；补上 common-mode、posterior predictive、binomial band 的括注；DONE 中的读数补全。
 
-
 ### T-082 规则的全样本发光零假设：计划与双闸审查（T-084）
 
 计划写在 README 第 2 节 T-084 小节（中英），写于运行之前。
