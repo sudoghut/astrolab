@@ -905,6 +905,16 @@ earlier label.
 
   Follow-up T-076: power-law known-answer mocks, inflated parallax errors and zero-point shifts.
 
+*R22-FWD and R22-FWD-SC (T-072 and T-090, 2026-12-03; README sections 4.16-4.17, section 5, section 6 referee).*
+Forward-modelled counts of [M/H] < −1.5 stars within R_GC < 4 kpc, each star's posterior distance combining its parallax
+error with a density model fitted to the data as a prior. With the densities fitted at a zero point of 0.02 mas and
+reused at 0 and 0.04 (R22-FWD), the four densities disagree ("undetermined (density)", 18,510-22,138). Refitted at each
+zero point (R22-FWD-SC), only a strongly flattened power law passes the calibration convention (its PIT distance
+0.020-0.026), and every density reaches the ∼18,000 window only at a zero point of 0 (cylindrical) or 0.04 (3D); the
+zp-0 match needs the power law's q ≈ 0.21 (with q ≥ 0.4 the count is about 19,000, referee). So the subset reading of
+R22's "∼18,000" is neither supported nor refuted, and nothing here is evidence against R22; the post-hoc count checks
+stop here.
+
 ### Glossary
 
 | Term | Meaning |
@@ -1461,6 +1471,11 @@ exact ⟨m, c, a, pg⟩
   - 运行记录的计算用时（6.9 h）漏计了部分模拟组；墙钟时间约 12.7 h。
 
   后续 T-076：幂律的已知答案模拟、放大的视差误差与零点平移。
+
+*R22-FWD 与 R22-FWD-SC（T-072 与 T-090，2026-12-03；README 第 4.16–4.17 节，第 5 节，第 6 节审稿）。* 对 R_GC < 4 kpc 内 [M/H] < −1.5 的星做正向建模计数：每颗星的后验距离把其视差误差与用数据拟合的密度模型（作为先验）结合起来。
+密度在零点 0.02 mas 拟合、用于 0 与 0.04（R22-FWD）时，四个密度不一致（"不确定（密度）"，18,510–22,138）。在每个零点重新拟合（R22-FWD-SC）时，只有很扁的幂律通过校准约定（其 PIT 距离 0.020–0.026），
+每个密度都只在零点为 0（柱坐标）或 0.04（三维）时进入"∼18,000"的窗口；零点为 0 时的相符需要幂律的 q ≈ 0.21（q ≥ 0.4 时计数约为 19,000，审稿）。所以 R22"∼18,000"的子集解读既不被支持也不被否定，
+这里没有反对 R22 的证据；事后计数检验到此为止。
 
 ### 术语表
 
