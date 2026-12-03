@@ -120,6 +120,10 @@ PARAMS = {
     "floor2_n_mock_a": 50, "floor2_n_mock_b": 50, "floor2_n_mock_reduced": 30, "floor2_budget_h": 10.0,
     "floor2_floor_wide": 0.3, "floor2_match_max": 10.0, "floor2_seed_tags": [67, 167, 68, 168, 69, 169],
     "floor2_alpha": 0.05, "floor2_max_fail": 5, "floor2_stop_h": 16.0,
+    # R1-FLOOR3 (README 2.12, T-075, post hoc): run alone with "parts": ["floor3"]
+    "floor3_g": [2.0, 2.4], "floor3_n_mock": 50, "floor3_variants": ["S15N", "Full"], "floor3_seed_tag": 75,
+    "floor3_top_frac": 0.05, "floor3_top_share": 0.5, "floor3_pile": [9.85, 9.95], "floor3_pile_range": [9.35, 10.45],
+    "floor3_pile_factor": 2.0, "floor3_frac_min": 0.05,
 }
 
 
@@ -453,7 +457,8 @@ def fit_mixB(C, model, seq=None, th=None, rng=None):
 def main(ctx):
     P = dict(PARAMS)
     parts = list(P["parts"])
-    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2") for x in parts):
+    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3")
+                        for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
                          f"'errmm', 'floor', 'floor2'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
@@ -470,6 +475,8 @@ def main(ctx):
     if "floor" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['floor'] runs alone (it reads r1_selfit.json, r1_err.json, r1_errcal.json "
                          "and r1_errmm.json and keeps its own records)")
+    if "floor3" in parts and len(parts) > 1:
+        raise ValueError('R1-FLOOR3 runs alone: "parts": ["floor3"] (README 2.12)')
     if "floor2" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['floor2'] runs alone (it reads r1_errcal.json and r1_floor.json and keeps "
                          "its own records)")
@@ -491,6 +498,8 @@ def main(ctx):
         out = main_floor(ctx, P)
     if "floor2" in parts:
         out = main_floor2(ctx, P)
+    if "floor3" in parts:
+        out = main_floor3(ctx, P)
     return out
 
 
@@ -3937,3 +3946,186 @@ def main_errmm(ctx, P, store_root=None, recorded=None):
     ctx.save("r1_errmm", out)
     return {"R1-ERRMM": out["label"], "S15N": out["labels"]["S15N"], "Full": out["labels"]["Full"],
             "bootstrap": {v: out["bootstrap"][v]["reading"] for v in selaux.R1_VARIANTS}, "status": out["status"]}
+
+
+# =============================================================================================
+# R1-FLOOR3 (README 2.12, T-075, post hoc)
+
+def floor3_cell_terms(model, p):
+    """Per-cell weighted log-likelihood terms w_i [log num_i - log den_i] as m0.floored_terms (their sum is ll_p)."""
+    p = np.maximum(p, 0.0)
+    num = model.K @ p
+    numc = np.maximum(num, m0.TINY)
+    if model.P is None:
+        return model.w * np.log(numc)
+    den = model.P @ p
+    ok = den > m0.TINY
+    terms = np.where(ok, np.log(numc) - np.log(np.maximum(den, m0.TINY)), np.log(m0.TINY))
+    return model.w * terms
+
+
+def floor3_best_nll(fits_m):
+    """The fit defining a stage's term of T5_old: the smaller NLL of K = 4 and 5."""
+    return (4, fits_m[4][0]) if fits_m[4][1] <= fits_m[5][1] else (5, fits_m[5][0])
+
+
+def floor3_decompose(C, model, fits, P):
+    K2, th2 = floor3_best_nll(fits[2])
+    K3, th3 = floor3_best_nll(fits[3])
+    c = floor3_cell_terms(model, m0.mix_cells(C.grid, th3, K3)) - floor3_cell_terms(model, m0.mix_cells(C.grid, th2, K2))
+    tot = float(c.sum())
+    order = np.argsort(-c)
+    n = len(c)
+    share = {f"top_{q:g}": float(c[order[:max(1, int(np.ceil(q * n)))]].sum() / tot) if tot > 0 else None
+             for q in (0.01, 0.05, 0.10)}
+    A, e, w = model.cells.A, model.cells.e, model.cells.w
+    edges = np.arange(np.floor(A.min() * 2) / 2, np.ceil(A.max() * 2) / 2 + 0.5, 0.5)
+    by_age = {f"{lo:.1f}-{lo + 0.5:.1f}": float(c[(A >= lo) & (A < lo + 0.5)].sum()) for lo in edges[:-1]
+              if np.any((A >= lo) & (A < lo + 0.5))}
+    top = [{"age": float(A[i]), "err": float(e[i]), "weight": float(w[i]), "contribution": float(c[i])}
+           for i in order[:10]]
+    frac = float(P["floor3_top_frac"])
+    label = "a few cells" if (tot > 0 and share[f"top_{frac:g}"] >= float(P["floor3_top_share"])) else \
+        "spread over many cells"
+    return {"sum": tot, "K_stage2": K2, "K_stage3": K3, "share": share, "by_age_0.5": by_age, "top10": top,
+            "n_cells": int(n), "label": label}
+
+
+def floor3_pileup(age, P):
+    """Weighted (star) fraction in the pile-up window against the mean of the neighbouring 0.1 Gyr bins."""
+    a0, a1 = [float(x) for x in P["floor3_pile"]]
+    r0, r1 = [float(x) for x in P["floor3_pile_range"]]
+    n = len(age)
+    edges = np.round(np.arange(r0, r1 + 1e-9, 0.1), 2)
+    counts = np.histogram(age, bins=edges)[0]
+    centre = int(np.sum(((age >= a0) & (age < a1))))
+    nb = [int(c) for lo, c in zip(edges[:-1], counts) if not (abs(lo - a0) < 1e-6)]
+    mean_nb = float(np.mean(nb)) if nb else float("nan")
+    label = ("an age pile-up near 9.9 Gyr" if mean_nb > 0 and centre > float(P["floor3_pile_factor"]) * mean_nb
+             else "no pile-up")
+    return {"n_stars": int(n), "in_window": centre, "neighbour_mean": mean_nb, "neighbours": nb, "label": label}
+
+
+def main_floor3(ctx, P):
+    """R1-FLOOR3 (README 2.12, T-075). Writes r1_floor3.json only."""
+    t_start = time.time()
+    if hasattr(ctx, "record_suffix"):
+        ctx.record_suffix = "_floor3"
+    C = Ctx(P)
+    df = load(ctx, P)
+    Fl = flags(df, P)
+    A_all, E_all = df["age"].to_numpy(), df["eage"].to_numpy()
+    feh = df["feh"].to_numpy()
+    assert len(df) == P["n_rows"], f"row count {len(df)} != {P['n_rows']}"
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel_all = E_all / A_all
+    Fl = dict(Fl, s15=Fl["s15"] & (A_all > 0))
+    R = {n: json.loads((HERE / "results" / f"{n}.json").read_text(encoding="utf-8"))
+         for n in FLOOR2_READ + ("r1_floor2",)}
+    rcal, rfl, rf2 = R["r1_errcal"], R["r1_floor"], R["r1_floor2"]
+    F = float(P["floor2_f"])
+    Fk = selaux.ffmt(F)
+    wide = float(P["floor2_floor_wide"])
+    nstart, seed = int(P["selfit_nstart"]), int(P["seed"])
+    t69, t169 = int(P["floor2_seed_tags"][4]), int(P["floor2_seed_tags"][5])
+    out = {"status": None, "post_hoc": True, "f": F}
+    pools, coefs, models, ostarts, t_v, ages = {}, {}, {}, {}, {}, {}
+    for b in (1, 2):
+        lo, hi = P["r1_bins"][b]
+        mask = Fl["valid"] & (feh >= lo) & (feh < hi)
+        tab = _pass_table(P, A_all[mask], rel_all[mask], None, 1)
+        coefs[b] = m0.pass_coefs(tab)
+        pools[b] = _pools(tab, rel_all[mask])
+    for v in selaux.R1_VARIANTS:
+        for b in (1, 2):
+            i = rcal["bins"].index(b)
+            lo, hi = P["r1_bins"][b]
+            m = (Fl["s15"] if v != "Full" else Fl["valid"]) & (feh >= lo) & (feh < hi)
+            ages[(v, b)] = A_all[m]
+            models[(v, b)] = onedim(C, A_all[m], E_all[m], v != "Full", f=F, sel=R1_SEL_MODE[v],
+                                    ptab=coefs[b] if v == "S15E" else None)
+            xc = rcal["data_fits"][Fk][v][i]
+            row3 = rfl["variants"][v]["per_floor"][selaux.ffmt(wide)]["bins"][i]
+            th_w = floor2_theta_from_components(row3["components"])
+            t_v[(v, b)] = float(xc["valley_t"])
+            k5w = row3.get("k5_fit")
+            rc = {int(K): np.asarray(t, float) for K, t in xc["fits"].items()}
+            rec_st = {1: {**{K: rc[K] for K in (1, 2, 3)}, 4: th_w, 5: k5w},
+                      2: {**{K: rc[K] for K in (1, 2, 3)}, 4: th_w, 5: k5w},
+                      3: {**rc, 5: xc.get("k5")}}
+            ostarts[(v, b)] = {mm: {K: (np.asarray(t, float) if t is not None else None) for K, t in d_.items()}
+                               for mm, d_ in rec_st.items()}
+    # ---- data stages (the check) and the K = 4 cost
+    data, fits_d, bad = {}, {}, []
+    for v in selaux.R1_VARIANTS:
+        for b in (1, 2):
+            model = models[(v, b)]
+            rngs = {mm: (np.random.default_rng([seed, t69, b, selaux.R1_CODES[v], mm]),
+                         np.random.default_rng([seed, t169, b, selaux.R1_CODES[v], mm])) for mm in (1, 2, 3)}
+            fits = floor2_stages(C, model, ostarts[(v, b)], t_v[(v, b)], rngs, nstart, wide)
+            st = floor2_stats(fits)
+            rec = rf2["data_b"][f"{v}_{b}"]
+            for x in ("T5_old", "T5_all", "T4_all"):
+                if abs(st[x] - float(rec[x])) > 1e-6:
+                    bad.append(f"{v}_{b}.{x}: {st[x]} vs {rec[x]}")
+            fits_d[(v, b)] = fits
+            data[f"{v}_{b}"] = {**st, "T4_old": float(fits[2][4][1] - fits[3][4][1])}
+    out["checks"] = {"data_stage_mismatches": bad}
+    if bad:
+        out.update({"status": "not evaluable (reproduction)", "runtime_h": (time.time() - t_start) / 3600, "params": P})
+        ctx.save("r1_floor3", out)
+        return {"R1-FLOOR3": out["status"], "status": out["status"]}
+    out["data"] = data
+    out["T4_old_deciding_bin"] = {v: data[f"{v}_1"]["T4_old"] for v in selaux.R1_VARIANTS}
+    # ---- (1) decomposition and pile-up, bin [-0.3, -0.1)
+    out["decomposition"] = {v: floor3_decompose(C, models[(v, 2)], fits_d[(v, 2)], P) for v in selaux.R1_VARIANTS}
+    out["pileup"] = {v: floor3_pileup(ages[(v, 2)], P) for v in selaux.R1_VARIANTS}
+    ctx.log(f"R1-FLOOR3 decomposition S15N: {out['decomposition']['S15N']['label']}; "
+            f"pile-up: {out['pileup']['S15N']['label']}")
+    # ---- (2) over-deconvolution mocks
+    od = {}
+    n_mock = int(P["floor3_n_mock"])
+    for v in P["floor3_variants"]:
+        b = 2
+        K, th = floor2_best45(fits_d[(v, b)][2], models[(v, b)].cells.nstar)
+        n_sel = int(models[(v, b)].cells.nstar)
+        tdata = float(data[f"{v}_{b}"]["T5_old"])
+        for gi, g in enumerate(P["floor3_g"]):
+            vals, fails, t0 = [], 0, time.time()
+            for j in range(n_mock):
+                ss = [seed, int(P["floor3_seed_tag"]), selaux.R1_CODES[v], gi, j]
+                rng_c = np.random.default_rng(ss)
+                rngs = {mm: (np.random.default_rng(ss + [mm]), np.random.default_rng(ss + [100 + mm])) for mm in (1, 2, 3)}
+                try:
+                    cat, par = floor2_catalogue(C, n_sel, v, floor2_mixture_sampler(th, K, rng_c, P["tmax"]), "rtau",
+                                                rng_c, pools[b], float(g))
+                    model = floor2_model(C, cat, par, v, F)
+                    fits = floor2_stages(C, model, ostarts[(v, b)], t_v[(v, b)], rngs, nstart, wide)
+                    t5 = float(floor2_stats(fits)["T5_old"])
+                    if not np.isfinite(t5):
+                        raise RuntimeError("non-finite")
+                    vals.append(t5)
+                except RuntimeError:
+                    fails += 1
+            arr = np.array(vals)
+            frac = float(np.mean(arr >= tdata)) if len(arr) else float("nan")
+            od[f"{v}_g{g:g}"] = {"n": len(arr), "fails": fails, "data_T5_old": tdata, "frac_ge_data": frac,
+                                "q05_50_95": [float(x) for x in np.percentile(arr, [5, 50, 95])] if len(arr) else None,
+                                "max": float(arr.max()) if len(arr) else None, "seconds": round(time.time() - t0, 1)}
+            ctx.log(f"R1-FLOOR3 over-deconvolution {v} g={g:g}: frac >= data {frac:.3f} (n {len(arr)}, fails {fails})")
+    out["over_deconvolution"] = od
+    fmin = float(P["floor3_frac_min"])
+    per_v = {}
+    for v in P["floor3_variants"]:
+        fr = [od[f"{v}_g{g:g}"]["frac_ge_data"] for g in P["floor3_g"]]
+        per_v[v] = ("over-deconvolution can produce the data's preference" if any(np.isfinite(x) and x >= fmin for x in fr)
+                    else "over-deconvolution at g = 2.0-2.4 does not produce it")
+    vals = list(per_v.values())
+    out["readings"] = {"decomposition_S15N": out["decomposition"]["S15N"]["label"],
+                       "pileup_S15N": out["pileup"]["S15N"]["label"],
+                       "over_deconvolution": vals[0] if all(x == vals[0] for x in vals) else "mixed",
+                       "over_deconvolution_by_variant": per_v}
+    out.update({"status": "evaluated", "runtime_h": (time.time() - t_start) / 3600, "params": P})
+    ctx.save("r1_floor3", out)
+    return {"R1-FLOOR3": out["readings"], "status": "evaluated"}
+

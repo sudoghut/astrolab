@@ -298,6 +298,16 @@ class MockStore:
             self.resumed = True
         self.sessions = self.dir / "sessions"
         self.sessions.mkdir(exist_ok=True)
+        # T-075 (README 2.12): a session that finds earlier sessions and finished mocks without a stop file is a manual
+        # pause and resume (or a crash): record it in resumes.json as "continued"
+        prior = list(self.sessions.glob("*.json"))
+        done = list(self.dir.glob("k*_j*.json"))
+        self.continued = bool(prior and done and not self.resumed)
+        if self.continued:
+            hist = self.dir / "resumes.json"
+            prev = json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else []
+            self._write(hist, prev + [{"kind": "continued", "resumed_at": time.time(), "prior_sessions": len(prior),
+                                       "mocks_done": len(done)}])
         self.session = self.sessions / f"{time.time_ns()}_{os.getpid()}.json"
         self.t0 = time.time()
         self.tick()

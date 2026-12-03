@@ -1579,6 +1579,46 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   68 stream (`default_rng([seed, 67])`, `default_rng([seed, 68])`); the uses are unrelated, so the coincidence
   does not matter.
 
+### 2.12 R1-FLOOR3 (addendum 2026-12-03, T-075), pre-registered before any of these fits or mocks
+
+Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 1, 2, 4, 9). Cache only. Run alone with
+`"parts": ["floor3"]`; it writes `r1_floor3.json` only.
+
+- *Data stages (check).* R1-FLOOR2's three nested stages are refitted on the data for bins [−0.5, −0.3) and [−0.3, −0.1)
+  and every variant with R1-FLOOR2's streams; the run stops ("not evaluable (reproduction)") unless T5_old, T5_all and
+  T4_all equal `r1_floor2.json`'s `data_b` within 1e-6.
+- *(1) Where T5_old comes from (bin [−0.3, −0.1), every variant).* Per cell, the difference of the weighted
+  log-likelihood terms between the stage-3 and the stage-2 fits that define T5_old (the better of K = 4 and 5 by NLL in
+  each stage); the contributions sum to T5_old. Reported: the share of T5_old carried by the 1%, 5% and 10% of cells with
+  the largest contribution, the contributions by 0.5 Gyr of observed age, and the ten largest cells (age, error, star
+  weight). Age pile-up check: the weighted fraction of the bin's stars with catalogue ages in [9.85, 9.95) Gyr against
+  the mean of the ten neighbouring 0.1 Gyr bins in [9.35, 10.45).
+- *(2) Over-deconvolution (bin [−0.3, −0.1), S15N and Full, the registered reading's variants).* Mocks from the wide
+  truth (R1-FLOOR2's stage-2 best fit, σ_old at the 0.3 Gyr floor) with true errors g × e for g = 2.0 and 2.4 (smaller
+  than the fit's F = 2.81), R1-FLOOR2's generator and stages fitted at F = 2.81; 50 mocks per (variant, g), seeds
+  `[seed, 75, variant, g index, j]`.
+- *(3) The K = 4 cost in the deciding bin [−0.5, −0.3).* T4_old = NLL(stage 2, K = 4) − NLL(stage 3, K = 4) for the data,
+  every variant (the 2.1 verdict uses K <= 4).
+- *(4) Records.* `MockStore` records a manual pause and resume: a session that finds earlier sessions and finished mocks
+  without a stop file appends a "continued" entry to `resumes.json`. R1-FLOOR2's part-A per-mock fields are not
+  re-recorded (R1-FLOOR2 is not rerun).
+- *Readings fixed now.*
+  1. Decomposition (S15N, the registered reading's variant): "a few cells" if the top 5% of cells carry at least 50% of
+     T5_old, otherwise "spread over many cells"; pile-up: "an age pile-up near 9.9 Gyr" if the fraction in [9.85, 9.95)
+     exceeds twice the neighbours' mean, otherwise "no pile-up".
+  2. Over-deconvolution (S15N and Full): if at g = 2.0 or 2.4 at least 5% of the mocks have T5_old >= the data's,
+     "over-deconvolution can produce the data's preference"; otherwise "over-deconvolution at g = 2.0-2.4 does not
+     produce it". "Mixed" if S15N and Full differ.
+  3. T4_old is reported without a threshold.
+- *Seen before writing this.* R1-FLOOR2 and its referee (data T5_old 7.52 / 10.50 / 10.62 in bin [−0.3, −0.1); wide-truth
+  95th percentiles 0.72 / 0.67 / 0.49; the truths on the 0.3 and 0.1 Gyr bounds).
+- *Expected (stated now).* T5_old spread over many cells near 9.9 Gyr, no strong pile-up; at g = 2.0 over-deconvolution
+  produces T5_old of a few in some mocks but rarely as large as 10, so "does not produce it" is more likely; T4_old in
+  the deciding bin of order 1-10.
+- *Sizes.* No new data; 2 x 2 x 50 = 200 part-B mocks (R1-FLOOR2 measured 3.4-7.0 s per control mock, part-B times not
+  recorded; budget about 2 h); data stages for 6 cells.
+- *Not modelled.* Error scales other than 2.0 and 2.4; the pile-up check uses the observed (error-convolved) ages.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
