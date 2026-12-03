@@ -935,7 +935,7 @@ common-mode and independent, and paired models (T-085).
 The plan of section 2 (T-085); `summary.json` `post_hoc_dr4.t085`. The pre-registered DR4 verdicts and the other
 post-hoc readouts are unchanged (checked: the summary is identical apart from `t085` and its parameters).
 
-*Error model* (2,738 reference rows, all evaluated, 0.07% clipped): median rho − 1 = +0.017; s = −0.0066 (95%
+*Error model* (2,738 reference rows, all evaluated; 0.07% clipped from the fit): median rho − 1 = +0.017; s = −0.0066 (95%
 −0.0107 to −0.0024); delta = +0.0078 mas (0.0049 to 0.0108); s_z = 0.78 (0.74 to 0.81). Median rho − 1 by a0 S/N
 tertile: +0.036, +0.018, +0.009. Reading 1: **"the rule's error model is not adequate (common parallax error
 delta)"** (delta above the 0.005 mas tolerance; s passes only by the tolerance on its point value; s_z passes).
@@ -951,19 +951,21 @@ survivors"**. Reported without a threshold: luminous_max 0.09 (rescaled luminosi
 (dark).
 
 *Against the expectations stated before the run:* the source staying dark-consistent and the survey reading held; the
-rest failed: s is −0.7%, not a few percent; the model fails on delta, not on s; the correction does not raise the
-data's rho (at 1 mas delta lowers it by about 0.8% against s's +0.7%); and the reference sample's rho is above 1, the
+rest failed: s is −0.7%, not a few percent; the model fails on delta, not on s; the combined correction does not
+raise the data's rho at about 1 mas (s raises it by about 0.7%, delta lowers it by about 0.8%; arithmetic, not stored); and the reference sample's rho is above 1, the
 opposite of the survivors' median 0.946.
 
 *Reading (with the referee, 6l; post hoc).* The reference sample does not reproduce the survivors' low rho, so that
 offset is not a calibration error of the rule: it points to companion light or to effects specific to the survivors.
-The measured delta is most likely a selection effect of the reference sample, not a parallax error: rho − 1 falls with
-the K signal-to-noise ratio (+0.075, +0.046, +0.006 below 8, 8-15, above 15) and with the distance from the f cut, and
-on the 1,186 rows with K S/N > 15 (the survivors' regime) the fit gives s = −0.0027, delta = +0.0022 mas, s_z = 0.82,
-which would read "adequate" (referee). s_z < 1 depends on DR4's catalogue correlations (0.95 with them set to zero,
+The referee suggests the measured delta is a selection effect of the reference sample, not a parallax error (to be
+tested in T-086): rho − 1 falls with the K signal-to-noise ratio (+0.075, +0.046, +0.006 below 8, 8-15, above 15,
+referee) and falls towards the f cut (the proposed mechanism is not confirmed), and on the 1,186 rows with K S/N > 15
+(the survivors' regime) the fit gives s = −0.0027, delta = +0.0022 mas, s_z = 0.82, which would read "adequate"
+(referee). s_z < 1 depends on DR4's catalogue correlations (0.95 with them set to zero,
 referee), whose order T-083 checked against the data model but whose positive parallax-K correlation is unexplained; an
-s_z below 1 shrinks the survivors' errors and makes the rule more decisive (dark mean count 3.5-4.5 against 2.7-2.8 in
-T-084), so the survey numbers here are optimistic. 5296919570584886016's status does not hinge on s_z (its inner pair
+s_z below 1 shrinks the survivors' errors and likely makes the rule more decisive (dark mean count 3.5-4.5 against
+2.7-2.8 in T-084, which also used an independent 0.02 mas parallax error), so the survey numbers here are likely
+optimistic. 5296919570584886016's status does not hinge on s_z (its inner pair
 is excluded in 99.8-100% of the T-082 draws). The common-mode term used only the bootstrap error of delta (0.0016
 mas), not a position-dependent zero-point scatter, so the clustering concern of 6k item 2 is still untested. No
 black-hole or discovery claim. Follow-up: the error model in the survivors' regime, with and without the
@@ -1273,7 +1275,7 @@ sample (T-079).
 11. *Expectations*: the source and the survey reading held; s's size, the failing part, the direction of the correction
     and the sign of the reference rho failed. **Accepted** (5j).
 12. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742 and 2012.03380; Zinn 2101.07252; Riess et
-    al. 2012.08534; Huang et al. 2101.09691; Maiz Apellaniz 2110.01475 (parallax errors underestimated, k about 1.1-1.4,
+    al. 2012.08534; Huang et al. 2101.09691; Maíz Apellániz 2110.01475 (parallax errors underestimated, k about 1.1-1.4,
     spatial floor about 10 µas); Arenou et al. 2206.05595, Babusiaux et al. 2206.05989, Holl et al. 2206.05439,
     Halbwachs et al. 2206.05726 (NSS validation: uncertainties underestimated); Shahaf et al. 2209.00828; Lucy &
     Sweeney 1971, AJ 76, 544. **Noted** (to verify before citing).
