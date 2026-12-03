@@ -412,8 +412,9 @@ quantities with their uncertainties. For every AstroSpectroSB1 survivor with a b
 Not a criterion; nothing pre-registered changes.
 
 - *(A) K in DR4's AstroSpectroSB1 model (documentation, read 2026-12-03).* DR4 documentation 11.8.3 builds the
-  combined solution on the astrometric model and writes K1 = kappa P a1 sin i / sqrt(1 − e²) with a1 = (angular a1) /
-  parallax (eq. 11.110); the data model's `bit_index` table lists the AstroSpectroSB1 columns ra, dec, parallax, pmra,
+  combined solution on the astrometric model and writes K1 = kappa a1 sin i / (P sqrt(1 − e²)) with a1 = (angular a1) /
+  parallax (eq. 11.110; kappa = 2 pi au/day, about 10879 km/s, so P divides; corrected 2026-12-03 after the
+  referee: the first transcription, from extracted text that lost the fraction bar, put P in the numerator); the data model's `bit_index` table lists the AstroSpectroSB1 columns ra, dec, parallax, pmra,
   pmdec, semi_major_axis, arg_periastron, pos_ascending_node, inclination, semi_amplitude_primary,
   center_of_mass_velocity, eccentricity, period, t_periastron, all fitted for 32767 (verbatim), the order we use. The order is
   therefore not wrong (the firm part). The correlations of K with the inclination and the parallax are consistent with
@@ -732,6 +733,47 @@ model or the assumed order around K is wrong; to be checked (T-083) before any r
 calibrated. A calibration of (iii) by injection and that check are registered as T-083; a high-resolution spectrum
 (a second set of lines) would be decisive but is outside this project.
 
+### 5h. Post-hoc injection calibration of the T-082 rule (2026-12-03, T-083)
+
+The plan of section 2 (T-083); `summary.json` `post_hoc_dr4.t083`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged.
+
+*(A), (C).* In DR4's AstroSpectroSB1 model K is tied to the astrometry (eq. 11.110) and the column order is the one we
+use, so the K correlations of 6i are the parameterisation, not an order error; the DR4 known-issue lists do not apply.
+
+*(B) 5296919570584886016* (the only source the rule passes; M1 1.54 Msun FLAME, M2 3.34 Msun, lum_flame 126 Lsun),
+200 mocks per configuration, fractions of mocks:
+
+| Configuration | true beta | dark-consistent | rho consistent with 1 | excludes inner pair |
+|---|---|---|---|---|
+| dark | 0 | 0.94 | 0.94 | 0.995 |
+| equal pair (2 x 1.67 Msun) | 0.110 | 0.005 | 0.655 | 0.005 |
+| pair light x0.5 | 0.058 | 0.11 | 0.885 | 0.12 |
+| pair light x1.5 | 0.156 | 0 | 0.385 | 0 |
+| pair light x2 | 0.197 | 0 | 0.11 | 0 |
+| triple (3 x 1.11 Msun) | 0.035 | 0.49 | 0.91 | 0.555 |
+| neutron star + 1.94 Msun star | 0.101 | 0 | 0.685 | 0 |
+
+M2 > M1 holds in all mocks of every configuration; none is not evaluable. Readings fixed before the run: power "the
+rule has power for a dark companion on this source" (0.94); light-model sensitivity "a pair half as bright as L = M^4
+would mostly not be called dark-consistent" (0.11). The pairs at and above the boundary pass at 0.005, 0 and 0, within
+the nominal 2.3% (implementation check). Against the expectations stated before the run: dark high, equal pair about
+0.02 (0.005), x1.5 and x2 low, triple substantial (0.49), neutron star plus main-sequence star low (0), as expected;
+"x0.5 high" was wrong (0.11): the rule passes a companion only if its light lies well below the boundary, resolving
+beta to about 0.04-0.05 (referee).
+
+*Reading (with the referee, 6j; post hoc).* The rule separates a dark companion from the equal pair it was built
+against, but that pair (two 1.67 Msun stars, heavier than the 1.54 Msun giant) and the neutron-star case (a 1.94 Msun
+star) are implausible for main-sequence companions coeval with a giant anyway. The plausible luminous alternative with
+every member below M1, a triple of 1.11 Msun stars, is called dark-consistent in 49% of its mocks: the rule does not
+separate a dark companion from it. The mocks are centred on the observed values of a source selected as 1 of 33
+(winner's curse: the power and the low rates are optimistic; at the nominal 2.3% per source the chance that at least
+one of 33 boundary pairs passes is about one half, referee), and the systematics (a rho offset, a bias-correction error
+beyond the 0.007 mas floor, lum_flame) are not injected. So 5296919570584886016 stays "dark-consistent by the rule" in
+the narrow sense of 5g, the rule is no discriminator against an inner triple, and no black-hole or discovery claim is
+made. Follow-up: a luminous null limited by stellar evolution, with truths drawn from the posteriors, over all 33
+AstroSpectroSB1 survivors (T-084).
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -937,6 +979,40 @@ sample (T-079).
    arXiv:2612.04279 ([V], absence). SIMBAD could not be queried; Shahaf et al. (2209.00828, 2309.15143), El-Badry et
    al. (2402.06722), Arenou et al. (2206.05595) unverified. **Accepted** (5g).
 
+### 6j. Referee of the injection calibration (independent subagent, 2026-12-03, T-083)
+
+1. *The configuration the rule excludes is the implausible one*: the equal pair's members (1.67 Msun) and the
+   neutron-star case's star (1.94 Msun) are heavier than the 1.54 Msun giant, so coeval main-sequence stars would have
+   evolved; the plausible triple (3 x 1.11 Msun) is called dark-consistent in 49% of mocks. **Accepted** (5h leads with
+   this, not with the power).
+2. *Selection and look-elsewhere*: 1 of 33 sources, mocks centred on its observed (selected) K and M2; corr(rho, M2) =
+   −0.95 makes an upward K fluctuation likely (winner's curse); at the nominal 2.3% per source, P(at least one of 33
+   passes) is about 0.5 for boundary pairs. **Accepted as a limitation**; a survey-wide null is registered (T-084).
+3. *Coarse resolution in beta*: x0.5 passes only 11%, so beta is resolved to about 0.04-0.05. **Noted** (5h; the x0.5
+   expectation was wrong).
+4. *Systematics not injected*: the population rho offset (most survivors below 1) and a bias-correction error well above
+   0.007 mas (bias −0.061 mas; rho 1.13 raw) would move the power and the rates. **Accepted as a limitation** (T-084).
+5. *lum_flame fixed in truth and analysis*: an L from the uncorrected parallax is high by about 1.37 (conservative); a
+   single-star parallax could be off either way (fraction 0.69 at 3 L, 6i); FLAME flags 1010 and a narrow FLAME mass
+   interval (1.46-1.59). **Accepted as a limitation.**
+6. *Light model*: coeval companions near the terminal-age main sequence are about twice as bright as L = M^4
+   (conservative for pairs); bolometric rather than G-band light is conservative for a cool giant; line blending not
+   modelled. **Noted** (stated in section 2).
+7. *200 mocks*: binomial sigma about 0.017 at 0.94 and 0.035 at 0.49; the equal pair's 1/200 against about 4.6
+   expected (Poisson P(<= 1) about 0.06) hints that the rule is conservative but does not measure the rate. **Noted.**
+8. *Code*: the Kepler, photocentre and K formulas are correct; the floor enters the mock noise once and the analysis
+   once, as for the data; the configurations use independent noise (no common random numbers, so the light scan can be
+   non-monotone through noise); the boundary-pair test bound (0.15) is loose. **Noted** (not changed).
+9. *Documentation*: README (A), the plan and the log wrote eq. 11.110 with P in the numerator; K scales with a1/P.
+   **Fixed** (section 2 and the log; the code was right).
+10. *Literature* (from memory, unverified): Shahaf et al. arXiv:2209.00828 and 2309.15143 (triage with the equal inner
+    pair as the luminous limit, triples discussed); El-Badry et al. 2209.06833, 2302.07880, 2402.06722; Halbwachs et
+    al. 2206.05726; Panuzzo et al. 2404.10486; El-Badry 2403.12146. **Noted** (to verify before citing).
+11. *Most important additional test*: an evolution-limited luminous null (every main-sequence member at or below M1,
+    isochrone G-band light, triples and white-dwarf inner systems), truths drawn from the posteriors of M2 and the
+    giant's luminosity, the continuous statistic compared with the observed one, repeated over all 33 survivors to get
+    the expected number of false "dark-consistent" sources against the 1 observed. **Accepted**: T-084.
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -970,7 +1046,14 @@ sample (T-079).
   giant + neutron star + main-sequence photocentre signals into the DR4 covariance of the AstroSpectroSB1 survivors and
   measuring how often each is called dark-consistent; check the DR4 AstroSpectroSB1 parameterisation and correlation
   order around K (the anomalous corr(i, K) and corr(parallax, K)); check the DR4 known-issue lists for the survivors
-  (T-083). A high-resolution spectrum of 5296919570584886016 would be decisive but is outside this project.
+  (T-083). A high-resolution spectrum of 5296919570584886016 would be decisive but is outside this project. *Done
+  2026-12-03 (5h): the rule has power for a dark companion but does not separate it from an inner triple; K is tied to
+  the astrometry in DR4's model; the known-issue lists do not apply.*
+
+- *2026-12-03 (T-083 referee):* an evolution-limited luminous null (main-sequence members at or below M1, isochrone
+  G-band light, triples and white-dwarf inner systems), truths from the posteriors, systematics (rho offset,
+  bias-correction error) injected, over all 33 AstroSpectroSB1 survivors: the expected number of false
+  "dark-consistent" sources against the 1 observed (T-084).
 
 ## 8. Exploring via chat
 
