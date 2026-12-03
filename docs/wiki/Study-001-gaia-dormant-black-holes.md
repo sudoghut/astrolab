@@ -444,6 +444,12 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
+- 2026-12-03: post hoc (T-083), a calibration of that rule by simulated systems: it recognises a dark companion
+  (94% of simulations) and rejects an equal pair of main-sequence stars, but a pair that heavy (each star heavier than
+  the giant) is unlikely anyway, and a more plausible inner triple of 1.1 Msun stars passes in about half of the
+  simulations; the rule therefore cannot rule out a luminous triple for 5296919570584886016, which stays "consistent
+  with a dark companion" only in that narrow sense (no black-hole claim; a survey-wide test is T-084). DR4's documentation
+  shows that K is tied to the astrometry in its combined model, which explains the K correlations.
 - 2026-12-03: post hoc (T-082), with the orbit's covariance propagated and BH3 as a check that passes, one source
   (5296919570584886016) is dark-consistent by the pre-set rule: under stated assumptions, an unseen companion of about
   3 Msun whose light is below that of one equal-mass pair of main-sequence stars (the giant's luminosity is not
@@ -759,6 +765,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-03：事后（T-083），用模拟系统校准这条规则：它能认出暗伴星（94% 的模拟），并能拒绝一对等质量主序星；但这样重的一对（每颗都比巨星重）本来就不太可能，而更合理的 1.1 M☉ 内层三星约有一半的模拟能通过；所以对 5296919570584886016，规则不能排除发光的三星，它只在这个狭义上"与暗伴星相容"（不作黑洞声明；全样本检验见 T-084）。DR4 文档表明在其联合模型中 K 与天体测量绑定，这解释了 K 的相关。
 - 2026-12-03：事后（T-082），在传播轨道协方差、并以 BH3 检验通过的前提下，有一个源（5296919570584886016）按预设规则与暗伴星相容：在所述假设下，有一个约 3 M☉ 的看不见的伴星，其光度低于一对等质量主序星（巨星光度未传播不确定度，DR4 中 K 附近的相关仍待核实，T-083）；这不能排除其他发光组合，伴星在质量间隙、低于 DR4 论文 5 M☉ 的门槛，不作黑洞声明（校准见 T-083）。
 - 2026-12-03：事后（T-079），在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认：它们的质量依赖不确定的主星质量（两种 Gaia 质量估计相差可达 40%），9 个中 6 个的伴星比主星轻，视向速度与天体测量的轨道尺度比较显示其中几个有发光成分；有 1 个（5296919570584886016）仍与约 3.1-3.4 M☉ 的暗伴星相容，但不能排除内层双星（T-082）。这一比较也支持视差偏差改正。
 - 2026-12-03：事后，用 DR4 视差偏差改正后（T-081），三个黑洞都与原论文在 2 sigma 内相符（BH1 9.70、BH2 8.55、BH3 31.88 M☉；我们的改正后视差与 DR4 休眠黑洞论文相符）；9 个剩余的 DR3 候选中 4 个仍刚好高于 3 M☉，由 DR4 的主星质量决定（其中 3 个主星质量很大）。
