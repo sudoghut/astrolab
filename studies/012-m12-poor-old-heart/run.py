@@ -155,7 +155,7 @@ PARAMS = {
     "fwdsc_n_random_starts": 4,
     "fwdsc_pit_dmax": 0.05,
     # running
-    "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
+    "parts": ["fwdsc"],
     "timing_evals": 5,
     "stop_after_hours": 10.0,          # pause (checkpointed) after this long; 0 = no limit
     "checkpoint_subdir": "s012_checkpoints",
@@ -1079,9 +1079,8 @@ def run_fwdsc(P, mh):
                for n in names}
         by_zp = {z: [tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] for n in names] for z in zs}
         label = FW.density_gate(per, by_zp, lo_w, hi_w)
-        inside_flagged = any(lo_w <= tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] <= hi_w and flagged(n, z)
-                             for n in names for z in zs)
-        if inside_flagged and not label.startswith("undetermined"):
+        any_flagged = any(flagged(n, z) for n in names for z in zs)     # conservative (README 4.17)
+        if any_flagged and not label.startswith("undetermined"):
             label += " (rests on an at-bound or unconverged fit)"
         return label, per
 
