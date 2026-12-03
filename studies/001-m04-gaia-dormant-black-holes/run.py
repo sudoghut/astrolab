@@ -38,7 +38,7 @@ PARAMS = {
                  "t083_n_mocks": 200,
                  # T-084 (2026-12-03): survey-wide luminous null (mocks per survivor, model and sigma_sys)
                  # T-085 (2026-12-03): measured error model (reference sample) and survey rerun
-                 "t085_mod": 23, "t085_f_max": 0.02, "t085_n_mocks": 200,
+                 "t085_mod": 11, "t085_f_max": 0.02, "t085_n_mocks": 200,
                  "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                  # light factor c at the zero-age and terminal-age main sequence; c = lo + (hi - lo) (m/M1)^exponent
                  "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
@@ -514,7 +514,7 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
 
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
                      "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200,
-                     "t085_mod": 23, "t085_f_max": 0.02, "t085_n_mocks": 200,
+                     "t085_mod": 11, "t085_f_max": 0.02, "t085_n_mocks": 200,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                      "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5}
 
@@ -560,8 +560,8 @@ T085_SID = 5296919570584886016
 def t085_sample_adql(schema, mod, f_max):
     """T-085 reference sample (README section 2): AstroSpectroSB1 giants with a small spectroscopic mass function."""
     cols = ", ".join(f"o.{p}, o.{p}_error" for p in T085_PARAMS)
-    f = ("1.0361e-7 * POWER(1 - o.eccentricity * o.eccentricity, 1.5) * POWER(o.semi_amplitude_primary, 3) "
-         "* o.period")
+    f = ("1.0361e-7 * POWER(1 - o.eccentricity * o.eccentricity, 1.5) * POWER(ABS(o.semi_amplitude_primary), 3) "
+         "* o.period / POWER(ABS(SIN(RADIANS(o.inclination))), 3)")
     return (f"SELECT o.source_id, o.solution_type AS nss_solution_type, {cols}, o.bit_index, "
             f"o.correlations AS corr_vec, g.tentative_parallax_bias, g.phot_g_mean_mag, g.bp_rp "
             f"FROM {schema}.nss_two_body_orbit AS o JOIN {schema}.gaia_source AS g ON g.source_id = o.source_id "
@@ -588,7 +588,7 @@ def t085(f_rows, sample, params, ok_rows):
     errs = (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError)
     data = {}
     for v in ("cat", "corr"):
-        ids, n_ev = [], 0
+        ids, n_ev, failed = [], 0, []
         for r in cand:
             p, bias, m1, lum, m1s = r["_t085_args"]
             try:
@@ -597,12 +597,14 @@ def t085(f_rows, sample, params, ok_rows):
                 if sel.dark_consistency(mc, m1s)["dark_consistent"]:
                     ids.append(int(r["source_id"]))
             except errs:
-                pass
-        data[v] = {"n_evaluated": n_ev, "n_dark_consistent": len(ids), "dark_consistent": ids}
+                failed.append(int(r["source_id"]))
+        data[v] = {"n_evaluated": n_ev, "n_dark_consistent": len(ids), "dark_consistent": ids, "failed": failed}
     res85["data"] = data
-    res85["data_reading"] = (f"{T085_SID} stays dark-consistent under the measured error model"
-                           if T085_SID in data["cat"]["dark_consistent"]
-                           else f"{T085_SID} does not stay dark-consistent under the measured error model")
+    evaluated = [int(r["source_id"]) for r in cand]
+    res85["data_reading"] = ("not evaluable" if T085_SID not in evaluated or not data["cat"]["n_evaluated"]
+                             else f"{T085_SID} stays dark-consistent under the measured error model"
+                             if T085_SID in data["cat"]["dark_consistent"]
+                             else f"{T085_SID} does not stay dark-consistent under the measured error model")
     n = ph["t085_n_mocks"]
     common = np.random.default_rng(85085).normal(em["delta_mas"], em["delta_sd_boot"], n)
     n_obs = sum(r["t082"]["dark_consistent"] for r in ok_rows)
@@ -616,12 +618,13 @@ def t085(f_rows, sample, params, ok_rows):
                     per[r["source_id"]] = sel.null_mocks(
                         p, bias, ph["plx_floor_mas"], m1s, m1, lum, model, n_mocks=n, lum_dex=ph["t084_lum_dex"],
                         tams_factor=tuple(ph["t084_tams_factor"]), age_exponent=ph["t084_age_exponent"],
-                        err={"noise_scale": em["s_z"], "rho_scale": em["s"]}, common_delta=common,
+                        err=errm, common_delta=common,
                         lum_factor=fac(p, bias, v), seed=85000 + 1000 * (int(p["source_id"]) % 100003))
                 except errs as e:
                     per[r["source_id"]] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
             outs = {k: x.pop("_outcomes") for k, x in per.items() if "_outcomes" in x}
             summ = sel.t084_summary(per, n_obs)
+            summ["n_observed_t085_data"] = data[v]["n_dark_consistent"]
             summ.update(sel.survey_common(outs))
             summ["p_at_least_one_zero_upper"] = sel.p_zero_upper(per)
             survey[f"{model}_{v}"] = summ

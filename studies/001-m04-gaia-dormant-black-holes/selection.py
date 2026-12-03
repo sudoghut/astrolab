@@ -511,10 +511,12 @@ def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_gia
     mean = np.array([float(row[p]) for p in need])
     if not np.all(np.isfinite(mean)):
         raise ValueError("a parameter needed for rho has no finite value")
-    block = cov[np.ix_(idx, idx)].copy() * float(noise_scale) ** 2
+    block = cov[np.ix_(idx, idx)].copy()
     j = need.index("parallax")
     mean[j] += -float(parallax_bias) + float(delta_mean)
-    block[j, j] += float(parallax_floor) ** 2 + float(delta_sd) ** 2
+    block[j, j] += float(parallax_floor) ** 2
+    block *= float(noise_scale) ** 2                    # the floor is part of the measured scatter (T-085)
+    block[j, j] += float(delta_sd) ** 2
     np.linalg.cholesky(block)
     d = dict(zip(need, np.random.default_rng(seed).multivariate_normal(mean, block, size=n).T))
     e = np.clip(d["eccentricity"], 0.0, 0.999) if "eccentricity" in d else np.zeros(n)
@@ -648,7 +650,8 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     "luminous_equal"), or floor(M2 / m1_true) stars of m1_true plus the remainder (model "luminous_max", the brightest
     split allowed). Observed = truth + one noise draw (block with floor) + a parallax systematic N(0, sigma_sys); each
     mock goes through rho_mc (catalogue lum_giant) and dark_consistency. Returns the fractions.
-    T-085: err = {"noise_scale", "rho_scale"} scales the mock noise and the observed a0 (x (1 + rho_scale));
+    T-085: err = {"noise_scale", "rho_scale", "delta_mean", "delta_sd"} scales the mock noise (with the floor) and
+    the observed a0 (x (1 + rho_scale)), and the same error model is passed to rho_mc for the analysis of each mock;
     common_delta[k] (mas, parallax_true - parallax_c, shared by all sources in mock k) replaces sigma_sys;
     lum_factor rescales the giant luminosity in both the truth and the rule; the per-mock outcomes are returned."""
     if model not in ("dark", "luminous_equal", "luminous_max"):
@@ -663,6 +666,8 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
     block[j, j] += float(parallax_floor) ** 2
     err = err or {}
     noise_scale, rho_scale = float(err.get("noise_scale", 1.0)), float(err.get("rho_scale", 0.0))
+    analysis = ({k: float(err[k]) for k in ("noise_scale", "rho_scale", "delta_mean", "delta_sd") if k in err}
+                if err else {})                      # T-084 (err None): the plain T-082 rule
     lum_giant = float(lum_giant) * float(lum_factor)
     post_mean = np.array([float(row[p]) for p in need])
     post_mean[j] -= float(parallax_bias)
@@ -715,7 +720,7 @@ def null_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, 
         mock.update(dict(zip(need, obs)))
         try:
             mc = rho_mc(mock, parallax_bias, parallax_floor, m1_list, n=n_draws,
-                        seed=int(ss[k + 1].generate_state(1)[0]), lum_giant=lum_giant)
+                        seed=int(ss[k + 1].generate_state(1)[0]), lum_giant=lum_giant, **analysis)
             dc = dark_consistency(mc, m1_list)
             for key in ("dark_consistent", "rho_consistent_with_1", "m2_gt_m1_all", "excludes_inner_pair"):
                 cnt[key] += int(dc[key])
@@ -776,11 +781,12 @@ def error_model(rows, parallax_floor, n_draws=1000, n_boot=200, seed=85000, z_cl
         sig = 0.5 * (q[3] - q[1])
         plx_c = float(row["parallax"]) - b
         if np.isfinite(q[2]) and sig > 0 and plx_c > 0:
-            recs.append((q[2], sig, 1.0 / plx_c))
+            snr = float(row["semi_major_axis"]) / float(row["semi_major_axis_error"])
+            recs.append((q[2], sig, 1.0 / plx_c, snr))
     if len(recs) < 10:
         return {"status": "not evaluable", "n_ok": len(recs)}
     a = np.array(recs)
-    rho, sig, inv = a[:, 0], a[:, 1], a[:, 2]
+    rho, sig, inv, snr = a[:, 0], a[:, 1], a[:, 2], a[:, 3]
     z = (rho - 1) / sig
     keep = np.abs(z - np.median(z)) <= z_clip
 
@@ -797,7 +803,6 @@ def error_model(rows, parallax_floor, n_draws=1000, n_boot=200, seed=85000, z_cl
     idx_all = np.arange(len(rho))
     for _ in range(n_boot):
         pick = rng.choice(idx_all, len(idx_all))
-        m = np.zeros(len(rho), dtype=bool)
         cnt = np.bincount(pick, minlength=len(rho))
         # weights by multiplicity: repeat rows
         ix = np.repeat(idx_all, cnt)
@@ -808,25 +813,29 @@ def error_model(rows, parallax_floor, n_draws=1000, n_boot=200, seed=85000, z_cl
         bb = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * (r_ - 1)))
         res = (r_ - 1 - X @ bb) / s_
         boots.append((bb[0], bb[1], 1.4826 * np.median(np.abs(res - np.median(res)))))
+    edges = np.percentile(snr, [0, 100 / 3, 200 / 3, 100])
+    tert = [float(np.median((rho - 1)[(snr >= lo) & (snr <= hi)])) for lo, hi in zip(edges[:-1], edges[1:])]
     B = np.array(boots)
     ci = lambda c: [float(np.percentile(B[:, c], 2.5)), float(np.percentile(B[:, c], 97.5))]
     return {"n": len(rows), "n_ok": int(len(rho)), "frac_clipped": float(1 - keep.mean()),
             "median_rho_minus_1": float(np.median(rho - 1)), "median_z": float(np.median(z)),
             "s": float(s), "s_ci95": ci(0), "delta_mas": float(delta), "delta_ci95": ci(1),
-            "delta_sd_boot": float(np.std(B[:, 1])), "s_z": float(sz), "s_z_ci95": ci(2)}
+            "delta_sd_boot": float(np.std(B[:, 1])), "s_z": float(sz), "s_z_ci95": ci(2),
+            "a0_snr_tertile_edges": [float(x) for x in edges], "median_rho_minus_1_by_a0_snr_tertile": tert}
 
 
 T085_ADEQUATE = "the rule's error model is adequate"
 T085_INADEQUATE = "the rule's error model is not adequate"
 
 
-def t085_error_reading(em, sz_max=1.2):
+def t085_error_reading(em, sz_max=1.2, s_tol=0.01, delta_tol=0.005):
+    """README T-085 reading 1: s and delta pass if their 95% interval contains 0 or |value| <= tolerance."""
     if em.get("status") == "not evaluable":
         return "not evaluable"
     fail = []
-    if not (em["s_ci95"][0] <= 0 <= em["s_ci95"][1]):
+    if not (em["s_ci95"][0] <= 0 <= em["s_ci95"][1] or abs(em["s"]) <= s_tol):
         fail.append("scale offset s")
-    if not (em["delta_ci95"][0] <= 0 <= em["delta_ci95"][1]):
+    if not (em["delta_ci95"][0] <= 0 <= em["delta_ci95"][1] or abs(em["delta_mas"]) <= delta_tol):
         fail.append("common parallax error delta")
     if em["s_z"] > sz_max:
         fail.append("excess scatter s_z")
