@@ -450,6 +450,31 @@ M1 = 1.0 Msun all but one fall below 3 Msun, at 1.5 Msun all but two (5595854104
 M1 = 1.0 and at +0.03 mas. The parallax arm and the RV readouts are proxies, not
 tests (6d).
 
+### 5d. Post-hoc R1-R3 with the DR4 covariance (2026-12-03, T-077)
+
+The rule of section 2 ("Post-hoc R1-R3 with the DR4 covariance"), on the archive DR4 solutions with their raw
+parallaxes; `summary.json` `post_hoc_dr4.r_dr4_covariance`. The pre-registered R1-R3 stay "not evaluable".
+
+| Target | DR4 solution | M2 [Msun] (16/50/84%) | Paper | Deviation | Post-hoc label |
+|---|---|---|---|---|---|
+| BH1 | Orbital (astrometry only) | 9.52 / 10.37 / 11.25 | 9.62 ± 0.18 | +0.85 sigma | pass |
+| BH2 | Orbital (astrometry only) | 9.90 / 10.27 / 10.65 | 8.9 ± 0.3 | +2.86 sigma | fail |
+| BH3 | AstroSpectroSB1 | 33.80 / 34.50 / 35.22 | 32.70 ± 0.82 | +1.65 sigma | pass |
+
+This matches the forecast written before the run (BH2 fail, BH3 pass, BH1 uncertain). Rerunning with the
+Campbell columns refetched the DR4 solutions; the pre-registered DR4 verdicts, the T-078 readouts and the survivor
+labels are identical to the committed run.
+
+*Reading (with the referee, 6f; post hoc).* All three central values are high mainly because the raw DR4
+parallaxes are low: no parallax zero-point is applied. DR4 publishes `gaia_source.tentative_parallax_bias`, and
+the DR4 dormant-black-hole paper (Gaia Collaboration, Mazeh et al., arXiv:2612.04279, numbers as reported by the
+referee and not yet checked against the paper) uses corrected parallaxes 0.055-0.061 mas larger than ours. With
+those, the central M2 would be about 9.67, 8.53 and 31.41 Msun, all within 2 sigma (referee's recomputation). So
+the BH2 "post-hoc fail" is not evidence of tension with El-Badry et al. 2023b; it reflects the uncorrected parallax
+of an astrometry-only solution. BH1's pass rests on a DR4 archive uncertainty (±0.87) several times the improved-orbit
+precision; BH3's sigma_ours (0.71) depends on the a0-period correlation of 1.00 (without the correlations it is
+2.45). A zero-point-corrected rerun with a parallax floor is registered as T-081.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -555,6 +580,29 @@ Most important next test (referee): check the DR4 M1 of the 9 `persists` indepen
 where they exist); then measure the DR3 -> DR4 NSS parallax difference on a non-selected reference
 sample (T-079).
 
+### 6f. Referee of the post-hoc R1-R3 (independent subagent, 2026-12-03, T-077)
+
+1. *No bug in the covariance or the Monte Carlo*; the sampled spreads of parallax, a0 and period equal the published
+   errors; a row-major reading of the triangle is not positive definite for any target, and the correlation pattern
+   is physical (arg_periastron with t_periastron 0.98/0.59/0.79; BH3 a0 with P 1.00). For BH1 and BH2 the 3 x 3
+   correlations do not matter (zero correlation gives the same M2); BH3's sigma depends on the a0-P correlation.
+   **Noted** (section 5d).
+2. *The missing parallax zero-point dominates*: DR4's `tentative_parallax_bias` (column confirmed in TAP_SCHEMA);
+   the DR4 dormant-black-hole paper's corrected parallaxes are 0.055-0.061 mas above ours, which would bring all three
+   within 2 sigma. **Accepted** (the main limitation); T-081.
+3. *No parallax floor* (the DR4 paper adds about 7 micro-arcsec). **Accepted**; T-081.
+4. *Astrometry-only versus improved joint orbits*: BH2's DR4 primary is astrometry-only (no combined solution); the
+   DR4 paper's improved orbits use RVs and are 3-4 times more precise. **Accepted limitation.**
+5. *M1 values* (DR4 paper: 0.93 ± 0.08, 0.97 ± 0.06, 0.81 ± 0.05): secondary. **Noted.**
+6. *BH3's period difference is not what drives its +1.8 Msun* (a0 and P move together along the ridge). **Accepted**;
+   the forecast's period sentence understated this.
+7. *Overstatement by omission in log.md* (labels without the astrometry-only and zero-point caveats). **Accepted**:
+   log and section 5d carry them.
+8. *Literature*: Gaia Collaboration, Mazeh et al., arXiv:2612.04279 (DR4 dormant black holes: BH1 8.69 ± 0.20, BH2
+   8.89 ± 0.15, BH3 31.11 (+0.62/−0.60) Msun from improved orbits; to be verified against the paper before use, T-081);
+   arXiv:2612.02782 and 2612.04307 seen in search results only. No `gaiadr4.bh_two_body_orbit` table was found by the
+   referee in the paper (the archive lists one; its relation to the paper is unverified).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -573,6 +621,10 @@ sample (T-079).
 - *2026-12-03 (T-078 referee):* an independent M1 for the 9 `persists` (FLAME lower bound and flags,
   HR-diagram masses, spectroscopic or asteroseismic masses), and the DR3 -> DR4 NSS parallax
   difference on a non-selected reference sample matched in G and P (T-079).
+
+- *2026-12-03 (T-077 referee):* rerun the post-hoc R1-R3 and the T-078 parallax readouts with DR4's
+  `tentative_parallax_bias` and a parallax floor, and compare with the original papers and the DR4 dormant-black-hole
+  paper (arXiv:2612.04279, verified first) (T-081).
 
 ## 8. Exploring via chat
 
