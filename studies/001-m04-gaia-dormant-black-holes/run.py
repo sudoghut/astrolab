@@ -787,6 +787,82 @@ def t087(f_rows, sample, params, match=None):
     return res87
 
 
+def t088_margins(f_rows, params, t087_res):
+    """T-088 (post hoc): inner-pair fractions and flip thresholds of the T-082 rule for T085_SID."""
+    ph = post_hoc_params(params)
+    row = next((r for r in f_rows if "_t085_args" in r and int(r["source_id"]) == T085_SID), None)
+    if row is None:
+        return {"status": "not evaluable"}
+    p, bias, m1, lum, m1s = row["_t085_args"]
+    floor = ph["plx_floor_mas"]
+    fr = lambda **kw: {k: v["frac_beta_below_pair"] for k, v in sel.rho_mc(p, bias, floor, m1s, **kw)["inner_pair"].items()}
+    res88 = {"fractions": {"t082": fr(lum_giant=lum)}}
+    w = (t087_res or {}).get("windows", {}).get(str(T085_SID), {})
+    if "offset" in w:
+        for key, o in (("o", w["offset"]), ("o_minus_se", w["offset"] - w["se"]), ("o_plus_se", w["offset"] + w["se"])):
+            res88["fractions"][key] = fr(lum_giant=lum, rho_scale=o)
+    dc = lambda **kw: sel.dark_consistency(sel.rho_mc(p, bias, floor, m1s, **kw), m1s)["dark_consistent"]
+    if not dc(lum_giant=lum):
+        res88["status"] = "the source is not dark-consistent as run"
+        return res88
+    brackets = {"rho_offset": (0.0, 0.1, lambda v: dc(lum_giant=lum, rho_scale=v)),
+                "parallax_shift_mas": (0.0, 0.05, lambda v: dc(lum_giant=lum, delta_mean=v)),
+                "parallax_scatter_mas": (0.0, 0.05, lambda v: dc(lum_giant=lum, delta_sd=v)),
+                "luminosity_factor": (1.0, 3.0, lambda v: dc(lum_giant=lum * v))}
+    thr = {k: sel.flip_threshold(f, lo, hi) for k, (lo, hi, f) in brackets.items()}
+    res88["flip_thresholds"] = thr
+    rel = {k: (v - brackets[k][0]) / (brackets[k][1] - brackets[k][0]) for k, v in thr.items() if v is not None}
+    if rel:
+        k = min(rel, key=rel.get)
+        res88["reading"] = f"the closest flip threshold is {k} at {thr[k]:.4g}"
+    else:
+        res88["reading"] = "no flip threshold in range"
+    return res88
+
+
+def t088_record(ctx, label):
+    """T-088 (post hoc): DR3 position, GALEX GR6+7 within 5 arcsec, SIMBAD entry of T085_SID (descriptive)."""
+    rec = {}
+    try:
+        pos = ctx.tap(f"SELECT ra, dec, phot_g_mean_mag, bp_rp FROM gaiadr3.gaia_source WHERE source_id = {T085_SID}",
+                      label="T-088 position", release=label, max_rows=2)
+        ra, dec = float(pos.ra.iloc[0]), float(pos.dec.iloc[0])
+        rec["position"] = {"ra": ra, "dec": dec, "g": float(pos.phot_g_mean_mag.iloc[0]), "bp_rp": float(pos.bp_rp.iloc[0])}
+    except Exception as e:   # noqa: BLE001 (any query failure is recorded, never fatal)
+        rec["position"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+        rec["uv_reading"] = rec["simbad_reading"] = "not evaluable"
+        return rec
+    try:
+        gx = ctx.tap(f"SELECT * FROM \"II/335/gr6x7\" WHERE 1 = CONTAINS(POINT('ICRS', RAJ2000, DEJ2000), "
+                     f"CIRCLE('ICRS', {ra}, {dec}, {5 / 3600}))", "vizier", label="T-088 GALEX", max_rows=20)
+        cols = [c for c in gx.columns if c.lower() in ("nuvmag", "e_nuvmag", "fuvmag", "e_fuvmag", "raj2000", "dej2000")]
+        rows = [{c: (None if pd.isna(v) else float(v)) for c, v in r.items()} for r in gx[cols].to_dict("records")]
+        rec["galex"] = {"n_rows": len(rows), "rows": rows}
+        nuv = [r.get("NUVmag") for r in rows if r.get("NUVmag") is not None]
+        rec["uv_reading"] = ("GALEX detects the source in the NUV" if nuv
+                             else "GALEX has no NUV detection within 5 arcsec")
+    except Exception as e:   # noqa: BLE001
+        rec["galex"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+        rec["uv_reading"] = "not evaluable"
+    try:
+        sb = ctx.tap(f"SELECT b.main_id, b.otype, b.sp_type, b.nbref FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
+                     f"WHERE i.id = 'Gaia DR3 {T085_SID}'", "simbad", label="T-088 SIMBAD", max_rows=5)
+        if len(sb):
+            r = sb.iloc[0]
+            sp = None if pd.isna(r.sp_type) or not str(r.sp_type).strip() else str(r.sp_type)
+            rec["simbad"] = {"main_id": str(r.main_id), "otype": str(r.otype), "sp_type": sp,
+                             "nbref": None if pd.isna(r.nbref) else int(r.nbref)}
+            rec["simbad_reading"] = ("SIMBAD lists a spectral type" if sp
+                                     else "SIMBAD lists the source without a spectral type")
+        else:
+            rec["simbad"] = {"n_rows": 0}
+            rec["simbad_reading"] = "SIMBAD does not list the source"
+    except Exception as e:   # noqa: BLE001
+        rec["simbad"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+        rec["simbad_reading"] = "not evaluable"
+    return rec
+
+
 def fetch_parallax_bias(ctx, schema, label, ids):
     """T-081: gaia_source.tentative_parallax_bias [mas] of `ids` (DR4); missing or NULL -> NaN."""
     ids = sorted({int(i) for i in ids})
@@ -1129,6 +1205,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             post["t085"] = t085(f_rows, t085_sample, params, ok)
             post["t086"] = t086(f_rows, t085_sample, params, ok)   # T-086 (post hoc)
             post["t087"] = t087(f_rows, t085_sample, params, post["t086"].get("match"))   # T-087 (post hoc)
+            post["t088"] = {"margins": t088_margins(f_rows, params, post["t087"])}    # T-088 (post hoc)
         for row85 in f_rows:
             row85.pop("_t085_args", None)
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
@@ -1351,6 +1428,8 @@ def main(ctx):
                               label="T-085 reference sample", release=label, max_rows=5000, mode="async")
         dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count,
                                              plx_bias=plx_bias, flame_extra=flame_extra, t085_sample=t085_sample)
+        if "t088" in dr4.get("_post_hoc", {}):                                      # T-088 public-catalogue record
+            dr4["_post_hoc"]["t088"]["record"] = t088_record(ctx, label)
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}
