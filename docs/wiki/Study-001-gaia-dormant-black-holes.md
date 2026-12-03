@@ -445,7 +445,7 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 Newest first.
 
 - 2026-12-03: post-hoc R1-R3 with the DR4 covariance (T-077): BH1 and BH3 within 2 sigma of their papers, BH2 2.9 sigma
-  high; the referee showed this comes mainly from the uncorrected DR4 parallax (a zero-point-corrected rerun is T-081).
+  high; the referee finds this probably comes mainly from the uncorrected DR4 parallax (to be checked by a zero-point-corrected rerun, T-081).
 - 2026-12-03: post-hoc decomposition (T-078): of the 41 DR3 candidates that fall below 3 Msun on DR4,
   29 fall only through the revised primary mass, 2 only through the DR4 orbit and 7 through either; of the 9 that
   stay, all but one depend on DR4 primary masses of 1.85-6.5 Msun.
@@ -746,7 +746,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
-- 2026-12-03：用 DR4 协方差做事后 R1-R3（T-077）：BH1 与 BH3 与原论文相差在 2 sigma 之内，BH2 高 2.9 sigma；审稿表明这主要来自未改正的 DR4 视差（零点改正后的重跑为 T-081）。
+- 2026-12-03：用 DR4 协方差做事后 R1-R3（T-077）：BH1 与 BH3 与原论文相差在 2 sigma 之内，BH2 高 2.9 sigma；审稿认为这很可能主要来自未改正的 DR4 视差（待零点改正后的重跑 T-081 核实）。
 - 2026-12-03：事后分解（T-078）：在 DR4 上降到 3 M☉ 以下的 41 个 DR3 候选中，29 个只有主星质量修订才够，只有 DR4 轨道变化才够的 2 个，两者单独都够的 7 个；仍在的 9 个中，除一个外都依赖 1.85-6.5 M☉ 的 DR4 主星质量。
 - 2026-12-03：DR4 发布日运行（T-002）：只凭元数据做的发布日决定（DR4 发布坎贝尔根数；FLAME 与视向速度幅度移到了别的表），结果，以及独立审稿的解读（幸存候选降到 3 M☉ 以下是 M1 效应；DR4 上视向速度否决偏弱；BH1/BH2 中心值因 DR4 视差变小而偏高）。
 - 2026-11-14：第一版：第一至三部分，在 DR3 实现之后补写（T-010）；按独立审稿意见修订（按系统设定质量阈值、BH3 的白矮星一步、三条质量路径共用视向速度的说明、NUM 绑定较弱的说明）。
