@@ -1002,25 +1002,33 @@ parallaxes; no new data; section 3 unchanged).
   σ_ϖ). Selection on observed quantities cancels in this posterior; the luminosity function is not in the prior (as in
   T2a). The probabilities P(r < 4 kpc) (3D) and P(R < 4 kpc) (cylindrical) are summed over the stars below −2, −1.5 and
   −1, with a Poisson-binomial standard deviation.
-- *Densities, fixed from `results/t2.json`.* Primary: the T2a version (ii) spherical Gaussian, σ = 2.7128 kpc
-  (fitted to the [M/H] < −1.5 stars and used for every threshold). Reported: T2b's flattened Gaussian (σ = 3.7355 kpc,
-  q = 0.3967) and power law (r_c = 1.3909 kpc, α = 4.5585, q = 0.2285), whose shape label is "undetermined (checks
-  failed)".
-- *Convention.* The file's own (R22-CHK R1): R0 = 8.122 kpc, the Sun in the plane (the file's z_sun = 20.8 pc is
-  neglected, as in S7; the T2 fits used R0 = 8.2 kpc), and zero points zp ∈ {0 (the file's), 0.02 (R22's stated), 0.04}
-  mas.
-- *Reading fixed now* (primary density, cylindrical R < 4 kpc, below −1.5, as S7R): over the three zero points, if every
-  expected count lies in R22-CHK's window 17,100-18,900 for the two "∼18,000" statements, "consistent at every zero
-  point"; if some do, "consistent only at some zero points"; otherwise "not consistent at any zero point". The 3D
-  version, the other thresholds and densities are reported without a label.
+- *Densities, fixed from `results/t2.json` (revised at gate 1, before any count).* Four effective priors for the
+  selected stars, each fitted to (or bracketing) the [M/H] < −1.5 stars and used for every threshold: the T2a version
+  (ii) spherical Gaussian, σ = 2.7128 kpc; a wider spherical Gaussian, σ = 3.6 kpc (T-069's T2-CAL puts the data's σ̂
+  above its σ = 3.6 kpc curve); T2b's flattened Gaussian (σ = 3.7355 kpc, q = 0.3967) and power law (r_c = 1.3909 kpc,
+  α = 4.5585, q = 0.2285), whose shape label is "undetermined (checks failed)". The posterior of a star with a noisy
+  parallax is largely its prior, so the density choice can decide the count.
+- *Convention.* The file's own (R22-CHK R1): radii counted about R0 = 8.122 kpc, the Sun in the plane (the file's
+  z_sun = 20.8 pc is neglected, as in S7), and zero points zp ∈ {0 (the file's), 0.02 (R22's stated), 0.04} mas; the
+  densities are evaluated about R0 = 8.2 kpc, the value they were fitted with.
+- *Reading fixed now* (cylindrical R < 4 kpc, below −1.5, as S7R). For each density, over the three zero points: if
+  every expected count lies in R22-CHK's window 17,100-18,900 for the two "∼18,000" statements, "consistent at every
+  zero point"; if some do, "consistent only at some zero points"; otherwise "not consistent at any zero point". The
+  reading is that label if all four densities give the same label, otherwise "undetermined (density)". "Consistent"
+  means that R22's number matches the model-expected true count, not that R22's (naive 1/ϖ) procedure is reproduced.
+  The 3D version and the other thresholds are reported without a label; the Poisson-binomial SD is reported but does
+  not enter the label (it ignores the density's own uncertainty).
 - *Seen before writing this.* R22-CHK (S7R 20,065 at zp = 0.02; 18,077 at zp = 0 per its referee; 13.8k-21k over 0-0.04
   mas) and the T2 and T2-CAL results; no forward-modelled count.
-- *Expected (stated now).* The prior concentrates stars towards the Centre, so stars with noisy parallaxes are pulled
-  inwards: the expected counts above the raw S7 counts at the same zero point, and probably "not consistent at any
-  zero point".
-- *Not modelled.* The luminosity function (a star's apparent magnitude carries distance information not used here); a
-  metallicity dependence of the density for −1.5 < [M/H] < −1; T2-CAL's finding that the version (ii) σ̂ carries a
-  method bias; the file's z_sun.
+- *Expected (stated now).* The priors concentrate stars towards the Centre, so stars with noisy parallaxes are pulled
+  inwards: the expected counts above the raw S7 counts at the same zero point for the spherical densities; the four
+  densities probably disagree, giving "undetermined (density)".
+- *Not modelled.* The luminosity function (a star's apparent magnitude carries distance information not used here);
+  the misfit of every prior's shape for the selected, flux-limited sample (a density centred on the Galactic Centre
+  cannot reproduce a fall-off centred on the Sun; T2-CAL's mocks); a metallicity dependence of the density for
+  −1.5 < [M/H] < −1 (T2's reference fit gives σ about 2.59 kpc there, so the −1 counts are likely high); the posterior is
+  applied to every star in the file with a parallax, including those failing T2's luminosity and ϖ_raw < 1 mas cuts
+  (nearby, precise; negligible for the inside counts); the file's z_sun.
 - *Formal run.* `parts = ["fwd"]` (a temporary committed PARAMS edit, reset afterwards, as for R22-CHK); it writes
   only `results/r_fwd.json`.
 

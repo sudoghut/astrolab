@@ -28,3 +28,21 @@ def test_window_label_and_models():
     assert FW.window_label([20000, 22000]) == "not consistent at any zero point"
     r2 = np.array([[4.0]]); z2 = np.array([[1.0]])
     assert np.isclose(FW.log_density("flat", [2.0, 1.0], r2, z2), FW.log_density("sph", [2.0], r2, z2)).all()
+
+
+def test_off_plane_and_density_gate():
+    l = np.array([0.0]); b = np.array([20.0])
+    d = 8.122 / np.cos(np.radians(20.0))      # above the Centre: R about 0, r about 2.96 kpc
+    p3, pc = FW.inside_probabilities(l, b, np.array([1 / d]), np.array([1e-4]), "sph", [2.7], 0.0, 8.122, k=800)
+    assert pc[0] > 0.99 and p3[0] > 0.99
+    lo, _ = FW.inside_probabilities(l, b, np.array([1 / d]), np.array([1e-4]), "flat", [2.7, 0.4], 0.0, 8.122, k=800)
+    assert lo[0] > 0.99
+    # the zero point changes the posterior
+    a, _ = FW.inside_probabilities(np.array([0.0]), np.array([0.0]), np.array([1 / 6.0]), np.array([0.05]), "sph",
+                                   [2.7], 0.0, 8.122)
+    c, _ = FW.inside_probabilities(np.array([0.0]), np.array([0.0]), np.array([1 / 6.0]), np.array([0.05]), "sph",
+                                   [2.7], 0.04, 8.122)
+    assert abs(c[0] - a[0]) > 1e-3
+    assert FW.density_gate({"a": "x", "b": "x"}) == "x"
+    assert FW.density_gate({"a": "x", "b": "y"}) == "undetermined (density)"
+

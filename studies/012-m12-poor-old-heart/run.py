@@ -147,7 +147,9 @@ PARAMS = {
     "fwd_R0_kpc": 8.122,
     "fwd_rgc_kpc": 4.0,
     "fwd_zp_mas": [0.0, 0.02, 0.04],
-    "fwd_densities": {"sph": [2.7128], "flat": [3.7355, 0.3967], "pow": [1.3909, 4.5585, 0.2285]},
+    "fwd_densities": {"sph": ["sph", [2.7128]], "sph_wide": ["sph", [3.6]], "flat": ["flat", [3.7355, 0.3967]],
+                      "pow": ["pow", [1.3909, 4.5585, 0.2285]]},
+    "fwd_R0_density_kpc": 8.2,
     "fwd_window": [17100, 18900],
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
@@ -186,7 +188,9 @@ CHK_BOOT_FLOOR = 200
 # README 4.16: a formal R22-FWD run is parts == ["fwd"] with these registered values.
 FWD_PARTS = ["fwd"]
 FWD_REGISTERED = {"fwd_R0_kpc": 8.122, "fwd_rgc_kpc": 4.0, "fwd_zp_mas": [0.0, 0.02, 0.04],
-                  "fwd_densities": {"sph": [2.7128], "flat": [3.7355, 0.3967], "pow": [1.3909, 4.5585, 0.2285]},
+                  "fwd_densities": {"sph": ["sph", [2.7128]], "sph_wide": ["sph", [3.6]],
+                                    "flat": ["flat", [3.7355, 0.3967]], "pow": ["pow", [1.3909, 4.5585, 0.2285]]},
+                  "fwd_R0_density_kpc": 8.2,
                   "fwd_window": [17100, 18900], "grid_nodes": 300}
 # README 4.15: a formal T2-CAL run is parts == ["t2cal"] with these registered values and every FORMAL_FIXED
 # value except parts.
@@ -1020,16 +1024,21 @@ def run_fwd(P, mh):
     plx, err = mh["parallax"].to_numpy(float), mh["parallax_error"].to_numpy(float)
     keep = mhv < max(FW.THRESHOLDS)
     tables = {}
-    for model, theta in P["fwd_densities"].items():
+    for name, (model, theta) in P["fwd_densities"].items():
         for zp in P["fwd_zp_mas"]:
             p3, pc = FW.inside_probabilities(l[keep], b[keep], plx[keep], err[keep], model, theta, float(zp),
-                                             float(P["fwd_R0_kpc"]), float(P["fwd_rgc_kpc"]), k=int(P["grid_nodes"]))
-            tables[f"{model}_zp{zp:g}"] = {"r3d": FW.expected_counts(mhv[keep], p3),
-                                           "rcyl": FW.expected_counts(mhv[keep], pc)}
-    prim = [tables[f"sph_zp{zp:g}"]["rcyl"]["-1.5"]["expected"] for zp in P["fwd_zp_mas"]]
+                                             float(P["fwd_R0_kpc"]), float(P["fwd_rgc_kpc"]), k=int(P["grid_nodes"]),
+                                             R0_density=float(P["fwd_R0_density_kpc"]))
+            tables[f"{name}_zp{zp:g}"] = {"r3d": FW.expected_counts(mhv[keep], p3),
+                                          "rcyl": FW.expected_counts(mhv[keep], pc)}
     lo, hi = P["fwd_window"]
-    label = FW.window_label(prim, lo, hi)
-    return {"status": "evaluated", "label": label, "primary_expected_below_m1.5_rcyl": prim, "tables": tables}
+    per_density = {}
+    for name in P["fwd_densities"]:
+        vals = [tables[f"{name}_zp{zp:g}"]["rcyl"]["-1.5"]["expected"] for zp in P["fwd_zp_mas"]]
+        per_density[name] = {"expected_below_m1.5_rcyl": vals, "label": FW.window_label(vals, lo, hi)}
+    label = FW.density_gate({k: v["label"] for k, v in per_density.items()})
+    return {"status": "evaluated", "label": label, "per_density": per_density, "tables": tables,
+            "n_stars_counted": int(keep.sum())}
 
 
 def check_chk_params(P):
