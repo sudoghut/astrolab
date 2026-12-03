@@ -602,13 +602,9 @@ def test_a1_ratio_is_one_for_a_consistent_dark_companion():
     plx, P, e, i = 2.0, 365.25, 0.3, 60.0
     a1_au = 1.5
     k = a1_au * sel.AU_KM * 2 * np.pi * np.sin(np.radians(i)) / (P * sel.DAY_S * np.sqrt(1 - e ** 2))
-    assert sel.a1_ratio(a1_au * plx, plx, k, P, e, i) == pytest_approx(1.0)
-    assert np.isnan(sel.a1_ratio(1.0, 0.0, k, P, e, i)) and np.isnan(sel.a1_ratio(1.0, 1.0, np.nan, P, e, i))
-
-
-def pytest_approx(x):
     import pytest
-    return pytest.approx(x, rel=1e-9)
+    assert sel.a1_ratio(a1_au * plx, plx, k, P, e, i) == pytest.approx(1.0, rel=1e-9)
+    assert np.isnan(sel.a1_ratio(1.0, 0.0, k, P, e, i)) and np.isnan(sel.a1_ratio(1.0, 1.0, np.nan, P, e, i))
 
 
 def test_fetch_flame_extra_fills_missing():
@@ -637,3 +633,22 @@ def test_t079_readouts_and_dr4_criteria(tmp_path):
     for r in rows:
         if r.get("has_dr4"):
             assert "m2_m1_flame_spec" in r and r["m1_flame_spec"] == 1.0
+
+
+def test_a1_readout_tie_rule_uses_the_archive_parallax():
+    raw = np.array([1.0, 1.0 + 5e-4, np.nan])
+    corr = raw * (1.0 / 1.06)                       # a tied solution seen through a corrected parallax
+    out = sel.a1_readout(raw, corr, n_e0=1)
+    assert out["reading"] == sel.A1_TIED and out["n_finite"] == 2 and out["n_ecc_assumed_zero"] == 1
+    assert out["corrected"]["median"] < 0.95
+    assert sel.a1_readout(np.array([1.0, 0.8]), np.array([0.9, 0.7]))["reading"] == sel.A1_FREE
+    assert sel.a1_readout(np.array([np.nan]), np.array([np.nan]))["reading"] == sel.A1_NONE
+
+
+def test_t079_survivor_fields_for_a_tied_astrospectrosb1_row():
+    from astrolab import orbits
+    plx, P, e, i, a1 = 1.0, 800.0, np.nan, 60.0, 3.0     # e missing: pseudo-circular
+    k = a1 * sel.AU_KM * 2 * np.pi * np.sin(np.radians(i)) / (P * sel.DAY_S)
+    rho_raw = sel.a1_ratio(a1 * plx, plx, k, P, 0.0, i)
+    rho_cor = sel.a1_ratio(a1 * plx, plx + 0.06, k, P, 0.0, i)
+    assert abs(rho_raw - 1) < 1e-12 and abs(rho_cor - 1 / 1.06) < 1e-12
