@@ -883,8 +883,13 @@ def test_window_offset_and_rule():
     w = sel.window_offset(st, 1.0, 18.6)
     assert w["n"] == 40 and abs(w["offset"] - 0.01) < 1e-12 and w["frac"] == 0.3
     assert sel.window_offset(st, 10.0, 18.6)["status"] == "not evaluable"
-    assert sel.t087_selection_reading({"delta_mas": 0.01, "delta_ci95": [0.002, 0.02]}) == sel.T087_REPRODUCED
-    assert sel.t087_selection_reading({"delta_mas": 0.01, "delta_ci95": [-0.002, 0.02]}) == sel.T087_NOT_REPRODUCED
+    assert sel.t087_selection_reading([0.01] * 19 + [-0.001]) == sel.T087_REPRODUCED
+    assert sel.t087_selection_reading([0.01] * 18 + [-0.001] * 2) == sel.T087_NOT_REPRODUCED
+    assert sel.t087_selection_reading([0.01] * 19 + [float("nan")]) == "not evaluable"
+    # widening to +-50% and outlier clipping
+    st2 = np.array([[1.0, 0.01, 1.4, 30.0]] * 35 + [[1.5, 0.001, 1.4, 30.0]])
+    w2 = sel.window_offset(st2, 1.0, 18.6)
+    assert w2["frac"] == 0.5 and w2["n_clipped"] == 1 and abs(w2["offset"]) < 1e-12
 
 
 def test_selection_mock_truth_rho_one():
