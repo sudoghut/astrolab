@@ -247,7 +247,7 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron。AstroSpectroSB1：前九个，
   然后 semi_amplitude_primary、center_of_mass_velocity、eccentricity、period、t_periastron。`bit_index` 开头的 1 之后的各位就是这些
   参数，按此顺序排列（最后一个对应最低位）；为 0 的位是固定参数，其相关系数为 NaN。数据模型中 Circular 与 Faceon 的行（8155、
-  8167、32635）恰好清掉预期的位，这不依赖数据地证实了顺序。`correlations` 是对拟合参数的按列存储上三角
+  8167、32635）恰好清掉预期的位，这不依赖数据地证实了位的约定以及几个角度与偏心率的位置；其余参数的顺序依据数据模型的列表。`correlations` 是对拟合参数的按列存储上三角
   （`astrolab.orbits.dr4_covariance`）。
 - *写作之前已看到的。* DR4 运行的中心值 M2（BH1 10.36、BH2 10.28、BH3 34.50），T-078 的读数（换用 DR3 视差时 BH1 9.89、BH2 8.26），
   以及审稿人的粗略预期（R1 约 2 sigma，R2 超过 2.5 sigma）。还有三个目标的 `bit_index` 与有限相关系数的个数（BH1 与 BH2 为 12 个参数、
@@ -256,10 +256,13 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - *规则。* 与 R1-R3 相同：从 DR4 的联合协方差抽取 20,000 组 (parallax, semi_major_axis, period)，M1 ~ N(M1, sigma_M1) 取第 2 节的值
   （种子 42，与 DR3 相同）；sigma_ours 取 16-84% 区间的一半；若 |M2_中位数 - M2_paper| < 2 sigma_combined 则通过，
   sigma_combined = hypot(sigma_ours, sigma_paper)。标签：BH1、BH2、BH3 各为"事后通过"或"事后不通过"；协方差无法构建时（长度不对、
-  某个拟合参数没有误差、不正定）为"不可评估（原因）"。
+  某个拟合参数没有误差、(parallax, semi_major_axis, period) 子块不正定）为"不可评估（原因）"。
 - *预期（现在写明）。* 由中心值与 T-078 的视差读数：BH3 在 2 sigma 之内（其中心值约比论文高 2 个 sigma_paper，sigma_ours 以平方和加入）；
-  BH1 与 BH2 偏高，R2 最可能事后不通过。无论哪种结果，解读都要说明 BH2 在 DR4 的主解只用天体测量，而论文的质量用了视向速度，
+  BH2 偏高，最可能事后不通过；
+  BH1 难以预料（中心值约比论文高 4 个 sigma_paper，但它在 DR4 的 sigma_ours 还不知道）。无论哪种结果，解读都要说明 BH2 在 DR4 的主解只用天体测量，而论文的质量用了视向速度，
   并且没有做视差零点改正。
+- *重跑。* 加入坎贝尔列会改变每条 DR4 查询的文本，所以重跑会重新取 DR4 的解（计数与筛选计数在服务器端完成；解的查询不到 100 行）。
+  提交结果之前，把预注册的 DR4 判定、标签与计数与已提交的运行比较，任何差别都写入 log.md。
 - 输出：`summary.json` 的 `post_hoc_dr4.r_dr4_covariance` 与 `reproduction.json`（每个目标的 `post_hoc_dr4_covariance`）。
   `summary.dr4.R` 中的预注册判定不变。
 

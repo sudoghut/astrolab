@@ -489,9 +489,10 @@ def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42):
     """T-077, post hoc: R1-R3's rule with the DR4 covariance over Campbell elements (astrolab.orbits)."""
     try:
         mc = orbits.sample_companion_mass_dr4(row, t["m1"], t["m1_err"], n=n, seed=seed)
-    except (ValueError, KeyError, np.linalg.LinAlgError) as e:
+    except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
         ctx.log(f"{name}: post-hoc DR4 covariance failed ({type(e).__name__}: {e})")
-        return {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
+        return {"status": "not evaluable", "label": f"not evaluable ({type(e).__name__}: {e})",
+                "error": f"{type(e).__name__}: {e}"}
     q = lambda a: [float(x) for x in np.percentile(a, [16, 50, 84])]
     m2 = q(mc["m2"])
     sig = 0.5 * (m2[2] - m2[0])
@@ -501,7 +502,8 @@ def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42):
             f"{t['m2_paper']} -> {dev:+.2f} sigma")
     return {"status": "computed", "m2": m2, "f_m": q(mc["f_m"]), "a0_mas": q(mc["a0_mas"]),
             "parallax": q(mc["parallax"]), "deviation_sigma": float(dev), "sigma_combined": comb,
-            "pass_2sigma": bool(abs(dev) < 2), "n": n, "seed": seed,
+            "pass_2sigma": bool(abs(dev) < 2), "label": "post-hoc pass" if abs(dev) < 2 else "post-hoc fail",
+            "n": n, "seed": seed,
             "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"}
 
 
@@ -915,9 +917,9 @@ def main(ctx):
         keep_types = [t for t in rel["astrometric_types"] if t not in ph["exclude_types"]]
         post["e_screen_rows_without"] = {"excluded": ph["exclude_types"], "rows": ctx.count(
             screen_from_where(release, params["fm_min"], params["plx_snr_min"], types=keep_types))}
-        post["note"] = ("Post-hoc (T-078, README section 2 'Post-hoc DR4 decomposition'); readouts only, "
-                        "no DR4 verdict or label changes. DR4 known-issue lists: not checked (not published "
-                        "as an archive table).")
+        post["note"] = ("Post-hoc (T-078, README section 2 'Post-hoc DR4 decomposition'; T-077, 'Post-hoc R1-R3 "
+                        "with the DR4 covariance', key r_dr4_covariance); readouts only, no DR4 verdict or label "
+                        "changes. DR4 known-issue lists: not checked (not published as an archive table).")
         summary["dr4"] = dr4
         summary["post_hoc_dr4"] = post
         out["survivors_dr4"] = {"release": release, "rows": f_rows}

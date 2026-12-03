@@ -4,6 +4,22 @@
 
 ## 2026-12-03
 
+### 用 DR4 协方差做事后 R1-R3：计划与双闸审查（T-077）
+
+核心库 `astrolab/orbits.py` 加入 DR4 坎贝尔根数的协方差：
+- 参数顺序按 DR4 数据模型 `bit_index` 表，Circular 与 Faceon 行的位算术证实了位约定与角度、偏心率的位置；
+- 从 `correlations` 按列存储上三角重建协方差，对 (parallax, semi_major_axis, period) 抽样。
+研究 001 的 DR4 视图加入坎贝尔列，README 第 2 节写下事后 R1-R3 的规则（中英文，运行之前）。预注册的 R1-R3 按信息隔离规定仍为"不可评估"，所以这里只能是事后检查。探索脚本查过三个目标：BH1、BH2 为 Orbital Elliptical，12 个参数、66 个相关系数；BH3 为 AstroSpectroSB1，14 个、91 个。
+
+双闸审查：第一闸（子智能体）与第二闸（Codex）都无严重问题。采纳的次要意见：
+- 正定检查只针对用到的 3 × 3 子块；
+- 全长相关向量按位置取拟合参数对，防止缓存把被遮蔽的值变成有限数；
+- 捕获 TypeError；
+- 去掉未经文档核实的 OrbitalPoorlyConstrained 顺序；
+- README 写明位算术证实的范围、BH1 的预期（难以预料）与重跑会重新取数；
+- 输出加 `label` 字段；
+- 补充测试。
+
 ### DR4 结果的事后分解：结果与审稿（T-078）
 
 **结果**（`summary.json` 的 `post_hoc_dr4`，判定不变）：

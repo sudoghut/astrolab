@@ -275,7 +275,8 @@ with the covariance now built from DR4's documented order.
   center_of_mass_velocity, eccentricity, period, t_periastron. The bits after the leading 1 of `bit_index` are these
   parameters in this order (the last one is the Least Significant Bit); a cleared bit is a fixed parameter, and its
   correlations are NaN. The data model's Circular and Faceon rows (8155, 8167, 32635) clear exactly the expected
-  bits, which confirms the order independently of the data. `correlations` is the column-major upper triangle over
+  bits, which confirms the bit convention and the positions of the angles and the eccentricity independently of
+  the data; the order of the other parameters rests on the data model's list. `correlations` is the column-major upper triangle over
   the fitted parameters (`astrolab.orbits.dr4_covariance`).
 - *Seen before writing this.* The DR4 run's central M2 (BH1 10.36, BH2 10.28, BH3 34.50), the T-078 readouts (with
   the DR3 parallax BH1 9.89 and BH2 8.26) and the referee's rough expectation (R1 near 2 sigma, R2 above 2.5 sigma).
@@ -286,11 +287,16 @@ with the covariance now built from DR4's documented order.
   covariance, with M1 ~ N(M1, sigma_M1) of section 2 (seed 42, as in DR3); sigma_ours = half the 16-84%
   range; pass if |M2_median - M2_paper| < 2 sigma_combined, sigma_combined = hypot(sigma_ours, sigma_paper).
   Labels: "post-hoc pass" or "post-hoc fail" for each of BH1, BH2 and BH3, or "not evaluable (<reason>)" when the
-  covariance cannot be built (wrong length, a fitted parameter without an error, not positive definite).
+  covariance cannot be built (wrong length, a fitted parameter without an error, the (parallax,
+  semi_major_axis, period) block not positive definite).
 - *Expected (stated now).* From the central values and the T-078 parallax readout: BH3 within 2 sigma (its central
-  value is about 2 sigma_paper high and sigma_ours adds in quadrature); BH1 and BH2 high, with R2 the most likely
-  post-hoc fail. Either way, the reading notes that BH2's DR4 primary is an astrometry-only solution while the
+  value is about 2 sigma_paper high and sigma_ours adds in quadrature); BH2 high, the most likely post-hoc fail;
+  BH1 a toss-up (its central value is about 4 sigma_paper high, but its DR4 sigma_ours is not yet known). Either way, the reading notes that BH2's DR4 primary is an astrometry-only solution while the
   paper's mass uses RVs, and that no parallax zero-point is applied.
+- *Rerun.* Exposing the Campbell columns changes the text of every DR4 query, so the rerun fetches the DR4
+  solutions again (counts and the screen count are server-side; the solution queries are under 100 rows). The
+  pre-registered DR4 verdicts, labels and counts are compared with the committed run before the results are
+  committed, and any difference is reported in log.md.
 - Output: `summary.json` `post_hoc_dr4.r_dr4_covariance` and `reproduction.json` (`post_hoc_dr4_covariance` per
   target). The pre-registered verdicts in `summary.dr4.R` are unchanged.
 
