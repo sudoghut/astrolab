@@ -2122,8 +2122,9 @@ normalisation within the scanned range"; otherwise "D stays on one side of 4 ove
 *Expected outcome (stated now; corrected after gate-1 review).* From the referee's numbers, D_(−N5584) ≈ 0 in the
 data (0.000, with τ̂_s 0.015 against τ̂_h 0.013, so possibly exactly 0 or about 10⁻⁴–10⁻³). Under (O14)/(O31)
 D_(−N5584) should sit near zero with a large point mass there, so a data value of 0 is likely inside. Under (P)
-D_(−N5584) is spread like R2-RE-SN's (P) D, whose point mass at 0 is about 4.5%: a data value of exactly 0 then has
-a mid-rank percentile of about 0.02 (outside), and a value of about 10⁻³ one of about 0.05 (at the edge). So reading
+D_(−N5584) is spread like R2-RE-SN's (P) D, whose point mass at 0 is about 4.5% (an approximation: D_(−N5584) is a
+different statistic, with one host fewer): a data value of exactly 0 then has a mid-rank percentile of about 0.02
+(outside), one of 10⁻⁴ about 0.045 (just outside) and one of about 10⁻³ about 0.055 (just inside). So reading
 1 is the most likely if the data's D_(−N5584) is exactly 0, and the outcome is close to the edge otherwise; reading
 2 is the alternative. Either way the readouts state the zero masses, so the reader sees how close it is. For (a), the referee's axes already reach 3.95 (a = 0.5) and
 0.005 (a = 3): the most likely (a) reading is "stays on one side of 4" only if no corner exceeds 4, which is

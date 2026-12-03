@@ -1161,6 +1161,8 @@ def csc_preflight(ctx, P):
     """The guard of a csc_only run, before any data is loaded (README section 2, R2-RE-SN-SC, "Switch and code")."""
     if not P["csc_check"]:
         raise ValueError("csc_only needs csc_check = true")
+    if not all(1 in P[k] for k in ("csc_a", "csc_b", "csc_c")):
+        raise ValueError("csc_a, csc_b and csc_c must each contain 1 (the unscaled point, check S1)")
     exploring = getattr(ctx, "max_save_bytes", None) is not None
     if exploring and not formal_csc_done():
         raise RuntimeError("an exploration may run R2-RE-SN-SC only after the formal results/r2_re_sn_sc.json is "
