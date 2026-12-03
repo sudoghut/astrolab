@@ -1184,7 +1184,7 @@ threshold).
 249 pc as δ rises). With s₀'s prior also removed, S's δ moves to 1,635 pc and F's to 1,020 pc, so F's label would flip to
 "above K24"; with A and p freed too the fit runs away (referee). The δ locations are therefore properties of the
 likelihood plus s₀'s prior, not of the likelihood alone. With that caveat: F's likelihood prefers δ below K24 (drop below
-1 for about 450-750 pc) and S's above (below 0.5 for about 1,100-1,450 pc), and K24's 798 pc is a compromise between
+1 from at most 500 pc, the grid's lowest point, to about 750 pc) and S's above (below 0.5 for about 1,100-1,450 pc), and K24's 798 pc is a compromise between
 prior and likelihood in our pipeline, not where either sample's likelihood sits. The drop of 4.14 at K24's δ for S is a
 good upper bound (re-optimised from four starts 3.96-4.40, referee); taken at face value about 2.9σ, but the kernel
 weights' effective number (81 of 149 for S) and pseudo-replicated sightlines (95 sightlines from 25 cloud rows) make a
