@@ -555,3 +555,58 @@ def dark_consistency(mc, m1_list):
     excl = bool(ip) and all(v["excluded"] for v in ip.values())
     return {"rho_consistent_with_1": rho_ok, "m2_gt_m1_all": gt, "excludes_inner_pair": excl,
             "dark_consistent": bool(rho_ok and gt and excl)}
+
+
+# ---------------------------------------------------------------- T-083 (post hoc; not a criterion)
+def injected_truth(m1, comps, lum_giant, parallax_mas, period_d, ecc, incl_deg):
+    """True (semi_major_axis a0 [mas], semi_amplitude_primary K [km/s]) for a giant of mass m1 and luminosity
+    lum_giant [Lsun] with companions `comps` = [(mass, luminosity), ...] orbiting as one body: relative orbit from
+    Kepler's law, primary orbit a1 = a B, photocentre a0 = a (B - beta) (B = Mc / (m1 + Mc), beta = Lc / (Lc + Lg))."""
+    mc = float(sum(m for m, _ in comps))
+    lc = float(sum(l for _, l in comps))
+    a_au = ((period_d / 365.25) ** 2 * (m1 + mc)) ** (1.0 / 3.0)
+    B = mc / (m1 + mc)
+    beta = lc / (lc + lum_giant)
+    a1_au = a_au * B
+    k = a1_au * AU_KM * 2 * np.pi * np.sin(np.radians(incl_deg)) / (period_d * DAY_S * np.sqrt(1 - ecc ** 2))
+    return {"semi_major_axis": a_au * (B - beta) * parallax_mas, "semi_amplitude_primary": float(k),
+            "B": float(B), "beta": float(beta), "a1_au": float(a1_au)}
+
+
+def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_giant, configs, n_mocks=200,
+                    n_draws=1000, seed=83000):
+    """For each configuration (name -> list of (mass, luminosity)), n_mocks mock rows: the true a0 and K of
+    injected_truth with the source's corrected parallax, period, eccentricity and inclination, plus one draw of noise
+    from the source's covariance block (RHO_NEED); each mock goes through rho_mc and dark_consistency as the data do.
+    Returns the fraction called dark-consistent and the fraction passing each condition."""
+    names, cov = orbits.dr4_covariance(row)
+    need = [p for p in RHO_NEED if p in names]
+    idx = [names.index(p) for p in need]
+    block = cov[np.ix_(idx, idx)]
+    plx_true = float(row["parallax"]) - float(parallax_bias)
+    e = float(row["eccentricity"]) if "eccentricity" in need else 0.0
+    out = {}
+    for ci, (cname, comps) in enumerate(configs.items()):
+        tr = injected_truth(m1_true, comps, lum_giant, plx_true, float(row["period"]), e, float(row["inclination"]))
+        truth = {p: float(row[p]) for p in need}
+        truth.update(parallax=plx_true + float(parallax_bias), semi_major_axis=tr["semi_major_axis"],
+                     semi_amplitude_primary=tr["semi_amplitude_primary"])
+        mean = np.array([truth[p] for p in need])
+        rng = np.random.default_rng(seed + 1000 * ci)
+        cnt = {"dark_consistent": 0, "rho_consistent_with_1": 0, "m2_gt_m1_all": 0, "excludes_inner_pair": 0,
+               "not_evaluable": 0}
+        for k in range(n_mocks):
+            obs = rng.multivariate_normal(mean, block)
+            mock = dict(row)
+            mock.update(dict(zip(need, obs)))
+            try:
+                mc = rho_mc(mock, parallax_bias, parallax_floor, m1_list, n=n_draws, seed=seed + 1000 * ci + k + 1,
+                            lum_giant=lum_giant)
+                dc = dark_consistency(mc, m1_list)
+                for key in ("dark_consistent", "rho_consistent_with_1", "m2_gt_m1_all", "excludes_inner_pair"):
+                    cnt[key] += int(dc[key])
+            except (ValueError, np.linalg.LinAlgError):
+                cnt["not_evaluable"] += 1
+        out[cname] = {"truth": {k: round(v, 6) for k, v in tr.items()}, "n_mocks": n_mocks,
+                      **{f"frac_{k}": v / n_mocks for k, v in cnt.items()}}
+    return out

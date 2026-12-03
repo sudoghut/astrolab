@@ -407,6 +407,40 @@ quantities with their uncertainties. For every AstroSpectroSB1 survivor with a b
 - Output: `summary.json` `post_hoc_dr4.t082` (with `known_answer`); per survivor `t082` in `survivors_dr4.json`; BH3
   `t082_known_answer` in `reproduction.json`.
 
+### Post-hoc calibration of the T-082 rule and DR4's K parameterisation (T-083; written 2026-12-03 after T-082, before the calibration is run)
+
+Not a criterion; nothing pre-registered changes.
+
+- *(A) K in DR4's AstroSpectroSB1 model (documentation, read 2026-12-03).* DR4 documentation 11.8.3 builds the
+  combined solution on the astrometric model and writes K1 = kappa P a1 sin i / sqrt(1 − e²) with a1 = (angular a1) /
+  parallax (eq. 11.110); the data model's `bit_index` table lists the AstroSpectroSB1 columns ra, dec, parallax, pmra,
+  pmdec, semi_major_axis, arg_periastron, pos_ascending_node, inclination, semi_amplitude_primary,
+  center_of_mass_velocity, eccentricity, period, t_periastron, all fitted for 32767 (verbatim), the order we use. So the
+  correlations of K with the inclination and the parallax that the T-082 referee found come from this
+  parameterisation, not from a wrong order; rho stays a joint check of the parallax and of the photocentre (a0 is the
+  photocentre for photometrically constant systems), and the Monte Carlo already uses the full covariance.
+- *(C) Known-issue lists.* The two DR4 NSS lists (about 560 solutions to exclude, 686 component swaps) concern
+  EclipsingSpectroSBx solutions only, not AstroSpectroSB1 or Orbital; they are not fetched.
+- *(B) Injection calibration.* For each survivor that T-082 calls dark-consistent: mocks built from its own orbit
+  (corrected parallax, period, eccentricity, inclination) and its own covariance block, with the true a0 and K of a
+  giant of mass M1 (its FLAME M1, or the DR3 M1 if FLAME is missing) and luminosity `lum_flame` plus companions of total
+  mass M2 (its parallax-free M2 with that M1) in four configurations: dark (one dark body); a main-sequence pair (two
+  stars of M2/2); a main-sequence triple (three of M2/3); a neutron star of 1.4 Msun plus a main-sequence star of
+  M2 − 1.4. Main-sequence luminosity L = M^4 Lsun, as in the rule (so the calibration checks the rule against its own
+  light model, not against real stars). Photocentre a0 = a (B − beta), primary orbit a1 = a B. 200 mocks per
+  configuration (`PARAMS["post_hoc"]["t083_n_mocks"]`), each with one noise draw from the covariance block and the
+  whole T-082 rule (rho_mc with 1,000 draws, dark_consistency) applied as to the data.
+- *Readouts.* Per configuration the fraction called dark-consistent and the fraction passing each condition. The
+  rule's power is the dark fraction; its false-positive rate for a configuration is that configuration's fraction.
+  Reading fixed now: if the pair's fraction is at most 0.05 and the dark fraction at least 0.5, "the rule separates a
+  dark companion from an equal main-sequence pair for this source"; otherwise "the rule does not separate them". The
+  triple and neutron-star configurations are reported without a threshold.
+- *Seen before writing this.* T-082's result and its referee's single-source numbers (an inner triple excluded with
+  fraction 0.62, a neutron star plus a main-sequence star not excluded). No mock has been run.
+- *Expected (stated now).* Dark fraction high (rho near 1 and the pair excluded); pair fraction low; triple fraction
+  substantial; neutron star plus main-sequence star fraction high (little light), so the rule cannot exclude it.
+- Output: `summary.json` `post_hoc_dr4.t083` (per source); the per-survivor `t083` in `survivors_dr4.json`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

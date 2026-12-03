@@ -34,6 +34,8 @@ PARAMS = {
     # A partial --set post_hoc={...} is merged with these defaults (post_hoc_params).
     "post_hoc": {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
                  "exclude_types": ["VIMO", "AstroSpectroSB2"],
+                 # T-083 (2026-12-03): injection calibration of the T-082 rule (mocks per configuration)
+                 "t083_n_mocks": 200,
                  # T-081 (2026-12-03): DR4 parallax bias (gaia_source.tentative_parallax_bias, subtracted) and the
                  # 7 micro-arcsec floor of the DR4 dormant-black-hole paper (arXiv:2612.04279, Sect. 2.1)
                  "plx_floor_mas": 0.007},
@@ -505,7 +507,7 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
 
 
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
-                     "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007}
+                     "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200}
 
 # DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
 # companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
@@ -780,6 +782,15 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                             lum_giant=lum if lum is not None else np.nan)
                             row["t082"] = {**mc, **sel.dark_consistency(mc, m1s), "lum_flame": lum,
                                            "flame_fallback": fb}
+                            if row["t082"]["dark_consistent"]:      # T-083: calibrate the rule on this source
+                                m2r = mc["m2_parallax_free"][base_key]
+                                ms = lambda m: (m, m ** 4)            # main-sequence star, L ~ M^4 (as the rule)
+                                cfg = {"dark": [(m2r, 0.0)], "ms_pair": [ms(m2r / 2)] * 2,
+                                       "ms_triple": [ms(m2r / 3)] * 3,
+                                       "ns_plus_ms": [(1.4, 0.0), ms(max(m2r - 1.4, 0.1))]}
+                                row["t083"] = sel.injection_mocks(
+                                    p, bias, post_hoc_params(params)["plx_floor_mas"], m1s, float(m1_4), lum, cfg,
+                                    n_mocks=post_hoc_params(params)["t083_n_mocks"])
                         except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
                             row["t082"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
@@ -831,6 +842,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
         t82 = [r for r in f_rows if "t082" in r]   # T-082
         ok = [r for r in t82 if "rho_q" in r["t082"]]
         per = [r for r in ok if r["label"] == "persists"]
+        post["t083"] = {r["source_id"]: r["t083"] for r in f_rows if "t083" in r}   # T-083
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
                         "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
                         "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
