@@ -927,6 +927,12 @@ earlier label.
 
 Newest first.
 
+- 2026-12-03: post hoc (R22-FWD-SC, T-090), the density models refitted at each parallax zero point and checked against
+  the observed parallaxes: only a strongly flattened power law describes them well, and with it the count within 4 kpc
+  of the Centre is about 18,000 only for a zero point of 0 (about 20,800-21,500 for the more plausible 0.02-0.04 mas);
+  in three dimensions the match moves to 0.04. The referee finds that the near-18,000 value hinges on the flattening and
+  that none of the remaining choices can be pinned down without modelling the survey's selection, so R22's "~18,000"
+  stays neither supported nor refuted, with no evidence against R22. These count checks stop here.
 - 2026-12-03: post hoc (R22-FWD, T-072), a forward-modelled count of metal-poor stars within 4 kpc of the Centre that
   uses each star's parallax error and a density model as a prior: the four density models disagree ("undetermined
   (density)"), with expected counts of about 18,500-22,100 depending on the model and the parallax zero point. The
@@ -1478,6 +1484,7 @@ exact ⟨m, c, a, pg⟩
 
 按时间倒序。
 
+- 2026-12-03：事后（R22-FWD-SC，T-090），在每个视差零点重新拟合密度模型，并用观测视差检验：只有很扁的幂律能很好地描述它们；用它时，银心 4 kpc 内的计数只有在零点为 0 时约为 18,000（更合理的 0.02–0.04 mas 时约为 20,800–21,500）；在三维下，相符的零点变为 0.04。审稿人认为接近 18,000 的值取决于这一扁度，而不对巡天的选择建模，其余各项选择都无法确定，所以 R22 的"约 18,000"仍既不被支持也不被否定，没有反对 R22 的证据。这些计数检验到此为止。
 - 2026-12-03：事后（R22-FWD，T-072），对银心 4 kpc 内的贫金属星做正向建模计数，用每颗星的视差误差与作为先验的密度模型：四个密度模型不一致（"不确定（密度）"），期望计数约 18,500–22,100，取决于模型与视差零点。审稿人表明，在每个零点重新拟合先验后，只有零点为 0（数据文件的约定）时计数约为 18,000，在更合理的 0.02–0.04 mas 时为 20,700–22,600，所以 R22 的"4 kpc 内约 18,000"这一解读仍有可能，但既不被支持也不被否定；金属丰度标尺更要紧（±0.1 dex 使计数变化约 25–30%）。下一步是自洽的先验（T-090）。
 - 2026-12-01：第三部分补上 T2-CAL（T-069）：σ 为"different from 2.7 kpc"，f₅ 为"not most within 5 kpc"，q 为
   "undetermined (σ_q mismatch)"，都因两个后验预测检查不通过而是有条件的；审稿（事后）指向错误的模型族（单一高斯）。后续 T-076。
