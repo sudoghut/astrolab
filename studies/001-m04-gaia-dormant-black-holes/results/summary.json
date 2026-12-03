@@ -1,155 +1,319 @@
 {
- "release": "dr3",
+ "release": "dr4",
  "params": {
-  "release": "dr3",
+  "release": "dr4",
   "fm_min": 0.25,
   "plx_snr_min": 5.0,
   "m2_bh_min": 3.0,
   "rv_ratio_min": 0.5,
   "unvalidated_types": [
    "OrbitalAlternative",
-   "OrbitalTargetedSearch"
+   "OrbitalPoorlyConstrained"
   ]
  },
  "astrometric_types": [
-  "Orbital",
   "AstroSpectroSB1",
-  "OrbitalTargetedSearch",
-  "OrbitalTargetedSearchValidated",
+  "AstroSpectroSB2",
+  "Orbital",
   "OrbitalAlternative",
-  "OrbitalAlternativeValidated"
+  "OrbitalPoorlyConstrained",
+  "VIMO"
  ],
  "release_constants": {
-  "label": "Gaia DR3",
-  "rv_veto": null,
-  "covariance_trusted": true,
-  "epoch_gap_yr": 0.0,
+  "label": "Gaia DR4",
+  "rv_veto": {
+   "max_period_d": 1000.0,
+   "max_ecc": 0.8
+  },
+  "covariance_trusted": false,
+  "epoch_gap_yr": 1.5,
   "rv_amplitude_column": "rv_amplitude_robust",
+  "rv_amplitude_table": "all_source_rvs",
+  "neighbourhood": {
+   "table": "dr3_neighbourhood",
+   "old": "dr3_source_id",
+   "new": "source_id",
+   "distance": "angular_distance",
+   "distance_to_arcsec": 0.001
+  },
   "astrometric_types": [
-   "Orbital",
    "AstroSpectroSB1",
-   "OrbitalTargetedSearch",
-   "OrbitalTargetedSearchValidated",
+   "AstroSpectroSB2",
+   "Orbital",
    "OrbitalAlternative",
-   "OrbitalAlternativeValidated"
+   "OrbitalPoorlyConstrained",
+   "VIMO"
   ]
  },
- "optional_columns": "all",
+ "optional_columns": [
+  "mass_flame",
+  "mass_flame_lower",
+  "mass_flame_upper",
+  "radius_flame",
+  "rv_amplitude_robust",
+  "rv_nb_transits"
+ ],
  "ambiguous_flame_sources": {
   "screen": 0,
   "solutions": 0
  },
+ "ambiguous_rv_sources": 0,
  "sources_with_same_type_solutions": {
   "n": 0,
   "first": [],
   "truncated": false
  },
- "astrometric_solutions_total": 169227,
+ "astrometric_solutions_total": 4339110,
  "rows_dropped_null_a0": 0,
- "S1_rows": 3343,
- "S1_rows_ok": true,
- "S2_ns_recall": "21/21",
- "S2_pass": true,
- "S2_weakest_ns_f_m": 0.4113646452251478,
- "S3_candidates_m2_gt_3": 87,
- "S3_known": 2,
- "S3_unflagged_unknown_preregistered_labels": 5,
- "S3_flag_counts": {
-  "giant": 56,
-  "low-significance": 34,
-  "plx-snr<20": 26,
-  "no-FLAME-mass": 14,
-  "none": 5,
-  "e>0.8": 4
+ "screen_descriptive": {
+  "note": "Descriptive only: DR3-style counts on this release's screen (raw DR3 ids for the NS recall). The pre-registered DR4 verdicts are in summary.dr4."
  },
- "S3_labels_on_known_bh": {
-  "4373465352415301632": "low-significance",
-  "5870569352746779008": "giant"
- },
- "bh_candidates_rows": {
-  "rows_total": 87,
-  "rows_kept": 87,
-  "truncated": false
- },
- "screen_points_rows": {
-  "rows_total": 3343,
-  "rows_kept": 3343,
-  "sampled": false
- },
- "R1_BH1": {
-  "m2": [
-   10.976201622304227,
-   13.269841877638449,
-   16.14846161190669
-  ],
-  "deviation_sigma": 1.4079080102000794,
-  "pass_2sigma": true,
-  "period_d": 185.7656578920495
- },
- "R2_BH2": {
-  "m2": [
-   7.95587863589402,
-   8.516815581177534,
-   9.13010890733086
-  ],
-  "deviation_sigma": -0.5811803630400191,
-  "pass_2sigma": true,
-  "period_d": 1352.2889370485916
- },
- "S1_published_m1": {
-  "Gaia BH1": {
-   "m2_published_m1": 12.766056615384867,
-   "pass": true
+ "dr4": {
+  "R": {
+   "Gaia BH1": {
+    "status": "computed",
+    "evaluable": false,
+    "m2": [
+     null,
+     10.358386904372107,
+     null
+    ],
+    "deviation_sigma": null,
+    "note": "covariance not trusted for this release: central values only (README DR4 addendum)",
+    "verdict": "not evaluable"
+   },
+   "Gaia BH2": {
+    "status": "computed",
+    "evaluable": false,
+    "m2": [
+     null,
+     10.278443569297918,
+     null
+    ],
+    "deviation_sigma": null,
+    "note": "covariance not trusted for this release: central values only (README DR4 addendum)",
+    "verdict": "not evaluable"
+   },
+   "Gaia BH3": {
+    "status": "computed",
+    "evaluable": false,
+    "m2": [
+     null,
+     34.49839595113092,
+     null
+    ],
+    "deviation_sigma": null,
+    "note": "covariance not trusted for this release: central values only (README DR4 addendum)",
+    "verdict": "not evaluable"
+   }
   },
-  "Gaia BH2": {
-   "m2_published_m1": 8.513140459128829,
-   "pass": true
+  "S1": {
+   "m2": {
+    "Gaia BH1": 10.358386904372107,
+    "Gaia BH2": 10.278443569297918,
+    "Gaia BH3": 34.49839595113092
+   },
+   "n_evaluable": 3,
+   "verdict": "fail",
+   "screen_rows": 134063,
+   "screen_rows_ok": false
+  },
+  "S2": {
+   "n_candidates": 21,
+   "n_eval": 20,
+   "passed": 20,
+   "needed": 18,
+   "verdict": "pass",
+   "catalogue_recall": "20/21",
+   "rows": [
+    {
+     "gaia_dr3": "2995961897685517312",
+     "resolved": true,
+     "has_solution": false,
+     "passes_cuts": null
+    },
+    {
+     "gaia_dr3": "6481502062263141504",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "5820382041374661888",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1871419337958702720",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "5530442371304582912",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "5136025521527939072",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "4922744974687373440",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1434445448240677376",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "3494029910469026432",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1694708646628402048",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "4637171465304969216",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "5580526947012630912",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1350295047363872512",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "2426116249713980416",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "6328149636482597888",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1058875159778407808",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1801110822095134848",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "2397135910639986304",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1028887114002082432",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "465093354131112960",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    },
+    {
+     "gaia_dr3": "1007185297091149824",
+     "resolved": true,
+     "has_solution": true,
+     "passes_cuts": true
+    }
+   ]
+  },
+  "V": {
+   "n_controls": 24,
+   "n_counted": 23,
+   "n_vetoed": 0,
+   "vetoed": [],
+   "n_rv_applicable": 18,
+   "rv_half_weak": false,
+   "verdict": "pass",
+   "without_solution_or_unresolved": [
+    "2995961897685517312"
+   ]
+  },
+  "F": {
+   "n": 51,
+   "counts": {
+    "unresolved": 0,
+    "solution-gone": 1,
+    "type-vetoed": 0,
+    "insufficient": 0,
+    "rv-vetoed": 0,
+    "mass-below": 41,
+    "period-changed": 0,
+    "persists": 9
+   },
+   "n_rv_applicable": 27,
+   "n_period_dr3_gt_1000d": 28,
+   "dr3_sources_with_several_survivor_rows": 0
+  },
+  "S3": {
+   "verdict": "not evaluable",
+   "reason": "screen not fetched (S1-DR4 row bound)"
+  },
+  "resolution": {
+   "n": 109,
+   "unresolved": 0,
+   "neighbourhood": "gaiadr4.dr3_neighbourhood: 2 matched",
+   "reasons": {}
   }
  },
- "S1_pass": true,
- "D1_dr4_query_ok": true,
- "reference_ids": 109,
  "post_hoc": {
   "note": "Added 2026-11-11 after referee review; not pre-registered. Controls judged on their primary solution from 2026-11-14 (no DR3 verdict or count changes).",
   "controls_vetoed": [],
   "controls_checked": 23,
   "controls_without_solution": [
-   "4318465066420528000"
+   "2995961897685517312"
   ],
   "sources_with_multiple_solutions_among_vetted": {
-   "n": 4,
+   "n": 9,
    "first": [
     "1594082579405063168",
+    "1801110822095134848",
     "1971412013460732928",
-    "5353676837544003200",
-    "6026372005837171072"
+    "2224573745414713984",
+    "3640889032890567040",
+    "5238699738399933952",
+    "5870569352746779008",
+    "6281177228434199296",
+    "6328149636482597888"
    ],
    "truncated": false
-  },
-  "R1b_bh1_vs_dr3_only_paper": {
-   "a0_ours": 3.02072479951189,
-   "a0_paper": [
-    3.0,
-    0.22
-   ],
-   "a0_dev_sigma": 0.0942036341449545,
-   "m2_ours": 13.269841877638449,
-   "m2_paper": [
-    12.8,
-    2.0
-   ],
-   "m2_dev_sigma": 0.23492093881922393
-  },
-  "candidates_vetoed_type": 27,
-  "candidates_vetoed_rv": 6,
-  "literature_refuted_in_list": 4,
-  "survivors_not_known_not_vetoed_not_refuted": 51,
-  "survivors_by_label": {
-   "giant": 22,
-   "giant,low-significance": 21,
-   "giant,low-significance,plx-snr<20": 5,
-   "low-significance,e>0.8": 2,
-   "giant,plx-snr<20": 1
   }
  }
 }
