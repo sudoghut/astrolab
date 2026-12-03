@@ -383,6 +383,24 @@
    "S79b"
   ]
  },
+ "R_PFREE": {
+  "status": "evaluated",
+  "reading_location_S": {
+   "delta": "above K24",
+   "phi": "near K24"
+  },
+  "reading_weight_scan": "more weight overshoots K24's delta",
+  "delta": {
+   "F": 563.2443365873147,
+   "S": 1260.7453313911353
+  },
+  "scan_delta": {
+   "0.5": 703.7804024482824,
+   "1": 756.2396983135138,
+   "2": 906.8201139670241,
+   "4": 1043.8876388942836
+  }
+ },
  "overall": {
   "reading": "mixed",
   "labels": {
