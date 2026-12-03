@@ -534,7 +534,8 @@ def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_gia
         beta = (m2_d / (m1 + m2_d)) * (1.0 - rho)
         lp = 2 * (m2_d / 2) ** 4
         beta_pair = lp / (lp + lum_giant) if np.isfinite(lum_giant) else np.full_like(lp, np.nan)
-        frac = float(np.mean(beta < beta_pair)) if np.isfinite(lum_giant) else np.nan
+        # over all n draws: a dropped draw (non-finite rho, parallax <= 0) counts as not excluded
+        frac = float(np.sum(beta < beta_pair) / n) if np.isfinite(lum_giant) else np.nan
         excl[key] = {"frac_beta_below_pair": frac, "beta_q97.7": float(np.percentile(beta, 97.725)),
                      "beta_pair_q2.3": float(np.percentile(beta_pair, 2.275)) if np.isfinite(lum_giant) else np.nan,
                      "excluded": bool(np.isfinite(frac) and frac >= excl_frac)}
@@ -542,7 +543,7 @@ def rho_mc(row, parallax_bias, parallax_floor, m1_list, n=4000, seed=42, lum_gia
             "f_spec_true_median": float(np.median(f_true)), "m2_parallax_free": m2, "inner_pair": excl}
 
 
-def dark_consistency(mc, m1_list, lum_giant=None):
+def dark_consistency(mc, m1_list):
     """T-082 rule: (i) rho's 2.3-97.7% interval contains 1; (ii) the parallax-free median M2 > M1 for every M1
     available; (iii) for every M1 available the inner pair is excluded per draw (rho_mc: beta < beta_pair in at
     least 97.725% of the draws)."""
