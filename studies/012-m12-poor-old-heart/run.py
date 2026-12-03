@@ -151,6 +151,9 @@ PARAMS = {
                       "pow": ["pow", [1.3909, 4.5585, 0.2285]]},
     "fwd_R0_density_kpc": 8.2,
     "fwd_window": [17100, 18900],
+    # R22-FWD-SC (README 4.17, T-090): self-consistent priors per zero point
+    "fwdsc_n_random_starts": 4,
+    "fwdsc_pit_dmax": 0.05,
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
@@ -187,6 +190,10 @@ CHK_REGISTERED = {"chk_extra_bin": [-1.6, -1.4], "chk_tol": 0.05, "chk_rapo_pixe
 CHK_BOOT_FLOOR = 200
 # README 4.16: a formal R22-FWD run is parts == ["fwd"] with these registered values.
 FWD_PARTS = ["fwd"]
+FWDSC_PARTS = ["fwdsc"]
+FWDSC_REGISTERED = {"fwdsc_n_random_starts": 4, "fwdsc_pit_dmax": 0.05, "fwd_zp_mas": [0.0, 0.02, 0.04],
+                    "fwd_R0_kpc": 8.122, "fwd_rgc_kpc": 4.0, "fwd_window": [17100, 18900], "grid_nodes": 300,
+                    "R0_kpc": 8.2, "t2b_bmin_deg": 5.0, "t2_mh_range": [-99.0, -1.5]}
 FWD_REGISTERED = {"fwd_R0_kpc": 8.122, "fwd_rgc_kpc": 4.0, "fwd_zp_mas": [0.0, 0.02, 0.04],
                   "fwd_densities": {"sph": ["sph", [2.7128]], "sph_wide": ["sph", [3.6]],
                                     "flat": ["flat", [3.7355, 0.3967]], "pow": ["pow", [1.3909, 4.5585, 0.2285]]},
@@ -940,6 +947,10 @@ def main(ctx):
         return main_t2cal(ctx, P)
     if list(P["parts"]) == FWD_PARTS:
         return main_fwd(ctx, P)
+    if list(P["parts"]) == FWDSC_PARTS:
+        return main_fwdsc(ctx, P)
+    if "fwdsc" in P["parts"]:
+        raise ValueError('R22-FWD-SC runs alone: parts = ["fwdsc"] (README 4.17)')
     if "fwd" in P["parts"]:
         raise ValueError('R22-FWD runs alone: parts = ["fwd"] (README 4.16)')
     if "t2cal" in P["parts"]:
@@ -994,6 +1005,84 @@ def main(ctx):
 # R22-CHK (README 4.14, T-070): its own branch, taken before timing, the checkpoint store and any
 # checkpoint handling; it writes only results/r22_chk.json (records with the suffix _chk) and never
 # load.json, summary.json or t1-t6, also when a load check stops.
+
+def main_fwdsc(ctx, P):
+    """R22-FWD-SC (README 4.17, T-090): writes only results/r_fwd_sc.json (records with the suffix _fwdsc)."""
+    if is_formal_run(ctx):
+        off = {k: P[k] for k, v in FWDSC_REGISTERED.items() if P[k] != v}
+        if P["first_download"] is not False:
+            off["first_download"] = P["first_download"]
+        if off:
+            raise ValueError(f"a formal R22-FWD-SC run needs the registered values of README 4.17: {off}")
+    ctx.record_suffix = "_fwdsc"
+    try:
+        paths = fetch_files(ctx, dict(P, first_download=False))      # cache only (README 4.17)
+        mh, kin, joined, load = load_and_check(paths, P, ctx)
+    except D.StopRun as e:
+        out = {"status": "not evaluable", "reason": f"stopped at load: {e.args[0]}", "params": P}
+        ctx.save("r_fwd_sc", out)
+        return {"status": out["status"], "reason": out["reason"]}
+    res = run_fwdsc(P, mh)
+    ctx.save("r_fwd_sc", res | {"params": P})
+    return {"status": res["status"], "label_all": res["label_all"], "label_calibrated": res["label_calibrated"]}
+
+
+def run_fwdsc(P, mh):
+    lo, hi = P["t2_mh_range"]
+    arr = t2_arrays(mh, lo, hi)
+    mask5 = np.abs(arr["b"]) >= P["t2b_bmin_deg"]
+    k = int(P["grid_nodes"])
+    rng = rng_for(P["seed"], "fwdsc")
+    mhv = mh["mh"].to_numpy(float)
+    keep = mhv < max(FW.THRESHOLDS)
+    l, b = mh["l"].to_numpy(float)[keep], mh["b"].to_numpy(float)[keep]
+    plx, err = mh["parallax"].to_numpy(float)[keep], mh["parallax_error"].to_numpy(float)[keep]
+    fits, pits, tables = {}, {}, {}
+    for zp in P["fwd_zp_mas"]:
+        Pz = dict(P, plx_zp_mas=float(zp))
+        z = f"{zp:g}"
+        lik_a = lik_from(arr, "ii", Pz, k)
+        sph = M.fit_sigma(lik_a)
+        lik_b = lik_from(arr, "ii", Pz, k, mask5)
+        flat = M.fit_nm(lik_b, "flat", [M.first_start("flat", sph["sigma"])]
+                        + M.random_starts(rng, "flat", int(P["fwdsc_n_random_starts"])))
+        pw = M.fit_nm(lik_b, "pow", [M.first_start("pow", sph["sigma"], flat["theta"])]
+                      + M.random_starts(rng, "pow", int(P["fwdsc_n_random_starts"])))
+        del lik_a, lik_b
+        flat["at_bound"] = any(M.at_bound(v, lo_, hi_) for v, (lo_, hi_) in zip(flat["theta"], M.BOUNDS["flat"]))
+        pw["at_bound"] = any(M.at_bound(v, lo_, hi_) for v, (lo_, hi_) in zip(pw["theta"], M.BOUNDS["pow"]))
+        dens = {"sph": ("sph", [sph["sigma"]], None), "flat": ("flat", flat["theta"], mask5),
+                "pow": ("pow", pw["theta"], mask5)}
+        fits[z] = {"sph": sph, "flat": flat, "pow": pw}
+        for name, (model, theta, msk) in dens.items():
+            a = arr if msk is None else {kk: v[msk] for kk, v in arr.items() if isinstance(v, np.ndarray)}
+            pit = FW.pit_values(a["l"], a["b"], a["parallax"], a["parallax_error"], a["g"], a["bp_rp"], model, theta,
+                                float(zp), float(P["R0_kpc"]), k=k)
+            pits[f"{name}_zp{z}"] = FW.pit_summary(pit, float(P["fwdsc_pit_dmax"]))
+            p3, pc = FW.inside_probabilities(l, b, plx, err, model, theta, float(zp), float(P["fwd_R0_kpc"]),
+                                             float(P["fwd_rgc_kpc"]), k=k, R0_density=float(P["R0_kpc"]))
+            tables[f"{name}_zp{z}"] = {"r3d": FW.expected_counts(mhv[keep], p3),
+                                       "rcyl": FW.expected_counts(mhv[keep], pc)}
+    lo_w, hi_w = P["fwd_window"]
+    zs = [f"{zp:g}" for zp in P["fwd_zp_mas"]]
+
+    def gate(names):
+        if not names:
+            return "no calibrated prior"
+        per = {n: FW.window_label([tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] for z in zs], lo_w, hi_w)
+               for n in names}
+        by_zp = {z: [tables[f"{n}_zp{z}"]["rcyl"]["-1.5"]["expected"] for n in names] for z in zs}
+        return FW.density_gate(per, by_zp, lo_w, hi_w), per
+
+    names = ["sph", "flat", "pow"]
+    label_all, per_all = gate(names)
+    cal = [n for n in names if all(pits[f"{n}_zp{z}"]["calibrated"] for z in zs)]
+    g2 = gate(cal)
+    label_cal, per_cal = (g2, {}) if isinstance(g2, str) else g2
+    return {"status": "evaluated", "label_all": label_all, "label_calibrated": label_cal, "calibrated_densities": cal,
+            "per_density_all": per_all, "fits": fits, "pit": pits, "tables": tables, "n_t2a": int(arr["l"].size),
+            "n_t2b": int(mask5.sum())}
+
 
 def main_fwd(ctx, P):
     """R22-FWD (README 4.16, T-072): writes only results/r_fwd.json (records with the suffix _fwd)."""

@@ -91,3 +91,44 @@ def density_gate(labels, counts_by_zp=None, lo=17100.0, hi=18900.0):
     vals = list(labels.values())
     return vals[0] if vals and all(v == vals[0] for v in vals) else "undetermined (density)"
 
+
+def pit_values(l_deg, b_deg, plx_raw, plx_err, g, bp_rp, model, theta, zp, R0, k=300, dmin=0.2, dmax=30.0,
+               chunk=4096):
+    """README 4.17: PIT of each star's raw parallax under the prior n(plx) ~ plx^-4 rho, its error and the version
+    (ii) selection cut (raw parallax < cut): int n Phi((plx_raw - plx + zp)/s) / int n Phi((cut - plx + zp)/s)."""
+    from scipy.special import ndtr
+    from model012 import cut_ii
+    d, plx, w = dist_grid(dmin, dmax, k)
+    l = np.radians(np.asarray(l_deg, float))
+    b = np.radians(np.asarray(b_deg, float))
+    pr = np.asarray(plx_raw, float)
+    s = np.asarray(plx_err, float)
+    cut = cut_ii(np.asarray(g, float), np.asarray(bp_rp, float))
+    out = np.full(len(pr), np.nan)
+    base = np.log(w) - 4.0 * np.log(plx)
+    for i0 in range(0, len(pr), chunk):
+        sl = slice(i0, i0 + chunk)
+        cb, sb, cl = np.cos(b[sl])[:, None], np.sin(b[sl])[:, None], np.cos(l[sl])[:, None]
+        dd = d[None, :]
+        r2 = dd * dd - 2.0 * dd * R0 * cb * cl + R0 * R0
+        z2 = (dd * sb) ** 2
+        lw = base[None, :] + log_density(model, theta, r2, z2)
+        lw -= lw.max(axis=1, keepdims=True)
+        wt = np.exp(lw)
+        num = (wt * ndtr((pr[sl][:, None] - plx[None, :] + zp) / s[sl][:, None])).sum(axis=1)
+        den = (wt * ndtr((cut[sl][:, None] - plx[None, :] + zp) / s[sl][:, None])).sum(axis=1)
+        out[sl] = num / den
+    return out
+
+
+def pit_summary(pit, d_max=0.05):
+    """KS distance of the PITs from uniform, decile counts, and the README 4.17 'calibrated' flag."""
+    p = np.sort(pit[np.isfinite(pit)])
+    n = len(p)
+    if not n:
+        return {"n": 0, "D": float("nan"), "calibrated": False}
+    i = np.arange(1, n + 1)
+    dks = float(max(np.max(i / n - p), np.max(p - (i - 1) / n)))
+    dec = np.histogram(p, bins=np.linspace(0, 1, 11))[0]
+    return {"n": int(n), "D": dks, "deciles": [int(x) for x in dec], "calibrated": bool(dks <= d_max)}
+
