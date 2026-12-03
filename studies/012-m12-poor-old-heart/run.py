@@ -152,7 +152,7 @@ PARAMS = {
     "fwd_R0_density_kpc": 8.2,
     "fwd_window": [17100, 18900],
     # running
-    "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
+    "parts": ["fwd"],
     "timing_evals": 5,
     "stop_after_hours": 10.0,          # pause (checkpointed) after this long; 0 = no limit
     "checkpoint_subdir": "s012_checkpoints",
