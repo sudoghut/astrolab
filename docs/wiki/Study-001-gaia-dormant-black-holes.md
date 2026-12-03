@@ -444,6 +444,12 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
+- 2026-12-03: post hoc (T-088), the margins of 5296919570584886016 under the rule: it passes only because one condition
+  still holds for the lowest primary mass tried (0.7 times FLAME's); there a giant 0.056 dex brighter, or a parallax
+  zero-point off by about 7.5 microarcseconds, would flip it, while with FLAME's nominal mass it survives up to a giant
+  about twice as bright (referee). The public-catalogue check could not be run (the CDS services were unavailable) and
+  will be retried once (T-089). This line of checks on the source stops here: a spectrum is what could decide it. No
+  black-hole claim.
 - 2026-12-03: post hoc (T-087), the rule's offset measured directly among reference giants at the candidate's own
   distance is zero within its error, and with it 5296919570584886016 stays "consistent with a dark companion by the
   rule". The pre-set check of T-086's parallax term reads "not reproduced by the reference selection" (the expectation
@@ -793,6 +799,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-03：事后（T-088），5296919570584886016 在规则下的余量：它之所以通过，只是因为在所试的最低主星质量（FLAME 值的 0.7 倍）下一条条件仍然成立；在那里，巨星亮 0.056 dex，或视差零点偏约 7.5 微角秒，就会使它翻转；而用 FLAME 的名义质量时，巨星要亮约一倍它才翻转（审稿）。公开星表检查没能运行（CDS 服务不可用），将重试一次（T-089）。对该源的这一系列检验到此为止：能决定它的是光谱。不作黑洞声明。
 - 2026-12-03：事后（T-087），在与候选同一距离上的参考巨星中直接测得的规则偏移在误差内为零，用它时 5296919570584886016 仍"按规则与暗伴星相容"。对 T-086 视差项的预设检验读为"不能由参考样本的选择重现"（"能重现"的预期不成立）；审稿人认为该项是小的选择偏差加偶然涨落。审稿人对这一系列检验的总体判断：该候选只是勉强通过（在所试的最低主星质量下，巨星稍亮一些或视差噪声稍大一些——两者都合理——就会使一条条件不通过），规则不能把它与隐藏的类太阳三星区分开，继续在 Gaia 上定标也解决不了；光谱才能解决。不作黑洞声明。下一步是紫外与颜色检查（T-088）。
 - 2026-12-03：事后（T-086），在与候选信噪比匹配的参考巨星上重新拟合误差模型：在这个模型下 5296919570584886016 不再满足规则（在所试的最低主星质量下，三条条件之一降到 97.7% 的门槛以下，为 0.82–0.91），因此没有候选满足规则。审稿人认为这一变化不稳健：匹配的巨星比该候选近得多，视差项是外推出来的，而在候选所处距离上的直接检验看不到偏移；它很可能是选择效应（机制尚未检验，T-087）。稳健的是该候选处在规则的边缘。它的状态仍未定（不作黑洞声明）；下一步在候选所处距离上直接测量（T-087）。
 - 2026-12-03：事后（T-085），在约 2,700 颗伴星太轻、不会发光的 Gaia 巨星上实测了规则的误差模型。预设的读数是"规则的误差模型不充分"（一个小的共同视差项），运行前写明的预期大多不成立：这些巨星的比值 rho 略高于 1 而不是低于 1，所以候选偏低的 rho 不能用规则的定标误差解释，它指向伴星的光或候选特有的效应。审稿人认为那个小的视差项是这个参考样本的选择效应，将在 T-086 中检验。在实测误差下，5296919570584886016 仍"与暗伴星相容"（不作黑洞声明），全样本仍不能排除发光伴星。
