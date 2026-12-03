@@ -470,10 +470,11 @@ parallaxes are low: no parallax zero-point is applied. DR4 publishes `gaia_sourc
 the DR4 dormant-black-hole paper (Gaia Collaboration, Mazeh et al., arXiv:2612.04279, numbers as reported by the
 referee and not yet checked against the paper) uses corrected parallaxes 0.055-0.061 mas larger than ours. With
 those, the central M2 would be about 9.67, 8.53 and 31.41 Msun, all within 2 sigma (referee's recomputation). So
-the BH2 "post-hoc fail" is not evidence of tension with El-Badry et al. 2023b; it reflects the uncorrected parallax
-of an astrometry-only solution. BH1's pass rests on a DR4 archive uncertainty (±0.87) several times the improved-orbit
-precision; BH3's sigma_ours (0.71) depends on the a0-period correlation of 1.00 (without the correlations it is
-2.45). A zero-point-corrected rerun with a parallax floor is registered as T-081.
+the BH2 "post-hoc fail" should not be read as evidence of tension with El-Badry et al. 2023b; it probably reflects
+the uncorrected parallax of an astrometry-only solution (to be checked in T-081). BH1's pass rests on a DR4 archive
+uncertainty (±0.86) about 4-5 times the published mass uncertainties (0.18 in El-Badry et al. 2023a, 0.20 reported
+for the DR4 paper); BH3's sigma_ours (0.71) depends on the a0-period correlation of 1.00 (without the correlations
+it is 2.45, referee's recomputation). A zero-point-corrected rerun with a parallax floor is registered as T-081.
 
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
