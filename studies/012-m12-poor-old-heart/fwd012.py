@@ -2,8 +2,9 @@
 
 For each star, the posterior over its true parallax is the T2 line-of-sight prior n(plx) ~ plx^-4 rho(r, z)
 times the Gaussian likelihood of its observed parallax (plus a zero point); the probability that the true
-radius (3D or cylindrical) is below rgc is summed over the stars below each [M/H] threshold. Selection on observed
-quantities cancels in this posterior; the luminosity function is not in the prior (as in T2a)."""
+radius (3D or cylindrical) is below rgc is summed over the stars below each [M/H] threshold. The posterior
+conditions on the parallax alone: selection that depends only on the parallax cancels, but the magnitude and
+luminosity cuts carry distance information through the luminosity function, which is not modelled (as in T2a)."""
 import numpy as np
 
 from model012 import dist_grid
