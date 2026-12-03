@@ -13,7 +13,8 @@ import pandas as pd
 
 from astrolab import orbits
 from astrolab.results import to_jsonable
-from screen import ASTROMETRIC_TYPES, FLAME_COLS, SCHEMAS, mass_function_subquery, screen_adql, screen_from_where
+from screen import (AP_TABLES, ASTROMETRIC_TYPES, FLAME_COLS, ORBIT_ERR_PARAMS, ORBIT_RAW_COLUMNS, SCHEMAS,
+                    mass_function_subquery, orbit_from, screen_adql, screen_from_where)
 import selection as sel
 
 # Knobs (AGENTS.md section 2). Read inside main(); saved with the results.
@@ -23,7 +24,12 @@ PARAMS = {
     "plx_snr_min": 5.0,       # parallax S/N cut
     "m2_bh_min": 3.0,         # companion mass above which a source is a BH candidate [Msun]
     "rv_ratio_min": 0.5,      # RV veto: rv_amplitude_robust < this x predicted min-to-max RV
-    "unvalidated_types": ["OrbitalAlternative", "OrbitalTargetedSearch"],  # type veto (Holl et al. 2023)
+    # Type veto. DR3: ["OrbitalAlternative", "OrbitalTargetedSearch"] (Holl et al. 2023; kept in
+    # results/dr3/summary.json). DR4 (2026-12-03, from the DR4 documentation only, log.md):
+    # OrbitalPoorlyConstrained ("bonus" solutions, significance < 5, a significant portion may be noise)
+    # and OrbitalAlternative ("mainly for low S/N systems"; DR3's non-validated type). DR4 has no
+    # OrbitalTargetedSearch type.
+    "unvalidated_types": ["OrbitalAlternative", "OrbitalPoorlyConstrained"],
 }
 
 # Per-release constants. Part of the pre-registration (README DR4 addendum): changes are recorded.
@@ -39,12 +45,18 @@ RELEASES = {
     # table that TAP_SCHEMA does not list, or lists without these columns, stops the run before any
     # source-level data are fetched.
     "dr4": {"label": "Gaia DR4", "rv_veto": {"max_period_d": 1000.0, "max_ecc": 0.8},
+            # 2026-12-03: DR4 reference epoch 2017.5 (gaia_source.ref_epoch) -> 1.5. covariance_trusted stays
+            # False: DR4 correlations are over Campbell elements (bit_index order), and astrolab.orbits
+            # propagates Thiele-Innes covariances (a core-library change with its own review).
             "covariance_trusted": False, "epoch_gap_yr": 1.5,
             # The column must exist in TAP_SCHEMA, or the run stops. On release day (logged before the
             # vetting query): keep it, replace it by a documented successor with the same definition, or
             # set None when the release has neither (then the RV veto is not applicable).
-            "rv_amplitude_column": "rv_amplitude_robust",
-            "neighbourhood": {"table": "dr3_neighbourhood", "old": "dr3_source_id", "new": "dr4_source_id",
+            # 2026-12-03 (information barrier, log.md): DR4 moved rv_amplitude_robust (same definition) from
+            # gaia_source to all_source_rvs; rv_nb_transits stays in gaia_source.
+            "rv_amplitude_column": "rv_amplitude_robust", "rv_amplitude_table": "all_source_rvs",
+            # 2026-12-03: TAP_SCHEMA lists dr3_neighbourhood with the DR4 id in source_id.
+            "neighbourhood": {"table": "dr3_neighbourhood", "old": "dr3_source_id", "new": "source_id",
                               "distance": "angular_distance", "distance_to_arcsec": 0.001}},
 }
 
@@ -79,6 +91,22 @@ CORE_COLUMNS = {
                                          "center_of_mass_velocity", "eccentricity", "period", "t_periastron"]
                              for c in (p, f"{p}_error")],
 }
+
+
+def _release_of_schema(schema):
+    rel = next((k for k, v in SCHEMAS.items() if v == schema), None)
+    if rel is None:
+        raise SystemExit(f"schema {schema!r} is not in screen.SCHEMAS {SCHEMAS}")
+    return rel
+
+
+def core_columns(release):
+    """CORE_COLUMNS under the release's physical table and column names (TAP_SCHEMA check)."""
+    return {"gaia_source": CORE_COLUMNS["gaia_source"],
+            AP_TABLES[release]: CORE_COLUMNS["astrophysical_parameters"],
+            "nss_two_body_orbit": ORBIT_RAW_COLUMNS.get(release) or CORE_COLUMNS["nss_two_body_orbit"]}
+
+
 # Orbit columns identifying one solution (a LEFT JOIN that doubles a row repeats these exactly).
 SOLUTION_KEY = ["source_id", "nss_solution_type", "period", "a_thiele_innes", "b_thiele_innes",
                 "f_thiele_innes", "g_thiele_innes"]
@@ -202,24 +230,28 @@ def available_columns(ctx, schema, label, rv_col="rv_amplitude_robust"):
 
     rv_col: the release's RV-amplitude column; reported under the canonical name rv_amplitude_robust.
     """
-    names = ", ".join(f"'{schema}.{t}'" for t in CORE_COLUMNS)
+    release = _release_of_schema(schema)
+    core = core_columns(release)
+    ap_table = AP_TABLES[release]
+    rv_table = RELEASES[release].get("rv_amplitude_table", "gaia_source")
+    names = ", ".join(f"'{schema}.{t}'" for t in sorted(set(core) | {rv_table}))
     meta = ctx.tap(f"SELECT table_name, column_name FROM tap_schema.columns WHERE table_name IN ({names})",
                    label="columns (TAP_SCHEMA)", release=label, max_rows=5000)
     have = {(str(t).split(".")[-1].lower(), str(c).split(".")[-1].lower())
             for t, c in zip(meta.table_name, meta.column_name)}
-    missing_core = [f"{t}.{c}" for t, cols in CORE_COLUMNS.items() for c in cols if (t, c) not in have]
+    missing_core = [f"{t}.{c}" for t, cols in core.items() for c in cols if (t, c) not in have]
     if missing_core:
         raise SystemExit(f"TAP_SCHEMA lists no {missing_core} for schema {schema}: the metadata lookup failed "
                          f"(table renamed or table_name format differs). Fix before running; nothing written.")
-    if rv_col is not None and ("gaia_source", rv_col.lower()) not in have:
-        raise SystemExit(f"RV amplitude column {schema}.gaia_source.{rv_col} is not in TAP_SCHEMA: set "
+    if rv_col is not None and (rv_table, rv_col.lower()) not in have:
+        raise SystemExit(f"RV amplitude column {schema}.{rv_table}.{rv_col} is not in TAP_SCHEMA: set "
                          f"RELEASES[...]['rv_amplitude_column'] to its documented successor, or to None if the "
                          f"release has none (logged, information barrier); nothing written")
 
     def present(t, c):
         if c == "rv_amplitude_robust":
             return rv_col is not None
-        return (t, c) in have
+        return ((ap_table if t == "astrophysical_parameters" else t), c) in have
     return {c for t, cols in OPTIONAL_COLUMNS.items() for c in cols if present(t, c)}
 
 
@@ -230,20 +262,27 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
     """
     optional = set(OPTIONAL_COLUMNS["gaia_source"] + OPTIONAL_COLUMNS["astrophysical_parameters"]) \
         if optional is None else set(optional)
-    o_cols = ", ".join(f"o.{p}, o.{p}_error" for p in ERR_PARAMS)
-    g_opt = "".join((f", g.{rv_col} AS rv_amplitude_robust" if c == "rv_amplitude_robust" and rv_col not in (c, None)
+    release = _release_of_schema(schema)
+    err_params = ORBIT_ERR_PARAMS[release]
+    rv_table = RELEASES[release].get("rv_amplitude_table", "gaia_source")
+    rv_sep = "rv_amplitude_robust" in optional and rv_col is not None and rv_table != "gaia_source"
+    o_cols = ", ".join(f"o.{p}, o.{p}_error" for p in err_params)
+    g_opt = "".join(("" if c == "rv_amplitude_robust" and rv_sep
+                     else f", g.{rv_col} AS rv_amplitude_robust" if c == "rv_amplitude_robust" and rv_col not in (c, None)
                      else f", g.{c}") for c in OPTIONAL_COLUMNS["gaia_source"] if c in optional)
+    rv_sel = f", rv.{rv_col} AS rv_amplitude_robust" if rv_sep else ""
+    rv_join = f"LEFT OUTER JOIN {schema}.{rv_table} AS rv ON rv.source_id = o.source_id " if rv_sep else ""
     ap_opt = [c for c in OPTIONAL_COLUMNS["astrophysical_parameters"] if c in optional]
     ap_sel = "".join(f", ap.{c}" for c in ap_opt)
-    ap_join = (f"LEFT OUTER JOIN {schema}.astrophysical_parameters AS ap ON ap.source_id = o.source_id "
+    ap_join = (f"LEFT OUTER JOIN {schema}.{AP_TABLES[release]} AS ap ON ap.source_id = o.source_id "
                if ap_opt else "")
     frames = []
     for chunk in _chunks(ids):
         frames.append(ctx.tap(
             f"SELECT o.source_id, o.nss_solution_type, {o_cols}, o.bit_index, o.corr_vec, o.significance, "
-            f"o.goodness_of_fit, o.flags, g.phot_g_mean_mag, g.bp_rp, g.ruwe{g_opt}{ap_sel} "
-            f"FROM {schema}.nss_two_body_orbit AS o JOIN {schema}.gaia_source AS g ON g.source_id = o.source_id "
-            f"{ap_join}WHERE o.source_id IN ({_ids(chunk)})",
+            f"o.goodness_of_fit, o.flags, g.phot_g_mean_mag, g.bp_rp, g.ruwe{g_opt}{rv_sel}{ap_sel} "
+            f"FROM {orbit_from(release)} AS o JOIN {schema}.gaia_source AS g ON g.source_id = o.source_id "
+            f"{ap_join}{rv_join}WHERE o.source_id IN ({_ids(chunk)})",
             label=f"{what} solutions", release=label, max_rows=SCREEN_ROWS_MAX))
     df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     if df.empty:   # typed empty frame: a later concat must not turn 19-digit ids into float64
@@ -251,7 +290,8 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
                                         else "float64") for c in SOLUTION_KEY + ["significance", "goodness_of_fit",
                                                                                  "parallax", "parallax_error",
                                                                                  "period_error", "eccentricity"]})
-    for c in OPTIONAL_COLUMNS["gaia_source"] + OPTIONAL_COLUMNS["astrophysical_parameters"]:
+    absent = [f"{p}{e}" for p in ERR_PARAMS if p not in err_params for e in ("", "_error")]
+    for c in OPTIONAL_COLUMNS["gaia_source"] + OPTIONAL_COLUMNS["astrophysical_parameters"] + absent:
         if c not in df:
             df[c] = np.nan
     df["source_id"] = df.source_id.astype("int64")
@@ -261,7 +301,7 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
     dup = df.duplicated(SOLUTION_KEY, keep=False)
     n_amb = int(df.source_id[dup].nunique())
     if dup.any():
-        for c in OPTIONAL_COLUMNS["astrophysical_parameters"]:
+        for c in OPTIONAL_COLUMNS["astrophysical_parameters"] + (["rv_amplitude_robust"] if rv_sep else []):
             df.loc[dup, c] = np.nan
         df = df.drop_duplicates(SOLUTION_KEY).reset_index(drop=True)
     df.attrs["ambiguous_flame_sources"] = n_amb
@@ -703,7 +743,8 @@ def main(ctx):
             "bh_candidates_rows": cap_info, "screen_points_rows": thin_info,
         }
 
-    summary["astrometric_solutions_total"] = ctx.count(f"{schema}.nss_two_body_orbit WHERE a_thiele_innes IS NOT NULL")
+    o_from = orbit_from(release) + ("" if release == "dr3" else " AS o")
+    summary["astrometric_solutions_total"] = ctx.count(f"{o_from} WHERE a_thiele_innes IS NOT NULL")
     summary["rows_dropped_null_a0"] = ctx.count(f"({mass_function_subquery(release, params['plx_snr_min'])}) AS q "
                                                 f"WHERE q.a0_mas IS NULL")
     post_hoc = {"note": "Added 2026-11-11 after referee review; not pre-registered. Controls judged on their "

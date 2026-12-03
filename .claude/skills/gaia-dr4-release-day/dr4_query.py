@@ -82,6 +82,16 @@ def _in(ids):
     return ", ".join(str(int(x)) for x in ids)
 
 
+def _orbits(schema):
+    """FROM item of a schema's orbits under DR3 column names (screen.orbit_from)."""
+    from screen import ORBIT_VIEW_COLUMNS, SCHEMAS, orbit_from
+    s = _ident(schema)
+    release = next((k for k, v in SCHEMAS.items() if v == s), None)
+    if release is None:
+        raise SystemExit(f"schema {s!r} is not in screen.SCHEMAS {SCHEMAS}: update the mapping first")
+    return orbit_from(release) + (" AS o" if release in ORBIT_VIEW_COLUMNS else "")
+
+
 def queries(cmd, arg):
     if cmd == "schemas":
         return {"schemas": "SELECT schema_name FROM tap_schema.schemas"}
@@ -90,9 +100,10 @@ def queries(cmd, arg):
     if cmd == "columns":
         return {"columns": f"SELECT column_name, unit, description FROM tap_schema.columns WHERE table_name = {_q(arg)}"}
     if cmd == "types":
-        s = _ident(arg)
+        # on the release's orbit view (screen.orbit_from): DR3 column names; on DR4 the Thiele-Innes
+        # constants are published or converted from the published Campbell elements
         return {"types": f"SELECT nss_solution_type, COUNT(*) AS n, COUNT(a_thiele_innes) AS n_thiele_innes "
-                         f"FROM {s}.nss_two_body_orbit GROUP BY nss_solution_type"}
+                         f"FROM {_orbits(arg)} GROUP BY nss_solution_type"}
     if cmd == "resolve":
         s = _ident(arg)
         return {"gaia_source": f"SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM {s}.gaia_source "
@@ -106,7 +117,7 @@ def count_from_wheres(release):
     if release not in SCHEMAS:
         raise SystemExit(f"count takes a release key of screen.SCHEMAS {sorted(SCHEMAS)}, not {release!r}")
     return {"screen": screen_from_where(release, PARAMS["fm_min"], PARAMS["plx_snr_min"]),
-            "astrometric_total": f"{SCHEMAS[release]}.nss_two_body_orbit WHERE a_thiele_innes IS NOT NULL"}
+            "astrometric_total": f"{_orbits(SCHEMAS[release])} WHERE a_thiele_innes IS NOT NULL"}
 
 
 def archive(release, dry):
