@@ -1058,7 +1058,7 @@ Post hoc; changes no earlier label. It answers the R22-FWD referee (F2, F5, F9):
   2. Over the calibrated priors only (a density counts if its prior is calibrated at every zero point; this is not an
      estimate of the zero point): the density gate's label; "no calibrated prior" if none is.
   For both, a label other than "undetermined" gets the suffix "(rests on an at-bound or unconverged fit)" if a count
-  inside the window comes from a fit at a bound or (flattened, power law) not converged at any start.
+  inside the window comes from a fit at a bound or (flattened, power law) whose best start did not converge.
 - *Seen before writing this.* R22-FWD's results and its referee's quick refits (spherical σ 3.509/2.713/2.425 kpc, counts
   18,685/21,896/22,580; power law 18,130/20,727/21,432 with r_c at the 3 kpc bound at zp 0; the spherical σ 2.71 prior's
   PIT top decile 9,899 against 3,058 expected; the power law's PIT nearly uniform). No PIT distance has been computed.
