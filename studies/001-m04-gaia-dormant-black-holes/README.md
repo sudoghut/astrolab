@@ -389,7 +389,8 @@ quantities with their uncertainties. For every AstroSpectroSB1 survivor with a b
   least 97.725% of the draws. All three must hold. (Revised the same day after the dual gate, before the run: the
   first draft used the median M2 and the FLAME M1 only.) L_giant depends on the distance, so (iii) is not
   parallax-free, and its uncertainty is not propagated. Draws with a non-finite rho or a parallax ≤ 0 are dropped
-  and their number recorded (`n_ok`); a source with no valid draw is "not evaluable".
+  and their number recorded (`n_ok`); in (iii) a dropped draw counts as not excluded (the fraction is over all
+  draws); a source with no valid draw is "not evaluable"; a source without `lum_flame` cannot satisfy (iii).
 - *Known answer (BH3).* With the paper's M1 (0.76): passes if rho's interval contains 1 and the parallax-free M2 is
   within 2 sigma_paper of 32.70 (the original paper's value, as for R3; the DR4 paper's 31.11 uses an improved orbit).
   `post_hoc_dr4.t082.reading` is "ok", "known answer failed" or "known answer not evaluable"; the survivor readouts
