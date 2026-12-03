@@ -33,7 +33,10 @@ PARAMS = {
     # Post-hoc DR4 decomposition (T-078, 2026-12-03; README section 2): readouts only, no verdict changes.
     # A partial --set post_hoc={...} is merged with these defaults (post_hoc_params).
     "post_hoc": {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
-                 "exclude_types": ["VIMO", "AstroSpectroSB2"]},
+                 "exclude_types": ["VIMO", "AstroSpectroSB2"],
+                 # T-081 (2026-12-03): DR4 parallax bias (gaia_source.tentative_parallax_bias, subtracted) and the
+                 # 7 micro-arcsec floor of the DR4 dormant-black-hole paper (arXiv:2612.04279, Sect. 2.1)
+                 "plx_floor_mas": 0.007},
 }
 
 # Per-release constants. Part of the pre-registration (README DR4 addendum): changes are recorded.
@@ -414,7 +417,7 @@ def ns_recall(ctx, release, label, screen_df):
 # ---------------------------------------------------------------------------------------------
 # Targets (R1-R3)
 
-def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=False):
+def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=False, plx_bias=None):
     """id_map: name -> source_id in this release (None: unresolved). sol: vetted solutions.
 
     post_hoc_dr4: also the post-hoc DR4-covariance Monte Carlo (T-077; README section 2, "Post-hoc R1-R3 with the
@@ -473,22 +476,48 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
             ctx.log(f"{name}: central M2 = {c['m2']:.2f} ({why}; not evaluable)")
         if post_hoc_dr4:
             rec["post_hoc_dr4_covariance"] = post_hoc_dr4_mass(ctx, name, row, t)
+            if plx_bias is not None:            # T-081
+                rec["post_hoc_dr4_bias_corrected"] = post_hoc_dr4_mass(
+                    ctx, name, row, t, parallax_bias=plx_bias.get(int(sid), np.nan),
+                    parallax_floor=post_hoc_params(params)["plx_floor_mas"])
         out.append(rec)
     return out, targets
 
 
 POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
-                     "exclude_types": ["VIMO", "AstroSpectroSB2"]}
+                     "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007}
+
+# DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
+# companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
+DR4_PAPER_M2 = {"Gaia BH1": (8.69, 0.20, 0.20), "Gaia BH2": (8.89, 0.15, 0.15), "Gaia BH3": (31.11, 0.60, 0.62)}
+
+
+def fetch_parallax_bias(ctx, schema, label, ids):
+    """T-081: gaia_source.tentative_parallax_bias [mas] of `ids` (DR4); missing or NULL -> NaN."""
+    ids = sorted({int(i) for i in ids})
+    if not ids:
+        return {}
+    frames = [ctx.tap(f"SELECT source_id, tentative_parallax_bias FROM {schema}.gaia_source "
+                      f"WHERE source_id IN ({_ids(c)})", label="parallax bias (T-081)", release=label,
+                      max_rows=len(c) + 10) for c in _chunks(ids)]
+    df = pd.concat(frames, ignore_index=True)
+    out = {int(r.source_id): float(r.tentative_parallax_bias) if pd.notna(r.tentative_parallax_bias) else np.nan
+           for r in df.itertuples()}
+    return {i: out.get(i, np.nan) for i in ids}
 
 
 def post_hoc_params(params):
     return {**POST_HOC_DEFAULTS, **(params.get("post_hoc") or {})}
 
 
-def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42):
-    """T-077, post hoc: R1-R3's rule with the DR4 covariance over Campbell elements (astrolab.orbits)."""
+def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42, parallax_bias=0.0, parallax_floor=0.0):
+    """T-077, post hoc: R1-R3's rule with the DR4 covariance over Campbell elements (astrolab.orbits); T-081: with the
+    parallax bias subtracted and a floor added in quadrature."""
     try:
-        mc = orbits.sample_companion_mass_dr4(row, t["m1"], t["m1_err"], n=n, seed=seed)
+        if not np.isfinite(parallax_bias):
+            raise ValueError("no tentative_parallax_bias for this source")
+        mc = orbits.sample_companion_mass_dr4(row, t["m1"], t["m1_err"], n=n, seed=seed,
+                                              parallax_bias=parallax_bias, parallax_floor=parallax_floor)
     except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
         ctx.log(f"{name}: post-hoc DR4 covariance failed ({type(e).__name__}: {e})")
         return {"status": "not evaluable", "label": f"not evaluable ({type(e).__name__}: {e})",
@@ -500,11 +529,19 @@ def post_hoc_dr4_mass(ctx, name, row, t, n=20000, seed=42):
     dev = (m2[1] - t["m2_paper"]) / comb
     ctx.log(f"{name}: post-hoc DR4 covariance M2 = {m2[1]:.2f} (+{m2[2] - m2[1]:.2f}/-{m2[1] - m2[0]:.2f}) vs paper "
             f"{t['m2_paper']} -> {dev:+.2f} sigma")
-    return {"status": "computed", "m2": m2, "f_m": q(mc["f_m"]), "a0_mas": q(mc["a0_mas"]),
+    rec = {"status": "computed", "m2": m2, "f_m": q(mc["f_m"]), "a0_mas": q(mc["a0_mas"]),
             "parallax": q(mc["parallax"]), "deviation_sigma": float(dev), "sigma_combined": comb,
             "pass_2sigma": bool(abs(dev) < 2), "label": "post-hoc pass" if abs(dev) < 2 else "post-hoc fail",
             "n": n, "seed": seed,
             "note": "post hoc (T-077): not the pre-registered R1-R3, which stay not evaluable"}
+    if parallax_bias or parallax_floor:
+        rec.update(parallax_bias=float(parallax_bias), parallax_floor=float(parallax_floor),
+                   note="post hoc (T-081: bias-corrected parallax, floor): not the pre-registered R1-R3")
+        ref = DR4_PAPER_M2.get(name)
+        if ref is not None:
+            sig_ref = ref[1] if m2[1] > ref[0] else ref[2]
+            rec["vs_dr4_paper"] = {"m2": ref[0], "deviation_sigma": float((m2[1] - ref[0]) / np.hypot(sig, sig_ref))}
+    return rec
 
 
 def post_hoc_targets(repro, ref_dir, shift):
@@ -568,7 +605,8 @@ def resolve_dr3_ids(ctx, schema, label, rel, ref_dir, nbs=None):
     return res
 
 
-def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, ref_dir, s3_sol, s3_count):
+def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, ref_dir, s3_sol, s3_count,
+                 plx_bias=None):
     """All DR4 criteria from data already fetched (no network here). Returns (summary, survivors, new_cands).
 
     s3_sol: vetted solutions of the screen sources with M2 > m2_bh_min, or None if the stop rule fired.
@@ -658,6 +696,13 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                        m2_dr4_with_dr3_m1=float(orbits.companion_mass(c4["f_m"], float(ref["m1_used"]))),
                        grvs_mag=p.get("grvs_mag"), giant="giant" in flag_row(pd.Series(p)), veto_rv=bool(p["veto_rv"]),
                        flame_dr4_finite=bool(np.isfinite(p.get("mass_flame", np.nan))))
+            if plx_bias is not None:            # T-081: bias-corrected parallax (no label uses it)
+                bias = plx_bias.get(int(p["source_id"]), np.nan)
+                fm_c = float(sel.shifted_fm(c4["f_m"], float(p["parallax"]), -bias)) if np.isfinite(bias) else np.nan
+                row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
+                           m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
+                           m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
+                           if np.isfinite(fm_c) else np.nan)
         else:
             row["has_dr4"] = False
         f_rows.append(row)
@@ -696,6 +741,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
 
     post = sel.post_hoc_survivors(f_rows, ph, m2_min)
     post["d_controls"] = post_ctrl
+    if plx_bias is not None:                    # T-081
+        post["f_bias_corrected"] = sel.bias_corrected_counts(f_rows, m2_min)
     return {"R": r, "S1": s1, "S2": s2, "V": v, "F": f, "S3": s3, "_post_hoc": post,
             "resolution": {"n": len(res), "unresolved": int(res.dr4_id.isna().sum()),
                            "neighbourhood": res.attrs.get("neighbourhood", "not used"),
@@ -763,8 +810,9 @@ def main(ctx):
     if s3_sol is True:
         s3_sol = sol
 
+    plx_bias = fetch_parallax_bias(ctx, schema, label, sol.source_id) if release == "dr4" else None   # T-081
     repro, targets = reproduce_targets(ctx, params, rel, id_map, sol, target_positions(ctx, schema, label, id_map),
-                                       post_hoc_dr4=(release == "dr4"))
+                                       post_hoc_dr4=(release == "dr4"), plx_bias=plx_bias)
     out["targets"], out["reproduction"] = targets, repro
 
     # Controls: vetoed if the primary solution is vetoed (README s5 note 2026-11-14). Ids in this release.
@@ -903,7 +951,8 @@ def main(ctx):
         summary["screen_descriptive"] = dict(screen_desc, note=(
             "Descriptive only: DR3-style counts on this release's screen (raw DR3 ids for the NS recall). "
             "The pre-registered DR4 verdicts are in summary.dr4."))
-        dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count)
+        dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count,
+                                             plx_bias=plx_bias)
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}
@@ -914,6 +963,7 @@ def main(ctx):
         ph = post_hoc_params(params)
         post["b_targets"] = post_hoc_targets(repro, ref_dir, ph["plx_shift_mas"])
         post["r_dr4_covariance"] = {r["name"]: r.get("post_hoc_dr4_covariance") for r in repro}   # T-077
+        post["r_dr4_bias_corrected"] = {r["name"]: r.get("post_hoc_dr4_bias_corrected") for r in repro}   # T-081
         keep_types = [t for t in rel["astrometric_types"] if t not in ph["exclude_types"]]
         post["e_screen_rows_without"] = {"excluded": ph["exclude_types"], "rows": ctx.count(
             screen_from_where(release, params["fm_min"], params["plx_snr_min"], types=keep_types))}

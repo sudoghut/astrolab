@@ -181,3 +181,15 @@ def test_sample_companion_mass_dr4_checks_the_used_block_only():
     vec[pos[(p, a)]] = 1.5                              # inside the used block: not positive definite
     with pytest.raises(np.linalg.LinAlgError):
         orbits.sample_companion_mass_dr4(dict(row, corr_vec=vec), 1.0, 0.0, n=200, seed=1)
+
+
+def test_sample_companion_mass_dr4_bias_and_floor():
+    row, _ = _dr4_row(2)
+    names = orbits.DR4_ORDER["Orbital"]
+    small = {f"{nm}_error": 1e-6 for nm in names}
+    row = dict(row, **small, parallax=2.0, semi_major_axis=3.0, period=185.0)
+    out = orbits.sample_companion_mass_dr4(row, 0.93, 0.0, n=2000, seed=3, parallax_bias=-0.05)
+    fm = orbits.mass_function(3.0, 2.05, 185.0)               # corrected = parallax - bias
+    assert np.median(out["m2"]) == pytest.approx(float(orbits.companion_mass(fm, 0.93)), rel=1e-4)
+    out = orbits.sample_companion_mass_dr4(row, 0.93, 0.0, n=4000, seed=3, parallax_floor=0.01)
+    assert np.std(out["parallax"]) == pytest.approx(0.01, rel=0.05)
