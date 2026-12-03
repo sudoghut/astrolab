@@ -881,8 +881,8 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             post["t084"] = {k: sel.t084_summary({r["source_id"]: r["_t084"][k] for r in t84}, n_obs) for k in keys}
             prim = "luminous_equal_sys0.02"
             post["t084"]["reading"] = sel.t084_reading(post["t084"][prim]) if prim in post["t084"] else "not evaluable"
-            for r in t84:
-                del r["_t084"]
+            for row84 in t84:                       # not 'r': r holds the R verdicts returned below
+                del row84["_t084"]
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
                         "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
                         "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
