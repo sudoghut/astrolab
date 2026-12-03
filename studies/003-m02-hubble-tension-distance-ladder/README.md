@@ -2059,6 +2059,11 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
 
 ### Addendum 2026-12-03: R2-RE-SN-SC, D under covariance rescaling and under one offset host (T-073), pre-registered before any of these fits
 
+Revised the same day after gate-1 review, before any of these fits: D ≥ 0 has a point mass at 0 (R2-RE-SN's
+recorded (P) mocks: 9 of 200 exactly 0, 11 at ≤ 0.001), so the percentile is mid-rank with ties within 10⁻⁶, the
+zero mass is reported, a data D at the bound makes the record "not evaluable (bound)", and the expected outcome is
+corrected below.
+
 *Why.* The R2-RE-SN referee (section 6, R2-RE-SN points 2 and 3) found that D = 2.07 is driven by N5584
 (leave-one-host-out D = 0.000 without it) and that D moves more with the relative normalisation of C than with
 sampling noise (propagated Cepheid term ×0.5…×3 → D 3.95…0.005). Both were the referee's own computations, not in
@@ -2068,7 +2073,7 @@ verdict, label, reading or statement of R2 through R2-RE-SN, and R2-RE's row sta
 
 *Seen before this addendum.* Everything in sections 5–7 and log.md; in particular R2-RE-SN's record
 (`r2_re_sn.json`: D = 2.072, its mocks), the referee's rescaling table and leave-one-host-out values (section 5,
-R2-RE-SN), R2-RE-D's N5584 offset δ̂ = 0.33634 mag and τ̂_N = 0.0313714 (`r2_re_d.json` `recorded`). No rescaled,
+R2-RE-SN, and section 6, R2-RE-SN points 2–3), R2-RE-D's N5584 offset δ̂ = 0.33634 mag and τ̂_N = 0.0313714 (`r2_re_d.json` `recorded`). No rescaled,
 leave-one-out or one-offset-host fit has been computed by our code.
 
 *Design.* Everything is R2-RE-SN's stacked system u = (r, y_h) (354 rows), its groups (42 calibrator SN groups,
@@ -2090,15 +2095,19 @@ leave-one-out or one-offset-host fit has been computed by our code.
   - **(O31)** δ̂ on N5584 as in (O14), plus a common per-SN scale 0.0313714 (R2-RE-D's τ̂_N) on Z_s and Z_h.
   For each mock: D and D_(−N5584) (N5584's rows removed as in (b)). A mock with a bound-rule hit in either is
   counted, reported and left out of that injection's readouts.
-  Readouts per injection: the 5/50/95% quantiles of D, of D_(−N5584) and of their difference; the data's
-  percentiles (the fraction of included mocks with a value ≤ the data's) of D and of D_(−N5584); and "inside" if
-  both percentiles lie in [0.05, 0.95].
+  Readouts per injection: the 5/50/95% quantiles of D, of D_(−N5584) and of their difference; the fraction of
+  included mocks with D ≤ 10⁻⁶ and with D_(−N5584) ≤ 10⁻⁶ (the point mass at 0); the data's mid-rank percentiles
+  of D and of D_(−N5584) (the fraction of included mocks below the data's value plus half the fraction tied with it,
+  a tie being within 10⁻⁶); and "inside" if both percentiles lie in [0.05, 0.95].
 
 *Checks (a failure makes the record "not evaluable (<check>)").*
 - R2-RE-SN's structure and grouping checks, as in R2-RE-SN (42 and 242 groups).
 - **(S1)** D at a = b = c = 1 reproduces the recorded D (`r2_re_sn.json` `D`) within 10⁻⁶.
 - **(S2)** Every (P) mock reproduces R2-RE-SN's recorded D (`mocks.P[s].D`, rounded to 6 decimals) within 2·10⁻⁶.
 - **(S3)** N5584 has calibrator rows in the stacked system (the offset has somewhere to go).
+- **Bound.** If the data's D at a = b = c = 1 or its D_(−N5584) has a minimiser within 10⁻³ of 0.30, the record
+  is "not evaluable (bound)". Grid and leave-one-out points at the bound are flagged in the record and reported as
+  they are.
 
 *Reading, fixed now (reported, non-decisive; one applies).*
 1. Inside under (O14) or (O31) and not inside under (P): "the data's D and its N5584-out value match one offset host
@@ -2110,9 +2119,13 @@ leave-one-out or one-offset-host fit has been computed by our code.
 For (a): if D ≥ 4 at some grid points and D < 4 at others, the reading adds "R2-RE-SN's D depends on C's relative
 normalisation within the scanned range"; otherwise "D stays on one side of 4 over the scanned range".
 
-*Expected outcome (stated now).* From the referee's numbers, D_(−N5584) ≈ 0 in the data. Under (O14)/(O31) D_(−N5584)
-should sit near zero (a boundary-heavy distribution), and under (P) it is spread like R2-RE-SN's (P) D; a value of
-0 is then inside both, so reading 2 is the most likely. For (a), the referee's axes already reach 3.95 (a = 0.5) and
+*Expected outcome (stated now; corrected after gate-1 review).* From the referee's numbers, D_(−N5584) ≈ 0 in the
+data (0.000, with τ̂_s 0.015 against τ̂_h 0.013, so possibly exactly 0 or about 10⁻⁴–10⁻³). Under (O14)/(O31)
+D_(−N5584) should sit near zero with a large point mass there, so a data value of 0 is likely inside. Under (P)
+D_(−N5584) is spread like R2-RE-SN's (P) D, whose point mass at 0 is about 4.5%: a data value of exactly 0 then has
+a mid-rank percentile of about 0.02 (outside), and a value of about 10⁻³ one of about 0.05 (at the edge). So reading
+1 is the most likely if the data's D_(−N5584) is exactly 0, and the outcome is close to the edge otherwise; reading
+2 is the alternative. Either way the readouts state the zero masses, so the reader sees how close it is. For (a), the referee's axes already reach 3.95 (a = 0.5) and
 0.005 (a = 3): the most likely (a) reading is "stays on one side of 4" only if no corner exceeds 4, which is
 uncertain (corners with a = 0.5 and b = 0.8 may).
 
@@ -3202,7 +3215,7 @@ How a coding agent answers "what if" questions about this study without touching
 - R2-RE-GTP's formal run (README section 2, addendum 2026-11-22, T-060), with one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1, as R2-RE-GT): (1) set `gtp_check` and `gtp_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only, about 30–35 min, most of it the 36 pointwise checks); it checks the eight recorded k values and R2-RE-GT's and R2-RE-G's reused counts before writing any simulation file, and a failure is written as a "not evaluable" outcome, which is the first formal outcome. (2) Set both back to false, with a dated note in log.md.
 - R2-RE-NU's formal run, in two stages (README section 2, addendum 2026-11-24, T-062), with one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1): (1) set `nu_check` and `nu_only` to true and `nu_stage` to "check" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; timed on synthetic inputs at n_g = 240 about 35 min for the 800 mocks on an idle CPU, plus a few minutes for loading, Stage 1 and the pointwise checks; up to twice that on a shared CPU): it runs the checks, Stage 1 and, if the gate passes, the known-answer check, writes `r2_re_nu_check.json` and logs one line (`nu.check_log_line`); it never computes L(ν) on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch. (3) Set `nu_stage` to "full" and run again (about 10–15 min) with the same thread environment and `nu_*` values; it refuses to start unless the line is present in log.md, recomputes the checks, Stage 1 and the first 20 mocks of each injection (they must equal the check record exactly, else label 1), then computes L(ν), the weights, the label, p_int and the sensitivities. If the check stage gave label 1, 2 or 3, the full stage only writes that label. If the upper end of τ̂_HF's 68% interval is "not determined", the interval is taken as [lower end, ∞) for the scale condition and reported as `upper_end: "not determined"` (amendment 2). (4) Set `nu_check` and `nu_only` back to false and `nu_stage` to "check", with dated notes in log.md.
 - R2-RE-SN's formal run, in one stage (README section 2, addendum 2026-11-29, T-066), with one thread: set `csn_check` and `csn_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 20–30 min on an idle CPU, timed at 1.1 s per D at the formal size; up to twice that on a shared CPU). It runs the checks R0–R3 and the grouping (a failure gives label 1 and stops), then the 800 known-answer mocks (they read no y; their record and the known-answer outcome are written to `r2_re_sn.json` with status "mocks done" before the data's J is evaluated), then D, qualifier B and the reported variants on the data, and writes `r2_re_sn.json` and the `R2_RE_SN` key. Then set both switches back to false, with dated notes in log.md.
-- R2-RE-SN-SC's formal run (README section 2, addendum 2026-12-03, T-073), with one thread: set `csc_check` and `csc_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 1,300 D at about 1 s each, roughly 25-45 min). It runs R2-RE-SN's structure and grouping checks, the rescaling grid with check S1, leave one host out, and the 600 mock pairs with check S2, and writes `r2_re_sn_sc.json` and the `R2_RE_SN_SC` key. Then set both switches back to false, with dated notes in log.md.
+- R2-RE-SN-SC's formal run (README section 2, addendum 2026-12-03, T-073), with one thread: set `csc_check` and `csc_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 1,300 D; section 2 estimates about 1–1.5 h single-threaded, at about 1 s per D possibly less). It runs R2-RE-SN's structure and grouping checks, the rescaling grid with check S1, leave one host out, and the 600 mock pairs with check S2, and writes `r2_re_sn_sc.json` and the `R2_RE_SN_SC` key. Then set both switches back to false, with dated notes in log.md.
 - Analyses `run.py` does not cover: a script `explore/<name>.py` with `def main(ctx)`, run with
   `python -m astrolab explore 003-m02-hubble-tension-distance-ladder --tag <topic> --script explore/<name>.py`.
   Existing: `explore/diag_hosts.py` (which checks link each L column to which host).

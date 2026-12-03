@@ -1165,9 +1165,10 @@ def csc_preflight(ctx, P):
     if exploring and not formal_csc_done():
         raise RuntimeError("an exploration may run R2-RE-SN-SC only after the formal results/r2_re_sn_sc.json is "
                            "committed (README section 8)")
-    sn_path = ctx.results / "r2_re_sn.json"
-    if not (sn_path.exists() and json.loads(sn_path.read_text(encoding="utf-8")).get("stage") == "full"):
-        raise RuntimeError("R2-RE-SN-SC needs R2-RE-SN's formal results/r2_re_sn.json")
+    sn_path = shape.STUDY_DIR / "results" / "r2_re_sn.json"     # the study's formal record, also when exploring
+    rec = json.loads(sn_path.read_text(encoding="utf-8")) if sn_path.exists() else {}
+    if not (rec.get("stage") == "full" and rec.get("status") == "evaluated"):
+        raise RuntimeError("R2-RE-SN-SC needs R2-RE-SN's formal, evaluated results/r2_re_sn.json")
     if not exploring:
         bad = csnsc.preregistered_problems(P)
         if bad:

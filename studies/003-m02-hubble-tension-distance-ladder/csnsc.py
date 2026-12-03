@@ -80,9 +80,21 @@ def mock_o(KW, ns, Zs, Zh, ind, draws, delta, tau):
     return u
 
 
-def percentile(values, x):
+TIE_TOL = 1e-6
+
+
+def percentile(values, x, tol=TIE_TOL):
+    """Mid-rank percentile: the fraction below x plus half the fraction tied with x (|v - x| <= tol)."""
     v = np.asarray(values, float)
-    return float(np.mean(v <= x)) if len(v) else None
+    if not len(v):
+        return None
+    tie = np.abs(v - x) <= tol
+    return float(np.mean((v < x) & ~tie) + 0.5 * np.mean(tie))
+
+
+def zero_mass(values, tol=TIE_TOL):
+    v = np.asarray(values, float)
+    return float(np.mean(v <= tol)) if len(v) else None
 
 
 def quantiles(values):
@@ -161,6 +173,8 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, log, rec_sn, consts, 
     u = np.concatenate([b["r"], b["y_h"]])
 
     # (a) the rescaling grid (S1 at a = b = c = 1)
+    if not all(1 in P[k] for k in ("csc_a", "csc_b", "csc_c")):
+        raise ValueError("csc_a, csc_b and csc_c must each contain 1 (the unscaled point, check S1)")
     grid = []
     for a in P["csc_a"]:
         for bb in P["csc_b"]:
@@ -192,7 +206,10 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, log, rec_sn, consts, 
     log(f"R2-RE-SN-SC (b): D without {OFFSET_HOST} {loo[OFFSET_HOST]['D']:.3f}, others "
         f"{min(others):.2f}-{max(others):.2f} ({CLOCK() - t0:.0f} s)")
 
-    # (c) mocks (no y read): the data's values first are already fixed by (a, b)
+    if base["bound"] or loo[OFFSET_HOST]["bound"]:
+        return _not_evaluable(out, "bound", t0)
+
+    # (c) mocks (no y read)
     st = scaled_stack(pt)
     st_no = scaled_stack(pt, keep=keep_no)
     KW = csn.pd("W (mocks)", linalg.cholesky, st.W, lower=True)
@@ -229,6 +246,7 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, log, rec_sn, consts, 
         ins[inj] = inside(p1, p2, P["csc_inside"])
         table[inj] = {"n_included": len(incl), "n_excluded_bound": len(res[inj]) - len(incl),
                       "D_q": quantiles(D_), "D_no_q": quantiles(Dn),
+                      "zero_mass_D": zero_mass(D_), "zero_mass_D_no": zero_mass(Dn),
                       "diff_q": quantiles(np.asarray(D_) - np.asarray(Dn)),
                       "pct_D": p1, "pct_D_no": p2, "inside": ins[inj]}
     out["mocks"] = {k: [{kk: (round(v, 6) if isinstance(v, float) else v) for kk, v in m.items()} for m in res[k]]
