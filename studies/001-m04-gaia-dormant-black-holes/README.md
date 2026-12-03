@@ -1167,6 +1167,39 @@ project. No black-hole or discovery claim. Follow-up within reach: store the (ii
 and check the source's ultraviolet and spectral energy distribution in public photometry by a single-row query
 (T-088).
 
+### 5m. Post-hoc margins of 5296919570584886016 and a public-catalogue record (2026-12-03, T-088)
+
+The plan of section 2 (T-088); `summary.json` `post_hoc_dr4.t088`. The pre-registered DR4 verdicts and the other
+post-hoc readouts are unchanged (checked).
+
+*Margins* (reading 1). Condition (iii) fractions for M1 = FLAME, FLAME-spec, 0.7 x FLAME, 1.3 x FLAME: 1.0, 1.0,
+0.998, 1.0 as run; the same at T-087's o; 0.999 and 0.99325 for 0.7 x FLAME at o ∓ its standard error (threshold
+0.97725). Flip thresholds of the rule as run (seed 42): rho offset 0.0175 (2.23 T-087 standard errors from 0),
+mean parallax shift +0.0075 mas (0.81 parallax errors with the floor), extra parallax scatter 0.0097 mas (1.05
+parallax errors), giant luminosity x 1.1375 (0.056 dex, against T-084's assumed 0.1 dex). All four are set by the
+0.7 x FLAME M1 (1.08 Msun), the only M1 near its edge: with the FLAME M1 the referee finds no flip in rho offset, 0.047
+mas, 0.034 mas and x 2.0; with FLAME-spec only x 2.86; with 1.3 x FLAME none in range (referee). The expectation
+(thresholds near the referee's T-087 estimates) held.
+
+*Catalogue record* (readings 2 and 3): **"not evaluable"** for both: the VizieR query timed out and SIMBAD returned an
+HTTP 404 page ("Page unavailable — CDS") on 2026-12-03; the DR3 position was recorded (b about −10.9 degrees). No study
+in this repository had completed a VizieR or SIMBAD query before, so an endpoint problem is not excluded (referee).
+"Not evaluable" was a registered outcome for the ultraviolet reading but not for SIMBAD's. The GALEX and SIMBAD
+expectations could not be tested. The inner-triple question, which T-088 had narrowed out of scope before the run,
+remains unaddressed.
+
+*Reading (with the referee, 6o; post hoc).* A fair summary: by the T-082 rule 5296919570584886016 is dark-consistent
+only because condition (iii) still holds for the lowest M1 tried (0.7 x FLAME); there it flips at a giant luminosity
+0.056 dex higher, at a mean parallax shift of +0.0075 mas (+0.010 mas if the luminosity is rescaled with the distance;
+12% of the applied −0.061 mas bias correction, so the verdict needs DR4's tentative bias right to about 7.5 µas), at an
+extra scatter of 0.010 mas, or at a rho offset of +0.018; with the nominal FLAME M1 it passes everything except a
+luminosity about twice as high (referee). The thresholds move by at most about 10% with the Monte Carlo seed, and seed
+42's base fraction for 0.7 x FLAME (0.998) sits about 1.5 sigma above the average over seeds (0.9962, referee). The
+rule does not test the inner-triple alternative, so no compact-object or black-hole claim follows. This line of
+post-hoc work on the source stops here: everything decisive needs a high-resolution spectrum or modelled ultraviolet
+photometry, outside this project. One retry of the catalogue record is registered (T-089): an endpoint probe, then the
+record, then the queries are frozen so that later runs cannot change it.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1543,6 +1576,36 @@ sample (T-079).
     for a triple of about 1.1 Msun stars next to the K giant, and storing the margins and flip thresholds.
     **Accepted**: T-088 (spectra outside the project).
 
+### 6o. Referee of the margins and catalogue record (independent subagent, 2026-12-03, T-088)
+
+1. *All four thresholds come from the 0.7 x FLAME M1* (per M1: FLAME none / 0.047 mas / 0.034 mas / x 2.0; FLAME-spec
+   only x 2.86; 1.3 x FLAME none), which is not stated in the stored thresholds. **Accepted** (5m names the binding M1
+   and gives the referee's per-M1 values).
+2. *"Parallax errors (with floor)" is the wrong yardstick for a mean shift*: the statistical error is already in the
+   Monte Carlo; the shift is a zero-point systematic, 12% of the −0.061 mas bias correction. **Accepted** (5m).
+3. *The parallax-shift threshold holds the luminosity fixed*: rescaling it with the distance gives 0.0103 mas
+   (0.0097-0.0103 over seeds 42-46). **Accepted** (5m).
+4. *Monte Carlo noise*: over 20 seeds the thresholds move by at most about 10% (rho offset 0.0156-0.0194, shift
+   0.0069-0.0084, scatter 0.0097-0.0109, luminosity 1.1375-1.1625); seed 42's base fraction 0.998 is about 1.5 sigma
+   above the 40,000-draw average 0.9962 ± 0.0004; each threshold is biased high by up to one resolution step.
+   **Noted** (5m).
+5. *Minor*: the DR3 position query is recorded with release "Gaia DR4" in provenance; "not evaluable" was not a
+   registered SIMBAD outcome; the rho-offset value is measured from 0 (2.19 standard errors from T-087's o); b is
+   −10.9 degrees, not about −9. **Noted** (5m; the provenance label is left as run).
+6. *Readings and expectations*: reading 1 evaluated as written; readings 2 and 3 "not evaluable"; no repository study
+   had completed a CDS query before, so an endpoint problem is not excluded; the thresholds expectation held; the
+   catalogue expectations untestable; the triple question unaddressed. **Accepted** (5m).
+7. *Stop this line*: T-078 to T-088 converge; further Gaia calibration cannot reach the levels that matter (about
+   7 µas of zero-point, about 0.05 dex of luminosity); at most one lookup of DR4 quality and line-broadening columns
+   (RUWE, ipd_frac_multi_peak, vbroad, ...; DR4 names unverified). **Accepted**: the line stops; the quality-column
+   lookup is not registered (it cannot decide the triple question either).
+8. *Catalogue record*: failed queries are not cached, so a later run would re-query CDS and could change `summary.json`;
+   one retry (endpoint probe on a known object, then the record, then freeze) is recommended, not gating closure.
+   **Accepted**: T-089.
+9. *Literature* (unverified unless noted): Lindegren et al. arXiv:2012.01742 (confident); Creevey et al. 2206.05864
+   (FLAME; which parallax its luminosity used); Panuzzo et al. 2404.10486; Shahaf et al. 2209.00828; El-Badry
+   2403.12146. **Noted** (to verify before citing).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1608,7 +1671,11 @@ sample (T-079).
 - *2026-12-03 (T-087 referee):* store the condition (iii) margins and the flip thresholds (o, delta, sigma_ps, L) for
   5296919570584886016; check its ultraviolet (GALEX, Swift) and spectral energy distribution in public photometry by a
   single-row query for an inner triple of about 1.1 Msun stars (T-088). Multi-epoch high-resolution spectra would be
-  decisive but are outside this project.
+  decisive but are outside this project. *Done 2026-12-03 (5m): margins stored (all set by the 0.7 x FLAME M1); the
+  catalogue record was not evaluable (CDS unavailable); the post-hoc line on this source stops.*
+
+- *2026-12-03 (T-088 referee):* retry the public-catalogue record once (endpoint probe on a known object, then GALEX and
+  SIMBAD), then freeze the queries so that later runs cannot change `summary.json` (T-089).
 
 ## 8. Exploring via chat
 
