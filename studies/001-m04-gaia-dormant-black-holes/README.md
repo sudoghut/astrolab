@@ -433,17 +433,20 @@ Not a criterion; nothing pre-registered changes.
   equal pair's light sits exactly on rule (iii)'s boundary, so its fraction is about 2.3% by construction and is not a
   measured false-positive rate; the scaled pairs measure how the rule behaves on either side. Main-sequence luminosity L = M^4 Lsun, as in the rule (so the calibration checks the rule against its own
   light model, not against real stars). Photocentre a0 = a (B − beta), primary orbit a1 = a B. 200 mocks per
-  configuration (`PARAMS["post_hoc"]["t083_n_mocks"]`), each with one noise draw from the covariance block (with the parallax floor, as the rule assumes) and the whole T-082
+  configuration (`PARAMS["post_hoc"]["t083_n_mocks"]`), each with one noise draw from the covariance block (with the parallax floor: a real parallax carries the bias uncertainty too, and rho_mc then models it as for the data) and the whole T-082
   rule (rho_mc with 4,000 draws, dark_consistency) applied as to the data. The mocks have no systematic term (the data's
   rho medians are below 1 for most survivors), no line blending of a luminous companion lowering K, and use bolometric
   rather than G-band light, so the dark fraction is an upper bound on the power and the calibration checks the rule
   against its own light model only.
 - *Readouts.* Per configuration the fraction called dark-consistent and the fraction passing each condition. The
   rule's power is the dark fraction; its false-positive rate for a configuration is that configuration's fraction.
-  Reading fixed now (revised): if the dark fraction is at least 0.5 and the pair with 1.5 times the light has a
-  fraction of at most 0.05, "the rule separates a dark companion from an equal main-sequence pair 1.5 times brighter
-  than the boundary"; otherwise "the rule does not separate them". The other configurations are reported without a
-  threshold.
+  Pairs at or above the boundary (equal pair, x1.5, x2) are called dark-consistent at most about 2.3% of the time by
+  construction (rule (iii) is a one-sided test at that level), so their fractions check the implementation, not the
+  rule's discrimination. Readings fixed now (revised twice before the run): power: if the dark fraction is at least
+  0.5, "the rule has power for a dark companion on this source"; otherwise "the rule lacks power on this source".
+  Light-model sensitivity: if the x0.5 pair's fraction is at least 0.5, "a pair half as bright as L = M^4 would be
+  called dark-consistent"; otherwise "a pair half as bright as L = M^4 would mostly be excluded". The triple and the
+  neutron-star configuration are reported without a threshold.
 - *Seen before writing this.* T-082's result and its referee's single-source numbers (an inner triple excluded with
   fraction 0.62, a neutron star plus a main-sequence star not excluded). No mock has been run.
 - *Expected (stated now).* Dark fraction high; the equal pair about 0.02 (by construction); x0.5 high, x1.5 and x2 low;
