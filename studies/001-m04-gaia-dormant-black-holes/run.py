@@ -487,6 +487,18 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
                                                    row.period, e_ if np.isfinite(e_) else 0.0,
                                                    row.get("inclination", np.nan))
                     rec["a1_ratio_raw"] = rho(float(row.parallax))
+                    if np.isfinite(b_):                                  # T-082 known answer (post hoc)
+                        try:
+                            mc = sel.rho_mc(row, b_, post_hoc_params(params)["plx_floor_mas"], {"paper": t["m1"]})
+                            m2pf = mc["m2_parallax_free"]["paper"]
+                            dev = (m2pf - t["m2_paper"]) / t["m2_paper_err"]
+                            rec["t082_known_answer"] = {**mc, "rho_consistent_with_1":
+                                                        bool(mc["rho_q"][0] <= 1 <= mc["rho_q"][4]),
+                                                        "m2_dev_paper_sigma": float(dev),
+                                                        "passes": bool(mc["rho_q"][0] <= 1 <= mc["rho_q"][4]
+                                                                       and abs(dev) < 2)}
+                        except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
+                            rec["t082_known_answer"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
                     rec["a1_ratio_bias_corrected"] = rho(float(row.parallax) - b_ if np.isfinite(b_) else np.nan)
         out.append(rec)
     return out, targets
@@ -504,16 +516,18 @@ def fetch_flame_extra(ctx, schema, label, ids):
     """T-079: FLAME quality and range from ap_xp, and FLAME with GSP-Spec inputs from ap_rvs, for `ids` (DR4).
     Returns {source_id: dict}; a source absent from a table gets NaN/None for that table's fields."""
     ids = sorted({int(i) for i in ids})
-    out = {i: {"flags_flame": None, "evolstage_flame": np.nan, "mass_flame_spec": np.nan,
+    out = {i: {"flags_flame": None, "evolstage_flame": np.nan, "lum_flame": np.nan, "mass_flame_spec": np.nan,
                "mass_flame_spec_lower": np.nan, "mass_flame_spec_upper": np.nan, "flags_flame_spec": None}
            for i in ids}
     for c in _chunks(ids):
-        xp = ctx.tap(f"SELECT source_id, flags_flame, evolstage_flame FROM {schema}.ap_xp WHERE source_id IN "
+        xp = ctx.tap(f"SELECT source_id, flags_flame, evolstage_flame, lum_flame FROM {schema}.ap_xp WHERE source_id IN "
                      f"({_ids(c)})", label="FLAME flags (T-079)", release=label, max_rows=len(c) + 10)
         for r in xp.itertuples():
             out[int(r.source_id)].update(flags_flame=None if pd.isna(r.flags_flame) else str(r.flags_flame),
                                          evolstage_flame=float(r.evolstage_flame) if pd.notna(r.evolstage_flame)
-                                         else np.nan)
+                                         else np.nan,
+                                         lum_flame=float(getattr(r, "lum_flame", np.nan))
+                                         if pd.notna(getattr(r, "lum_flame", np.nan)) else np.nan)
         rv = ctx.tap(f"SELECT source_id, mass_flame_spec, mass_flame_spec_lower, mass_flame_spec_upper, flags_flame_spec "
                      f"FROM {schema}.ap_rvs WHERE source_id IN ({_ids(c)})", label="FLAME-spec (T-079)",
                      release=label, max_rows=len(c) + 10)
@@ -755,6 +769,15 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                                                               else np.nan),
                                ecc_assumed_zero=bool(sb1 and e0),
                                a1_ratio_raw=rho(float(p["parallax"])), a1_ratio=rho(plx_c))
+                    if sb1 and np.isfinite(bias):    # T-082 (post hoc): full-covariance Monte Carlo
+                        m1s = {"flame": float(m1_4), "flame_spec": spec,
+                               "flame_x0.7": 0.7 * float(m1_4), "flame_x1.3": 1.3 * float(m1_4)}
+                        try:
+                            mc = sel.rho_mc(p, bias, post_hoc_params(params)["plx_floor_mas"], m1s)
+                            row["t082"] = {**mc, **sel.dark_consistency(mc, m1s, fx.get("lum_flame", np.nan)),
+                                           "lum_flame": fx.get("lum_flame", np.nan)}
+                        except (ValueError, KeyError, TypeError, np.linalg.LinAlgError) as e:
+                            row["t082"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"}
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
                            m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
                            m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
@@ -801,6 +824,15 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
         post["f_bias_corrected"] = sel.bias_corrected_counts(f_rows, m2_min)
     if flame_extra is not None:                 # T-079
         post["t079"] = sel.t079_readouts(f_rows, m2_min)
+        t82 = [r for r in f_rows if "t082" in r]   # T-082
+        ok = [r for r in t82 if "rho_q" in r["t082"]]
+        per = [r for r in ok if r["label"] == "persists"]
+        post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
+                        "n_rho_consistent_with_1": sum(r["t082"]["rho_consistent_with_1"] for r in ok),
+                        "n_dark_consistent": sum(r["t082"]["dark_consistent"] for r in ok),
+                        "persists": [{"source_id": r["source_id"], **{k: r["t082"][k] for k in (
+                            "rho_q", "m2_parallax_free", "rho_consistent_with_1", "m2_gt_m1_all", "beta_max",
+                            "beta_pair", "excludes_inner_pair", "dark_consistent", "lum_flame")}} for r in per]}
     return {"R": r, "S1": s1, "S2": s2, "V": v, "F": f, "S3": s3, "_post_hoc": post,
             "resolution": {"n": len(res), "unresolved": int(res.dr4_id.isna().sum()),
                            "neighbourhood": res.attrs.get("neighbourhood", "not used"),
@@ -1023,6 +1055,9 @@ def main(ctx):
         post["b_targets"] = post_hoc_targets(repro, ref_dir, ph["plx_shift_mas"])
         post["r_dr4_covariance"] = {r["name"]: r.get("post_hoc_dr4_covariance") for r in repro}   # T-077
         post["r_dr4_bias_corrected"] = {r["name"]: r.get("post_hoc_dr4_bias_corrected") for r in repro}   # T-081
+        if "t082" in post:
+            post["t082"]["known_answer"] = {r["name"]: r.get("t082_known_answer") for r in repro
+                                            if "t082_known_answer" in r}
         if "t079" in post:
             post["t079"]["a1_ratio_targets"] = {r["name"]: {"raw": r.get("a1_ratio_raw"),
                                                             "corrected": r.get("a1_ratio_bias_corrected"),
