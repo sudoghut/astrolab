@@ -71,17 +71,22 @@ def expected_counts(mh, p, thresholds=THRESHOLDS):
 
 
 def window_label(values, lo=17100.0, hi=18900.0):
-    """README 4.16 reading over the zero points: every / some / no expected count in [lo, hi]."""
+    """README 4.16 reading over the zero points: every / some / no expected count in [lo, hi]; counts on both sides
+    of the window (straddling the continuum of zero points) count as "some"."""
     inside = [lo <= v <= hi for v in values]
     if all(inside):
         return "consistent at every zero point"
-    if any(inside):
+    if any(inside) or (min(values) < lo and max(values) > hi):
         return "consistent only at some zero points"
     return "not consistent at any zero point"
 
 
-def density_gate(labels):
-    """README 4.16: the reading stands only if every density gives the same window label."""
+def density_gate(labels, counts_by_zp=None, lo=17100.0, hi=18900.0):
+    """README 4.16: "undetermined (density)" if, at some zero point, the densities' counts straddle the window, or if
+    the densities' labels differ; otherwise their common label."""
+    for vals in (counts_by_zp or {}).values():
+        if min(vals) < lo and max(vals) > hi:
+            return "undetermined (density)"
     vals = list(labels.values())
     return vals[0] if vals and all(v == vals[0] for v in vals) else "undetermined (density)"
 

@@ -1036,9 +1036,12 @@ def run_fwd(P, mh):
     for name in P["fwd_densities"]:
         vals = [tables[f"{name}_zp{zp:g}"]["rcyl"]["-1.5"]["expected"] for zp in P["fwd_zp_mas"]]
         per_density[name] = {"expected_below_m1.5_rcyl": vals, "label": FW.window_label(vals, lo, hi)}
-    label = FW.density_gate({k: v["label"] for k, v in per_density.items()})
-    return {"status": "evaluated", "label": label, "per_density": per_density, "tables": tables,
-            "n_stars_counted": int(keep.sum())}
+    by_zp = {f"{zp:g}": [tables[f"{name}_zp{zp:g}"]["rcyl"]["-1.5"]["expected"] for name in P["fwd_densities"]]
+             for zp in P["fwd_zp_mas"]}
+    label = FW.density_gate({k: v["label"] for k, v in per_density.items()}, by_zp, lo, hi)
+    spread = {zp: {"min": min(v), "max": max(v)} for zp, v in by_zp.items()}
+    return {"status": "evaluated", "label": label, "per_density": per_density, "spread_over_densities": spread,
+            "tables": tables, "n_stars_counted": int(keep.sum())}
 
 
 def check_chk_params(P):
