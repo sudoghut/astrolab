@@ -104,7 +104,7 @@ inductive Field where
   | stat_fit1
   /-- MOD [implied] mass from the joint orbit fit: Kepler's third law with a dark companion (zero flux ratio), and a 9.62 ± 0.18 estimate being well above 5 Msun (textbook, e.g. Murray and Dermott 1999, Solar System Dynamics) -/
   | mod_fit1
-  /-- NUM [stated 2209.06833: "12.8±2.0"] Table 1, astrometry-only block, black hole mass; recomputed from DR3 by run.py (posterior median) NUM[results/summary.json:post_hoc.R1b_bh1_vs_dr3_only_paper.m2_ours > 5.0] -/
+  /-- NUM [stated 2209.06833: "12.8±2.0"] Table 1, astrometry-only block, black hole mass; recomputed from DR3 by run.py (posterior median) NUM[results/dr3/summary.json:post_hoc.R1b_bh1_vs_dr3_only_paper.m2_ours > 5.0] -/
   | num_astro1
   /-- MOD [implied] mass from the astrometric orbit alone: Kepler's third law with a dark companion (textbook, e.g. Murray and Dermott 1999) -/
   | mod_astro1

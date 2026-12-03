@@ -19,7 +19,7 @@ import selection as sel
 
 # Knobs (AGENTS.md section 2). Read inside main(); saved with the results.
 PARAMS = {
-    "release": "dr3",
+    "release": "dr4",         # 2026-12-03 (T-002, run-book step 3): DR3 results archived in results/dr3/
     "fm_min": 0.25,           # server-side pre-selection on the mass function [Msun]
     "plx_snr_min": 5.0,       # parallax S/N cut
     "m2_bh_min": 3.0,         # companion mass above which a source is a BH candidate [Msun]
