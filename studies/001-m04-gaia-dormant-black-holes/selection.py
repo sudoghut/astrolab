@@ -984,8 +984,9 @@ def t087_selection_reading(deltas, delta_min=0.009, min_positive=19):
 
 # ---------------------------------------------------------------- T-088 (post hoc; not a criterion)
 def flip_threshold(passes, lo, hi, tol_frac=0.01, n_grid=21):
-    """First value in [lo, hi] at which passes(value) is False: the first failing point of an n_grid grid, refined by
-    bisection against the last passing grid point; None if every grid point passes; lo if passes(lo) is False."""
+    """The first failing point of an n_grid grid over [lo, hi], refined by bisection against the last passing grid
+    point (resolution (hi - lo) / (n_grid - 1): a failing stretch narrower than that, or a non-monotone stretch between
+    two grid points, can be missed); None if every grid point passes; lo if passes(lo) is False."""
     grid = np.linspace(lo, hi, n_grid)
     first = next((k for k, v in enumerate(grid) if not passes(float(v))), None)
     if first is None:
