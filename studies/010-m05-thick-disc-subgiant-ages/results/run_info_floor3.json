@@ -1,0 +1,12 @@
+{
+ "study": "010-m05-thick-disc-subgiant-ages",
+ "finished_at": "2026-12-03T23:39:43+00:00",
+ "seconds": 1629.46,
+ "outputs": [
+  "r1_floor3.json"
+ ],
+ "bytes_charged": 16064297,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}

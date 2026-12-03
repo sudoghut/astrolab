@@ -91,7 +91,7 @@ PARAMS = {
     # or "errcal" alone (README 2.8 R1-ERRCAL, T-059; r1_errcal.json), or "errmm" alone (README 2.9 R1-ERRMM,
     # T-064; r1_errmm.json), or "floor" alone (README 2.10 R1-FLOOR, T-067; r1_floor.json), or "floor2" alone
     # (README 2.11 R1-FLOOR2, T-067 step 2; r1_floor2.json); no part overwrites another part's files
-    "parts": ["floor3"],
+    "parts": ["err"],
     # R-SEL (README 2.5): pass tables (SEL-0), power floor and edge loop (SEL-3), mocks and stop (SEL-8)
     "sel_slices": [[-1.2, -0.6], [-0.6, 0.0], [0.0, 0.5]], "sel_pass_width": 1.0,
     "sel_pass_width_alt": 0.5, "sel_n_min": 200,
