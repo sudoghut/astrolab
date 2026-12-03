@@ -480,10 +480,11 @@ def test_post_hoc_dr4_mass_computed_and_failure():
     out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", _campbell_row(), t, n=2000)
     assert out["status"] == "computed" and len(out["m2"]) == 3 and out["m2"][0] < out["m2"][1] < out["m2"][2]
     assert out["pass_2sigma"] == (abs(out["deviation_sigma"]) < 2) and "post hoc" in out["note"]
+    assert out["label"] == ("post-hoc pass" if out["pass_2sigma"] else "post-hoc fail")
     bad = _campbell_row()
     bad["corr_vec"] = np.zeros(3)
     out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", bad, t, n=100)
-    assert out["status"] == "not evaluable" and "finite entries" in out["error"]
+    assert out["status"] == "not evaluable" and "finite entries" in out["error"] and out["label"].startswith("not evaluable")
 
 
 def test_dr4_view_exposes_campbell_errors_and_dr3_is_unchanged():
@@ -493,3 +494,22 @@ def test_dr4_view_exposes_campbell_errors_and_dr3_is_unchanged():
               "semi_amplitude_primary_error"):
         assert c in v
     assert "semi_major_axis" in ORBIT_ERR_PARAMS["dr4"] and "semi_major_axis" not in ORBIT_ERR_PARAMS["dr3"]
+
+
+def test_dr4_fetch_selects_every_campbell_error():
+    from astrolab import orbits
+    from screen import ORBIT_ERR_PARAMS, orbit_from
+    for typ in orbits.DR4_ORDER:
+        for nm in orbits.DR4_ORDER[typ]:
+            assert nm in ORBIT_ERR_PARAMS["dr4"], nm
+            assert f"{nm}_error" in orbit_from("dr4"), nm
+
+
+def test_post_hoc_dr4_mass_type_error_is_not_evaluable():
+    class Ctx:
+        def log(self, m):
+            pass
+    bad = _campbell_row()
+    bad["bit_index"] = None
+    out = run.post_hoc_dr4_mass(Ctx(), "Gaia BH1", bad, run.TARGETS["Gaia BH1"], n=100)
+    assert out["status"] == "not evaluable"

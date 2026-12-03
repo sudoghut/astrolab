@@ -133,3 +133,51 @@ def test_sample_companion_mass_dr4_centres_on_the_central_value():
     out = orbits.sample_companion_mass_dr4(row, 0.93, 0.0, n=2000, seed=3)
     fm = orbits.mass_function(3.0, 2.0, 185.0)
     assert np.median(out["m2"]) == pytest.approx(float(orbits.companion_mass(fm, 0.93)), rel=1e-4)
+
+
+def test_dr4_covariance_astrospectrosb1_order():
+    names = orbits.DR4_ORDER["AstroSpectroSB1"]
+    n = len(names)
+    rng = np.random.default_rng(5)
+    A = rng.standard_normal((n, n))
+    cov = A @ A.T + n * np.eye(n)
+    e = np.sqrt(np.diag(cov))
+    c = cov / np.outer(e, e)
+    row = {"nss_solution_type": "AstroSpectroSB1", "bit_index": 32767,
+           "corr_vec": np.array([c[i, j] for j in range(n) for i in range(j)])}
+    for k, nm in enumerate(names):
+        row[f"{nm}_error"] = e[k]
+    got_names, got = orbits.dr4_covariance(row)
+    assert got_names == names and len(names) == 14 and np.allclose(got, cov)
+
+
+def test_dr4_covariance_full_vector_ignores_values_at_fixed_positions():
+    row, cov = _dr4_row(4)
+    names = orbits.DR4_ORDER["Orbital"]
+    n = len(names)
+    vec = np.asarray(row["corr_vec"], float).copy()
+    keep = [k for k, nm in enumerate(names) if nm not in ("arg_periastron", "eccentricity")]
+    # entries at fixed parameters hold finite junk (a masked value that came back from a cache): by position
+    # they are ignored
+    row = dict(row, bit_index=8155, corr_vec=np.ma.masked_array(vec, mask=[False] * len(vec)))
+    for nm in ("arg_periastron", "eccentricity"):
+        row[f"{nm}_error"] = np.nan
+    got_names, got = orbits.dr4_covariance(row)
+    sub_cov = cov[np.ix_(keep, keep)]
+    assert got_names == [names[k] for k in keep] and np.allclose(got, sub_cov)
+
+
+def test_sample_companion_mass_dr4_checks_the_used_block_only():
+    row, _ = _dr4_row(6)
+    names = orbits.DR4_ORDER["Orbital"]
+    n = len(names)
+    vec = np.asarray(row["corr_vec"], float).copy()
+    pos = {(i, j): k for k, (i, j) in enumerate((i, j) for j in range(n) for i in range(j))}
+    w, t = names.index("arg_periastron"), names.index("t_periastron")
+    vec[pos[(w, t)]] = 1.5                              # an impossible correlation outside the used block
+    out = orbits.sample_companion_mass_dr4(dict(row, corr_vec=vec), 1.0, 0.0, n=200, seed=1)
+    assert np.all(np.isfinite(out["m2"]))
+    p, a = names.index("parallax"), names.index("semi_major_axis")
+    vec[pos[(p, a)]] = 1.5                              # inside the used block: not positive definite
+    with pytest.raises(np.linalg.LinAlgError):
+        orbits.sample_companion_mass_dr4(dict(row, corr_vec=vec), 1.0, 0.0, n=200, seed=1)

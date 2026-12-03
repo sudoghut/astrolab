@@ -121,7 +121,6 @@ _DR4_ASTRO = ["ra", "dec", "parallax", "pmra", "pmdec", "semi_major_axis", "arg_
 # Gaia DR4 data model, nss_two_body_orbit, field bit_index (Elliptical rows): the parameter order
 DR4_ORDER = {
     "Orbital": _DR4_ASTRO + ["eccentricity", "period", "t_periastron"],
-    "OrbitalPoorlyConstrained": _DR4_ASTRO + ["eccentricity", "period", "t_periastron"],
     "AstroSpectroSB1": _DR4_ASTRO + ["semi_amplitude_primary", "center_of_mass_velocity", "eccentricity", "period",
                                      "t_periastron"],
 }
@@ -144,14 +143,24 @@ def dr4_parameters(solution_type: str, bit_index: int) -> list[str]:
 def dr4_covariance(row) -> tuple[list[str], np.ndarray]:
     """Covariance of the fitted DR4 parameters from `correlations` (column-major upper triangle over the fitted
     parameters; NaN entries are those of fixed parameters and are dropped) and the *_error columns."""
+    full = DR4_ORDER.get(row["nss_solution_type"], [])
     names = dr4_parameters(row["nss_solution_type"], row["bit_index"])
     errs = np.array([row[f"{n}_error"] for n in names], dtype=float)
     if not np.all(np.isfinite(errs)):
         bad = [n for n, e in zip(names, errs) if not np.isfinite(e)]
         raise ValueError(f"fitted parameters without a finite error: {bad}")
     corr = np.ma.filled(np.ma.asarray(row["corr_vec"], dtype=float), np.nan)
-    corr = corr[np.isfinite(corr)]
-    n = len(names)
+    n, m = len(names), len(full)
+    if len(corr) == m * (m - 1) // 2 and n < m:
+        # full-model vector: take the pairs of fitted parameters by position (a masked entry that came back finite
+        # from a cache cannot slip in)
+        fitted = [full.index(x) for x in names]
+        pos = {(i, j): k for k, (i, j) in enumerate((i, j) for j in range(m) for i in range(j))}
+        corr = np.array([corr[pos[(fitted[a], fitted[b])]] for b in range(n) for a in range(b)])
+        if not np.all(np.isfinite(corr)):
+            raise ValueError("correlations has non-finite entries between fitted parameters")
+    else:
+        corr = corr[np.isfinite(corr)]
     if len(corr) != n * (n - 1) // 2:
         raise ValueError(f"correlations has {len(corr)} finite entries, expected {n * (n - 1) // 2} for {n} params")
     cov = np.diag(errs**2)
@@ -160,7 +169,6 @@ def dr4_covariance(row) -> tuple[list[str], np.ndarray]:
         for i in range(j):
             cov[i, j] = cov[j, i] = corr[k] * errs[i] * errs[j]
             k += 1
-    np.linalg.cholesky(cov)            # positive definite, or LinAlgError
     return names, cov
 
 
@@ -174,8 +182,10 @@ def sample_companion_mass_dr4(row, m1, m1_err=0.0, n=20000, seed=0):
         raise ValueError(f"parameters not fitted: {missing}")
     idx = [names.index(p) for p in need]
     mean = np.array([row[p] for p in need], dtype=float)
+    block = cov[np.ix_(idx, idx)]
+    np.linalg.cholesky(block)          # the block used must be positive definite, or LinAlgError
     rng = np.random.default_rng(seed)
-    s = rng.multivariate_normal(mean, cov[np.ix_(idx, idx)], size=n)
+    s = rng.multivariate_normal(mean, block, size=n)
     plx, a0, P = s.T
     fm = mass_function(a0, plx, P)
     m1s = np.clip(rng.normal(m1, m1_err, n), 0.05, None)
