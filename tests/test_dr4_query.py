@@ -38,8 +38,10 @@ def test_ids_lists_the_reference_ids():
     (["schemas"], "FROM tap_schema.schemas"),
     (["tables", "gaiadr4"], "schema_name = 'gaiadr4'"),
     (["columns", "gaiadr4.gaia_source"], "table_name = 'gaiadr4.gaia_source'"),
-    (["types", "gaiadr4"], "COUNT(a_thiele_innes) AS n_thiele_innes FROM gaiadr4.nss_two_body_orbit GROUP BY"),
-    (["count", "dr4"], "FROM gaiadr4.nss_two_body_orbit WHERE a_thiele_innes IS NOT NULL"),
+    (["types", "gaiadr4"], "FROM gaiadr4.nss_two_body_orbit) AS o GROUP BY nss_solution_type"),
+        (["types", "gaiadr3"], "COUNT(a_thiele_innes) AS n_thiele_innes FROM gaiadr3.nss_two_body_orbit GROUP BY"),
+    (["count", "dr4"], "FROM gaiadr4.nss_two_body_orbit) AS o WHERE a_thiele_innes IS NOT NULL"),
+        (["count", "dr3"], "FROM gaiadr3.nss_two_body_orbit WHERE a_thiele_innes IS NOT NULL"),
     pytest.param(["resolve", "gaiadr4"], "FROM gaiadr4.gaia_source WHERE source_id IN (", marks=needs_reference),
 ])
 def test_print_builds_adql_without_network(args, expect):

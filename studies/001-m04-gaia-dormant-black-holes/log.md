@@ -2,6 +2,35 @@
 
 按时间倒序追加。
 
+## 2026-12-03
+
+### DR4 发布日决定（T-002，信息隔离下，在取任何单个源的 DR4 数据之前）
+
+依据：TAP_SCHEMA（`dr4_query.py schemas/tables/columns`）、只返回计数的聚合查询，以及 DR4 官方文档（数据模型 `nss_two_body_orbit`、`dr3_neighbourhood`、`all_source_rvs`、`ap_xp` 各页，第 11.2.4.3 节，DR4 NSS 工具页与已知问题页，均为只读网页）。没有查看任何单个源的行或数值。
+
+- **模式**：TAP_SCHEMA 列出 `gaiadr4`；`nss_two_body_orbit`、`gaia_source` 存在。
+- **参考历元**：`gaia_source.ref_epoch` 的最小与最大值都是 2017.5，`epoch_gap_yr` = 1.5，与预设相同。
+- **轨道表的列**：DR4 把 `nss_solution_type` 改名为 `solution_type`（另有 `subtype`），`goodness_of_fit` 改为 `gof`，`corr_vec` 改为 `correlations`，没有 C/H。文档写明天体测量轨道发布坎贝尔根数（Campbell elements）而不是 Thiele-Innes 常数。
+  - 处理：`screen.orbit_from` 视图恢复 DR3 列名，按 DR3 约定换算 A、B、F、G。
+  - 换算的聚合检查：132,616 个 `OrbitalAlternative` 上换算值与发布值完全一致；所有类型上 AG − BF = a0² cos i，最大相对差 7e-16。
+  - 档案馆的 ADQL 不接受 `NULL` 常量与 `CASE`，所以 DR4 查询不选 C/H，缺的列在 pandas 中补 NaN。
+- **天体测量类型（预注册改动）**：
+  - 字面规则（原表中 `COUNT(a_thiele_innes) > 0`）只给出 `OrbitalAlternative`：`Orbital`（3,411,353）、`AstroSpectroSB1`（253,233）等发布的是坎贝尔根数。
+  - 规则写作时假定 DR4 沿用 DR3 的参数化，所以改为在视图上执行同一计数：得到 `AstroSpectroSB1`、`AstroSpectroSB2`、`Orbital`、`OrbitalAlternative`、`OrbitalPoorlyConstrained`、`VIMO`，共 4,339,110 个解。
+  - 这是对预注册的改动，在源级数据之前作出，记于 README 第 2 节 DR4 附录。
+- **未验证类型**（正式参数 `PARAMS["unvalidated_types"]`，改为 `["OrbitalAlternative", "OrbitalPoorlyConstrained"]`）：
+  - 文档没有对任何类型使用"未验证"一词。
+  - `OrbitalPoorlyConstrained` 是显著性 < 5 的"附加"解，文档说其中相当一部分可能只是噪声；`OrbitalAlternative` 描述为"主要用于低信噪比系统"，也是 DR3 的未验证类型。两者都属于"可靠性较低"。
+  - DR4 没有 `OrbitalTargetedSearch`。
+  - 按用户 2026-11-29 授权，依其判断习惯代为决定：两者都否决（保守、可逆的选项；文档不足以把 `OrbitalAlternative` 判为已验证）。
+- **FLAME**：DR4 没有 `astrophysical_parameters` 表（预注册规定缺表即停）。FLAME 列（同名，以 GSP-Phot 参数为输入的 FLAME，与 DR3 相同）在 `ap_xp` 中，作为其后继表（`screen.AP_TABLES`）。
+- **视向速度幅度列**：`rv_amplitude_robust`（文档定义：去除离群值后视向速度时间序列的总幅度，只对 `rv_nb_stat_transits_robust` ≥ 2 的亮星给出）从 `gaia_source` 移到 `all_source_rvs`。这是定义相同的已文档化后继，按预注册使用（`RELEASES["dr4"]["rv_amplitude_table"]`）。`all_source_rvs` 是否每个源一行没有找到说明，所以重复的连接行把视向速度幅度视为缺失。
+- **交叉匹配表**：`dr3_neighbourhood`，DR4 编号在 `source_id`（预设的 `dr4_source_id` 有误，已改），`angular_distance` 以 mas 为单位；文档说一个 DR4 源可能有零个、一个或多个 DR3 对应。
+- **协方差**：`correlations` 的参数顺序在 `bit_index` 表中有文档，DPAC 也发布了 DR4 版 nsstools；但参数是坎贝尔根数，`astrolab.orbits` 传播的是 Thiele-Innes 协方差。所以 `covariance_trusted` 保持 False，R1–R3 不可评估。扩展 `orbits.py` 属于核心库改动，另行登记。
+- **DR4 新表 `bh_two_body_orbit`**：DR4 性能验证论文中的休眠黑洞与候选（文档）。不在预注册中，本次不使用。
+
+代码：`screen.py`（`orbit_from`、`AP_TABLES`、`ORBIT_RAW_COLUMNS`、`ORBIT_ERR_PARAMS`、DR4 类型）、`run.py`（`core_columns`，按发布选择 AP 表与视向速度表、邻域列、`PARAMS`）、技能脚本 `dr4_query.py`（`types`/`count` 走视图），以及测试（DR3 查询文本不变、换算往返、DR4 查询结构）。
+
 ## 2026-11-14
 
 ### 论证的独立审稿（argument referee）与修订（T-010，设计计划 009 环节 2）

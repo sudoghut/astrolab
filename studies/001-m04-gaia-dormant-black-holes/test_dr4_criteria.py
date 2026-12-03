@@ -136,21 +136,27 @@ def test_available_columns_stops_when_metadata_lookup_fails():
     meta = pd.DataFrame({"table_name": ["gaiadr4.gaia_source"], "column_name": ["source_id"]})
     with pytest.raises(SystemExit, match="metadata lookup failed"):
         run.available_columns(FakeCtx({"tap_schema": meta}), "gaiadr4", "Gaia DR4")
-    rows = [(f"gaiadr4.{tb}", c) for tb, cols in run.CORE_COLUMNS.items() for c in cols]
-    rows += [("gaiadr4.gaia_source", "rv_amplitude_robust"), ("gaiadr4.astrophysical_parameters", "MASS_FLAME")]
-    meta = pd.DataFrame(rows, columns=["table_name", "column_name"])
+    rows = [(f"gaiadr4.{tb}", c) for tb, cols in run.core_columns("dr4").items() for c in cols]
+    assert ("gaiadr4.ap_xp", "source_id") in rows and ("gaiadr4.nss_two_body_orbit", "solution_type") in rows
+    base = pd.DataFrame(rows + [("gaiadr4.ap_xp", "MASS_FLAME")], columns=["table_name", "column_name"])
+    # DR4: the RV amplitude lives in all_source_rvs (2026-12-03); in gaia_source only it is not found: stop
+    with pytest.raises(SystemExit, match="all_source_rvs.rv_amplitude_robust"):
+        run.available_columns(FakeCtx({"tap_schema": pd.concat([base, pd.DataFrame(
+            [("gaiadr4.gaia_source", "rv_amplitude_robust")], columns=base.columns)])}), "gaiadr4", "Gaia DR4")
+    meta = pd.concat([base, pd.DataFrame([("gaiadr4.all_source_rvs", "rv_amplitude_robust")], columns=base.columns)])
     assert run.available_columns(FakeCtx({"tap_schema": meta}), "gaiadr4", "Gaia DR4") == {"rv_amplitude_robust",
                                                                                            "mass_flame"}
-    meta = meta[meta.column_name != "period_error"]          # a needed NSS column missing: stop
-    with pytest.raises(SystemExit, match="period_error"):
-        run.available_columns(FakeCtx({"tap_schema": meta}), "gaiadr4", "Gaia DR4")
+    for col in ("period_error", "semi_major_axis", "gof"):  # a needed NSS column missing: stop
+        with pytest.raises(SystemExit, match=col):
+            run.available_columns(FakeCtx({"tap_schema": meta[meta.column_name != col]}), "gaiadr4", "Gaia DR4")
 
 
 def test_screen_selects_only_available_flame_columns():
     from screen import screen_adql
     q = screen_adql("dr4", flame=["mass_flame"])
-    assert "ap.mass_flame " in q and "mass_flame_lower" not in q and "astrophysical_parameters" in q
-    assert "astrophysical_parameters" not in screen_adql("dr4", flame=[])
+    assert "ap.mass_flame " in q and "mass_flame_lower" not in q and "gaiadr4.ap_xp AS ap" in q
+    assert "ap_xp" not in screen_adql("dr4", flame=[])
+    assert "gaiadr3.astrophysical_parameters AS ap" in screen_adql("dr3")
 
 
 def test_run_screen_collapses_doubled_flame_join():
@@ -206,7 +212,7 @@ def test_neighbourhood_metadata_cases(tmp_path):
     # listed and matching (qualified, upper-case names)
     ok = run.check_neighbourhood(Ctx({"tap_schema.tables": pd.DataFrame({"table_name": ["gaiadr4.dr3_neighbourhood"]}),
                                       "tap_schema.columns": pd.DataFrame({"column_name": [
-                                          "gaiadr4.dr3_neighbourhood.DR3_SOURCE_ID", "DR4_SOURCE_ID", "ANGULAR_DISTANCE"]})}),
+                                          "gaiadr4.dr3_neighbourhood.DR3_SOURCE_ID", "SOURCE_ID", "ANGULAR_DISTANCE"]})}),
                                  "gaiadr4", "Gaia DR4", nbs)
     assert ok == nbs
 
@@ -237,3 +243,62 @@ def test_dr3_types_unaffected_by_dr4_setting():
         assert "'OrbitalAlternative'" not in screen.mass_function_subquery("dr4")
     finally:
         screen.ASTROMETRIC_TYPES["dr4"] = old
+
+
+def test_dr3_orbit_queries_unchanged_by_the_dr4_view():
+    """The DR4 view must not change a DR3 query (DR3 cache keys and results/dr3 stay valid)."""
+    from screen import mass_function_subquery, orbit_from
+    assert orbit_from("dr3") == "gaiadr3.nss_two_body_orbit"
+    q = mass_function_subquery("dr3")
+    assert "FROM gaiadr3.nss_two_body_orbit WHERE nss_solution_type IN (" in q and "RADIANS" not in q
+    q4 = mass_function_subquery("dr4")
+    assert "FROM gaiadr4.nss_two_body_orbit) AS o WHERE nss_solution_type IN (" in q4
+    v = orbit_from("dr4")
+    for x in ("solution_type AS nss_solution_type", "gof AS goodness_of_fit", "correlations AS corr_vec",
+              "COALESCE(a_thiele_innes, ", "g_thiele_innes_error"):
+        assert x in v
+    assert "c_thiele_innes" not in v and "h_thiele_innes" not in v
+    assert "NULL" not in v and "CASE" not in v   # the archive's ADQL parses neither
+
+
+def test_campbell_to_thiele_innes_round_trip():
+    """The view's ADQL expressions, evaluated in numpy: a0 and cos i come back (selection.solution_m2)."""
+    from screen import _DR4_TI
+    rng = np.random.default_rng(1)
+    n = 200
+    a0, inc = rng.uniform(0.1, 20, n), rng.uniform(0, 180, n)
+    w, node = rng.uniform(0, 360, n), rng.uniform(0, 180, n)
+    fns = {"COS": np.cos, "SIN": np.sin, "RADIANS": np.radians}
+
+    def ti(**el):
+        return {k: eval(v, {"__builtins__": {}}, dict(fns, **el)) for k, v in _DR4_TI.items()}
+    t = ti(semi_major_axis=a0, inclination=inc, arg_periastron=w, pos_ascending_node=node)
+    df = pd.DataFrame({"a_thiele_innes": t["a"], "b_thiele_innes": t["b"], "f_thiele_innes": t["f"],
+                       "g_thiele_innes": t["g"], "parallax": 2.0, "period": 300.0})
+    _, a0_back, _ = sel.solution_m2(df, 1.0)
+    assert np.allclose(a0_back, a0, rtol=1e-12)
+    cosi = (t["a"] * t["g"] - t["b"] * t["f"]) / a0 ** 2
+    assert np.allclose(cosi, np.cos(np.radians(inc)), atol=1e-12)
+    # DR3 convention (Halbwachs et al. 2023): w = node = 0 -> A = a0, G = a0 cos i, B = F = 0
+    one = ti(semi_major_axis=2.0, inclination=60.0, arg_periastron=0.0, pos_ascending_node=0.0)
+    assert np.allclose([one["a"], one["b"], one["f"], one["g"]], [2.0, 0.0, 0.0, 1.0])
+
+
+def test_fetch_solutions_dr4_query_uses_view_and_moved_tables():
+    seen = []
+
+    class Ctx(FakeCtx):
+        def tap(self, adql, **kw):
+            seen.append(adql)
+            return pd.DataFrame([solution(NEW)])
+    df = run.fetch_solutions(Ctx({}), "gaiadr4", "Gaia DR4", [NEW], "x")
+    q = seen[0]
+    assert "FROM (SELECT source_id" in q and "AS o JOIN gaiadr4.gaia_source AS g" in q
+    assert "LEFT OUTER JOIN gaiadr4.ap_xp AS ap" in q and "LEFT OUTER JOIN gaiadr4.all_source_rvs AS rv" in q
+    assert "rv.rv_amplitude_robust AS rv_amplitude_robust" in q and "g.rv_amplitude_robust" not in q
+    assert "c_thiele_innes" not in q and "g.rv_nb_transits" in q
+    assert np.isnan(df.c_thiele_innes.iloc[0]) and np.isnan(df.h_thiele_innes_error.iloc[0])
+    seen.clear()
+    run.fetch_solutions(Ctx({}), "gaiadr3", "Gaia DR3", [NEW], "x")
+    assert "FROM gaiadr3.nss_two_body_orbit AS o" in seen[0] and "o.c_thiele_innes" in seen[0]
+    assert "gaiadr3.astrophysical_parameters AS ap" in seen[0] and "all_source_rvs" not in seen[0]

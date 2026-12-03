@@ -116,6 +116,40 @@ criteria are computed by `run.py` (design plan 008), not by hand on the day.
   never to True.
   `RELEASES` is part of this pre-registration: any other change to it is recorded as such.
 
+*Release-day decisions (2026-12-03, T-002; information barrier: from TAP_SCHEMA, aggregate tallies
+and the DR4 documentation only, committed before any source-level DR4 data were fetched).*
+DR4 was found to differ from DR3 in ways the addendum anticipated only in part:
+- Schema `gaiadr4`; reference epoch 2017.5 (`epoch_gap_yr` = 1.5, as assumed).
+- `nss_two_body_orbit` renames `nss_solution_type` -> `solution_type`, `goodness_of_fit` -> `gof`,
+  `corr_vec` -> `correlations`, and has no C/H Thiele-Innes constants. It publishes Campbell
+  elements (`semi_major_axis` a0 [mas], `inclination`, `arg_periastron`, `pos_ascending_node`) for
+  the astrometric orbits (DR4 documentation 11.2.4.3.1); only `OrbitalAlternative` keeps the
+  Thiele-Innes constants. The run reads the table through a view (`screen.orbit_from`) that restores
+  the DR3 names and converts Campbell to Thiele-Innes with the DR3 convention; on the 132,616
+  `OrbitalAlternative` rows the converted constants equal the published ones (largest relative
+  difference 0), and AG - BF = a0^2 cos i holds to 1e-15 on every type (aggregate checks).
+- **Amendment to the astrometric-type rule (pre-registration change, before source-level data).**
+  The literal rule (types whose tally shows published Thiele-Innes constants) gives
+  `OrbitalAlternative` alone, because DR4 publishes Campbell elements for the other astrometric
+  orbits; the rule was written assuming DR4 kept the DR3 parameterisation. It is applied instead to
+  the view (published or converted Thiele-Innes constants), which gives `AstroSpectroSB1`,
+  `AstroSpectroSB2`, `Orbital`, `OrbitalAlternative`, `OrbitalPoorlyConstrained`, `VIMO`
+  (4,339,110 solutions).
+- Non-validated types (`PARAMS["unvalidated_types"]`, formal parameter): `OrbitalPoorlyConstrained`
+  (the documentation calls these "bonus" solutions with significance < 5, a significant portion of
+  which may be noise) and `OrbitalAlternative` ("mainly for low S/N systems"; DR3's non-validated
+  type). DR4 has no `OrbitalTargetedSearch` type. The DR3 value is kept in `results/dr3/summary.json`.
+- FLAME: DR4 has no `astrophysical_parameters` table; the FLAME columns (same names; FLAME with
+  GSP-Phot inputs, as in DR3) are in `ap_xp`, which takes its place (`screen.AP_TABLES`).
+- RV amplitude: `rv_amplitude_robust` (same definition) moved from `gaia_source` to
+  `all_source_rvs`; it is read from there (`RELEASES["dr4"]["rv_amplitude_table"]`).
+- Cross-match: `dr3_neighbourhood` with `dr3_source_id`, the DR4 id in `source_id` (not
+  `dr4_source_id` as assumed) and `angular_distance` in mas.
+- `covariance_trusted` stays False: the `correlations` order is documented (`bit_index`), but it
+  covers Campbell elements, and `astrolab.orbits` propagates Thiele-Innes covariances; extending it
+  is a core-library change with its own review. R1-R3 are therefore "not evaluable" and only central
+  values are reported.
+
 **R1-DR4, R2-DR4.** Same rule as on DR3 (|M2_ours - M2_paper| < 2 sigma_combined), using the
 primary DR4 solution of BH1 and BH2 with the M1 values of section 2. No DR4 solution or unresolved:
 "not evaluable". R1b (comparison with the published DR3-only solution) is a DR3-only check and is

@@ -113,6 +113,34 @@ M1 = 1.07 +/- 0.19 Msun（El-Badry et al. 2023b, Sec. 3.5），给出的 M2 在 
   绝不能改为 True。
   `RELEASES` 是本预注册的一部分：对它的任何其他改动都按此记录。
 
+*发布日决定（2026-12-03，T-002；信息隔离：只依据 TAP_SCHEMA、聚合计数与 DR4 文档，在取任何单个源的
+DR4 数据之前提交）。* DR4 与 DR3 的差别只有一部分在附录的预料之中：
+- 模式（schema）为 `gaiadr4`；参考历元（reference epoch）2017.5（`epoch_gap_yr` = 1.5，与预设相同）。
+- `nss_two_body_orbit` 把 `nss_solution_type` 改名为 `solution_type`，`goodness_of_fit` 改为 `gof`，
+  `corr_vec` 改为 `correlations`，并且没有 Thiele-Innes 常数 C/H。天体测量轨道发布的是坎贝尔根数
+  （Campbell elements：`semi_major_axis` a0 [mas]、`inclination`、`arg_periastron`、`pos_ascending_node`；
+  DR4 文档 11.2.4.3.1），只有 `OrbitalAlternative` 保留 Thiele-Innes 常数。运行通过一个视图
+  （`screen.orbit_from`）读取该表：恢复 DR3 列名，并按 DR3 的约定把坎贝尔根数换算成 Thiele-Innes 常数。
+  在 132,616 个 `OrbitalAlternative` 行上，换算值与发布值相同（最大相对差为 0）；所有类型上
+  AG - BF = a0^2 cos i 成立到 1e-15（聚合检查）。
+- **天体测量类型规则的修订（预注册改动，在源级数据之前）。** 照字面执行规则（计数显示有已发布
+  Thiele-Innes 常数的类型）只得到 `OrbitalAlternative`，因为 DR4 为其他天体测量轨道发布坎贝尔根数；
+  规则写作时假定 DR4 沿用 DR3 的参数化。改为在视图上执行（已发布或换算得到的 Thiele-Innes 常数），
+  得到 `AstroSpectroSB1`、`AstroSpectroSB2`、`Orbital`、`OrbitalAlternative`、
+  `OrbitalPoorlyConstrained`、`VIMO`（共 4,339,110 个解）。
+- 未验证类型（`PARAMS["unvalidated_types"]`，正式参数）：`OrbitalPoorlyConstrained`（文档称之为
+  显著性 < 5 的"附加"解，其中相当一部分可能只是噪声）与 `OrbitalAlternative`（"主要用于低信噪比系统"；
+  DR3 中的未验证类型）。DR4 没有 `OrbitalTargetedSearch` 类型。DR3 的取值保存在 `results/dr3/summary.json`。
+- FLAME：DR4 没有 `astrophysical_parameters` 表；FLAME 列（同名；与 DR3 一样以 GSP-Phot 参数为输入）
+  在 `ap_xp` 中，由它替代（`screen.AP_TABLES`）。
+- 视向速度幅度（RV amplitude）：`rv_amplitude_robust`（定义相同）从 `gaia_source` 移到了
+  `all_source_rvs`，从那里读取（`RELEASES["dr4"]["rv_amplitude_table"]`）。
+- 交叉匹配：`dr3_neighbourhood`，含 `dr3_source_id`、DR4 编号列 `source_id`（不是预设的
+  `dr4_source_id`）与以 mas 为单位的 `angular_distance`。
+- `covariance_trusted` 保持 False：`correlations` 的参数顺序有文档（`bit_index`），但它针对坎贝尔根数，
+  而 `astrolab.orbits` 传播的是 Thiele-Innes 协方差；扩展它属于核心库改动，需要单独审查。
+  因此 R1–R3 为"不可评估"，只报告中心值。
+
 **R1-DR4、R2-DR4。** 规则与 DR3 相同（|M2_ours - M2_paper| < 2 sigma_combined），使用
 BH1 与 BH2 的 DR4 主解和第 2 节的 M1 值。没有 DR4 解或未解析：
 "无法评估"。R1b（与已发表的仅 DR3 解比较）是只针对 DR3 的检查，
