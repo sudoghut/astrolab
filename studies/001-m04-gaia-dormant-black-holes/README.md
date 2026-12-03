@@ -370,6 +370,35 @@ parallax of T-081 throughout:
   reading, by the same rule); per survivor the new fields in `survivors_dr4.json`; BH3's `a1_ratio_raw` and
   `a1_ratio_bias_corrected` in `reproduction.json`.
 
+### Post-hoc Monte Carlo of rho and the parallax-free M2 (T-082; written 2026-12-03 after T-079, before this analysis is run)
+
+Not a criterion; nothing pre-registered changes. The T-079 referee asked for the decisive, parallax-independent
+quantities with their uncertainties. For every AstroSpectroSB1 survivor with a bias value, and for BH3:
+
+- *Draws.* 4,000 draws (seed 42) of (parallax, semi_major_axis, inclination, semi_amplitude_primary, eccentricity,
+  period) from their joint DR4 covariance (`astrolab.orbits.dr4_covariance`, the block of these six); the parallax is
+  bias-corrected with the 0.007 mas floor of T-081; a fixed eccentricity (pseudo-circular) is 0.
+- *Quantities.* rho = (a0 / corrected parallax) / a1_spec with a1_spec = K P sqrt(1 − e²) / (2 pi sin i); the
+  parallax-free M2 from the spectroscopic mass function f = 1.0361e-7 (1 − e²)^1.5 K³ P / sin³ i (Msun, K in km/s, P in
+  days) for M1 in {FLAME, FLAME-spec, 0.7 FLAME, 1.3 FLAME} (survivors) or the paper's M1 (BH3).
+- *Dark-consistent (rule fixed now, from the referee):* (i) the 2.3-97.7% interval of rho contains 1; (ii) the
+  parallax-free median M2 exceeds M1 for every M1 available; (iii) the 2 sigma upper bound on the luminous fraction,
+  beta_max = B (1 − rho_2.3%) with B = M2 / (M1 + M2) (FLAME M1), is below the fraction an inner pair of two M2/2
+  main-sequence stars would give, beta_pair = L_pair / (L_pair + L_giant) with L_pair = 2 (M2/2)^4 Lsun (bolometric,
+  a crude main-sequence relation) and L_giant = `ap_xp.lum_flame`. All three must hold.
+- *Known answer (BH3).* With the paper's M1 (0.76): passes if rho's interval contains 1 and the parallax-free M2 is
+  within 2 sigma_paper of 32.70. If BH3 fails, the survivor readouts are reported as "known answer failed".
+- *Readouts.* For the AstroSpectroSB1 survivors: the number evaluated, with rho consistent with 1, and
+  dark-consistent; for each persist among them the full record.
+- *Seen before writing this.* The T-079 results and referee (central rho, the referee's linear sigma_rho of about
+  0.04, BH3 about 32.4 Msun from K). No Monte Carlo of rho or of the parallax-free M2 has been run.
+- *Expected (stated now).* BH3 passes the known answer. Few survivors are dark-consistent; among the persists at
+  most 5296919570584886016 (rho 0.97), and it fails (iii) unless its giant is very luminous relative to a 2 x 1.7 Msun
+  pair.
+- *Data.* `lum_flame` is added to the T-079 `ap_xp` query (the same about 60 sources).
+- Output: `summary.json` `post_hoc_dr4.t082` (with `known_answer`); per survivor `t082` in `survivors_dr4.json`; BH3
+  `t082_known_answer` in `reproduction.json`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |

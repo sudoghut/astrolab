@@ -652,3 +652,41 @@ def test_a1_ratio_tied_solution_seen_through_a_corrected_parallax():
     rho_raw = sel.a1_ratio(a1 * plx, plx, k, P, 0.0, i)
     rho_cor = sel.a1_ratio(a1 * plx, plx + 0.06, k, P, 0.0, i)
     assert abs(rho_raw - 1) < 1e-12 and abs(rho_cor - 1 / 1.06) < 1e-12
+
+
+# ---- T-082 (post hoc)
+
+def _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-6):
+    from astrolab import orbits
+    names = orbits.DR4_ORDER["AstroSpectroSB1"]
+    n = len(names)
+    k = a1 * sel.AU_KM * 2 * np.pi * np.sin(np.radians(i)) / (P * sel.DAY_S * np.sqrt(1 - e ** 2))
+    row = {"nss_solution_type": "AstroSpectroSB1", "bit_index": 32767, "corr_vec": np.zeros(n * (n - 1) // 2)}
+    for nm in names:
+        row[nm] = 1.0
+        row[f"{nm}_error"] = err
+    row.update(parallax=plx, semi_major_axis=a1 * plx, period=P, eccentricity=e, inclination=i,
+               semi_amplitude_primary=k)
+    return row
+
+
+def test_rho_mc_known_dark_companion():
+    import pytest
+    from astrolab import orbits
+    row = _sb1_row()
+    mc = sel.rho_mc(row, 0.0, 0.0, {"m": 1.0}, n=500)
+    assert mc["rho_q"][2] == pytest.approx(1.0, rel=1e-4)
+    # parallax-free M2 equals the astrometric one for a consistent dark companion
+    fm = orbits.mass_function(3.0, 1.0, 800.0)
+    assert mc["m2_parallax_free"]["m"] == pytest.approx(float(orbits.companion_mass(fm, 1.0)), rel=1e-3)
+    mc2 = sel.rho_mc(row, -0.06, 0.0, {"m": 1.0}, n=500)                # corrected parallax larger -> rho < 1
+    assert mc2["rho_q"][2] == pytest.approx(1 / 1.06, rel=1e-4)
+
+
+def test_dark_consistency_rule():
+    mc = {"rho_q": [0.95, 0.98, 1.0, 1.02, 1.05], "m2_parallax_free": {"flame": 8.0, "flame_spec": 7.5}}
+    out = sel.dark_consistency(mc, {"flame": 1.0, "flame_spec": 1.2}, 100.0)
+    assert out["rho_consistent_with_1"] and out["m2_gt_m1_all"] and out["excludes_inner_pair"] and out["dark_consistent"]
+    mc = {"rho_q": [0.80, 0.85, 0.88, 0.91, 0.94], "m2_parallax_free": {"flame": 3.2}}
+    out = sel.dark_consistency(mc, {"flame": 4.5}, 100.0)
+    assert not out["rho_consistent_with_1"] and not out["m2_gt_m1_all"] and not out["dark_consistent"]
