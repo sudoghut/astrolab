@@ -2057,6 +2057,81 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
 - Post hoc in one respect: the route, the thresholds, the null scales and qualifier B were chosen after R2-RE-NU's
   result and after items 1–7, though before any calibrator-only or joint fit.
 
+### Addendum 2026-12-03: R2-RE-SN-SC, D under covariance rescaling and under one offset host (T-073), pre-registered before any of these fits
+
+*Why.* The R2-RE-SN referee (section 6, R2-RE-SN points 2 and 3) found that D = 2.07 is driven by N5584
+(leave-one-host-out D = 0.000 without it) and that D moves more with the relative normalisation of C than with
+sampling noise (propagated Cepheid term ×0.5…×3 → D 3.95…0.005). Both were the referee's own computations, not in
+the record. This addendum fixes both in advance as recorded readouts, and adds the comparison the referee asked
+for: D and its N5584-out value under a one-offset-host null. **It is reported and non-decisive: it changes no
+verdict, label, reading or statement of R2 through R2-RE-SN, and R2-RE's row stays the headline.**
+
+*Seen before this addendum.* Everything in sections 5–7 and log.md; in particular R2-RE-SN's record
+(`r2_re_sn.json`: D = 2.072, its mocks), the referee's rescaling table and leave-one-host-out values (section 5,
+R2-RE-SN), R2-RE-D's N5584 offset δ̂ = 0.33634 mag and τ̂_N = 0.0313714 (`r2_re_d.json` `recorded`). No rescaled,
+leave-one-out or one-offset-host fit has been computed by our code.
+
+*Design.* Everything is R2-RE-SN's stacked system u = (r, y_h) (354 rows), its groups (42 calibrator SN groups,
+242 Hubble-flow groups), its J(τ_s, τ_h) and its D with the same grid (0, 0.01, …, 0.30), refinement and bound rule
+(`csn.minimise_d`). Cache only; no download.
+- **(a) Rescaling grid.** With Prop = Σ − C_ss (the propagated Cepheid term), the scaled covariance is
+  Σ' = b·C_ss + a·Prop, C_sh' = √(bc)·C_sh, C_hh' = c·C_hh, for a ∈ {0.5, 1, 1.5, 2, 3}, b ∈ {0.8, 1, 1.2},
+  c ∈ {0.9, 1, 1.1} (45 points; the referee's one-at-a-time values lie on the axes). Scaling the coupling by √(bc)
+  keeps W' positive definite (W' = diag(√b, √c) W₀ diag(√b, √c) plus a·Prop, with W₀ the (s, h) block of C).
+  Readouts: D and the minimisers at every point; the number of points with D ≥ 4; the smallest and largest D; D
+  along each axis with the other two factors at 1.
+- **(b) Leave one host out (data).** For each of the 37 hosts, D with that host's calibrator rows removed (rows
+  of Σ, C_sh and Z_s; groups that become empty are dropped), at a = b = c = 1. Readouts: D without N5584, and the
+  smallest and largest D without any other host.
+- **(c) Mocks.** R2-RE-SN's draws (ε, b_cal, b_hf from `csn_mock_seeds` eps, cal, hf; s = 0, …, 199), no y read.
+  Injections:
+  - **(P)** R2-RE-SN's power injection, unchanged (0.0767 on Z_s, 0.0142024 on Z_h);
+  - **(O14)** δ̂ = 0.33634 added to every N5584 calibrator row, plus a common per-SN scale 0.0142024 on Z_s and Z_h;
+  - **(O31)** δ̂ on N5584 as in (O14), plus a common per-SN scale 0.0313714 (R2-RE-D's τ̂_N) on Z_s and Z_h.
+  For each mock: D and D_(−N5584) (N5584's rows removed as in (b)). A mock with a bound-rule hit in either is
+  counted, reported and left out of that injection's readouts.
+  Readouts per injection: the 5/50/95% quantiles of D, of D_(−N5584) and of their difference; the data's
+  percentiles (the fraction of included mocks with a value ≤ the data's) of D and of D_(−N5584); and "inside" if
+  both percentiles lie in [0.05, 0.95].
+
+*Checks (a failure makes the record "not evaluable (<check>)").*
+- R2-RE-SN's structure and grouping checks, as in R2-RE-SN (42 and 242 groups).
+- **(S1)** D at a = b = c = 1 reproduces the recorded D (`r2_re_sn.json` `D`) within 10⁻⁶.
+- **(S2)** Every (P) mock reproduces R2-RE-SN's recorded D (`mocks.P[s].D`, rounded to 6 decimals) within 2·10⁻⁶.
+- **(S3)** N5584 has calibrator rows in the stacked system (the offset has somewhere to go).
+
+*Reading, fixed now (reported, non-decisive; one applies).*
+1. Inside under (O14) or (O31) and not inside under (P): "the data's D and its N5584-out value match one offset host
+   plus a common SN scatter, and not the diffuse calibrator scatter of R2-RE's size".
+2. Inside under (P) and under (O14) or (O31): "D and its N5584-out value do not separate one offset host from a
+   diffuse calibrator scatter".
+3. Inside under (P) only: "match the diffuse calibrator scatter, not one offset host".
+4. Inside under none: "match none of the injections".
+For (a): if D ≥ 4 at some grid points and D < 4 at others, the reading adds "R2-RE-SN's D depends on C's relative
+normalisation within the scanned range"; otherwise "D stays on one side of 4 over the scanned range".
+
+*Expected outcome (stated now).* From the referee's numbers, D_(−N5584) ≈ 0 in the data. Under (O14)/(O31) D_(−N5584)
+should sit near zero (a boundary-heavy distribution), and under (P) it is spread like R2-RE-SN's (P) D; a value of
+0 is then inside both, so reading 2 is the most likely. For (a), the referee's axes already reach 3.95 (a = 0.5) and
+0.005 (a = 3): the most likely (a) reading is "stays on one side of 4" only if no corner exceeds 4, which is
+uncertain (corners with a = 0.5 and b = 0.8 may).
+
+*Runtime.* One D takes a few seconds (961 + 31 Cholesky factorisations at 354 × 354, plus refinement). (a) 45 D,
+(b) 37 D, (c) 3 × 200 × 2 D: about 1,300 D, about 1–1.5 h single-threaded.
+
+*Switch and code.* A new module `csnsc.py` (imports `csn`; does not import run). `PARAMS` gets `"csc_check": false`,
+`"csc_only": false` (both true only for the formal run, set back afterwards with a dated note in log.md),
+`"csc_rerun_reason": ""`, and fixed values `"csc_a": [0.5, 1, 1.5, 2, 3]`, `"csc_b": [0.8, 1, 1.2]`,
+`"csc_c": [0.9, 1, 1.1]`, `"csc_delta": 0.33634`, `"csc_tau_n": 0.0313714`, `"csc_inside": [0.05, 0.95]`; the
+mock count, seeds, grid and the reference scales are R2-RE-SN's (`csn_*`). A formal run uses one thread, refuses
+other values of the `csc_*` fixed values, and a rerun after a formal outcome needs `csc_rerun_reason` also present
+in log.md. Result `results/r2_re_sn_sc.json` (under 1 MB) and the key `R2_RE_SN_SC` in `summary.json` (every other
+key byte-identical); a full study run copies the key from the file. Offline tests on synthetic inputs (the scaled W
+is positive definite and equals W at 1, the leave-one-out stack, the injections, the readouts and readings).
+
+*What changes in section 5.* A subsection "R2-RE-SN-SC" with the checks, the grid table, the leave-one-out values,
+the mock table and the readings; R2-RE-SN's post-hoc paragraph gains a pointer.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
