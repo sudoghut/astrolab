@@ -348,18 +348,24 @@ parallax of T-081 throughout:
 - *(b) a1 from astrometry and from the RV orbit (AstroSpectroSB1).* rho = a1_astro / a1_spec with a1_astro =
   a0 / corrected parallax (AU) and a1_spec = K P sqrt(1 − e²) / (2 pi sin i) (AU, from `semi_amplitude_primary`,
   period, eccentricity and inclination); rho = 1 for a dark companion with a consistent parallax. Readouts over the
-  AstroSpectroSB1 survivors (33 of 50) and for BH3: median, range, the number within 5%, and the number within 0.1%.
-  Reading fixed now: if all are within 0.1% the fit ties a0 to K, so rho is not an independent check and the
-  parallax-scaling concern of 6g item 3 stands as a modelling question; otherwise rho is reported as a check of the
-  parallax (and of a luminous companion, which makes rho < 1).
+  AstroSpectroSB1 survivors (33 of 50) and for BH3: rho is computed twice, with the archive parallax (rho_raw) and
+  with the corrected one; median, range and the number within 5% of each, the number of rho_raw within 0.1%, and the
+  rows where a missing eccentricity was set to 0 (pseudo-circular). Reading fixed now (revised the same day after
+  gate-1 review, before the run): if every finite rho_raw is within 0.1% of 1, the fit ties a0 / parallax to the RV
+  orbit, so rho is not an independent check, and the corrected rho equals parallax / (parallax − bias) identically and
+  carries no information; the parallax-scaling concern of 6g item 3 then stands as a modelling question. Otherwise
+  the corrected rho is reported as a check of the parallax (a luminous companion makes rho < 1). No finite rho_raw:
+  "no finite rho".
 - *(c) Dropped (stated now).* The reference-sample parallax difference of the original T-079 is replaced by the
   official bias correction of T-081 (the corrected parallaxes match the DR4 paper's to ≤ 0.009 mas).
 - *Seen before writing this.* The T-078, T-077 and T-081 results and referees (in particular the four persists above
   3 Msun with M1 4.59, 4.54, 6.50 and 1.54). No FLAME-spec value, flag or rho has been computed.
 - *Expected (stated now).* (a) At the FLAME 16% bound fewer persists stay above 3 Msun; FLAME-spec masses exist for
-  only some of these giants. (b) rho tied at 1 (Gaia's AstroSpectroSB1 model shares the orbit between the astrometric
-  and RV parts), so not independent.
-- *Data.* Two queries: `ap_xp` flags and `ap_rvs` FLAME-spec for the about 60 sources with DR4 solutions (a few kB).
+  only some of these giants. (b) rho_raw tied at 1 (Gaia's AstroSpectroSB1 model shares the orbit between the
+  astrometric and RV parts), so not independent. Persists without a finite FLAME mass (M1 falls back to the DR3 value)
+  are counted separately.
+- *Data.* Two queries: `ap_xp` flags and `ap_rvs` FLAME-spec for the sources with fetched DR4 solutions (about 60
+  while the S3 stop rule fires, as now; at most the S3 candidates' ids in 500-id chunks otherwise, a few MB).
 - Output: `summary.json` `post_hoc_dr4.t079`; per survivor the new fields in `survivors_dr4.json`; BH3's rho in
   `reproduction.json` (`a1_ratio_bias_corrected`).
 

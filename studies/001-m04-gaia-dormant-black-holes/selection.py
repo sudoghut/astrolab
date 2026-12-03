@@ -442,21 +442,43 @@ def t079_readouts(rows: list, m2_min: float, tie_tol=1e-3, close=0.05) -> dict:
         "n": int(len(per)),
         "m2_gt_min": {"m1_flame": n_gt("m2_dr4_corrected", per), "m1_flame_lower": n_gt("m2_m1_lower", per),
                       "m1_flame_upper": n_gt("m2_m1_upper", per)},
+        "n_flame_bounds_finite": int((np.isfinite(per.m1_flame_lower.astype(float))
+                                      & np.isfinite(per.m1_flame_upper.astype(float))).sum()),
+        "n_flame_fallback": int(per.flame_fallback.astype(bool).sum()),
         "with_flame_spec": int(np.isfinite(per.m1_flame_spec.astype(float)).sum()),
         "m2_gt_min_flame_spec": n_gt("m2_m1_flame_spec", per),
         "m2_gt_m1_flame": int((per.m2_dr4_corrected.astype(float) > per.m1_dr4.astype(float)).sum()),
         "m2_gt_m1_flame_spec": int((per.m2_m1_flame_spec.astype(float) > per.m1_flame_spec.astype(float)).sum()),
         "rows": [{k: r[k] for k in ("source_id", "m1_dr4", "m1_flame_lower", "m1_flame_upper", "m1_flame_spec",
                                     "m2_dr4_corrected", "m2_m1_lower", "m2_m1_upper", "m2_m1_flame_spec",
-                                    "flags_flame", "evolstage_flame", "a1_ratio")} for r in per.to_dict("records")]}}
+                                    "flags_flame", "evolstage_flame", "flame_fallback", "a1_ratio_raw",
+                                    "a1_ratio")} for r in per.to_dict("records")]}}
     sb1 = df[df.type_dr4 == "AstroSpectroSB1"]
-    rho = sb1.a1_ratio.astype(float)
-    rho = rho[np.isfinite(rho)]
-    out["a1_ratio_astrospectrosb1"] = {
-        "n": int(len(sb1)), "n_finite": int(len(rho)),
-        "median": float(np.median(rho)) if len(rho) else None,
-        "min": float(rho.min()) if len(rho) else None, "max": float(rho.max()) if len(rho) else None,
-        "n_tied": int((np.abs(rho - 1) <= tie_tol).sum()), "n_within_5pct": int((np.abs(rho - 1) <= close).sum()),
-        "reading": ("tied (a0 and K constrained together in the fit): not an independent check"
-                    if len(rho) and bool(np.all(np.abs(rho - 1) <= tie_tol)) else "not tied: an independent check")}
+    out["a1_ratio_astrospectrosb1"] = a1_readout(sb1.a1_ratio_raw.astype(float), sb1.a1_ratio.astype(float),
+                                                 int(sb1.ecc_assumed_zero.astype(bool).sum()), tie_tol, close)
     return out
+
+
+A1_NONE = "no finite rho"
+A1_TIED = ("tied: rho with the archive parallax is 1 (a0 and K are constrained together in the fit), so it is not an "
+           "independent check, and rho with the corrected parallax equals parallax / (parallax - bias) identically "
+           "and carries no information")
+A1_FREE = "not tied: rho with the corrected parallax is reported as a check of the parallax"
+
+
+def a1_readout(raw, corr, n_e0=0, tie_tol=1e-3, close=0.05) -> dict:
+    """The tie test on rho with the archive parallax; the corrected rho is reported only if not tied."""
+    raw = np.asarray(raw, float)
+    corr = np.asarray(corr, float)
+    fr = raw[np.isfinite(raw)]
+    fc = corr[np.isfinite(corr)]
+    st = lambda v: ({"median": float(np.median(v)), "min": float(v.min()), "max": float(v.max()),
+                     "n_within_5pct": int((np.abs(v - 1) <= close).sum())} if len(v) else None)
+    if not len(fr):
+        reading = A1_NONE
+    elif bool(np.all(np.abs(fr - 1) <= tie_tol)):
+        reading = A1_TIED
+    else:
+        reading = A1_FREE
+    return {"n": int(len(raw)), "n_finite": int(len(fr)), "n_tied": int((np.abs(fr - 1) <= tie_tol).sum()),
+            "n_ecc_assumed_zero": int(n_e0), "raw": st(fr), "corrected": st(fc), "reading": reading}

@@ -483,10 +483,11 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions, post_hoc_dr4=Fal
                 if row.nss_solution_type == "AstroSpectroSB1":          # T-079: parallax-free a1 check
                     b_ = plx_bias.get(int(sid), np.nan)
                     e_ = row.get("eccentricity", np.nan)
-                    rec["a1_ratio_bias_corrected"] = sel.a1_ratio(
-                        c["a0_mas"], float(row.parallax) - b_ if np.isfinite(b_) else np.nan,
-                        row.get("semi_amplitude_primary", np.nan), row.period, e_ if np.isfinite(e_) else 0.0,
-                        row.get("inclination", np.nan))
+                    rho = lambda plx: sel.a1_ratio(c["a0_mas"], plx, row.get("semi_amplitude_primary", np.nan),
+                                                   row.period, e_ if np.isfinite(e_) else 0.0,
+                                                   row.get("inclination", np.nan))
+                    rec["a1_ratio_raw"] = rho(float(row.parallax))
+                    rec["a1_ratio_bias_corrected"] = rho(float(row.parallax) - b_ if np.isfinite(b_) else np.nan)
         out.append(rec)
     return out, targets
 
@@ -739,15 +740,19 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
                     lo, hi = p.get("mass_flame_lower", np.nan), p.get("mass_flame_upper", np.nan)
                     spec = fx.get("mass_flame_spec", np.nan)
                     plx_c = float(p["parallax"]) - bias if np.isfinite(bias) else np.nan
+                    e_ = p.get("eccentricity", np.nan)
+                    e0 = not np.isfinite(e_)            # pseudo-circular: Gaia fixes e = 0 (recorded per row)
+                    sb1 = p["nss_solution_type"] == "AstroSpectroSB1"
+                    rho = lambda plx: (sel.a1_ratio(c4["a0_mas"], plx, p.get("semi_amplitude_primary", np.nan),
+                                                    p["period"], 0.0 if e0 else e_, p.get("inclination", np.nan))
+                                       if sb1 else np.nan)
                     row.update(m1_flame_lower=float(lo) if lo is not None else np.nan,
                                m1_flame_upper=float(hi) if hi is not None else np.nan, m1_flame_spec=spec,
                                m2_m1_lower=m2_at(lo), m2_m1_upper=m2_at(hi), m2_m1_flame_spec=m2_at(spec),
                                flags_flame=fx.get("flags_flame"), evolstage_flame=fx.get("evolstage_flame", np.nan),
-                               a1_ratio=sel.a1_ratio(c4["a0_mas"], plx_c, p.get("semi_amplitude_primary", np.nan),
-                                                     p["period"], p.get("eccentricity", np.nan) if
-                                                     np.isfinite(p.get("eccentricity", np.nan)) else 0.0,
-                                                     p.get("inclination", np.nan))
-                               if p["nss_solution_type"] == "AstroSpectroSB1" else np.nan)
+                               flame_fallback=not np.isfinite(p.get("mass_flame", np.nan)),
+                               ecc_assumed_zero=bool(sb1 and e0),
+                               a1_ratio_raw=rho(float(p["parallax"])), a1_ratio=rho(plx_c))
                 row.update(parallax_bias=bias, f_m_dr4_corrected=fm_c,
                            m2_dr4_corrected=float(orbits.companion_mass(fm_c, m1_4)) if np.isfinite(fm_c) else np.nan,
                            m2_dr4_corrected_dr3_m1=float(orbits.companion_mass(fm_c, float(ref["m1_used"])))
@@ -1017,8 +1022,9 @@ def main(ctx):
         post["r_dr4_covariance"] = {r["name"]: r.get("post_hoc_dr4_covariance") for r in repro}   # T-077
         post["r_dr4_bias_corrected"] = {r["name"]: r.get("post_hoc_dr4_bias_corrected") for r in repro}   # T-081
         if "t079" in post:
-            post["t079"]["a1_ratio_targets"] = {r["name"]: r.get("a1_ratio_bias_corrected") for r in repro
-                                                if "a1_ratio_bias_corrected" in r}
+            post["t079"]["a1_ratio_targets"] = {r["name"]: {"raw": r.get("a1_ratio_raw"),
+                                                            "corrected": r.get("a1_ratio_bias_corrected")}
+                                                for r in repro if "a1_ratio_raw" in r}
         keep_types = [t for t in rel["astrometric_types"] if t not in ph["exclude_types"]]
         post["e_screen_rows_without"] = {"excluded": ph["exclude_types"], "rows": ctx.count(
             screen_from_where(release, params["fm_min"], params["plx_snr_min"], types=keep_types))}
