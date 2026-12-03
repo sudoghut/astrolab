@@ -522,6 +522,50 @@ instead of from the coeval age.)
   continuous statistic.
 - Output: `summary.json` `post_hoc_dr4.t084`.
 
+### Post-hoc measurement of the T-082 rule's error model and survey null rerun (T-085; written 2026-12-03 after T-084, before it is run)
+
+Not a criterion; nothing pre-registered changes. It answers the T-084 referee (6k items 1-3, 7, 8, 11): T-084 assumed
+the parallax-correction error (sigma_sys = 0.02 mas, independent per source); here the rule's error model is measured.
+
+- *Reference sample (new query, counted first).* DR4 AstroSpectroSB1 giants whose companion light is negligible, so
+  rho should be 1: `parallax / parallax_error > 10`, `bp_rp > 0.9`, M_G < 2 with the corrected parallax, spectroscopic
+  mass function f = FSPEC (1 − e²)^1.5 K³ P < 0.02 Msun (for M1 about 1.5 Msun the companion is below about 0.5 Msun,
+  so beta / B is below about 0.005), eccentricity fitted (non-NULL), and a fixed 1-in-23 subsample
+  `MOD(source_id, 23) = 0`. Server count (2026-12-03, async): 48,335 without the subsample, **2,080** with it (about
+  2 MB with the correlation vectors; section 3 table). Columns: the 14 AstroSpectroSB1 parameters with their errors,
+  `bit_index`, `correlations`, `tentative_parallax_bias`, G, BP − RP.
+- *Measurement.* For each row `rho_mc` (1,000 draws, the same bias correction and 0.007 mas floor) gives the median
+  rho and sigma_rho = half the 16-84% width; z = (rho − 1) / sigma_rho. A weighted least-squares fit of rho − 1 = s +
+  delta / parallax_c (weights 1 / sigma_rho², rows with |z| > 5 about the median excluded, the excluded fraction
+  reported) measures a scale offset s (of K or a0) and a common parallax error delta = parallax_true − parallax_c; the
+  excess scatter is s_z = 1.4826 MAD of the residual z. 95% intervals from 200 bootstrap resamples of the rows.
+- *Readings fixed now.*
+  1. Error model: "the rule's error model is adequate" if the 95% intervals of s and delta both contain 0 and s_z <=
+     1.2; otherwise "the rule's error model is not adequate" with the failing parts named.
+  2. Data: the T-082 rule re-applied to the 33 survivors with the measured model (noise block scaled by s_z², the mean
+     corrected parallax shifted by delta with delta's bootstrap spread added to the floor, rho divided by 1 + s), the
+     catalogue `lum_flame`: "5296919570584886016 stays dark-consistent under the measured error model" or "does not";
+     the count of dark-consistent survivors is reported.
+  3. Survey: T-084's luminous_equal null with the measured model in the mocks (observed a0 x (1 + s), noise x s_z, a
+     common delta_k ~ N(delta, its bootstrap spread) shared by all sources in mock k) and analysed by the T-082 rule as
+     applied to the data: P(N >= 1) over the mock realisations (common-mode, not a product over sources), read with
+     T-084's strings and threshold (0.05). As in T-084, "cannot exclude" is near certain given T-083.
+- *Also reported, without thresholds.* luminous_max and dark; a giant luminosity rescaled to the corrected distance,
+  lum x (parallax_raw / parallax_c)², in both truth and rule (if FLAME used the uncorrected parallax), for the data and
+  the mocks; P(N >= 1) with p_s = 0 replaced by its 95% upper limit 1 − 0.05^(1/n); the per-source product as in T-084.
+  The models are paired (the same truth and noise draws for every model of a source).
+- *Sizes.* 2,080 rows (about 2 MB), 2,080 rule evaluations for the measurement, 3 models x 2 luminosities x 33 x 200
+  = 39,600 for the survey (a few minutes).
+- *Seen before writing this.* T-082-T-084 (the survivors' median rho is 0.946, 28 of 33 below 1; rho of
+  5296919570584886016 is 1.13 raw and 0.965 corrected), and the server counts above; no row of the reference sample.
+- *Expected (stated now).* If the survivors' low rho is a systematic, the reference sample shows s below 0 (a few
+  percent) and the model is "not adequate"; then correcting for s raises the data's rho and 5296919570584886016
+  likely stays dark-consistent, unless s_z is well above 1. The survey reading stays "cannot exclude".
+- *Not modelled.* The reference sample differs from the survivors (smaller a0, so larger relative errors; a giant cut
+  by colour and M_G, not FLAME); hierarchical triples in it would pull s below 0 (light, not error); delta is fitted as
+  one number for the whole sky; the G-band and line-blending caveats of T-084 stand.
+- Output: `summary.json` `post_hoc_dr4.t085` (error model, data re-evaluation, survey).
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |
@@ -547,6 +591,7 @@ function is evaluated on the server.
 | All solutions of the screen candidates (S3-DR4, and the veto columns of the DR4 candidate table) | DR4 `nss_two_body_orbit` JOIN `gaia_source` LEFT JOIN `astrophysical_parameters`, by id in chunks of <= 500 | sources with a screen row of M2 > 3 not already fetched as targets, controls or resolved ids | counted on the server first; expected a few x 10^3 rows. Stop rule: above 50,000 rows (~15 MB at ~300 bytes/row) S3-DR4 is "not evaluable" and nothing is fetched; no post-hoc narrowing. Bounded anyway by the screen (< 50,000 rows) times the solutions per source |
 | Target, control and survivor solutions | DR4 `nss_two_body_orbit` JOIN `gaia_source` LEFT JOIN `astrophysical_parameters` | the resolved ids | < 500 rows |
 | Screen | same query as DR3 on the DR4 schema | same cuts | counted on release day; DR3 gave 3,343. Above 50,000: S1-DR4 fails and is recorded first (run-book step 2) |
+| Post-hoc T-085 reference sample (2026-12-03) | DR4 `nss_two_body_orbit` JOIN `gaia_source` (async) | AstroSpectroSB1 giants with f < 0.02 Msun, `MOD(source_id, 23) = 0` (section 2, T-085) | counted: 2,080 rows (48,335 without the subsample), about 2 MB |
 | DR3 reference values | `results/dr3/` (archived DR3 run: periods and their errors, a0, M1 used; `reference_ids.json` with DR3 position and G of the 109 ids, fetched in the DR3 rerun before 2026-11-25) | committed files | < 1 MB |
 
 The release-day count and its size estimate (rows x ~300 bytes) are written into this table

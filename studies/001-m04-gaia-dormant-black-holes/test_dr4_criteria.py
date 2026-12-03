@@ -796,3 +796,49 @@ def test_t084_summary_and_reading():
     assert sel.t084_reading({"n_sources": 5, "p_at_least_one": 0.01}) == sel.T084_UNLIKELY
     assert sel.t084_reading(sel.t084_summary({}, 1)) == "not evaluable"
 
+
+# ---- T-085 (post hoc)
+
+def test_rho_mc_error_model_defaults_and_scale():
+    import pytest
+    row = _sb1_row(err=1e-4)
+    base = sel.rho_mc(row, 0.0, 0.0, {"m": 1.0}, n=300)
+    same = sel.rho_mc(row, 0.0, 0.0, {"m": 1.0}, n=300, noise_scale=1.0, delta_mean=0.0, delta_sd=0.0, rho_scale=0.0)
+    assert base["rho_q"] == same["rho_q"]
+    scaled = sel.rho_mc(row, 0.0, 0.0, {"m": 1.0}, n=300, rho_scale=0.05)
+    assert scaled["rho_q"][2] == pytest.approx(base["rho_q"][2] / 1.05, rel=1e-9)
+
+
+def test_error_model_recovers_injected_offsets():
+    import pytest
+    rng = np.random.default_rng(3)
+    rows = []
+    for k in range(60):
+        plx = rng.uniform(0.5, 3.0)
+        r = _sb1_row(a1=rng.uniform(1.0, 4.0), plx=plx, err=2e-3)
+        r["semi_major_axis"] *= 0.97                    # scale offset s = -0.03
+        r["tentative_parallax_bias"] = 0.0
+        rows.append(r)
+    em = sel.error_model(rows, 0.0, n_draws=300, n_boot=50)
+    assert em["n_ok"] == 60
+    assert em["s"] == pytest.approx(-0.03, abs=5e-3)
+    assert abs(em["delta_mas"]) < 0.01
+    assert sel.t085_error_reading(em).startswith(sel.T085_INADEQUATE)
+    assert sel.t085_error_reading({"s_ci95": [-0.01, 0.01], "delta_ci95": [-0.01, 0.01], "s_z": 1.0}) == sel.T085_ADEQUATE
+    assert sel.error_model(rows[:5], 0.0)["status"] == "not evaluable"
+
+
+def test_survey_common_and_zero_upper():
+    out = sel.survey_common({"a": [1, 0, -1, 0], "b": [1, 1, 0, 0]})
+    assert out["p_at_least_one_common"] == 0.5 and out["mean_count"] == 0.75
+    p = sel.p_zero_upper({"a": {"frac_dark_consistent": 0.0, "n_mocks": 200}, "b": {"frac_dark_consistent": 0.1,
+                                                                                 "n_mocks": 200}})
+    assert 0.1 < p < 0.12
+
+
+def test_null_mocks_common_delta_and_outcomes():
+    row = _sb1_row(a1=3.0, plx=1.0, P=800.0, e=0.3, i=60.0, err=1e-4)
+    out = sel.null_mocks(row, 0.0, 0.0, {"m": 1.0}, 1.0, 1.0, "dark", n_mocks=4, n_draws=200, lum_dex=0.0,
+                         common_delta=np.zeros(4), err={"noise_scale": 1.0, "rho_scale": 0.0})
+    assert len(out["_outcomes"]) == 4 and set(np.unique(out["_outcomes"])) <= {-1, 0, 1}
+
