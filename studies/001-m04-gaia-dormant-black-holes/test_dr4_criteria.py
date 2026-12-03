@@ -605,6 +605,7 @@ def test_a1_ratio_is_one_for_a_consistent_dark_companion():
     import pytest
     assert sel.a1_ratio(a1_au * plx, plx, k, P, e, i) == pytest.approx(1.0, rel=1e-9)
     assert np.isnan(sel.a1_ratio(1.0, 0.0, k, P, e, i)) and np.isnan(sel.a1_ratio(1.0, 1.0, np.nan, P, e, i))
+    assert np.isnan(sel.a1_ratio(1.0, 1.0, k, P, 1.0, i)) and np.isnan(sel.a1_ratio(1.0, 1.0, 0.0, P, e, i))
 
 
 def test_fetch_flame_extra_fills_missing():
@@ -645,8 +646,7 @@ def test_a1_readout_tie_rule_uses_the_archive_parallax():
     assert sel.a1_readout(np.array([np.nan]), np.array([np.nan]))["reading"] == sel.A1_NONE
 
 
-def test_t079_survivor_fields_for_a_tied_astrospectrosb1_row():
-    from astrolab import orbits
+def test_a1_ratio_tied_solution_seen_through_a_corrected_parallax():
     plx, P, e, i, a1 = 1.0, 800.0, np.nan, 60.0, 3.0     # e missing: pseudo-circular
     k = a1 * sel.AU_KM * 2 * np.pi * np.sin(np.radians(i)) / (P * sel.DAY_S)
     rho_raw = sel.a1_ratio(a1 * plx, plx, k, P, 0.0, i)
