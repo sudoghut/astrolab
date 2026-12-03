@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T13:03:29+00:00",
+ "generated_at": "2026-12-03T13:14:54+00:00",
  "levels": [
   "L0",
   "L1",
@@ -185,7 +185,7 @@
     ]
    },
    "open_questions": [
-    "Systematic DR4 screen of NSS orbits for dark companions > 3 Msun: the pre-registered screen has 134,063 rows on DR4 (above the 50,000 bound, not fetched, 2026-12-03); of the 51 DR3 survivors 41 fall below 3 Msun, mostly because DR4 FLAME revises the giants' M1 (T-078).",
+    "Systematic DR4 screen of NSS orbits for dark companions > 3 Msun: the pre-registered screen has 134,063 rows on DR4 (above the 50,000 bound, not fetched, 2026-12-03); of the 51 DR3 survivors 41 fall below 3 Msun, mostly because DR4 FLAME revises the giants' M1 (referee, post hoc; T-078).",
     "Does the NS-BH mass gap survive DR4 orbits?"
    ],
    "notes": "Milestone M4 (priority 1: Gaia DR4 window)."
@@ -724,7 +724,7 @@
   {
    "id": "001-m04-gaia-dormant-black-holes",
    "title": "M4: Gaia dormant black holes - DR3 reproduction and DR4 screen",
-   "title_zh": "M4：Gaia 休眠黑洞——DR3 复现与面向 DR4 的筛选",
+   "title_zh": "M4：Gaia 休眠黑洞——DR3 复现与DR4 筛选",
    "level": "L4",
    "status": "reproduced",
    "question": "Can DR3 NSS astrometric orbits alone reproduce Gaia BH1/BH2 masses, and can a server-side screen recover known dormant compact objects, ready for DR4?",

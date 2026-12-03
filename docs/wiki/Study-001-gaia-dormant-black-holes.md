@@ -414,8 +414,8 @@ but the mass tests are "not evaluable" until our code propagates DR4's new orbit
 (Campbell elements instead of Thiele-Innes constants). The pre-registered DR4 screen has 134,063 rows,
 above its 50,000 bound, so it was not downloaded and no new candidates are reported. Of the 51 DR3
 candidates, 9 stay above 3 Msun and 41 fall below; the independent referee showed that this is
-mostly because DR4's stellar-mass estimates (FLAME) give the giant primaries about 1 Msun instead of
-3-6 Msun, not because the orbits changed. The interactive page is online: [study web page](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/) (locally: `python -m astrolab serve`).
+mostly (32 of the 41) because DR4's stellar-mass estimates (FLAME) give the giant primaries much smaller
+masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun), not because the orbits changed. The interactive page is online: [study web page](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/) (locally: `python -m astrolab serve`).
 
 ### Glossary
 
@@ -716,7 +716,7 @@ exact ⟨b1, b2, b3⟩
 中都有轨道解，伴星质量中心值为 10.4、10.3 与 34.5 M☉；但在代码能传播 DR4 新的轨道参数化（坎贝尔根数取代
 Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 DR4 筛选有 134,063 行，超过 50,000 行的上限，所以没有下载，
 也不报告新候选。51 个 DR3 候选中 9 个仍高于 3 M☉，41 个降到 3 M☉ 以下；独立审稿表明，这主要是因为 DR4 的恒星质量估计
-（FLAME）给巨星主星约 1 M☉ 而不是 3-6 M☉，而不是轨道变了。交互网页在线版：[研究网页](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)（本地用 `python -m astrolab serve` 打开）。
+（FLAME）给巨星主星的质量比 DR3 小得多（中位数 1.3 M☉，约一半接近 1 M☉；DR3 多为 3-6 M☉）（41 个中的 32 个），而不是轨道变了。交互网页在线版：[研究网页](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)（本地用 `python -m astrolab serve` 打开）。
 
 ### 术语表
 

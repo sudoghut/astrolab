@@ -24,6 +24,6 @@ reproduction:
     - {name: "M_BH (BH3)", paper: "32.70 +/- 0.82 Msun", ours: null, note: "no DR3 orbit; DR4 (2026-12-03): central 34.5 Msun from the AstroSpectroSB1 solution, R3 not evaluable (DR4 covariance not propagated, T-077)"}
     - {name: "El-Badry+24 NS candidates recovered by server-side screen", paper: "21", ours: "21/21"}
 open_questions:
-  - "Systematic DR4 screen of NSS orbits for dark companions > 3 Msun: the pre-registered screen has 134,063 rows on DR4 (above the 50,000 bound, not fetched, 2026-12-03); of the 51 DR3 survivors 41 fall below 3 Msun, mostly because DR4 FLAME revises the giants' M1 (T-078)."
+  - "Systematic DR4 screen of NSS orbits for dark companions > 3 Msun: the pre-registered screen has 134,063 rows on DR4 (above the 50,000 bound, not fetched, 2026-12-03); of the 51 DR3 survivors 41 fall below 3 Msun, mostly because DR4 FLAME revises the giants' M1 (referee, post hoc; T-078)."
   - "Does the NS-BH mass gap survive DR4 orbits?"
 notes: "Milestone M4 (priority 1: Gaia DR4 window)."
