@@ -444,6 +444,9 @@ masses (median 1.3 Msun, about half near 1 Msun) than DR3 did (mostly 3-6 Msun),
 
 Newest first.
 
+- 2026-12-03: with DR4's parallax bias correction (T-081), all three black holes agree with their papers within 2 sigma
+  (BH1 9.70, BH2 8.55, BH3 31.88 Msun; our corrected parallaxes match the DR4 dormant-black-hole paper's); 4 of the 9
+  remaining DR3 candidates stay above 3 Msun, but only through large DR4 primary masses.
 - 2026-12-03: post-hoc R1-R3 with the DR4 covariance (T-077): BH1 and BH3 within 2 sigma of their papers, BH2 2.9 sigma
   high; the referee finds this probably comes mainly from the uncorrected DR4 parallax (to be checked by a zero-point-corrected rerun, T-081).
 - 2026-12-03: post-hoc decomposition (T-078): of the 41 DR3 candidates that fall below 3 Msun on DR4,
@@ -746,6 +749,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-03：用 DR4 视差偏差改正后（T-081），三个黑洞都与原论文在 2 sigma 内相符（BH1 9.70、BH2 8.55、BH3 31.88 M☉；我们的改正后视差与 DR4 休眠黑洞论文相符）；9 个剩余的 DR3 候选中 4 个仍高于 3 M☉，但只是因为 DR4 给出的主星质量很大。
 - 2026-12-03：用 DR4 协方差做事后 R1-R3（T-077）：BH1 与 BH3 与原论文相差在 2 sigma 之内，BH2 高 2.9 sigma；审稿认为这很可能主要来自未改正的 DR4 视差（待零点改正后的重跑 T-081 核实）。
 - 2026-12-03：事后分解（T-078）：在 DR4 上降到 3 M☉ 以下的 41 个 DR3 候选中，29 个只有主星质量修订才够，只有 DR4 轨道变化才够的 2 个，两者单独都够的 7 个；仍在的 9 个中，除一个外都依赖 1.85-6.5 M☉ 的 DR4 主星质量。
 - 2026-12-03：DR4 发布日运行（T-002）：只凭元数据做的发布日决定（DR4 发布坎贝尔根数；FLAME 与视向速度幅度移到了别的表），结果，以及独立审稿的解读（幸存候选降到 3 M☉ 以下是 M1 效应；DR4 上视向速度否决偏弱；BH1/BH2 中心值因 DR4 视差变小而偏高）。

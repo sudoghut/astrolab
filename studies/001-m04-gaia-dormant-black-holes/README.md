@@ -509,6 +509,33 @@ uncertainty (±0.86) about 4-5 times the published mass uncertainties (0.18 in E
 for the DR4 paper); BH3's sigma_ours (0.71) depends on the a0-period correlation of 1.00 (without the correlations
 it is 2.45, referee's recomputation). A zero-point-corrected rerun with a parallax floor is registered as T-081.
 
+### 5e. Post-hoc R1-R3 and survivor masses with the DR4 parallax bias (2026-12-03, T-081)
+
+The plan of section 2 (T-081); `summary.json` `post_hoc_dr4.r_dr4_bias_corrected` and `f_bias_corrected`. 82 bias
+values fetched, none missing; the pre-registered DR4 verdicts and the other post-hoc readouts are unchanged.
+
+| Target | tentative_parallax_bias | corrected parallax (ours / DR4 paper) | M2 [Msun] | vs original paper | vs DR4 paper | Post-hoc label |
+|---|---|---|---|---|---|---|
+| BH1 | −0.054 mas | 2.112 / 2.114 | 9.70 (+0.82/−0.79) | +0.10 sigma | +1.22 sigma | pass |
+| BH2 | −0.061 mas | 0.847 / 0.848 | 8.55 (±0.37) | −0.74 sigma | −0.85 sigma | pass |
+| BH3 | −0.046 mas | 1.706 / 1.715 | 31.88 (+0.76/−0.74) | −0.74 sigma | +0.79 sigma | pass |
+
+Survivors (central values, no floor): median bias −0.060 mas (range −0.046 to −0.069, like the targets'). With the
+corrected parallax 4 of the 50 matched survivors have M2 > 3 Msun, all 4 of them `persists` (of 9); none of the 41
+`mass-below`. With the DR3 M1 instead, 27 would.
+
+Against the forecast: all three targets within 2 sigma, as expected; BH1 is +1.22 sigma from the DR4 paper, not the
+forecast "about 3 sigma" (the forecast used about sigma_paper alone; the archive solution's sigma is about 0.8 Msun);
+4 persists remain, not "fewer than 4".
+
+*Reading (with the referee, 6g; post hoc).* The bias correction removes the T-077 offsets: our corrected parallaxes
+equal the DR4 paper's to ≤ 0.002 mas for BH1 and BH2 (0.009 for BH3, whose improved orbit changes its parallax), and
+the T-077 "BH2 post-hoc fail" disappears. The post-hoc pass of BH1 is weak: its sigma (about 0.8) cannot separate
+9.62 from the DR4 paper's 8.69. The "4 of 9 persists" is a fragile central-value count set by M1, not by the parallax:
+all four lie just above 3 Msun (3.33, 3.22, 3.20, 3.13), three of them have M2 < M1 (DR4 FLAME M1 4.59, 4.54, 6.50
+Msun), so an ordinary companion is not excluded, and the fourth (5296919570584886016) has an M1 that changed from 3.30
+to 1.54 Msun between DR3 and DR4. An independent M1 for the persists is T-079.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -637,6 +664,27 @@ sample (T-079).
    arXiv:2612.02782 and 2612.04307 seen in search results only. No `gaiadr4.bh_two_body_orbit` table was found by the
    referee in the paper (the archive lists one; its relation to the paper is unverified).
 
+### 6g. Referee of the bias-corrected post-hoc analysis (independent subagent, 2026-12-03, T-081)
+
+1. *No bug*: the sign follows the DR4 page ("parallax - tentative_parallax_bias") and is applied the same way to
+   targets and survivors; our corrected parallaxes match the DR4 paper's (2.112/0.847/1.706 against
+   2.114/0.848/1.715 mas), a strong external check. The floor enters the targets' Monte Carlo only; the survivors use
+   central values (as planned). **Noted** (5e).
+2. *The "4 of 9 persists" is driven by M1, not the parallax* (27 with the DR3 M1; the four are just above 3 Msun; 3 of
+   4 have M2 < M1; the fourth's M1 changed 3.30 → 1.54). **Accepted** (5e); T-079.
+3. *For AstroSpectroSB1 solutions (BH3, 30 of 50 survivors, 6 of 9 persists) scaling f_M as parallax^-3 at fixed a0
+   may be inconsistent with the joint fit* (whether a0 and K are tied is unverified). **Accepted as a limitation**; a
+   parallax-free check from K, P, e and i is added to T-079.
+4. *A single-star bias on an orbit solution's parallax*: justified by the DR4 paper (Fabricius et al. 2026) for
+   binaries, moot for the targets (match to ≤ 0.002 mas), less certain for giants at G 10-13. **Accepted limitation.**
+5. *The survivors' bias distribution matches the targets'* (−0.046 to −0.069). **Noted.**
+6. *Remaining differences from the DR4 paper are in the orbits* (BH1: same parallax and M1, 9.70 against 8.69 from the
+   archive a0 and P); M1 differences (BH2 1.07 against 0.97) do not change the labels. **Noted.**
+7. *The forecast misses are reported honestly*; the log should say why doubling the shift (0.03 → 0.06 mas) left 4
+   persists and that 3 of the 4 have M2 < M1. **Accepted**: 5e and the log.
+8. *Literature*: Lindegren et al. 2026 (DR4 parallax-bias recipe; cited on the ESA page, no arXiv ID; unverified);
+   Fabricius et al. 2026 (cited by arXiv:2612.04279; unverified).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -658,7 +706,7 @@ sample (T-079).
 
 - *2026-12-03 (T-077 referee):* rerun the post-hoc R1-R3 and the T-078 parallax readouts with DR4's
   `tentative_parallax_bias` and a parallax floor, and compare with the original papers and the DR4 dormant-black-hole
-  paper (arXiv:2612.04279, verified first) (T-081).
+  paper (arXiv:2612.04279, verified first) (T-081). *Done 2026-12-03 (5e): all three within 2 sigma.*
 
 ## 8. Exploring via chat
 
