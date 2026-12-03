@@ -1367,6 +1367,46 @@ which dwarfs every term here. So R22-FWD neither supports nor refutes the subset
 and a model-expected true count are different quantities; the subset reading needs zp ≈ 0, which matches the file but
 not R22's stated 0.02 mas. Follow-up: self-consistent priors per zero point with a calibration check (T-090).
 
+### R22-FWD-SC (addendum 4.17, T-090)
+
+Formal run of 2026-12-03 (`parts = ["fwdsc"]`, a temporary committed PARAMS edit, reset afterwards; cache only). Every
+number is in `results/r_fwd_sc.json`; no other result file changed.
+
+Refits (version (ii), R0 = 8.2 kpc): spherical σ 3.509 / 2.713 / 2.425 kpc at zp 0 / 0.02 / 0.04 mas; flattened (σ, q)
+(4.587, 0.451) / (3.735, 0.397) / (3.419, 0.327); power law (r_c, α, q) (3.0, 3.959, 0.211) / (1.391, 4.559, 0.228) /
+(0.05, 5.231, 0.214); all converged; the power law is flagged at a bound at every zero point (q within 0.05 of 0.2; r_c
+at 3.0 kpc at zp 0 and 0.05 kpc at 0.04). PIT distances D: spherical 0.190 / 0.261 / 0.380, flattened 0.141 / 0.150 /
+0.160, power law 0.020 / 0.023 / 0.026: only the power law is calibrated (D <= 0.05).
+
+Expected counts below −1.5 within cylindrical R < 4 kpc (3D in brackets):
+
+| Density | zp 0 | zp 0.02 | zp 0.04 |
+|---|---|---|---|
+| sph (refit) | 18,685 (13,365) | 21,896 (16,388) | 22,580 (17,547) |
+| flat (refit) | 18,625 (13,205) | 21,815 (16,393) | 22,451 (17,797) |
+| pow (refit) | 18,160 (13,812) | 20,779 (16,342) | 21,495 (17,249) |
+
+**Reading 1 (three refitted densities): "consistent only at some zero points (rests on an at-bound or unconverged
+fit)".** **Reading 2 (calibrated priors: the power law): "consistent only at some zero points (rests on an at-bound or
+unconverged fit)".** In both, the window is reached only at zp 0. Against the expectations stated before the run:
+reading 1 "consistent only at some" (the flattened density agreed), the power law calibrated and the spheres not, and
+the window reached only near zp 0 held; not anticipated were the flattened Gaussian also being uncalibrated and the
+qualifier firing on both readings.
+
+*Reading (with the referee, R22-FWD-SC referee section; post hoc).* The qualifier is a technical artefact: with relaxed
+bounds the power law's q stays at 0.211 (an interior optimum), r_c moves 3.00 → 3.07 at zp 0 and the counts do not
+change (18,160 → 18,158; 21,495 unchanged at 0.04) (referee). What the zp-0 in-window count depends on is q ≈ 0.21: with
+q fixed at 0.4, 0.6 or 1.0 it is 18,953-19,213, outside the window (referee); so the only in-window self-consistent count
+needs an extremely flattened power law at zp ≈ 0, and q ≈ 0.2 for the metal-poor heart likely absorbs latitude-dependent
+selection or extinction that the model omits. The likelihood prefers zp ≈ +0.005 mas over 0.02-0.04 (also for the other
+densities), which is not credible as a measurement against Lindegren et al.'s 0.02-0.04 mas and reads as misspecification
+(referee). The PIT ordering tracks that preference but its differences (0.003-0.007) are below a KS critical value of about
+0.008 at n ≈ 30,000, so no fit is calibrated in a test sense (referee). In 3D the window is reached at zp 0.04 (17,249-17,797)
+and missed at zp 0, so the zero point that supports "∼18,000" flips with the radius definition. Conclusion: the subset reading
+of R22's "∼18,000" is neither supported nor refuted; every remaining lever (zero point, q, 3D or cylindrical, error scale)
+moves the count by 1-4k and the metallicity scale by 25-30%, none pinned down without modelling the luminosity function and
+selection, which this study does not do. Nothing here is evidence against R22. The post-hoc count checks stop here.
+
 ## 6. Referee notes
 
 Independent referee (2026-11-25; a subagent given sections 1–4, the code, the results and the Lean
@@ -1460,12 +1500,28 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 | F8 | **Literature** (unverified): Rix et al. arXiv:2209.02722; Lindegren et al. 2012.01742; Zinn 2012.01916; Huang et al. 2101.09691; Bailer-Jones 1507.02105, Bailer-Jones et al. 2012.05220; Anderson et al. 1706.05055; Andrae et al. 2302.02611; El-Badry, Rix & Heintz 2101.05282; Kurbatov et al. 2410.22250. | Noted. |
 | F9 | **Most important additional test**: refit each density at each zero point (or the zero point jointly with the power law), report a PIT of ϖ_obs for every prior, recount, in 3D too; about 2 minutes, cache only, as a dated post-hoc variant. | Accepted: T-090. |
 
+### Referee, R22-FWD-SC (independent subagent, 2026-12-03)
+
+| # | Point | Status |
+|---|---|---|
+| G1 | **No bug changes a number or a label**; the zp-0 power-law fit reproduces (lnL 40,340.008, count 18,160); the PIT and refits are correct. | No change. |
+| G2 | **The "at bound" flag catches interior optima**: with q free down to 0.03, q stays 0.2106 at zp 0; relaxing r_c moves the counts by at most 2 stars. The qualifier is correct as registered but immaterial. | Accepted (section 5). |
+| G3 | **The zp-0 in-window count depends on q ≈ 0.21**: fixed q 0.4/0.6/1.0 gives 18,953/19,213/19,188 at zp 0 (ΔlnL −1,140 at 0.4) and 21,650-22,000 at 0.02; q ≈ 0.2 likely absorbs unmodelled latitude-dependent selection or extinction. | Accepted (section 5). |
+| G4 | **The zero-point likelihood** (power law, relaxed): lnL 39,732/40,340/40,159/39,503 at zp −0.02/0/0.02/0.04, peak near +0.005 mas, count there about 18,800; σ_ϖ x 1.2 at 0.02 raises lnL by 88 and the count by about 245; not credible as a zero-point measurement (misspecification). | Accepted (section 5). |
+| G5 | **The PIT does not distinguish the zero points**: D differences 0.003-0.007 against a KS critical value of about 0.008 at n ≈ 30,000; the deciles are heavy in the middle (predictive too wide). | Accepted (section 5). |
+| G6 | **Forking path in the geometry**: in 3D the window is reached at zp 0.04 by all three densities and missed at zp 0. | Accepted (section 5). |
+| G7 | **Expectations**: both readings as expected; not anticipated the flattened Gaussian uncalibrated and the qualifier on both. | Accepted (section 5). |
+| G8 | **Literature** (unverified): Rix et al. arXiv:2209.02722; Lindegren et al. 2012.01742; Zinn 2012.01916; Huang et al. 2101.09691; El-Badry, Rix & Heintz 2101.05282; Maíz Apellániz 2110.01475; Andrae et al. 2302.02611; Gneiting, Balabdaoui & Raftery 2007, JRSS-B 69, 243. | Noted. |
+| G9 | **Stop here**: a joint fit of the power law with zp and an error scale under a Lindegren-like prior would likely give about 18,000-22,000, not discriminating; every lever moves the count by 1-4k against the metallicity scale's 25-30%. | Accepted: no follow-up registered; the count checks stop. |
+
 ## 7. Open questions
 
 - **T-090: self-consistent priors for R22-FWD.** R22-FWD (T-072, 2026-12-03) read "undetermined (density)", but its
   densities were fitted at zp = 0.02 and reused at 0 and 0.04 (referee F2): refit each density at each zero point (or the
   zero point jointly with the power law), report a probability integral transform of the observed parallaxes for every
-  prior, and recount (cylindrical and 3D).
+  prior, and recount (cylindrical and 3D). *Done 2026-12-03 (section 5 R22-FWD-SC): the window is reached only at zp 0
+  (cylindrical) with an extremely flattened power law, or at zp 0.04 in 3D; the subset reading is neither supported nor
+  refuted; the post-hoc count checks stop here.*
 
 - **T-076: the model family behind T2.** T2-CAL (T-069; section 4.15, results in section 5, referee in
   section 6, all 2026-12-01) labelled σ "different from 2.7 kpc", f₅ "not most within 5 kpc" and q
