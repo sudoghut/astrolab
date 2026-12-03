@@ -86,9 +86,10 @@ def orbit_from(release="dr3") -> str:
 _COLS = "source_id, nss_solution_type, period, period_error, eccentricity, parallax, parallax_error, significance, goodness_of_fit, flags"
 
 
-def mass_function_subquery(release="dr3", plx_snr_min=5.0) -> str:
+def mass_function_subquery(release="dr3", plx_snr_min=5.0, types=None) -> str:
+    """types: override of ASTROMETRIC_TYPES[release] (post-hoc counts only; None keeps the text unchanged)."""
     s = SCHEMAS[release]
-    types = ", ".join(f"'{t}'" for t in ASTROMETRIC_TYPES[release])
+    types = ", ".join(f"'{t}'" for t in (ASTROMETRIC_TYPES[release] if types is None else types))
     if release in ORBIT_VIEW_COLUMNS:
         # DR4: read the raw table directly (renamed columns, Campbell -> Thiele-Innes as in the view).
         # The view as one more nesting level makes the archive fail ("obtainedDataType is null").
@@ -119,9 +120,9 @@ def mass_function_subquery(release="dr3", plx_snr_min=5.0) -> str:
     return q3
 
 
-def screen_from_where(release="dr3", fm_min=0.25, plx_snr_min=5.0) -> str:
+def screen_from_where(release="dr3", fm_min=0.25, plx_snr_min=5.0, types=None) -> str:
     """FROM ... WHERE ... clause, usable with fetch.tap_count for a server-side size check."""
-    return f"({mass_function_subquery(release, plx_snr_min)}) AS q WHERE q.f_m > {fm_min}"
+    return f"({mass_function_subquery(release, plx_snr_min, types)}) AS q WHERE q.f_m > {fm_min}"
 
 
 FLAME_COLS = ("mass_flame", "mass_flame_lower", "mass_flame_upper", "radius_flame")

@@ -340,7 +340,7 @@ def test_dr4_unvalidated_types_are_astrometric_types():
 
 def test_core_columns_dr4_include_rv_table_key():
     core = run.core_columns("dr4")
-    assert core["all_source_rvs"] == ["source_id"] and "ap_xp" in core and "astrophysical_parameters" not in core
+    assert core["all_source_rvs"] == ["source_id", "grvs_mag"] and "ap_xp" in core and "astrophysical_parameters" not in core
     assert "all_source_rvs" not in run.core_columns("dr3")
 
 
@@ -354,3 +354,47 @@ def test_fetch_solutions_dr4_doubled_rv_rows_blank_rv_only():
     assert np.isnan(b.mass_flame)                                            # FLAME ambiguous
     assert c.rv_amplitude_robust == 5.0 and c.mass_flame == 1.0              # not doubled: untouched
     assert df.attrs["ambiguous_rv_sources"] == 1 and df.attrs["ambiguous_flame_sources"] == 1
+
+
+# ---- post-hoc DR4 decomposition (T-078; not a criterion)
+
+def test_shifted_fm_scales_as_parallax_cubed_and_guards_nonpositive():
+    assert np.isclose(sel.shifted_fm(1.0, 1.0, 1.0), 1.0 / 8.0)
+    assert np.isnan(sel.shifted_fm(1.0, 0.02, -0.03)) and np.isnan(sel.shifted_fm(1.0, -1.0, 0.03))
+
+
+def test_post_hoc_survivors_cells_and_drivers():
+    ph = {"plx_shift_mas": 0.03, "giant_m1": [1.0], "rv_grvs_max": 12.0}
+    from astrolab import orbits
+    fm_for = lambda m2, m1: m2 ** 3 / (m1 + m2) ** 2       # f_M that gives M2 for M1
+    rows = [  # M1-driven mass-below: big DR3 M1, small DR4 M1, same orbit
+        dict(has_dr4=True, label="mass-below", f_m_dr3=fm_for(3.5, 5.0), f_m_dr4=fm_for(3.5, 5.0), m1_dr3=5.0,
+             m1_dr4=1.0, parallax_dr4=1.0, m2_dr4=float(orbits.companion_mass(fm_for(3.5, 5.0), 1.0)), giant=True,
+             rv_veto_applicable=True, grvs_mag=11.0, vetoed=False),
+        # orbit-driven mass-below: the DR4 orbit is small with either M1
+        dict(has_dr4=True, label="mass-below", f_m_dr3=fm_for(3.5, 1.0), f_m_dr4=fm_for(2.0, 1.0), m1_dr3=1.0,
+             m1_dr4=1.0, parallax_dr4=1.0, m2_dr4=2.0, giant=False, rv_veto_applicable=True, grvs_mag=13.5),
+        dict(has_dr4=True, label="persists", f_m_dr3=fm_for(4.0, 2.0), f_m_dr4=fm_for(4.0, 2.0), m1_dr3=2.0,
+             m1_dr4=2.0, parallax_dr4=0.3, m2_dr4=4.0, giant=True, rv_veto_applicable=False, grvs_mag=np.nan),
+        dict(has_dr4=False, label="solution-gone"),
+    ]
+    out = sel.post_hoc_survivors(rows, ph, 3.0)
+    assert out["n_survivors"] == 4 and out["n_matched"] == 3
+    assert out["a_mass_below"] == {"n": 2, "m1_driven": 1, "orbit_driven": 1}
+    assert out["a_n_m2_gt_min"]["dr3_orbit_dr3_m1"] == 3 and out["a_n_m2_gt_min"]["dr4_orbit_dr4_m1"] == 1
+    # persists at parallax 0.3: +0.03 shrinks f_M by (0.3/0.33)^3 = 0.75 -> M2 about 3.4, still > 3
+    assert out["b_parallax_shift"]["+0.030"]["persists_m2_gt_min"] == 1
+    assert out["c_giant_m1"]["1"]["persists_m2_gt_min"] == 1 and out["c_n_giants_matched"] == 2
+    assert out["c_persists_m2_gt_m1"] == 1
+    assert out["d_survivors"] == {"n_rv_applicable": 2, "n_rv_informative": 1, "n_informative_vetoed": 0,
+                                  "rv_half_weak": True}
+
+
+def test_dr4_criteria_returns_post_hoc_block(tmp_path):
+    d, res, sol, recs, screen = build(tmp_path)
+    params = dict(run.PARAMS, release="dr4")
+    dr4, f_rows, _ = run.dr4_criteria(params, run.release_constants("dr4"), res, sol, recs, screen, 2, d, sol, len(sol))
+    post = dr4["_post_hoc"]
+    assert {"n_survivors", "n_matched", "d_controls"} <= set(post)
+    assert all("has_dr4" in r for r in f_rows)
+    assert all({"m1_dr4", "f_m_dr4", "parallax_dr4", "a0_dr4", "giant"} <= set(r) for r in f_rows if r["has_dr4"])

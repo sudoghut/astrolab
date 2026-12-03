@@ -30,6 +30,9 @@ PARAMS = {
     # and OrbitalAlternative ("mainly for low S/N systems"; DR3's non-validated type). DR4 has no
     # OrbitalTargetedSearch type.
     "unvalidated_types": ["OrbitalAlternative", "OrbitalPoorlyConstrained"],
+    # Post-hoc DR4 decomposition (T-078, 2026-12-03; README section 2): readouts only, no verdict changes.
+    "post_hoc": {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max": 12.0,
+                 "exclude_types": ["VIMO", "AstroSpectroSB2"]},
 }
 
 # Per-release constants. Part of the pre-registration (README DR4 addendum): changes are recorded.
@@ -107,7 +110,7 @@ def core_columns(release):
            "nss_two_body_orbit": ORBIT_RAW_COLUMNS.get(release) or CORE_COLUMNS["nss_two_body_orbit"]}
     rv_table = RELEASES[release].get("rv_amplitude_table", "gaia_source")
     if rv_table != "gaia_source":
-        out[rv_table] = ["source_id"]   # join key of the RV table
+        out[rv_table] = ["source_id", "grvs_mag"]   # join key; grvs_mag for the post-hoc RV readout (T-078)
     return out
 
 
@@ -274,7 +277,7 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
     g_opt = "".join(("" if c == "rv_amplitude_robust" and rv_sep
                      else f", g.{rv_col} AS rv_amplitude_robust" if c == "rv_amplitude_robust" and rv_col not in (c, None)
                      else f", g.{c}") for c in OPTIONAL_COLUMNS["gaia_source"] if c in optional)
-    rv_sel = f", rv.{rv_col} AS rv_amplitude_robust" if rv_sep else ""
+    rv_sel = f", rv.{rv_col} AS rv_amplitude_robust, rv.grvs_mag AS grvs_mag" if rv_sep else ""
     rv_join = f"LEFT OUTER JOIN {schema}.{rv_table} AS rv ON rv.source_id = o.source_id " if rv_sep else ""
     ap_opt = [c for c in OPTIONAL_COLUMNS["astrophysical_parameters"] if c in optional]
     ap_sel = "".join(f", ap.{c}" for c in ap_opt)
@@ -294,7 +297,7 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
                                         else "float64") for c in SOLUTION_KEY + ["significance", "goodness_of_fit",
                                                                                  "parallax", "parallax_error",
                                                                                  "period_error", "eccentricity"]})
-    absent = [f"{p}{e}" for p in ERR_PARAMS if p not in err_params for e in ("", "_error")]
+    absent = [f"{p}{e}" for p in ERR_PARAMS if p not in err_params for e in ("", "_error")] + ["grvs_mag"]
     for c in OPTIONAL_COLUMNS["gaia_source"] + OPTIONAL_COLUMNS["astrophysical_parameters"] + absent:
         if c not in df:
             df[c] = np.nan
@@ -312,12 +315,12 @@ def fetch_solutions(ctx, schema, label, ids, what, optional=None, rv_col="rv_amp
             g = df[dup].groupby(SOLUTION_KEY, dropna=False)
             def differs(cols):
                 return g[cols].nunique(dropna=False).gt(1).any(axis=1)
-            fl, rv = differs(flame_cols), differs(["rv_amplitude_robust"])
+            fl, rv = differs(flame_cols), differs(["rv_amplitude_robust", "grvs_mag"])
             key = pd.MultiIndex.from_frame(df[SOLUTION_KEY])
             fl_rows = dup & key.isin(fl[fl].index)
             rv_rows = dup & key.isin(rv[rv].index)
             df.loc[fl_rows, flame_cols] = np.nan
-            df.loc[rv_rows, "rv_amplitude_robust"] = np.nan
+            df.loc[rv_rows, ["rv_amplitude_robust", "grvs_mag"]] = np.nan
             n_amb, n_amb_rv = int(df.source_id[fl_rows].nunique()), int(df.source_id[rv_rows].nunique())
         else:
             for c in flame_cols:
@@ -467,6 +470,30 @@ def reproduce_targets(ctx, params, rel, id_map, sol, positions):
     return out, targets
 
 
+def post_hoc_targets(repro, ref_dir, shift):
+    """T-078 (b): central M2 of the targets with the DR4 parallax shifted by +/-shift and, where DR3 has an
+    orbit, with the DR3 parallax (the DR4 a0, P and M1 kept)."""
+    dr3 = {r["name"]: r for r in _rows_list(json.loads((ref_dir / "reproduction.json").read_text(encoding="utf-8")))}
+    out = {}
+    for rec in repro:
+        if rec.get("status") != "computed":
+            continue
+        fm, plx, m1 = rec["f_m"][1], rec["parallax_mas"], rec["m1"]
+        o = {"m2_central": rec["m2"][1], "parallax_dr4": plx}
+        for d in (+shift, -shift):
+            o[f"m2_plx{d:+.3f}"] = float(orbits.companion_mass(sel.shifted_fm(fm, plx, d), m1))
+        plx3 = dr3.get(rec["name"], {}).get("parallax_mas")
+        if plx3 is not None:
+            o["parallax_dr3"] = plx3
+            o["m2_with_dr3_parallax"] = float(orbits.companion_mass(sel.shifted_fm(fm, plx, plx3 - plx), m1))
+        out[rec["name"]] = o
+    return out
+
+
+def _rows_list(obj):
+    return obj["rows"] if isinstance(obj, dict) and "rows" in obj else obj
+
+
 # ---------------------------------------------------------------------------------------------
 # DR4-only criteria (README DR4 addendum to section 2)
 
@@ -552,6 +579,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
     ctrl_ids = [t["gaia_dr3"] for t in TARGETS.values()] + list(ns.gaia_dr3)
     ctrl_prims = [prim_by[dmap[i]] for i in ctrl_ids if dmap.get(i) in prim_by]
     v = sel.v_dr4(pd.DataFrame(ctrl_prims), len(ctrl_ids))
+    post_ctrl = sel.rv_informative(ctrl_prims, params["post_hoc"]["rv_grvs_max"])   # T-078, not a criterion
     v["without_solution_or_unresolved"] = [str(i) for i in ctrl_ids if dmap.get(i) not in prim_by]
 
     # F-DR4 (the 51 DR3 survivors)
@@ -581,6 +609,16 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             row.update(type_dr4=p["nss_solution_type"], period_dr4=p["period"], m2_dr4=p["m2"],
                        rv_veto_applicable=bool(p["rv_veto_applicable"]), period_ratio=pr,
                        a0_ratio=p["a0_mas"] / ref["a0_mas"], possible_alias=sel.possible_alias(pr))
+            # post-hoc columns (T-078; README section 2, "Post-hoc DR4 decomposition"): no label uses them
+            m1_4 = sel.m1_for(p, ref["m1_used"])
+            c4 = sel.central_mass(p, m1_4)
+            row.update(has_dr4=True, m1_dr3=float(ref["m1_used"]), m1_dr4=m1_4,
+                       f_m_dr3=float(ref.get("f_m", np.nan)), f_m_dr4=c4["f_m"], parallax_dr4=float(p["parallax"]),
+                       a0_dr4=c4["a0_mas"],
+                       m2_dr4_with_dr3_m1=float(orbits.companion_mass(c4["f_m"], float(ref["m1_used"]))),
+                       grvs_mag=p.get("grvs_mag"), giant="giant" in flag_row(pd.Series(p)))
+        else:
+            row["has_dr4"] = False
         f_rows.append(row)
     labels = pd.Series([x["label"] for x in f_rows], dtype=object)
     f = {"n": len(f_rows), "counts": {k: int((labels == k).sum()) for k in sel.LABELS},
@@ -615,7 +653,9 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
               "n_candidate_solutions_counted": s3_count}
         s3["_ids"] = [str(i) for i in new_ids]   # moved out of the summary by main()
 
-    return {"R": r, "S1": s1, "S2": s2, "V": v, "F": f, "S3": s3,
+    post = sel.post_hoc_survivors(f_rows, params["post_hoc"], m2_min)
+    post["d_controls"] = post_ctrl
+    return {"R": r, "S1": s1, "S2": s2, "V": v, "F": f, "S3": s3, "_post_hoc": post,
             "resolution": {"n": len(res), "unresolved": int(res.dr4_id.isna().sum()),
                            "neighbourhood": res.attrs.get("neighbourhood", "not used"),
                            "reasons": res[res.dr4_id.isna()].reason.value_counts().to_dict()}}, f_rows, new_rows
@@ -828,7 +868,16 @@ def main(ctx):
             out["new_candidate_ids_dr4_b"] = {"release": release, "part": 2, "ids": ids[IDS_PER_FILE:2 * IDS_PER_FILE]}
             if len(ids) > 2 * IDS_PER_FILE:   # cannot happen below the 50,000-row screen bound
                 raise SystemExit(f"{len(ids)} S3 ids exceed the two id files; nothing written")
+        post = dr4.pop("_post_hoc")
+        post["b_targets"] = post_hoc_targets(repro, ref_dir, params["post_hoc"]["plx_shift_mas"])
+        keep_types = [t for t in rel["astrometric_types"] if t not in params["post_hoc"]["exclude_types"]]
+        post["e_screen_rows_without"] = {"excluded": params["post_hoc"]["exclude_types"], "rows": ctx.count(
+            screen_from_where(release, params["fm_min"], params["plx_snr_min"], types=keep_types))}
+        post["note"] = ("Post-hoc (T-078, README section 2 'Post-hoc DR4 decomposition'); readouts only, "
+                        "no DR4 verdict or label changes. DR4 known-issue lists: not checked (not published "
+                        "as an archive table).")
         summary["dr4"] = dr4
+        summary["post_hoc_dr4"] = post
         out["survivors_dr4"] = {"release": release, "rows": f_rows}
         if len(new_rows):
             s3_out = new_rows[["source_id", "nss_solution_type", "period", "parallax", "a0_mas", "f_m", "m1_used",

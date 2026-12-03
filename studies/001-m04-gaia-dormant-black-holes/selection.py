@@ -327,3 +327,58 @@ def cap_rows(df: pd.DataFrame, cap: int, by="m2"):
         return df, {"rows_total": n, "rows_kept": n, "truncated": False}
     out = df.sort_values(by, ascending=False).head(cap)
     return out, {"rows_total": n, "rows_kept": cap, "truncated": True}
+
+
+# ---------------------------------------------------------------------------------------------
+# Post-hoc DR4 decomposition (T-078; README section 2, "Post-hoc DR4 decomposition"). Not a criterion.
+
+def shifted_fm(f_m, parallax, shift):
+    """f_M with the parallax shifted by `shift` mas (f_M scales as parallax^-3); NaN if it turns <= 0."""
+    plx, f_m = np.asarray(parallax, float), np.asarray(f_m, float)
+    new = plx + shift
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where((plx > 0) & (new > 0), f_m * (plx / new) ** 3, np.nan)
+
+
+def post_hoc_survivors(rows: list, ph: dict, m2_min: float) -> dict:
+    """Readouts (a)-(d) over the F-DR4 rows extended with the post-hoc fields (matched: has_dr4)."""
+    df = pd.DataFrame([r for r in rows if r.get("has_dr4")])
+    out = {"n_survivors": len(rows), "n_matched": len(df)}
+    if df.empty:
+        return out
+    m2 = lambda fm, m1: orbits.companion_mass(np.asarray(fm, float), np.asarray(m1, float))
+    cells = {"dr3_orbit_dr3_m1": m2(df.f_m_dr3, df.m1_dr3), "dr3_orbit_dr4_m1": m2(df.f_m_dr3, df.m1_dr4),
+             "dr4_orbit_dr3_m1": m2(df.f_m_dr4, df.m1_dr3), "dr4_orbit_dr4_m1": m2(df.f_m_dr4, df.m1_dr4)}
+    out["a_n_m2_gt_min"] = {k: int(np.sum(v > m2_min)) for k, v in cells.items()}
+    below = (df.label == "mass-below").to_numpy()
+    m1_driven = below & (cells["dr4_orbit_dr3_m1"] > m2_min)
+    out["a_mass_below"] = {"n": int(below.sum()), "m1_driven": int(m1_driven.sum()),
+                           "orbit_driven": int((below & ~m1_driven).sum())}
+    persists = (df.label == "persists").to_numpy()
+    b = {}
+    for sgn in (+1, -1):
+        d = sgn * ph["plx_shift_mas"]
+        v = m2(shifted_fm(df.f_m_dr4, df.parallax_dr4, d), df.m1_dr4)
+        b[f"{d:+.3f}"] = {"matched_m2_gt_min": int(np.sum(v > m2_min)), "persists_m2_gt_min": int(np.sum(v[persists] > m2_min))}
+    out["b_parallax_shift"] = b
+    giant = df.giant.astype(bool).to_numpy()
+    c = {}
+    for m1g in ph["giant_m1"]:
+        m1 = np.where(giant, m1g, df.m1_dr4)
+        v = m2(df.f_m_dr4, m1)
+        c[f"{m1g:g}"] = {"persists_m2_gt_min": int(np.sum(v[persists] > m2_min))}
+    out["c_giant_m1"] = c
+    out["c_n_giants_matched"] = int(giant.sum())
+    out["c_persists_m2_gt_m1"] = int(np.sum((df.m2_dr4 > df.m1_dr4).to_numpy() & persists))
+    out["d_survivors"] = rv_informative(df.to_dict("records"), ph["rv_grvs_max"])
+    return out
+
+
+def rv_informative(rows: list, grvs_max: float, weak_below=5) -> dict:
+    """RV-informative = RV veto applicable and grvs_mag <= grvs_max (rows: dicts with rv_veto_applicable,
+    grvs_mag and optionally vetoed)."""
+    app = [r for r in rows if bool(r.get("rv_veto_applicable"))]
+    inf = [r for r in app if r.get("grvs_mag") is not None and np.isfinite(r["grvs_mag"]) and r["grvs_mag"] <= grvs_max]
+    return {"n_rv_applicable": len(app), "n_rv_informative": len(inf),
+            "n_informative_vetoed": int(sum(bool(r.get("vetoed")) for r in inf)),
+            "rv_half_weak": len(inf) < weak_below}
