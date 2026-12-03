@@ -990,6 +990,40 @@ and both 95% intervals (open ends marked), the calibrated spherical f₅ and the
 completeness arm, both PPC tables with the yardstick and each label's tag, the four labels, the mock counts actually used, the
 runtime and the reduction decision.
 
+### 4.16 R22-FWD: forward-modelled counts within R_GC < 4 kpc (2026-12-03, T-072), pre-registered before any of these counts
+
+Post hoc relative to T1-T6 and R22-CHK; it changes no earlier label. It answers the R22-CHK referee (R1): the
+parallax-based counts S7r and S7R depend on the zero point and on noisy parallaxes (44% of the stars below −1.5 have
+ϖ/σ_ϖ < 5), so a count that cuts on 1/ϖ is not diagnostic. Cache only (the metallicity file with the Gaia addition's
+parallaxes; no new data; section 3 unchanged).
+
+- *Posterior per star.* For each star in the metallicity file with a parallax: on the T2a grid (300 nodes, 0.2-30 kpc),
+  the posterior over its true parallax is n(ϖ) ∝ ϖ⁻⁴ ρ(r, z) (the T2 line-of-sight prior) times N(ϖ_raw + zp; ϖ,
+  σ_ϖ). Selection on observed quantities cancels in this posterior; the luminosity function is not in the prior (as in
+  T2a). The probabilities P(r < 4 kpc) (3D) and P(R < 4 kpc) (cylindrical) are summed over the stars below −2, −1.5 and
+  −1, with a Poisson-binomial standard deviation.
+- *Densities, fixed from `results/t2.json`.* Primary: the T2a version (ii) spherical Gaussian, σ = 2.7128 kpc
+  (fitted to the [M/H] < −1.5 stars and used for every threshold). Reported: T2b's flattened Gaussian (σ = 3.7355 kpc,
+  q = 0.3967) and power law (r_c = 1.3909 kpc, α = 4.5585, q = 0.2285), whose shape label is "undetermined (checks
+  failed)".
+- *Convention.* The file's own (R22-CHK R1): R0 = 8.122 kpc, the Sun in the plane (the file's z_sun = 20.8 pc is
+  neglected, as in S7; the T2 fits used R0 = 8.2 kpc), and zero points zp ∈ {0 (the file's), 0.02 (R22's stated), 0.04}
+  mas.
+- *Reading fixed now* (primary density, cylindrical R < 4 kpc, below −1.5, as S7R): over the three zero points, if every
+  expected count lies in R22-CHK's window 17,100-18,900 for the two "∼18,000" statements, "consistent at every zero
+  point"; if some do, "consistent only at some zero points"; otherwise "not consistent at any zero point". The 3D
+  version, the other thresholds and densities are reported without a label.
+- *Seen before writing this.* R22-CHK (S7R 20,065 at zp = 0.02; 18,077 at zp = 0 per its referee; 13.8k-21k over 0-0.04
+  mas) and the T2 and T2-CAL results; no forward-modelled count.
+- *Expected (stated now).* The prior concentrates stars towards the Centre, so stars with noisy parallaxes are pulled
+  inwards: the expected counts above the raw S7 counts at the same zero point, and probably "not consistent at any
+  zero point".
+- *Not modelled.* The luminosity function (a star's apparent magnitude carries distance information not used here); a
+  metallicity dependence of the density for −1.5 < [M/H] < −1; T2-CAL's finding that the version (ii) σ̂ carries a
+  method bias; the file's z_sun.
+- *Formal run.* `parts = ["fwd"]` (a temporary committed PARAMS edit, reset afterwards, as for R22-CHK); it writes
+  only `results/r_fwd.json`.
+
 ## 5. Results
 
 Formal run of 2026-11-23/24 (`python -m astrolab run 012`, the PARAMS specified in sections 3–4, including amendments 4.12 and 4.13; web page

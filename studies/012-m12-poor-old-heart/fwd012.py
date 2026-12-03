@@ -1,0 +1,77 @@
+"""R22-FWD (README 4.16, T-072): forward-modelled counts of stars with Galactocentric radius below 4 kpc.
+
+For each star, the posterior over its true parallax is the T2 line-of-sight prior n(plx) ~ plx^-4 rho(r, z)
+times the Gaussian likelihood of its observed parallax (plus a zero point); the probability that the true
+radius (3D or cylindrical) is below rgc is summed over the stars below each [M/H] threshold. Selection on observed
+quantities cancels in this posterior; the luminosity function is not in the prior (as in T2a)."""
+import numpy as np
+
+from model012 import dist_grid
+
+THRESHOLDS = (-2.0, -1.5, -1.0)
+
+
+def log_density(model, theta, r2, z2):
+    """log rho of README 4.3/4.4 (up to a constant): sph exp(-r^2/2s^2); flat exp(-rq^2/2s^2);
+    pow (rq^2 + rc^2)^(-alpha/2), with rq^2 = r^2 + z^2 (1/q^2 - 1)."""
+    if model == "sph":
+        return r2 * (-0.5 / theta[0] ** 2)
+    q = theta[-1]
+    rq = r2 + z2 * (1.0 / (q * q) - 1.0)
+    if model == "flat":
+        return rq * (-0.5 / theta[0] ** 2)
+    if model == "pow":
+        return np.log(rq + theta[0] ** 2) * (-0.5 * theta[1])
+    raise ValueError(f"unknown model {model}")
+
+
+def inside_probabilities(l_deg, b_deg, plx_raw, plx_err, model, theta, zp, R0, rgc=4.0, k=300, dmin=0.2,
+                         dmax=30.0, chunk=4096):
+    """Per-star posterior probabilities P(r < rgc) (3D) and P(R < rgc) (cylindrical); NaN where the parallax or
+    its error is missing or the error is not positive."""
+    d, plx, w = dist_grid(dmin, dmax, k)
+    l = np.radians(np.asarray(l_deg, float))
+    b = np.radians(np.asarray(b_deg, float))
+    pc = np.asarray(plx_raw, float) + zp
+    s = np.asarray(plx_err, float)
+    n = len(pc)
+    p3 = np.full(n, np.nan)
+    pc_ = np.full(n, np.nan)
+    ok = np.isfinite(pc) & np.isfinite(s) & (s > 0) & np.isfinite(l) & np.isfinite(b)
+    idx = np.flatnonzero(ok)
+    base = np.log(w) - 4.0 * np.log(plx)
+    for i0 in range(0, len(idx), chunk):
+        ii = idx[i0:i0 + chunk]
+        cb, sb, cl = np.cos(b[ii])[:, None], np.sin(b[ii])[:, None], np.cos(l[ii])[:, None]
+        dd = d[None, :]
+        r2 = dd * dd - 2.0 * dd * R0 * cb * cl + R0 * R0
+        z2 = (dd * sb) ** 2
+        logp = (base[None, :] + log_density(model, theta, r2, z2)
+                - 0.5 * ((pc[ii][:, None] - plx[None, :]) / s[ii][:, None]) ** 2)
+        logp -= logp.max(axis=1, keepdims=True)
+        wt = np.exp(logp)
+        tot = wt.sum(axis=1)
+        p3[ii] = (wt * (r2 < rgc * rgc)).sum(axis=1) / tot
+        pc_[ii] = (wt * ((r2 - z2) < rgc * rgc)).sum(axis=1) / tot
+    return p3, pc_
+
+
+def expected_counts(mh, p, thresholds=THRESHOLDS):
+    """Expected number below each threshold (sum of p) and its Poisson-binomial SD; stars with NaN p excluded."""
+    mh = np.asarray(mh, float)
+    out = {}
+    for t in thresholds:
+        m = (mh < t) & np.isfinite(p)
+        out[str(t)] = {"expected": float(p[m].sum()), "sd": float(np.sqrt((p[m] * (1 - p[m])).sum())),
+                       "n_stars": int(m.sum()), "n_without_parallax": int(((mh < t) & ~np.isfinite(p)).sum())}
+    return out
+
+
+def window_label(values, lo=17100.0, hi=18900.0):
+    """README 4.16 reading over the zero points: every / some / no expected count in [lo, hi]."""
+    inside = [lo <= v <= hi for v in values]
+    if all(inside):
+        return "consistent at every zero point"
+    if any(inside):
+        return "consistent only at some zero points"
+    return "not consistent at any zero point"
