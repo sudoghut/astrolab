@@ -665,7 +665,7 @@ dark-consistent by the rule**: 5296919570584886016 (rho 0.775 / 0.965 / 1.193; p
 3.63 with FLAME-spec, 2.93 with 0.7 FLAME, 3.71 with 1.3 FLAME, all above M1; lum_flame 126 Lsun; inner pair
 excluded in 99.8-100% of the draws for every M1). The other five AstroSpectroSB1 persists are not: four do not exclude
 an inner pair (2168144330479387008, 2183428714641582976, 5353676837544003200, 5595854104759609728, the last also not
-M2 > M1 for every M1), and 6058017496664039168 has rho 0.81-0.89. The expectation stated before the run (that
+M2 > M1 for every M1), and 6058017496664039168 has rho 0.81-0.89 and also fails (ii). The expectation stated before the run (that
 5296919570584886016 would fail (iii)) was wrong: draws with a large K have both a low rho and a large M2, so the
 pair they would need is brighter (corr(rho, M2) = −0.95, referee).
 
@@ -863,7 +863,7 @@ sample (T-079).
 
 ### 6i. Referee of the rho Monte Carlo (independent subagent, 2026-12-03, T-082)
 
-1. *The per-draw rule is correct* (reproduced from cache: rho 0.775/0.965/1.193, fraction 1.0); corr(rho, M2) = −0.95
+1. *The per-draw rule is correct* (reproduced from cache: rho 0.775/0.965/1.193, fraction 1.0 with the FLAME M1); corr(rho, M2) = −0.95
    through K/sin i, so the exclusion effectively rests on a0 and the corrected parallax; a diagonal covariance gives
    the same verdict. **Noted** (5g).
 2. *DR4 AstroSpectroSB1 correlations around K look anomalous* (corr(i, K) changes sign at 90 degrees and grows with
