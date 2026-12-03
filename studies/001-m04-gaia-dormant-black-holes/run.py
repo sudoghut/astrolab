@@ -42,7 +42,7 @@ PARAMS = {
                  # T-086 (2026-12-03): matched error model; per-source zero-point term (mas, assumed)
                  "t086_ps_sd_mas": 0.015, "t086_match_pct": 16,
                  # T-087 (2026-12-03): parallax-window offset and selection mock
-                 "t087_k_cut": 18.6, "t087_a0_cut": 40.7, "t087_window": [0.3, 0.5], "t087_min_n": 30,
+                 "t087_k_cut": 18.6, "t087_a0_cut": 40.7, "t087_window": [0.3, 0.5], "t087_min_n": 30, "t087_n_real": 20,
                  "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                  # light factor c at the zero-age and terminal-age main sequence; c = lo + (hi - lo) (m/M1)^exponent
                  "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
@@ -520,7 +520,7 @@ POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max
                      "exclude_types": ["VIMO", "AstroSpectroSB2"], "plx_floor_mas": 0.007, "t083_n_mocks": 200,
                      "t085_mod": 11, "t085_f_max": 0.02, "t085_n_mocks": 200,
                      "t086_ps_sd_mas": 0.015, "t086_match_pct": 16,
-                     "t087_k_cut": 18.6, "t087_a0_cut": 40.7, "t087_window": [0.3, 0.5], "t087_min_n": 30,
+                     "t087_k_cut": 18.6, "t087_a0_cut": 40.7, "t087_window": [0.3, 0.5], "t087_min_n": 30, "t087_n_real": 20,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
                      "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5}
 
@@ -727,20 +727,22 @@ def t086(f_rows, sample, params, ok_rows):
     return res86
 
 
-def t087(f_rows, sample, params):
+def t087(f_rows, sample, params, match=None):
     """T-087 (post hoc): rule offset in each survivor's parallax window; data re-evaluation; selection mock."""
     ph = post_hoc_params(params)
     rows = sample.to_dict("records") if hasattr(sample, "to_dict") else list(sample)
     stats = sel.rho_stats(rows, ph["plx_floor_mas"])
     cand = [r for r in f_rows if "_t085_args" in r]
+    match = match or {}
+    k_cut = float(match.get("k_snr_cut", ph["t087_k_cut"]))       # T-086's computed cuts (README)
+    a0_cut = float(match.get("a0_snr_cut", ph["t087_a0_cut"]))
     errs = (ValueError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError)
     windows, data = {}, {"o": [], "o_minus_se": [], "o_plus_se": []}
     failed = []
     for r in cand:
         p, bias, m1, lum, m1s = r["_t085_args"]
         sid = int(r["source_id"])
-        w = sel.window_offset(stats, float(p["parallax"]) - bias, ph["t087_k_cut"], tuple(ph["t087_window"]),
-                              ph["t087_min_n"])
+        w = sel.window_offset(stats, float(p["parallax"]) - bias, k_cut, tuple(ph["t087_window"]), ph["t087_min_n"])
         windows[str(sid)] = {k: (round(v, 6) if isinstance(v, float) else v) for k, v in w.items()}
         if "offset" not in w:
             continue
@@ -750,27 +752,38 @@ def t087(f_rows, sample, params):
                 if sel.dark_consistency(mc, m1s)["dark_consistent"]:
                     data[key].append(sid)
             except errs:
-                if key == "o":
-                    failed.append(sid)
+                failed.append(f"{sid}:{key}")
     offs = [v["offset"] for v in windows.values() if "offset" in v]
     res87 = {"n_reference_rows_with_rho": int(len(stats)), "windows": windows,
              "offset_median": float(np.median(offs)) if offs else float("nan"),
              "offset_range": [float(min(offs)), float(max(offs))] if offs else None,
-             "n_windows_evaluable": len(offs),
+             "n_windows_evaluable": len(offs), "n_survivors_evaluated": len(cand),
+             "cuts": {"k_snr": k_cut, "a0_snr": a0_cut},
              "data": {k: {"n_dark_consistent": len(v), "dark_consistent": v} for k, v in data.items()},
              "data_failed": failed}
     w0 = windows.get(str(T085_SID), {})
-    res87["data_reading"] = ("not evaluable" if "offset" not in w0 or T085_SID in failed
+    res87["data_reading"] = ("not evaluable" if "offset" not in w0 or f"{T085_SID}:o" in failed
                              else f"{T085_SID} stays dark-consistent with its parallax-window offset"
                              if T085_SID in data["o"]
                              else f"{T085_SID} does not stay dark-consistent with its parallax-window offset")
     mocks = {}
-    for name, a0c in (("with_a0_cut", ph["t087_a0_cut"]), ("without_a0_cut", None)):
-        ms = sel.selection_mock(rows, ph["plx_floor_mas"], ph["t085_f_max"], ph["t087_k_cut"], a0_cut=a0c)
-        em = sel.error_model(ms, ph["plx_floor_mas"])
-        mocks[name] = {"n_selected": len(ms), "error_model": em}
+    for name, a0c in (("with_a0_cut", a0_cut), ("without_a0_cut", None)):
+        reals = []
+        for k in range(ph["t087_n_real"]):
+            ms = sel.selection_mock(rows, ph["plx_floor_mas"], ph["t085_f_max"], k_cut, a0_cut=a0c, seed=87000 + k)
+            em = sel.error_model(ms, ph["plx_floor_mas"], n_boot=20, seed=87500 + k)
+            ok_ = em.get("status") != "not evaluable"
+            reals.append({"n_selected": len(ms), "s": em["s"] if ok_ else float("nan"),
+                          "delta_mas": em["delta_mas"] if ok_ else float("nan"),
+                          "s_z": em["s_z"] if ok_ else float("nan")})
+        d = np.array([x["delta_mas"] for x in reals])
+        s_ = np.array([x["s"] for x in reals])
+        mocks[name] = {"realisations": reals, "delta_median": float(np.nanmedian(d)),
+                       "n_delta_positive": int(np.sum(d > 0)), "s_median": float(np.nanmedian(s_)),
+                       "rho_excess_at_0.414_median": float(np.nanmedian(s_ + d / 0.414))}
     res87["selection_mock"] = mocks
-    res87["selection_reading"] = sel.t087_selection_reading(mocks["with_a0_cut"]["error_model"])
+    res87["selection_reading"] = sel.t087_selection_reading(
+        [x["delta_mas"] for x in mocks["with_a0_cut"]["realisations"]])
     return res87
 
 
@@ -1115,7 +1128,7 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
         if t085_sample is not None:                    # T-085 (post hoc)
             post["t085"] = t085(f_rows, t085_sample, params, ok)
             post["t086"] = t086(f_rows, t085_sample, params, ok)   # T-086 (post hoc)
-            post["t087"] = t087(f_rows, t085_sample, params)       # T-087 (post hoc)
+            post["t087"] = t087(f_rows, t085_sample, params, post["t086"].get("match"))   # T-087 (post hoc)
         for row85 in f_rows:
             row85.pop("_t085_args", None)
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),

@@ -624,28 +624,35 @@ T-085 reference sample, 2,738 rows).
 - *Window offset.* For each of the 33 survivors, the reference rows whose corrected parallax is within ±30% of the
   survivor's and whose K S/N is at least 18.6 (T-086's matched K cut; no a0 S/N cut). If fewer than 30 rows qualify the
   window widens to ±50%; below 30 even then, that survivor is "not evaluable". The offset o is the weighted mean of
-  rho − 1 (weights 1 / sigma_rho², per-row rho as in T-085), with its standard error; the window's size is reported.
+  rho − 1 (weights 1 / sigma_rho², the per-row measurement uncertainty of rho as in T-085; rows with |z − median z| > 5
+  clipped as in T-085), with its standard error inflated by the Birge ratio sqrt(chi² / dof) when that exceeds 1; the
+  window's size and median are reported. The K and a0 cuts are T-086's computed values.
 - *Data.* The T-082 rule re-applied to each survivor with rho divided by 1 + o (its own window), no other change
   (catalogue errors, the 0.007 mas floor, catalogue `lum_flame`); also with o ± its standard error.
 - *Selection mock.* Each reference row is taken as a truth with rho = 1 (its a0 replaced by a1_spec x corrected
   parallax from its own K, P, e, i), given one noise draw from its covariance block with the floor, and re-selected on
-  the noisy values: f / sin³ i < 0.02 and K S/N >= 18.6, with and without a0 S/N >= 40.7. The T-085 error model is
-  fitted to each selected mock set.
+  the noisy values: f / sin³ i < 0.02 and K S/N >= 18.6, with and without a0 S/N >= 40.7. The catalogue errors are
+  kept (Gaia's a0 error does not scale with a0, and the truth a0 differs little from the observed one since the
+  reference rho is near 1). 20 independent noise realisations; the T-085 error model is fitted to each selected set.
 - *Readings fixed now.*
   1. Data: "5296919570584886016 stays dark-consistent with its parallax-window offset", "does not stay ...", or "not
      evaluable".
-  2. Selection: if the mock with the a0 S/N cut gives delta >= 0.009 mas (half T-086's matched +0.0178) with a 95%
-     interval excluding 0, "T-086's matched delta is reproduced by the reference selection"; otherwise "not
-     reproduced".
+  2. Selection: if, over the 20 realisations of the mock with the a0 S/N cut, the median delta is >= 0.009 mas (half
+     T-086's matched +0.0178) and delta > 0 in at least 19 of 20, "T-086's matched delta is reproduced by the
+     reference selection"; otherwise "not reproduced". The reading does not single out the a0 cut: the mock without
+     it is the contrast.
 - *Also reported, without thresholds.* The offsets of all survivors (median, range); the count of dark-consistent
-  survivors; the mock without the a0 cut; the data reading at o ± its standard error.
+  survivors; the mock without the a0 cut; the data reading at o ± its standard error; the mock's predicted rho excess
+  s + delta / 0.414 at the source's parallax (s and delta are degenerate), against T-086's +0.033.
 - *Sizes.* 2,738 rule evaluations for the per-row rho, 33 x 3 for the data, two mock fits; cache only, a few minutes.
 - *Seen before writing this.* T-086 and its referee's quick window (parallax 0.3-0.6 mas, K S/N >= 18.6: rho − 1 =
   −0.0002 ± 0.0069, 151 rows; +0.035 ± 0.019 with the a0 S/N >= 40.7 cut, 23 rows).
 - *Expected (stated now).* The window offset of 5296919570584886016 near 0, so it stays dark-consistent; the selection
   mock with the a0 cut reproduces a positive delta ("reproduced"), the one without it does not.
 - *Not modelled.* The mock's truths are reference rows already selected on their observed f (a second selection on
-  noisy values approximates the first); the window offset assumes the reference giants share the survivors' error
+  noisy values approximates the first: rows can scatter out but not in, so the f-cut part is likely underestimated);
+  the survivors were themselves selected on a noisy a0 (through M2 > 3 Msun), a bias the window offset does not
+  carry; the window offset assumes the reference giants share the survivors' error
   behaviour at the same parallax; a single offset per window, no per-source zero-point term.
 - Output: `summary.json` `post_hoc_dr4.t087`.
 

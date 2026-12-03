@@ -907,17 +907,26 @@ def rho_stats(rows, parallax_floor, n_draws=1000, seed=85000):
     return np.array(out) if out else np.zeros((0, 4))
 
 
-def window_offset(stats, plx_target, k_cut, fracs=(0.3, 0.5), min_n=30):
+def window_offset(stats, plx_target, k_cut, fracs=(0.3, 0.5), min_n=30, z_clip=5.0):
     """Weighted mean of rho - 1 over reference rows with corrected parallax within +-frac of plx_target and K S/N
-    >= k_cut (the first frac with at least min_n rows)."""
+    >= k_cut (the first frac with at least min_n rows), rows with |z - median z| > z_clip clipped; the standard error
+    is inflated by the Birge ratio sqrt(chi^2 / dof) when that exceeds 1."""
     for frac in fracs:
         if not len(stats):
             break
         m = (np.abs(stats[:, 2] / plx_target - 1) <= frac) & (stats[:, 3] >= k_cut)
         if m.sum() >= min_n:
-            w = 1.0 / stats[m, 1] ** 2
-            o = float(np.sum(w * (stats[m, 0] - 1)) / np.sum(w))
-            return {"offset": o, "se": float(np.sqrt(1.0 / np.sum(w))), "n": int(m.sum()), "frac": frac}
+            r, s_ = stats[m, 0] - 1, stats[m, 1]
+            z = r / s_
+            keep = np.abs(z - np.median(z)) <= z_clip
+            r, s_ = r[keep], s_[keep]
+            w = 1.0 / s_ ** 2
+            o = float(np.sum(w * r) / np.sum(w))
+            chi2 = float(np.sum(w * (r - o) ** 2))
+            birge = float(np.sqrt(chi2 / max(len(r) - 1, 1)))
+            se = float(np.sqrt(1.0 / np.sum(w)) * max(1.0, birge))
+            return {"offset": o, "se": se, "birge": birge, "n": int(m.sum()), "n_clipped": int((~keep).sum()),
+                    "median": float(np.median(r)), "frac": frac}
     return {"status": "not evaluable"}
 
 
@@ -964,8 +973,11 @@ T087_REPRODUCED = "T-086's matched delta is reproduced by the reference selectio
 T087_NOT_REPRODUCED = "T-086's matched delta is not reproduced by the reference selection"
 
 
-def t087_selection_reading(em, delta_min=0.009):
-    if em.get("status") == "not evaluable":
+def t087_selection_reading(deltas, delta_min=0.009, min_positive=19):
+    """README T-087 reading 2 over the mock realisations' fitted deltas (NaN = not evaluable)."""
+    d = np.asarray([x for x in deltas if np.isfinite(x)], dtype=float)
+    if len(d) < len(deltas) or not len(d):
         return "not evaluable"
-    return (T087_REPRODUCED if em["delta_mas"] >= delta_min and em["delta_ci95"][0] > 0 else T087_NOT_REPRODUCED)
+    return (T087_REPRODUCED if np.median(d) >= delta_min and int((d > 0).sum()) >= min_positive
+            else T087_NOT_REPRODUCED)
 
