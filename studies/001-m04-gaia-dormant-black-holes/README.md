@@ -1175,7 +1175,7 @@ post-hoc readouts are unchanged (checked).
 *Margins* (reading 1). Condition (iii) fractions for M1 = FLAME, FLAME-spec, 0.7 x FLAME, 1.3 x FLAME: 1.0, 1.0,
 0.998, 1.0 as run; the same at T-087's o; 0.999 and 0.99325 for 0.7 x FLAME at o ∓ its standard error (threshold
 0.97725). Flip thresholds of the rule as run (seed 42): rho offset 0.0175 (2.23 T-087 standard errors from 0),
-mean parallax shift +0.0075 mas (0.81 parallax errors with the floor), extra parallax scatter 0.0097 mas (1.05
+mean parallax shift +0.0075 mas (0.81 parallax errors with the floor as stored; the referee notes the right yardstick for this zero-point shift is the bias correction, of which it is 12%), extra parallax scatter 0.0097 mas (1.05
 parallax errors), giant luminosity x 1.1375 (0.056 dex, against T-084's assumed 0.1 dex). All four are set by the
 0.7 x FLAME M1 (1.08 Msun), the only M1 near its edge: with the FLAME M1 the referee finds no flip in rho offset, 0.047
 mas, 0.034 mas and x 2.0; with FLAME-spec only x 2.86; with 1.3 x FLAME none in range (referee). The expectation
@@ -1189,11 +1189,10 @@ expectations could not be tested. The inner-triple question, which T-088 had nar
 remains unaddressed.
 
 *Reading (with the referee, 6o; post hoc).* A fair summary: by the T-082 rule 5296919570584886016 is dark-consistent
-only because condition (iii) still holds for the lowest M1 tried (0.7 x FLAME); there it flips at a giant luminosity
+with its narrowest margin, and all four flip thresholds, in condition (iii) at the lowest M1 tried (0.7 x FLAME); there it flips at a giant luminosity
 0.056 dex higher, at a mean parallax shift of +0.0075 mas (+0.010 mas if the luminosity is rescaled with the distance;
 12% of the applied −0.061 mas bias correction, so the verdict needs DR4's tentative bias right to about 7.5 µas), at an
-extra scatter of 0.010 mas, or at a rho offset of +0.018; with the nominal FLAME M1 it passes everything except a
-luminosity about twice as high (referee). The thresholds move by at most about 10% with the Monte Carlo seed, and seed
+extra scatter of 0.010 mas, or at a rho offset of +0.018; with the nominal FLAME M1 it flips only at a mean shift of 0.047 mas, a scatter of 0.034 mas or a luminosity about twice as high (referee). The thresholds move by about 10-12% with the Monte Carlo seed, and seed
 42's base fraction for 0.7 x FLAME (0.998) sits about 1.5 sigma above the average over seeds (0.9962, referee). The
 rule does not test the inner-triple alternative, so no compact-object or black-hole claim follows. This line of
 post-hoc work on the source stops here: everything decisive needs a high-resolution spectrum or modelled ultraviolet
