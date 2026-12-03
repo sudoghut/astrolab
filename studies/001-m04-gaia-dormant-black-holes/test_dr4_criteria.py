@@ -594,3 +594,46 @@ def test_dr4_paper_comparison_uses_the_side_towards_ours():
     m2, sig = out["m2"][1], 0.5 * (out["m2"][2] - out["m2"][0])
     assert m2 > 31.11
     assert out["vs_dr4_paper"]["deviation_sigma"] == pytest.approx((m2 - 31.11) / np.hypot(sig, 0.62))
+
+
+# ---- T-079 (post hoc)
+
+def test_a1_ratio_is_one_for_a_consistent_dark_companion():
+    plx, P, e, i = 2.0, 365.25, 0.3, 60.0
+    a1_au = 1.5
+    k = a1_au * sel.AU_KM * 2 * np.pi * np.sin(np.radians(i)) / (P * sel.DAY_S * np.sqrt(1 - e ** 2))
+    assert sel.a1_ratio(a1_au * plx, plx, k, P, e, i) == pytest_approx(1.0)
+    assert np.isnan(sel.a1_ratio(1.0, 0.0, k, P, e, i)) and np.isnan(sel.a1_ratio(1.0, 1.0, np.nan, P, e, i))
+
+
+def pytest_approx(x):
+    import pytest
+    return pytest.approx(x, rel=1e-9)
+
+
+def test_fetch_flame_extra_fills_missing():
+    class Ctx(FakeCtx):
+        def tap(self, adql, **kw):
+            if "ap_xp" in adql:
+                return pd.DataFrame({"source_id": [NEW], "flags_flame": ["00"], "evolstage_flame": [480.0]})
+            return pd.DataFrame({"source_id": [BH1], "mass_flame_spec": [1.2], "mass_flame_spec_lower": [1.1],
+                                 "mass_flame_spec_upper": [1.3], "flags_flame_spec": [None]})
+    out = run.fetch_flame_extra(Ctx({}), "gaiadr4", "Gaia DR4", [NEW, BH1])
+    assert out[NEW]["flags_flame"] == "00" and np.isnan(out[NEW]["mass_flame_spec"])
+    assert out[BH1]["mass_flame_spec"] == 1.2 and out[BH1]["flags_flame"] is None
+
+
+def test_t079_readouts_and_dr4_criteria(tmp_path):
+    d, res, sol, recs, screen = build(tmp_path)
+    params = dict(run.PARAMS, release="dr4")
+    bias = {int(i): -0.05 for i in sol.source_id}
+    extra = {int(i): {"flags_flame": "00", "evolstage_flame": 300.0, "mass_flame_spec": 1.0} for i in sol.source_id}
+    out, rows, _ = run.dr4_criteria(params, run.release_constants("dr4"), res, sol, recs, screen, 2, d, sol, len(sol),
+                                    plx_bias=bias, flame_extra=extra)
+    t = out["_post_hoc"]["t079"]
+    assert t["persists"]["n"] == sum(r["label"] == "persists" for r in rows)
+    assert set(t["persists"]["m2_gt_min"]) == {"m1_flame", "m1_flame_lower", "m1_flame_upper"}
+    assert "a1_ratio_astrospectrosb1" in t
+    for r in rows:
+        if r.get("has_dr4"):
+            assert "m2_m1_flame_spec" in r and r["m1_flame_spec"] == 1.0

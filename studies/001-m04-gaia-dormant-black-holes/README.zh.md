@@ -289,6 +289,29 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - 输出：`summary.json` 的 `post_hoc_dr4.r_dr4_bias_corrected` 与 `post_hoc_dr4.f_bias_corrected`；每个目标在 `reproduction.json` 中的
   `post_hoc_dr4_bias_corrected`；每个幸存候选在 `survivors_dr4.json` 中的 `parallax_bias`、`m2_dr4_corrected`。
 
+### 对 persists 的 M1 与 a1 的事后检查（T-079；写于 2026-12-03，在 T-081 之后、本分析运行之前）
+
+不是判据；预注册的内容都不变。T-078 与 T-081 的审稿发现，F-DR4 的 9 个 `persists` 依赖 DR4 FLAME 给出的较大 M1（用偏差改正后的视差，有 4 个
+仍高于 3 Msun，其中 3 个 M2 < M1）；并发现对 AstroSpectroSB1 解按视差缩放 f_M 可能不自洽。全程使用 T-081 的偏差改正后视差：
+
+- *(a) Gaia DR4 内的其他 M1。* 对每个匹配的幸存候选，用 FLAME（XP）的 16% 与 84% 界（`mass_flame_lower/upper`）以及以 RVS 光谱参数为输入的
+  FLAME 质量（`ap_rvs.mass_flame_spec`，若有）作 M1 计算 M2；记录 `ap_xp.flags_flame` 与 `evolstage_flame`。在 9 个 persists 上的读数：各种 M1
+  下 M2 > 3 Msun 的数目、有 FLAME-spec 质量的数目，以及 M2 > M1（FLAME 与 FLAME-spec）的数目。不做（现在写明）：等龄线质量或 APOGEE/GALAH
+  质量，它们需要 Gaia 档案之外的数据。
+- *(b) 由天体测量与由视向速度轨道得到的 a1（AstroSpectroSB1）。* rho = a1_astro / a1_spec，其中 a1_astro = a0 / 改正后视差（AU），
+  a1_spec = K P sqrt(1 − e²) / (2 pi sin i)（AU，由 `semi_amplitude_primary`、周期、偏心率与倾角得到）；对视差自洽的暗伴星 rho = 1。
+  读数：AstroSpectroSB1 幸存候选（50 个中 33 个）与 BH3 的中位数、范围、在 5% 以内的数目、在 0.1% 以内的数目。现在固定解读：若全部在
+  0.1% 以内，则拟合把 a0 与 K 绑定在一起，rho 不是独立的检查，6g 第 3 条关于按视差缩放的疑问作为建模问题保留；否则 rho 作为对视差的检查
+  报告（发光伴星会使 rho < 1）。
+- *(c) 放弃（现在写明）。* 原 T-079 中在参考样本上测量视差差异，已由 T-081 的官方偏差改正取代（改正后视差与 DR4 论文相差 ≤ 0.009 mas）。
+- *写作之前已看到的。* T-078、T-077 与 T-081 的结果与审稿（特别是 4 个高于 3 Msun 的 persists，其 M1 为 4.59、4.54、6.50 与 1.54）。还没有
+  算过任何 FLAME-spec 值、标志或 rho。
+- *预期（现在写明）。* (a) 在 FLAME 16% 界下，仍高于 3 Msun 的 persists 更少；这些巨星中只有部分有 FLAME-spec 质量。(b) rho 绑定在 1
+  （Gaia 的 AstroSpectroSB1 模型在天体测量与视向速度两部分之间共用轨道），所以不是独立检查。
+- *数据。* 两次查询：约 60 个有 DR4 解的源的 `ap_xp` 标志与 `ap_rvs` FLAME-spec（几 kB）。
+- 输出：`summary.json` 的 `post_hoc_dr4.t079`；每个幸存候选的新字段在 `survivors_dr4.json`；BH3 的 rho 在 `reproduction.json`
+  （`a1_ratio_bias_corrected`）。
+
 ## 3. 数据（附大小估计）
 
 | 输入 | 来源 | 选择条件 | 预估行数 / 大小 |
