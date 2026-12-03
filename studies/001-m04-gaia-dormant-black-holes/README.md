@@ -1376,9 +1376,8 @@ sample (T-079).
    G and 1/parallax correlate at 0.76); delta persists in subsets (0.016-0.029), as a built-in selection would.
    **Accepted** (5k).
 3. *Why the source flips*: only (iii), only for 0.7 x FLAME; fractions 0.998 (T-082), 0.931 shift only, 0.869 delta
-   only, 0.999 s only, 0.991 bootstrap variance only, 0.940 with sigma_ps, 0.914 ps0, 0.822 primary; the flip occurs at
-   delta about 0.012-0.013 mas with s = −0.010 and about 0.007 mas with s = 0; it hinges on the functional form (s-only,
-   delta-only and the direct window keep it). **Accepted** (5k: not robust; (iii) near its edge for that M1).
+   only, 0.999 s only, 0.991 bootstrap variance only, 0.940 sigma_ps alone, 0.914 ps0, 0.822 primary; the flip occurs at
+   delta about 0.012-0.013 mas with s = −0.010 and about 0.007 mas with s = 0; it hinges on the functional form (the s-only fit, the delta-only fit of +0.0048 mas and the direct window keep it). **Accepted** (5k: not robust; (iii) near its edge for that M1).
 4. *Literature runs the other way*: DR3's correction is reported to over-correct bright stars (true − corrected < 0),
    opposite to delta > 0. **Noted** (unverified; DR4's bias documentation not checked).
 5. *Code*: only delta's bootstrap spread is propagated, s fixed and the s-delta covariance ignored (rho spread 0.0138
