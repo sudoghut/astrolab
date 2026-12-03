@@ -6,10 +6,10 @@
 MNRAS 521, 4323, arXiv:2302.07880 (Gaia BH2); Gaia Collaboration, Panuzzo et al. 2024, A&A 686, L2,
 arXiv:2404.10486 (Gaia BH3); El-Badry et al. 2024, OJAp 7, arXiv:2405.00089 (neutron-star candidates).
 Study: [`studies/001-m04-gaia-dormant-black-holes`](https://github.com/sudoghut/astrolab/tree/main/studies/001-m04-gaia-dormant-black-holes) (web page: [online](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)).
-Status: reproduced (Gaia DR3). Last updated: 2026-11-14 (see the changelog at the end). The source of this
+Status: reproduced (Gaia DR3); DR4 release-day run done. Last updated: 2026-12-03 (see the changelog at the end). The source of this
 page lives in the main repository at [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki); edit it there.*
 
-*中文标题：Gaia 天体测量轨道中的休眠黑洞。状态：已复现（Gaia DR3）。论文：El-Badry 等 2023a, MNRAS 518, 1057, arXiv:2209.06833（Gaia BH1）；El-Badry 等 2023b, MNRAS 521, 4323, arXiv:2302.07880（Gaia BH2）；Gaia 合作组 Panuzzo 等 2024, A&A 686, L2, arXiv:2404.10486（Gaia BH3）；El-Badry 等 2024, OJAp 7, arXiv:2405.00089（中子星候选）。研究：[`studies/001-m04-gaia-dormant-black-holes`](https://github.com/sudoghut/astrolab/tree/main/studies/001-m04-gaia-dormant-black-holes)（网页：[在线版](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)）。最后更新：2026-11-14（见文末"研究进展"）。本页源文件在主仓库的 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki) 中，请在那里修改。*
+*中文标题：Gaia 天体测量轨道中的休眠黑洞。状态：已复现（Gaia DR3）；已完成 DR4 发布日运行。论文：El-Badry 等 2023a, MNRAS 518, 1057, arXiv:2209.06833（Gaia BH1）；El-Badry 等 2023b, MNRAS 521, 4323, arXiv:2302.07880（Gaia BH2）；Gaia 合作组 Panuzzo 等 2024, A&A 686, L2, arXiv:2404.10486（Gaia BH3）；El-Badry 等 2024, OJAp 7, arXiv:2405.00089（中子星候选）。研究：[`studies/001-m04-gaia-dormant-black-holes`](https://github.com/sudoghut/astrolab/tree/main/studies/001-m04-gaia-dormant-black-holes)（网页：[在线版](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)）。最后更新：2026-12-03（见文末"研究进展"）。本页源文件在主仓库的 [`docs/wiki/`](https://github.com/sudoghut/astrolab/tree/main/docs/wiki) 中，请在那里修改。*
 
 ---
 
@@ -400,13 +400,22 @@ its [README](https://github.com/sudoghut/astrolab/blob/main/studies/001-m04-gaia
 | B: BH2 mass from Gaia DR3 alone | testable now | same, M1 = 1.07 | as above | within 2σ | reproduced: 8.52 (+0.61/−0.56) Msun, −0.6σ |
 | A: is the orbit real? (RV prediction) | testable now (partial) | predicted RV range from the astrometric orbit vs Gaia's `rv_amplitude_robust` | in the vetting query | matches the published RV ranges | reproduced for the six sources in El-Badry et al. 2023a Table E1 |
 | Recovery of known dark companions | testable now | server-side screen of all DR3 astrometric orbits (f_M > 0.25 Msun) | 3,343 rows, 0.4 MB | ≥ 19 of the 21 neutron-star candidates recovered | 21/21 (weak test) |
-| B for BH3 | testable after Gaia DR4 (2026-12-02) | pre-registered R3 | DR4 query, counted first | within 2σ of 32.70 Msun | pending |
+| B for BH3 | testable after Gaia DR4 (2026-12-02) | pre-registered R3 | DR4 query, counted first | within 2σ of 32.70 Msun | not evaluable on DR4 (2026-12-03): the DR4 covariance (Campbell elements) is not yet propagated; central value 34.5 Msun |
 | C: luminosity limits | out of scope | needs spectra | — | — | — |
 | D: stability of three or more compact objects | explorable (not decisive) | n-body integrations or literature | — | none - exploration only | not started |
 
 What we found so far: Gaia DR3 alone reproduces the BH1 and BH2 masses, the screen recovers the known dark
 companions, and our vetoes leave 51 unexplained candidates in DR3, all giants or low-significance solutions,
-so no new dormant black hole around a main-sequence star. The interactive page is online: [study web page](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/) (locally: `python -m astrolab serve`).
+so no new dormant black hole around a main-sequence star.
+
+On Gaia DR4 (run 2026-12-03, one day after the release; README section 5b): all 109 DR3 ids are found
+again. BH1, BH2 and BH3 all have DR4 orbits with central companion masses of 10.4, 10.3 and 34.5 Msun,
+but the mass tests are "not evaluable" until our code propagates DR4's new orbit parameterisation
+(Campbell elements instead of Thiele-Innes constants). The pre-registered DR4 screen has 134,063 rows,
+above its 50,000 bound, so it was not downloaded and no new candidates are reported. Of the 51 DR3
+candidates, 9 stay above 3 Msun and 41 fall below; the independent referee showed that this is
+mostly because DR4's stellar-mass estimates (FLAME) give the giant primaries about 1 Msun instead of
+3-6 Msun, not because the orbits changed. The interactive page is online: [study web page](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/) (locally: `python -m astrolab serve`).
 
 ### Glossary
 
@@ -425,7 +434,9 @@ so no new dormant black hole around a main-sequence star. The interactive page i
 
 - How often are Gaia astrometric orbits of this kind spurious, as a function of quality cuts? (The BH2
   paper's base rate: four of six.)
-- Can DR4 epoch astrometry and RVs decide the 51 DR3 candidates the vetoes leave open?
+- Can DR4 epoch astrometry and RVs decide the 51 DR3 candidates the vetoes leave open? (2026-12-03:
+  on DR4 most of them fall below 3 Msun because of a revised primary mass; which M1 is right for these
+  giants is now the open question, T-078.)
 - Are inner pairs (black hole + black hole, black hole + compact object) detectable by small RV
   perturbations, as the BH3 paper suggests (about 0.2 km/s)?
 
@@ -433,6 +444,10 @@ so no new dormant black hole around a main-sequence star. The interactive page i
 
 Newest first.
 
+- 2026-12-03: DR4 release-day run (T-002): release-day decisions from metadata only (DR4 publishes
+  Campbell elements; FLAME and the RV amplitude moved to other tables), results and the independent
+  referee's reading (the survivors' fall below 3 Msun is an M1 effect; the RV veto is weak on DR4;
+  BH1/BH2 central masses are high through a smaller DR4 parallax).
 - 2026-11-14: first version: parts 1–3, written after the DR3 implementation (T-010); revised after the
   independent referee (per-system mass thresholds, white-dwarf step for BH3, notes on shared RV dependence and
   the weak NUM binding).
@@ -691,11 +706,17 @@ exact ⟨b1, b2, b3⟩
 | B：只用 Gaia DR3 求 BH2 质量 | 现在可检验 | 同上，M1 = 1.07 | 同上 | 2σ 以内 | 已复现：8.52 (+0.61/−0.56) M☉，−0.6σ |
 | A：轨道是否真实（视向速度预测） | 现在可检验（部分） | 由天体测量轨道预测视向速度变化幅度，与 Gaia 的 `rv_amplitude_robust` 比较 | 在否决规则的查询中 | 与已发表的视向速度幅度一致 | El-Badry 等 2023a 表 E1 中的六个源全部复现 |
 | 找回已知暗伴星 | 现在可检验 | 在服务器端筛选全部 DR3 天体测量轨道（f_M > 0.25 M☉） | 3,343 行，0.4 MB | 21 个中子星候选中至少找回 19 个 | 21/21（检验偏弱） |
-| BH3 的 B | 待 Gaia DR4（2026-12-02） | 预注册的 R3 | DR4 查询，先计数 | 与 32.70 M☉ 相差 2σ 以内 | 待定 |
+| BH3 的 B | 待 Gaia DR4（2026-12-02） | 预注册的 R3 | DR4 查询，先计数 | 与 32.70 M☉ 相差 2σ 以内 | DR4 上不可评估（2026-12-03）：DR4 协方差（坎贝尔根数）尚未传播；中心值 34.5 M☉ |
 | C：光度限制 | 不在范围内 | 需要光谱 | — | — | — |
 | D：三个以上致密天体的稳定性 | 可探索（不能判决） | n 体模拟或文献 | — | 无——仅供探索 | 尚未开始 |
 
-目前的发现：只用 Gaia DR3 就能复现 BH1 与 BH2 的质量；筛选能找回已知的暗伴星；我们的否决规则在 DR3 中留下 51 个未解释的候选，全部是巨星或低显著性的解，所以没有发现主序星旁边的新休眠黑洞。交互网页在线版：[研究网页](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)（本地用 `python -m astrolab serve` 打开）。
+目前的发现：只用 Gaia DR3 就能复现 BH1 与 BH2 的质量；筛选能找回已知的暗伴星；我们的否决规则在 DR3 中留下 51 个未解释的候选，全部是巨星或低显著性的解，所以没有发现主序星旁边的新休眠黑洞。
+
+在 Gaia DR4 上（2026-12-03 运行，发布后一天；README 第 5b 节）：109 个 DR3 编号全部找回。BH1、BH2、BH3 在 DR4
+中都有轨道解，伴星质量中心值为 10.4、10.3 与 34.5 M☉；但在代码能传播 DR4 新的轨道参数化（坎贝尔根数取代
+Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 DR4 筛选有 134,063 行，超过 50,000 行的上限，所以没有下载，
+也不报告新候选。51 个 DR3 候选中 9 个仍高于 3 M☉，41 个降到 3 M☉ 以下；独立审稿表明，这主要是因为 DR4 的恒星质量估计
+（FLAME）给巨星主星约 1 M☉ 而不是 3-6 M☉，而不是轨道变了。交互网页在线版：[研究网页](https://sudoghut.github.io/astrolab/studies/001-m04-gaia-dormant-black-holes/web/)（本地用 `python -m astrolab serve` 打开）。
 
 ### 术语表
 
@@ -713,13 +734,14 @@ exact ⟨b1, b2, b3⟩
 ### 开放问题
 
 - 这类 Gaia 天体测量轨道虚假的比例有多高，与质量筛选条件有什么关系？（BH2 论文的基础比率：六个中有四个。）
-- DR4 的历元天体测量与视向速度，能否判定否决规则在 DR3 中留下的 51 个候选？
+- DR4 的历元天体测量与视向速度，能否判定否决规则在 DR3 中留下的 51 个候选？（2026-12-03：在 DR4 上它们大多因主星质量被修订而降到 3 M☉ 以下；这些巨星的 M1 哪个对，成了新的开放问题，T-078。）
 - 内部的天体对（黑洞 + 黑洞，黑洞 + 致密天体）能否像 BH3 论文建议的那样，通过约 0.2 km/s 的视向速度微扰探测到？
 
 ### 研究进展
 
 按时间倒序。
 
+- 2026-12-03：DR4 发布日运行（T-002）：只凭元数据做的发布日决定（DR4 发布坎贝尔根数；FLAME 与视向速度幅度移到了别的表），结果，以及独立审稿的解读（幸存候选降到 3 M☉ 以下是 M1 效应；DR4 上视向速度否决偏弱；BH1/BH2 中心值因 DR4 视差变小而偏高）。
 - 2026-11-14：第一版：第一至三部分，在 DR3 实现之后补写（T-010）；按独立审稿意见修订（按系统设定质量阈值、BH3 的白矮星一步、三条质量路径共用视向速度的说明、NUM 绑定较弱的说明）。
 
 ### 来源

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-21T09:25:21+00:00",
+ "generated_at": "2026-12-03T13:03:29+00:00",
  "levels": [
   "L0",
   "L1",
@@ -128,7 +128,7 @@
    "open_questions": [
     "Robustness of the onset epoch to the isochrone grid."
    ],
-   "notes": "Milestone M5. Updated catalog: 320,028 subgiants (NADC DOI 10.12149/101467); download only the needed columns. Study 010 (2026-11-16, published 247,104-row table): the 13 Gyr mean is reproduced on the catalogue's own age scale (12.93 Gyr), but the age-scale envelope (0.7-1.1 Gyr in quadrature) is comparable to the 0.87 Gyr margin to the Big Bang and a re-analysis 1.7 Gyr younger exceeds it; the 8 Gyr split and the old-disc sequence (span, 0.82 Gyr scatter) could not be determined, because the S15 selection term of our deconvolution is misspecified (referee, post hoc; re-test T-031). Re-test with a consistent selection term (T-031, 2026-11-20; pre-registered README 2.5; the original labels stand as the pre-registered outcome, these are the current reading): R1-SEL undetermined (robust; selection-term sensitive; it hinges on one bin whose power is limited by mock fits; diagnostic T-045, post hoc: the missed mocks are local optima of the mock fits, and with data-independent starts the bin's power is 1.00, so R1-SEL would read not reproduced if the null mocks and other bins hold up under the same refit, not tested; pre-registered rerun T-049); R3-SEL reproduced, robust (span 6.09 Gyr); R4-SEL not reproduced (sigma_sel 2.55 Gyr vs 0.82); intrinsic-SEL confirmed, not robust (sigma_int 0.748 Gyr; holds only for an error scale f >~ 0.83); R3/R4 selection-term sensitive because the no-term variant fails recovery. Lean: three gaps (bin identification, absolute scale, mean as onset)."
+   "notes": "Milestone M5. Updated catalog: 320,028 subgiants (NADC DOI 10.12149/101467); download only the needed columns. Study 010 (2026-11-16, published 247,104-row table): the 13 Gyr mean is reproduced on the catalogue's own age scale (12.93 Gyr), but the age-scale envelope (0.7-1.1 Gyr in quadrature) is comparable to the 0.87 Gyr margin to the Big Bang and a re-analysis 1.7 Gyr younger exceeds it; the 8 Gyr split and the old-disc sequence (span, 0.82 Gyr scatter) could not be determined, because the S15 selection term of our deconvolution is misspecified (referee, post hoc; re-test T-031). Re-test with a consistent selection term (T-031, 2026-11-20; pre-registered README 2.5; the original labels stand as the pre-registered outcome, these are the current reading): R1-SEL undetermined (robust; selection-term sensitive; it hinges on one bin whose power is limited by mock fits; diagnostic T-045, post hoc: the missed mocks are local optima of the mock fits, and with data-independent starts the bin's power is 1.00, so R1-SEL would read not reproduced if the null mocks and other bins hold up under the same refit, not tested; pre-registered rerun T-049); R1-SEL-FIT (T-049, 2026-11-21, pre-registered README 2.6; R1-SEL rerun with data-independent starts in every mock fit, a rerun with improved mock fits, not a correction; R1-SEL stays as recorded): not reproduced (robust; selection-term robust), the same at power floor 0.20 - the null mocks keep d* at 0.25, 4 of 5 bins are resolvable in every variant and none is almost disjoint (data valley depth 0.37-0.58 vs 0.25), i.e. a dip between the phases but not the near-gap of the 8 Gyr split, under the catalogue's quoted age errors (power mocks use f = 1; larger true errors could blur a near-gap, error-scale test R1-ERR, T-054, 2026-11-22, README 2.7/5.3: robust up to f = 1.5 (one bin explainable from f = 2.0: [-0.3, -0.1)) - the idealised split blurred by up to 1.5 times the quoted errors and fitted as the data leaves valleys far deeper than the data in all three metal-poor bins, n_reach 0 of 50 in all 36 sets; from about twice the quoted errors bin [-0.3, -0.1) no longer separates the readings; the Full variant reads sensitive at f = 2.81; calibration with the error scale in the fit R1-ERRCAL, T-059, 2026-11-23, README 2.8/5.4: at f = 2.0 not reproduced in every variant, at f = 2.81 not reproduced in the primary term E (bin [-0.5, -0.3) d 0.271 vs 0.25) but reproduced in term N and Full (0.242, 0.232), margins 0.01-0.02; d* stays at its cap and most data fits at f (15 of 18) have a component at the width bound; mismatched-f null R1-ERRMM, T-064, 2026-11-24, README 2.9/5.5: smooth unimodal nulls drawn with 1.0 or 1.5 times the quoted errors and fitted at 2.81 never dip as deep as the data, so the 2.81 verdicts stand against that null (term N and Full robust to an f mismatch); bootstrap of the data d: term E stable 0.93, Full stable 0.91, term N unstable 0.69, the spread being a lower bound so that Full's stability is not firm (referee); the fits at 2.81 have components at the narrowest width allowed (referee, post hoc; whether the verdicts depend on it is T-067); R1-FLOOR (T-067 step 1, README 2.10/5.6): with the width floor at 0.2 or 0.3 Gyr term N and Full are no longer reproduced (decided by the data alone), term E unchanged; but all fits sit at the K = 4 cap and the recorded K = 5 fits at the 0.1 Gyr floor keep the dip below 0.25 without a floor component in the deciding bin [-0.5, -0.3) (referee, post hoc), so a fit-bound collapse and a narrow real population are not yet separated; R1-FLOOR2 (T-067 step 2, README 2.11/5.7): pre-registered labels: part A 'the gap-free sharp-edge null reproduces the data's dip' in all 18 cells; deciding bin [-0.5, -0.3) 'undetermined (power)'; bin [-0.3, -0.1) 'the data prefer a narrow component beyond floor collapse' (p = 1/51). Post hoc (independent referee, 2026-11-30; T-075): the sharp-edged null could not be matched to the data, so part A is uninformative; in the deciding bin the wide and narrow truths essentially coincide (with K = 5 the best fit needs no floor; the K = 4 cost was not computed), so the floor question stays open; in bin [-0.3, -0.1) the narrow truth is itself on the 0.1 Gyr floor and error-scale misspecification explains the preference equally well) and against the most favourable power model; R3-SEL reproduced, robust (span 6.09 Gyr); R4-SEL not reproduced (sigma_sel 2.55 Gyr vs 0.82); intrinsic-SEL confirmed, not robust (sigma_int 0.748 Gyr; holds only for an error scale f >~ 0.83); R3/R4 selection-term sensitive because the no-term variant fails recovery. Lean: three gaps (bin identification, absolute scale, mean as onset)."
   },
   {
    "id": "gaia-dormant-black-holes",
@@ -175,7 +175,7 @@
       "name": "M_BH (BH3)",
       "paper": "32.70 +/- 0.82 Msun",
       "ours": null,
-      "note": "no DR3 orbit; paper table or DR4"
+      "note": "no DR3 orbit; DR4 (2026-12-03): central 34.5 Msun from the AstroSpectroSB1 solution, R3 not evaluable (DR4 covariance not propagated, T-077)"
      },
      {
       "name": "El-Badry+24 NS candidates recovered by server-side screen",
@@ -185,7 +185,7 @@
     ]
    },
    "open_questions": [
-    "Systematic DR4 screen of NSS orbits for dark companions > 3 Msun on release day (2026-12-02).",
+    "Systematic DR4 screen of NSS orbits for dark companions > 3 Msun: the pre-registered screen has 134,063 rows on DR4 (above the 50,000 bound, not fetched, 2026-12-03); of the 51 DR3 survivors 41 fall below 3 Msun, mostly because DR4 FLAME revises the giants' M1 (T-078).",
     "Does the NS-BH mass gap survive DR4 orbits?"
    ],
    "notes": "Milestone M4 (priority 1: Gaia DR4 window)."
@@ -289,9 +289,9 @@
     ]
    },
    "open_questions": [
-    "Is the CCHP-SH0ES difference a calibrator-host selection effect? (Study 003, post-data host labelling: in R22's data the CCHP hosts lower H0 by 0.073 +/- 0.033 mag in 5 log H0, and on those hosts Cepheids and TRGB agree to 0.01 mag; the host labelling was amended after the first run. The 2.2 sigma uses C-propagated errors; random 10-host subsets show 1.33 times more scatter, placing the CCHP set at the 4.7th-5.7th percentile, about 1.7 sigma empirically (the subset spread is itself uncertain), where the pre-registered table would read no significant effect.) Update 2026-11-16 (R2-RE, pre-registered): with a host-level random effect the shift is -0.062 +/- 0.040 mag (1.5 sigma), not detected; robustness to single hosts open (T-032). Update 2026-11-18 (R2-RE-ROB, pre-registered): the null is sensitive to one host, N5584 (without it tau 0.031, and the full-data host step under that tau gives z' -2.04); tau not clearly unusual under the null (p = 0.07), the 1.33 random-subset spread is (p = 0.02); referee (post hoc, verified with an approximate check): N5584 (SN 2007af) carries all three signals, and without its rows the host shift is not detected under either covariance (z -1.63, -1.50); explicit treatment registered as T-039. Update 2026-11-18 (R2-RE-N5584, pre-registered, T-039): removing N5584 (36 hosts) leaves calibrator scatter consistent with C (null p 0.34 for tau, 0.36 for the subset spread; pre-registered reading 'attributable to N5584'; read post hoc only as consistent with one outlying host, because the null ignores the selection of the most extreme host; confirmed as the pre-registered reading of the selection-aware test R2-RE-SEL, T-042, 2026-11-20: p 0.24 for tau, 0.24 and 0.14 for the spread; referee, post hoc: low power against diffuse host scatter, a post-hoc spread-drop statistic points towards one host but no single-outlier model was simulated, T-048) and the CCHP selection at the 8.5th percentile; a Student-t host effect (nu = 4, variational EM) down-weights only N5584 (weight 0.39) and gives z = -1.38: the null holds under both treatments (method spread of z about +/-0.3, never reaching -2). Whether N5584's SN 2007af or its Cepheid distance is off is not identified by the data; the literature favours the SN."
+    "Is the CCHP-SH0ES difference a calibrator-host selection effect? (Study 003, post-data host labelling: in R22's data the CCHP hosts lower H0 by 0.073 +/- 0.033 mag in 5 log H0, and on those hosts Cepheids and TRGB agree to 0.01 mag; the host labelling was amended after the first run. The 2.2 sigma uses C-propagated errors; random 10-host subsets show 1.33 times more scatter, placing the CCHP set at the 4.7th-5.7th percentile, about 1.7 sigma empirically (the subset spread is itself uncertain), where the pre-registered table would read no significant effect.) Update 2026-11-16 (R2-RE, pre-registered): with a host-level random effect the shift is -0.062 +/- 0.040 mag (1.5 sigma), not detected; robustness to single hosts open (T-032). Update 2026-11-18 (R2-RE-ROB, pre-registered): the null is sensitive to one host, N5584 (without it tau 0.031, and the full-data host step under that tau gives z' -2.04); tau not clearly unusual under the null (p = 0.07), the 1.33 random-subset spread is (p = 0.02); referee (post hoc, verified with an approximate check): N5584 (SN 2007af) carries all three signals, and without its rows the host shift is not detected under either covariance (z -1.63, -1.50); explicit treatment registered as T-039. Update 2026-11-18 (R2-RE-N5584, pre-registered, T-039): removing N5584 (36 hosts) leaves calibrator scatter consistent with C (null p 0.34 for tau, 0.36 for the subset spread; pre-registered reading 'attributable to N5584'; read post hoc only as consistent with one outlying host, because the null ignores the selection of the most extreme host; confirmed as the pre-registered reading of the selection-aware test R2-RE-SEL, T-042, 2026-11-20: p 0.24 for tau, 0.24 and 0.14 for the spread; referee, post hoc: low power against diffuse host scatter, a post-hoc spread-drop statistic points towards one host but no single-outlier model was simulated, T-048; the pre-registered comparison R2-RE-D, 2026-11-21, does not distinguish one outlying host from diffuse host scatter: diffuse models with tau 0.077 and 0.105 mag not excluded by a calibrated joint statistic, p 0.080 and 0.068, tau 0.05 excluded by both statistics, p_D 0.016 and p_J 0.039, the J exclusion not firm under a swap of J's halves, the N5584-offset model not excluded, by construction; referee, post hoc: about 50% power against a single offset host, so an underpowered null; the composite shape test R2-RE-G, T-055, 2026-11-21, with tau refitted in each simulation: undetermined (underpowered, power 0.49), G_obs 0.305 at N5584 unusual under Gaussian diffuse scatter, p_G 0.016, not independently of R2-RE-D; under a heavy-tailed Student-t nu = 4 diffuse null, R2-RE-GT, T-057, 2026-11-22: undetermined (underpowered, power 0.317), p_T,obs 0.052 with a Monte Carlo interval containing 0.05, moving across 0.05 with nu and tau, so whether the Gaussian exclusion rests on Gaussian tails alone is not decided; profiled over nu in R2-RE-GTP, T-060: model-limited; post hoc, calibrated p <= 0.031 for nu >= 6, 0.051 at nu = 4 (Monte Carlo-undetermined), 0.08 at nu = 3, i.e. diffuse scatter is excluded unless the host effects are about as heavy-tailed as t4 or heavier, at the three checked tau) and the CCHP selection at the 8.5th percentile; a Student-t host effect (nu = 4, variational EM) down-weights only N5584 (weight 0.39) and gives z = -1.38: the null holds under both treatments (method spread of z about +/-0.3, never reaching -2). Whether N5584's SN 2007af or its Cepheid distance is off is not identified by the data; the literature favours the SN. R2-RE-GTP (T-060, 2026-11-22): profiled over the host effects' tail weight nu, model-limited; post hoc, calibrated p <= 0.031 for nu >= 6, 0.051 at nu = 4, 0.08 at nu = 3. R2-RE-NU (T-062, 2026-11-24): the 277 Hubble-flow SN rows show no per-SN excess scatter beyond C (0.014 mag, [0, 0.039]), so the tail weight nu is not evaluable from them (largely implied by how Pantheon+ built C); post hoc, a Hubble-flow scatter of the calibrators' size (0.077) is disfavoured at about 3.5 sigma, so the host-level excess is not a generic SN property under C (Cepheid side, hosts or calibrator-specific SN behaviour; T-066)."
    ],
-   "notes": "Milestone M2. Study 003 R2-RE (2026-11-16): with a host-level random effect estimated by REML (0.077 mag), the CCHP host shift is 1.5 sigma and the pre-registered table gives no host-selection effect detected; the random effect removes the excess random-subset scatter (spread 1.33 -> 1.005). R2-RE-N5584 (2026-11-18): the excess calibrator scatter is consistent with one outlying host (N5584; also with the selection of the most extreme host simulated, R2-RE-SEL, T-042, a test with little power against diffuse host scatter, T-048); removing or down-weighting it keeps no host-selection effect detected (z -1.38 to -1.63)."
+   "notes": "Milestone M2. Study 003 R2-RE (2026-11-16): with a host-level random effect estimated by REML (0.077 mag), the CCHP host shift is 1.5 sigma and the pre-registered table gives no host-selection effect detected; the random effect removes the excess random-subset scatter (spread 1.33 -> 1.005). R2-RE-N5584 (2026-11-18): the excess calibrator scatter is consistent with one outlying host (N5584; also with the selection of the most extreme host simulated, R2-RE-SEL, T-042, a test with little power against diffuse host scatter; R2-RE-D, T-048, 2026-11-21: not distinguished from diffuse host scatter of R2-RE's size, tau 0.077 and 0.105 mag not excluded, a comparison with only about 50% power against a single offset host; R2-RE-G, T-055: undetermined, power 0.49; sub-label: Gaussian diffuse scatter excluded at p 0.016, not independently of R2-RE-D; R2-RE-GT, T-057: undetermined against t4 diffuse scatter, p 0.052); removing or down-weighting it keeps no host-selection effect detected (z -1.38 to -1.63). R2-RE-SN (T-066, 2026-11-29): the joint test of a common per-SN scatter for the calibrator SNe (against Cepheid-only distances) and the Hubble-flow SNe is not determinable by this method (power 0.22; D = 2.07); post hoc (referee), D comes from N5584 alone and is sensitive to the relative normalisation of C (T-073)."
   },
   {
    "id": "jwst-z14-galaxies",
@@ -452,6 +452,116 @@
    "notes": "Milestone M9. Grade 'hint' here means strong evidence below 5 sigma. Study 005 refits the NANOGrav KDE free spectrum (Zenodo 21844115 v2.0.0; v1.1.0 = Zenodo 10344086 as a post-hoc comparison). The HD significance is not reproduced (needs the full timing data). The agreement is conditional on L8's fiducial DMX noise model: on the DMGP free spectrum (v1.1.0) the refit gives A = 2.19e-15 (Hellinger 0.31 to L8's interval) and the HPD level of gamma = 13/3 falls to 0.62 (study 005, post hoc)."
   },
   {
+   "id": "poor-old-heart",
+   "title": "A metal-poor, ancient, centrally concentrated heart of the Milky Way",
+   "title_zh": "银河系贫金属、古老且向中心集中的核心",
+   "statement": "Gaia DR3 XP metallicities of about 2 million bright giants within 30 degrees of the Galactic Centre reveal about 18,000 stars with -2.7 < [M/H] < -1.5, at least about 5e7 solar masses, with a Gaussian extent of about 2.7 kpc around the Centre; stars below [M/H] = -2 show no net rotation and those near -1 are rotation dominated; the population most likely predates the oldest disc (z of about 5 or more) and is the most ancient proto-Galactic component.\n",
+   "statement_zh": "约 200 万颗银心 30 度以内亮巨星的 Gaia DR3 XP 金属丰度显示约 18,000 颗 −2.7 < [M/H] < −1.5 的星，质量至少约 5×10⁷ 太阳质量，绕银心的高斯尺度约 2.7 kpc；[M/H] < −2 的星没有净旋转，−1 附近的星以旋转为主；这一族群很可能早于最老的银盘（z 约 5 或更高），是最古老的原银河系成分。",
+   "level": "L3",
+   "grade": "contested",
+   "sources": [
+    {
+     "cite": "Rix et al. 2022, ApJ 941, 45",
+     "arxiv": "2209.02722"
+    },
+    {
+     "cite": "Ardern-Arentsen et al. 2024, PIGS VIII (rotation of very metal-poor inner-Galaxy stars)",
+     "arxiv": "2312.03847"
+    }
+   ],
+   "reproduction": {
+    "status": "partial",
+    "study": "012-m12-poor-old-heart",
+    "quantities": [
+     {
+      "name": "stars with -2.7 < [M/H] < -1.5 (abstract)",
+      "paper": "about 18,000",
+      "ours": "30,589 (public file; not reproduced; R22's 18,000 may refer to an R_GC < 4 kpc subset, referee, post hoc, only partly supported: the Fig. 4 caption gives about 20,000 for the entire 1.7 million sample, and the file has 30,589, or 32,769 scaled to 1.7 million)"
+     },
+     {
+      "name": "spherical Gaussian extent sigma_RGC (R22 eq. 1)",
+      "paper": "about 2.7 kpc",
+      "ours": "2.704 kpc [2.678, 2.730] (reproduced); population sigma undetermined: the estimator recovers 2.21 kpc from 2.7 kpc mocks; T2-CAL (T-069): the Gaussian calibration maps sigma beyond its grid (> 3.6 kpc, f5 < 0.413), conditional because both posterior-predictive checks fail, so a single Gaussian may be the wrong model family (referee, post hoc; T-076)"
+     },
+     {
+      "name": "J_phi/J_tot below [M/H] = -2",
+      "paper": "no net rotation (abstract; Section III.3: some, albeit small)",
+      "ours": "0.125 [0.089, 0.157], net rotation"
+     },
+     {
+      "name": "J_phi/J_tot at -1.1 < [M/H] < -0.9",
+      "paper": "rotation dominated",
+      "ours": "0.542 [0.534, 0.551], rotation dominated; flips under a +0.1 dex metallicity shift"
+     },
+     {
+      "name": "fraction with apocentre < 5 kpc ([M/H] < -1.5)",
+      "paper": "most",
+      "ours": "0.410 [0.402, 0.417] (kinematics subsample, 49%; probably selection-driven, referee)"
+     },
+     {
+      "name": "stellar mass with R22's choices",
+      "paper": ">= about 5e7 Msun",
+      "ours": "6.1e7 Msun with our count (range 1.8e7-1.5e8 over the conversion choices)"
+     }
+    ]
+   },
+   "open_questions": [
+    "What is the population's true extent? The Gaussian calibration (T-069) maps the data's sigma beyond its 3.6 kpc grid, but both posterior-predictive checks fail, so it does not establish the extent; a power-law model family is tested by T-076.",
+    "Why does the public file's J_phi/J_tot curve lie 0.1-0.2 below R22's numbers near [M/H] = -1? R22-CHK (T-070) found only the all-apocentre median matching, not a physical explanation (referee, post hoc).",
+    "Do R22's counts refer to an R_GC < 4 kpc subset? Undetermined by distance systematics; a forward-modelled count is T-072."
+   ],
+   "notes": "Milestone M12, study 012 concluded 2026-11-25 (T-021). Mechanical readings: reproduction 'not reproduced' (T1, T3 (a)); robustness 'challenged' (T4, T5 a5). Post hoc (referee, 2026-11-25): our net rotation below -2 agrees with R22's own Section III.3 and contradicts only the abstract and Section IV; R22's 18,000 may refer to the R_GC < 4 kpc subset of Fig. 4 (only partly supported: the same caption gives about 20,000 for the entire sample, which the file does not match either); T4 is a threshold effect; a5 is probably biased low by the RVS and parallax selection of the kinematics file. reproduction.status is 'partial' rather than 'failed' because T2a version (i) (2.704 kpc) and T3 (b) (rotation dominated) reproduce. Grade 'contested': the inner-Galaxy rotation at low metallicity (Ardern-Arentsen et al. 2024) and the proto-Galactic reading are debated. R22-CHK (T-070, 2026-11-29, descriptive, no label changed): the J_phi/J_tot curve is matched only by the median over all apocentres (V8), which differs from R22's stated sample and statistic and is not a physical explanation (referee, post hoc); the R_GC < 4 kpc subset label is 'not supported' under the registered parallax convention, but under the file's own convention the cylindrical (S7R) count is 18,077 and it spans about 13.8k-21k over parallax zero points (referee, post hoc), so the question is undetermined by distance systematics (T-072). T2-CAL (T-069, 2026-12-01): registered labels sigma 'different from 2.7 kpc', f5 'not most within 5 kpc', q 'undetermined (sigma_q mismatch)', all conditional (mock realism not established: both posterior-predictive checks fail, BP - RP D about 0.25); the referee's most likely explanation (post hoc) is that a single Gaussian is the wrong model family, so the calibration does not establish sigma or f5 (T-076)."
+  },
+  {
+   "id": "radcliffe-wave-oscillation",
+   "title": "The Radcliffe Wave oscillates as a travelling wave",
+   "title_zh": "Radcliffe 波作为行波在振荡",
+   "statement": "The young clusters along the Radcliffe Wave follow a damped sine wave in position and vertical velocity, oscillating about the Galactic plane like a travelling wave (mixing parameter B = 0.84 +0.07/-0.06 when free; B = 1 adopted); the fit constrains the local midplane density.\n",
+   "statement_zh": "沿 Radcliffe 波的年轻星团在位置与竖直速度上都符合阻尼正弦波，像行波一样绕银道面振荡（混合参数 B 自由时为 0.84 +0.07/−0.06，采用 B = 1）；拟合约束了太阳附近银盘中平面的密度。",
+   "level": "L3",
+   "grade": "contested",
+   "sources": [
+    {
+     "cite": "Konietzka et al. 2024, Nature 628, 62",
+     "arxiv": "2402.12596"
+    },
+    {
+     "cite": "Zhu et al. 2024 (non-synchronous oscillations of gas and stars)",
+     "arxiv": "2402.15346"
+    }
+   ],
+   "reproduction": {
+    "status": "partial",
+    "study": "011-m11-radcliffe-wave-oscillation",
+    "quantities": [
+     {
+      "name": "B with omega0 t free (Extended Data Table 2, column 5)",
+      "paper": "0.84 +0.07/-0.06",
+      "ours": "0.84 (0.78-0.91)"
+     },
+     {
+      "name": "cluster fit, column 4 (6 shape parameters)",
+      "paper": "A 217, p 4752, delta 624, s0 673, gamma 1.40, phi -0.23",
+      "ours": "3 of 6 inside K24's 16-84% (A 214, delta 605, gamma 1.44); p 4420, s0 490, phi 0.14 outside; clouds-only and column-6 fits not reproduced"
+     },
+     {
+      "name": "standing wave (B = 0.5) against B free",
+      "paper": "travelling preferred (Delta lnZ about 1)",
+      "ours": "excluded in the main fit (2 dlnL 20.2, calibrated p 0.033, p_boot 0.0099) but fragile: 9 of 15 robustness variants change a label (2 dlnL 1.2 without the Orion region)"
+     },
+     {
+      "name": "omega0 (column 7)",
+      "paper": "67.7 +7.7/-7.1 km/s/kpc",
+      "ours": "71 +10/-8 with the v_z divisor fixed at 74 (K24's priors; T8-P, post hoc: 59 +12/-10 under broad priors, prior-driven); the free-divisor fit is withdrawn (likelihood ill-posed in omega0)"
+     }
+    ]
+   },
+   "open_questions": [
+    "Why is K24's clouds-only fit (column 3) not reproduced? No baseline convention does it (T-056); with K24's per-sightline cloud positions it is partly reproduced (3-4 of 6), the origin of s is exactly degenerate and cannot help, a fixed z_sun shift makes it worse (T-061, post hoc). Partly answered (T-065, post hoc): both contribute, path-dependent for delta; the counted parameters are strongly prior-influenced. Open: prior-free likelihood location and weight scan (T-074), and the bridging sightlines, which carry most of the per-object difference."
+   ],
+   "notes": "Milestone M11. Study 011 overall reading 'mixed' (2026-11-21): phase spread (T4, power 0.41) and the model-free b-hat (T5, known-answer check failed) undetermined; the 12CO velocities fit the B = 1 model worst of three versions (the pre-registered rule has one direction: 'does not distinguish'). Post hoc (T-056, 2026-11-22): R-CONV, none of 16 baseline, sigma and weight conventions reproduces the clouds-only column (3) (count 2 of 6 in every one; the cause is common to all); T8-P with the divisor fixed at 74: prior-driven, under broad priors the data prefer omega0 = 59 (+12/-10) km/s/kpc about as tightly as K24's prior, which pulls it to 71 (K24 67.7). Post hoc (T-061, 2026-11-24): R-DIAG, with the reconstructed per-sightline sample S (149 points) column (3) is partly reproduced (count 3, D6 7.66; 4 with Perseus and Taurus), reading the reconstructed sightline sample accounts for part of the column-(3) difference, with the caveat that S carries a larger total kernel weight (149 against 79; control T-065); the free-origin (c) label is withdrawn as uninformative (c is exactly degenerate with p, gamma, phi, s0); our curve matches K24's published curve (x-y median 0.80 pc). Post hoc (T-065, 2026-11-29): R-WCTL, a weight control (formal rows or S, total weight 79 or 149): weight and sample both contribute, path-dependent for delta (weight carries 19% of the shift on the formal path, 49% on S's; shares not additive; they change with the prior width; referee, post hoc); the counted parameters are strongly influenced by K24's priors (delta and gamma mostly prior-held; referee, post hoc), so the column-(3) partial reproduction depends on the prior width and the total weight (follow-up T-074)."
+  },
+  {
    "id": "s8-tension",
    "title": "S8 tension between weak lensing and the CMB",
    "title_zh": "弱引力透镜与 CMB 之间的 S8 张力",
@@ -506,7 +616,7 @@
      {
       "name": "Fraction of what Sigma m_nu adds that goes with its DES-side correlations (DES Sigma m_nu column shuffled, 6-D flows; R6-SHUF, pre-registered 2026-11-19)",
       "paper": null,
-      "ours": "phi = 0.671, I = [0.638, 0.704] (5 paired trainings): mainly through its correlations with the other DES parameters; with DES's Sigma m_nu from its prior the 6-D value (0.55 sigma) is close to the 5-D one; referee (post hoc): gate-bias-corrected I = [0.601, 0.669], near the edge (T-047)"
+      "ours": "phi = 0.671, I = [0.638, 0.704] (5 paired trainings): mainly through its correlations with the other DES parameters; with DES's Sigma m_nu from its prior the 6-D value (0.55 sigma) is close to the 5-D one; referee (post hoc): gate-bias-corrected I = [0.601, 0.669], near the edge; known-answer test R6-SHUF-KA (T-047, pre-registered): no bias of phi detected on a synthetic family (b = +0.020, I_b = [-0.006, 0.045]), label holds after the correction (I = [0.610, 0.693]); transfer to the data rests on cancellation of per-variant offsets of -0.07 to -0.12 sigma (referee; T-063); R6-SHUF-KA2 (T-063, pre-registered) on a Gaussian-mixture surrogate of the two chains: flows underestimate phi (b = -0.052, I_b = [-0.073, -0.031]), label holds after that correction (I = [0.684, 0.762]); the two known-answer biases differ (delta b = -0.071, 4.3 standard errors), so the bias on the data is not determined to better than about +/-0.05-0.07 and the label would be lost if it exceeded about +0.03 (post hoc, referee; edge-preserving surrogate T-068)"
      },
      {
       "name": "S8 KiDS-Legacy",
@@ -518,9 +628,9 @@
    },
    "open_questions": [
     "Same-prior, same-S8-definition meta-comparison across probes.",
-    "Which DES parameters carry Sigma m_nu's correlation, and does a known-answer test of the shuffle fraction phi recover it within about 0.05? (R6-SHUF, T-044: phi = 0.67, mainly DES-side correlations, near the edge of the calibration; T-047.)"
+    "Which DES parameters carry Sigma m_nu's correlation, and does a known-answer test of the shuffle fraction phi recover it within about 0.05? (R6-SHUF, T-044: phi = 0.67, mainly DES-side correlations, near the edge of the calibration; T-047 R6-SHUF-KA: no bias of phi detected on a synthetic family, label holds after the correction; a test on a surrogate of the data's own difference, T-063 R6-SHUF-KA2: flows underestimate phi by 0.052 there, label holds after that correction, but the two biases differ by 4.3 standard errors, so the bias on the data is not determined; a surrogate keeping the Sigma m_nu prior edge is T-068.)"
    ],
-   "notes": "Milestone M3. Study 008 R6-NOMNU (2026-11-18): most of DES Y6's full-space 1.8 sigma difference from the CMB goes with Sigma m_nu (the CMB chain sits at the 0.06 eV prior edge, DES is close to its prior); R6-SHUF (T-044, 2026-11-20, pre-registered): what Sigma m_nu adds is mainly through its correlations with the other DES parameters (phi = 0.67; about a third from DES's Sigma m_nu marginal against its prior; with DES's Sigma m_nu at its prior about 0.03 sigma remains, not separated between the CMB side, the sixth dimension and residuals; near the edge of the gates' calibration, T-047); in the other five parameters the difference is 0.5 sigma, in the data-constrained pair (A_s, Omega_m) 0.40 sigma."
+   "notes": "Milestone M3. Study 008 R6-NOMNU (2026-11-18): most of DES Y6's full-space 1.8 sigma difference from the CMB goes with Sigma m_nu (the CMB chain sits at the 0.06 eV prior edge, DES is close to its prior); R6-SHUF (T-044, 2026-11-20, pre-registered): what Sigma m_nu adds is mainly through its correlations with the other DES parameters (phi = 0.67; about a third from DES's Sigma m_nu marginal against its prior; with DES's Sigma m_nu at its prior about 0.03 sigma remains, not separated between the CMB side, the sixth dimension and residuals; near the edge of the gates' calibration; the known-answer test R6-SHUF-KA, T-047, on a synthetic family detects no bias of phi and the label holds after the correction; on a Gaussian-mixture surrogate of the data, R6-SHUF-KA2, T-063, the flows underestimate phi by 0.052 and the label also holds after that correction, but the two biases differ by 4.3 standard errors, so the bias on the data is not determined (post hoc; T-068); an edge-preserving surrogate's kNN pre-check, R6-SHUF-KA3-KNN (T-068 kNN part, 2026-11-29), is mixed, and post hoc the Sigma m_nu edge closes about a quarter of the kNN gap, so T-068's flow part stays open); in the other five parameters the difference is 0.5 sigma, in the data-constrained pair (A_s, Omega_m) 0.40 sigma."
   },
   {
    "id": "wide-binary-gravity-test",
@@ -613,7 +723,7 @@
   },
   {
    "id": "001-m04-gaia-dormant-black-holes",
-   "title": "M4: Gaia dormant black holes - DR3 reproduction and DR4-ready screen",
+   "title": "M4: Gaia dormant black holes - DR3 reproduction and DR4 screen",
    "title_zh": "M4：Gaia 休眠黑洞——DR3 复现与面向 DR4 的筛选",
    "level": "L4",
    "status": "reproduced",
@@ -640,30 +750,30 @@
      "targets": [
       {
        "name": "Gaia BH1",
-       "ra": 262.17120727595824,
-       "dec": -0.5810919626714084,
-       "l": 22.625647844176562,
-       "b": 18.045809422866643,
+       "ra": 262.1712048245581,
+       "dec": -0.5811027231268827,
+       "l": 22.625636689072543,
+       "b": 18.04580637311983,
        "note": "Dormant black hole orbiting a Sun-like star. From DR3 astrometry alone the study finds a companion of 13.3 (+2.9/-2.3) Msun, against 9.62 +/- 0.18 published (R1 passes, with low power).",
        "note_zh": "绕一颗类太阳恒星运动的休眠黑洞。只用 DR3 天体测量，本研究得到伴星质量 13.3（+2.9/−2.3）M☉，论文值 9.62 ± 0.18（R1 通过，功效低）。"
       },
       {
        "name": "Gaia BH2",
-       "ra": 207.56971494177265,
-       "dec": -59.23900523844159,
-       "l": 310.4031103240916,
-       "b": 2.7765375359746165,
+       "ra": 207.56970800737906,
+       "dec": -59.23900699706404,
+       "l": 310.40310646698134,
+       "b": 2.776536625427472,
        "note": "Dormant black hole orbiting a red giant. From DR3 astrometry alone the study finds 8.52 (+0.61/-0.56) Msun, against 8.9 +/- 0.3 published (R2 passes).",
        "note_zh": "绕一颗红巨星运动的休眠黑洞。只用 DR3 天体测量，本研究得到 8.52（+0.61/−0.56）M☉，论文值 8.9 ± 0.3（R2 通过）。"
       },
       {
        "name": "Gaia BH3",
-       "ra": 294.82786250815144,
-       "dec": 14.930979608612361,
-       "l": 51.67172841061906,
-       "b": -3.4880659519427772,
-       "note": "Dormant black hole of about 33 Msun announced from Gaia DR4 pre-release data; it has no DR3 orbit, so the study tests it on DR4 release day (R3, 2026-12-02).",
-       "note_zh": "由 Gaia DR4 预发布数据宣布的约 33 M☉ 休眠黑洞；DR3 中没有它的轨道解，所以本研究在 DR4 发布日检验它（R3，2026-12-02）。"
+       "ra": 294.82785023817934,
+       "dec": 14.930919070461693,
+       "l": 51.67166969900268,
+       "b": -3.4880852167052883,
+       "note": "Dormant black hole of about 33 Msun announced from Gaia DR4 pre-release data; no DR3 orbit. Its DR4 AstroSpectroSB1 solution gives a central 34.5 Msun against 32.70 +/- 0.82 published (shorter DR4 period); R3 is not evaluable because the DR4 covariance is not yet propagated (2026-12-03).",
+       "note_zh": "由 Gaia DR4 预发布数据宣布的约 33 M☉ 休眠黑洞；DR3 中没有轨道解。它的 DR4 `AstroSpectroSB1` 解给出中心值 34.5 M☉，论文值 32.70 ± 0.82（DR4 周期更短）；DR4 协方差尚未传播，R3 不可评估（2026-12-03）。"
       }
      ]
     }
@@ -1901,6 +2011,70 @@
      "survey": {
       "name": "LAMOST x Gaia",
       "note": "LAMOST spectroscopic footprint (mostly northern sky) with Gaia parallaxes"
+     },
+     "targets": []
+    }
+   }
+  },
+  {
+   "id": "011-m11-radcliffe-wave-oscillation",
+   "title": "M11 Radcliffe Wave: is the young-cluster wave oscillating?",
+   "title_zh": "M11 Radcliffe 波：年轻星团组成的波在振荡吗？",
+   "level": "L3",
+   "status": "concluded",
+   "question": "Does the public young-cluster table of Konietzka et al. 2024 reproduce the damped-wave fit and the vertical oscillation (positions and vertical velocities 90 degrees out of phase) that they report for the Radcliffe Wave, and how firmly do the data prefer a travelling over a standing wave?",
+   "question_zh": "用 Konietzka 等 2024 公开的年轻星团表，能否复现他们对 Radcliffe 波给出的阻尼波拟合与竖直振荡（位置与竖直速度相差 90°），数据对行波相对驻波的偏好有多强？",
+   "claims": [
+    "radcliffe-wave-oscillation"
+   ],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": 2.0,
+     "log10_max": 3.2041199826559246,
+     "note": "young clusters along the Radcliffe Wave, a ~2.7 kpc long structure whose closest point is within ~300 pc of the Sun (Konietzka et al. 2024)",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "survey"
+     ],
+     "survey": {
+      "name": "Gaia DR3 young clusters (< 30 Myr) along the Radcliffe Wave",
+      "note": "cluster positions and velocities from Konietzka et al. 2024 (Harvard Dataverse doi:10.7910/DVN/XSCB9N), built on Gaia DR3 members and APOGEE radial velocities"
+     },
+     "targets": []
+    }
+   }
+  },
+  {
+   "id": "012-m12-poor-old-heart",
+   "title": "M12 Poor old heart: Gaia XP metallicities of the oldest Milky Way stars",
+   "title_zh": "M12 贫而老的核心：Gaia XP 金属丰度与银河系最老的恒星",
+   "level": "L3",
+   "status": "concluded",
+   "question": "Does the public Gaia XP metallicity sample of Rix et al. 2022 reproduce their numbers for the metal-poor stars near the Galactic Centre (about 18,000 stars with -2.7 < [M/H] < -1.5, a Gaussian extent of about 2.7 kpc, no net rotation below [M/H] = -2 and rotation-dominated orbits near -1), and how sensitive are these numbers to the sample choices and metallicity errors?",
+   "question_zh": "用 Rix 等 2022 公开的 Gaia XP 金属丰度样本，能否复现他们对银心附近贫金属星给出的数字（约 18,000 颗 −2.7 < [M/H] < −1.5 的星、约 2.7 kpc 的高斯尺度、[M/H] < −2 时无净转动而 [M/H] 约 −1 时以转动为主），这些数字对样本选择与金属丰度误差有多敏感？",
+   "claims": [
+    "poor-old-heart"
+   ],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": 3.0,
+     "log10_max": 4.176091259055681,
+     "note": "bright giants within 30 degrees of the Galactic Centre (parallax < 1 mas); the metal-poor population has a Gaussian extent of about 2.7 kpc around the Centre (Rix et al. 2022); range approximate until the table is read",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "survey"
+     ],
+     "survey": {
+      "name": "Gaia DR3 XP giants towards the Galactic Centre (|b| < 30 deg, l < 30 or > 330 deg, BP < 15.5)",
+      "note": "sample and XGBoost metallicities of Rix et al. 2022 (Zenodo 10.5281/zenodo.7035809)"
      },
      "targets": []
     }
