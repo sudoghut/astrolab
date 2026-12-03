@@ -678,8 +678,11 @@ Not a criterion; nothing pre-registered changes. It answers the T-087 referee (6
   1. Margins: the four thresholds side by side, with their uncertainty units; no ranking (the quantities have
      different units and the brackets are our choice).
   2. Ultraviolet: "GALEX detects the source in the NUV", "no GALEX row within 5 arcsec (not observed or not
-     detected; the catalogue lists detections only)", or "not evaluable" (query failure, or rows without an NUV
-     column). No inference about an inner triple is drawn: a quantitative ultraviolet test would need
+     detected; the catalogue lists detections only)", "GALEX rows within 5 arcsec without an NUV magnitude", or "not
+     evaluable" (query failure, or rows without an NUV column). Each GALEX row's separation from the Gaia position is
+     stored (GALEX's resolution is about 5 arcsec, so a row may be a neighbour); the SIMBAD cone fallback takes the
+     nearest row and stores all rows with their separations. o's threshold in units of T-087's standard error measures
+     its distance from 0, not from T-087's o. No inference about an inner triple is drawn: a quantitative ultraviolet test would need
      stellar-atmosphere models of a cool giant and of the companions, which are not among this project's verified
      inputs.
   3. SIMBAD: "SIMBAD lists a spectral type", "SIMBAD lists the source without a spectral type", or "SIMBAD does not

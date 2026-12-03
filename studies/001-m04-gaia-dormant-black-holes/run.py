@@ -826,7 +826,7 @@ def _t088_margins(row, ph, t087_res):
                                      for k, (name, u) in units.items()}
     lf = thr["luminosity_factor"]
     res88["in_uncertainty_units"]["luminosity_factor"] = (None if lf is None else
-                                                          {"value": float(np.log10(lf)), "unit": "dex (T-084 assumed 0.1)"})
+                                                          {"value": float(np.log10(lf)), "unit": f"dex (T-084 assumed {ph['t084_lum_dex']})"})
     res88["reading"] = "; ".join(f"{k} {('none in range' if v is None else f'{v:.4g}')}" for k, v in thr.items())
     return res88
 
@@ -846,7 +846,9 @@ def t088_record(ctx, label):
         rec["uv_reading"] = rec["simbad_reading"] = "not evaluable"
         return rec
     try:
-        gx = ctx.tap(f"SELECT RAJ2000, DEJ2000, NUVmag, e_NUVmag, FUVmag, e_FUVmag FROM \"II/335/gr6x7\" "
+        gx = ctx.tap(f"SELECT RAJ2000, DEJ2000, NUVmag, e_NUVmag, FUVmag, e_FUVmag, "
+                     f"DISTANCE(POINT('ICRS', RAJ2000, DEJ2000), POINT('ICRS', {ra}, {dec})) * 3600 AS sep_arcsec "
+                     f"FROM \"II/335/gr6x7\" "
                      f"WHERE 1 = CONTAINS(POINT('ICRS', RAJ2000, DEJ2000), CIRCLE('ICRS', {ra}, {dec}, {5 / 3600}))",
                      "vizier", label="T-088 GALEX", max_rows=20)
         low = {c.lower(): c for c in gx.columns}
@@ -869,9 +871,14 @@ def t088_record(ctx, label):
         sb = ctx.tap(f"SELECT b.main_id, b.otype, b.sp_type, b.nbref FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
                      f"WHERE i.id = 'Gaia DR3 {T085_SID}'", "simbad", label="T-088 SIMBAD", max_rows=5)
         if not len(sb):                                   # fallback: a 5 arcsec cone on SIMBAD positions
-            sb = ctx.tap(f"SELECT main_id, otype, sp_type, nbref FROM basic WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), "
-                         f"CIRCLE('ICRS', {ra}, {dec}, {5 / 3600}))", "simbad", label="T-088 SIMBAD cone", max_rows=5)
-            rec["simbad_by"] = "cone"
+            sb = ctx.tap(f"SELECT main_id, otype, sp_type, nbref, "
+                         f"DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra}, {dec})) * 3600 AS sep_arcsec FROM basic "
+                         f"WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra}, {dec}, {5 / 3600})) "
+                         f"ORDER BY sep_arcsec", "simbad", label="T-088 SIMBAD cone", max_rows=5)
+            rec["simbad_by"] = "cone (nearest of the rows within 5 arcsec)"
+            if len(sb):
+                rec["simbad_cone_rows"] = [{"main_id": str(x.main_id), "sep_arcsec": float(x.sep_arcsec)}
+                                           for x in sb.itertuples()]
         if len(sb):
             r = sb.iloc[0]
             sp = None if pd.isna(r.sp_type) or not str(r.sp_type).strip() else str(r.sp_type)
