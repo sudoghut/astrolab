@@ -60,3 +60,29 @@ def test_straddling_and_two_centres():
                                    R0_density=9.0)
     assert abs(a[0] - c[0]) > 1e-3
 
+
+def test_pit_uniform_for_the_true_prior():
+    from model012 import cut_ii
+    rng = np.random.default_rng(1)
+    n = 3000
+    l = rng.uniform(-30, 30, n); b = rng.uniform(5, 30, n) * rng.choice([-1, 1], n)
+    # draw true distances from the prior along each line of sight (sph sigma 2.7, R0 8.2) on a fine grid
+    from model012 import dist_grid
+    d, plx, w = dist_grid(0.2, 30.0, 2000)
+    true = np.empty(n)
+    for i in range(n):
+        lr = np.radians(l[i]); br = np.radians(b[i])
+        r2 = d * d - 2 * d * 8.2 * np.cos(br) * np.cos(lr) + 8.2 ** 2
+        pw = w * plx ** -4.0 * np.exp(-r2 / (2 * 2.7 ** 2))
+        true[i] = rng.choice(plx, p=pw / pw.sum())
+    err = np.full(n, 0.05)
+    g = np.full(n, 14.0); bp_rp = np.full(n, 1.5)
+    obs = true + rng.normal(0, err)               # zp = 0
+    sel = obs < cut_ii(g, bp_rp)
+    pit = FW.pit_values(l[sel], b[sel], obs[sel], err[sel], g[sel], bp_rp[sel], "sph", [2.7], 0.0, 8.2, k=600)
+    sm = FW.pit_summary(pit)
+    assert sm["D"] < 0.05 and sm["calibrated"]
+    bad = FW.pit_summary(FW.pit_values(l[sel], b[sel], obs[sel], err[sel], g[sel], bp_rp[sel], "sph", [1.0], 0.0,
+                                       8.2, k=600))
+    assert bad["D"] > sm["D"]
+

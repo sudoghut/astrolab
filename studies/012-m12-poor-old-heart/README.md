@@ -1037,6 +1037,37 @@ parallaxes; no new data; section 3 unchanged).
 - *Formal run.* `parts = ["fwd"]` (a temporary committed PARAMS edit, reset afterwards, as for R22-CHK); it writes
   only `results/r_fwd.json`.
 
+### 4.17 R22-FWD-SC: self-consistent priors per zero point (2026-12-03, T-090), pre-registered before any of these fits
+
+Post hoc; changes no earlier label. It answers the R22-FWD referee (F2, F5, F9): R22-FWD's densities were fitted at zp =
+0.02 mas and reused at 0 and 0.04. Cache only.
+
+- *Refits.* At each zp ∈ {0, 0.02, 0.04} mas, the T2 version (ii) likelihood (300 nodes, R0 = 8.2 kpc, as T2) is refitted
+  with that zero point: the spherical Gaussian on the T2a sample (all [M/H] < −1.5 stars with finite T2 quantities, Brent
+  as T2a); the flattened Gaussian and the power law on the T2b sample (|b| >= 5°; Nelder-Mead from the T2b first start
+  plus 4 random starts, seed fixed, bounds of `model012.BOUNDS`). A fit within 0.05 of a bound is reported as at the bound.
+- *Calibration.* For each refitted prior, the probability integral transform (PIT) of each fitted star's raw parallax
+  under the prior, the parallax error and the selection cut of version (ii): PIT_i = ∫ n(ϖ) Φ((ϖ_raw,i − ϖ + zp)/σ_i) dϖ /
+  ∫ n(ϖ) Φ((cut_i − ϖ + zp)/σ_i) dϖ. A calibrated prior gives uniform PITs; D is the Kolmogorov-Smirnov distance of the
+  PITs from uniform, and the decile counts are reported. A prior is "calibrated" if D <= 0.05.
+- *Counts.* As R22-FWD (R0 = 8.122 kpc for the radii, the density about 8.2 kpc; cylindrical and 3D; below −2, −1.5, −1),
+  with each refitted density at its own zero point.
+- *Readings fixed now* (cylindrical, below −1.5, window 17,100-18,900, R22-FWD's window_label and density_gate over the
+  zero points, each density with its own refits):
+  1. Over the three refitted densities: the density gate's label.
+  2. Over the calibrated priors only (a density counts if its prior is calibrated at every zero point): the density gate's
+     label; "no calibrated prior" if none is.
+- *Seen before writing this.* R22-FWD's results and its referee's quick refits (spherical σ 3.509/2.713/2.425 kpc, counts
+  18,685/21,896/22,580; power law 18,130/20,727/21,432 with r_c at the 3 kpc bound at zp 0; the spherical σ 2.71 prior's
+  PIT top decile 9,899 against 3,058 expected; the power law's PIT nearly uniform). No PIT distance has been computed.
+- *Expected (stated now).* Reading 1 "consistent only at some zero points" (if the flattened density agrees) or
+  "undetermined (density)"; the power law calibrated and the spheres not, so reading 2 "consistent only at some zero
+  points", the window reached only near zp 0.
+- *Not modelled.* As R22-FWD (luminosity function, metallicity dependence, z_sun); the zero point is a fixed grid, not
+  fitted; D <= 0.05 is a convention, not a test (with about 30,000 stars any misfit is significant).
+- *Formal run.* `parts = ["fwdsc"]` (a temporary committed PARAMS edit, reset afterwards); it writes only
+  `results/r_fwd_sc.json`.
+
 ## 5. Results
 
 Formal run of 2026-11-23/24 (`python -m astrolab run 012`, the PARAMS specified in sections 3–4, including amendments 4.12 and 4.13; web page
