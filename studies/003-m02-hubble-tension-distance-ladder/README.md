@@ -2925,6 +2925,52 @@ of SN groups: 2.498 (0.0767, 0.0130, 0.0336). D with Σ = C_ss (Cepheid distance
 - No test on these data does much better (referee: a one-sided √D·sign test at 1.645 has power 0.36, 0.335 when
   calibrated); the data's D sits at the 58th/70th percentile of D under (P)/(H), so it discriminates neither way.
 
+### R2-RE-SN-SC (addendum 2026-12-03, T-073)
+
+Run of 2026-12-03, standalone (`csc_check` and `csc_only` true, set back to false afterwards), single-threaded, cache
+only, 793 s; settings and code in 833d0b6, results in 03ddeec. Numbers: `results/r2_re_sn_sc.json`. Reported,
+non-decisive: nothing of R2 through R2-RE-SN changes.
+
+**Checks.** S1: D at a = b = c = 1 equals R2-RE-SN's 2.0720 exactly; S2: the 200 (P) mocks reproduce R2-RE-SN's
+recorded D to 5.0 × 10⁻⁷; S3: N5584 has 4 calibrator rows; no bound hit in the data, the grid, leave-one-out or the
+mocks.
+
+**(a) Rescaling grid.** D ranges from 0.000 to 7.87 over the 45 points; 5 points give D ≥ 4: (a, b, c) = (0.5, 0.8,
+0.9) 4.08, (0.5, 0.8, 1) 6.05, (0.5, 0.8, 1.1) 7.87, (0.5, 1, 1.1) 5.26, (1, 0.8, 1.1) 4.76. Along the axes: a = 0.5,
+1, 1.5, 2, 3 → 3.95, 2.07, 1.01, 0.41, 0.005; b = 0.8, 1, 1.2 → 3.54, 2.07, 1.09; c = 0.9, 1, 1.1 → 1.14, 2.07, 2.81
+(the referee's R2-RE-SN numbers, now recorded). **Reading (a): "R2-RE-SN's D depends on C's relative normalisation
+within the scanned range".**
+
+**(b) Leave one host out.** D without N5584 = 0.0003 (τ̂_s 0.0152, τ̂_h 0.0132); without any other host 1.26–2.71.
+
+**(c) Mocks** (200 per injection, none excluded):
+
+| Injection | D 5/50/95% | D_(−N5584) 5/50/95% | zero mass of D_(−N5584) | data percentile: D / D_(−N5584) | inside |
+|---|---|---|---|---|---|
+| P (diffuse, 0.0767 / 0.0142) | 0.000 / 1.40 / 8.65 | 0.003 / 1.51 / 8.57 | 0.050 | 0.585 / 0.050 | yes (at the edge) |
+| O14 (N5584 δ̂ + 0.0142) | 0.029 / 2.21 / 8.17 | 0.000 / 0.067 / 1.79 | 0.275 | 0.485 / 0.28 | yes |
+| O31 (N5584 δ̂ + 0.0314) | 0.018 / 1.98 / 7.80 | 0.000 / 0.142 / 2.24 | 0.14 | 0.51 / 0.15 | yes |
+
+**Reading: "D and its N5584-out value do not separate one offset host from a diffuse calibrator scatter"**
+(reading 2). Under (P) the data's D_(−N5584) percentile is exactly 0.050 (10 of 200 mocks at 0, the next at 0.0031),
+inside only because the band is closed, as the expected-outcome text warned.
+
+- **Read (post hoc, 2026-12-03, after the referee; not a reading).** The registered rule compares marginals and
+  removes the one host the data single out. Correcting for that choice (the smallest D over single-host removals) the
+  data's percentile under (P) is about 0.20 (referee, 83 mocks), so "inside (P)" is robust and the edge is an
+  artefact. The joint pattern does separate the injections: D ≥ 1.5 together with D_(−N5584) ≤ 10⁻³ occurs in 0 of
+  200 (P) mocks, 34 of 200 (O14) and 23 of 200 (O31) (from the record); with any single host removed, the referee
+  finds 0 of 83 (P) against 29% (O14). That favours one offset host by a likelihood ratio of very roughly 10–25, with
+  the caveat that (O) is tuned to these data (δ̂ fitted on N5584 and placed on it). A test with the host choice built
+  in and untuned alternatives is registered as T-080.
+- **(a) is not a plausible-normalisation statement (referee, post hoc).** The points that remove D (a = 2, 3) are
+  disfavoured by the data's own REML (worse than a = 1 by 4.4 and 8.1 in −2ℓ_R, from the record), and a uniform a far
+  from 1 is excluded by the Cepheid-side χ²/dof = 1.049 (referee); the best grid point is the corner (0.5, 0.8, 0.9),
+  8.9 better than (1, 1, 1) and with D = 4.08. b ≠ c is itself an alternative explanation (different SN error scales
+  for calibrators and Hubble flow), not a nuisance. So "depends on C's normalisation" is literally true, but the
+  normalisations that remove D are not favoured.
+- The coupling C_sh does not matter (D changes by < 0.25 with unscaled or zero C_sh; referee).
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-14 (a subagent that saw the pre-registration, code and results, not
@@ -3125,6 +3171,22 @@ changes):
 | 8 | Minors: c = 4 is conservative (the calibrated value 2.98 gives power 0.335; label unchanged); the null is composite (95th percentiles 2.20 under N3, 2.98 under N5); 242 Hubble-flow components against 238 CIDs, so whether duplicate light curves share one b is unverified | percentiles yes (`D_quantiles_5_50_95`); the calibrated power is the referee's | Noted |
 | 9 | Literature: Riess et al. 2022 (arXiv:2112.04510), Brout et al. 2022 (2202.04077), Brout & Scolnic 2021 (2004.10206), Peterson et al. 2022 (2110.03487), Carr et al. 2022 (2112.01471), Wojtak & Hjorth 2022 (2206.08160), Follin & Knox 2018 (1707.01175), Efstathiou 2021 (2103.08723), Murakami et al. 2023 (2306.00070) | unverified | Noted |
 
+### Referee, R2-RE-SN-SC (independent subagent, 2026-12-03)
+
+The referee saw the R2-RE-SN and R2-RE-SN-SC addenda, `csnsc.py`, `csn.py`, the `csc_*` path of `run.py`, the tests and
+the records, not sections 5–7 or log.md; its mock D values reproduce the record exactly. Triage (post hoc, no reading
+changes):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | The marginal rule discards the joint information and ignores that N5584 was chosen by the data: with the choice corrected the data's (P) percentile is about 0.20; the joint pattern (D ≥ 1.5 with D_(−N5584) ≤ 10⁻³) is 0/200 under (P) against 34/200 (O14) and 23/200 (O31); with any single host removed 0/83 (P) against 29% (O14) | the joint counts from the record (yes); the look-elsewhere values are the referee's (83 and 41 mocks) | **Accepted**: section 5, post hoc; a host-choice-aware joint test with untuned alternatives registered as T-080 |
+| 2 | (O) is tuned to the data (δ̂ fitted on N5584 and placed on it; (P)'s 0.0767 fitted with N5584 in), so "inside (O)" is close to guaranteed | yes (by construction) | **Accepted limitation**; part of T-080 (offset host drawn at random, δ drawn or refitted) |
+| 3 | The marginals have little power: D alone does not discriminate; D_(−N5584) only through its zero mass (0.05 against 0.275/0.14); one mock decides the (P) edge | yes (`table`) | **Accepted**; section 5 |
+| 4 | The grid is not weighted by plausibility: the D-removing points a = 2, 3 are worse than a = 1 by 4.4/8.1 in −2ℓ_R; the best point is the corner (0.5, 0.8, 0.9), 8.9 better, with D = 4.08; a uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049; b ≠ c is an alternative hypothesis | the REML values from the record (yes); the χ² is the referee's | **Accepted**: section 5, post hoc; a data-weighted normalisation scan is part of T-080's secondary item |
+| 5 | The coupling scaled by √(bc) does not matter (D changes by < 0.25 with unscaled or zero C_sh) | the referee's computation | Noted |
+| 6 | N5584's host-mean residual is 0.313 ± 0.100 mag (z = 3.1); one such host among 37 has a chance of about 3–7% | the referee's computation | Noted |
+| 7 | Literature: Riess et al. 2023 (arXiv:2307.15806, JWST): N5584's Cepheid distance and SN are about 2–2.5σ (about 0.25 mag) from the mean, SN 2007af normal and low-reddening, JWST and HST Cepheids agree [verified by the referee]; Javanmardi et al. 2021 (arXiv:2102.12489): an independent HST re-reduction of N5584's Cepheids agrees with SH0ES [snippet only]; a 2025 R_V study of N5584 [unverified] | as marked | Noted |
+
 ## 7. Open questions
 
 - Why the public `lstsq_results.txt` differs from the printed baseline (a later or variant fit).
@@ -3186,6 +3248,12 @@ changes):
   power 0.22); post hoc (referee), D is driven by N5584 (D = 0 without it) and is sensitive at the 10–20% level to
   C's relative normalisation; a pre-specified rescaling sensitivity and a one-offset-host null at N5584's recorded
   offset are registered as T-073.
+
+- *2026-12-03 (R2-RE-SN-SC referee):* a joint test of one offset host against diffuse calibrator scatter with the
+  host choice built in (T = D together with the smallest D over single-host removals) and untuned alternatives
+  (offset host drawn at random, δ drawn or refitted per mock; diffuse (P) and a heavy-tailed version), at least 500
+  mocks per injection (about 7 h per 1,000 mocks single-threaded); secondary, a normalisation scan weighted by the
+  data (Cepheid-side χ², Hubble-flow REML) (T-080).
 
 ## 8. Exploring via chat
 
