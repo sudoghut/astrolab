@@ -26,7 +26,8 @@ def _load(name, path):
 
 def main(ctx):
     # Reads run.PARAMS at module level: --set overrides do not reach this script. DR3 ids are
-    # queried directly in DR4 (no dr3_neighbourhood fallback; all survivors resolve directly).
+    # queried directly in DR4 (no dr3_neighbourhood fallback; all survivors resolve directly, and one has no
+    # DR4 primary solution: the formal solution-gone case, has_dr4_primary = False).
     import sys
     sys.path.insert(0, str(HERE))
     run = _load("m04_run_explore", HERE / "run.py")
