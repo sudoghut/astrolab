@@ -618,14 +618,15 @@ def injection_mocks(row, parallax_bias, parallax_floor, m1_list, m1_true, lum_gi
 T083_POWER = "the rule has power for a dark companion on this source"
 T083_NO_POWER = "the rule lacks power on this source"
 T083_HALF_PASSES = "a pair half as bright as L = M^4 would be called dark-consistent"
-T083_HALF_EXCLUDED = "a pair half as bright as L = M^4 would mostly be excluded"
+T083_HALF_EXCLUDED = "a pair half as bright as L = M^4 would mostly not be called dark-consistent"
 
 
 def t083_reading(out, dark_min=0.5, half_min=0.5):
-    """README T-083 readings (pairs at or above the boundary pass at most ~2.3% by construction, so they carry no
+    """README T-083 readings (pairs at or above the boundary pass nominally at most ~2.3%, so they carry no
     threshold): power from the dark fraction; light-model sensitivity from the x0.5 pair's fraction."""
     power = ("not evaluable" if "dark" not in out else
              T083_POWER if out["dark"]["frac_dark_consistent"] >= dark_min else T083_NO_POWER)
     half = ("not evaluable" if "pair_light_x0.5" not in out else
+            "not informative" if power != T083_POWER else
             T083_HALF_PASSES if out["pair_light_x0.5"]["frac_dark_consistent"] >= half_min else T083_HALF_EXCLUDED)
     return {"power": power, "light_model_sensitivity": half}
