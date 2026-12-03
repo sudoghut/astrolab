@@ -1315,16 +1315,16 @@ kpc) are 13,246-17,149; below −2, 3,255-3,989 (cylindrical); below −1, 62,22
 (the power law at zp 0 misses the window by 186).
 
 *Against the expectations stated before the run:* the four densities disagreeing ("undetermined (density)") held;
-the counts lying above the raw S7 counts at the same zero point held for σ 2.7128 but failed marginally for σ 3.6
+the counts lying above the raw S7 counts at the same zero point held for σ 2.7128 but failed for σ 3.6 (narrowly in the cylindrical counts, by about 4% in 3D)
 (20,325 against 20,344 at 0.02 and 21,070 against 21,093 at 0.04, cylindrical, the naive counts recomputed at R0 =
 8.122 by the referee; 13,246 against 13,738 in 3D at zp 0).
 
-*Reading (with the referee, R22-FWD referee section; post hoc).* The label mostly reflects one design choice: the
+*Reading (with the referee, R22-FWD referee section; post hoc).* The label is sensitive to two choices, the σ 3.6 bound at zp 0 and this one: the
 densities were fitted at zp = 0.02 and reused at 0 and 0.04. Refitting the spherical σ at each zero point (version
 (ii) likelihood) gives σ = 3.509, 2.713, 2.425 kpc and counts 18,685, 21,896, 22,580; a refitted power law gives
-18,130 at zp 0; so with self-consistent priors the expected true count is about 18,000 only if zp ≈ 0 (the file's
-convention), and about 20,300-22,600 at the more plausible 0.02-0.04 mas, closer to R22's "∼20,000" (Fig. 4, Section
-IV) (referee). The spherical σ 2.71 prior is badly miscalibrated for the observed parallaxes (its top decile of the
+18,130, 20,727, 21,432; so with self-consistent priors the expected true count is about 18,000 only if zp ≈ 0 (the file's
+convention), and about 20,700-22,600 at the more plausible 0.02-0.04 mas (referee), which the referee compares with R22's "∼20,000" (Fig. 4,
+Section IV), although R22 give that number for the whole sample or without a named subset. The spherical σ 2.71 prior is badly miscalibrated for the observed parallaxes (its top decile of the
 probability integral transform holds 9,899 stars against 3,058 expected), which biases its count high; the power law is
 nearly calibrated (referee). Stars with ϖ/σ_ϖ > 5 contribute 12,100-12,900 under every prior, the noisy ones 6,000-9,600
 set by the prior (referee). A ±0.1 dex shift of the metallicity scale moves the −1.5 count by about ±25-30% (T4),
@@ -1416,7 +1416,7 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 | # | Point | Status |
 |---|---|---|
 | F1 | **No code bug changes a number**; the grid converges (k = 300/600/1200: 20,640.4/20,640.1/20,639.6; 0.05-50 kpc: 20,638). | No change. |
-| F2 | **The prior is not self-consistent with the zero point**: refits give σ 3.509/2.713/2.425 kpc and counts 18,685/21,896/22,580 (zp 0/0.02/0.04); a refitted power law 18,130 at zp 0; with refits, sph and pow read "consistent only at some zero points". | Accepted (post hoc, section 5): T-090. |
+| F2 | **The prior is not self-consistent with the zero point**: refits give σ 3.509/2.713/2.425 kpc and counts 18,685/21,896/22,580 (zp 0/0.02/0.04); a refitted power law 18,130/20,727/21,432; with refits, sph and pow read "consistent only at some zero points". | Accepted (post hoc, section 5): T-090. |
 | F3 | **The Poisson-binomial SD (about 50) is no error bar**: the systematics are 20-80 times larger. | Noted (it was kept out of the label). |
 | F4 | **A wording error in 4.16 "Not modelled"**: a narrower prior raises the inside count, so the −1 counts are likely low, not high (σ 2.59 gives 51,709 against 51,114 for −1.5 to −1 at zp 0.02, about 1%). | Accepted: dated note in 4.16. |
 | F5 | **Systematics**: the zero point dominates (about 1-3k per 0.02 mas; self-consistent 18.1k-22.6k); the σ 2.71 prior is miscalibrated (PIT top decile 9,899 against 3,058), biasing high, the power law nearly calibrated; R0 ±0.1 kpc moves the count by about ∓300; the metallicity scale (±0.1 dex) by ±25-30%; the omitted luminosity function matters only through the prior's misfit. | Accepted (section 5). |
