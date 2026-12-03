@@ -857,8 +857,9 @@ survivors, 200 mocks each per model and sigma_sys, none not evaluable.
 
 Reading fixed before the run (luminous_equal, sigma_sys 0.02 mas): **"the rule cannot exclude a coeval equal-split
 luminous companion across the survivors"** (P(N >= 1) = 0.39), as expected. Against the other expectations: the
-luminous_equal p_s for 5296919570584886016 (0.175-0.23) held; the luminous_max ones failed at sigma_sys = 0.02 mas
-(P(N >= 1) 0.118, not below 0.05; p_s 0.02 for that source, not below 0.005; 11 sources nonzero), and the plan's
+luminous_equal p_s for 5296919570584886016 (0.175-0.23) held; the luminous_max p_s for that source failed at both sigma_sys
+(0.005 at 0 and 0.02 at 0.02 mas, not below 0.005), and P(N >= 1) for luminous_max held at 0 (0.025) but failed at
+0.02 mas (0.118, not below 0.05; 11 sources nonzero), and the plan's
 argument that luminous_max would fall below 0.05 "from the rule's construction" was wrong: condition (iii) bounds each
 source at about 2.3%, not the union over 33 (up to about 0.53), and says nothing about sigma_sys, which lies outside
 the rule's error model (referee).
@@ -867,7 +868,7 @@ the rule's error model (referee).
 pair of equal stars, the rule calls one or more survivors dark-consistent with probability 0.26-0.39, so the one
 observed is not unusual; under the dark model about 2.7 would be expected. The observed count of 1 discriminates
 neither way (Poisson-binomial P(N = 1) 0.15 all dark against 0.33 all luminous_equal at sigma_sys 0.02, referee).
-The null rests mostly on one source (5296919570584886016 gives half of lambda; the rule has power, dark p_s > 0.25, on
+The null rests mostly on one source (5296919570584886016 gives half to five-eighths of lambda; the rule has power, dark p_s > 0.25, on
 4 of 33) and on an assumed sigma_sys: from 0 to 0.02 mas P(N >= 1) for luminous_max grows about fivefold. The binomial
 band ignores the 19-28 sources at p_s = 0 (with their 95% upper limits P(N >= 1) would reach 0.36-0.54, referee). The
 truth is drawn from posteriors centred on selected data, so the dark power for the persisting source falls from 0.94
@@ -1137,7 +1138,8 @@ sample (T-079).
    gives zero width at p_s = 0 (19-28 sources; with 95% upper limits P(N >= 1) 0.36-0.54); lg does not scale with the
    drawn parallax or delta; the truth keeps the unclipped eccentricity draw; a coeval member at M1 would itself be
    evolving, so luminous_max is not strictly the brightest. **Noted**; pairing and the band in T-085.
-9. *Expectations*: luminous_equal held; luminous_max failed at 0.02 mas, and the "from the rule's construction"
+9. *Expectations*: luminous_equal held; luminous_max's p_s for 5296919570584886016 failed at both sigma_sys and its
+   P(N >= 1) at 0.02 mas, and the "from the rule's construction"
    argument was wrong (2.3% per source, not over 33; sigma_sys outside the rule's model). **Accepted** (5i).
 10. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742 (zero-point residuals about 0.015 mas);
     Shahaf et al. 2209.00828; Arenou et al. 2206.05595; El-Badry et al. 2402.06722; Eker et al. 1807.02059 (L about
