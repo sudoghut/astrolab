@@ -405,10 +405,11 @@ Readouts of the plan in section 2 (`summary.json` `post_hoc_dr4`; per-survivor c
 | (e) screen without VIMO and AstroSpectroSB2 | 134,035 rows (28 fewer) |
 
 Reading (with the referee, 6d): the DR4 FLAME revision of the giants' M1 is the main reason the
-DR3 survivors fall below 3 Msun (29 by M1 alone, 7 more where either change suffices); the DR4
-orbits alone demote only 2. Of the 9 `persists`, all but one rest on DR4 FLAME M1 of 1.85-6.5 Msun
-and fall below 3 Msun at M1 <= 1.5 Msun; the exception (5296919570584886016, M1 1.54, f_M 2.27) stays
-above 3 Msun at M1 = 1.0 and at +0.03 mas. The parallax arm and the RV readouts are proxies, not
+DR3 survivors fall below 3 Msun (29 only through M1, 7 through either change, 3 need both); only 2
+fall only through the DR4 orbit (the DR4 orbit alone would demote 9). Of the 9 `persists`, 8 rest on DR4 FLAME M1 of 1.85-6.5 Msun; at
+M1 = 1.0 Msun all but one fall below 3 Msun, at 1.5 Msun all but two (5595854104759609728 stays at
+3.03). The one that stays in every arm (5296919570584886016, M1 1.54, f_M 2.27) is above 3 Msun at
+M1 = 1.0 and at +0.03 mas. The parallax arm and the RV readouts are proxies, not
 tests (6d).
 
 ## 6. Referee notes (independent subagent, 2026-11-11)
@@ -491,7 +492,8 @@ All readouts were recomputed by the referee from the results files and match. Tr
    added to `post_hoc_dr4` and to 5c; also a count of sources whose DR4 M1 falls back to the DR3 value
    (0). The "orbit" axis includes the parallax change.
 2. *The parallax arm is not a zero-point test*: the 0.03 mas was measured on the same selected
-   sample (median DR4 - DR3 = -0.035 mas, about -2 times the DR3 error, spread -0.18 to +0.12); in
+   sample (the referee's figures from the cached DR3 and DR4 rows: median DR4 - DR3 = -0.035 mas, about -2 times
+   the DR3 error, spread -0.18 to +0.12; not in the results files); in
    `AstroSpectroSB1` solutions the RV ties a1, so scaling f_M as parallax^-3 overstates their
    sensitivity (also BH3); a uniform shift ignores the magnitude/colour dependence; the DR3-parallax
    substitution mixes two fits (BH2 8.26 is about -2 sigma from 8.9). **Accepted as a limitation**;
@@ -533,6 +535,7 @@ sample (T-079).
 - *2026-12-03 (T-078 referee):* an independent M1 for the 9 `persists` (FLAME lower bound and flags,
   HR-diagram masses, spectroscopic or asteroseismic masses), and the DR3 -> DR4 NSS parallax
   difference on a non-selected reference sample matched in G and P (T-079).
+
 ## 8. Exploring via chat
 
 How a coding agent answers "what if" questions about this study without touching `results/`

@@ -33,4 +33,4 @@
 - [ ] **T-077** M4：研究 001 在 DR4 上的协方差：让 `astrolab/orbits.py` 按 DR4 `bit_index` 的参数顺序（坎贝尔根数：a0、ω、Ω、i、e、P、T）从 `correlations` 重建协方差并传播到 M2，以评估 R1–R3（核心库改动，单独审查；`covariance_trusted` 的改动按预注册在正式 DR4 运行之后作出时须同时报告此前的运行） · 登记 2026-12-03 · 来源 T-002
   - 备注：DR4 文档写明 `correlations` 为按列存储的上三角，顺序见 `bit_index`（Orbital：ra、dec、parallax、pmra、pmdec、semi_major_axis、arg_periastron、pos_ascending_node、inclination、eccentricity、period、t_periastron）；DPAC 发布了 DR4 版 nsstools（gitlab.obspm.fr/gaia/nsstools-dr4）。
 - [ ] **T-079** M4：研究 001 的 9 个 DR4 persists 的独立 M1 与参考样本上的视差差异：对 9 个 persists 用 FLAME 下限与标志、赫罗图位置（M_G 与 BP − RP 对等龄线）以及已有的光谱或星震质量（如 APOGEE、GALAH）重算 M2；并在按 G 与 P 匹配、未经选择的 NSS 参考样本上用服务器端聚合测量 DR3 → DR4 视差差异（新的预注册） · 登记 2026-12-03 · 来源 T-078
-  - 备注：T-078 独立审稿（2026-12-03，研究 001 README 第 6d 节）：9 个 persists 中 8 个依赖 1.85–6.5 M☉ 的 DR4 FLAME M1，M1 ≤ 1.5 M☉ 时降到 3 M☉ 以下；幸存候选的 DR4 − DR3 视差中位差 −0.035 mas 是在被选样本上量出的。
+  - 备注：T-078 独立审稿（2026-12-03，研究 001 README 第 6d 节）：9 个 persists 中 8 个依赖 1.85–6.5 M☉ 的 DR4 FLAME M1，M1 取 1.0 M☉ 时 8 个降到 3 M☉ 以下（取 1.5 时 7 个）；幸存候选的 DR4 − DR3 视差中位差 −0.035 mas 是在被选样本上量出的。
