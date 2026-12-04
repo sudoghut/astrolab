@@ -22,6 +22,7 @@ from astrolab import infer
 
 import n5584
 import csn
+import csnj
 import csnsc
 import nu
 import onehost
@@ -112,6 +113,12 @@ PARAMS = {
     "csc_check": False, "csc_only": False, "csc_rerun_reason": "",
     "csc_a": [0.5, 1, 1.5, 2, 3], "csc_b": [0.8, 1, 1.2], "csc_c": [0.9, 1, 1.1],
     "csc_delta": 0.33634, "csc_tau_n": 0.0313714, "csc_inside": [0.05, 0.95],
+    # R2-RE-SN-J (README section 2, addendum 2026-12-03, T-080): a joint test of one offset host with the host choice
+    # built in; reported, non-decisive. Runs only standalone (csj_check and csj_only true for the formal run only, back
+    # afterwards); fixed values in csnj.PREREGISTERED (and R2-RE-SN's csn_* values)
+    "csj_check": False, "csj_only": False, "csj_rerun_reason": "",
+    "csj_n_mocks": 500, "csj_nu": 4, "csj_delta_range": [0.2, 0.5], "csj_seeds": {"t": 1_350_000, "o": 1_360_000},
+    "csj_r_cuts": [3, 10], "csj_k_min": 10, "csj_tie": 1e-6,
 }
 
 DR = "PantheonPlusSH0ES/DataRelease/main/SH0ES_Data/"
@@ -1207,6 +1214,82 @@ def run_csc_only(ctx, P, L, y, C, nz, cls, col_host, rec_sn):
     return new
 
 
+# ---------------------------------------------------------------- R2-RE-SN-J (addendum 2026-12-03, T-080)
+def formal_csj_done(path=None):
+    return shape.formal_outcome(shape.STUDY_DIR / "results" / "r2_re_sn_j.json" if path is None else path)
+
+
+def csj_preflight(ctx, P):
+    """The guard of a csj_only run, before any data is loaded (README section 2, R2-RE-SN-J, "Switch and code").
+    Returns the records it reads: R2-RE-SN's, R2-RE-SN-SC's and R1's."""
+    if not P["csj_check"]:
+        raise ValueError("csj_only needs csj_check = true")
+    exploring = getattr(ctx, "max_save_bytes", None) is not None
+    if exploring and not formal_csj_done():
+        raise RuntimeError("an exploration may run R2-RE-SN-J only after the formal results/r2_re_sn_j.json is "
+                           "committed (README section 8)")
+    res = shape.STUDY_DIR / "results"               # the study's formal records, also when exploring
+    recs = {}
+    for key, name in (("sn", "r2_re_sn"), ("sc", "r2_re_sn_sc"), ("r1", "r1")):
+        p_ = res / f"{name}.json"
+        recs[key] = json.loads(p_.read_text(encoding="utf-8")) if p_.exists() else {}
+    for key in ("sn", "sc"):
+        if not (recs[key].get("stage") == "full" and recs[key].get("status") == "evaluated"):
+            raise RuntimeError("R2-RE-SN-J needs the formal, evaluated results/r2_re_sn.json and r2_re_sn_sc.json")
+    if "chi2" not in recs["r1"] or "dof" not in recs["r1"]:
+        raise RuntimeError("R2-RE-SN-J needs results/r1.json (chi2, dof) for its weighted scan")
+    if not exploring:
+        bad = csnj.preregistered_problems(P)
+        if bad:
+            raise RuntimeError("R2-RE-SN-J formal run refused: PARAMS differ from the fixed values (" + ", ".join(bad) + ")")
+        thr = nu.one_thread_problems()
+        if thr:
+            raise RuntimeError("R2-RE-SN-J formal run refused: a formal run uses one thread (" + ", ".join(thr) + ")")
+        why = P["csj_rerun_reason"]
+        has_reason = bool(isinstance(why, str) and why.strip() and why in study_log_text())
+        if formal_csj_done(ctx.results / "r2_re_sn_j.json") and not has_reason:
+            raise RuntimeError("results/r2_re_sn_j.json already holds a formal R2-RE-SN-J outcome: a rerun needs "
+                               "PARAMS csj_rerun_reason, a non-empty text also present in log.md")
+        sum_path = ctx.results / "summary.json"
+        if not sum_path.exists():
+            raise RuntimeError("R2-RE-SN-J updates summary.json's R2_RE_SN_J key: run the full study first")
+        onehost.summary_with_key(sum_path.read_text(encoding="utf-8"), "R2_RE_SN_J", None)
+    return recs
+
+
+def csj_store_root(ctx):
+    """Checkpoints in the system cache; an exploration's in a sibling root named after its output folder."""
+    from astrolab import config
+    base = Path(config.cache_dir())
+    if getattr(ctx, "max_save_bytes", None) is not None:
+        return base / "s003_csj_mocks_explore" / Path(ctx.results).name
+    return base / "s003_csj_mocks"
+
+
+def run_csj_only(ctx, P, L, y, C, nz, cls, col_host, recs):
+    """The standalone R2-RE-SN-J block: r2_re_sn_j.json and summary.json's R2_RE_SN_J key."""
+    rows_a, _ = anchor_rows(nz, cls, y)
+    table6_mb = {}
+    for h, s_, mb, *_ in TABLE6:
+        table6_mb.setdefault(h, []).append(mb)
+    out = csnj.run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, ctx.log, recs["sn"], recs["sc"], recs["r1"],
+                   {"NH": NH, "C_MB": C_MB, "C_H0": C_H0}, csj_store_root(ctx))
+    sum_path = ctx.results / "summary.json"
+    new = (onehost.summary_with_key(sum_path.read_text(encoding="utf-8"), "R2_RE_SN_J", csnj.summary(out))
+           if sum_path.exists() else {"R2_RE_SN_J": csnj.summary(out)})
+    ctx.save("r2_re_sn_j", out)
+    ctx.save("summary", new)
+    return new
+
+
+def csj_summary_from_file(results):
+    """summary.json's R2_RE_SN_J in a full study run (standalone only): from r2_re_sn_j.json if present."""
+    path = Path(results) / "r2_re_sn_j.json"
+    if path.exists():
+        return csnj.summary(json.loads(path.read_text(encoding="utf-8")))
+    return {"status": "not run (standalone only, README R2-RE-SN-J)"}
+
+
 def csc_summary_from_file(results):
     """summary.json's R2_RE_SN_SC in a full study run (standalone only): from r2_re_sn_sc.json if present."""
     path = Path(results) / "r2_re_sn_sc.json"
@@ -1333,6 +1416,18 @@ def main(ctx):
         raise ValueError("csc_only cannot be combined with d_only, g_only, gt_only, gtp_only, nu_only or csn_only")
     if P["csc_check"] and not csc_only:
         raise ValueError("R2-RE-SN-SC runs only standalone: csc_check = true needs csc_only = true (README section 8)")
+    csj_only = bool(P["csj_only"])
+    if csj_only and (d_only or g_only or gt_only or gtp_only or nu_only or csn_only or csc_only):
+        raise ValueError("csj_only cannot be combined with d_only, g_only, gt_only, gtp_only, nu_only, csn_only or "
+                         "csc_only")
+    if P["csj_check"] and not csj_only:
+        raise ValueError("R2-RE-SN-J runs only standalone: csj_check = true needs csj_only = true (README section 8)")
+    csj_pre = None
+    if csj_only:
+        # standalone R2-RE-SN-J (README section 2, addendum 2026-12-03, T-080): r2_re_sn_j.json and summary.json's
+        # R2_RE_SN_J key (records provenance_csj / run_info_csj)
+        ctx.record_suffix = "_csj"
+        csj_pre = csj_preflight(ctx, P)
     csc_pre = None
     if csc_only:
         # standalone R2-RE-SN-SC (README section 2, addendum 2026-12-03, T-073): r2_re_sn_sc.json and summary.json's
@@ -1432,7 +1527,7 @@ def main(ctx):
         elif getattr(ctx, "max_save_bytes", None) is None:      # an exploration starts from an empty folder
             raise RuntimeError("d_only updates summary.json's R2_RE_D key: run the full study first")
     save = (lambda name, obj: None) if (d_only or g_only or gt_only or gtp_only or nu_only or csn_only
-                                         or csc_only) else ctx.save
+                                         or csc_only or csj_only) else ctx.save
     C, L, y, lsq = load(ctx)
     hosts = [h for h, *_ in TABLE6]
     hosts = list(dict.fromkeys(hosts))
@@ -1600,6 +1695,8 @@ def main(ctx):
         return run_csn_only(ctx, P, L, y, C, nz, cls, col_host, csn_pre)
     if csc_only:            # standalone R2-RE-SN-SC
         return run_csc_only(ctx, P, L, y, C, nz, cls, col_host, csc_pre)
+    if csj_only:            # standalone R2-RE-SN-J
+        return run_csj_only(ctx, P, L, y, C, nz, cls, col_host, csj_pre)
 
     # ---- R2 anchor step
     rows_a, achk = anchor_rows(nz, cls, y)
@@ -1951,6 +2048,7 @@ def main(ctx):
         "R2_RE_NU": nu_summary_from_file(ctx.results),
         "R2_RE_SN": csn_summary_from_file(ctx.results),
         "R2_RE_SN_SC": csc_summary_from_file(ctx.results),
+        "R2_RE_SN_J": csj_summary_from_file(ctx.results),
         "runtime_s": time.perf_counter() - t0,
     }
     ctx.save("summary", summary)
