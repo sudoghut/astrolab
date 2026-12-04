@@ -256,6 +256,7 @@ def _baseline_sigma(run, ctx):
 
 def _set_t2_sigma(run, value):
     rec = run.t2_record_path()
+    assert Path(rec).resolve().parent != (Path(run.HERE) / "results").resolve(), "never write the committed t2.json"
     t2 = json.loads(rec.read_text(encoding="utf-8"))
     t2["t2a"]["fits"]["ii"]["sigma"] = value
     rec.write_text(json.dumps(t2), encoding="utf-8")
@@ -387,10 +388,11 @@ def test_t2pow_restricted_lf_fallback_stops(tmp_path, monkeypatch):
 
 
 def test_committed_records_untouched_by_these_tests():
-    """The T2-POW tests must never write the committed results (t2.json, t2cal.json)."""
-    import hashlib
+    """The T2-POW tests must never write the committed results: their formal values are still in place (this test
+    runs after the module's other tests; README 4.15 and 4.4 values)."""
     res = HERE / "results"
-    before = {n: hashlib.md5((res / n).read_bytes()).hexdigest() for n in ("t2.json", "t2cal.json") if (res / n).exists()}
-    assert before and all(len(v) == 32 for v in before.values())
     t2cal = json.loads((res / "t2cal.json").read_text(encoding="utf-8"))
-    assert t2cal["records"]["sigma_hat_ii"] == 2.712766044724425        # the formal value (README 4.15)
+    t2 = json.loads((res / "t2.json").read_text(encoding="utf-8"))
+    assert t2cal["records"]["sigma_hat_ii"] == 2.712766044724425
+    assert t2cal["compute_hours"] == 6.935 and t2cal["status"] == "evaluated"
+    assert t2["t2a"]["fits"]["ii"]["sigma"] == 2.712766044724425
