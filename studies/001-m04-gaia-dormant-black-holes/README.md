@@ -713,7 +713,11 @@ Not a criterion; nothing pre-registered changes. It answers the T-088 referee (6
   record). About 10 kB. A reply that is not the expected table (an ASU reply without RAJ2000, DEJ2000 and NUVmag; a
   SIMBAD reply whose first line is not the CSV header, e.g. an error page served with HTTP 200) counts as a failed
   query; any query failure is recorded, except the download-limit errors, which stop the run as everywhere in this
-  project. The probe's replies are in the cache (`astrolab.fetch`, notes "T-089 endpoint probe") and in `log.md`.
+  project. VizieR's empty result (the `#Column` lines without data) reads "no GALEX row"; an `#INFO Error=` line is a
+  failed query. The probe's replies are in the cache (`astrolab.fetch`, notes "T-089 endpoint probe") and summarised in
+  `log.md`; the GALEX probe on M 31 returned the table description with zero rows (the endpoint and the table answered,
+  but no data row of this table was seen). What is frozen is the reply the run received; a reply cached by an earlier
+  exploration or attempt would be reused (the record's `frozen_on` is the run's date).
 - *Readings.* T-088's readings 2 (ultraviolet) and 3 (SIMBAD), unchanged, with "not evaluable" if a mirror query
   fails or returns no table.
 - *Freeze.* The run writes `results/catalogue_record.json` holding T-088's record as committed (copied from the

@@ -909,10 +909,16 @@ GALEX_COLS = ("RAJ2000", "DEJ2000", "NUVmag", "e_NUVmag", "FUVmag", "e_FUVmag")
 
 def parse_asu_tsv(text):
     """Rows of a VizieR ASU TSV reply as dicts of strings: '#' lines skipped, then the header line, the unit
-    line and the dashes line; the data rows follow the dashes line (none: an empty list)."""
+    line and the dashes line; the data rows follow the dashes line (none: an empty list). An empty result has
+    only the '#Column' lines (no header): their names are returned with no rows. A '#INFO Error=' line raises."""
+    for ln in text.splitlines():
+        if ln.startswith("#INFO") and "Error=" in ln:
+            raise RuntimeError("VizieR error: " + ln.split("Error=", 1)[1].strip()[:200])
     lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
     if not lines:
-        return [], []
+        cols = [ln.split("\t")[1].strip() for ln in text.splitlines()
+                if ln.startswith("#Column") and len(ln.split("\t")) > 1]
+        return cols, []
     names = lines[0].split("\t")
     dash = next((i for i, ln in enumerate(lines) if all(c.strip() and set(c.strip()) <= {"-"} for c in ln.split("\t"))),
                 None)
@@ -978,7 +984,8 @@ def t089_record(ctx, position):
             if x.get("raj2000") is not None and x.get("dej2000") is not None:
                 x["sep_arcsec"] = sep_arcsec(ra, dec, x["raj2000"], x["dej2000"])
             rows.append(x)
-        rec["galex"] = {"n_rows": len(rows), "rows": rows, "columns": names}
+        rec["galex"] = {"n_rows": len(rows), "rows": rows, "columns": names,
+                        "reply_info": [ln[:200] for ln in text.splitlines() if ln.startswith(("#Table", "#Name"))][:4]}
         rec["uv_reading"] = uv_reading(rows, "NUVmag" in names)
     except Exception as e:   # noqa: BLE001 (any query failure is recorded, never fatal)
         if "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__:
@@ -989,10 +996,10 @@ def t089_record(ctx, position):
     def simbad(adql, label):
         url = CFA_SIMBAD_TAP + "?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=" + quote(adql)
         p = Path(ctx.http(url, label=label, max_bytes=200_000))
-        head = p.read_text(encoding="utf-8", errors="replace").lstrip()[:200]
+        head = p.read_text(encoding="utf-8-sig", errors="replace").lstrip()[:200]
         if not head.split("\n", 1)[0].replace('"', "").startswith("main_id"):   # an error page, not the CSV
             raise RuntimeError("SIMBAD reply is not the expected CSV: " + head[:120].replace("\n", " "))
-        return pd.read_csv(p, dtype=str, keep_default_na=False)
+        return pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig")
     try:
         sb = simbad(f"SELECT b.main_id, b.otype, b.sp_type, b.nbref FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
                     f"WHERE i.id = 'Gaia DR3 {T085_SID}'", "T-089 SIMBAD (CfA)")
@@ -1037,8 +1044,9 @@ def catalogue_records(ctx, label, results_dir=None):
             ok = fr.get("status") == "frozen" and isinstance(fr.get("t088"), dict) and isinstance(fr.get("t089"), dict)
         except (OSError, ValueError, AttributeError) as e:
             raise SystemExit(f"results/{CATALOGUE_RECORD}.json cannot be read ({e}); nothing written") from None
-        if not ok:
-            raise SystemExit(f"results/{CATALOGUE_RECORD}.json is not a frozen record; nothing written")
+        if not ok:              # e.g. a DR3 run's placeholder: restore the frozen file from results/dr4/
+            raise SystemExit(f"results/{CATALOGUE_RECORD}.json is not a frozen record (restore it from git or from "
+                             f"results/dr4/{CATALOGUE_RECORD}.json); nothing written")
         return fr["t088"], fr["t089"], fr
     t088 = None
     sp = rd_ / "summary.json"
