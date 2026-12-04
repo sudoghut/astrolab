@@ -1624,6 +1624,7 @@ def main(ctx):
                               label="T-085 reference sample", release=label, max_rows=5000, mode="async")
         dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count,
                                              plx_bias=plx_bias, flame_extra=flame_extra, t085_sample=t085_sample)
+        t088_rec = None                                 # T-094 reads its position (gate 1, M8)
         if "t088" in dr4.get("_post_hoc", {}):          # T-088 record and T-089 retry, frozen (README 2, T-089)
             t088_rec, t089_rec, frozen = catalogue_records(ctx, label)
             dr4["_post_hoc"]["t088"]["record"] = t088_rec

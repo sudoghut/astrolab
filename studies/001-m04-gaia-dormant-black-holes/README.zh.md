@@ -525,6 +525,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 不是判据；预注册的内容都不变，冻结的 `catalogue_record.json` 也不改动。它回应 T-089 的审稿（6p 第 1、2、9 点）：5296919570584886016 的 GALEX 近紫外（NUV, near-ultraviolet）探测（NUV = 19.22 ± 0.09 AB，角距 0.24 角秒，5n）是否与单颗巨星相容，它是否排除总质量为 M2 的主序内层双星（main-sequence inner pair）？
 检验是经验的（empirical）：用同一天区、同一距离的场星的 NUV − G 代替恒星大气模型（model atmospheres）与紫外消光定律（ultraviolet extinction law），后两者不在本项目已核实的输入之中。
 
+*第一闸修订，在任何查询之前（2026-12-04；审查计划与代码，未看任何数据）：* 失败的查询不冻结（冻结）；缺少 e_NUV 时 (b) 为"not evaluable (no NUV error)"；(b) 增加演化模板变体，不再声称双星"在各方面都取偏暗"；DM_far 取 DR4 原始视差与偏差改正后视差中较小者；(a) 在排除未探测与把未探测排为更红两种方式下判定；GUVcat 匹配必须一一对应；M2 键沿用 T-082 的键族；审稿人的估计改为引作 1–2.4 星等。
+
 - *写这一节之前已看过的内容（2026-12-04）。* 冻结的 T-089 记录（一行 GUVcat_AIS，NUV 19.22 ± 0.09，没有 FUV 星等）与审稿人未经核实的估计（6p 第 1 点）。只看了文档，没有看过该天区星表的任何行：
   VizieR 对 `II/335/galex_ais` 的说明（在 `vizier.cfa.harvard.edu` 上阅读：存在 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag、Nafl 与 Fafl（伪迹标记，artifact flags）、Nexf 与 Fexf（提取标记，extraction flags）、NUVexp 与 FUVexp（曝光时间，秒）、r.fov（到视场中心的距离，度）与 E(B-V)（Schlegel 等人的红化）这些列）；
   GUVcat 论文的摘要（Bianchi, Shiao & Thilker 2017, ApJS 230, 24, arXiv:1704.05903，已读：AIS 深度 NUV 约 20.8 AB，重复测量已去除）；Gaia 存档的 `TAP_SCHEMA`（元数据：`gaiadr3.gaia_source` 有 ag_gspphot、ebpminrp_gspphot、teff_gspphot、logg_gspphot、mh_gspphot、ruwe；`gaiadr3.astrophysical_parameters` 有 teff_gspspec、logg_gspspec、mh_gspspec、flags_gspspec）；
@@ -544,24 +546,28 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - *匹配与覆盖（现在固定）。* M_G,obs = G + 5 log10(ϖ / mas) − 10，用每颗星的 DR3 原始视差（该源用 ϖ_s，M_G,obs = −0.43）；M_G,obs 与 BP − RP 都是观测的、含红化的量。Gaia 星的 GALEX 匹配是 3 角秒内最近的 GUVcat 行。
   若一颗星 3 角分内至少有 5 个 GUVcat 行（任何标记），且它在分析半径以内至少 3 角分处，则它是*被覆盖的*（covered）（GUVcat 只列探测到的源；以此区分未观测与未探测）。被覆盖而没有匹配的星是*未探测*（non-detection），在 NUV 上算作比所有探测都暗（在所有排序与分位数中 NUV − G = +无穷大）。
   若 Nafl = 0 且 Nexf 为 0 或 1，则匹配是*干净的*（clean）（Nexf 按 SExtractor 的 FLAGS 理解，1 = 有邻近源或坏像素，2 = 经过去混合（deblended），更高位更差；这一理解是我们的，[U]）；被覆盖但匹配不干净的星被剔除。
-  该源自己的 GALEX 行是锥形查询中离其 DR3 位置 3 角秒内最近的 GUVcat 行；它的 NUV 与 e_NUV 即观测值（若没有，所有读数为"not evaluable"）。
-- *(a) 单颗巨星。* 轨迹巨星（locus giants）：除该源外、满足 |BP − RP − 1.592| ≤ 0.15 与 |M_G,obs − (−0.43)| ≤ 1.0、被覆盖、干净或未探测的窗口星。p = 其中 NUV − G 小于（更蓝于）该源 NUV − G（19.22 − 11.485 = 7.73）的比例。这样的巨星少于 10 颗时为"not evaluable"。
-  读数（原文）：p < 0.05 时为"NUV excess relative to the single-giant locus"；p > 0.95 时为"NUV deficit relative to the single-giant locus"；否则为"consistent with the single-giant locus"。另外保存：n、未探测数、轨迹 NUV − G 的中位数与第 16/84 百分位数。
-- *(b) 内层双星。* 对每个 M2 键（flame、flame_spec、flame_x0.7、flame_x1.3；T-082 不依赖视差的中位数），成员质量 m = M2 / 2（等分：总质量固定时它给出最少的主序光，因为光度随质量的增长远快于线性（[implied]，标准的恒星结构理论），所以是最难排除的双星）。
+  该源自己的 GALEX 行是锥形查询中离其 DR3 位置 3 角秒内最近的 GUVcat 行；它的 NUV 与 e_NUV 即观测值（若没有 NUV，所有读数为"not evaluable"；若有 NUV 而没有 e_NUV，(b) 为"not evaluable (no NUV error)"）。
+  匹配必须一一对应（one-to-one，第一闸）：同时是多颗窗口星之匹配的 GUVcat 行被标记，这些星从轨迹与模板中剔除，并报告其数目（下载窗口之外的星无法这样检查）。
+- *(a) 单颗巨星。* 轨迹巨星（locus giants）：除该源外、满足 |BP − RP − 1.592| ≤ 0.15 与 |M_G,obs − (−0.43)| ≤ 1.0、被覆盖、干净或未探测的窗口星。p 以两种方式计算（第一闸）：p_red = 其中 NUV − G 小于（更蓝于）该源 NUV − G（19.22 − 11.485 = 7.73）的比例，未探测排为比所有探测都红；p_det = 只在探测到的星中的同一比例。这样的巨星少于 10 颗、或其中没有探测时为"not evaluable"。
+  读数（原文）：两种方式下都 p < 0.05 时为"NUV excess relative to the single-giant locus"；两种方式下都 p > 0.95 时为"NUV deficit relative to the single-giant locus"；否则为"consistent with the single-giant locus"。另外保存：n、未探测数、两个 p、轨迹 NUV − G 的中位数与第 16/84 百分位数。
+- *(b) 内层双星。* 对每个 M2 键（T-082 不依赖视差的中位数，用 T-082 保存的键：flame、flame_spec、flame_x0.7、flame_x1.3，或在 T-082 的 FLAME 回退下为 dr3_m1、flame_spec、dr3_m1_x0.7、dr3_m1_x1.3；所用的键会记录），成员质量 m = M2 / 2（等分：总质量固定时它给出最少的主序光，因为光度随质量的增长远快于线性（[implied]，标准的恒星结构理论），所以是最难排除的双星）。
   由 Mamajek 的表（Teff 5,000–10,000 K 且 Msun、M_G 与 Bp-Rp 有限的行，按 Msun 排序，相同质量取平均）：M_G(m) 与 (BP − RP)_0(m) 按 Msun 线性插值，M_G,faint(m) = |Msun − m| ≤ 0.1 的各行中最大的 M_G（没有这样的行时用插值）。
-  消光，两种变体：*窗口*（window）= 除该源外窗口星的 ag_gspphot 与 ebpminrp_gspphot 的中位数（有限值）；*源*（source）= 该源自己的 GSP-Phot A_G 与 E(BP − RP)（缺失时该变体为"not evaluable"）。
-  质量 m 的模板星（templates）：满足 |BP − RP − ((BP − RP)_0(m) + E)| ≤ 0.10 与 |M_G,obs − (M_G(m) + A_G)| ≤ 0.5、被覆盖、干净或未探测的窗口星。它们与该源距离相同，所以观测的 NUV − G 带有与该源相近的红化，不需要紫外消光系数。
-  令 σ_ϖ = 该源 DR4 视差误差与 0.007 mas 下限（floor，T-081）的合成，DM_far = 5 log10(100 / (ϖ_s − 2 σ_ϖ))：G_pair,faint = M_G,faint(m) + A_G + DM_far − 2.5 log10 2；NUV_pair,faint = G_pair,faint + 模板星 NUV − G 的第 97.7 百分位数。
-  每个 M2 键与变体的读数（原文）：若 NUV_pair,faint < NUV_obs − 2 e_NUV 则为"excluded at the registered threshold"（双星本身在各方面都取偏暗时，给出的 NUV 流量仍比观测多、且超过测量误差的两倍；忽略巨星自身的 NUV，这只会使检验更宽松）；否则为"not excluded"；模板星少于 10 颗、或第 97.7 百分位数是未探测时为"not evaluable"。
-  另外保存：中心预测（M_G(m)、由 ϖ_s 得的 DM、模板星的中位数）与 NUV_obs 减去它的差、模板星数目以及所用的 A_G 与 E。
-  汇总（原文）："excluded at every M2 value under every evaluable extinction variant"（窗口变体必须可评估）；"not excluded at some M2 value or extinction variant"；"not evaluable"（窗口变体不可评估）。
+  消光，两种变体：*窗口*（window）= 除该源外窗口星的 ag_gspphot 与 ebpminrp_gspphot 的中位数（只用有限值）；*源*（source）= 该源自己的 GSP-Phot A_G 与 E(BP − RP)（缺失时该变体为"not evaluable"）。
+  每个 m 有两种模板（第一闸）：*矮星*（dwarf）= Mamajek 的平均矮星，颜色 (BP − RP)_0(m)，模板窗口以 M_G(m) 为中心，双星星等用 M_G,faint(m)；*演化*（evolved）= 接近主序末端，颜色 (BP − RP)_0(m) + 0.15（更冷）、M_G = M_G,faint(m) − 0.75（更亮），模板窗口与双星都用它。
+  模板星（templates）：满足 |BP − RP − (颜色 + E)| ≤ 0.10 与 |M_G,obs − (窗口 M_G + A_G)| ≤ 0.5、被覆盖、干净或未探测的窗口星。它们与该源距离相同，所以观测的 NUV − G 带有与该源相近的红化，不需要紫外消光系数。
+  令 σ_ϖ = 该源 DR4 视差误差与 0.007 mas 下限（floor，T-081）的合成，DM_far = 5 log10(100 / (min(ϖ_raw, ϖ_s) − 2 σ_ϖ))（ϖ_raw = 偏差改正之前的 DR4 视差，0.3527 mas；第一闸）：G_pair = 双星成员 M_G + A_G + DM_far − 2.5 log10 2；NUV_pair = G_pair + 模板星 NUV − G 的第 97.7 百分位数（线性插值，未探测以 +无穷大进入；插值触及未探测时——暗端少数几颗未探测就足以如此——该模板种类为"not evaluable"）。
+  若 NUV_pair < NUV_obs − 2 e_NUV，则该模板种类排除。保守的方面：距离（DM_far）、矮星的星等（M_G,faint）、模板分位数（第 97.7）以及被忽略的巨星自身 NUV；主序内的年龄与颜色只由两种模板近似覆盖。
+  每个 M2 键与消光变体的读数（原文）：两种模板都排除时为"excluded at the registered threshold"；任一种不排除时为"not excluded"；否则为"not evaluable"（某种模板少于 10 颗、或分位数是未探测；或没有消光、没有 e_NUV）。
+  另外按模板种类保存：中心预测（窗口 M_G、由 ϖ_s 得的 DM、模板星的中位数）与 NUV_obs 减去它的差、模板星数目以及所用的 A_G 与 E。
+  汇总（原文）："excluded at every M2 value under every evaluable extinction variant"（窗口变体必须可评估）；"not excluded at some M2 value or extinction variant"；"not evaluable"（窗口变体不可评估；该源没有 e_NUV 时为"not evaluable (no NUV error)"）。
 - *(c) 混合（blending，审稿 6p 第 2 点）。* 读数（原文）："no other Gaia DR3 source within 6 arcsec"；"Gaia DR3 neighbours within 6 arcsec, none with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour"；"a Gaia DR3 neighbour within 6 arcsec with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour: the NUV may be blended"；"not evaluable"（查询失败）。保存邻星（G、BP − RP、视差、角距）。
 - *(d) 该源的 GALEX 行。* "the source's GALEX row is clean (Nafl = 0, Nexf 0 or 1)"、"the source's GALEX row is flagged (values recorded)" 或 "not evaluable"；保存 NUVexp、FUVexp、r.fov 与 E(B-V)（FUVexp 为 0 可以解释没有 FUV 星等）。行被标记不改变读数 (a)–(b)；与它们一起报告。
 - *(e) 参数（只报告）。* 该源的 GSP-Spec Teff、log g、[M/H] 与标记，以及 GSP-Phot 的 Teff、log g、[M/H]、A_G、E(BP − RP)；没有读数。
 - *失败。* 任何查询失败都会记录，需要它的读数为"not evaluable"；下载上限的错误像本项目各处一样会停止运行。
-- *冻结。* 运行写出 `results/nuv_record.json`：查询元数据（端点、行数、截断、分析半径、Mamajek 的版本行）、该源的 GALEX 行、邻星、该源的 Gaia 参数、窗口消光中位数、所用的 Mamajek 表行、上面的该源输入，以及读数用到的逐星行（位于巨星窗口或任一模板窗口内的窗口星，连同其匹配与覆盖），并记日期。
-  它与其他结果文件一起在整次运行成功后才写出；无法读取的冻结文件会在写出任何内容之前停止运行。之后的每次运行都读取此文件、不发送这些查询，并由它重算读数；`summary.json` 增加 `post_hoc_dr4.t094`（读数及其数值）。修改冻结文件需要新的待办条目。
-- *预期（现在写明）。* (a) "consistent with the single-giant locus"；(b) "excluded at every M2 value under every evaluable extinction variant"，双星在 NUV 上比观测亮约 1.5–2.5 星等（审稿人的估计）；(c) 没有蓝色邻星；(d) 干净，没有或只有很短的 FUV 曝光。
+- *冻结。* 运行写出 `results/nuv_record.json`：查询元数据（端点、行数、截断、分析半径、Mamajek 的版本行）、该源的 GALEX 行、邻星、该源的 Gaia 参数、窗口消光中位数、所用的 Mamajek 表行、上面的该源输入，以及读数用到的逐星行（位于巨星窗口或任一模板窗口内的窗口星，连同其匹配、一一对应标记与覆盖），并记日期。
+  只有完整的记录才冻结（第一闸）：若五个查询中任何一个失败（下载上限以外的错误：超时、HTTP 错误、主机不可用），文件以状态"not frozen (query failed: <哪个>)"写出，下一次运行会再次查询（重用 `astrolab.fetch` 已缓存的内容）；登记的 Gaia 计数停止规则（超过 50,000 行）是结果而不是失败，会被冻结。
+  它与其他结果文件一起在整次运行成功后才写出；无法读取的冻结文件会在写出任何内容之前停止运行。之后的每次运行都读取冻结的文件、不发送这些查询，并由它重算读数；`summary.json` 增加 `post_hoc_dr4.t094`（读数及其数值）。修改冻结文件需要新的待办条目。
+- *预期（现在写明）。* (a) "consistent with the single-giant locus"；(b) "excluded at every M2 value under every evaluable extinction variant"，双星在 NUV 上比观测亮约 1–2.4 星等（审稿人的估计，6p 第 1 点）；(c) 没有蓝色邻星；(d) 干净，没有或只有很短的 FUV 曝光。
 - *范围与局限。* (b) 只检验由两颗等质量、所述质量的主序星组成的内层双星；含演化成员或致密成员的不等质量双星不在检验之内，而比巨星更重的同龄（coeval）双星会先于巨星演化（这里不使用这一点）。排除只去掉这一种替代解释，不能确立致密天体。
   检验假设 ±25% 视差窗口内的场星与该源消光相同（b = −10.9 度，在银盘下约 0.46 kpc：大部分尘埃柱都在它们前方；是假设，未检验），模板星的金属丰度与年龄同可能的双星一致，GSP-Phot 中位数对双星的 A_G 足够；未探测通过排序与分位数处理，不对 GALEX 深度建模。(a) 为"consistent"本身并不排除双星，(b) 为"not excluded"也不是双星的证据。
 - 输出：`summary.json` `post_hoc_dr4.t094`；`results/nuv_record.json`。

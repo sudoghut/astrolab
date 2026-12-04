@@ -22,7 +22,8 @@ GALEX_REQUIRED = ("RAJ2000", "DEJ2000", "NUVmag", "e_NUVmag", "FUVmag", "e_FUVma
 GALEX_OPTIONAL = ("r.fov", "E(B-V)")                 # descriptive; dropped once if VizieR answers with an error
 MAMAJEK_URL = "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt"
 MAMAJEK_VERSION_READ = "Version 2022.04.16"          # read 2026-12-04 (README section 2, T-094)
-M2_KEYS = ("flame", "flame_spec", "flame_x0.7", "flame_x1.3")
+M2_KEYS = ("flame", "flame_spec", "flame_x0.7", "flame_x1.3")   # or dr3_m1* under T-082's FLAME fallback
+TEMPLATE_KINDS = ("dwarf", "evolved")                # gate 1 (M1): mean dwarf and near-terminal-age templates
 GAIA_COLS = ("source_id", "ra", "dec", "phot_g_mean_mag", "bp_rp", "parallax", "parallax_error", "ruwe",
              "ag_gspphot", "ebpminrp_gspphot", "teff_gspphot", "logg_gspphot", "mh_gspphot")
 
@@ -32,7 +33,8 @@ DEFAULTS = {"radius_deg": 1.5, "out_max": 100000, "galex_max_bytes": 20_000_000,
             "match_arcsec": 3.0, "cover_arcmin": 3.0, "cover_min": 5, "neigh_arcsec": 6.0,
             "giant_dcolour": 0.15, "giant_dmg": 1.0, "min_n": 10, "p_excess": 0.05, "p_deficit": 0.95,
             "teff_range": [5000.0, 10000.0], "dmsun": 0.1, "tmpl_dcolour": 0.10, "tmpl_dmg": 0.5,
-            "tmpl_q": 97.7, "k_err": 2.0, "n_plx_sig": 2.0, "blend_g": 20.5, "blend_bp_rp": 1.0}
+            "tmpl_q": 97.7, "k_err": 2.0, "n_plx_sig": 2.0, "blend_g": 20.5, "blend_bp_rp": 1.0,
+            "evolved_dcolour": 0.15, "evolved_dmg": 0.75}
 
 READ_A = ("consistent with the single-giant locus", "NUV excess relative to the single-giant locus",
           "NUV deficit relative to the single-giant locus")
@@ -123,8 +125,9 @@ def _fatal(e):
     return "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__
 
 
-def _err(e):
-    return {"status": NE, "error": f"{type(e).__name__}: {e}"[:500]}
+def _err(e, failed=False):
+    """A recorded error; failed=True marks a query failure (README T-094, 'Freeze': such a record is not frozen)."""
+    return {"status": NE, "error": f"{type(e).__name__}: {e}"[:500], **({"failed": True} if failed else {})}
 
 
 def galex_url(ra, dec, prm, optional=True):
@@ -184,7 +187,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001 (recorded, never fatal except download limits)
         if _fatal(e):
             raise
-        q["galex"] = _err(e)
+        q["galex"] = _err(e, failed=True)
     try:
         where = gaia_window_where(ra, dec, plx_s, prm)
         n = ctx.count(f"gaiadr3.gaia_source WHERE {where}")
@@ -198,7 +201,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["gaia"] = _err(e)
+        q["gaia"] = _err(e, failed=True)
     try:
         r = prm["neigh_arcsec"] / 3600.0
         nb = ctx.tap(f"SELECT source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, "
@@ -212,7 +215,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["neighbours"] = _err(e)
+        q["neighbours"] = _err(e, failed=True)
     try:
         sp = ctx.tap(f"SELECT teff_gspspec, logg_gspspec, mh_gspspec, flags_gspspec "
                      f"FROM gaiadr3.astrophysical_parameters WHERE source_id = {sid}",
@@ -223,7 +226,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["gspspec"] = _err(e)
+        q["gspspec"] = _err(e, failed=True)
     try:
         p = Path(ctx.http(MAMAJEK_URL, label="T-094 Mamajek dwarf table", max_bytes=1_000_000,
                           note="T-094 mass-M_G relation"))
@@ -232,7 +235,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["mamajek"] = _err(e)
+        q["mamajek"] = _err(e, failed=True)
     return q
 
 
@@ -260,8 +263,10 @@ def match_and_cover(stars, galex, centre, analysis_radius_deg, prm):
     out["nexf"] = np.nan
     out["sep_match"] = np.nan
     out["n_cover"] = 0
+    out["shared"] = False
     if n == 0:
         out["matched"] = np.zeros(0, bool)
+        out["shared"] = np.zeros(0, bool)
         out["covered"] = np.zeros(0, bool)
         return out
     xs = _unit(out.ra, out.dec)
@@ -276,6 +281,8 @@ def match_and_cover(stars, galex, centre, analysis_radius_deg, prm):
                                                     galex.RAJ2000.to_numpy(float)[gi],
                                                     galex.DEJ2000.to_numpy(float)[gi]), np.nan)
         out["matched"] = hit
+        ids, cnt = np.unique(i[hit], return_counts=True)        # gate 1 (M4): a GUVcat row matched twice
+        out["shared"] = hit & np.isin(i, ids[cnt > 1])
         out["n_cover"] = tree.query_ball_point(xs, _chord(prm["cover_arcmin"] * 60.0), return_length=True)
     else:
         out["matched"] = False
@@ -322,22 +329,36 @@ def windows(stars, fr):
         for key, mem in fr["members"].items():
             if "mg" not in mem:
                 continue
-            m[f"{var}:{key}"] = ((np.abs(col - (mem["bp_rp0"] + ext["e_bp_rp"])) <= prm["tmpl_dcolour"])
-                                 & (np.abs(mg_obs - (mem["mg"] + ext["a_g"])) <= prm["tmpl_dmg"]))
+            for kind in TEMPLATE_KINDS:
+                c0, mg_w, _ = template_centre(mem, kind, prm)
+                m[f"{var}:{kind}:{key}"] = ((np.abs(col - (c0 + ext["e_bp_rp"])) <= prm["tmpl_dcolour"])
+                                            & (np.abs(mg_obs - (mg_w + ext["a_g"])) <= prm["tmpl_dmg"]))
     return m
+
+
+def template_centre(mem, kind, prm):
+    """(intrinsic colour, template-window M_G, the pair member's M_G) of a template kind: 'dwarf' = Mamajek's mean
+    dwarf (window at M_G(m), pair at M_G,faint); 'evolved' = redder by evolved_dcolour and at M_G,faint -
+    evolved_dmg, near the end of the main sequence (window and pair at that M_G). Gate 1 (M1)."""
+    if kind == "dwarf":
+        return mem["bp_rp0"], mem["mg"], mem["mg_faint"]
+    mg_ev = mem["mg_faint"] - prm["evolved_dmg"]
+    return mem["bp_rp0"] + prm["evolved_dcolour"], mg_ev, mg_ev
 
 
 def build_record(q, src, prm, today=None):
     """The frozen record from the query results (README section 2, T-094, 'Freeze')."""
     sid = int(src["source_id"])
     plx_s = src["parallax_dr4"] - src["parallax_bias"]
-    src_in = {**src, "plx_s": plx_s, "mg_obs": src["g"] + 5 * np.log10(plx_s) - 10,
+    src_in = {**src, "plx_s": plx_s, "plx_far_base": min(src["parallax_dr4"], plx_s), "mg_obs": src["g"] + 5 * np.log10(plx_s) - 10,
               "sigma_plx": float(np.hypot(src["parallax_error_dr4"], src["plx_floor_mas"]))}
-    fr = {"status": "frozen", "frozen_on": today or time.strftime("%Y-%m-%d"), "rule": "README section 2, T-094",
+    failed = [k for k in ("galex", "gaia", "neighbours", "gspspec", "mamajek") if q.get(k, {}).get("failed")]
+    fr = {"status": f"not frozen (query failed: {', '.join(failed)})" if failed else "frozen", "frozen_on": today or time.strftime("%Y-%m-%d"), "rule": "README section 2, T-094",
           "note": "read by every later run instead of querying; changing it needs a new to-do item",
           "endpoints": {"galex": f"{CFA_VIZIER_ASU} -source={GALEX_TABLE}", "gaia": "Gaia archive TAP (gaiadr3)",
                         "mamajek": MAMAJEK_URL},
-          "params": dict(prm), "source_inputs": src_in, "queries": {}, "extinction": {}, "members": {}}
+          "params": dict(prm), "source_inputs": src_in, "queries": {}, "extinction": {}, "members": {},
+          "m2_keys": list(src["m2"])}
     g = q.get("galex", {})
     fr["queries"]["galex"] = g.get("meta", {k: v for k, v in g.items() if k != "df"})
     gx = g.get("df")
@@ -365,11 +386,11 @@ def build_record(q, src, prm, today=None):
         fr["source_gaia"] = ({c: _num(srow.iloc[0][c]) for c in GAIA_COLS if c != "source_id"} if len(srow)
                              else {"status": "the source is not in the reply"})
         win = gdf[gdf.source_id != sid].reset_index(drop=True)
-        fr["extinction"]["window"] = {"a_g": _num(np.nanmedian(win.ag_gspphot.astype(float))) if
-                                      win.ag_gspphot.notna().any() else None,
-                                      "e_bp_rp": _num(np.nanmedian(win.ebpminrp_gspphot.astype(float))) if
-                                      win.ebpminrp_gspphot.notna().any() else None,
-                                      "n": int((win.ag_gspphot.notna() & win.ebpminrp_gspphot.notna()).sum())}
+        ag = pd.to_numeric(win.ag_gspphot, errors="coerce").to_numpy(float)
+        eb = pd.to_numeric(win.ebpminrp_gspphot, errors="coerce").to_numpy(float)
+        fr["extinction"]["window"] = {"a_g": _num(np.median(ag[np.isfinite(ag)])) if np.isfinite(ag).any() else None,
+                                      "e_bp_rp": _num(np.median(eb[np.isfinite(eb)])) if np.isfinite(eb).any()
+                                      else None, "n": int((np.isfinite(ag) & np.isfinite(eb)).sum())}
         sg = fr["source_gaia"]
         fr["extinction"]["source"] = {"a_g": sg.get("ag_gspphot"), "e_bp_rp": sg.get("ebpminrp_gspphot")}
     else:
@@ -383,7 +404,7 @@ def build_record(q, src, prm, today=None):
     if mj.get("df") is not None:
         rel = mamajek_relation(mj["df"], prm)
         fr["mamajek_rows"] = rel.to_dict(orient="records")
-        for key in M2_KEYS:
+        for key in src["m2"]:                     # gate 1 (M5): flame* or dr3_m1* keys, as T-082 stored them
             m2 = src["m2"].get(key)
             try:
                 fr["members"][key] = {"m2": m2, **member_props(fr["mamajek_rows"], m2 / 2.0, prm["dmsun"])}
@@ -397,16 +418,18 @@ def build_record(q, src, prm, today=None):
     fr["gspspec"] = q.get("gspspec", {"status": NE})
     # per-star rows the readings use
     if win is not None and gx is not None:
-        win = win[win.parallax > 0].reset_index(drop=True)
+        win = win[pd.to_numeric(win.parallax, errors="coerce") > 0].reset_index(drop=True)
         win["mg_obs"] = win.phot_g_mean_mag + 5 * np.log10(win.parallax) - 10
         mk = windows(win, fr)
         use = np.zeros(len(win), bool)
         for v in mk.values():
             use |= v
-        sel = match_and_cover(win[use].reset_index(drop=True), gx, (src["ra"], src["dec"]),
-                              fr["queries"]["galex"]["analysis_radius_deg"], prm)
+        allm = match_and_cover(win, gx, (src["ra"], src["dec"]),     # all window stars: one-to-one check (M4)
+                               fr["queries"]["galex"]["analysis_radius_deg"], prm)
+        sel = allm[use].reset_index(drop=True)
+        fr["queries"]["gaia"]["n_shared_matches_window"] = int(np.asarray(allm.shared, bool).sum())
         keep = ["source_id", "ra", "dec", "phot_g_mean_mag", "bp_rp", "parallax", "mg_obs", "covered", "matched",
-                "nuv", "e_nuv", "nafl", "nexf", "sep_match", "n_cover"]
+                "shared", "nuv", "e_nuv", "nafl", "nexf", "sep_match", "n_cover"]
         s = sel[keep].copy()
         s["source_id"] = s.source_id.astype(str)
         for c in ("ra", "dec"):
@@ -417,6 +440,7 @@ def build_record(q, src, prm, today=None):
         fr["stars"] = {c: s[c].tolist() for c in keep}
         fr["stars"]["covered"] = [bool(x) for x in sel.covered]
         fr["stars"]["matched"] = [bool(x) for x in sel.matched]
+        fr["stars"]["shared"] = [bool(x) for x in sel.shared]
         fr["stars"]["n_cover"] = [int(x) for x in sel.n_cover]
     else:
         fr["stars"] = None
@@ -430,9 +454,9 @@ def _ranked(stars):
     """NUV - G per star for covered stars that are clean or non-detected (the others dropped): +inf for a
     non-detection."""
     v = []
-    for nuv, g, cov, mat, nafl, nexf in zip(stars.nuv, stars.phot_g_mean_mag, stars.covered, stars.matched,
-                                           stars.nafl, stars.nexf):
-        if not cov:
+    for nuv, g, cov, mat, shr, nafl, nexf in zip(stars.nuv, stars.phot_g_mean_mag, stars.covered, stars.matched,
+                                                stars.shared, stars.nafl, stars.nexf):
+        if not cov or shr:                      # not covered, or its GUVcat row also matched another star (M4)
             v.append(None)
         elif not mat:
             v.append(np.inf)
@@ -444,7 +468,8 @@ def _ranked(stars):
 
 
 def _q(vals, q):
-    """Percentile with non-detections as the sentinel; None if it touches a non-detection."""
+    """Percentile (linear interpolation) with non-detections as +inf (a sentinel fainter than every detection);
+    None if the interpolation touches a non-detection."""
     a = np.array([SENTINEL if not np.isfinite(x) else x for x in vals], float)
     finite = a[a < SENTINEL]
     r = float(np.percentile(a, q))
@@ -493,57 +518,48 @@ def t094_readings(fr):
     # (a) giant alone
     src_c = nuv_obs - src["g"]
     gv = [v for v, ok in zip(vals, mk["giant"]) if ok and v is not None]
-    a = {"source_nuv_minus_g": src_c, "n": len(gv), "n_non_detected": int(sum(not np.isfinite(v) for v in gv)),
-         "n_in_window": int(mk["giant"].sum())}
-    if len(gv) < prm["min_n"]:
+    det = [v for v in gv if np.isfinite(v)]
+    a = {"source_nuv_minus_g": src_c, "n": len(gv), "n_non_detected": len(gv) - len(det),
+         "n_in_window": int(mk["giant"].sum()), "n_shared_dropped": _n_shared(stars, mk["giant"])}
+    if len(gv) < prm["min_n"] or not det:
         out["a_reading"] = NE
     else:
-        p = float(np.mean([v < src_c for v in gv]))
-        a.update(p=p, median=_q(gv, 50), q16=_q(gv, 16), q84=_q(gv, 84))
-        out["a_reading"] = READ_A[1] if p < prm["p_excess"] else READ_A[2] if p > prm["p_deficit"] else READ_A[0]
+        p_red = float(np.mean([v < src_c for v in gv]))     # non-detections ranked redder than every detection
+        p_det = float(np.mean([v < src_c for v in det]))    # non-detections excluded (gate 1, M3)
+        a.update(p=p_red, p_detections_only=p_det, median=_q(gv, 50), q16=_q(gv, 16), q84=_q(gv, 84))
+        out["a_reading"] = (READ_A[1] if max(p_red, p_det) < prm["p_excess"] else
+                            READ_A[2] if min(p_red, p_det) > prm["p_deficit"] else READ_A[0])
     out["a"] = a
-    # (b) inner pair, per extinction variant and M2 key
+    # (b) inner pair, per extinction variant and M2 key; each cell from the dwarf and the evolved templates
     dm = 5 * np.log10(100.0 / src["plx_s"])
-    plx_far = src["plx_s"] - prm["n_plx_sig"] * src["sigma_plx"]
+    plx_far = src.get("plx_far_base", src["plx_s"]) - prm["n_plx_sig"] * src["sigma_plx"]   # gate 1 (M2)
     dm_far = 5 * np.log10(100.0 / plx_far) if plx_far > 0 else None
     b = {}
     for var in ("window", "source"):
         ext = fr["extinction"].get(var, {})
-        for key in M2_KEYS:
+        for key in fr.get("m2_keys") or list(fr["members"]):
             mem = fr["members"].get(key, {})
-            cell = {"m2": mem.get("m2"), "m": mem.get("m")}
             name = f"{var}:{key}"
-            if name not in mk or dm_far is None:
+            cell = {"m2": mem.get("m2"), "m": mem.get("m"), "a_g": ext.get("a_g"), "e_bp_rp": ext.get("e_bp_rp")}
+            if e_obs is None or dm_far is None or ext.get("a_g") is None or ext.get("e_bp_rp") is None \
+                    or "mg" not in mem:
                 cell["reading"] = NE
-                cell["why"] = ("no extinction for this variant" if ext.get("a_g") is None or ext.get("e_bp_rp") is None
-                               else "no member properties" if "mg" not in mem else "parallax too uncertain")
+                cell["why"] = ("no NUV error" if e_obs is None else "parallax too uncertain" if dm_far is None
+                               else "no member properties" if "mg" not in mem else "no extinction for this variant")
                 b[name] = cell
                 continue
-            tv = [v for v, ok in zip(vals, mk[name]) if ok and v is not None]
-            cell.update(n_templates=len(tv), n_non_detected=int(sum(not np.isfinite(v) for v in tv)),
-                        n_in_window=int(mk[name].sum()), a_g=ext["a_g"], e_bp_rp=ext["e_bp_rp"],
-                        mg=mem["mg"], mg_faint=mem["mg_faint"], bp_rp0=mem["bp_rp0"])
-            qhi = _q(tv, prm["tmpl_q"]) if tv else None
-            if len(tv) < prm["min_n"] or qhi is None:
-                cell["reading"] = NE
-                cell["why"] = (f"fewer than {prm['min_n']} templates" if len(tv) < prm["min_n"]
-                               else "the template percentile is a non-detection")
-                b[name] = cell
-                continue
-            g_faint = mem["mg_faint"] + ext["a_g"] + dm_far - 2.5 * np.log10(2)
-            nuv_faint = g_faint + qhi
-            med = _q(tv, 50)
-            g_c = mem["mg"] + ext["a_g"] + dm - 2.5 * np.log10(2)
-            cell.update(template_q=qhi, template_median=med, g_pair_faint=g_faint, nuv_pair_faint=nuv_faint,
-                        g_pair=g_c, nuv_pair=None if med is None else g_c + med,
-                        nuv_obs_minus_pair=None if med is None else nuv_obs - (g_c + med),
-                        threshold=nuv_obs - prm["k_err"] * e_obs)
-            cell["reading"] = READ_B[0] if nuv_faint < nuv_obs - prm["k_err"] * e_obs else READ_B[1]
+            kinds = {kind: _pair_cell(vals, stars, mk[f"{var}:{kind}:{key}"], mem, kind, ext, prm, dm, dm_far,
+                                      nuv_obs, e_obs) for kind in TEMPLATE_KINDS}
+            cell["templates"] = kinds
+            rk = [c["reading"] for c in kinds.values()]
+            cell["reading"] = READ_B[1] if READ_B[1] in rk else NE if NE in rk else READ_B[0]
             b[name] = cell
     out["b"] = b
     win_cells = [c for k, c in b.items() if k.startswith("window:")]
     evaluable = [c for c in b.values() if c["reading"] != NE]
-    if not win_cells or any(c["reading"] == NE for c in win_cells):
+    if e_obs is None:
+        out["b_summary"] = NE + " (no NUV error)"
+    elif not win_cells or any(c["reading"] == NE for c in win_cells):
         out["b_summary"] = NE
     else:
         out["b_summary"] = READ_B_SUMMARY[0] if all(c["reading"] == READ_B[0] for c in evaluable) else READ_B_SUMMARY[1]
@@ -551,12 +567,43 @@ def t094_readings(fr):
     return out
 
 
+def _n_shared(stars, mask):
+    return int(sum(bool(s) and bool(c) for s, c, k in zip(stars.shared, stars.covered, mask) if k))
+
+
+def _pair_cell(vals, stars, mask, mem, kind, ext, prm, dm, dm_far, nuv_obs, e_obs):
+    """One template kind for one (extinction variant, M2) cell: exclusion if the pair, conservative in distance
+    (DM_far), in the dwarf member's M_G and in the template percentile, would still outshine the observed NUV."""
+    c0, mg_w, mg_pair = template_centre(mem, kind, prm)
+    tv = [v for v, ok in zip(vals, mask) if ok and v is not None]
+    cell = {"n_templates": len(tv), "n_non_detected": int(sum(not np.isfinite(v) for v in tv)),
+            "n_in_window": int(mask.sum()), "n_shared_dropped": _n_shared(stars, mask),
+            "bp_rp0": c0, "mg_window": mg_w, "mg_pair": mg_pair, "mg": mem["mg"]}
+    qhi = _q(tv, prm["tmpl_q"]) if tv else None
+    if len(tv) < prm["min_n"] or qhi is None:
+        cell["reading"] = NE
+        cell["why"] = (f"fewer than {prm['min_n']} templates" if len(tv) < prm["min_n"]
+                       else "the template percentile is a non-detection")
+        return cell
+    g_faint = mg_pair + ext["a_g"] + dm_far - 2.5 * np.log10(2)
+    nuv_faint = g_faint + qhi
+    med = _q(tv, 50)
+    g_c = mg_w + ext["a_g"] + dm - 2.5 * np.log10(2)
+    cell.update(template_q=qhi, template_median=med, g_pair_faint=g_faint, nuv_pair_faint=nuv_faint,
+                g_pair=g_c, nuv_pair=None if med is None else g_c + med,
+                nuv_obs_minus_pair=None if med is None else nuv_obs - (g_c + med),
+                threshold=nuv_obs - prm["k_err"] * e_obs)
+    cell["reading"] = READ_B[0] if nuv_faint < nuv_obs - prm["k_err"] * e_obs else READ_B[1]
+    return cell
+
+
 # ---------------------------------------------------------------------------------------------
 # Freeze
 
 def nuv_record(ctx, src, prm, results_dir):
     """The frozen file if it exists (no query); otherwise every T-094 query once and the record built from them.
-    Returns (readings, frozen content). A frozen file that cannot be read stops the run (nothing written)."""
+    Returns (readings, record). A record with a failed query has the status 'not frozen (query failed: ...)' and
+    the next run queries again (gate 1, S1). A frozen file that cannot be read stops the run (nothing written)."""
     f = Path(results_dir) / f"{NUV_RECORD}.json"
     if f.exists():
         try:
@@ -565,10 +612,13 @@ def nuv_record(ctx, src, prm, results_dir):
                 and isinstance(fr.get("source_inputs"), dict)
         except (OSError, ValueError, AttributeError) as e:
             raise SystemExit(f"results/{NUV_RECORD}.json cannot be read ({e}); nothing written") from None
-        if not ok:
+        if str(fr.get("status", "")).startswith("not frozen"):
+            ok = None                            # a failed query was recorded: query again (gate 1, S1)
+        elif not ok:
             raise SystemExit(f"results/{NUV_RECORD}.json is not a frozen record (restore it from git or from "
                              f"results/dr4/{NUV_RECORD}.json); nothing written")
-        return t094_readings(fr), fr
+        if ok:
+            return t094_readings(fr), fr
     fr = json.loads(json.dumps(build_record(query_all(ctx, src, prm), src, prm), default=_json_default))
     return t094_readings(fr), fr
 

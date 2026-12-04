@@ -63,7 +63,7 @@ def offset(ra, dec, dra_arcsec, ddec_arcsec):
 
 
 def field(seed=1, giant_c=(7.0, 8.6), tmpl_c=3.0, n_giant=20, n_tmpl=15, a_g=1.0, e_bp=0.5, flag_source=False,
-          tmpl_detect=True):
+          tmpl_detect=True, tmpl_ev_c=None, giant_detect=None):
     """Synthetic field: (GALEX rows, Gaia window DataFrame). Each window star gets six background GALEX rows
     within 1-2 arcmin (coverage); giants and templates are detected with the given NUV - G."""
     rng = np.random.default_rng(seed)
@@ -89,7 +89,8 @@ def field(seed=1, giant_c=(7.0, 8.6), tmpl_c=3.0, n_giant=20, n_tmpl=15, a_g=1.0
     mg_src = SRC["g"] + 5 * np.log10(PLX_S) - 10
     for i, c in enumerate(np.linspace(giant_c[0], giant_c[1], n_giant)):
         plx = PLX_S * rng.uniform(0.9, 1.1)
-        star(i, mg_src + rng.uniform(-0.5, 0.5) + 10 - 5 * np.log10(plx), SRC["bp_rp"] + rng.uniform(-0.1, 0.1), plx, c)
+        star(i, mg_src + rng.uniform(-0.5, 0.5) + 10 - 5 * np.log10(plx), SRC["bp_rp"] + rng.uniform(-0.1, 0.1), plx, c,
+             detect=giant_detect is None or giant_detect(i))
     for j in range(n_tmpl):                                    # templates for every member mass (1.46-1.85 Msun)
         m = rng.uniform(1.4, 1.9)
         tab = nuv.mamajek_relation(nuv.parse_mamajek(MAMAJEK)[1], nuv.DEFAULTS).to_dict(orient="records")
@@ -97,6 +98,9 @@ def field(seed=1, giant_c=(7.0, 8.6), tmpl_c=3.0, n_giant=20, n_tmpl=15, a_g=1.0
         plx = PLX_S * rng.uniform(0.9, 1.1)
         for k, dm_ in enumerate((-0.2, 0.0, 0.2)):
             star(100 + 3 * j + k, mp["mg"] + a_g + dm_ + 10 - 5 * np.log10(plx), mp["bp_rp0"] + e_bp, plx, tmpl_c,
+                 detect=tmpl_detect or k == 0)
+            star(500 + 3 * j + k, mp["mg_faint"] - 0.75 + a_g + dm_ + 10 - 5 * np.log10(plx),   # evolved templates
+                 mp["bp_rp0"] + 0.15 + e_bp, plx, tmpl_c if tmpl_ev_c is None else tmpl_ev_c,
                  detect=tmpl_detect or k == 0)
     r_, d_ = offset(RA0, DEC0, 0.2, 0.1)                       # the source's own row
     gx.append({"RAJ2000": f"{r_:.6f}", "DEJ2000": f"{d_:.6f}", "NUVmag": 19.2179, "e_NUVmag": 0.0916,
@@ -190,7 +194,9 @@ def test_full_flow_readings_and_freeze(tmp_path):
     assert rd["a_reading"] == nuv.READ_A[0] and rd["a"]["n"] == 20 and 0.05 <= rd["a"]["p"] <= 0.95
     w = [k for k in rd["b"] if k.startswith("window:")]
     assert len(w) == 4 and all(rd["b"][k]["reading"] == nuv.READ_B[0] for k in w)
-    cell = rd["b"]["window:flame"]
+    assert rd["b"]["window:flame"]["reading"] == nuv.READ_B[0]
+    assert set(rd["b"]["window:flame"]["templates"]) == {"dwarf", "evolved"}
+    cell = rd["b"]["window:flame"]["templates"]["dwarf"]
     assert cell["template_q"] == pytest.approx(3.0) and cell["n_templates"] >= 10
     assert cell["nuv_pair_faint"] < cell["threshold"] and cell["g_pair_faint"] > cell["g_pair"]
     assert rd["b_summary"] in nuv.READ_B_SUMMARY
@@ -211,7 +217,7 @@ def test_excess_faint_templates_and_censoring(tmp_path):
     gx, gaia = field(tmpl_detect=False)                          # two thirds of the templates undetected
     rd, _ = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path / "x")
     assert rd["b"]["window:flame"]["reading"] == nuv.NE                     # most templates undetected
-    assert rd["b"]["window:flame"]["why"] == "the template percentile is a non-detection"
+    assert rd["b"]["window:flame"]["templates"]["dwarf"]["why"] == "the template percentile is a non-detection"
     assert rd["a"]["n_non_detected"] == 0
 
 
@@ -282,3 +288,82 @@ def test_reading_strings_are_the_registered_ones():
     flat = " ".join(sec.split())
     for s in nuv.READ_A + nuv.READ_B + nuv.READ_B_SUMMARY + nuv.READ_C + nuv.READ_D:
         assert " ".join(s.split()) in flat, s
+
+
+def test_gate1_failed_query_is_not_frozen_and_is_retried(tmp_path):
+    gx, gaia = field()
+
+    class MamajekDown(Ctx):
+        def http(self, url, label=None, **kw):
+            if "emamajek" in url:
+                raise RuntimeError("HTTP 503")
+            return super().http(url, label, **kw)
+    rd, fr = nuv.nuv_record(MamajekDown(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    assert fr["status"] == "not frozen (query failed: mamajek)" and rd["b_summary"] == nuv.NE
+    (tmp_path / "nuv_record.json").write_text(json.dumps(fr), encoding="utf-8")
+    ctx = Ctx(tmp_path, [asu(gx)], gaia)
+    rd, fr = nuv.nuv_record(ctx, SRC, dict(nuv.DEFAULTS), tmp_path)                    # queried again
+    assert fr["status"] == "frozen" and len(ctx.urls) == 2 and rd["b_summary"] == nuv.READ_B_SUMMARY[0]
+    _, fr = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia, count=60000), SRC, dict(nuv.DEFAULTS), tmp_path / "s")
+    assert fr["status"] == "frozen"                      # the registered count stop rule is an outcome, not a failure
+
+
+def test_gate1_missing_nuv_error(tmp_path):
+    gx, gaia = field()
+    for r in gx:
+        if r["NUVmag"] == 19.2179:
+            r["e_NUVmag"] = None
+    rd, _ = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    assert rd["b_summary"] == "not evaluable (no NUV error)"
+    assert all(c["reading"] == nuv.NE and c["why"] == "no NUV error" for c in rd["b"].values())
+    assert rd["a_reading"] == nuv.READ_A[0]
+
+
+def test_gate1_evolved_templates_can_veto(tmp_path):
+    gx, gaia = field(tmpl_ev_c=7.0)                     # evolved templates faint in NUV: not excluded
+    rd, _ = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    c = rd["b"]["window:flame"]
+    assert c["templates"]["dwarf"]["reading"] == nuv.READ_B[0] and c["templates"]["evolved"]["reading"] == nuv.READ_B[1]
+    assert c["reading"] == nuv.READ_B[1] and rd["b_summary"] == nuv.READ_B_SUMMARY[1]
+    ev = c["templates"]["evolved"]
+    assert ev["bp_rp0"] == pytest.approx(c["templates"]["dwarf"]["bp_rp0"] + 0.15)
+    assert ev["mg_pair"] == pytest.approx(c["templates"]["dwarf"]["mg_pair"] - 0.75)
+
+
+def test_gate1_far_distance_uses_the_smaller_parallax(tmp_path):
+    gx, gaia = field()
+    rd, fr = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    s = fr["source_inputs"]
+    assert s["plx_far_base"] == pytest.approx(SRC["parallax_dr4"])
+    assert rd["dm_far"] == pytest.approx(5 * np.log10(100 / (SRC["parallax_dr4"] - 2 * s["sigma_plx"])))
+
+
+def test_gate1_non_detections_both_ways(tmp_path):
+    # 20 giants: 4 detected and bluer than the source, 16 not detected -> p = 0.2 with non-detections ranked
+    # redder, 1.0 with them excluded: neither excess nor deficit
+    gx, gaia = field(giant_c=(6.0, 6.5), giant_detect=lambda i: i < 4)
+    rd, _ = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    a = rd["a"]
+    assert a["n"] == 20 and a["n_non_detected"] == 16 and a["p"] == pytest.approx(0.2)
+    assert a["p_detections_only"] == 1.0 and rd["a_reading"] == nuv.READ_A[0]
+    gx, gaia = field(giant_c=(8.0, 9.0), giant_detect=lambda i: i < 12)   # redder detections: excess both ways
+    rd, _ = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path / "e")
+    assert rd["a"]["p"] == 0.0 and rd["a"]["p_detections_only"] == 0.0 and rd["a_reading"] == nuv.READ_A[1]
+
+
+def test_gate1_shared_match_dropped(tmp_path):
+    gx, gaia = field()
+    ra1, dec1 = offset(gaia.ra.iloc[0], gaia.dec.iloc[0], 1.0, 0.0)    # a second Gaia star 1 arcsec from giant 0
+    gaia = pd.concat([gaia, gaia.iloc[[0]].assign(source_id=999, ra=ra1, dec=dec1)], ignore_index=True)
+    rd, fr = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    assert fr["queries"]["gaia"]["n_shared_matches_window"] == 2
+    assert rd["a"]["n_shared_dropped"] == 2 and rd["a"]["n"] == 19
+
+
+def test_gate1_dr3_m1_keys(tmp_path):
+    gx, gaia = field()
+    src = {**SRC, "m2": {"dr3_m1": 3.3, "flame_spec": 3.6, "dr3_m1_x0.7": 2.9, "dr3_m1_x1.3": 3.7}}
+    rd, fr = nuv.nuv_record(Ctx(tmp_path, [asu(gx)], gaia), src, dict(nuv.DEFAULTS), tmp_path)
+    assert fr["m2_keys"] == ["dr3_m1", "flame_spec", "dr3_m1_x0.7", "dr3_m1_x1.3"]
+    assert sorted(rd["b"]) == sorted(f"{v}:{k}" for v in ("window", "source") for k in fr["m2_keys"])
+    assert rd["b"]["window:dr3_m1"]["reading"] == nuv.READ_B[0]
