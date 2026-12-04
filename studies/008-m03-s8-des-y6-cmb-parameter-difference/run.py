@@ -706,7 +706,7 @@ def main(ctx):
             chains4 = r6ka4.data_chains(r6flow.columns(chains, formats, six), [c.split("--")[-1] for c in six])
         else:
             chains4 = {"ok": False, "reason": "no full-space parameter set (DES or CMB chain not loaded)"}
-        ctx.log("R6-SHUF-KA3-KNN2: kNN on the data, P, E, Pd and Ed x 20 seeds (about 30-40 min)")
+        ctx.log("R6-SHUF-KA3-KNN2: kNN on the data, P, E, Pd and Ed x 20 seeds (about 100-110 min)")
         ka4 = r6ka4.run(sur4, chains4, rec4, P["r6_n"], r6ka4.seed_list(P["r6_ka3_knn2_seeds_data"]),
                         r6ka4.seed_list(P["r6_ka3_knn2_seeds_sur"]), P["r6_ka3_knn2_k"], P["r6_ka2_seed_offsets"],
                         P["r6_ka3_knn2_offsets"], P["r6_shuf_seed_offsets"], P["r6_shuf_prior"],

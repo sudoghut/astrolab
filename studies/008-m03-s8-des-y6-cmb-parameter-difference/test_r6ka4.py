@@ -407,10 +407,10 @@ def test_guard_passes_with_the_switch_alone(monkeypatch):
 
 # ------------------------------------------------------------------ timing ----
 def test_timed_full_size_knn_call_four_k(capsys):
-    """README 2.12: one 100,000-row knn_nsigma_multi call with k = 20, 50, 100, 200 is timed (about 6-8 s expected).
-    Measured 2026-12-03 on the project machine: see the printed line (recorded in the T-068 report)."""
+    """README 2.12: one 100,000-row knn_nsigma_multi call with k = 20, 50, 100, 200 is timed (about 20 s measured
+    2026-12-03). Seed 99, outside the registered seeds 30-49, so no registered value is computed here."""
     rows = fs.sur_train_rows({"mixtures": SUR["mixtures"], "scale": SUR["scale"], "offsets": KA2_OFF},
-                             100_000, "6", 30)
+                             100_000, "6", 99)
     t0 = time.time()
     vals = fs.knn_nsigma_multi(rows, KS)
     dt = time.time() - t0

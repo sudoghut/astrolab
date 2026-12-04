@@ -66,6 +66,8 @@ def _finite(x):
 def seed_list(rng_pair):
     """PARAMS seeds are written as an inclusive range [first, last]."""
     a, b = (int(x) for x in rng_pair)
+    if b - a < 1:
+        raise ValueError(f"at least two seeds are needed (got {list(rng_pair)})")
     return list(range(a, b + 1))
 
 
@@ -255,7 +257,7 @@ def decision(r2, c_min):
         reason = REASON_NO_GAP
     else:
         reason = ("the edge does not close at least half of the gap at the data's discreteness in both D6 and DS "
-                  f"(D6: {why['D6']}; DS: {why['DS']})")
+                  f"(not in both; per variant: D6: {why['D6']}; DS: {why['DS']})")
     return {"run_flow_part": False, "decision": NOT_RUN, "reason": reason, "per_variant": why}
 
 
@@ -291,11 +293,19 @@ def run(sur, chains, record, n, seeds_data, seeds_sur, ks, ka2_offsets, offsets,
     values = {s: {v: {str(k): [] for k in ks} for v, _ in VARIANTS} for s in SAMPLES}
     repeated = {s: {v: [] for v, _ in VARIANTS} for s in SAMPLES}
     acceptance = {"E": [], "Ed": []}
-    record_out = {"values": values, "repeated_fraction": repeated, "acceptance": acceptance}
+    kish = lambda w: float(np.sum(w) ** 2 / np.sum(np.asarray(w, float) ** 2))
+    record_out = {"values": values, "repeated_fraction": repeated, "acceptance": acceptance,
+                  "chains": {"des": {"n": int(len(chains["wa"])), "kish_ess": kish(chains["wa"])},
+                             "cmb": {"n": int(len(chains["wb"])), "kish_ess": kish(chains["wb"])}}}
     t0 = time.time()
 
     def add(sample, v, x):
-        vals = flowshift.knn_nsigma_multi(x, ks)
+        if not np.all(np.isfinite(x)):
+            raise FloatingPointError(f"non-finite rows ({sample}, {v})")
+        try:
+            vals = flowshift.knn_nsigma_multi(x, ks)
+        except (ValueError, np.linalg.LinAlgError) as e:      # a numerical failure is "not evaluable", as non-finite
+            raise FloatingPointError(f"kNN failed ({sample}, {v}): {e}") from None
         if not all(_finite(float(a)) for a in vals):
             raise FloatingPointError(f"non-finite kNN value ({sample}, {v})")
         for k, a in zip(ks, vals):
