@@ -1628,6 +1628,84 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
   checkpoints); data stages for 6 cells plus 4 for the truths at f = g.
 - *Not modelled.* Error scales other than 2.0 and 2.4; the pile-up check uses the observed (error-convolved) ages.
 
+### 2.13 R1-KFREE (addendum 2026-12-03, T-092), pre-registered before any fit with K > 5 or any of these mocks
+
+Post hoc; changes no label. It answers the R1-FLOOR3 referee (section 6, R1-FLOOR3 points 8 and 10): in the deciding bin
+[−0.5, −0.3) the 2.1 rule takes d from the K = 4 fit, which K = 5 beats clearly, so R1-ERRCAL's "reproduced at 2.81" for
+term N and Full rests jointly on the K cap, f = f_max and the 0.1 Gyr width floor. R1-KFREE recalibrates the 2.1 decision
+in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts": ["kfree"]`; it writes `r1_kfree.json`,
+`provenance_kfree.json` and `run_info_kfree.json`, and reads `r1_sel.json`, `r1_selfit.json` and `r1_errcal.json`.
+
+- *Scope.* Bin [−0.5, −0.3) only; the three variants (S15 term E, primary; term N; Full); f = 2.0, 2.4, 2.81 in this
+  order (2.0 and 2.81 as in R1-ERRCAL; 2.4 between them, as in R1-FLOOR3). The width floor stays 0.1 Gyr; the other bins
+  are not refitted.
+- *Rule change (the only one).* Everywhere the 2.1 rule says K = 1–4 it reads K = 1–6: mixtures with K = 1–6 are fitted
+  and K is chosen by BIC; if BIC picks K = 6, K = 7 is also fitted, a mode counts only if a mode within 0.5 Gyr exists in
+  both fits, and d and the edge are taken from the K = 6 fit. The same rule is applied to the data and to every mock.
+  Everything else of 2.1 and 2.8 is unchanged: the valley rule, d* = min(0.25, q₁, …, q₄), power ≥ 0.80 under both
+  mechanisms with a valid power model, the generator, the S15 terms.
+- *Data fits at f.* `run.r1_data_refit` with K = 1–6 on R1-ERRCAL's stream `default_rng([seed, 1000 + b, code, 50,
+  round(100·f)])` (40 starts per K, the K = 7 fit if needed, then the two null families fitted with f on the same stream).
+  *Check (a).* The K = 1–4 fits are drawn before anything new on that stream, so at f = 2.0 and 2.81 they must equal
+  R1-ERRCAL's data fits (`r1_errcal.json` `data_fits`, every parameter within 10⁻⁹), and where R1-ERRCAL fitted K = 5
+  (its mode-matching fit), the K = 5 fit must equal it too; any mismatch makes every label "not evaluable
+  (reproduction)" and no mock is run. The null fits come later on the stream and so differ from R1-ERRCAL's; they are
+  recorded.
+- *Mocks.* Per (f, variant): four null sets (skew-normal and split-normal fitted at f, × the two error mechanisms) and
+  two power sets (R1-SEL-FIT's primary power model, floor 0.12, from `r1_sel.json`, × the two mechanisms); 50 mocks each;
+  3 × 3 × 6 = 54 sets, 2,700 mocks. Catalogues by R1-ERR's generator with true errors f·e; every mock fitted with f by
+  R1-SEL-FIT's procedure with K = 1–6: fit (o) from the data fit at f for each K (and its K = 7 fit if it has one) plus
+  2 perturbations, fit (i) from 8 data-independent starts per K, the better fit per K (tie 0.01), BIC, and the K = 7
+  mode-matching fit (better of (o) and (i)) when K = 6 is chosen. Sets are numbered k = 0…53 in the loop nest
+  f > variant > set (as R1-ERRCAL's order); mock j of set k draws its catalogue and fit (o) from
+  `default_rng([seed, 92, k, j])` and fit (i) from `default_rng([seed, 192, k, j])`; tags 92 and 192 are used by no other
+  stream. The failure rules of 2.8 apply per (f, variant): "not evaluable (generator)", then "not evaluable
+  (non-finite)".
+- *Readings fixed now.*
+  1. *Bin reading* per (f, variant): "cannot resolve" if the bin is not resolvable at d*(f); else "almost disjoint" if
+     the data fit at f has a valley with d < d*(f); else "not almost disjoint".
+  2. *Label R1-KFREE* (S15 term E, primary): "at f = 2.0: <reading>; at f = 2.4: <reading>; at f = 2.81: <reading>";
+     term N and Full give the same label, reported next to it. With `kfree_n_mock` ≠ 50 (an exploration) no label is
+     given.
+  3. *Conditional verdict* (reported, not a label) at f = 2.0 and 2.81: the 2.1 rule on the five bins with bin
+     [−0.5, −0.3) from R1-KFREE and the other four as R1-ERRCAL recorded them at that f (bins [−0.7, −0.5) and
+     [−0.3, −0.1) calibrated with K ≤ 4; the two metal-rich bins from R1-SEL-FIT). It mixes two K rules, which is stated
+     with it. None at f = 2.4 (no calibration of the other bins there).
+  4. *Meaning.* For term N and Full at f = 2.81 (R1-ERRCAL: "reproduced"): "almost disjoint" means the reproduction at
+     2.81 does not rest on the K cap in this bin (it still rests on f = 2.81, on the floor and on the other bins' K ≤ 4
+     fits); "not almost disjoint" or "cannot resolve" means it does, and the conditional verdict shows the consequence.
+     At f = 2.0 (R1-ERRCAL: "not reproduced", bin d 0.42–0.47 with K ≤ 4), "almost disjoint" would mean the cap hid a dip.
+     2.4 shows how fast the reading changes with f. None of this says that any f is plausible (2.7's notes and the f_max
+     caveat apply).
+- *Reported (no verdict).* Per set, as R1-ERRCAL: d percentiles (all mocks and valley-only), fraction with a valley, q_s,
+  the pass fraction or power at d*, K chosen (1–6), use of (i) per K and of the K = 7 fit, NLL rising with K, median valley
+  age, mean pass rate, time per mock. Per data fit at f: d, K, valley age, edge, peaks, BIC and fit per K, the K = 7 fit,
+  the null parameters, convergence, and the components at the bounds.
+- *Seen before writing this.* All of R1-ERRCAL (data d 0.465 / 0.430 / 0.421 at 2.0 and 0.271 / 0.242 / 0.232 at 2.81 in
+  this bin with K ≤ 4; d* at its cap 0.25 in every case; power 0.90–1.00; K = 4 chosen in 4,240 of 5,400 mocks),
+  R1-FLOOR (K = 5 data d 0.13–0.18 at 2.81), R1-FLOOR2, R1-FLOOR3 and its referee (K = 5 beats K = 4 by 96 / 112 / 145 in
+  NLL at f = 2.81 / 2.4 / 2.0, S15N). Not seen: any K = 6 fit, any data fit at f = 2.4 under the 2.1 rule, any mock fitted
+  with K > 5.
+- *Expected (stated now).* BIC picks K = 5 or 6 in the data at every f. At 2.81 the data d falls to about 0.13–0.18. With
+  up to six components, null mocks may show valleys more often, so d* may fall below its cap; power likely stays ≥ 0.80.
+  Guess: term N and Full "almost disjoint" at 2.81 unless d* falls below the data's d; term E closer (its K = 4 d was
+  0.271); at 2.0 "not almost disjoint" in every variant; 2.4 uncertain.
+- *Sizes and runtime.* No new data; 9 data fits (about 20 min) and 2,700 mocks. R1-ERRCAL's mocks took 8.7 s (term E)
+  and 3.7 s (term N, Full) with K ≤ 4 (and K = 5); fitting K = 1–6 (and 7) roughly doubles the fit work (the sum of the
+  fitted orders goes from 10–15 to 21–28), so about 17 s and 8 s: about 900 × (17 + 8 + 8) s ≈ 8 h, on an otherwise idle
+  machine with the default thread settings (recorded). Checkpoints per mock in the system cache (`s010_kfree_mocks`;
+  explorations under `s010_kfree_mocks_explore/<date>-<tag>`), keyed by PARAMS and code; R1-ERRCAL's projection groups
+  per (f, variant) and the 16 h stop (resuming needs the user's consent); the first session's data and null fits are
+  fixed and a later session must reproduce them exactly (2.8 amendment 11). Results file well under 1 MB (2,700 d values).
+- *Code (none exists yet).* A part `"kfree"` that runs alone; PARAMS `kfree_f = [2.0, 2.4, 2.81]`, `kfree_bins = [1]`,
+  `kfree_kmax = 6`, `kfree_n_mock = 50`, `kfree_seed_tag = 92`, `kfree_seed_tag_indep = 192`, `kfree_stop_h = 16`. It
+  reuses R1-ERRCAL's code (`main_errcal`, `errcal_evaluate`) on a copy of PARAMS with `kmax = 6` and the `errcal_*`
+  settings replaced by the `kfree_*` ones; record field names that say "k5" (`k5`, `i_used_k5`) mean the mode-matching
+  fit, here K = 7. Offline tests: check (a) on synthetic records, the set numbering and streams, the bin reading and the
+  conditional verdict on synthetic decisions.
+- *Not modelled.* Other bins with K uncapped; K above 6; error scales other than the three; the width floor (kept at
+  0.1 Gyr).
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
