@@ -975,6 +975,79 @@ surprise.
 "Reported, descriptive", including φ_kNN; the reading for T-068's flow part; and a sentence that the kNN estimator is
 uncalibrated and that this pre-check changes no earlier label.
 
+### 2.12 Addendum 2026-12-03: R6-SHUF-KA3-KNN2, the referee's test (e) before any flow test on the edge surrogate (T-068)
+
+Written after R6-SHUF-KA3-KNN (section 2.11), its results (section 5) and its referee (section 6, points 1, 3 and 8),
+before any of the computations below. It changes no earlier label, trains no flow, and is not a verdict on D26. **It
+decides, by a rule fixed now, whether T-068's flow part (a known-answer test of φ on the edge surrogate) is run at
+all.**
+
+*Why.* R6-SHUF-KA3-KNN found the Σmν edge closing about a quarter of the kNN gap between the plain surrogate and the
+data (D6 marginally "toward"), and its referee found the data's D6 kNN value strongly k-dependent (1.247 at k = 20,
+1.527 at k = 100) while the surrogates are nearly flat in k. A likely reason is the data's row discreteness: the data's
+rows are drawn with replacement from finite weighted chains (`flowshift.variant_difference`), so they repeat, and kNN
+distances at small k fall on repeated points; the surrogates' rows are all distinct. The referee recommended, before
+any flow test: about 20 seeds, k ∈ {20, 50, 100, 200}, and P and E matched to the data's discreteness.
+
+*Seen before this addendum.* Everything in sections 5–7 and log.md, in particular `results/r6_shuf.json` (`knn`, seeds
+0–4, k = 20 and 100) and `results/r6_ka3_knn.json` (P, E, E_D at seeds 25–29). The referee's discreteness resampling
+(rows repeated as in the chains) "did not reproduce the data's k pattern" (referee; computed outside the run; its
+construction is not recorded). No kNN value at k = 50 or 200, none at seeds 30–49, and none on a
+discreteness-matched surrogate has been computed by our code.
+
+*Samples* (N = `r6_n` = 100,000 rows per side and seed; variants D6, DS, D5 as in section 2.8):
+- **Data**: the data's rows by `flowshift.variant_difference` from the cached chains (as R6-SHUF), seeds 0–19.
+  *Check (a):* seeds 0–4 at k = 20 and 100 must reproduce `r6_shuf.json`'s `knn.per_seed` within 10⁻⁹, else the record
+  is "not evaluable (data reproduction)".
+- **P** and **E**: R6-SHUF-KA3-KNN's plain and edge surrogates (same code and streams), seeds 30–49.
+- **Pd** and **Ed** (discreteness-matched): for each side, a finite pool of the chain's size is drawn from the
+  surrogate (Pd: `sur_sample`; Ed: the same rejection-truncated sampler as E) and given the chain's own weight vector
+  (the cached chain's weights, randomly permuted); the N rows are then drawn with replacement from the two pools by
+  `flowshift.variant_difference`, exactly as the data's rows are drawn from the chains (the same DS permutation and D5
+  column drop). Seeds 30–49; streams `default_rng(o + seed)` with offsets o = 12000 (DES pool), 13000 (CMB pool),
+  14000 (weight permutations) and the data's offsets for the resampling. So Pd and Ed have the data's repetition
+  pattern in distribution.
+- kNN: `flowshift.knn_nsigma_multi` at k ∈ {20, 50, 100, 200} on every sample, seed and variant.
+
+*Readouts.* For every sample and variant: the 20-seed mean and standard deviation per k; the k-slope
+s = n(k = 20) − n(k = 200) per seed and its mean; the fraction of repeated rows (rows equal to an earlier row) for the
+data and for Pd, Ed (P and E have none). Paired comparisons by seed index (Ed against Pd, E against P): Δ and its paired
+standard error σ = s(Δ)/√20.
+
+*Readings, fixed now (descriptive; the kNN estimator is uncalibrated, section 2.8).*
+1. **Discreteness and the k pattern (D6).** "discreteness explains the data's k-dependence" if the data's mean D6
+   slope lies within 2 combined standard errors of Pd's and more than 2 from P's; "discreteness does not explain it"
+   if it is more than 2 from both; "undetermined" otherwise.
+2. **The edge at matched discreteness**, per variant at k = 100: the gap G_v = m_v(data) − m_v(Pd) and the movement
+   M_v = sign(G_v)·(m_v(Ed) − m_v(Pd)) with paired σ_v; the share closed c_v = M_v / |G_v| (if |G_v| > 2 combined
+   standard errors; otherwise "no gap at matched discreteness").
+3. **Decision on T-068's flow part (fixed now).** The flow test on E is run only if, at k = 100, M_v > 2σ_v **and**
+   c_v ≥ 0.5 for D6 and for DS (the edge closes at least half of the gap at the data's discreteness in the variants
+   that φ's numerator uses). Otherwise the flow part is **not run**: T-068 closes with this test, and the flow
+   part is recorded as not worth running, with the reason. "No gap at matched discreteness" in D6 and DS also closes it
+   (then the gap of section 2.11 was discreteness, and a flow test on E would test nothing the data need).
+
+*Expected (stated now).* Pd and Ed show a data-like k-slope (reading 1 "explains"), and at matched discreteness the
+gap shrinks; the edge closes about a quarter of what remains (as at k = 100 in section 2.11), so the flow part is not
+run. Running it would need the TensorFlow environment again (CLAUDE.local.md); the decision above is made first.
+
+*Runtime and code.* kNN only, project venv, cache only (the chains are read from the cache as in R6-SHUF; nothing is
+downloaded): 5 samples × 20 seeds × 3 variants = 300 `knn_nsigma_multi` calls with four k values, about 6–8 s each
+(5.5 s for two k in section 2.11), about 30–40 min. *Measured at implementation (offline test, before any
+run):* one call with four k values takes about 20 s, so the run takes about 100–110 min.
+*Implementation choices fixed before any run:* Pd and Ed pools are converted to the chains' physical units
+(center + scale·z, R6's column order, checked against the surrogate and `r6_shuf.json`) so they go through the data's
+own code path; combined standard errors are √(se_data² + se_X²) of the seed-wise slopes (reading 1) and
+√(s_data²/n + s_Pd²/n), unpaired (reading 2); "within 2" means ≤ 2 and "more than 2" means > 2; reading 3 runs the
+flow part at c_v = 0.5 exactly but not at M_v = 2σ_v exactly; a non-finite kNN value makes the record "not evaluable"
+(decision "not decided"); the reading-3 texts are "run the flow test on E" and "flow part not run: T-068 closes with
+this test (the flow part is not worth running)", with the reason. A PARAMS switch `"r6_ka3_knn2": False` (true only for the formal
+run, set back afterwards), `"r6_ka3_knn2_seeds_data": [0, 19]`, `"r6_ka3_knn2_seeds_sur": [30, 49]`,
+`"r6_ka3_knn2_k": [20, 50, 100, 200]`, `"r6_ka3_knn2_offsets": [12000, 13000, 14000]`, `"r6_ka3_knn2_c_min": 0.5`;
+the same guard as `r6_ka3_knn` (refused with any retrain or `r6_ka`/`r6_ka2`/`r6_ka3_knn` true). Output
+`results/r6_ka3_knn2.json` and a key `r6_ka3_knn2` in the run summary. Offline tests: the discreteness-matched sampler
+(pool sizes, weights, repetition), check (a) on synthetic records, every reading branch, the guard.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
@@ -1673,6 +1746,7 @@ How a coding agent answers "what if" questions about this study without touching
 | `r6_ka`, `r6_ka_seeds`, `r6_ka_family`, `r6_ka_exact`, `r6_ka_seed_offsets` | run R6-SHUF-KA (README 2.9): ten seeds × three flows on the synthetic family; the family; the registered exact values; the generators of the D6 rows and the (S) permutation | `r6_ka` `False` (true only for the formal run, about 6–7 h in venv-tf, with R6, R6-NOMNU and R6-SHUF read); the rest pre-registered (an exploration may use fewer seeds, e.g. `--set r6_ka=True --set r6_ka_seeds=[15,16]`, about 80 min, writing only to its own folder; at least two seeds) | no download |
 | `r6_ka2`, `r6_ka2_seeds`, `r6_ka2_file`, `r6_ka2_sha256`, `r6_ka2_exact`, `r6_ka2_seed_offsets` | run R6-SHUF-KA2 (README 2.10): ten seeds × three flows on the Gaussian-mixture surrogate of the two chains; the committed surrogate and its hash; the registered exact values; the generators of the D6 rows and the (S) permutation | `r6_ka2` `False` (true only for the formal run, about 5–6.5 h in venv-tf, with R6, R6-NOMNU, R6-SHUF and R6-SHUF-KA read; refused together with `r6_ka` or `r6_shuf_retrain`); the rest pre-registered (an exploration may use fewer seeds, e.g. `--set r6_ka2=True --set r6_ka2_seeds=[25,26]`, about 80 min plus the exact values, writing only to its own folder; at least two seeds); the surrogate is never refitted (`explore/t063_surrogate_design.py` shows how it was made) | no download |
 | `r6_ka3_knn`, `r6_ka3_knn_seeds`, `r6_ka3_knn_k`, `r6_ka3_knn_des_range`, `r6_ka3_knn_cmb_min`, `r6_ka3_knn_accept_expected`, `r6_ka3_knn_accept_tol` | run R6-SHUF-KA3-KNN (README 2.11, T-068 kNN part): the kNN pre-check of the surrogate with the Σmν edge restored by rejection; reuses `r6_ka2_file`, `r6_ka2_sha256`, `r6_ka2_seed_offsets` and `r6_n` | `r6_ka3_knn` `False` (true only for the formal run; refused unless `r6_retrain`, `r6_nomnu_retrain`, `r6_shuf_retrain`, `r6_ka` and `r6_ka2` are false); the rest pre-registered (`accept_expected` is for display, the run recomputes it in full precision). An exploration may use fewer seeds or another cut, e.g. `--set r6_ka3_knn=True --set r6_ka3_knn_seeds=[25,26]`. One 100,000-row kNN call took 5.5 s in the offline test (single thread), so the formal run's 45 calls take about 5 min | no download |
+| `r6_ka3_knn2`, `r6_ka3_knn2_seeds_data`, `r6_ka3_knn2_seeds_sur`, `r6_ka3_knn2_k`, `r6_ka3_knn2_offsets`, `r6_ka3_knn2_c_min` | run R6-SHUF-KA3-KNN2 (README 2.12, T-068): the referee's test (e), kNN on the data (check (a) against `r6_shuf.json`), P, E and the discreteness-matched Pd, Ed; reuses `r6_ka2_file`, `r6_ka2_sha256`, `r6_ka2_seed_offsets`, `r6_ka3_knn_des_range`, `r6_ka3_knn_cmb_min`, `r6_shuf_seed_offsets`, `r6_shuf_prior` and `r6_n` | `r6_ka3_knn2` `False` (true only for the formal run; refused with any retrain or `r6_ka`/`r6_ka2`/`r6_ka3_knn` true); the rest pre-registered; seeds are inclusive ranges and the data range must include 0–4. An exploration may use fewer surrogate seeds, e.g. `--set r6_ka3_knn2=True --set r6_ka3_knn2_seeds_sur=[30,34]`. One 100,000-row kNN call with four k took about 20 s in the offline test, so the formal run's 300 calls take about 100–110 min | no download; chains from the cache |
 
 - Rerun with an override: `python -m astrolab explore 008-m03-s8-des-y6-cmb-parameter-difference --tag <topic> --set KEY=VALUE`
   (outputs in `explore/<date>-<topic>/`, not committed; about 70 s from cache: R6, R6-NOMNU and R6-SHUF are read,
