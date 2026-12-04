@@ -17,6 +17,8 @@ from astrolab.results import to_jsonable
 from screen import (AP_TABLES, ASTROMETRIC_TYPES, FLAME_COLS, ORBIT_ERR_PARAMS, ORBIT_RAW_COLUMNS, SCHEMAS,
                     mass_function_subquery, orbit_from, screen_adql, screen_from_where)
 import selection as sel
+import nuv
+from nuv import _num, parse_asu_tsv, sep_arcsec   # shared with T-094 (nuv.py)
 
 # Knobs (AGENTS.md section 2). Read inside main(); saved with the results.
 PARAMS = {
@@ -49,7 +51,10 @@ PARAMS = {
                  "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5,
                  # T-081 (2026-12-03): DR4 parallax bias (gaia_source.tentative_parallax_bias, subtracted) and the
                  # 7 micro-arcsec floor of the DR4 dormant-black-hole paper (arXiv:2612.04279, Sect. 2.1)
-                 "plx_floor_mas": 0.007},
+                 "plx_floor_mas": 0.007,
+                 # T-094 (2026-12-04): empirical NUV test of the inner-pair alternative (README section 2); the
+                 # pre-registered values are nuv.DEFAULTS; a partial dict here is merged with them in main()
+                 "t094": dict(nuv.DEFAULTS)},
 }
 
 # Per-release constants. Part of the pre-registration (README DR4 addendum): changes are recorded.
@@ -139,7 +144,7 @@ SOLUTION_KEY = ["source_id", "nss_solution_type", "period", "a_thiele_innes", "b
 # so results/ never mixes files of two releases.
 OUTPUTS = ["targets", "reproduction", "vetting_controls", "bh_candidates", "screen_points", "ns_recall",
            "dr4_screen_query", "reference_ids", "survivors_dr4", "new_candidates_dr4", "new_candidate_ids_dr4_a",
-           "new_candidate_ids_dr4_b", "summary", "release", "catalogue_record"]
+           "new_candidate_ids_dr4_b", "summary", "release", "catalogue_record", "nuv_record"]
 IDS_PER_FILE = 25000   # S3 ids in full over two files: < 50,000 screen rows -> each file < 1 MB
 
 RESULT_MAX_BYTES = 1024**2       # AGENTS.md section 1: each results file < 1 MB
@@ -523,7 +528,7 @@ POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max
                      "t086_ps_sd_mas": 0.015, "t086_match_pct": 16,
                      "t087_k_cut": 18.6, "t087_a0_cut": 40.7, "t087_window": [0.3, 0.5], "t087_min_n": 30, "t087_n_real": 20,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
-                     "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5}
+                     "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5, "t094": dict(nuv.DEFAULTS)}
 
 # DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
 # companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
@@ -907,40 +912,6 @@ GALEX_TABLE = "II/335/galex_ais"          # GUVcat_AIS GR6+7 (T-088's "II/335/gr
 GALEX_COLS = ("RAJ2000", "DEJ2000", "NUVmag", "e_NUVmag", "FUVmag", "e_FUVmag")
 
 
-def parse_asu_tsv(text):
-    """Rows of a VizieR ASU TSV reply as dicts of strings: '#' lines skipped, then the header line, the unit
-    line and the dashes line; the data rows follow the dashes line (none: an empty list). An empty result has
-    only the '#Column' lines (no header): their names are returned with no rows. A '#INFO Error=' line raises."""
-    for ln in text.splitlines():
-        if ln.startswith("#INFO") and "Error=" in ln:
-            raise RuntimeError("VizieR error: " + ln.split("Error=", 1)[1].strip()[:200])
-    lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
-    if not lines:
-        cols = [ln.split("\t")[1].strip() for ln in text.splitlines()
-                if ln.startswith("#Column") and len(ln.split("\t")) > 1]
-        return cols, []
-    names = lines[0].split("\t")
-    dash = next((i for i, ln in enumerate(lines) if all(c.strip() and set(c.strip()) <= {"-"} for c in ln.split("\t"))),
-                None)
-    if dash is None:
-        return names, []
-    return names, [dict(zip(names, ln.split("\t"))) for ln in lines[dash + 1:]]
-
-
-def sep_arcsec(ra1, dec1, ra2, dec2):
-    r1, d1, r2, d2 = map(np.radians, (ra1, dec1, ra2, dec2))     # haversine (accurate at arcsec scales)
-    h = np.sin((d2 - d1) / 2) ** 2 + np.cos(d1) * np.cos(d2) * np.sin((r2 - r1) / 2) ** 2
-    return float(np.degrees(2 * np.arcsin(np.sqrt(min(1.0, h)))) * 3600.0)
-
-
-def _num(x):
-    try:
-        v = float(str(x).strip())
-    except ValueError:
-        return None
-    return None if not np.isfinite(v) else v
-
-
 def uv_reading(rows, has_nuv_column):
     if rows and not has_nuv_column:
         return "not evaluable"
@@ -1059,6 +1030,30 @@ def catalogue_records(ctx, label, results_dir=None):
           "note": "read by every later run instead of querying; changing it needs a new to-do item",
           "t088": t088, "t089": t089}
     return t088, t089, fr
+
+
+def t094_source_inputs(f_rows, ph):
+    """T-094: the source's DR4 parallax, its error and bias, the parallax floor and T-082's parallax-free M2 medians
+    (from the rows of this run; no network)."""
+    row = next((r for r in f_rows if "_t085_args" in r and int(r["source_id"]) == T085_SID), None)
+    if row is None or "m2_parallax_free" not in row.get("t082", {}):
+        return None
+    p, bias = row["_t085_args"][0], row["_t085_args"][1]
+    return {"source_id": T085_SID, "parallax_dr4": float(p["parallax"]), "parallax_error_dr4": float(p["parallax_error"]),
+            "parallax_bias": float(bias), "plx_floor_mas": float(ph["plx_floor_mas"]),
+            "m2": {k: float(v) for k, v in row["t082"]["m2_parallax_free"].items()}}
+
+
+def t094_record(ctx, src, params, t088_rec, results_dir=None):
+    """README section 2, T-094: (readings, frozen content or None). The DR3 position, G and BP-RP are T-088's
+    (frozen in catalogue_record.json); without them nothing is queried."""
+    prm = {**nuv.DEFAULTS, **(post_hoc_params(params).get("t094") or {})}
+    pos = (t088_rec or {}).get("position") or {}
+    vals = {k: _num(pos.get(k)) for k in ("ra", "dec", "g", "bp_rp")}
+    rd_ = Path(results_dir) if results_dir is not None else Path(__file__).parent / "results"
+    if not (rd_ / f"{nuv.NUV_RECORD}.json").exists() and (None in vals.values() or not np.isfinite(src["parallax_bias"])):
+        return {"status": "not evaluable (no DR3 position or parallax bias)"}, None
+    return nuv.nuv_record(ctx, {**src, **vals}, prm, rd_)
 
 
 def fetch_parallax_bias(ctx, schema, label, ids):
@@ -1404,6 +1399,9 @@ def dr4_criteria(params, rel, res, sol_all, target_recs, screen_df, screen_n, re
             post["t086"] = t086(f_rows, t085_sample, params, ok)   # T-086 (post hoc)
             post["t087"] = t087(f_rows, t085_sample, params, post["t086"].get("match"))   # T-087 (post hoc)
             post["t088"] = {"margins": t088_margins(f_rows, params, post["t087"])}    # T-088 (post hoc)
+            src94 = t094_source_inputs(f_rows, ph)                                     # T-094 (post hoc)
+            if src94 is not None:
+                post["_t094_src"] = src94
         for row85 in f_rows:
             row85.pop("_t085_args", None)
         post["t082"] = {"n": len(t82), "n_evaluated": len(ok),
@@ -1631,6 +1629,11 @@ def main(ctx):
             dr4["_post_hoc"]["t088"]["record"] = t088_rec
             dr4["_post_hoc"]["t089"] = t089_rec
             out[CATALOGUE_RECORD] = frozen
+        src94 = dr4.get("_post_hoc", {}).pop("_t094_src", None)   # T-094 NUV test, frozen (README 2, T-094)
+        if src94 is not None:
+            dr4["_post_hoc"]["t094"], nuv_frozen = t094_record(ctx, src94, params, t088_rec)
+            if nuv_frozen is not None:
+                out[nuv.NUV_RECORD] = nuv_frozen
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}
