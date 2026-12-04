@@ -1062,9 +1062,13 @@ def test_exploration_checkpoint_roots_are_separate(tmp_path, monkeypatch):
         assert run._store_root(explore, None, name) == tmp_path / "cache" / f"{name}_explore" / "2026-11-22-x"
         assert run._store_root(explore, tmp_path / "given", name) == tmp_path / "given"
     src = (run.HERE / "run.py").read_text(encoding="utf-8")
-    for name in ("s010_sel_mocks", "s010_selfit_mocks", "s010_err_mocks", "s010_errcal_mocks"):
+    for name in ("s010_sel_mocks", "s010_selfit_mocks", "s010_err_mocks"):
         assert src.count(f'_store_root(ctx, store_root, "{name}")') == 1
         assert src.count(f'"{name}"') == 1          # no other path builds the formal root
+    # R1-ERRCAL and R1-KFREE (README 2.13) name their roots in their specs; one call site builds both
+    assert src.count('_store_root(ctx, store_root, spec["store"])') == 1
+    for name in ("s010_errcal_mocks", "s010_kfree_mocks"):
+        assert src.count(f'"store": "{name}"') == 1 and src.count(f'"{name}"') == 1
 
 
 # ---------------------------------------------------------------------------------------------

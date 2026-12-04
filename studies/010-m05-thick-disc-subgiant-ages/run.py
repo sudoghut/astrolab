@@ -124,6 +124,9 @@ PARAMS = {
     "floor3_g": [2.0, 2.4], "floor3_n_mock": 50, "floor3_variants": ["S15N", "Full"], "floor3_seed_tag": 75,
     "floor3_top_frac": 0.05, "floor3_top_share": 0.5, "floor3_pile": [9.85, 9.95], "floor3_pile_range": [9.35, 10.45],
     "floor3_pile_factor": 2.0, "floor3_frac_min": 0.05,
+    # R1-KFREE (README 2.13, T-092, post hoc): run alone with "parts": ["kfree"]
+    "kfree_f": [2.0, 2.4, 2.81], "kfree_bins": [1], "kfree_kmax": 6, "kfree_n_mock": 50, "kfree_seed_tag": 92,
+    "kfree_seed_tag_indep": 192, "kfree_stop_h": 16.0,
 }
 
 
@@ -457,10 +460,10 @@ def fit_mixB(C, model, seq=None, th=None, rng=None):
 def main(ctx):
     P = dict(PARAMS)
     parts = list(P["parts"])
-    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3")
+    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3", "kfree")
                         for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
-                         f"'errmm', 'floor', 'floor2', 'floor3'], got {parts}")
+                         f"'errmm', 'floor', 'floor2', 'floor3', 'kfree'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['selfit'] runs alone (it reads r1_sel.json and keeps its own records)")
     if "err" in parts and len(parts) > 1:
@@ -475,6 +478,8 @@ def main(ctx):
     if "floor" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['floor'] runs alone (it reads r1_selfit.json, r1_err.json, r1_errcal.json "
                          "and r1_errmm.json and keeps its own records)")
+    if "kfree" in parts and len(parts) > 1:
+        raise ValueError('R1-KFREE runs alone: "parts": ["kfree"] (README 2.13)')
     if "floor3" in parts and len(parts) > 1:
         raise ValueError('R1-FLOOR3 runs alone: "parts": ["floor3"] (README 2.12)')
     if "floor2" in parts and len(parts) > 1:
@@ -500,6 +505,8 @@ def main(ctx):
         out = main_floor2(ctx, P)
     if "floor3" in parts:
         out = main_floor3(ctx, P)
+    if "kfree" in parts:
+        out = main_kfree(ctx, P)
     return out
 
 
@@ -2399,13 +2406,19 @@ def errcal_evaluate(P, sets, results, times, dfit, rfit, pmodels):
             "labels": {v: variants[v]["label"] for v in selaux.R1_VARIANTS}}
 
 
-def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recorded_err=None):
-    """R1-ERRCAL (README 2.8, T-059). Writes r1_errcal.json; r1_sel.json, r1_selfit.json and r1_err.json are
-    read, never written."""
+ERRCAL_SPEC = {"name": "R1-ERRCAL", "out": "r1_errcal", "suffix": "_errcal", "store": "s010_errcal_mocks",
+               "check_src": "r1_err", "rule": "README 2.8"}
 
+
+def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recorded_err=None, spec=None):
+    """R1-ERRCAL (README 2.8, T-059). Writes r1_errcal.json; r1_sel.json, r1_selfit.json and r1_err.json are
+    read, never written. spec (README 2.13, R1-KFREE): the same calibration under another name, output, store,
+    check (a) and evaluation; recorded_err is then the record that check (a) compares against."""
+    spec = spec or ERRCAL_SPEC
+    name = spec["name"]
     t_start = time.time()
     if hasattr(ctx, "record_suffix"):
-        ctx.record_suffix = "_errcal"            # provenance_errcal.json, run_info_errcal.json
+        ctx.record_suffix = spec["suffix"]       # provenance_errcal.json, run_info_errcal.json (R1-ERRCAL)
     C = Ctx(P)
     df = load(ctx, P)
     F = flags(df, P)
@@ -2425,7 +2438,8 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
         return json.loads((HERE / "results" / f"{name}.json").read_text(encoding="utf-8"))
     rec = recorded if recorded is not None else load_res("r1_sel")
     rfit = recorded_fit if recorded_fit is not None else load_res("r1_selfit")
-    rerr = recorded_err if recorded_err is not None else load_res("r1_err")
+    rerr = recorded_err if recorded_err is not None else load_res(spec["check_src"])
+    check_a = spec.get("check", errcal_data_check)
     # pass tables and pools of the R1-ERRCAL bins (as main_err)
     pools, coefs = {}, {}
     for b in bins:
@@ -2442,14 +2456,14 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
                 recd = rec["data_fits"][f"{v}_{b}"]
                 x = r1_data_refit(C, df, F, b, v, coefs[b], f, nulls=True)
                 if x["n"] != recd["n"]:
-                    raise RuntimeError(f"R1-ERRCAL data bin {v} {b}: n = {x['n']} differs from r1_sel.json ({recd['n']})")
+                    raise RuntimeError(f"{name} data bin {v} {b}: n = {x['n']} differs from r1_sel.json ({recd['n']})")
                 pm = recd["power_models"]["primary"]          # R1-SEL-FIT's primary power model, floor 0.12
                 pmodels[(v, b)] = pm
                 r1d[(f, v, b)] = {"variant": v, "_n": x["n"], "_starts": x["_starts"], "skewnorm": x["skewnorm"],
                                   "splitnorm": x["splitnorm"], "power_models": {"primary": pm}}
                 dfit[(f, v, b)] = _clean(x)
-                mism += errcal_data_check(x, rerr, P, b)
-                ctx.log(f"R1-ERRCAL data f={f} {v} bin {b}: K={x['k']} d={x['d']:.3f} "
+                mism += check_a(x, rerr, P, b)
+                ctx.log(f"{name} data f={f} {v} bin {b}: K={x['k']} d={x['d']:.3f} "
                         f"skewnorm={x['skewnorm']} splitnorm={x['splitnorm']}")
     out = {"status": None, "n_mock": nmock,
            "seed_tags": [int(P["errcal_seed_tag"]), int(P["errcal_seed_tag_indep"])],
@@ -2461,16 +2475,17 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
            "data_fits": {selaux.ffmt(f): {v: [dfit[(f, v, b)] for b in bins] for v in selaux.R1_VARIANTS} for f in fs},
            "power_models": {v: [pmodels[(v, b)] for b in bins] for v in selaux.R1_VARIANTS}}
     if mism:
-        out["status"] = "not evaluable (reproduction): data fits at f differ from r1_err.json companion_refits"
+        out["status"] = (f"not evaluable (reproduction): data fits at f differ from {spec['check_src']}.json "
+                         + ("companion_refits" if spec["check_src"] == "r1_err" else "data_fits"))
         out["label"] = selaux.errcal_label(fs, {}, reproduction_ok=False)
         out["labels"] = {v: out["label"] for v in selaux.R1_VARIANTS}
-        out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
-        ctx.save("r1_errcal", out)
-        return {"R1-ERRCAL": out["label"], "status": out["status"]}
+        out.update({"runtime_h": (time.time() - t_start) / 3600, **spec.get("params", {"params": P})})
+        ctx.save(spec["out"], out)
+        return {name: out["label"], "status": out["status"]}
     sets = selaux.errcal_sets(fs, bins, P["mechs"])
-    root = _store_root(ctx, store_root, "s010_errcal_mocks")
-    store = selaux.MockStore(root, _sel_key(P, df), name="R1-ERRCAL", rule="README 2.8")
-    ctx.log(f"R1-ERRCAL checkpoints: {store.dir} ({'resumed with consent' if store.resumed else 'new or continued'})")
+    root = _store_root(ctx, store_root, spec["store"])
+    store = selaux.MockStore(root, _sel_key(P, df), name=name, rule=spec["rule"])
+    ctx.log(f"{name} checkpoints: {store.dir} ({'resumed with consent' if store.resumed else 'new or continued'})")
     # README 2.8 amendment 11 (gate 1): the mock inputs (the 18 data and null fits at f) are fixed by the first
     # session; a later session must reproduce them exactly, else it stops before any mock
     side = Path(store.dir) / "errcal_data_fits.json"
@@ -2478,7 +2493,7 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
     if side.exists():
         if side.read_text(encoding="utf-8") != cur:
             store.release()
-            raise RuntimeError("R1-ERRCAL refused: the data and null fits at f differ from the first session's "
+            raise RuntimeError(f"{name} refused: the data and null fits at f differ from the first session's "
                                "(the same thread settings are required in every session, README 2.8 amendment 11)")
     else:
         side.write_text(cur, encoding="utf-8")
@@ -2491,13 +2506,15 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
         return errcal_rngs(seed, P, k, j)
     try:                                           # the lock is released on every path; checkpoints stay
         results, state, proj_log = selaux.run_mock_sets(sets, nmock, store, run_one, make_rng, P["errcal_stop_h"],
-                                                        ctx.log, cut=errcal_cut, name="R1-ERRCAL", rule="README 2.8")
+                                                        ctx.log, cut=errcal_cut, name=name, rule=spec["rule"])
         mock_info = {"n_sets": len(sets), "projections": proj_log, "elapsed_h_total": store.elapsed_s() / 3600,
                      "resumed": store.resumed, "resumes": store.resumes(),
                      "stop_limit_h": store.limit_h if store.limit_h is not None else P["errcal_stop_h"]}
     finally:
         store.release()
     ev = errcal_evaluate(P, sets, results, {k: st["times"] for k, st in state.items()}, dfit, rfit, pmodels)
+    if "post" in spec:                             # README 2.13: R1-KFREE's readings replace the 2.8 verdicts
+        ev = spec["post"](P, ev, rerr)
     out.update(ev)
     if nmock != 50:                                # as 2.6 and 2.7: labels need 50 mocks in every set
         out["status"] = f"no label (exploration with {nmock} mocks per set; the label needs 50)"
@@ -2507,10 +2524,121 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
     else:
         out["status"] = "evaluated"
     out["mocks"] = mock_info
-    out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
-    ctx.save("r1_errcal", out)
-    return {"R1-ERRCAL": out["label"], "S15N": out["labels"]["S15N"], "Full": out["labels"]["Full"],
+    out.update({"runtime_h": (time.time() - t_start) / 3600, **spec.get("params", {"params": P})})
+    ctx.save(spec["out"], out)
+    return {name: out["label"], "S15N": out["labels"]["S15N"], "Full": out["labels"]["Full"],
             "status": out["status"]}
+
+
+# =============================================================================================
+# R1-KFREE (README 2.13, T-092): R1-ERRCAL's calibration of the deciding bin with K = 1-6
+# =============================================================================================
+KFREE_CANNOT = "cannot resolve"
+KFREE_DISJOINT = "almost disjoint"
+KFREE_NOT = "not almost disjoint"
+
+
+def kfree_params(P):
+    """README 2.13: the copy of PARAMS R1-ERRCAL's code runs on: kmax = kfree_kmax and the errcal_* settings
+    replaced by the kfree_* ones."""
+    return dict(P, kmax=int(P["kfree_kmax"]), errcal_f=[float(x) for x in P["kfree_f"]],
+                errcal_bins=[int(b) for b in P["kfree_bins"]], errcal_n_mock=int(P["kfree_n_mock"]),
+                errcal_seed_tag=int(P["kfree_seed_tag"]), errcal_seed_tag_indep=int(P["kfree_seed_tag_indep"]),
+                errcal_stop_h=float(P["kfree_stop_h"]))
+
+
+def kfree_data_check(x, rcal, P, b, tol=1e-9):
+    """README 2.13 check (a): at an f that R1-ERRCAL ran, the K = 1-4 data fits equal r1_errcal.json's data_fits
+    (every parameter within tol), and where R1-ERRCAL fitted K = 5 (its k5), the K = 5 fit equals it. At an f
+    R1-ERRCAL did not run (2.4) there is nothing to compare. Returns the list of mismatches."""
+    fk = selaux.ffmt(x["f"])
+    tag = f"{x['variant']}_{b}@f={fk}"
+    recs = (rcal.get("data_fits") or {}).get(fk)
+    if recs is None:
+        return []
+    try:
+        rec = recs[x["variant"]][list(rcal["bins"]).index(int(b))]
+    except (KeyError, ValueError, IndexError):
+        return [f"{tag}.missing"]
+    bad = []
+
+    def cmp(nm, a, c):
+        a, c = np.asarray(a, float), np.asarray(c, float)
+        if a.shape != c.shape or not np.all(np.abs(a - c) <= tol):
+            bad.append(f"{tag}.{nm}")
+    for K in ("1", "2", "3", "4"):
+        if K not in rec.get("fits", {}) or K not in x["fits"]:
+            bad.append(f"{tag}.fits.{K}.missing")
+        else:
+            cmp(f"fits.{K}", x["fits"][K], rec["fits"][K])
+    if rec.get("k5") is not None:
+        if "5" not in x["fits"]:
+            bad.append(f"{tag}.fits.5.missing")
+        else:
+            cmp("fits.5", x["fits"]["5"], rec["k5"])
+    return bad
+
+
+def kfree_reading(dec):
+    """README 2.13 reading 1 of one evaluated bin decision (r1_decide plus the power-model flag)."""
+    if not dec["resolvable"]:
+        return KFREE_CANNOT
+    return KFREE_DISJOINT if dec["almost_disjoint"] else KFREE_NOT
+
+
+def kfree_post(P, ev, rcal):
+    """README 2.13 readings from errcal_evaluate's output (P: the kfree_params copy; rcal: r1_errcal.json).
+    Per variant and f: the bin reading (or the 2.8 not-evaluable status), and at the f R1-ERRCAL ran the
+    conditional 2.1 verdict with this bin from R1-KFREE and the other four as R1-ERRCAL recorded them. The 2.8
+    five-bin verdicts of errcal_evaluate (other bins from R1-SEL-FIT) are removed: they do not apply here."""
+    fs = [float(x) for x in P["errcal_f"]]
+    (b,) = [int(x) for x in P["errcal_bins"]]
+    lohi = list(P["r1_bins"][b])
+    variants = {}
+    for v in selaux.R1_VARIANTS:
+        per_f = ev["variants"][v]["per_f"]
+        readings, cond = {}, {}
+        for f in fs:
+            fk = selaux.ffmt(f)
+            e = per_f[fk]
+            for key in ("verdict", "median_edge", "n_resolvable", "n_almost_disjoint", "metal_rich_from_r1_selfit"):
+                e.pop(key, None)
+            if e["status"] != "evaluated":
+                readings[fk] = e["status"]
+                continue
+            (dec,) = e["bins"]
+            readings[fk] = kfree_reading(dec)
+            e["reading"] = readings[fk]
+            rc = ((rcal.get("variants") or {}).get(v, {}).get("per_f") or {}).get(fk)
+            if rc is None or rc.get("status") != "evaluated":
+                continue
+            others = [x for x in rc["bins"] if list(x["bin"]) != lohi] + list(rc["metal_rich_from_r1_selfit"])
+            if len(others) != len(P["r1_bins"]) - 1:
+                raise RuntimeError(f"R1-KFREE: r1_errcal.json {v} f={fk} does not hold the other four bins")
+            verdict, med = selaux.r1_verdict(others + [dec], P["min_bins"], P["edge_range"])
+            cond[fk] = {"verdict": verdict, "median_edge": med,
+                        "r1_errcal_verdict": rc.get("verdict"),
+                        "n_resolvable": sum(1 for x in others + [dec] if x["resolvable"]),
+                        "n_almost_disjoint": sum(1 for x in others + [dec] if x["resolvable"] and x["almost_disjoint"]),
+                        "note": "mixed K rules: this bin K = 1-6 (R1-KFREE), the other metal-poor bins K = 1-4 "
+                                "(R1-ERRCAL), the metal-rich bins R1-SEL-FIT"}
+        variants[v] = {"per_f": per_f, "readings": readings, "conditional_verdicts": cond,
+                       "label": "; ".join(f"at f = {fk}: {r}" for fk, r in readings.items())}
+    out = dict(ev, variants=variants)
+    out["label"] = variants["S15E"]["label"]
+    out["labels"] = {v: variants[v]["label"] for v in selaux.R1_VARIANTS}
+    return out
+
+
+def main_kfree(ctx, P, store_root=None, recorded=None, recorded_fit=None, recorded_cal=None):
+    """R1-KFREE (README 2.13, T-092): R1-ERRCAL's code on kfree_params(P). Writes r1_kfree.json; r1_sel.json,
+    r1_selfit.json and r1_errcal.json are read, never written."""
+    P2 = kfree_params(P)
+    spec = {"name": "R1-KFREE", "out": "r1_kfree", "suffix": "_kfree", "store": "s010_kfree_mocks",
+            "check_src": "r1_errcal", "check": kfree_data_check, "post": kfree_post, "rule": "README 2.13",
+            "params": {"params": P, "params_effective": P2}}
+    return main_errcal(ctx, P2, store_root=store_root, recorded=recorded, recorded_fit=recorded_fit,
+                       recorded_err=recorded_cal, spec=spec)
 
 
 # =============================================================================================
@@ -3517,7 +3645,7 @@ def errmm_boot_left_s(b_left, a_times, b_times):
 def params_ok_except(P, rec_params, prefixes):
     """The recorded params equal the current PARAMS except parts and the keys starting with one of prefixes
     (keys added by later parts, which the recorded run could not have)."""
-    later = tuple(prefixes) + ("floor3_",)          # floor3_* added by README 2.12 (T-075) after every recorded run
+    later = tuple(prefixes) + ("floor3_", "kfree_")  # added by README 2.12 (T-075) and 2.13 (T-092) after every recorded run
     keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(later)}
     return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
         json.dumps(keep(rec_params), sort_keys=True)
