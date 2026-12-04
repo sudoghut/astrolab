@@ -1880,7 +1880,13 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   replicate fits: 1,600 units in 32 sets of 50. R1-KFREE's null mocks in this bin took 14–17 s (S15E) and 7–8.5 s (S15N)
   at 2.4 and 2.81; the constrained fits add about 27 L-BFGS-B runs at K = 5–6 per mock (+40–60%), so about 22 s and
   11 s per part-A/B mock and 15 s and 7.5 s per replicate: 600 × 22 + 600 × 11 + 200 × 15 + 200 × 7.5 s ≈ 6.8 h, plus
-  the data fits (about 1–2 h), i.e. 8–9 h, on a machine with the default thread settings (recorded). Checkpoints per
+  the data fits (about 1–2 h), i.e. 8–9 h, on a machine with the default thread settings (recorded). *Measured at
+  implementation, before any registered fit* (non-registered streams, seed 12345; another study's formal run was using
+  the machine at the same time, so these are upper values): one constrained data fit (S15E, F = 2.81, nodip, K = 1–6
+  with 41–42 starts each) took 126 s; one part-A mock from it (S15E, F = 2.81, e = r·τ) took 16.2 s (12.1 s for the
+  K = 1–6 rule, 4.1 s for the constrained fits). Projection: 12 data fits ≈ 0.4 h; parts A and B 600 × 16 s (S15E)
+  + 600 × 10 s (S15N, scaled by R1-KFREE's S15N/S15E ratio) ≈ 4.4 h; bootstrap 200 × 14 s + 200 × 7.5 s ≈ 1.2 h; in
+  all about 6 h (at most about 8 h if the machine stays shared), well inside the 16 h stop. Checkpoints per
   mock in the system cache (`s010_vfnull_mocks`; explorations under `s010_vfnull_mocks_explore/<date>-<tag>`), keyed by
   PARAMS and code; projection groups per (part, F, variant) and a stop at 16 h (resuming needs the user's consent).
   The data fits are fixed by the first session (written to the checkpoint folder) and a later session must reproduce
