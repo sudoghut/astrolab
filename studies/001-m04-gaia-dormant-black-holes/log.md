@@ -2,6 +2,18 @@
 
 按时间倒序追加。
 
+
+## 2026-12-03（T-089：端点探测、事后计划与双闸审查）
+
+- 端点探测（经 `astrolab.fetch`，单行查询，注记"T-089 endpoint probe"）：
+  - CDS 的 SIMBAD TAP 返回"Page unavailable — CDS"页面（HTTP 404），VizieR TAP（tapvizier.cds.unistra.fr）连接超时。
+  - CfA 镜像可用：SIMBAD sim-tap（simbad.cfa.harvard.edu）对 M 31 返回 "M  31, AGN"；VizieR ASU（vizier.cfa.harvard.edu）对 `II/335/galex_ais` 在 M 31 附近 60 角秒返回表的说明而没有数据行。
+  - `II/335/gr6x7` 返回 "Table 'gr6x7' does not exist in catalog: II/335"：T-088 的 GALEX 表名是错的，正确的是 `II/335/galex_ais`（GUVcat_AIS GR6+7）。
+- 事后计划写入 README 第 2 节（中英）：经 CfA 镜像重试一次，结果冻结在 `results/catalogue_record.json`，之后的运行只读该文件。
+- 双闸审查（double-gate review）：
+  - Codex 第 1 轮：严重 6 条 → 冻结文件无法读取时停止运行、不重查 T-088、位置与回复校验（ASU 列、SIMBAD CSV 表头）、计划措辞（探测记录、下载上限错误仍停止、冻结在第一次成功运行时生效、T-088 行标为已取代）。
+  - 第 1 闸第 1 轮：严重 1 条（VizieR 真实的空结果格式只有 `#Column` 行，会被误判为"不可评估"）→ 从 `#Column` 行取列名、空结果读为"no GALEX row"、`#INFO Error=` 行算查询失败，用真实格式做测试；次要：SIMBAD 回复带 BOM、DR3 占位文件的恢复提示、本日志条目、缓存重用的说明。
+
 ## 2026-12-03
 
 ### 余量与公开星表记录：运行、审稿与收尾（T-088）

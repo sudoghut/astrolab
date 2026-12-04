@@ -511,7 +511,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - *重试（一次，经镜像，用 `ctx.http`）。* GALEX：在该源 DR3 位置 5 角秒内取 `II/335/galex_ais` 的 ASU TSV（`-c.rs=5`；列 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag；与 Gaia 位置的角距由我们计算）。
   SIMBAD：T-088 的两条 ADQL 查询不变（先按标识符 `Gaia DR3 <id>`，再 5 角秒锥形查询），以 CSV 发送到 CfA 的 sim-tap 同步端点。DR3 位置沿用 T-088 的（已在记录中）。约 10 kB。
   不是预期表格的回复（缺少 RAJ2000、DEJ2000 与 NUVmag 的 ASU 回复；第一行不是 CSV 表头的 SIMBAD 回复，例如以 HTTP 200 返回的错误页面）算作查询失败；任何查询失败都会记录，只有下载上限的错误像本项目各处一样会停止运行。
-  探测的回复在缓存中（`astrolab.fetch`，注记"T-089 endpoint probe"）并记在 `log.md`。
+  VizieR 的空结果（只有 `#Column` 行、没有数据）读为"no GALEX row"；`#INFO Error=` 行算作查询失败。探测的回复在缓存中（`astrolab.fetch`，注记"T-089 endpoint probe"），并在 `log.md` 中概述；
+  对 M 31 的 GALEX 探测返回了表的说明而没有数据行（端点与表都有回应，但没有见到该表的数据行）。冻结的是运行收到的回复；若早先的探索或尝试已缓存了回复，会被重用（记录中的 `frozen_on` 是运行的日期）。
 - *读数。* T-088 的读数 2（紫外）与读数 3（SIMBAD），不变；镜像查询失败或没有返回表格时为"not evaluable"。
 - *冻结。* 运行写出 `results/catalogue_record.json`，内含已提交的 T-088 记录（从已提交的 `summary.json` 的 `post_hoc_dr4.t088.record` 复制，不重新查询；没有时为"not available"，T-089 为"not evaluable"）与 T-089 的记录，以及日期与端点。
   它与其他结果文件一起在整次运行成功后才写出，所以冻结在第一次成功运行时生效；无法读取的冻结文件会在写出任何内容之前停止运行。

@@ -24,11 +24,16 @@ deg\tdeg\tmag\tmag\tmag\tmag
 ----------\t----------\t-------\t------\t-------\t------
 137.196800\t-63.961400\t18.1234\t0.0500\t       \t
 """
-ASU_EMPTY = """#Table\tII_335_galex_ais:
+ASU_EMPTY = """#INFO\trequest_date=2026-12-04T01:07:46\t  Query execution date
+#Table\tII_335_galex_ais:
 #Name: II/335/galex_ais
-RAJ2000\tDEJ2000\tNUVmag\te_NUVmag\tFUVmag\te_FUVmag
-deg\tdeg\tmag\tmag\tmag\tmag
-----------\t----------\t-------\t------\t-------\t------
+#Title: the revised GALEX catalog of UV sources (GUVcat_AIS) from GR6+7 (82,992,086 sources)
+#Column\tRAJ2000\t(F10.6)\tSource's right ascension (J2000) (RA)\t[ucd=pos.eq.ra;meta.main]
+#Column\tDEJ2000\t(F10.6)\tSource's declination (J2000) (DEC)\t[ucd=pos.eq.dec;meta.main]
+#Column\tNUVmag\t(F7.4)\t[9.6/24.5] GALEX NUV calibrated magnitude in AB system (nuv_mag)\t[ucd=phot.mag]
+"""                                                       # VizieR's real empty-result format (T-089 probe)
+ASU_ERROR = """#INFO\tserver_software=VizieR/7.6.1\t  Software version
+#INFO\tError=Table 'gr6x7' does not exist in catalog: II/335
 """
 
 
@@ -37,7 +42,9 @@ def test_parse_asu_tsv():
     assert names[:3] == ["RAJ2000", "DEJ2000", "NUVmag"] and len(rows) == 1
     assert run._num(rows[0]["NUVmag"]) == pytest.approx(18.1234) and run._num(rows[0]["FUVmag"]) is None
     names, rows = run.parse_asu_tsv(ASU_EMPTY)
-    assert names and rows == []
+    assert names == ["RAJ2000", "DEJ2000", "NUVmag"] and rows == []
+    with pytest.raises(RuntimeError, match="does not exist"):
+        run.parse_asu_tsv(ASU_ERROR)
     assert run.parse_asu_tsv("#INFO only\n") == ([], [])
 
 
@@ -115,6 +122,15 @@ def test_bad_replies_and_bad_frozen_file(tmp_path):
     res2.mkdir()                                          # no committed T-088 record: never re-queried
     a, b, fr = run.catalogue_records(_Ctx(tmp_path, []), "dr4", results_dir=res2)
     assert a["status"].startswith("not available") and b["uv_reading"] == "not evaluable"
+
+
+def test_empty_cone_reads_no_row(tmp_path):
+    rec = run.t089_record(_Ctx(tmp_path, [ASU_EMPTY, "\ufeffmain_id,otype,sp_type,nbref\n\"G\",\"RG*\",\"K3III\",\"5\"\n"]),
+                          {"ra": 1.0, "dec": 2.0})
+    assert rec["galex"]["n_rows"] == 0 and rec["uv_reading"].startswith("no GALEX row")
+    assert rec["simbad_reading"] == "SIMBAD lists a spectral type"           # a BOM does not break the header check
+    rec = run.t089_record(_Ctx(tmp_path, [ASU_ERROR, "main_id\n", "main_id,sep_arcsec\n"]), {"ra": 1.0, "dec": 2.0})
+    assert rec["uv_reading"] == "not evaluable" and "does not exist" in rec["galex"]["error"]
 
 
 def test_catalogue_record_is_an_output():
