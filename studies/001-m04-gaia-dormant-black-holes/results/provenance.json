@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T20:25:05+00:00",
+  "generated_at": "2026-12-04T08:12:10+00:00",
   "inputs": [
     {
       "source": "tap:gaia",
@@ -134,15 +134,22 @@
       "label": "T-085 reference sample"
     },
     {
-      "source": "tap:gaia",
-      "request": "SELECT ra, dec, phot_g_mean_mag, bp_rp FROM gaiadr3.gaia_source WHERE source_id = 5296919570584886016",
-      "release": "Gaia DR4",
-      "retrieved_at": "2026-12-03T20:22:15+00:00",
-      "sha256": "1b04fff6127514c2cc5ebdc4a950a73c04aafa5843227f7c085732c289069578",
-      "rows": 1,
-      "bytes": 3065,
-      "cache_key": "cb43a3cbc38dc6daf4f5ff49",
-      "label": "T-088 position"
+      "source": "http",
+      "request": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F335%2Fgalex_ais&-c=137.1967613+-63.9613735&-c.rs=5&-out.max=50&-out=RAJ2000%2CDEJ2000%2CNUVmag%2Ce_NUVmag%2CFUVmag%2Ce_FUVmag",
+      "retrieved_at": "2026-12-04T08:12:09+00:00",
+      "sha256": "0e9f7e64b0cde0e6a4e5539b1b187c5f2f1d07b664a319ef1b54b50ef7edb8b4",
+      "bytes": 2542,
+      "cache_key": "53c1bdf0205beef684028ecf",
+      "label": "T-089 GALEX (CfA VizieR)"
+    },
+    {
+      "source": "http",
+      "request": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20b.main_id%2C%20b.otype%2C%20b.sp_type%2C%20b.nbref%20FROM%20basic%20AS%20b%20JOIN%20ident%20AS%20i%20ON%20i.oidref%20%3D%20b.oid%20WHERE%20i.id%20%3D%20%27Gaia%20DR3%205296919570584886016%27",
+      "retrieved_at": "2026-12-04T08:12:10+00:00",
+      "sha256": "22ae7ee0815683910949fb9e937f9af0efd03c3c882fb949bbe20768605b4156",
+      "bytes": 55,
+      "cache_key": "9de17b685f80c34e25743767",
+      "label": "T-089 SIMBAD (CfA)"
     }
   ]
 }
