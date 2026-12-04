@@ -48,7 +48,7 @@ def _rec(rng):
 def test_data_check():
     rng = np.random.default_rng(3)
     rec = _rec(rng)
-    rcal = {"bins": [0, 1, 2], "data_fits": {"2.0": {"S15N": [None, rec, None]}}}
+    rcal = {"f": [2.0, 2.81], "bins": [0, 1, 2], "data_fits": {"2.0": {"S15N": [None, rec, None]}}}
     x = {"f": 2.0, "variant": "S15N", "fits": {**rec["fits"], "5": rec["k5"], "6": list(rng.normal(size=17))}}
     P = dict(run.PARAMS)
     assert run.kfree_data_check(x, rcal, P, 1) == []
@@ -59,13 +59,14 @@ def test_data_check():
     y["fits"]["5"][0] += 1e-6
     assert run.kfree_data_check(y, rcal, P, 1) == ["S15N_1@f=2.0.fits.5"]
     rec2 = dict(rec, k5=None)                      # R1-ERRCAL had no K = 5 fit: K = 5 is not compared
-    assert run.kfree_data_check(y, {"bins": [0, 1, 2], "data_fits": {"2.0": {"S15N": [None, rec2, None]}}}, P, 1) == []
+    assert run.kfree_data_check(y, {"f": [2.0, 2.81], "bins": [0, 1, 2], "data_fits": {"2.0": {"S15N": [None, rec2, None]}}}, P, 1) == []
     assert run.kfree_data_check(dict(x, f=2.4), rcal, P, 1) == []          # no R1-ERRCAL record at 2.4
     assert run.kfree_data_check(dict(x, variant="Full"), rcal, P, 1) == ["Full_1@f=2.0.missing"]
+    assert run.kfree_data_check(dict(x, f=2.81), rcal, P, 1) == ["S15N_1@f=2.81.missing"]   # ran, record missing
 
 
-def _dec(binlohi, res, dis, edge):
-    return {"bin": binlohi, "resolvable": res, "almost_disjoint": dis, "edge": edge}
+def _dec(binlohi, res, dis, edge, k=5):
+    return {"bin": binlohi, "resolvable": res, "almost_disjoint": dis, "edge": edge, "k": k}
 
 
 def test_post_readings_and_conditional_verdict():
@@ -78,7 +79,7 @@ def test_post_readings_and_conditional_verdict():
         per_f = {}
         for fk in ("2.0", "2.4", "2.81"):
             per_f[fk] = {"status": "evaluated", "verdict": "stale", "median_edge": 1.0, "n_resolvable": 9,
-                         "bins": [_dec(list(bins[1]), res, dis, 9.2)]}
+                         "bins": [_dec(list(bins[1]), res, dis, 9.2, k=6 if (v, fk) == ("S15N", "2.81") else 5)]}
         per_f["2.4"] = {"status": selaux.ERRCAL_GENERATOR, "verdict": selaux.ERRCAL_GENERATOR}
         ev["variants"][v] = {"per_f": per_f}
         rc = {}
@@ -94,6 +95,7 @@ def test_post_readings_and_conditional_verdict():
     assert V["S15E"]["readings"] == {"2.0": "almost disjoint", "2.4": selaux.ERRCAL_GENERATOR, "2.81": "almost disjoint"}
     assert V["S15N"]["readings"]["2.0"] == "not almost disjoint"
     assert V["Full"]["readings"]["2.81"] == "cannot resolve"
+    assert V["S15N"]["readings"]["2.81"] == "not almost disjoint (at the K = 6 cap)"
     assert out["label"] == f"at f = 2.0: almost disjoint; at f = 2.4: {selaux.ERRCAL_GENERATOR}; at f = 2.81: almost disjoint"
     # conditional verdicts at 2.0 and 2.81 only; this bin replaces R1-ERRCAL's
     assert set(V["S15E"]["conditional_verdicts"]) == {"2.0", "2.81"}

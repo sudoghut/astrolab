@@ -1679,7 +1679,9 @@ def selfit_fits(C, D, cat, par, rngs, nstart, f=1.0):
             "edge": (float(v["edge"]) if v.get("edge") is not None else None), **mixture_bounds(fits[kb][0], kb),
             "o_d": float(v_o["d"]), "o_valley": bool(v_o["valley"]), "o_k": int(v_o["k"]),
             **{f"i_used_k{K}": use[K] == "i" for K in range(1, kmax + 1)},
-            "i_used_k5": {None: -1, "o": 0, "i": 1}[use5],          # -1: no K = 5 fit (K = 4 not chosen)
+            # the mode-matching fit (K = kmax + 1): -1 none (K = kmax not chosen); key i_used_k5 at kmax = 4 (as
+            # recorded), i_used_kmm at kmax >= 5 (README 2.13), where i_used_k5 is the per-K flag of K = 5
+            ("i_used_k5" if kmax == 4 else "i_used_kmm"): {None: -1, "o": 0, "i": 1}[use5],
             # NLL rising with K, over K = 1..kmax (T-045 also counted K = 5 for its better fits)
             "o_nonmonotone": len(selaux.nonmonotone_k(nll_o)), "nonmonotone": len(selaux.nonmonotone_k(nll)),
             "pass_rate": (D["_n"] / len(par["A"])) if par is not None else None}
@@ -1944,6 +1946,7 @@ def r1_data_refit(C, df, F, b, variant, coef, f, nulls=False, floor=None):
                     "fits": {str(K): [float(x) for x in th] for K, (th, _) in fits.items()},
                     "k5": None if k5 is None else [float(x) for x in k5],
                     "skewnorm": [float(x) for x in sn.x], "splitnorm": [float(x) for x in sp.x],
+                    "null_nll": {"skewnorm": float(sn.fun), "splitnorm": float(sp.fun)},
                     "null_converged": {"skewnorm": bool(sn.success), "splitnorm": bool(sp.success)},
                     "mix_converged": {str(k): bool(x) for k, x in model.converged.items()},
                     "_starts": starts, "_p": p})
@@ -2326,7 +2329,8 @@ def errcal_evaluate(P, sets, results, times, dfit, rfit, pmodels):
                 "d_pct_5_50_80_95_valley_only": _pct([r["d"] for r in ok if r["valley"]], ERR_PCT_D),
                 "k_chosen": {str(K): sum(1 for r in ok if r["k"] == K) for K in range(1, kmax + 1)},
                 "i_used_by_k": {str(K): sum(1 for r in ok if r.get(f"i_used_k{K}")) for K in range(1, kmax + 1)},
-                "i_used_k5": sum(1 for r in ok if r.get("i_used_k5") == 1),
+                **({"i_used_k5": sum(1 for r in ok if r.get("i_used_k5") == 1)} if kmax == 4 else
+                   {"i_used_kmm": sum(1 for r in ok if r.get("i_used_kmm") == 1)}),
                 "nonmonotone": sum(1 for r in ok if (r.get("nonmonotone") or 0) > 0),
                 "o_nonmonotone": sum(1 for r in ok if (r.get("o_nonmonotone") or 0) > 0),
                 "median_valley_t_mocks": float(np.median(vt)) if vt else None,
@@ -2536,6 +2540,7 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
 KFREE_CANNOT = "cannot resolve"
 KFREE_DISJOINT = "almost disjoint"
 KFREE_NOT = "not almost disjoint"
+KFREE_AT_CAP = " (at the K = 6 cap)"
 
 
 def kfree_params(P):
@@ -2550,12 +2555,15 @@ def kfree_params(P):
 def kfree_data_check(x, rcal, P, b, tol=1e-9):
     """README 2.13 check (a): at an f that R1-ERRCAL ran, the K = 1-4 data fits equal r1_errcal.json's data_fits
     (every parameter within tol), and where R1-ERRCAL fitted K = 5 (its k5), the K = 5 fit equals it. At an f
-    R1-ERRCAL did not run (2.4) there is nothing to compare. Returns the list of mismatches."""
+    R1-ERRCAL did not run (not in r1_errcal.json "f", i.e. 2.4) there is nothing to compare; at an f it ran, a
+    missing record is a mismatch. Returns the list of mismatches."""
     fk = selaux.ffmt(x["f"])
     tag = f"{x['variant']}_{b}@f={fk}"
+    if float(x["f"]) not in [float(v) for v in rcal.get("f", [])]:
+        return []                                   # an f R1-ERRCAL did not run (2.4): nothing to compare
     recs = (rcal.get("data_fits") or {}).get(fk)
     if recs is None:
-        return []
+        return [f"{tag}.missing"]
     try:
         rec = recs[x["variant"]][list(rcal["bins"]).index(int(b))]
     except (KeyError, ValueError, IndexError):
@@ -2608,6 +2616,8 @@ def kfree_post(P, ev, rcal):
                 continue
             (dec,) = e["bins"]
             readings[fk] = kfree_reading(dec)
+            if int(dec["k"]) == int(P["kmax"]):            # README 2.13: the data fit sits at the new cap
+                readings[fk] += KFREE_AT_CAP
             e["reading"] = readings[fk]
             rc = ((rcal.get("variants") or {}).get(v, {}).get("per_f") or {}).get(fk)
             if rc is None or rc.get("status") != "evaluated":
@@ -2625,6 +2635,14 @@ def kfree_post(P, ev, rcal):
         variants[v] = {"per_f": per_f, "readings": readings, "conditional_verdicts": cond,
                        "label": "; ".join(f"at f = {fk}: {r}" for fk, r in readings.items())}
     out = dict(ev, variants=variants)
+    # reported only (README 2.13): R1-ERRCAL's null fits of this bin, next to this run's (data_fits, with null_nll);
+    # they differ because the null fits now come later on the stream
+    cmp = {}
+    for fk, recs in (rcal.get("data_fits") or {}).items():
+        if fk in [selaux.ffmt(f) for f in fs] and b in list(rcal.get("bins", [])):
+            i = list(rcal["bins"]).index(b)
+            cmp[fk] = {v: {n: recs[v][i].get(n) for n in ("skewnorm", "splitnorm")} for v in recs}
+    out["null_fits_r1_errcal"] = cmp
     out["label"] = variants["S15E"]["label"]
     out["labels"] = {v: variants[v]["label"] for v in selaux.R1_VARIANTS}
     return out

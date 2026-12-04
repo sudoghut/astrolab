@@ -1648,7 +1648,7 @@ in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts":
   round(100·f)])` (40 starts per K, the K = 7 fit if needed, then the two null families fitted with f on the same stream).
   *Check (a).* The K = 1–4 fits are drawn before anything new on that stream, so at f = 2.0 and 2.81 they must equal
   R1-ERRCAL's data fits (`r1_errcal.json` `data_fits`, every parameter within 10⁻⁹), and where R1-ERRCAL fitted K = 5
-  (its mode-matching fit), the K = 5 fit must equal it too; any mismatch makes every label "not evaluable
+  (its mode-matching fit), the K = 5 fit must equal it too; a missing record counts as a mismatch (Codex, gate 1); any mismatch makes every label "not evaluable
   (reproduction)" and no mock is run. The null fits come later on the stream and so differ from R1-ERRCAL's; they are
   recorded.
 - *Mocks.* Per (f, variant): four null sets (skew-normal and split-normal fitted at f, × the two error mechanisms) and
@@ -1663,7 +1663,8 @@ in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts":
   (non-finite)".
 - *Readings fixed now.*
   1. *Bin reading* per (f, variant): "cannot resolve" if the bin is not resolvable at d*(f); else "almost disjoint" if
-     the data fit at f has a valley with d < d*(f); else "not almost disjoint".
+     the data fit at f has a valley with d < d*(f); else "not almost disjoint". If the data fit at f chose K = 6 (the new
+     cap), " (at the K = 6 cap)" is appended to the reading (revised at gate 1, before any fit).
   2. *Label R1-KFREE* (S15 term E, primary): "at f = 2.0: <reading>; at f = 2.4: <reading>; at f = 2.81: <reading>";
      term N and Full give the same label, reported next to it. With `kfree_n_mock` ≠ 50 (an exploration) no label is
      given.
@@ -1675,33 +1676,42 @@ in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts":
      2.81 does not rest on the K cap in this bin (it still rests on f = 2.81, on the floor and on the other bins' K ≤ 4
      fits); "not almost disjoint" or "cannot resolve" means it does, and the conditional verdict shows the consequence.
      At f = 2.0 (R1-ERRCAL: "not reproduced", bin d 0.42–0.47 with K ≤ 4), "almost disjoint" would mean the cap hid a dip.
-     2.4 shows how fast the reading changes with f. None of this says that any f is plausible (2.7's notes and the f_max
-     caveat apply).
+     2.4 shows how fast the reading changes with f. A reading "at the K = 6 cap" again sits at a cap: "does not rest on
+     the K cap" is then not claimed, whatever the reading. For the primary term E at 2.81 (R1-ERRCAL: "not reproduced",
+     bin d 0.271 > d*), "almost disjoint" would make its conditional verdict follow the other bins; a "reproduced" would
+     then rest on f = 2.81, the floor, the other bins' K ≤ 4 fits and the mixed rule, and would not replace R1-ERRCAL's
+     label. None of this says that any f is plausible (2.7's notes and the f_max caveat apply).
 - *Reported (no verdict).* Per set, as R1-ERRCAL: d percentiles (all mocks and valley-only), fraction with a valley, q_s,
   the pass fraction or power at d*, K chosen (1–6), use of (i) per K and of the K = 7 fit, NLL rising with K, median valley
   age, mean pass rate, time per mock. Per data fit at f: d, K, valley age, edge, peaks, BIC and fit per K, the K = 7 fit,
-  the null parameters, convergence, and the components at the bounds.
+  the null parameters and their NLL (next to R1-ERRCAL's null parameters at 2.0 and 2.81: the null fits now come later on
+  the stream, so a change of d* mixes the K rule with different null fits), convergence, and the components at the
+  bounds. The use of the K = 7 fit is recorded as `i_used_kmm` (with K ≤ 6 the name `i_used_k5` is the per-K flag of
+  K = 5).
 - *Seen before writing this.* All of R1-ERRCAL (data d 0.465 / 0.430 / 0.421 at 2.0 and 0.271 / 0.242 / 0.232 at 2.81 in
   this bin with K ≤ 4; d* at its cap 0.25 in every case; power 0.90–1.00; K = 4 chosen in 4,240 of 5,400 mocks),
   R1-FLOOR (K = 5 data d 0.13–0.18 at 2.81), R1-FLOOR2, R1-FLOOR3 and its referee (K = 5 beats K = 4 by 96 / 112 / 145 in
-  NLL at f = 2.81 / 2.4 / 2.0, S15N). Not seen: any K = 6 fit, any data fit at f = 2.4 under the 2.1 rule, any mock fitted
-  with K > 5.
+  NLL at f = 2.81 / 2.4 / 2.0, S15N). Not seen: any K = 6 fit, any d of a data fit at f = 2.4 (the referee's K = 4 and K = 5
+  fits at 2.4 were seen: their NLL difference and the K = 4 old σ of 0.13 Gyr), any mock fitted with K > 5.
 - *Expected (stated now).* BIC picks K = 5 or 6 in the data at every f. At 2.81 the data d falls to about 0.13–0.18. With
   up to six components, null mocks may show valleys more often, so d* may fall below its cap; power likely stays ≥ 0.80.
   Guess: term N and Full "almost disjoint" at 2.81 unless d* falls below the data's d; term E closer (its K = 4 d was
   0.271); at 2.0 "not almost disjoint" in every variant; 2.4 uncertain.
 - *Sizes and runtime.* No new data; 9 data fits (about 20 min) and 2,700 mocks. R1-ERRCAL's mocks took 8.7 s (term E)
   and 3.7 s (term N, Full) with K ≤ 4 (and K = 5); fitting K = 1–6 (and 7) roughly doubles the fit work (the sum of the
-  fitted orders goes from 10–15 to 21–28), so about 17 s and 8 s: about 900 × (17 + 8 + 8) s ≈ 8 h, on an otherwise idle
-  machine with the default thread settings (recorded). Checkpoints per mock in the system cache (`s010_kfree_mocks`;
+  fitted orders goes from 10–15 to 21–28), so about 17 s and 8 s: about 900 × (17 + 8 + 8) s ≈ 8 h. Gate 1 noted that
+  this bin's R1-ERRCAL mocks were slower than the average (term E 11–13 s for nulls) and that the cost grows faster
+  than the sum of K, so the estimate is 8–14 h, on an otherwise idle machine with the default thread settings
+  (recorded). A fit error in a mock (every start non-finite with no other fit for that K) stops the run as in R1-ERRCAL;
+  it is resumed from the checkpoints (with consent), and such a stop is recorded. Checkpoints per mock in the system cache (`s010_kfree_mocks`;
   explorations under `s010_kfree_mocks_explore/<date>-<tag>`), keyed by PARAMS and code; R1-ERRCAL's projection groups
   per (f, variant) and the 16 h stop (resuming needs the user's consent); the first session's data and null fits are
   fixed and a later session must reproduce them exactly (2.8 amendment 11). Results file well under 1 MB (2,700 d values).
 - *Code (none exists yet).* A part `"kfree"` that runs alone; PARAMS `kfree_f = [2.0, 2.4, 2.81]`, `kfree_bins = [1]`,
   `kfree_kmax = 6`, `kfree_n_mock = 50`, `kfree_seed_tag = 92`, `kfree_seed_tag_indep = 192`, `kfree_stop_h = 16`. It
   reuses R1-ERRCAL's code (`main_errcal`, `errcal_evaluate`) on a copy of PARAMS with `kmax = 6` and the `errcal_*`
-  settings replaced by the `kfree_*` ones; record field names that say "k5" (`k5`, `i_used_k5`) mean the mode-matching
-  fit, here K = 7. Offline tests: check (a) on synthetic records, the set numbering and streams, the bin reading and the
+  settings replaced by the `kfree_*` ones; the record field `k5` of a data fit means the mode-matching fit, here
+  K = 7. Offline tests: check (a) on synthetic records, the set numbering and streams, the bin reading and the
   conditional verdict on synthetic decisions.
 - *Not modelled.* Other bins with K uncapped; K above 6; error scales other than the three; the width floor (kept at
   0.1 Gyr).
