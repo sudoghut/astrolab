@@ -393,7 +393,7 @@ Details: [study README section 5](https://github.com/sudoghut/astrolab/blob/main
   running.** With 20 seeds, four k values and surrogates resampled to the data's own repetition pattern, the
   repetition does not explain the data's k-dependence, and the Σmν edge closes only 16–25% of the remaining gap, so by
   the rule fixed beforehand the flow part is not run. The referee (post hoc) finds the decision robust, the registered
-  significances overstated by about 2–3× (the data's own realization variance is not in its standard error), and the
+  significances overstated by about 2–4× (the data's own realization variance is not in its standard error), and the
   remaining gap more likely from the surrogate mixture's shape than from the edge. The bias of φ on the data stays
   undetermined to about ±0.05–0.07; this line stops. Numbers in
   [`results/r6_ka3_knn2.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka3_knn2.json).
@@ -452,7 +452,7 @@ Newest first.
 
 - 2026-12-04: R6-SHUF-KA3-KNN2 (T-068, pre-registered): discreteness does not explain the data's k-pattern; the edge
   closes 16–25% of the gap at matched discreteness; flow part not run (registered decision); referee (post hoc): robust,
-  significances overstated, remaining gap from the mixture's shape; T-068 closed, the line stops.
+  significances overstated, remaining gap more likely from the mixture's shape; T-068 closed, the line stops.
 - 2026-11-29: R6-SHUF-KA3-KNN (T-068 kNN part, pre-registered): kNN pre-check of an edge-preserving surrogate;
   "mixed" (D6 toward, marginally); referee (post hoc): the edge closes about a quarter of the gap; T-068's
   flow part stays open (part 3 update).
@@ -687,7 +687,7 @@ DES 的基准 3x2pt 链文件为 144 MB，超过本项目单次下载 50 MB 的�
 - **2026-11-20 更新，R6-SHUF（T-044，预注册）：主要是 DES 自身 Σmν 的相关。** 用相同的 6 维流、逐种子与 R6 配对，分别在打乱 DES 的 Σmν 列（保留它的分布，切断它与 DES 其他参数的联系）和把 DES 的 Σmν 换成先验抽样的情形下训练。打乱使差异从 1.70σ 降到 0.91σ；换成先验降到 0.55σ，接近不含 Σmν 的 0.52σ。Σmν 增加的部分中，比例 φ = 0.67（预注册区间 0.64–0.70）随打乱而去：预注册标签为"Σmν 增加的部分主要通过它与其他 DES 参数的相关"。约三分之一来自 DES 的 Σmν 分布相对其先验的差别，DES 的 Σmν 取先验后只剩约 0.03σ（这一余项把 CMB 链的 Σmν、第六维与其他残差合在一起）。独立审稿（事后，我们已复核）发现标签对训练离散稳健，但接近已知答案门控所能保证的边缘（按门控的均值偏差修正后区间为 0.60–0.67）；由哪些 DES 参数承担这种相关，没有检验。φ 的已知答案检验已登记（T-047）。数字见 [`results/r6_shuf.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_shuf.json)。
 - **2026-11-20 更新，条件均值（T-047 第一部分，探索，事后；不训练流）。** 我们按 Σmν 分箱（DES 的五分位数），比较两条链中其他五个参数的条件均值。在 DES 链中 Σmν 与其他五个参数共同线性相关（R² = 0.87），尽管除 Ωm 外两两相关系数都很小，所以打乱它破坏的是联合关系，而不是某一对。在 CMB 权重所在处（Σmν < 0.24 eV，95%），Ωm（−0.21σ，边缘分布 +0.34σ）与 A_s（−0.67σ 对 −0.75σ）的均值偏移以及 (A_s, Ωm) 的高斯二维偏移（0.33σ 对 0.32σ）都与边缘分布的相近。更高的 Σmν 处偏移增大，CMB 的 Ωm、h、Ωb 条件均值变化比 DES 大（A_s 两者都在变），而那里 CMB 尾部样本很少。这些是均值与高斯概括，只作描述，不检验 φ；φ 的已知答案检验需要流的环境，等待用户同意。数字见研究 README 第 5 节。
 - **2026-11-22 更新，R6-SHUF-KA（T-047 流的部分，预注册）：未检测到 φ 的偏差。** 在一个精确值已知的 6 维合成分布族上（n₆ 1.81、n_S 0.93、n₅ 0.37，φ = 0.611；一列类似 Σmν 的量通过潜变量与弯曲的一对耦合），用与 R6-SHUF 相同的流流程、十个种子 × 三个变体，回收的 φ 偏差 b̄ = +0.020，I_b = [−0.006, 0.045]，包含 0。以此修正后，R6-SHUF 的 φ 区间为 [0.610, 0.693]，所以它的标签成立（预注册的限定语）。流在这个族上把每个 n_σ 低估 0.07–0.12σ，这些偏移在 φ 中大部分抵消；独立审稿指出迁移到数据依赖于这种抵消，余量为 0.01。在数据自身差异的替代分布上的检验已登记（T-063）。数字见 [`results/r6_ka.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka.json)。
-- **2026-12-04 更新，R6-SHUF-KA3-KNN2（T-068，预注册）：不值得在边界替代分布上做流检验。** 用 20 个种子、四个 k 值，并把替代分布按数据自身的重复模式重抽样后，重复不能解释数据对 k 的依赖，而 Σmν 边界只弥合剩余差距的 16–25%，所以按事先固定的规则不运行流部分。审稿人（事后）认为这一决定稳健，登记的显著性夸大了约 2–3 倍（数据自身的实现方差不在其标准误差中），剩余差距更可能来自替代混合模型的形状而不是边界。数据上 φ 的偏差仍只确定到约 ±0.05–0.07；这条线到此为止。数字见 [`results/r6_ka3_knn2.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka3_knn2.json)。
+- **2026-12-04 更新，R6-SHUF-KA3-KNN2（T-068，预注册）：不值得在边界替代分布上做流检验。** 用 20 个种子、四个 k 值，并把替代分布按数据自身的重复模式重抽样后，重复不能解释数据对 k 的依赖，而 Σmν 边界只弥合剩余差距的 16–25%，所以按事先固定的规则不运行流部分。审稿人（事后）认为这一决定稳健，登记的显著性夸大了约 2–4 倍（数据自身的实现方差不在其标准误差中），剩余差距更可能来自替代混合模型的形状而不是边界。数据上 φ 的偏差仍只确定到约 ±0.05–0.07；这条线到此为止。数字见 [`results/r6_ka3_knn2.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka3_knn2.json)。
 - **2026-11-29 更新，R6-SHUF-KA3-KNN（T-068 kNN 部分，预注册）：恢复 Σmν 边界只使替代分布部分地移向数据。** 用拒绝抽样把 R6-SHUF-KA2 的替代分布截到数据的 Σmν 先验边界（DES 截到 [0.06, 0.6] eV，CMB ≥ 0.06 eV），再用本研究未经校准的 kNN 估计量在五个种子上比较普通与保留边界的替代分布和数据。标签"mixed (D6: toward, DS: none, D5: none)"。独立审稿（事后）认为 D6 的移动处在边缘（M/σ = 2.73），而且只有差距的约四分之一；数据的 D6 kNN 值强烈依赖于 k（k = 20 时 1.247，k = 100 时 1.527），而替代分布对 k 几乎是平的。所以 Σmν 边界不是替代分布差异较短的主要原因，在它上面做流检验价值有限，T-068 的流部分保持开放，建议先做更大的 kNN 检验（更多种子、多个 k、按离散性匹配的行）。数字见 [`results/r6_ka3_knn.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka3_knn.json)。
 - **2026-11-24 更新，R6-SHUF-KA2（T-063，预注册）：流在数据的替代分布上低估 φ。** 对每条链拟合一个高斯混合（精确值 n₆ 1.38、n_S 0.67、n₅ 0.33，φ = 0.680），用相同的流流程、十个种子 × 三个变体，回收的 φ 偏差 b̄ = −0.052，I_b = [−0.073, −0.031]，低于 0，主要因为流在那里把打乱的变体读高。以此修正后，R6-SHUF 的 φ 区间为 [0.684, 0.762]，所以它的标签同样成立（预注册的限定语）。但两个已知答案检验不一致（分布族上 +0.020，替代分布上 −0.052；4.3 个标准误差，预注册的比较），所以流对 φ 的偏差依赖于分布。独立审稿（事后）认为对数据而言偏差的不确定性不小于约 ±0.05–0.07：标签在两种测得的修正下都成立，只有当流在数据上把 φ 高估超过约 +0.03 时才会失去。审稿人的 kNN 检查显示替代分布自身的 n_σ 比数据低约 0.2σ，而且替代分布没有数据在 0.06 eV 处的 Σmν 先验硬边界；在保留边界的替代分布上的检验已登记（T-068）。数字见 [`results/r6_ka2.json`](https://github.com/sudoghut/astrolab/blob/main/studies/008-m03-s8-des-y6-cmb-parameter-difference/results/r6_ka2.json)。
 - **用同一把尺子量"减弱"。** 对同一条 CMB 链，上一代为 1.4–3.1σ（DES Y3 2.83σ，KiDS-1000 2.92–3.14σ，HSC Y3 2023 1.44–1.93σ），当前其他探针为 0.2–1.7σ（KiDS-Legacy 1.04σ，HSC Y3 2025 1.74σ，ACT 透镜 0.18σ，eROSITA 在 CMB 之上 1.51σ）；DES Y6 3x2pt 为 2.67σ。逐个巡天看：KiDS 移动很大（2.9–3.1σ 到 1.0σ），DES 移动很小（2.83σ 到 2.67σ），HSC 几乎没动（1.4–1.9σ 到 1.74σ）。所以"减弱"主要是 KiDS 的结果，而不是所有巡天的普遍变化。（若较早的论文给出的是众数（mode，最可能值）而不是均值，KiDS-1000 3x2pt 为 2.93σ 而不是 3.14σ。）
@@ -716,7 +716,7 @@ DES 的基准 3x2pt 链文件为 144 MB，超过本项目单次下载 50 MB 的�
 
 按时间倒序。
 
-- 2026-12-04：R6-SHUF-KA3-KNN2（T-068，预注册）：离散性不能解释数据的 k 模式；在匹配的离散性下边界弥合 16–25% 的差距；不运行流部分（登记的决定）；审稿（事后）：稳健，显著性被夸大，剩余差距来自混合模型的形状；T-068 结束，这条线到此为止。
+- 2026-12-04：R6-SHUF-KA3-KNN2（T-068，预注册）：离散性不能解释数据的 k 模式；在匹配的离散性下边界弥合 16–25% 的差距；不运行流部分（登记的决定）；审稿（事后）：稳健，显著性被夸大，剩余差距更可能来自混合模型的形状；T-068 结束，这条线到此为止。
 - 2026-11-29：R6-SHUF-KA3-KNN（T-068 kNN 部分，预注册）：对保留边界的替代分布做 kNN 预检查；"mixed"（D6 toward，处在边缘）；审稿（事后）：边界弥合约四分之一的差距；T-068 的流部分保持开放（第三部分更新）。
 - 2026-11-24：R6-SHUF-KA2（T-063，预注册）：在两条链的高斯混合替代分布上对 φ 做已知答案检验；流低估 φ（b̄ = −0.052）；经这一修正后 R6-SHUF 的标签成立（[0.684, 0.762]）；偏差与分布族上的不同（Δb = −0.071，4.3 个标准误差）；审稿（事后）：对数据而言偏差的不确定性不小于约 ±0.05–0.07；登记 T-068（第三部分更新）。
 - 2026-11-22：R6-SHUF-KA（T-047 流的部分，预注册）：φ 的已知答案检验；未检测到偏差（I_b = [−0.006, 0.045]）；经修正后 R6-SHUF 的标签成立；审稿：迁移依赖于各变体偏移的抵消；登记 T-063（第三部分更新）。
