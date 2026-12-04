@@ -2647,7 +2647,7 @@ def kfree_post(P, ev, rcal):
                        "label": "; ".join(f"at f = {fk}: {r}" for fk, r in readings.items())}
     out = dict(ev, variants=variants)
     # reported only (README 2.13): R1-ERRCAL's null fits of this bin, next to this run's (data_fits, with null_nll);
-    # they differ because the null fits now come later on the stream
+    # 2.13 expected them to differ, but the formal run found them identical (README 5.9, correction)
     cmp = {}
     for fk, recs in (rcal.get("data_fits") or {}).items():
         if fk in [selaux.ffmt(f) for f in fs] and b in list(rcal.get("bins", [])):

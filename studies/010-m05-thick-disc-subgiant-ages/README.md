@@ -2606,6 +2606,61 @@ see below); the over-deconvolution reading had been left uncertain.
 - The width-floor line stops here. Follow-up: a calibrated rerun of the deciding bin's 2.1 decision with K chosen by BIC
   without the cap at 4, across an error-scale ladder, with null mocks from the uncapped fits (T-092).
 
+### 5.9 R1-KFREE: the deciding bin's 2.1 decision with K up to 6 (T-092; run 2026-12-03/04)
+
+Pre-registered in section 2.13 (passed the dual gate before any fit with K > 5 or any of these mocks). Formal run
+`"parts": ["kfree"]` (a temporary committed PARAMS edit, reset with the results), cache only, 7.24 h in one session (no
+resume), 2,700 mocks, no generator or fit failure. Check (a) passed (no mismatch with R1-ERRCAL's data fits at f = 2.0
+and 2.81). `r1_kfree.json`.
+
+- *Data fits.* BIC picks K = 5 in all nine (f, variant) cells, so no reading is at the K = 6 cap; every fit has a
+  valley. d (S15E / S15N / Full): 0.324 / 0.304 / 0.297 at f = 2.0, 0.257 / 0.234 / 0.223 at 2.4, 0.176 / 0.145 / 0.131
+  at 2.81 (R1-ERRCAL with K ≤ 4: 0.465 / 0.430 / 0.421 at 2.0 and 0.271 / 0.242 / 0.232 at 2.81). Valley ages
+  9.03–9.53 Gyr and edges 8.68–8.88 Gyr (K ≤ 4: valleys 9.78–10.23, edges 9.48–9.83). BIC margin of K = 5 over K = 6:
+  2.3 / 3.3 / 5.7 at 2.0, 14.7 / 15.4 / 22.5 at 2.4, 25.3 / 22.7 / 28.4 at 2.81.
+- *Mocks.* d* = 0.25 (its cap) in all nine cells: q_s is at the cap in 33 of the 36 null sets and 0.79–0.89 in the
+  other three; 0–8% of null mocks per set have a valley (lowest null d 0.233). Power 0.98–1.00 under both mechanisms
+  (power-mock d 0.001–0.010). K chosen: null mocks mostly K = 4 (564, 484 and 300 of 600 at f = 2.0, 2.4, 2.81; K = 3
+  rises to 213 at 2.81), K = 6 in 16 of 1,800; power mocks K = 5 (643 of 900) or 6 (255). Mean time per mock 13.9 s
+  (S15E), 7.1 s (S15N), 7.7 s (Full).
+- *Registered label.* R1-KFREE (S15E, primary): **"at f = 2.0: not almost disjoint; at f = 2.4: not almost disjoint;
+  at f = 2.81: almost disjoint"**. S15N and Full: "at f = 2.0: not almost disjoint; at f = 2.4: almost disjoint; at
+  f = 2.81: almost disjoint".
+- *Conditional verdicts (reported, not labels; mixed K rules).* At f = 2.0 "not reproduced" in every variant (2 of 4
+  resolvable bins almost disjoint), as R1-ERRCAL. At f = 2.81 "reproduced" in every variant (3 of 4; median edge
+  9.18 / 9.08 / 9.08 Gyr); for S15E this differs from R1-ERRCAL's "not reproduced" and, by 2.13 item 4, does not
+  replace R1-ERRCAL's label.
+
+*Against the expectations stated before the run:* K = 5 or 6 in the data, the 2.81 d of about 0.13–0.18, power ≥ 0.80,
+term N and Full "almost disjoint" at 2.81 and "not almost disjoint" in every variant at 2.0 all held; d* did not fall
+below its cap; term E was also "almost disjoint" at 2.81.
+
+*Reading (with the referee, section 6 R1-KFREE; post hoc).*
+- **The null mocks do not calibrate d\*.** The skew-normal and split-normal nulls are worse than the K = 5 fits by
+  about 3,300 in NLL, their mocks choose K = 3–4 rather than the data's K = 5 and almost never form a valley, so d*
+  sits at its 0.25 cap and each reading reduces to "is the data's K = 5 d below 0.25?". A valley-free null of the
+  data's complexity (a K ≤ 6 fit constrained to have no valley, keeping the 2.7 and 10.5 Gyr features) has not been
+  tried; it is the most important open test (T-093).
+- **The readings are a crossing in the error scale.** With K uncapped the data's d falls smoothly with f and crosses
+  0.25 near f ≈ 2.25–2.45 (linear interpolation, referee), because the fitted components narrow as f grows (the
+  over-deconvolution mechanism of section 5.8). So "almost disjoint" here means "if the true age errors are at least
+  about 2.3–2.4 times those quoted"; at 2.0 times the dip is not almost disjoint in any variant.
+- **The variant split at f = 2.4 carries no information.** The three d lie within 0.008–0.027 of 0.25, about the size of
+  R1-ERRMM's K = 4 bootstrap half-width (about 0.014); no K = 5 bootstrap was run.
+- **K above 5 changes no reading, but d at 2.81 is loose.** The unchosen K = 6 fits give d within 0.005 of K = 5 at 2.0
+  and 2.4, and 0.09–0.18 at 2.81 for an NLL gain of 2–5 (referee's recomputation), all below 0.25. Their extra component
+  sits near the 0.1 Gyr floor in 8 of 9 cells; the chosen K = 5 fits have no component narrower than 0.26 Gyr, so the
+  readings do not use the floor directly.
+- **The 2.81 conditional verdict rests on capped bins.** It mixes this bin with R1-ERRCAL's K ≤ 4 bins; S15E's
+  [−0.7, −0.5) valley lies at 10.975 Gyr, 0.025 Gyr inside the 11 Gyr window, so an uncapped refit there could flip
+  S15E's conditional verdict (referee). It is not a label.
+- *Correction to 2.13 (post hoc, 2026-12-04).* 2.13 said the null fits come later on the stream and so differ from
+  R1-ERRCAL's. They are identical to R1-ERRCAL's in all six (f, variant) cells (`null_fits_r1_errcal` equals the data
+  fits' null parameters), so the only change against R1-ERRCAL is the K rule. No reading changes.
+- So the K cap mattered in the deciding bin: without it, the bin is "almost disjoint" at f = 2.81 in every variant,
+  and still not at f = 2.0. Whether the data require that dip at all, against a valley-free null of their own
+  complexity, is open (T-093).
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-16 (a subagent that saw README sections 1-4, the code, the results, the
@@ -2780,6 +2835,26 @@ at f = 2.81. Triage (post hoc):
 | 9 | Literature (unverified): Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979; Self & Liang 1987 (boundary likelihood-ratio tests); Shariat, El-Badry & Bhattacharjee 2025 arXiv:2510.08675 | not verified | Noted |
 | 10 | Stop the width-floor line; next: the deciding bin's 2.1 decision with K uncapped (BIC, K up to 6) across f ∈ {2.0, 2.4, 2.81}, with null mocks from the uncapped fits | — | **Accepted**: T-092 |
 
+### Referee of R1-KFREE (2026-12-04)
+
+The independent referee was a subagent with sections 2.0, 2.1, 2.8 and 2.13, the code, the tests and the results
+(`r1_kfree.json`, `r1_errcal.json`); it recomputed d, the valley and the NLL of the K = 4–6 data fits in scratch
+scripts (nothing written to the repository). It found the labels as registered and no bug that changes a reading.
+Triage (post hoc):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | The nulls do not calibrate d*: they are worse than K = 5 by about 3,300 in NLL, their mocks choose K = 3–4 and rarely form a valley, so d* = 0.25 is the cap in every cell and the reading is "data d < 0.25"; a valley-free null of the data's complexity was not tried (the R1-FLOOR3 referee's "null mocks from the uncapped fits") | q_s and K chosen: yes (`per_set`); the NLL gap from `bic` and `null_nll`: yes | **Accepted** (section 5.9); follow-up T-093 |
+| 2 | The readings are a threshold crossing in f: d falls smoothly with f (components narrow), crossing 0.25 near f ≈ 2.25–2.45 | the d values: yes; the interpolation the referee's | Accepted (section 5.9) |
+| 3 | The variant split at f = 2.4 is within about one bootstrap width of the cap (d − 0.25 = +0.008 / −0.016 / −0.027); no K = 5 bootstrap | yes | Accepted (section 5.9); a K = 5 bootstrap in T-093 |
+| 4 | K = 6 fits: d within 0.005 of K = 5 at 2.0 and 2.4, 0.09–0.18 at 2.81 for 2–5 in NLL; no reading flips; the K = 6 optimum is not checked by check (a) | the referee's recomputation | Accepted (section 5.9) |
+| 5 | The 2.81 conditional verdict needs R1-ERRCAL's capped bins; S15E's [−0.7, −0.5) valley at 10.975 Gyr is 0.025 Gyr inside the window | yes (`r1_errcal.json`) | Accepted (section 5.9) |
+| 6 | Power mocks (d about 0.001, valleys at 8.2–8.4 Gyr) do not resemble the data's split (d 0.13–0.32, valleys 9.0–9.5 Gyr), so "resolvable" is automatic | yes | Noted (a 2.8 choice) |
+| 7 | The chosen K = 5 fits use no floor component (smallest σ 0.26 Gyr); the unchosen K = 6 fits put their extra component at about 0.10–0.11 Gyr in 8 of 9 cells, so the floor shapes BIC's choice; mock floor use is recorded per mock but not summarised | the referee's | Noted |
+| 8 | `nonmonotone` 1–3 in some null sets (anti-conservative if BIC under-selects K there); `o_nonmonotone` 49–50 of 50 in some power sets (fit (i) rescues them); the null fits are identical to R1-ERRCAL's although 2.13 and a code comment say they differ; the bin decision records carry `t: None` | yes | The null-fit statement corrected (section 5.9, and the comment in `run.py`); the others noted |
+| 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979; Biernacki, Celeux & Govaert 2000 (BIC with misspecified shapes); Shariat, El-Badry & Bhattacharjee 2025 arXiv:2510.08675; Helmi et al. 2018 arXiv:1806.06038 and Bonaca et al. 2020 arXiv:2004.11384 (a merger-era burst could make a narrow ridge real) | not verified | Noted |
+| 10 | Most important test: a data-matched valley-free null (the best K ≤ 6 fit constrained to have no valley or d ≥ 0.25 in 5–11 Gyr), ≥ 50 mocks per mechanism refitted by the full rule, d* and ΔNLL from them, also with true errors g < f; plus a 100-replicate bootstrap of the K = 5 d at 2.4 and 2.81 | — | **Accepted**: T-093 |
+
 ## 7. Open questions
 
 - **A selection term consistent with the error mechanism (T-031, done).** Re-tested in section 5.1
@@ -2836,7 +2911,13 @@ at f = 2.81. Triage (post hoc):
   narrow-component preference is spread over the ridge's core, with no pile-up, and is not robust to the error scale
   (over-deconvolution at g = 2.4 reproduces it); the width-floor line stops. In the deciding bin the K = 4 verdict uses a
   capped model that K = 5 beats by about 160 in BIC; open, registered as T-092: the 2.1 decision there with K uncapped
-  across an error-scale ladder, calibrated with null mocks from the uncapped fits.
+  across an error-scale ladder, calibrated with null mocks from the uncapped fits. **Done (R1-KFREE, 2026-12-04,
+  section 5.9; T-092 closed):** BIC picks K = 5 at every f; the bin is "almost disjoint" at f = 2.81 in every variant
+  (S15E included), "not almost disjoint" at 2.0, and at 2.4 within noise of the cap; d* stays at its cap because the
+  smooth nulls never reach the data's complexity, so the reading is a crossing of d = 0.25 near f ≈ 2.3–2.4. Open,
+  registered as T-093: a valley-free null of the data's complexity (a K ≤ 6 fit constrained to have no valley) to
+  calibrate d* and a likelihood-ratio test, also with true errors smaller than the fitted scale, and a bootstrap of
+  the K = 5 d.
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.
