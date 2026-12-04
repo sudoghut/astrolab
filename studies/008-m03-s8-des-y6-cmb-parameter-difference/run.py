@@ -127,7 +127,7 @@ PARAMS = {
     # Ed (pools of the chains' sizes; offsets: DES pool, CMB pool, weight permutations). True only for the formal run;
     # it reuses r6_ka2_file, r6_ka2_sha256, r6_ka2_seed_offsets, r6_ka3_knn_des_range, r6_ka3_knn_cmb_min,
     # r6_shuf_seed_offsets, r6_shuf_prior and r6_n. Seeds are inclusive ranges.
-    "r6_ka3_knn2": True, "r6_ka3_knn2_seeds_data": [0, 19], "r6_ka3_knn2_seeds_sur": [30, 49],
+    "r6_ka3_knn2": False, "r6_ka3_knn2_seeds_data": [0, 19], "r6_ka3_knn2_seeds_sur": [30, 49],
     "r6_ka3_knn2_k": [20, 50, 100, 200], "r6_ka3_knn2_offsets": [12000, 13000, 14000], "r6_ka3_knn2_c_min": 0.5,
 }
 
