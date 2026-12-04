@@ -887,6 +887,16 @@ with and without the DR4 parallax-bias correction, plus one chromospheric-activi
 stops: whatever T-096 reads, no further re-analysis of these data is registered (a new to-do item would have to bring
 new data, e.g. an ultraviolet spectrum).
 
+*Revised at gate 1, before any query (2026-12-04; review of the plan and code, no new data seen):* the known-answer
+sample is a bluer, brighter box (BP − RP < 0.8, G < 14.5, at least 20 stars, at most max(1, floor(0.05 n)) unmatched),
+chosen after seeing T-094's matched NUV of the old box (disclosed below); T-094's box is kept as a descriptive sample;
+R_cut is a robust value (the 99.9th percentile snapped to 0.50 or 0.55 deg), the r.fov check uses 0.02 deg and stores
+the median and 99th percentile of the differences; the activity reference adds a log g window and a histogram over the
+row cap is "not evaluable (reference too large)"; the order of the checks before the (b) summaries is stated; the
+activity percentiles are stored as q50, q84 and q97_7; the Mamajek members and the effect of the alternative rule are
+corrected and stated; the expectations now say that the check may fail and that a bias-corrected exclusion hinges on
+the extinction choice. The `nuv_record.json` pin compares line-ending-normalised bytes.
+
 - *Seen before writing this (2026-12-04; this is a post-hoc test).* Everything in 5o and 6q: (a) "NUV excess relative
   to the single-giant locus" (n = 20 covered giants, 17 non-detections, 3 detections with NUV − G 9.07, 9.57 and 9.96;
   p = p_det = 0; the source's NUV − G 7.73; two shared-match giants and one flagged detection dropped); (b) per cell as
@@ -897,10 +907,22 @@ new data, e.g. an ultraviolet spectrum).
   evaluable"; (c) no Gaia neighbour within 6 arcsec; (d) Nafl = 1, r.fov 0.46 deg, FUVexp = NUVexp = 189 s; (e)
   GSP-Spec 4366 K, log g 1.63, [M/H] −0.17 and GSP-Phot 4340 K, 1.69, −0.47; the window extinction medians A_G 0.280,
   E(BP − RP) 0.152 and the source's 0.445, 0.235; the referee's counts (18 of 129 covered stars with BP − RP < 1.0 and
-  G < 15 unmatched; 96 of 234 covered matches with Nafl ≠ 0) and Mamajek's non-monotonic rows. From the frozen
-  `mamajek_rows` (no new data), the monotonic rule below drops A7V (7760 K, 1.77 Msun) and A3V (8600 K, 1.86 Msun),
-  so the members of the flame_x0.7 (1.46 Msun) and flame (1.67 Msun) keys are unchanged and those of flame_spec
-  (1.81 Msun) and flame_x1.3 (1.85 Msun) change. Documentation only, no new catalogue row: the VizieR column list of
+  G < 15 unmatched; 96 of 234 covered matches with Nafl ≠ 0) and Mamajek's non-monotonic rows. At gate 1 (S1) the
+  reviewer reported, and we checked in the frozen T-094 per-star rows (the stars in T-094's windows only, not the whole
+  Gaia window), the matched NUV of that old known-answer box: of its 129 covered, unshared stars, 18 unmatched and,
+  of the 111 matched, 13 with NUV > 20 (up to 20.99; NUV − G 5.1-6.3 at BP − RP 0.85-0.97, G 14.4-15, 189 s
+  exposures); 14 of the 18 unmatched have G > 14.4 and BP − RP > 0.75, all with at least 6 GUVcat rows within
+  3 arcmin; among the stars the reviewer's colour fit predicts brighter than NUV ≈ 19, about 4 of 48 are unmatched
+  (the reviewer's figure, not recomputed by us). So the old box
+  reaches the AIS depth and would test depth, not coverage. In the same rows, the new box (BP − RP < 0.8, G < 14.5)
+  holds 26 stars covered under T-094's rule, 3 of them unmatched (G 13.55-14.47, BP − RP 0.63-0.75, 11-30 GUVcat rows within 3 arcmin), the matched
+  ones with NUV ≤ 18.96 and NUV − G ≤ 4.89; BP − RP < 0.7 and G < 14.5 would hold 14 (1 unmatched). The new box was
+  chosen after seeing these numbers. From the frozen `mamajek_rows` (no new data), the monotonic rule below drops
+  A7V (7760 K, 1.77 Msun) and A3V (8600 K, 1.86 Msun): the members of flame_x0.7 (1.46 Msun), flame (1.67 Msun) and
+  flame_spec (1.81 Msun) are unchanged; flame_x1.3 (1.85 Msun) changes from M_G 1.78, (BP − RP)_0 0.135 to 2.04,
+  0.209 (M_G,faint 2.27 both). The alternative choice (dropping the cooler A8V, 7590 K, 1.81 Msun, instead of A7V)
+  would give flame_spec M_G 2.12 and (BP − RP)_0 0.234 instead of 2.24 and 0.305, and flame_x1.3 M_G,faint 2.19
+  instead of 2.27; it is not used. Documentation only, no new catalogue row: the VizieR column list of
   `II/335/galex_ais` (CfA mirror, read 2026-12-04): RAfdeg and DEfdeg, "RA/DE of center of field (avaspra/avaspdec)",
   deg; tile, "Tile number (tilenum)"; img, "Image number"; r.fov, "Distance of the source from the center of the field
   (fov_radius)", deg, listed range up to 0.6; the GUVcat abstract (arXiv:1704.05903: two versions, GUVcat_AIS_fov055
@@ -911,7 +933,8 @@ new data, e.g. an ultraviolet spectrum).
   the Gaia DR3 documentation of ESP-CS (read 2026-12-04: processed stars with G ≲ 13, Teff 3000-7000 K, log g 3.0-5.0
   and [M/H] −0.5 to 1.0, about 2 million stars; values from about −0.1 to 1.0 nm; nominal uncertainties about
   0.001 nm, pixel noise only). The source's log g (1.63 GSP-Spec, 1.69 GSP-Phot) is outside ESP-CS's range, so its
-  index is expected to be empty.
+  index is expected to be empty and (f) is expected to be a formality ("not evaluable (no ESP-CS index for the
+  source)"); it is kept because it costs one row and would be informative if the expectation is wrong.
 - *Source inputs.* Taken from the frozen `nuv_record.json` (`source_inputs`, not recomputed): the DR3 position, G and
   BP − RP, ϖ_raw = 0.35268 mas (the DR4 parallax), ϖ_s = 0.41389 mas (bias-corrected), σ_ϖ = 0.00926 mas, M_G,obs and
   the four M2 keys; and the GSP-Spec [M/H] from its `gspspec`. If that file is not a frozen record, T-096 reads "not
@@ -930,16 +953,22 @@ new data, e.g. an ultraviolet spectrum).
      activityindex_espcs_input (one row, under 1 kB).
   5. Only if the source's index is not null: a reference distribution computed on the server: stars in
      `gaiadr3.astrophysical_parameters` JOIN `gaiadr3.gaia_source` with a non-null activityindex_espcs, teff_gspphot
-     within ±250 K of the source's GSP-Phot Teff (from item 2) and G between 10.5 and 12.5; counted first
-     (`ctx.count`), then a histogram in 0.005 nm bins (GROUP BY on the server, at most 2,000 rows, a few kB).
+     within ±250 K of the source's GSP-Phot Teff and logg_gspphot within ±0.5 of the source's GSP-Phot log g (both
+     from item 2; gate 1: the reference must be giants like the source, so it may well be empty, since ESP-CS
+     processed log g 3.0-5.0 only) and G between 10.5 and 12.5; counted first (`ctx.count`), then a histogram in
+     0.005 nm bins (GROUP BY on the server, at most 2,000 rows, a few kB). A histogram over the row cap is "not
+     evaluable (reference too large)", not a stop.
   In all about 1 MB of new data (up to about 3 MB if the cache no longer holds T-094's replies), within the study
   budget. The XP spectrum is left out: Ca II H and K emission (393-397 nm) is far narrower than the XP resolution at
   the blue end of BP, and reading the 330-400 nm region would need model spectra outside this project's verified
   inputs.
 - *Coverage (replaces T-094's; 6q item 1).* Field centres: the distinct (RAfdeg, DEfdeg) of the cone's rows, rounded
-  to 0.0001 deg. R_cut = the largest r.fov among the cone's rows (recorded; 0.50 or 0.55 deg depending on GUVcat's
-  version). Consistency check: for at least 99% of the rows with finite values, |r.fov − the row's separation from its
-  own field centre| ≤ 0.01 deg; otherwise the known-answer check reads "not evaluable (field centres inconsistent with
+  to 0.0001 deg. R_cut (gate 1, robust to a stray row): the 99.9th percentile of the cone's r.fov, snapped to 0.50 deg
+  if it is at most 0.505, else to 0.55 deg if at most 0.555, else the percentile itself (GUVcat's versions cut at 0.50
+  or 0.55 deg); stored with the r.fov summary (number, median, 99th and 99.9th percentiles, maximum, rows above R_cut).
+  Consistency check: for at least 99% of the rows with finite values, |r.fov − the row's separation from its own field
+  centre| ≤ 0.02 deg (gate 1: the field centre is the aspect-solution pointing, which may differ slightly from the
+  detector centre; the median and 99th percentile of the differences are stored); otherwise the known-answer check reads "not evaluable (field centres inconsistent with
   r.fov)" and (a) and (b) are "not evaluable (coverage)". A Gaia star is *covered* if it lies within R_cut − 0.02 deg
   of at least one field centre and at least 3 arcmin inside the analysis radius (as T-094). Fallback (field columns
   unavailable): covered if some GUVcat row j within 3 arcmin of the star has r.fov_j + sep_j ≤ R_cut − 0.02 deg (by
@@ -948,12 +977,17 @@ new data, e.g. an ultraviolet spectrum).
   T-094's (nearest GUVcat row within 3 arcsec; clean = Nafl 0 and Nexf 0 or 1; stars sharing a match dropped; a
   covered star without a match is a non-detection, NUV − G = +infinity). T-094's coverage is also stored per star
   (descriptive).
-- *Known-answer check (registered; pass criterion).* KA stars: window stars other than the source with BP − RP < 1.0
-  and G < 15 (their NUV is expected well above the AIS depth of about 20.8), covered under the new rule and not
-  sharing a match. Reading (exact): "passed" if there are at least 30 and at most floor(0.03 n) of them are unmatched;
-  "failed (k of n unmatched)" otherwise; "not evaluable (fewer than 30 stars)". The same counts under T-094's rule are
-  stored (descriptive; expected 18 of 129, as the referee found). Unless the check reads "passed", (a) and every (b)
-  summary are "not evaluable (coverage)"; the activity reading does not depend on it.
+- *Known-answer check (registered; pass criterion; revised at gate 1).* KA stars: window stars other than the
+  source with BP − RP < 0.8 and G < 14.5 (in the frozen T-094 rows their matched NUV is at most 18.96, about 1.8 mag
+  above the AIS depth of about 20.8; the box was chosen after seeing those rows, see above), covered under the new
+  rule and not sharing a match. Reading (exact): "passed" if there are at least 20 and at most max(1, floor(0.05 n))
+  of them are unmatched; "failed (k of n unmatched)" otherwise; "not evaluable (fewer than 20 stars)". Stored
+  (descriptive): the same counts for the new box under T-094's coverage, and T-094's box (BP − RP < 1.0, G < 15)
+  under both coverages (expected 18 of 129 under T-094's, as the referee found; under the new coverage the
+  depth-limited red stars remain unmatched). Unless the check reads "passed", (a) and every (b) summary are "not
+  evaluable (coverage)": (b)'s template quantiles and (a)'s ranks both use non-detections, and a giant
+  non-detection that is a tile gap would move the source's rank, so neither is read without a working coverage. The
+  activity reading does not depend on the check.
 - *(a) Giant alone.* T-094's (a) unchanged (locus giants with |BP − RP − 1.592| ≤ 0.15 and |M_G,obs + 0.43| ≤ 1.0;
   p_red and p_det; the readings "consistent with the single-giant locus", "NUV excess relative to the single-giant
   locus" (p < 0.05 both ways), "NUV deficit relative to the single-giant locus" (p > 0.95 both ways); fewer than 10
@@ -989,18 +1023,20 @@ new data, e.g. an ultraviolet spectrum).
     "excluded at every M2 key" if every key is excluded; "excluded at every evaluable M2 key (k of 4; not evaluable:
     <keys>)" if E is neither empty nor all keys and every key in E is excluded; "not excluded at some evaluable M2 key
     (<keys>)" if some key in E is not excluded; "not evaluable (no evaluable M2 key)" if E is empty. Before these:
-    "not evaluable (coverage)" if the known-answer check did not pass, "not evaluable (no NUV error)" without e_NUV.
+    checked in this order: "not evaluable (no NUV error)" without e_NUV, then "not evaluable (coverage)" if the
+    known-answer check did not pass ((a) needs no e_NUV, so it is "not evaluable (coverage)" whenever the check did
+    not pass).
   - Dependence on the bias (one reading each for the central and the conservative pair of summaries, exact): "same
     with and without the DR4 parallax-bias correction" if the two summaries fall in the same of the four categories
     above; "depends on the DR4 parallax-bias correction" otherwise; "not evaluable" if either is not one of the four.
   - Stored per key, kind and prediction: the predicted NUV, NUV_obs minus it, the DM, the template counts and the
     quantile.
 - *(f) Activity.* A = activityindex_espcs, s = its uncertainty (0 if null); q50, q84 and q97.7 of the reference from
-  the histogram (linear inside a bin). Readings (exact): "active (Ca II IRT index above the 97.7th percentile of
+  the histogram (linear inside a bin; stored as q50, q84 and q97_7). Readings (exact): "active (Ca II IRT index above the 97.7th percentile of
   similar stars)" if A − 2s > q97.7; "inactive (Ca II IRT index at or below the 84th percentile of similar stars)" if
   A + 2s ≤ q84; "intermediate" otherwise; "not evaluable (no ESP-CS index for the source)" if A is null (or the source
-  has no row); "not evaluable (fewer than 100 reference stars)"; "not evaluable (<error>)" after a failed query or a
-  reply that cannot be read. Stored: A, s, the input flag, the reference count and percentiles. Caveat: the light of
+  has no row); "not evaluable (fewer than 100 reference stars)"; "not evaluable (reference too large)"; "not
+  evaluable (<error>)" after a failed query or a reply that cannot be read. Stored: A, s, the input flag, the reference count and percentiles. Caveat: the light of
   an F-type companion in the RVS band could fill in the Ca II cores relative to a single-giant template, so "active"
   does not exclude a pair; it removes the need for one.
 - *Combined reading (exact; T-096's (a) with (f)).* (a) "excess" and (f) "active": "the NUV excess has a chromospheric
@@ -1020,19 +1056,26 @@ new data, e.g. an ultraviolet spectrum).
   later run reads it, sends none of these queries and recomputes the readings; `summary.json` gains
   `post_hoc_dr4.t096`. It runs inside the normal `python -m astrolab run 001` path, after T-094 (no temporary switch).
   Changing the frozen file needs a new to-do item.
-- *Expected (stated now).* Known-answer check "passed" (the bright blue non-detections were tile gaps). (a) stays "NUV
+- *Expected (stated now; revised at gate 1).* Known-answer check: uncertain. In the frozen rows 3 of the 26 stars
+  of the new box are unmatched under T-094's coverage; the check passes only if at least 2 of them lie in tile gaps
+  that the field-centre rule excludes (a similar fraction, 4 of 48, was seen among stars predicted brighter than
+  NUV ≈ 19 in the old box). If it fails, (a) and (b) are "not evaluable (coverage)": T-096 cannot then tell tile gaps
+  from non-detections, T-094's frozen readings stand as they are, and the line stops anyway. If it passes: (a) stays "NUV
   excess relative to the single-giant locus" (the source is bluer than every detected giant; dropping gap stars
   removes non-detections, which never rank bluer). (b): more cells evaluable; both central summaries "excluded at every
   M2 key" or "... every evaluable M2 key" (the 1.46 Msun central prediction is 0.76 mag brighter than observed with ϖ_s
   and about 0.41 mag with ϖ_raw); conservative with the bias correction excluded (by about 0.05 mag for flame_x0.7,
   more for the heavier keys), without it "not excluded at some evaluable M2 key (flame_x0.7)"; so the conservative
   bias reading "depends on the DR4 parallax-bias correction" and the central one "same with and without the DR4
-  parallax-bias correction". (f) "not evaluable (no ESP-CS index for the source)"; combined "the cause of the NUV
+  parallax-bias correction". A conservative, bias-corrected exclusion margin of about 0.05 mag is far smaller than the
+  source-versus-window difference in A_G (0.445 − 0.280 ≈ 0.16 mag, more in NUV), so such an "excluded" hinges on the
+  extinction choice (window medians) as much as on the bias. (f) "not evaluable (no ESP-CS index for the source)"; combined "the cause of the NUV
   excess is not determined by this test".
 - *Scope and limits.* As T-094 (an equal main-sequence pair only; field stars in the ±25% parallax window assumed to
   share the source's extinction; templates assumed to share a possible pair's metallicity and age; non-detections
   handled by ranks and quantiles). A covered star may still fall in a masked region of its image; the known-answer
-  check measures this only for bright blue stars. Exclusion of the pair removes this alternative only and does not
+  check measures this only for bright blue stars. The window extinction is used for the pair while the source's own
+  A_G is about 0.16 mag larger: any bias-corrected exclusion with a margin below that is extinction-dependent. Exclusion of the pair removes this alternative only and does not
   establish a compact object; "not excluded" is not evidence for a pair; no black-hole claim follows either way.
 - Output: `summary.json` `post_hoc_dr4.t096`; `results/nuv2_record.json`.
 

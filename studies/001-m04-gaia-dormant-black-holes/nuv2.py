@@ -26,19 +26,25 @@ KEEP_STAR = ["source_id", "ra", "dec", "phot_g_mean_mag", "bp_rp", "parallax", "
 
 # Pre-registered values (README section 2, T-096); run.py's PARAMS["post_hoc"]["t096"] carries a copy. T-094's values
 # (windows, match radius, quantile, k_err, ...) are inherited unchanged.
-DEFAULTS = {**nuv.DEFAULTS, "edge_margin_deg": 0.02, "field_round_deg": 1e-4, "fov_check_deg": 0.01,
-            "fov_check_frac": 0.99, "ka_bp_rp_max": 1.0, "ka_g_max": 15.0, "ka_min_n": 30, "ka_max_frac": 0.03,
-            "central_q": 50.0, "act_dteff": 250.0, "act_g": [10.5, 12.5], "act_bin_nm": 0.005, "act_min_n": 100,
-            "act_max_bins": 2000, "act_q_hi": 97.7, "act_q_lo": 84.0, "act_k": 2.0}
+# Gate round 1: robust R_cut (S: M1), fov check 0.02 deg (M2), the known-answer box BP-RP < 0.8, G < 14.5 chosen after
+# seeing T-094's matched NUV of the old box (S1), T-094's box kept as a descriptive sample, a log g window for the
+# activity reference (M3).
+DEFAULTS = {**nuv.DEFAULTS, "edge_margin_deg": 0.02, "field_round_deg": 1e-4, "fov_check_deg": 0.02,
+            "fov_check_frac": 0.99, "r_cut_q": 99.9, "r_cut_snap": [0.50, 0.55], "r_cut_snap_tol": 0.005,
+            "ka_bp_rp_max": 0.8, "ka_g_max": 14.5, "ka_min_n": 20, "ka_max_frac": 0.05, "ka_min_allowed": 1,
+            "ka_t094_bp_rp_max": 1.0, "ka_t094_g_max": 15.0,
+            "central_q": 50.0, "act_dteff": 250.0, "act_dlogg": 0.5, "act_g": [10.5, 12.5], "act_bin_nm": 0.005,
+            "act_min_n": 100, "act_max_bins": 2000, "act_q_hi": 97.7, "act_q_lo": 84.0, "act_k": 2.0}
 
 PREDICTIONS = ("central_corrected", "central_raw", "conservative_corrected", "conservative_raw")
-READ_KA = ("passed", "failed", "not evaluable (fewer than 30 stars)")
+READ_KA = ("passed", "failed", "not evaluable (fewer than 20 stars)")
 READ_SUMMARY = ("excluded at every M2 key", "excluded at every evaluable M2 key", "not excluded at some evaluable M2 key",
                 "not evaluable (no evaluable M2 key)")
 READ_BIAS = ("same with and without the DR4 parallax-bias correction", "depends on the DR4 parallax-bias correction")
 READ_ACT = ("active (Ca II IRT index above the 97.7th percentile of similar stars)",
             "inactive (Ca II IRT index at or below the 84th percentile of similar stars)", "intermediate",
-            "not evaluable (no ESP-CS index for the source)", "not evaluable (fewer than 100 reference stars)")
+            "not evaluable (no ESP-CS index for the source)", "not evaluable (fewer than 100 reference stars)",
+            "not evaluable (reference too large)")
 READ_COMB = ("the NUV excess has a chromospheric explanation (Ca II IRT active); it does not require an inner pair",
              "the NUV excess is not accompanied by Ca II IRT activity; an inner pair and metallicity remain",
              "the cause of the NUV excess is not determined by this test", "no NUV excess to explain")
@@ -109,11 +115,19 @@ def query_galex(ctx, ra, dec, prm):
     return {"meta": meta, "df": df}
 
 
-def act_reference_where(teff, prm):
+def act_reference_where(teff, logg, prm):
     lo, hi = teff - prm["act_dteff"], teff + prm["act_dteff"]
+    glo, ghi = logg - prm["act_dlogg"], logg + prm["act_dlogg"]
     return (f"gaiadr3.astrophysical_parameters AS ap JOIN gaiadr3.gaia_source AS gs ON gs.source_id = ap.source_id "
             f"WHERE ap.activityindex_espcs IS NOT NULL AND ap.teff_gspphot BETWEEN {lo:.1f} AND {hi:.1f} "
+            f"AND ap.logg_gspphot BETWEEN {glo:.3f} AND {ghi:.3f} "
             f"AND gs.phot_g_mean_mag BETWEEN {prm['act_g'][0]:g} AND {prm['act_g'][1]:g}")
+
+
+def histogram_adql(fw, prm):
+    w = prm["act_bin_nm"]
+    return (f"SELECT b, COUNT(*) AS n FROM (SELECT FLOOR(ap.activityindex_espcs / {w:g}) AS b FROM {fw}) "
+            f"AS t GROUP BY b ORDER BY b")
 
 
 def _guard(q, key, fn):
@@ -164,17 +178,21 @@ def query_all(ctx, src, prm):
         def reference():
             srow = ga["df"][ga["df"].source_id.astype("int64") == sid]
             teff = _num(srow.teff_gspphot.iloc[0]) if len(srow) else None
-            if teff is None:
-                return {"status": NE, "error": "no GSP-Phot Teff for the source"}
-            fw = act_reference_where(teff, prm)
+            logg = _num(srow.logg_gspphot.iloc[0]) if len(srow) else None
+            if teff is None or logg is None:
+                return {"status": NE, "error": "no GSP-Phot Teff or log g for the source"}
+            fw = act_reference_where(teff, logg, prm)
             n = ctx.count(fw)
-            out = {"count": int(n), "teff": teff}
+            out = {"count": int(n), "teff": teff, "logg": logg}
             if n < int(prm["act_min_n"]):
                 return out
-            w = prm["act_bin_nm"]
-            h = ctx.tap(f"SELECT b, COUNT(*) AS n FROM (SELECT FLOOR(ap.activityindex_espcs / {w:g}) AS b FROM {fw}) "
-                        f"AS t GROUP BY b ORDER BY b", label="T-096 ESP-CS reference histogram", release="Gaia DR3",
-                        max_rows=int(prm["act_max_bins"]))
+            try:
+                h = ctx.tap(histogram_adql(fw, prm), label="T-096 ESP-CS reference histogram", release="Gaia DR3",
+                            max_rows=int(prm["act_max_bins"]))
+            except Exception as e:   # noqa: BLE001 (gate 1, M3: a histogram over the row cap is an outcome)
+                if "TooLarge" in type(e).__name__:
+                    return {**out, "status": NE, "error": "reference too large"}
+                raise
             out["bins"] = [[int(b), int(c)] for b, c in zip(h.b, h.n)]
             return out
         _guard(q, "act_reference", reference)
@@ -194,9 +212,25 @@ def fields_of(gx, prm):
     fin = ok & gx["r.fov"].notna()
     d = sep_arcsec(gx.RAJ2000[fin].to_numpy(float), gx.DEJ2000[fin].to_numpy(float),
                    gx.RAfdeg[fin].to_numpy(float), gx.DEfdeg[fin].to_numpy(float)) / 3600.0
-    frac = float(np.mean(np.abs(d - gx["r.fov"][fin].to_numpy(float)) <= prm["fov_check_deg"])) if fin.any() else 0.0
+    ad = np.abs(d - gx["r.fov"][fin].to_numpy(float))
+    frac = float(np.mean(ad <= prm["fov_check_deg"])) if fin.any() else 0.0
     return cen, {"n_fields": int(len(cen)), "n_checked": int(fin.sum()), "frac_consistent": frac,
+                 "abs_delta_median_deg": float(np.median(ad)) if fin.any() else None,
+                 "abs_delta_q99_deg": float(np.percentile(ad, 99)) if fin.any() else None,
                  "passed": bool(fin.any() and frac >= prm["fov_check_frac"])}
+
+
+def robust_r_cut(rfov, prm):
+    """Gate 1 (M1): R_cut = the smallest of r_cut_snap (0.50, 0.55 deg) that is at least the r_cut_q (99.9th)
+    percentile of r.fov minus r_cut_snap_tol; above every snap value, the percentile itself. With the summary."""
+    fin = np.asarray(rfov, float)
+    fin = fin[np.isfinite(fin)]
+    if not len(fin):
+        return None, {"n": 0}
+    q = float(np.percentile(fin, prm["r_cut_q"]))
+    r_cut = next((float(v) for v in sorted(prm["r_cut_snap"]) if q <= v + prm["r_cut_snap_tol"]), q)
+    return r_cut, {"n": int(len(fin)), "median": float(np.median(fin)), "q99": float(np.percentile(fin, 99)),
+                   "q99_9": q, "max": float(fin.max()), "n_above_r_cut": int((fin > r_cut).sum())}
 
 
 def coverage(stars, gx, centre, analysis_radius_deg, prm):
@@ -206,8 +240,8 @@ def coverage(stars, gx, centre, analysis_radius_deg, prm):
     out = nuv.match_and_cover(stars, gx, centre, analysis_radius_deg, prm)
     out = out.rename(columns={"covered": "covered_t094"})
     rfov = gx["r.fov"].to_numpy(float) if "r.fov" in gx else np.array([])
-    r_cut = float(np.nanmax(rfov)) if np.isfinite(rfov).any() else None
-    info = {"r_cut_deg": r_cut, "r_edge_deg": None if r_cut is None else r_cut - prm["edge_margin_deg"]}
+    r_cut, rsum = robust_r_cut(rfov, prm)
+    info = {"r_cut_deg": r_cut, "r_edge_deg": None if r_cut is None else r_cut - prm["edge_margin_deg"], "rfov": rsum}
     out["d_field"] = np.nan
     if r_cut is None or not len(out):
         out["covered"] = False
@@ -261,7 +295,8 @@ def windows(stars, fr):
     mg_obs, col = stars.mg_obs.to_numpy(float), stars.bp_rp.to_numpy(float)
     g = stars.phot_g_mean_mag.to_numpy(float)
     m = {"giant": (np.abs(col - src["bp_rp"]) <= prm["giant_dcolour"]) & (np.abs(mg_obs - src["mg_obs"]) <= prm["giant_dmg"]),
-         "ka": (col < prm["ka_bp_rp_max"]) & (g < prm["ka_g_max"])}
+         "ka": (col < prm["ka_bp_rp_max"]) & (g < prm["ka_g_max"]),
+         "ka_t094": (col < prm["ka_t094_bp_rp_max"]) & (g < prm["ka_t094_g_max"])}
     ext = fr["extinction"]
     if ext.get("a_g") is not None and ext.get("e_bp_rp") is not None:
         for key, mem in fr["members"].items():
@@ -385,7 +420,7 @@ def known_answer(stars, mask, prm, cov_col="covered"):
             k += int(not mat)
     if n < prm["ka_min_n"]:
         return {"n": n, "n_unmatched": k, "reading": READ_KA[2]}
-    lim = int(np.floor(prm["ka_max_frac"] * n))
+    lim = max(int(prm["ka_min_allowed"]), int(np.floor(prm["ka_max_frac"] * n)))
     return {"n": n, "n_unmatched": k, "max_unmatched": lim,
             "reading": READ_KA[0] if k <= lim else f"{READ_KA[1]} ({k} of {n} unmatched)"}
 
@@ -484,16 +519,19 @@ def activity_reading(act, ref, prm):
         return {"reading": READ_ACT[3], **{k: act.get(k) for k in ("uncertainty", "input", "n_rows") if k in act}}
     s = act.get("uncertainty") or 0.0
     out = {"index": a, "uncertainty": act.get("uncertainty"), "input": act.get("input")}
+    if isinstance(ref, dict) and ref.get("error") == "reference too large":
+        return {**out, "reference_n": ref.get("count"), "reading": READ_ACT[5]}
     if not isinstance(ref, dict) or ref.get("status") == NE:
         return {**out, "reading": f"{NE} ({(ref or {}).get('error', 'reference')})"[:250]}
     if ref.get("count", 0) < prm["act_min_n"] or not ref.get("bins"):
         return {**out, "reference_n": ref.get("count"), "reading": READ_ACT[4]}
     w = prm["act_bin_nm"]
-    qs = {k: hist_percentile(ref["bins"], w, v) for k, v in (("q50", 50.0), ("q_lo", prm["act_q_lo"]),
-                                                            ("q_hi", prm["act_q_hi"]))}
-    out.update(reference_n=ref["count"], reference_teff=ref.get("teff"), **qs)
+    qs = {k: hist_percentile(ref["bins"], w, v) for k, v in (("q50", 50.0), ("q84", prm["act_q_lo"]),
+                                                            ("q97_7", prm["act_q_hi"]))}
+    out.update(reference_n=ref["count"], reference_teff=ref.get("teff"), reference_logg=ref.get("logg"), **qs)
     k = prm["act_k"]
-    out["reading"] = (READ_ACT[0] if a - k * s > qs["q_hi"] else READ_ACT[1] if a + k * s <= qs["q_lo"] else READ_ACT[2])
+    out["reading"] = (READ_ACT[0] if a - k * s > qs["q97_7"] else READ_ACT[1] if a + k * s <= qs["q84"]
+                      else READ_ACT[2])
     return out
 
 
@@ -541,6 +579,8 @@ def t096_readings(fr):
     cov = fr.get("coverage", {})
     ka = known_answer(stars, mk["ka"], prm)
     ka["t094_rule"] = known_answer(stars, mk["ka"], prm, cov_col="covered_t094")
+    ka["t094_sample"] = {"t096_coverage": known_answer(stars, mk["ka_t094"], prm),            # descriptive (S1)
+                         "t094_coverage": known_answer(stars, mk["ka_t094"], prm, cov_col="covered_t094")}
     fchk = cov.get("fields") or {}
     if fchk.get("passed") is False:
         ka["reading"] = "not evaluable (field centres inconsistent with r.fov)"
@@ -598,7 +638,7 @@ def t096_readings(fr):
             cell["readings"][p] = per_pred[p][key] = r
         b[key] = cell
     out["b"] = b
-    if e_obs is None:
+    if e_obs is None:                        # registered order (gate 1, M6): no e_NUV first, then coverage
         out["b_summary"] = {p: NE + " (no NUV error)" for p in PREDICTIONS}
     elif not ok_cov:
         out["b_summary"] = {p: NE_COVERAGE for p in PREDICTIONS}
