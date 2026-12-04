@@ -732,6 +732,124 @@ Not a criterion; nothing pre-registered changes. It answers the T-088 referee (6
 - *Scope.* No inference about an inner triple (T-088's reading 2 still applies: a quantitative UV test needs stellar
   atmospheres outside this project's verified inputs).
 
+### Post-hoc NUV test of the inner-pair alternative (T-094; written 2026-12-04 after T-089, before it is run)
+
+Not a criterion; nothing pre-registered changes, and the frozen `catalogue_record.json` is not touched. It answers the
+T-089 referee (6p items 1, 2 and 9): is the GALEX NUV detection of 5296919570584886016 (NUV = 19.22 ± 0.09 AB at
+0.24 arcsec, 5n) consistent with the giant alone, and does it exclude a main-sequence inner pair of total mass M2? The
+test is empirical: the NUV − G of field stars in the same sky region and at the same distance stands in for model
+atmospheres and for an ultraviolet extinction law, which are not among this project's verified inputs.
+
+- *Seen before writing this (2026-12-04).* The frozen T-089 record (one GUVcat_AIS row, NUV 19.22 ± 0.09, no FUV
+  magnitude) and the referee's unverified estimates (6p item 1). Documentation only, no catalogue row of the field:
+  the VizieR description of `II/335/galex_ais` (read on `vizier.cfa.harvard.edu`: the columns RAJ2000, DEJ2000, NUVmag,
+  e_NUVmag, FUVmag, e_FUVmag, Nafl and Fafl (artifact flags), Nexf and Fexf (extraction flags), NUVexp and FUVexp
+  (exposure times, s), r.fov (distance from the field centre, deg) and E(B-V) (Schlegel et al. reddening) exist); the
+  GUVcat paper's abstract (Bianchi, Shiao & Thilker 2017, ApJS 230, 24, arXiv:1704.05903, read: AIS depth NUV about
+  20.8 AB, duplicate measurements removed); the Gaia archive's `TAP_SCHEMA` (metadata: `gaiadr3.gaia_source` has
+  ag_gspphot, ebpminrp_gspphot, teff_gspphot, logg_gspphot, mh_gspphot, ruwe; `gaiadr3.astrophysical_parameters` has
+  teff_gspspec, logg_gspspec, mh_gspspec, flags_gspspec); and Mamajek's online dwarf sequence
+  `https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt` (read through a web reader: "Version
+  2022.04.16", columns SpT, Teff, ..., Bp-Rp, ..., M_G, ..., Msun, missing values "...", and the Teff, Bp-Rp and Msun
+  of A5V-K0V, e.g. F0V 7220 K, 0.377, 1.61 Msun; Msun is not monotonic in Teff there: A7V 1.77, A8V 1.81). The table
+  accompanies Pecaut & Mamajek 2013 (ApJS 208, 9; arXiv:1307.2657, from a search result only, [S]); the file is [V] for
+  its version line and columns, its rows are fetched by the run (below), not transcribed. The source's numbers used
+  below come from committed results: DR4 parallax 0.3527 mas and tentative bias −0.0612 mas, so the bias-corrected
+  parallax ϖ_s = 0.4139 mas (T-081), distance modulus 11.92; parallax-free M2 (T-082 medians) 3.34 (FLAME), 3.63
+  (FLAME-spec), 2.93 (0.7 x FLAME) and 3.71 Msun (1.3 x FLAME), so each member of an equal pair has 1.46-1.85 Msun;
+  DR3 position, G = 11.485 and BP − RP = 1.592 (T-088).
+- *Data (new queries, sent once, then frozen).*
+  1. GALEX: the ASU TSV of `II/335/galex_ais` at the CfA mirror (T-089's route, by `ctx.http`) within 1.5 deg of the
+     source's DR3 position (`-c.rd=1.5`, `-sort=_r`, `-out.max=100000`), columns RAJ2000, DEJ2000, NUVmag, e_NUVmag,
+     FUVmag, e_FUVmag, Nafl, Nexf, Fafl, NUVexp, FUVexp, r.fov, E(B-V). If VizieR answers with an error, the request
+     is sent once more without the last two (optional, descriptive) columns. VizieR's ASU has no row count, so the
+     reply is bounded instead of counted: at most 100,000 rows and `max_bytes` 20 MB (below the 50 MB cap). Expected
+     about 20,000-45,000 rows (GUVcat_AIS averages about 3,300 sources per square degree; 7.1 square degrees), 3-6 MB.
+     If the reply holds exactly 100,000 rows it is truncated: the rows must then be in increasing distance (checked
+     from our own separations; otherwise "not evaluable"), and the analysis radius becomes the largest separation
+     returned.
+  2. Gaia DR3 window (Gaia archive TAP, async): `gaiadr3.gaia_source` within 1.5 deg, `phot_g_mean_mag < 17`,
+     `parallax_over_error > 5`, `ruwe < 1.4` and `parallax` between 0.75 ϖ_s and 1.25 ϖ_s (0.310-0.517 mas), plus the
+     source itself by source_id; columns source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, parallax_error, ruwe,
+     ag_gspphot, ebpminrp_gspphot, teff_gspphot, logg_gspphot, mh_gspphot. Counted on the server first (`ctx.count`);
+     above 50,000 rows the whole test is "not evaluable" and nothing is fetched (no narrowing). Expected 2,000-15,000
+     rows, under 2 MB. The DR3 parallaxes are used raw (no zero-point correction: the DR3 offset, of order −0.02 mas
+     (Lindegren et al. 2021, [U]), is under 5% of the window centre and smaller than its ±25% width).
+  3. Neighbours: every `gaiadr3.gaia_source` row within 6 arcsec of the source (no magnitude cut; source_id, ra, dec,
+     phot_g_mean_mag, bp_rp, parallax), at most 50 rows.
+  4. The source's `gaiadr3.astrophysical_parameters` row: teff_gspspec, logg_gspspec, mh_gspspec, flags_gspspec (one
+     row; the Gaia RVS spectroscopic parameters, reported only).
+  5. Mamajek's dwarf table (the URL above, by `ctx.http`, under 1 MB); its version line is recorded.
+  In all about 5-10 MB, within the study budget. RAVE DR6 is not queried: its column names are not verified here, its
+  few epochs cannot constrain a 1,125-day orbit's inner pair, and item 4 gives the star's spectroscopic parameters.
+- *Matching and coverage (fixed now).* M_G,obs = G + 5 log10(ϖ / mas) − 10 with each star's raw DR3 parallax (for the
+  source: its ϖ_s, M_G,obs = −0.43); M_G,obs and BP − RP are observed, reddened quantities. A Gaia star's GALEX match
+  is the nearest GUVcat row within 3 arcsec. A star is *covered* if at least 5 GUVcat rows (any flags) lie within
+  3 arcmin of it and it lies at least 3 arcmin inside the analysis radius (GUVcat lists detections only; this is how
+  coverage is told from non-detection). A covered star without a match is a *non-detection* and counts as fainter in
+  NUV than every detection (NUV − G = +infinity in all ranks and quantiles). A match is *clean* if Nafl = 0 and Nexf
+  is 0 or 1 (Nexf read as SExtractor's FLAGS, 1 = neighbours or bad pixels, 2 = deblended, higher bits worse; this
+  reading of the column is ours, [U]); a covered star whose match is not clean is dropped. The source's own GALEX row
+  is the nearest GUVcat row within 3 arcsec of its DR3 position in the cone; its NUV and e_NUV are the observed
+  values (if it has none, every reading is "not evaluable").
+- *(a) Giant alone.* Locus giants: window stars other than the source with |BP − RP − 1.592| ≤ 0.15 and
+  |M_G,obs − (−0.43)| ≤ 1.0, covered, clean or non-detected. p = the fraction of them with NUV − G smaller (bluer)
+  than the source's NUV − G (19.22 − 11.485 = 7.73). Fewer than 10 such giants: "not evaluable". Readings (exact):
+  "NUV excess relative to the single-giant locus" if p < 0.05; "NUV deficit relative to the single-giant locus" if
+  p > 0.95; otherwise "consistent with the single-giant locus". Also stored: n, the number of non-detections, the
+  locus median and 16th/84th percentiles of NUV − G.
+- *(b) Inner pair.* For each M2 key (flame, flame_spec, flame_x0.7, flame_x1.3; T-082's parallax-free medians) the
+  members have m = M2 / 2 (an equal split: for a fixed total mass it gives the least main-sequence light, since
+  luminosity rises much faster than linearly with mass ([implied], standard stellar structure), so it is the pair
+  hardest to exclude). From Mamajek's table (rows with Teff 5,000-10,000 K and finite Msun, M_G and Bp-Rp, sorted by
+  Msun, equal masses averaged): M_G(m) and (BP − RP)_0(m) by linear interpolation in Msun, and M_G,faint(m) = the
+  largest M_G among rows with |Msun − m| ≤ 0.1 (the interpolated value if there is none). Extinction, two variants:
+  *window* = the medians of ag_gspphot and ebpminrp_gspphot over the window stars other than the source (finite
+  values); *source* = the source's own GSP-Phot A_G and E(BP − RP) (variant "not evaluable" if missing). Templates
+  for m: window stars with |BP − RP − ((BP − RP)_0(m) + E)| ≤ 0.10 and |M_G,obs − (M_G(m) + A_G)| ≤ 0.5, covered,
+  clean or non-detected. Because they lie at the source's distance, their observed NUV − G carries about the source's
+  reddening, so no ultraviolet extinction coefficient is needed. With σ_ϖ = the source's DR4 parallax error combined
+  with the 0.007 mas floor (T-081) and DM_far = 5 log10(100 / (ϖ_s − 2 σ_ϖ)): G_pair,faint = M_G,faint(m) + A_G +
+  DM_far − 2.5 log10 2; NUV_pair,faint = G_pair,faint + the 97.7th percentile of the templates' NUV − G. Reading per
+  M2 key and variant (exact): "excluded at the registered threshold" if NUV_pair,faint < NUV_obs − 2 e_NUV (the
+  pair alone, taken faint on every side, would give more NUV flux than observed by more than twice the measurement
+  error; the giant's own NUV is ignored, which only makes the test more lenient); "not excluded" otherwise; "not
+  evaluable" if fewer than 10 templates, or if the 97.7th percentile is a non-detection. Also stored: the central
+  prediction (M_G(m), DM from ϖ_s, the templates' median) and NUV_obs minus it, the template counts and A_G, E used.
+  Summary (exact): "excluded at every M2 value under every evaluable extinction variant" (the window variant must be
+  evaluable); "not excluded at some M2 value or extinction variant"; "not evaluable" (window variant not evaluable).
+- *(c) Blending (referee 6p item 2).* Readings (exact): "no other Gaia DR3 source within 6 arcsec"; "Gaia DR3
+  neighbours within 6 arcsec, none with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour"; "a Gaia DR3
+  neighbour within 6 arcsec with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour: the NUV may be blended";
+  "not evaluable" (query failure). The neighbours (G, BP − RP, parallax, separation) are stored.
+- *(d) The source's GALEX row.* "the source's GALEX row is clean (Nafl = 0, Nexf 0 or 1)", "the source's GALEX row is
+  flagged (values recorded)" or "not evaluable"; NUVexp, FUVexp, r.fov and E(B-V) are stored (an FUVexp of 0 would
+  explain the missing FUV magnitude). A flagged row does not change readings (a)-(b); it is reported with them.
+- *(e) Parameters (reported only).* The source's GSP-Spec Teff, log g, [M/H] and flags and GSP-Phot Teff, log g,
+  [M/H], A_G, E(BP − RP); no reading.
+- *Failures.* Any query failure is recorded and the readings that need it are "not evaluable"; the download-limit
+  errors stop the run as everywhere in this project.
+- *Freeze.* The run writes `results/nuv_record.json`: the query metadata (endpoints, row counts, truncation, analysis
+  radius, Mamajek's version line), the source's GALEX row, the neighbours, the source's Gaia parameters, the window
+  extinction medians, the Mamajek rows used, the source inputs above, and the per-star rows the readings use (the
+  window stars inside the giant window or any template window, with their match and coverage), with the date. It is
+  written with the other result files only after the whole run succeeds; a frozen file that cannot be read stops the
+  run before anything is written. Every later run reads this file, sends none of these queries and recomputes the
+  readings from it; `summary.json` gains `post_hoc_dr4.t094` (the readings and their numbers). Changing the frozen
+  file needs a new to-do item.
+- *Expected (stated now).* (a) "consistent with the single-giant locus"; (b) "excluded at every M2 value under every
+  evaluable extinction variant", the pair about 1.5-2.5 mag brighter in NUV than observed (the referee's estimate);
+  (c) no blue neighbour; (d) clean, with no or a short FUV exposure.
+- *Scope and limits.* (b) tests only a main-sequence inner pair of two equal stars of the stated masses; unequal
+  pairs with an evolved or compact member are not tested, and a coeval pair of stars more massive than the giant
+  would have evolved first (not used here). An exclusion removes this alternative only; it does not establish a
+  compact object. The test assumes that field stars in the ±25% parallax window share the source's extinction
+  (b = −10.9 deg, about 0.46 kpc below the plane: most of the dust column is in front of all of them; assumed, not
+  tested), that the templates' metallicity and age are those of a possible pair, and that the GSP-Phot medians are
+  adequate for the pair's A_G; non-detections are handled through ranks and quantiles, not by modelling the GALEX
+  depth. A "consistent" (a) does not by itself exclude a pair, and a "not excluded" (b) is not evidence for one.
+- Output: `summary.json` `post_hoc_dr4.t094`; `results/nuv_record.json`.
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |
@@ -760,6 +878,7 @@ function is evaluated on the server.
 | Post-hoc T-085 reference sample (2026-12-03) | DR4 `nss_two_body_orbit` JOIN `gaia_source` (async) | AstroSpectroSB1 giants with f / sin³ i < 0.02 Msun, `MOD(source_id, 11) = 0` (section 2, T-085) | counted: 2,738 rows (29,315 without the subsample), about 3 MB |
 | Post-hoc T-088 public-catalogue record (2026-12-03; superseded by T-089: the table name was wrong and CDS was down) | `gaiadr3.gaia_source` by id; VizieR `II/335/gr6x7` (GALEX) 5 arcsec cone; SIMBAD by identifier (5 arcsec cone as fallback) | 5296919570584886016 only (section 2, T-088) | 3-4 single-row queries, about 10 kB |
 | Post-hoc T-089 retry (2026-12-03) | CfA mirrors: VizieR ASU `II/335/galex_ais` (GALEX GUVcat_AIS GR6+7) 5 arcsec cone; SIMBAD sim-tap (`simbad.cfa.harvard.edu`), T-088's two queries; then frozen in `results/catalogue_record.json` | 5296919570584886016 only (section 2, T-089) | 2-3 single-row requests, about 10 kB, once |
+| Post-hoc T-094 NUV test (2026-12-04) | CfA VizieR ASU `II/335/galex_ais` 1.5 deg cone (13 columns incl. flags and exposures); Gaia DR3 `gaia_source` 1.5 deg parallax window (G < 17, counted first) and 6 arcsec neighbour cone; the source's `astrophysical_parameters` row; Mamajek's dwarf table (version 2022.04.16 read); then frozen in `results/nuv_record.json` | the field around 5296919570584886016 (section 2, T-094) | GALEX about 20,000-45,000 rows, 3-6 MB (bounded: 100,000 rows, 20 MB); Gaia 2,000-15,000 rows (stop above 50,000), under 2 MB; the rest under 0.1 MB; once |
 | DR3 reference values | `results/dr3/` (archived DR3 run: periods and their errors, a0, M1 used; `reference_ids.json` with DR3 position and G of the 109 ids, fetched in the DR3 rerun before 2026-11-25) | committed files | < 1 MB |
 
 The release-day count and its size estimate (rows x ~300 bytes) are written into this table
