@@ -29,6 +29,7 @@ import r6flow
 import r6ka
 import r6ka2
 import r6ka3
+import r6ka4
 import r6nomnu
 import r6shuf
 import s8diff
@@ -121,6 +122,13 @@ PARAMS = {
     "r6_ka3_knn_des_range": [0.06, 0.6], "r6_ka3_knn_cmb_min": 0.06,
     "r6_ka3_knn_accept_expected": {"des": 0.95848, "cmb": 0.99227},   # display; recomputed in full at run time
     "r6_ka3_knn_accept_tol": 0.005,
+    # R6-SHUF-KA3-KNN2 (README 2.12, T-068): the referee's test (e), kNN only (no flows, no TensorFlow): the data
+    # (seeds 0-19; check (a) against results/r6_shuf.json), P and E (seeds 30-49) and the discreteness-matched Pd and
+    # Ed (pools of the chains' sizes; offsets: DES pool, CMB pool, weight permutations). True only for the formal run;
+    # it reuses r6_ka2_file, r6_ka2_sha256, r6_ka2_seed_offsets, r6_ka3_knn_des_range, r6_ka3_knn_cmb_min,
+    # r6_shuf_seed_offsets, r6_shuf_prior and r6_n. Seeds are inclusive ranges.
+    "r6_ka3_knn2": False, "r6_ka3_knn2_seeds_data": [0, 19], "r6_ka3_knn2_seeds_sur": [30, 49],
+    "r6_ka3_knn2_k": [20, 50, 100, 200], "r6_ka3_knn2_offsets": [12000, 13000, 14000], "r6_ka3_knn2_c_min": 0.5,
 }
 
 # The user's one-off exception to the 50 MB per-download cap (2026-11-15; log.md, README section 3),
@@ -219,6 +227,10 @@ def main(ctx):
                             or P["r6_ka2"]):
         raise ValueError("r6_ka3_knn reads the recorded R6 to R6-SHUF-KA2: r6_retrain, r6_nomnu_retrain, "
                          "r6_shuf_retrain, r6_ka and r6_ka2 must be false (README 2.11)")
+    if P["r6_ka3_knn2"] and (P["r6_retrain"] or P["r6_nomnu_retrain"] or P["r6_shuf_retrain"] or P["r6_ka"]
+                             or P["r6_ka2"] or P["r6_ka3_knn"]):
+        raise ValueError("r6_ka3_knn2 reads the recorded R6 to R6-SHUF-KA3-KNN: r6_retrain, r6_nomnu_retrain, "
+                         "r6_shuf_retrain, r6_ka, r6_ka2 and r6_ka3_knn must be false (README 2.12)")
     paths, formats, maps, status = {}, {}, {}, {}
     for key in ("des_3x2pt", "cmb", "des_xipm"):
         paths[key] = _fetch(ctx, P, key)
@@ -675,12 +687,38 @@ def main(ctx):
         ka3 = r6ka3.run(sur3, data3, P["r6_n"], P["r6_ka3_knn_seeds"], P["r6_ka3_knn_k"], P["r6_ka2_seed_offsets"],
                         P["r6_ka3_knn_des_range"], P["r6_ka3_knn_cmb_min"], P["r6_ka3_knn_accept_tol"], flowshift,
                         ctx.log)
-        ka3["settings"] = {k: P[k] for k in P if k.startswith("r6_ka3_knn")
+        ka3["settings"] = {k: P[k] for k in P if (k.startswith("r6_ka3_knn") and not k.startswith("r6_ka3_knn2"))
                            or k in ("r6_ka2_file", "r6_ka2_sha256", "r6_ka2_seed_offsets", "r6_n")}
         ctx.log(f"R6-SHUF-KA3-KNN: {ka3['label']}")
         ctx.save("r6_ka3_knn", ka3)
     elif (ctx.study.results_dir / "r6_ka3_knn.json").exists():
         ka3 = json.loads((ctx.study.results_dir / "r6_ka3_knn.json").read_text(encoding="utf-8"))
+
+    # ----------------------------------------------------------- R6-SHUF-KA3-KNN2 ----
+    ka4 = None
+    if P["r6_ka3_knn2"]:
+        import flowshift                 # numpy/scipy helpers only (variant_difference, sur_sample, knn)
+        sur4 = r6ka3.load(ctx.study.path / P["r6_ka2_file"], P["r6_ka2_sha256"])
+        rec4 = r6ka4.check_record(shuf_path, P["r6_n"])
+        if fs_ok:
+            six = r4["full_space"]["parameters"]
+            # the chains exactly as R6-SHUF exported them (r6flow.columns; columns in R6's order)
+            chains4 = r6ka4.data_chains(r6flow.columns(chains, formats, six), [c.split("--")[-1] for c in six])
+        else:
+            chains4 = {"ok": False, "reason": "no full-space parameter set (DES or CMB chain not loaded)"}
+        ctx.log("R6-SHUF-KA3-KNN2: kNN on the data, P, E, Pd and Ed x 20 seeds (about 30-40 min)")
+        ka4 = r6ka4.run(sur4, chains4, rec4, P["r6_n"], r6ka4.seed_list(P["r6_ka3_knn2_seeds_data"]),
+                        r6ka4.seed_list(P["r6_ka3_knn2_seeds_sur"]), P["r6_ka3_knn2_k"], P["r6_ka2_seed_offsets"],
+                        P["r6_ka3_knn2_offsets"], P["r6_shuf_seed_offsets"], P["r6_shuf_prior"],
+                        P["r6_ka3_knn_des_range"], P["r6_ka3_knn_cmb_min"], P["r6_ka3_knn2_c_min"], flowshift,
+                        ctx.log)
+        ka4["settings"] = {k: P[k] for k in P if k.startswith("r6_ka3_knn2")
+                           or k in ("r6_ka2_file", "r6_ka2_sha256", "r6_ka2_seed_offsets", "r6_ka3_knn_des_range",
+                                    "r6_ka3_knn_cmb_min", "r6_shuf_seed_offsets", "r6_shuf_prior", "r6_n")}
+        ctx.log(f"R6-SHUF-KA3-KNN2: {ka4['summary']['status']}; decision: {ka4['summary']['decision']}")
+        ctx.save("r6_ka3_knn2", ka4)
+    elif (ctx.study.results_dir / "r6_ka3_knn2.json").exists():
+        ka4 = json.loads((ctx.study.results_dir / "r6_ka3_knn2.json").read_text(encoding="utf-8"))
 
     return {"r1": {k: v.get("verdict") for k, v in r1.items() if isinstance(v, dict)},
             "r2": {t: r2[t]["verdict"] for t in ("1d", "2d") if t in r2},
@@ -691,4 +729,5 @@ def main(ctx):
             **({"r6_shuf": shuf["summary"]} if shuf else {}),
             **({"r6_ka": ka["summary"]} if ka else {}),
             **({"r6_ka2": ka2["summary"]} if ka2 else {}),
-            **({"r6_ka3_knn": ka3["summary"]} if ka3 else {})}
+            **({"r6_ka3_knn": ka3["summary"]} if ka3 else {}),
+            **({"r6_ka3_knn2": ka4["summary"]} if ka4 else {})}
