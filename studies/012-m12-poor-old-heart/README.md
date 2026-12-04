@@ -1665,19 +1665,23 @@ Target θ_D = (1.391, 4.559, 0.2285), tolerance (0.15 kpc, 0.15, 0.02); the dist
 - **Overall reading (registered): "undetermined (closure not reached)"**; the best stage's σ̂(ii) median is 2.632 kpc
   (2.5–97.5% 2.610–2.654, 20 mocks).
 
-*Against the expectations stated before the run:* the footprint raised stage 0's σ̂ well above 2.06 (2.290, at the
-lower edge of the guessed 2.3–2.6 kpc); the input q moved upward (0.2285 → 0.287), as guessed; the overall reading is
+*Against the expectations stated before the run:* the footprint raised stage 0's σ̂ well above 2.06 (2.290, just below the
+guessed 2.3–2.6 kpc); the input q moved upward (0.2285 → 0.287), as guessed; the overall reading is
 4, one of the two expected; the PPC did not pass, as expected. Not guessed: the input α had to fall from 4.56 to about
 2.7 and r_c to rise to about 2.3 kpc.
 
 *Reading (with the referee, T2-PC referee section; post hoc).* The registered reading stands: "undetermined (closure
 not reached)".
-- The footprint alone raised σ̂ by 0.23 kpc, closing most of T2-POW's 0.6 kpc gap.
-- With near-closure the remaining gap is about 0.07 kpc (2.4%): the referee's regression over stages 1–3, which we
-  checked, predicts σ̂ 2.622–2.630 kpc at θ̂ = θ_D, and the r_c miss contributes about 0.016 kpc. The 2.5–97.5% band
-  is Monte Carlo scatter only; T2-POW's data refits show σ_ϖ × 1.1 moving σ̂ by −0.05 kpc and a zero point of ±0.02 mas
-  by +0.80/−0.29 kpc, so the gap is inside known systematics (precise, not accurate). T2-CAL's σ beyond its grid is
-  therefore not settled by the model family either way.
+- The footprint alone raised σ̂ by 0.23 kpc, about a third of T2-POW's gap (0.66 kpc against 2.713; 0.64 kpc against
+  the |b| ≥ 5° value 2.695); the stage updates of the inputs closed most of the rest.
+- Near closure the remaining gap is small: the final set's median lies 0.07 kpc (2.6%) below the data's 2.6950, and
+  the referee's regression over stages 1–3, which we checked, predicts σ̂ 2.622–2.630 kpc at θ̂ = θ_D, about 0.065 kpc
+  (2.4%) below; the r_c miss contributes about 0.016 kpc. The 2.5–97.5% band is Monte Carlo scatter only. In T2-POW's
+  data refits a parallax zero point of 0 or 0.04 mas (±0.02 from 0.02) moves σ̂ by +0.80/−0.29 kpc, more than the gap,
+  while σ_ϖ × 1.1 moves it by only −0.05 kpc, less than the gap; those refits use the full sample (n = 30,589) and move
+  only the data side (a different zero point would also move θ_D and so the closure). The gap is therefore comparable
+  to or inside the known systematics (precise, not accurate), and T2-CAL's σ beyond its grid is not settled by the
+  model family either way.
 - The mocks are still not realistic (D(|b|) 0.22, D(BP − RP) 0.19), so the input that reaches near-closure is tuned in
   a mock world whose selection differs from the data's; θ_in and the final σ̂ could move with a better selection
   model.
@@ -1852,8 +1856,8 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
   recovered (r_c, α, q) match the data's; then compare σ̂(ii) (T2-POW referee P1, P2, P11).
 
   *Done 2026-12-04 (section 5 T2-PC): "undetermined (closure not reached)" (the best stage, 3, misses only on r_c); the
-  final set's σ̂(ii) 2.625 kpc [2.606, 2.651] lies about 2.4% below the data's 2.6950, inside the known zero-point and
-  error-scale systematics, and the PPC fails (D(|b|) 0.22, D(BP − RP) 0.19); post hoc, the version (ii) power-law fit
+  final set's σ̂(ii) 2.625 kpc [2.606, 2.651] lies 0.07 kpc (2.6%) below the data's 2.6950, comparable to or inside the
+  known zero-point systematics (referee, post hoc), and the PPC fails (D(|b|) 0.22, D(BP − RP) 0.19); post hoc, the version (ii) power-law fit
   is strongly biased by selection (α̂ 4.56 from an input α of about 2.7). No follow-up; the closure line stops (section
   6, PC9).*
 - **Direction-conditional mocks for T2 (not scheduled).** Mocks placed on each data star's own (l, b), with distances
