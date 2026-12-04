@@ -1413,6 +1413,66 @@ answered by a detection.
   left to a new pre-registration with verified inputs (the star's spectroscopic parameters, if a survey such as RAVE
   DR6 has them; a dust map; a UV colour calibration), registered as T-094. The frozen record stays as it is.
 
+### 5o. Post-hoc NUV test of the inner-pair alternative (2026-12-04, T-094)
+
+The plan of section 2 (T-094); `results/nuv_record.json` (frozen 2026-12-04) and `summary.json` `post_hoc_dr4.t094`.
+One run (`python -m astrolab run 001`, 570.6 s, commit 664c84b); each of the five queries was sent once. GALEX (CfA
+VizieR `II/335/galex_ais`, 1.5 deg): 6,947 rows, 684,213 bytes, not truncated, all 13 columns. The plan expected
+20,000-45,000 rows: GALEX AIS coverage of this field is sparse. Gaia DR3 window: counted 15,051 rows (15,052 returned
+with the source); 6 arcsec neighbour cone: 0 rows; GSP-Spec: 1 row; Mamajek's table: 55,680 bytes, "Version
+2022.04.16". Window extinction medians (14,237 stars): A_G 0.280, E(BP − RP) 0.152; the source's own: 0.445, 0.235.
+The other result files and the earlier post-hoc readouts are unchanged; `catalogue_record.json` is not touched.
+
+*Readings (as registered, mechanical).*
+- (a) **"NUV excess relative to the single-giant locus"**: the source's NUV − G is 7.73; n = 20 comparison giants
+  (covered; 17 non-detections, 3 clean detections), p = 0 and p_det = 0. The three detections have NUV − G 9.07, 9.57
+  and 9.96 (from the frozen per-star rows), so the source is at least 1.3 mag bluer; with 17 of 20 non-detected the
+  locus median and percentiles are not defined (stored as null). Two giants sharing a GUVcat match (NUV − G 8.1 and 8.6)
+  and one flagged detection were dropped as registered.
+- (b) Per M2 key and extinction variant: *window*: flame "not evaluable" (dwarf: 2 templates; evolved: the template
+  percentile is a non-detection), flame_spec "not evaluable" (1 and 9 templates), **flame_x0.7 "not excluded"**,
+  flame_x1.3 "not evaluable" (0 and 1 templates); *source*: all four "not evaluable" (fewer than 10 templates, or the
+  percentile a non-detection). In the one evaluable cell (window, flame_x0.7, m = 1.46 Msun per member) the dwarf kind
+  (12 templates, none non-detected) gives a faint-side pair NUV of 19.35 against the threshold 19.03
+  (NUV_obs − 2 e_NUV), so it does not exclude; its central prediction is 18.46, 0.76 mag brighter than the observed
+  19.22; the evolved kind is "not evaluable" (percentile a non-detection). Summary: **"not evaluable"** (the registered
+  rule: any non-evaluable window cell makes the summary "not evaluable"; see 6q item 2).
+- (c) **"no other Gaia DR3 source within 6 arcsec"**.
+- (d) **"the source's GALEX row is flagged (values recorded)"**: Nafl = 1 (Nexf 0, Fafl 0), NUV 19.218 ± 0.092 at
+  0.24 arcsec, r.fov 0.46 deg, E(B-V) 0.20, no FUV magnitude with FUVexp = NUVexp = 189 s: the FUV band was exposed, so
+  the missing FUV is a non-detection, not a missing exposure (5n's open point).
+- (e) GSP-Spec Teff 4366 K, log g 1.63, [M/H] −0.17 (GSP-Phot 4340 K, 1.69, −0.47); reported only.
+
+*Against the expectations (stated before the run).* (c) held. (a) did not (expected "consistent", read "excess"); (b)
+did not (expected excluded everywhere with the pair 1-2.4 mag too bright; read "not evaluable", the one evaluable cell
+"not excluded", its central prediction 0.76 mag too bright); (d) did not (expected clean with no or a short FUV
+exposure; read flagged, FUV exposed for 189 s).
+
+*Reading (with the referee, 6q; post hoc, 2026-12-04).*
+- The coverage rule counts GALEX tile gaps as non-detections (6q item 1, verified: 18 of 129 covered stars with
+  BP − RP < 1.0 and G < 15, which should be well above the AIS depth, are unmatched). So most of the "template
+  percentile is a non-detection" verdicts in (b) (5 of the 8 cells) and probably 2-3 of the 17 giant non-detections in
+  (a) are coverage artefacts. The frozen readings are left as computed.
+- (a)'s excess is large in size (the source is at least 1.3 mag bluer than every detected locus giant, whose NUV of
+  21.3-21.8 lies beyond the AIS depth of about 20.8 and is therefore biased bright) but weak in probability: the source
+  ranks first of 21 (about 0.048), and p_det rests on 3 detections. A flag of Nafl = 1 is common in this field (81 of
+  234 covered matches) and flagged stars' NUV − G look like clean ones, but flagged comparison stars are dropped while
+  the source is kept. Working against an excess: the source's larger A_G (0.445 against the window's 0.28). Working
+  for it: the source's lower metallicity ([M/H] −0.17 / −0.47; the comparison giants' [M/H] are not stored).
+- The excess has the size of the hypothesised pair: removing a giant at NUV ≳ 21 leaves about 19.3-19.5, near the
+  faint-side pair prediction of 19.35. Competing explanations are chromospheric Mg II emission (an active giant) and
+  metallicity; neither is tested here.
+- (b)'s "not excluded" rests on stacked conservative choices (6q item 5): DM_far ignores the −0.061 mas DR4 parallax
+  bias and subtracts 2σ (+0.46 mag, 0.34 of it from ignoring the bias), M_G,faint adds +0.22 and the 97.7th percentile
+  +0.21. Centrally the 2 × 1.46 Msun pair would be at NUV 18.46, 0.76 mag brighter than observed, i.e. excluded; so
+  whether it is excluded rests mainly on whether DR4's tentative parallax bias is real. The heavier M2 keys could not
+  be evaluated, partly because Mamajek's masses are not monotonic in Teff (6q item 4).
+- Honest summary (post hoc): in this record the source shows an NUV excess of at least 1.3 mag over the single-giant
+  locus, of the size an equal-mass main-sequence inner pair would produce; the inner-pair alternative is not excluded
+  (centrally it would be, conservatively it is not). No black-hole claim follows either way, and the earlier
+  "dark-consistent by the rule" reading (5g, 5m) stands as it was. One tightly scoped re-derivation with a
+  chromospheric-activity discriminator is registered as T-096, after which this line stops.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1843,6 +1903,57 @@ sample (T-079).
    plus inner pair with E(B−V) from a 3D dust map, and one GALEX query with flags, exposure times and a Gaia neighbour
    cone. **Accepted**: T-094.
 
+### 6q. Referee of the NUV test (independent subagent, 2026-12-04, T-094)
+
+We verified items 1, 2, 4 and 5 against the code and the frozen record.
+
+1. *Coverage counts GALEX survey gaps as non-detections* (`nuv.py` lines 290-294; the rule in section 2): GUVcat keeps
+   only r.fov < 0.5 deg, so a star in a gap between tiles can have 5 or more GUVcat rows within 3 arcmin and no data.
+   Verified: of 129 covered stars with BP − RP < 1.0 and G < 15 (expected NUV well above the AIS depth), 18 (14%) are
+   unmatched. Most "template percentile is a non-detection" verdicts in (b) (5 of 8 cells) and probably 2-3 of the 17
+   giant non-detections in (a) are coverage artefacts. **Accepted**: a corrected coverage is part of T-096; the frozen
+   readings are unchanged.
+2. *The (b) summary*: the window flame_x0.7 cell is evaluable and "not excluded", but the summary is "not evaluable"
+   because any non-evaluable window cell overrides (`nuv.py` lines 571-574). The registered text ("not evaluable
+   (window variant not evaluable)") is ambiguous between "any" and "all" window cells; the gated code reads "any".
+   **Accepted**: the registered summary stands as computed; post hoc we report that the only evaluable window cell
+   reads "not excluded" (5o); T-096 states the summary rule explicitly.
+3. *The "source" extinction variant* chooses templates by observed colour centred on (BP − RP)_0 + E_source, so at
+   window-level extinction it picks intrinsically cooler templates, not hotter and more reddened ones; this biases the
+   prediction fainter (toward "not excluded"). **Accepted** as a design limitation; part of T-096.
+4. *Mamajek's mass interpolation is non-monotonic* (verified: Msun 1.75 at 7400 K, 1.77 at 7760 K, 1.81 at 7590 K;
+   1.86 at 8600 K, 1.88 at 8100 K), producing jumps ((BP − RP)_0 0.305 at m = 1.813 against 0.135 at m = 1.853), which
+   is why the flame_x1.3 cells have few templates. **Accepted**: fixed in T-096.
+5. *(b)'s threshold stacks conservative choices*: DM_far ignores the −0.061 mas DR4 parallax-bias correction and
+   subtracts 2σ (+0.46 mag, 0.34 of it from ignoring the bias), M_G,faint (+0.22), the 97.7th percentile (+0.21).
+   Centrally the 1.46 Msun pair would be at NUV 18.46, 0.76 mag brighter than observed: excluded centrally. "Not
+   excluded" rests mainly on whether the tentative DR4 parallax bias is real. **Accepted**, reported post hoc (5o).
+6. *Minor*: template M_G from raw DR3 parallaxes (zero-point about −0.02 mas, about 0.1 mag); no AB/Vega issue (the
+   comparison is empirical NUV − G); the shared-match logic is correct. **Noted**.
+7. *Systematics*: (a)'s excess is large in size (the source at least 1.3 mag bluer than the giant locus; the 3
+   detections at the survey limit, Eddington-biased bright) but weak in probability (rank 1 of 21, about 0.048; p_det
+   from 3 detections). Nafl = 1 is common in this field (81 of 234 covered matches) and flagged stars' NUV − G look like
+   clean ones, though flagged comparison stars are dropped while the source is kept (an asymmetry); the source lies
+   near the r.fov edge (0.46 deg). Metallicity: the source's [M/H] is −0.17 / −0.47 and more metal-poor giants are
+   brighter in NUV; the comparison giants' [M/H] are not stored. The source's higher A_G (0.445 against the window's
+   0.28) works against the excess. The excess has the size of the hypothesised pair: subtracting a giant at NUV ≳ 21
+   leaves about 19.3-19.5, near the faint-side pair prediction 19.35; competing explanations: chromospheric Mg II
+   emission, metallicity. **Accepted** (5o).
+8. *Honest summary* (referee, post hoc): an NUV excess of at least 1.3 mag over the giant locus, of the size an inner
+   pair would produce; the inner-pair alternative is not excluded (centrally it would be, conservatively it is not);
+   no black-hole claim either way; the earlier "dark-consistent by the rule" reading stands as it was. **Accepted** (5o).
+9. *Literature*: Bianchi, Shiao & Thilker 2017, arXiv:1704.05903 (already verified in section 2); unverified: Anguiano
+   et al. 2022 (identifier not checked), El-Badry et al. 2023 (Gaia BH1), arXiv:2209.06833, the GALEX GR6/7 artifact-flag
+   documentation, and the RS CVn chromospheric Mg II literature. **Noted** (to verify before citing).
+10. *Most important test*: one tightly scoped re-derivation, then stop: coverage from the GUVcat r.fov of neighbouring
+    rows (with the known-answer check that the bright F-star non-detections vanish), a monotonic Mamajek mass sequence,
+    an explicit (b) summary rule, the central prediction alongside the conservative one with its dependence on the DR4
+    parallax bias stated; plus an independent discriminator: the source's Gaia DR3 `activityindex_espcs` (Ca II
+    infrared-triplet chromospheric index, one row) and/or its XP spectrum near 330-400 nm. **Accepted**: by the user's
+    authorisation of 2026-11-29, decided on the user's behalf following their decision habits: the referee's most
+    important test is registered as T-096 (one tightly scoped re-derivation plus the activity-index discriminator,
+    after which this line stops).
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1918,7 +2029,16 @@ sample (T-079).
 - *2026-12-04 (T-089 referee):* pre-register whether the NUV detection can check the inner-pair alternative: the
   star's spectroscopic parameters and epoch RVs (RAVE DR6, if listed), its predicted photospheric NUV with E(B−V) from a 3D dust map against
   giant plus a main-sequence inner pair over the M2 range, and one GALEX query with flags, exposure times and a Gaia
-  neighbour cone (T-094).
+  neighbour cone (T-094). *Done 2026-12-04 (5o; empirical field locus instead of a dust map and model colours, RAVE not
+  queried): (a) an NUV excess over the single-giant locus, (b) "not evaluable" with the one evaluable window cell "not
+  excluded" (centrally excluded), (c) no Gaia neighbour within 6 arcsec, (d) the GALEX row flagged; frozen in
+  `nuv_record.json`.*
+
+- *2026-12-04 (T-094 referee):* one tightly scoped re-derivation of the NUV test, then stop: coverage from the GUVcat
+  r.fov of neighbouring rows (known-answer check: the bright F-star non-detections vanish), a monotonic Mamajek mass
+  sequence, an explicit (b) summary rule, central and conservative predictions side by side with their dependence on
+  the DR4 parallax bias, plus the source's Gaia DR3 `activityindex_espcs` (and XP spectrum) as a discriminator against
+  chromospheric activity (T-096; a new post-hoc pre-registration).
 
 ## 8. Exploring via chat
 
