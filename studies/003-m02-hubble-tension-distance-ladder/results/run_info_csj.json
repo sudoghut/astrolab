@@ -1,0 +1,13 @@
+{
+ "study": "003-m02-hubble-tension-distance-ladder",
+ "finished_at": "2026-12-04T23:40:07+00:00",
+ "seconds": 33938.71,
+ "outputs": [
+  "r2_re_sn_j.json",
+  "summary.json"
+ ],
+ "bytes_charged": 49458961,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}

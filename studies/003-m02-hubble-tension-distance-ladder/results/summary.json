@@ -247,5 +247,19 @@
    "O31": true
   }
  },
+ "R2_RE_SN_J": {
+  "status": "evaluated",
+  "reading": "the joint pattern mildly favours one offset host",
+  "r": 3.6153846153846154,
+  "k": {
+   "P": 3,
+   "PT": 6,
+   "OR": 23
+  },
+  "D": 2.0720334305365213,
+  "M": 0.0003076230855185713,
+  "h_star": "N5584",
+  "weighted_mean_D": 2.0758731418690815
+ },
  "runtime_s": 33374.32105920001
 }
