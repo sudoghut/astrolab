@@ -4355,13 +4355,14 @@ VF_CFIT = "not evaluable (constrained fits)"
 VF_NO_DSTAR = "not evaluable (no d*)"
 VF_EXPLORATION = "no reading (exploration: vfnull_* differ from the registered values)"
 VF_READ_DIP = ("the data require a dip", "a valley-free latent is consistent with the data")
-VF_READ_CAP = ("the data require d < 0.25", "d ≥ 0.25 is consistent with the data")
+VF_READ_CAP = ("the data require D < 0.25", "D ≥ 0.25 is consistent with the data")   # dip ratio D (gate 1)
 VF_OD = ("over-deconvolution from g = 2.0 produces the data's dip",
          "over-deconvolution from g = 2.0 does not produce the data's dip")
 VF_OD_P = ("the data's preference is within over-deconvolution", "the data's preference is beyond over-deconvolution")
 VF_CAL_DISJOINT = "almost disjoint (calibrated)"
 VF_CAL_NOT = "not almost disjoint (calibrated)"
 VF_MIXED = "mixed"
+VF_MIXED_BOOT = "mixed (bootstrap unstable)"
 
 
 def vfnull_registered(P):
@@ -4535,9 +4536,14 @@ def vf_mock_constrained(C, model, fits_u, cstart, c, rng):
             starts.append(vf_embed(res[prev]["theta"], prev, med))
         res[K] = vf_fit(C, model, K, starts, c)
         prev = K
-    nll_u = float(min(x[1] for x in fits_u.values()))
+    nll_rule = float(min(x[1] for x in fits_u.values()))
+    # README 2.14 (revised at gate 1): an unpenalised fit from each accepted constrained solution joins NLL_u*
+    pol = [vf_polish(model, K, res[K]["theta"]) for K in ks if res[K] is not None]
+    pol = [x for x in pol if np.isfinite(x)]
+    nll_u = float(min([nll_rule] + pol))
     acc = [x for x in res.values() if x is not None]
-    out = {"nll_u": nll_u, **{f"nll_c{K}": (res[K]["nll"] if res[K] is not None else None) for K in ks}}
+    out = {"nll_u": nll_u, "nll_u_rule": nll_rule, "polish_improved": bool(nll_u < nll_rule - 0.01),
+           **{f"nll_c{K}": (res[K]["nll"] if res[K] is not None else None) for K in ks}}
     if not acc:
         out.update({"T": None, "c_fail": True, "D_c": None, "T_raw": None})
         return out
@@ -4545,6 +4551,15 @@ def vf_mock_constrained(C, model, fits_u, cstart, c, rng):
     out.update({"T": float(b["nll"] - min(nll_u, b["nll"])), "c_fail": False, "D_c": float(b["D"]),
                 "T_raw": float(b["nll"] - nll_u)})
     return out
+
+
+def vf_polish(model, K, theta):
+    """README 2.14 (revised at gate 1): the unpenalised NLL of an L-BFGS-B fit (the mixture bounds) started from a
+    constrained solution; a candidate for NLL_u*, so that T compares like with like (data and mocks alike)."""
+    try:
+        return float(model.fit_mixture_min(K, [np.asarray(theta, float)]).fun)
+    except RuntimeError:
+        return float("nan")
 
 
 def vf_rule_d(C, th_kb, kb, th_mm):
@@ -4631,6 +4646,18 @@ def vfnull_cut(s, res):
     return None
 
 
+def vfnull_skipped(sets, nullat, nulls, g):
+    """README 2.14 (revised at gate 1): sets skipped up front. All part-A sets of an (F, variant) if one of its null
+    latents at F is missing; a part-B set if its null latent at g is missing. nullat: (f, variant, null) -> latent."""
+    out = set()
+    for s in sets:
+        if s["part"] == "A" and not all((s["F"], s["variant"], nm) in nullat for nm, _ in nulls):
+            out.add(s["k"])
+        if s["part"] == "B" and (float(g), s["variant"], s["null"]) not in nullat:
+            out.add(s["k"])
+    return out
+
+
 def vf_q(ds_valley, rank=3, cap=0.25):
     """2.1's q_s: the rank-th smallest d among mocks with a valley (ties counted), cap if fewer."""
     ds = sorted(ds_valley)
@@ -4659,11 +4686,20 @@ def vf_status(groups, nmock):
     return None
 
 
-def vf_summary(r1, cap_reading, boot_reading):
-    """README 2.14 reading 5: the summary of one (F, variant)."""
+def vf_summary(r1, cap_reading, boot_reading, nodip_reading):
+    """README 2.14 reading 5 (revised at gate 1): the summary of one (F, variant). A resolvable reading 1 with a
+    calibration component not evaluable gives "<reading 1> (calibration incomplete: ... not evaluable)"; an unstable
+    bootstrap gives "mixed (bootstrap unstable)"; both calibrated labels need a stable bootstrap; "mixed" otherwise."""
     if r1 not in (KFREE_DISJOINT, KFREE_NOT):
         return r1
-    if r1 == KFREE_DISJOINT and cap_reading == VF_READ_CAP[0] and boot_reading == "stable under resampling":
+    comps = [("cap likelihood ratio", cap_reading), ("nodip likelihood ratio", nodip_reading),
+             ("bootstrap", boot_reading)]
+    ne = [nm for nm, x in comps if x is None or str(x).startswith("not evaluable")]
+    if ne:
+        return f"{r1} (calibration incomplete: {', '.join(ne)} not evaluable)"
+    if boot_reading != "stable under resampling":
+        return VF_MIXED_BOOT
+    if r1 == KFREE_DISJOINT and cap_reading == VF_READ_CAP[0]:
         return VF_CAL_DISJOINT
     if r1 == KFREE_NOT and cap_reading == VF_READ_CAP[1]:
         return VF_CAL_NOT
@@ -4678,6 +4714,7 @@ def _vf_set_row(P, s, rr, times):
     if s["part"] in ("A", "B"):
         row["T"] = [r.get("T") for r in rr]
         row["c_fail"] = sum(1 for r in ok if r.get("c_fail"))
+        row["polish_improved"] = sum(1 for r in ok if r.get("polish_improved"))
         ts = [r["T"] for r in ok if r.get("T") is not None]
         row["T_pct_5_50_95"] = _pct(ts, [5, 50, 95]) if ts else None
     else:
@@ -4711,6 +4748,9 @@ def vfnull_evaluate(P, sets, results, times, data):
     alpha, maxf, cap = float(P["vfnull_alpha"]), int(P["vfnull_max_fail"]), float(P["d_cap"])
     mechs = list(P["mechs"])
     per_set = [_vf_set_row(P, s, results.get(s["k"], []), times) for s in sets]
+    skipped = set(data.get("skipped", []))
+    for row in per_set:
+        row["skipped"] = row["k"] in skipped
     ps = {r["k"]: r for r in per_set}
     nulls = [str(n) for n, _ in P["vfnull_nulls"]]
     cells = {}
@@ -4765,7 +4805,7 @@ def vfnull_evaluate(P, sets, results, times, data):
             for s in sB:
                 n = s["null"]
                 rows = results.get(s["k"], [])
-                if not data["null_ok_g"].get((v, n)) or not dd["null_ok"].get(n):
+                if not data["null_ok_g"].get((v, n)):     # README 2.14: part B needs only the null at g
                     od[n] = {"reading": VF_CFIT, "reading_p": VF_CFIT}
                     continue
                 st = vf_status([rows], nmock)
@@ -4807,7 +4847,7 @@ def vfnull_evaluate(P, sets, results, times, data):
                 boot["agree_at_d_star"], boot["reading"] = selaux.errmm_reading_b(
                     [rep_st(r, dstar) for r in reps], failed, data_st(dstar), nboot, maxf, float(P["vfnull_stable"]))
             cell["bootstrap"] = boot
-            cell["summary"] = vf_summary(r1, lrt["cap"]["reading"], boot["reading"])
+            cell["summary"] = vf_summary(r1, lrt["cap"]["reading"], boot["reading"], lrt["nodip"]["reading"])
             cells[(F, v)] = cell
     variants = {}
     for v in P["vfnull_variants"]:
@@ -4889,6 +4929,13 @@ def vfnull_check_a(C, P, rk, models, b):
                     bad.append(f"power.{v}@f={selaux.ffmt(F)}.{mech}")
                     continue
                 power.setdefault((F, v), {})[mech] = (list(rows[0]["d"]), list(rows[0]["valley"]))
+            dec = ((((rk.get("variants") or {}).get(v, {}).get("per_f") or {}).get(selaux.ffmt(F)) or {}).get("bins")
+                   or [{}])
+            pmi = dec[0].get("power_model_invalid")
+            if not isinstance(pmi, bool):                # README 2.14 (gate 1): no silent default
+                bad.append(f"power_model_invalid.{v}@f={selaux.ffmt(F)}")
+            else:
+                power.setdefault((F, v), {})["_invalid"] = pmi
     return bad, nll_u, power
 
 
@@ -4979,6 +5026,12 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
                             keepf[nmf] = {"data_peak": t_ref,
                                           "kept": bool(any(abs(t - t_ref) <= P["mode_match"] for t in fx["peaks"]))}
                     ncs = [fits[int(K)]["nll"] for K in P["vfnull_k_lrt"] if fits.get(int(K)) is not None]
+                    kk = int(x["k"])          # README 2.14 (gate 1): the null latent against R1-KFREE's data fit at f
+                    same = bool(Kn == kk)
+                    rec["vs_kfree"] = {"kfree_K": kk, "same_K": same, "dnll": float(fx["nll"] - nll_u[(f, v)][kk]),
+                                       "max_abs_dtheta": (float(np.max(np.abs(np.asarray(fx["theta"], float)
+                                                                              - th_rec[kk]))) if same else None)}
+                    rec.update({"binding_t": fx["t_min_ratio"], "d_rule_minus_D": float(fx["d_rule"] - fx["D"])})
                     rec.update({"null_K": int(Kn), "null_at_cap": bool(Kn == int(P["vfnull_kmax"])),
                                 "bic": {str(K): x_ for K, x_ in bics.items()}, "null": _vf_public(fx),
                                 "features": keepf, "T40": float(min(ncs) - min(nu, min(ncs)))})
@@ -5009,6 +5062,9 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
                 cr = vf_mock_constrained(C, model, fits_u, cstart[(F, v, nm)], c, ro)
                 tdata[(F, v, nm)] = cr["T"]
                 tdata_rec[tk] = {**{k: res.get(k) for k in ("d", "valley", "k", "valley_t", "n")}, **cr}
+                t40 = dfits_out[f"{selaux.ffmt(F)}_{v}_{nm}"].get("T40")
+                tdata_rec[tk]["T_minus_T40"] = (float(cr["T"] - t40) if cr["T"] is not None and t40 is not None
+                                                else None)       # README 2.14 (gate 1): an optimisation diagnostic
                 ctx.log(f"R1-VFNULL data T at F={F} {v} {nm}: computed")
     out["data_fits"] = dfits_out
     out["data_T"] = tdata_rec
@@ -5050,8 +5106,8 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
             return res
         rng0, rng1 = rngs
         lat = nullat.get((s["draw"], v, s["null"]))
-        if lat is None:                           # README 2.14: no null latent (the reading is not evaluable)
-            return {"gen_fail": True, "null_missing": True, "d": None, "valley": None, "k": None, "pass_rate": None}
+        if lat is None:                           # such sets are skipped up front (README 2.14, gate 1)
+            raise RuntimeError(f"R1-VFNULL set k={s['k']} has no null latent but was not skipped")
         Kn, thn = lat
         try:
             cat, par = floor2_catalogue(C, nsel[v], v, floor2_mixture_sampler(thn, Kn, rng0, P["tmax"]), s["mech"],
@@ -5072,8 +5128,12 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
 
     def make_rng(k, j):
         return vfnull_rngs(seed, P, bysk[k], j)
+    skipped = vfnull_skipped(sets, nullat, nulls, g)
+    run_sets = [s for s in sets if s["k"] not in skipped]
+    if skipped:
+        ctx.log(f"R1-VFNULL sets skipped (no constrained null latent): {sorted(skipped)}")
     try:
-        results, state, proj_log = selaux.run_mock_sets(sets, nmock, store, run_one, make_rng, P["vfnull_stop_h"],
+        results, state, proj_log = selaux.run_mock_sets(run_sets, nmock, store, run_one, make_rng, P["vfnull_stop_h"],
                                                         ctx.log, cut=vfnull_cut, name="R1-VFNULL", rule="README 2.14")
         mock_info = {"n_sets": len(sets), "projections": proj_log, "elapsed_h_total": store.elapsed_s() / 3600,
                      "resumed": store.resumed, "resumes": store.resumes(),
@@ -5081,14 +5141,14 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
                      "memory_peak_mb": selaux.peak_memory_mb()}
     finally:
         store.release()
-    edata = {"null_ok_g": null_ok_g}
+    edata = {"null_ok_g": null_ok_g, "skipped": sorted(skipped)}
     for F in Fs:
         for v in vs:
             x = recfit[(F, v)]
-            dec = ((((rk.get("variants") or {}).get(v, {}).get("per_f") or {}).get(selaux.ffmt(F)) or {}).get("bins")
-                   or [{}])
-            edata[(F, v)] = {"d": float(x["d"]), "valley": bool(x["valley"]), "power": power[(F, v)],
-                             "power_model_invalid": bool(dec[0].get("power_model_invalid", False)),
+            pw = dict(power[(F, v)])
+            pmi = pw.pop("_invalid")
+            edata[(F, v)] = {"d": float(x["d"]), "valley": bool(x["valley"]), "power": pw,
+                             "power_model_invalid": pmi,
                              "T_data": {nm: tdata.get((F, v, nm)) for nm, _ in nulls},
                              "null_ok": {nm: (F, v, nm) in nullat for nm, _ in nulls}}
     ev = vfnull_evaluate(P2, sets, results, {k: st["times"] for k, st in state.items()}, edata)

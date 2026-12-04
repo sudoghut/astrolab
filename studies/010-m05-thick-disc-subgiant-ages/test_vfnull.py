@@ -274,9 +274,17 @@ def test_evaluate_readings():
     # data d above d*: not almost disjoint; with the cap consistent: "not almost disjoint (calibrated)"
     ev3 = run.vfnull_evaluate(P, sets, res, {}, _edata(P, d=0.23, Tdata={"nodip": 500.0, "cap": 2.2}))
     c3 = ev3["variants"]["S15E"]["per_f"]["2.4"]
-    assert c3["reading_bin"] == run.KFREE_NOT and c3["summary"] == run.VF_CAL_NOT
-    assert c3["over_deconvolution"]["cap"]["reading"] == run.VF_OD[0]
+    assert c3["reading_bin"] == run.KFREE_NOT and c3["over_deconvolution"]["cap"]["reading"] == run.VF_OD[0]
     assert c3["bootstrap"]["reading"] == "unstable"            # the replicates (0.15) are almost disjoint, the data not
+    assert c3["summary"] == run.VF_MIXED_BOOT                  # gate 1: both calibrated labels need a stable bootstrap
+    # with replicates that agree (d 0.24 > d*): "not almost disjoint (calibrated)"
+    res_b = _fake(P, sets, {"nodip": 1.0, "cap": 0.20}, 0.10, {"nodip": 1.0, "cap": 2.0}, 0.24)
+    for s in sets:
+        if s["part"] == "A" and s["null"] == "nodip":
+            for r in res_b[s["k"]]:
+                r["valley"] = False
+    c3b = run.vfnull_evaluate(P, sets, res_b, {}, _edata(P, d=0.23, Tdata={"nodip": 500.0, "cap": 2.2}))
+    assert c3b["variants"]["S15E"]["per_f"]["2.4"]["summary"] == run.VF_CAL_NOT
     # power too low: cannot resolve; invalid power model too
     ev4 = run.vfnull_evaluate(P, sets, res, {}, _edata(P, power_d=0.5))
     assert ev4["variants"]["S15E"]["per_f"]["2.4"]["summary"] == run.KFREE_CANNOT
@@ -321,13 +329,33 @@ def test_evaluate_failures():
         x.update({"T": None, "c_fail": True})
     c = run.vfnull_evaluate(P, sets, r5, {}, _edata(P))["variants"]["S15E"]["per_f"]["2.4"]
     assert c["lrt"]["cap"]["reading"] == run.VF_CFIT and c["lrt"]["nodip"]["reading"] == run.VF_READ_DIP[0]
-    assert c["reading_bin"] in (run.KFREE_DISJOINT, run.KFREE_NOT) and c["summary"] == run.VF_MIXED
-    # a missing null latent at F -> the (F, variant) is not evaluable (constrained fits)
+    assert c["reading_bin"] == run.KFREE_DISJOINT
+    assert c["summary"] == "almost disjoint (calibration incomplete: cap likelihood ratio not evaluable)"
+    # a missing null latent at F: its part-A sets are skipped up front, the (F, variant) is not evaluable (constrained
+    # fits); part B needs only the null at g, so its 3-of-50 reading is still evaluated (p_OD needs T_data at F)
+    nullat = {(f, v, n): (5, None) for f in (2.0, 2.4, 2.81) for v in ("S15E", "S15N") for n in ("nodip", "cap")}
+    del nullat[(2.81, "S15N", "nodip")]
+    sk = run.vfnull_skipped(sets, nullat, [("nodip", 0.9), ("cap", 0.25)], 2.0)
+    assert sk == {s["k"] for s in sets if s["part"] == "A" and s["F"] == 2.81 and s["variant"] == "S15N"}
+    del nullat[(2.0, "S15E", "cap")]
+    sk2 = run.vfnull_skipped(sets, nullat, [("nodip", 0.9), ("cap", 0.25)], 2.0)
+    assert sk2 - sk == {s["k"] for s in sets if s["part"] == "B" and s["variant"] == "S15E" and s["null"] == "cap"}
+    r7 = {k: v for k, v in res.items() if k not in sk}
     ed = _edata(P)
+    ed["skipped"] = sorted(sk)
     ed[(2.81, "S15N")]["null_ok"]["nodip"] = False
-    c = run.vfnull_evaluate(P, sets, res, {}, ed)["variants"]["S15N"]["per_f"]["2.81"]
+    ed[(2.81, "S15N")]["T_data"]["nodip"] = None
+    ev7 = run.vfnull_evaluate(P, sets, r7, {}, ed)
+    c = ev7["variants"]["S15N"]["per_f"]["2.81"]
     assert c["reading_bin"] == run.VF_CFIT and c["lrt"]["cap"]["reading"] == run.VF_CFIT
-    assert c["over_deconvolution"]["nodip"]["reading"] == run.VF_CFIT
+    assert c["summary"] == run.VF_CFIT
+    assert c["over_deconvolution"]["nodip"]["reading"] == run.VF_OD[0]
+    assert c["over_deconvolution"]["nodip"]["reading_p"] == run.VF_CFIT
+    assert c["over_deconvolution"]["cap"]["reading_p"] == run.VF_OD_P[1]
+    assert sum(r["skipped"] for r in ev7["per_set"]) == 4
+    ed["null_ok_g"][("S15N", "cap")] = False
+    c = run.vfnull_evaluate(P, sets, r7, {}, ed)["variants"]["S15N"]["per_f"]["2.4"]
+    assert c["over_deconvolution"]["cap"]["reading"] == run.VF_CFIT
     # more than 5 failed bootstrap replicates -> not evaluable (fits)
     r6 = {k: [dict(x) for x in v] for k, v in res.items()}
     kb = [s["k"] for s in sets if s["part"] == "boot" and s["F"] == 2.4 and s["variant"] == "S15E"]
@@ -356,10 +384,14 @@ def test_check_a_on_synthetic_records():
     power = [{"kind": "power", "f": 2.4, "variant": "S15N", "mech": m, "bin": 1, "d": [0.01] * 50,
               "valley": [True] * 50} for m in P["mechs"]]
     rk = {"status": "evaluated", "params": {k: v_ for k, v_ in P.items() if not k.startswith("vfnull_")}, "bins": [1],
-          "data_fits": {"2.0": {"S15N": [rec]}, "2.4": {"S15N": [rec]}}, "per_set": power}
+          "data_fits": {"2.0": {"S15N": [rec]}, "2.4": {"S15N": [rec]}}, "per_set": power,
+          "variants": {"S15N": {"per_f": {"2.4": {"bins": [{"power_model_invalid": False}]}}}}}
     models = {(2.0, "S15N"): (model, len(age)), (2.4, "S15N"): (model, len(age))}
     bad, nll, pw = run.vfnull_check_a(C, P, rk, models, 1)
-    assert bad == [] and set(pw) == {(2.4, "S15N")} and set(nll) == set(models)
+    assert bad == [] and set(pw) == {(2.4, "S15N")} and set(nll) == set(models) and pw[(2.4, "S15N")]["_invalid"] is False
+    rk_m = json.loads(json.dumps(rk))                 # gate 1: a missing power_model_invalid stops (no silent default)
+    del rk_m["variants"]["S15N"]["per_f"]["2.4"]["bins"][0]["power_model_invalid"]
+    assert run.vfnull_check_a(C, P, rk_m, models, 1)[0] == ["power_model_invalid.S15N@f=2.4"]
     rk2 = json.loads(json.dumps(rk))
     rk2["data_fits"]["2.4"]["S15N"][0]["bic"]["3"] += 1e-3
     rk2["data_fits"]["2.0"]["S15N"][0]["d"] += 1e-6
@@ -436,3 +468,39 @@ def test_main_end_to_end_on_a_synthetic_bin(tmp_path):
     ctx3 = _Ctx(tmp_path / "explore")
     r3 = run.main_vfnull(ctx3, P, store_root=tmp_path / "store3", recorded={"r1_kfree": rk_bad}, data=df)
     assert r3["status"] == "not evaluable (reproduction)" and not (tmp_path / "store3").exists()
+
+
+def test_summary_rule():
+    D, N = run.KFREE_DISJOINT, run.KFREE_NOT
+    req, cons = run.VF_READ_CAP
+    st, un = "stable under resampling", "unstable"
+    assert run.vf_summary(D, req, st, run.VF_READ_DIP[0]) == run.VF_CAL_DISJOINT
+    assert run.vf_summary(N, cons, st, run.VF_READ_DIP[1]) == run.VF_CAL_NOT
+    assert run.vf_summary(D, cons, st, run.VF_READ_DIP[0]) == run.VF_MIXED
+    assert run.vf_summary(N, req, st, run.VF_READ_DIP[0]) == run.VF_MIXED
+    assert run.vf_summary(D, req, un, run.VF_READ_DIP[0]) == run.VF_MIXED_BOOT
+    assert run.vf_summary(N, cons, un, run.VF_READ_DIP[0]) == run.VF_MIXED_BOOT
+    assert run.vf_summary(N, cons, selaux.ERRMM_FITS, run.VF_CFIT) == \
+        "not almost disjoint (calibration incomplete: nodip likelihood ratio, bootstrap not evaluable)"
+    assert run.vf_summary(run.KFREE_CANNOT, req, st, run.VF_READ_DIP[0]) == run.KFREE_CANNOT
+    assert run.vf_summary(run.VF_CFIT, None, run.VF_NO_DSTAR, None) == run.VF_CFIT
+
+
+def test_polish_joins_the_unconstrained_minimum():
+    """Gate 1: an unpenalised fit from each accepted constrained solution enters NLL_u*; with poor rule fits the polish
+    improves NLL_u* and T stays >= 0."""
+    P = dict(_P(), vfnull_k_lrt=[2, 3])
+    C = run.Ctx(P)
+    age, err, rng = _bin()
+    model = run.onedim(C, age, err, False, f=1.0)
+    good = run.fit_mixtures(C, model, model.cells.A, model.cells.w, 3, nstart=4, rng=rng)
+    bad = {}
+    for K in (1, 2, 3):                               # deliberately poor "rule" fits (one far-off start, no optimiser)
+        th = np.concatenate([np.linspace(13.0, 15.0, K), np.full(K, np.log(4.0)), np.zeros(K - 1)])
+        bad[K] = (th, float(model.mix_negll(th, K)[0]))
+    cst = {K: good[K][0] for K in (2, 3)}
+    cr = run.vf_mock_constrained(C, model, bad, cst, 0.25, np.random.default_rng(0))
+    assert cr["polish_improved"] and cr["nll_u"] < cr["nll_u_rule"] - 1.0 and cr["T"] >= 0
+    cr2 = run.vf_mock_constrained(C, model, good, cst, 0.25, np.random.default_rng(0))
+    assert cr2["nll_u"] <= cr2["nll_u_rule"] and cr2["T"] >= 0
+    assert run.vf_polish(model, 3, good[3][0]) <= good[3][1] + 1e-6
