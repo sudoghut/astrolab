@@ -434,7 +434,8 @@ pair, while a heavy main-sequence inner pair would be brighter; no inference is 
 the inner pair is a new pre-registration (T-094). *Update 2026-12-04 (T-094, post hoc):* an empirical test against
 field stars at the same distance (frozen in `nuv_record.json`) finds the star's NUV at least 1.3 mag brighter, relative to
 its optical light, than the few comparable giants detected by GALEX (the excess is large but rests on 3 detections), and
-of the size an equal-mass main-sequence inner pair would produce. The registered exclusion test was "not evaluable"; its
+comparable to the faint-side prediction for the lightest equal-mass main-sequence inner pair tried
+(2 × 1.46 Msun; its central prediction and the heavier pairs would over-produce it). The registered exclusion test was "not evaluable"; its
 one evaluable case (two 1.46 Msun stars) is "not excluded" at the conservative threshold, while the central prediction
 would exclude it, so the outcome hangs mainly on DR4's tentative parallax bias. No Gaia neighbour within 6 arcsec; the
 GALEX row carries an artifact flag. Chromospheric activity and metallicity could also explain the excess. The referee
@@ -812,7 +813,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 *DR4 运行之后的事后工作（T-077 至 T-088，2026-12-03；README 第 5c–5m 节，第 6 节）。* 传播 DR4 的协方差并做视差偏差改正后，BH1、BH2、BH3 都与原论文在 2 sigma 内相符（9.70、8.55、31.88 M☉）。
 在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认；它们的质量依赖不确定的主星质量。其中 5296919570584886016（一颗带约 3 M☉ 看不见伴星的巨星）通过了事后的暗伴星相容规则（T-082），但只是勉强：
 它的最窄余量是所试最低主星质量下的一条条件，巨星亮 0.056 dex 或视差零点偏约 7.5 µas 即翻转（T-088，审稿），而且规则不能把暗伴星与约 1.1 M☉ 星组成的内层三星区分开（T-083）。在 Gaia 数据上对规则的定标
-（T-084 至 T-087）没有改变这一点，只有 T-086 外推的误差模型例外，而其审稿人认为它不稳健；光谱才能改变。不作黑洞或发现声明；对该源的 Gaia 定标工作线到此为止（公开星表记录在 T-089 中重试）。*2026-12-04 更新（T-089）：* 经 CfA 镜像，GALEX 在距该星 0.24 角秒处有一次近紫外探测（NUV 19.22，没有 FUV），SIMBAD 把它列为分光双星（多半来自 Gaia 轨道本身），没有光谱型；记录已冻结。粗略估计（审稿，未核实）：这一 NUV 与单颗巨星一致，也与较轻的内层双星一致，而较重的主序内层双星会更亮；不作推断，NUV 能否检验内层双星是新的预注册（T-094）。*2026-12-04 更新（T-094，事后）：* 以同一距离上的场星为参照的经验检验（冻结在 `nuv_record.json`）发现，相对光学亮度，该星的 NUV 比 GALEX 探测到的少数可比巨星至少亮 1.3 星等（超出幅度大，但只依赖 3 颗探测），大小与一对等质量主序内层双星相当。登记的排除检验为"不可评估"；其唯一可评估的情形（两颗 1.46 M☉ 的星）在保守阈值下"未被排除"，而按中心预测会被排除，所以结果主要取决于 DR4 的暂定视差偏差。6 角秒内没有 Gaia 邻星；GALEX 行带伪影标记。色球活动与金属丰度也能解释这一超出。审稿发现覆盖空隙被算作未探测、质量表不单调；登记一次带活动指数检查的窄范围重导出（T-096），之后这条线停止。无论哪一方向都不作黑洞声明。
+（T-084 至 T-087）没有改变这一点，只有 T-086 外推的误差模型例外，而其审稿人认为它不稳健；光谱才能改变。不作黑洞或发现声明；对该源的 Gaia 定标工作线到此为止（公开星表记录在 T-089 中重试）。*2026-12-04 更新（T-089）：* 经 CfA 镜像，GALEX 在距该星 0.24 角秒处有一次近紫外探测（NUV 19.22，没有 FUV），SIMBAD 把它列为分光双星（多半来自 Gaia 轨道本身），没有光谱型；记录已冻结。粗略估计（审稿，未核实）：这一 NUV 与单颗巨星一致，也与较轻的内层双星一致，而较重的主序内层双星会更亮；不作推断，NUV 能否检验内层双星是新的预注册（T-094）。*2026-12-04 更新（T-094，事后）：* 以同一距离上的场星为参照的经验检验（冻结在 `nuv_record.json`）发现，相对光学亮度，该星的 NUV 比 GALEX 探测到的少数可比巨星至少亮 1.3 星等（超出幅度大，但只依赖 3 颗探测），与所试最轻的等质量主序内层双星（2 × 1.46 M☉）的暗端预测相当（其中心预测与更重的双星会给出过多 NUV）。登记的排除检验为"不可评估"；其唯一可评估的情形（两颗 1.46 M☉ 的星）在保守阈值下"未被排除"，而按中心预测会被排除，所以结果主要取决于 DR4 的暂定视差偏差。6 角秒内没有 Gaia 邻星；GALEX 行带伪影标记。色球活动与金属丰度也能解释这一超出。审稿发现覆盖空隙被算作未探测、质量表不单调；登记一次带活动指数检查的窄范围重导出（T-096），之后这条线停止。无论哪一方向都不作黑洞声明。
 
 ### 术语表
 
