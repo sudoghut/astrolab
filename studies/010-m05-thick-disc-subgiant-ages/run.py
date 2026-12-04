@@ -91,7 +91,7 @@ PARAMS = {
     # or "errcal" alone (README 2.8 R1-ERRCAL, T-059; r1_errcal.json), or "errmm" alone (README 2.9 R1-ERRMM,
     # T-064; r1_errmm.json), or "floor" alone (README 2.10 R1-FLOOR, T-067; r1_floor.json), or "floor2" alone
     # (README 2.11 R1-FLOOR2, T-067 step 2; r1_floor2.json); no part overwrites another part's files
-    "parts": ["err"],
+    "parts": ["kfree"],
     # R-SEL (README 2.5): pass tables (SEL-0), power floor and edge loop (SEL-3), mocks and stop (SEL-8)
     "sel_slices": [[-1.2, -0.6], [-0.6, 0.0], [0.0, 0.5]], "sel_pass_width": 1.0,
     "sel_pass_width_alt": 0.5, "sel_n_min": 200,
@@ -2320,6 +2320,7 @@ def errcal_evaluate(P, sets, results, times, dfit, rfit, pmodels):
         ok = [r for r in rr if not r.get("gen_fail")]
         row = {**{k: s[k] for k in ("k", "f", "variant", "bin", "kind", "mech")}, "bin_name": names[s["bin"]],
                "n_run": len(rr), "complete": len(rr) == nmock, "gen_fail": sum(1 for r in rr if r.get("gen_fail")),
+               **({"fit_fail": sum(1 for r in rr if r.get("fit_fail"))} if any(r.get("fit_fail") for r in rr) else {}),
                "d": [r["d"] for r in rr], "valley": [r["valley"] for r in rr]}
         if ok:
             vt = [r["valley_t"] for r in ok if r["valley"] and r.get("valley_t") is not None]
@@ -2503,8 +2504,16 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
         side.write_text(cur, encoding="utf-8")
 
     def run_one(s, rngs):
-        return r1_mock_errcal(C, r1d[(s["f"], s["variant"], s["bin"])], s["kind"], s["mech"], rngs,
-                              pools[s["bin"]], nstart, s["f"])
+        if not spec.get("catch_fit"):
+            return r1_mock_errcal(C, r1d[(s["f"], s["variant"], s["bin"])], s["kind"], s["mech"], rngs,
+                                  pools[s["bin"]], nstart, s["f"])
+        try:                                       # README 2.13: a fit error cuts its (f, variant) like the generator
+            return r1_mock_errcal(C, r1d[(s["f"], s["variant"], s["bin"])], s["kind"], s["mech"], rngs,
+                                  pools[s["bin"]], nstart, s["f"])
+        except RuntimeError as exc:
+            ctx.log(f"{name} fit error in set {s['k']} ({s['variant']}, f={s['f']}): {exc}")
+            return {"gen_fail": True, "fit_fail": True, "fit_error": str(exc)[:200], "d": None, "valley": None,
+                    "k": None, "pass_rate": None}
 
     def make_rng(k, j):
         return errcal_rngs(seed, P, k, j)
@@ -2540,7 +2549,7 @@ def main_errcal(ctx, P, store_root=None, recorded=None, recorded_fit=None, recor
 KFREE_CANNOT = "cannot resolve"
 KFREE_DISJOINT = "almost disjoint"
 KFREE_NOT = "not almost disjoint"
-KFREE_AT_CAP = " (at the K = 6 cap)"
+KFREE_FIT = "not evaluable (fit error)"
 
 
 def kfree_params(P):
@@ -2612,12 +2621,14 @@ def kfree_post(P, ev, rcal):
             for key in ("verdict", "median_edge", "n_resolvable", "n_almost_disjoint", "metal_rich_from_r1_selfit"):
                 e.pop(key, None)
             if e["status"] != "evaluated":
-                readings[fk] = e["status"]
+                fit_fail = sum(r.get("fit_fail", 0) for r in ev["per_set"] if r["variant"] == v and float(r["f"]) == f)
+                readings[fk] = KFREE_FIT if fit_fail else e["status"]
+                e["status"] = readings[fk]
                 continue
             (dec,) = e["bins"]
             readings[fk] = kfree_reading(dec)
             if int(dec["k"]) == int(P["kmax"]):            # README 2.13: the data fit sits at the new cap
-                readings[fk] += KFREE_AT_CAP
+                readings[fk] += f" (at the K = {int(P['kmax'])} cap)"
             e["reading"] = readings[fk]
             rc = ((rcal.get("variants") or {}).get(v, {}).get("per_f") or {}).get(fk)
             if rc is None or rc.get("status") != "evaluated":
@@ -2653,7 +2664,7 @@ def main_kfree(ctx, P, store_root=None, recorded=None, recorded_fit=None, record
     r1_selfit.json and r1_errcal.json are read, never written."""
     P2 = kfree_params(P)
     spec = {"name": "R1-KFREE", "out": "r1_kfree", "suffix": "_kfree", "store": "s010_kfree_mocks",
-            "check_src": "r1_errcal", "check": kfree_data_check, "post": kfree_post, "rule": "README 2.13",
+            "check_src": "r1_errcal", "check": kfree_data_check, "post": kfree_post, "rule": "README 2.13", "catch_fit": True,
             "params": {"params": P, "params_effective": P2}}
     return main_errcal(ctx, P2, store_root=store_root, recorded=recorded, recorded_fit=recorded_fit,
                        recorded_err=recorded_cal, spec=spec)
