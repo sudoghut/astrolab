@@ -887,7 +887,7 @@ with and without the DR4 parallax-bias correction, plus one chromospheric-activi
 stops: whatever T-096 reads, no further re-analysis of these data is registered (a new to-do item would have to bring
 new data, e.g. an ultraviolet spectrum).
 
-*Revised at gate 1, before any query (2026-12-04; review of the plan and code, no new data seen):* the known-answer
+*Revised at gate 1, before any query (2026-12-04; review of the plan and code; no new queries, the frozen T-094 rows were examined):* the known-answer
 sample is a bluer, brighter box (BP − RP < 0.8, G < 14.5, at least 20 stars, at most max(1, floor(0.05 n)) unmatched),
 chosen after seeing T-094's matched NUV of the old box (disclosed below); T-094's box is kept as a descriptive sample;
 R_cut is a robust value (the 99.9th percentile snapped to 0.50 or 0.55 deg), the r.fov check uses 0.02 deg and stores
@@ -896,6 +896,10 @@ row cap is "not evaluable (reference too large)"; the order of the checks before
 activity percentiles are stored as q50, q84 and q97_7; the Mamajek members and the effect of the alternative rule are
 corrected and stated; the expectations now say that the check may fail and that a bias-corrected exclusion hinges on
 the extinction choice. The `nuv_record.json` pin compares line-ending-normalised bytes.
+*Revised at gate 2, before any
+query (2026-12-04; no new queries):* the edge margin is max(0.02 deg, the measured 99th percentile of the r.fov
+differences); the alternative Mamajek choice is reported for both pairs; the known-answer expectation is restated with
+the GUVcat-row counts of the unmatched stars.
 
 - *Seen before writing this (2026-12-04; this is a post-hoc test).* Everything in 5o and 6q: (a) "NUV excess relative
   to the single-giant locus" (n = 20 covered giants, 17 non-detections, 3 detections with NUV − G 9.07, 9.57 and 9.96;
@@ -920,9 +924,10 @@ the extinction choice. The `nuv_record.json` pin compares line-ending-normalised
   chosen after seeing these numbers. From the frozen `mamajek_rows` (no new data), the monotonic rule below drops
   A7V (7760 K, 1.77 Msun) and A3V (8600 K, 1.86 Msun): the members of flame_x0.7 (1.46 Msun), flame (1.67 Msun) and
   flame_spec (1.81 Msun) are unchanged; flame_x1.3 (1.85 Msun) changes from M_G 1.78, (BP − RP)_0 0.135 to 2.04,
-  0.209 (M_G,faint 2.27 both). The alternative choice (dropping the cooler A8V, 7590 K, 1.81 Msun, instead of A7V)
-  would give flame_spec M_G 2.12 and (BP − RP)_0 0.234 instead of 2.24 and 0.305, and flame_x1.3 M_G,faint 2.19
-  instead of 2.27; it is not used. Documentation only, no new catalogue row: the VizieR column list of
+  0.209 (M_G,faint 2.27 both). The alternative choice, dropping the cooler row of each pair (A8V, 7590 K, 1.81 Msun,
+  and A4V, 8250 K, 1.93 Msun, instead of A7V and A3V), would give flame_spec M_G 2.12 and (BP − RP)_0 0.234 instead
+  of 2.24 and 0.305, and would put flame_x1.3 back at T-094's M_G 1.78 and (BP − RP)_0 0.135 (M_G,faint 2.19 instead
+  of 2.27): flame_x1.3's change is entirely due to which row of the pair is dropped. It is not used. Documentation only, no new catalogue row: the VizieR column list of
   `II/335/galex_ais` (CfA mirror, read 2026-12-04): RAfdeg and DEfdeg, "RA/DE of center of field (avaspra/avaspdec)",
   deg; tile, "Tile number (tilenum)"; img, "Image number"; r.fov, "Distance of the source from the center of the field
   (fov_radius)", deg, listed range up to 0.6; the GUVcat abstract (arXiv:1704.05903: two versions, GUVcat_AIS_fov055
@@ -969,10 +974,12 @@ the extinction choice. The `nuv_record.json` pin compares line-ending-normalised
   Consistency check: for at least 99% of the rows with finite values, |r.fov − the row's separation from its own field
   centre| ≤ 0.02 deg (gate 1: the field centre is the aspect-solution pointing, which may differ slightly from the
   detector centre; the median and 99th percentile of the differences are stored); otherwise the known-answer check reads "not evaluable (field centres inconsistent with
-  r.fov)" and (a) and (b) are "not evaluable (coverage)". A Gaia star is *covered* if it lies within R_cut − 0.02 deg
-  of at least one field centre and at least 3 arcmin inside the analysis radius (as T-094). Fallback (field columns
-  unavailable): covered if some GUVcat row j within 3 arcmin of the star has r.fov_j + sep_j ≤ R_cut − 0.02 deg (by
-  the triangle inequality the star then lies within R_cut − 0.02 deg of row j's field centre). The rule does not
+  r.fov)" and (a) and (b) are "not evaluable (coverage)". Edge margin (gate 2): m = max(0.02 deg, the measured 99th
+  percentile of those differences); with the 0.02 deg check passed, m can exceed 0.02 deg only marginally; stored. A
+  Gaia star is *covered* if it lies within R_cut − m of at least one field centre and at least 3 arcmin inside the
+  analysis radius (as T-094). Fallback (field columns unavailable, so no differences are measured and m = 0.02 deg):
+  covered if some GUVcat row j within 3 arcmin of the star has r.fov_j + sep_j ≤ R_cut − m (by the triangle
+  inequality the star then lies within R_cut − m of row j's field centre). The rule does not
   depend on whether the star itself is detected. Matching, cleanliness, the one-to-one rule and non-detections are
   T-094's (nearest GUVcat row within 3 arcsec; clean = Nafl 0 and Nexf 0 or 1; stars sharing a match dropped; a
   covered star without a match is a non-detection, NUV − G = +infinity). T-094's coverage is also stored per star
@@ -1056,10 +1063,13 @@ the extinction choice. The `nuv_record.json` pin compares line-ending-normalised
   later run reads it, sends none of these queries and recomputes the readings; `summary.json` gains
   `post_hoc_dr4.t096`. It runs inside the normal `python -m astrolab run 001` path, after T-094 (no temporary switch).
   Changing the frozen file needs a new to-do item.
-- *Expected (stated now; revised at gate 1).* Known-answer check: uncertain. In the frozen rows 3 of the 26 stars
-  of the new box are unmatched under T-094's coverage; the check passes only if at least 2 of them lie in tile gaps
-  that the field-centre rule excludes (a similar fraction, 4 of 48, was seen among stars predicted brighter than
-  NUV ≈ 19 in the old box). If it fails, (a) and (b) are "not evaluable (coverage)": T-096 cannot then tell tile gaps
+- *Expected (stated now; revised at gates 1 and 2).* Known-answer check: uncertain. It passes only if at most 1
+  unmatched star remains among at least 20 box stars under the new coverage (the new rule can also add stars that
+  T-094's rule left out, and n can fall below 20, which reads "not evaluable (fewer than 20 stars)"). In the frozen
+  rows 3 of the 26 stars of the new box are unmatched under T-094's coverage; two of them have the lowest and the
+  third-lowest GUVcat-row counts within 3 arcmin of the 26 (11 and 18, against a median of 31), as expected near a
+  tile edge, the third 30 (a similar fraction, 4 of 48, was seen among stars predicted brighter than NUV ≈ 19 in the
+  old box). If it fails, (a) and (b) are "not evaluable (coverage)": T-096 cannot then tell tile gaps
   from non-detections, T-094's frozen readings stand as they are, and the line stops anyway. If it passes: (a) stays "NUV
   excess relative to the single-giant locus" (the source is bluer than every detected giant; dropping gap stars
   removes non-detections, which never rank bluer). (b): more cells evaluable; both central summaries "excluded at every

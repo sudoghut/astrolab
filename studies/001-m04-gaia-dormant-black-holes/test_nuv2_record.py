@@ -194,11 +194,16 @@ def test_monotonic_rows_synthetic_and_real():
         assert new[key]["mg_faint"] == pytest.approx(T094["members"][key]["mg_faint"])
     assert new["flame_x1.3"]["mg"] == pytest.approx(2.039, abs=1e-3)                   # T-094: 1.780
     assert new["flame_x1.3"]["bp_rp0"] == pytest.approx(0.209, abs=1e-3)               # T-094: 0.135
-    # the alternative (dropping the cooler A8V instead of A7V; README, gate 1 M4): flame_spec at 2.118 / 0.234
+    # the alternative (dropping the cooler row of each pair, A8V and A4V, instead of A7V and A3V; README, gates 1-2):
+    # flame_spec at 2.118 / 0.234 and flame_x1.3 back at T-094's 1.780 / 0.135 (M_G,faint 2.19)
     alt = pd.DataFrame(T094["mamajek_rows"])
-    alt = alt[~alt.SpT.isin(["A8V", "A3V"])].sort_values(["Msun", "Teff"]).to_dict(orient="records")
+    alt = alt[~alt.SpT.isin(["A8V", "A4V"])].sort_values(["Msun", "Teff"]).to_dict(orient="records")
     a = nuv.member_props(alt, SRC["m2"]["flame_spec"] / 2, 0.1)
     assert a["mg"] == pytest.approx(2.118, abs=1e-3) and a["bp_rp0"] == pytest.approx(0.234, abs=1e-3)
+    a = nuv.member_props(alt, SRC["m2"]["flame_x1.3"] / 2, 0.1)
+    assert a["mg"] == pytest.approx(T094["members"]["flame_x1.3"]["mg"], abs=1e-6)
+    assert a["bp_rp0"] == pytest.approx(T094["members"]["flame_x1.3"]["bp_rp0"], abs=1e-6)
+    assert a["mg_faint"] == pytest.approx(2.19)
 
 
 def test_coverage_rule_and_fallback():
@@ -257,11 +262,43 @@ def test_robust_r_cut_and_fov_summary():
     rc, _ = nuv2.robust_r_cut(np.linspace(0.0, 0.58, 5000), prm)
     assert rc == pytest.approx(np.percentile(np.linspace(0.0, 0.58, 5000), 99.9))        # above both snaps
     assert nuv2.robust_r_cut(np.array([np.nan]), prm)[0] is None
+    base = np.linspace(0.0, 0.499, 5000)                                                 # several outliers (gate 2)
+    rc, summ = nuv2.robust_r_cut(np.concatenate([base, [0.58, 0.60, 0.61]]), prm)        # 0.06% of rows: ignored
+    assert rc == 0.50 and summ["n_above_r_cut"] == 3
+    many = np.concatenate([base, np.full(10, 0.60)])                                     # 0.2% of rows: not ignored
+    rc, summ = nuv2.robust_r_cut(many, prm)
+    assert rc == pytest.approx(np.percentile(many, 99.9)) and rc > 0.555 and summ["n_above_r_cut"] < 10
     gx, gaia = field()
     g = nuv.parse_asu_tsv(asu(gx))[1]
     df = pd.DataFrame([{c: nuv._num(r_.get(c)) for c in COLS} for r_ in g])
     _, chk = nuv2.fields_of(df, prm)
     assert chk["abs_delta_median_deg"] < 1e-3 and chk["abs_delta_q99_deg"] < prm["fov_check_deg"]
+
+
+def test_edge_margin_from_measured_delta_and_fallback_with_robust_r_cut():
+    """Gate 2: edge margin = max(0.02 deg, the measured 99th percentile of |delta|); the fallback rule uses the robust
+    R_cut (a stray row with r.fov 0.61 is ignored and counted)."""
+    gx, gaia = field()
+    g = nuv.parse_asu_tsv(asu(gx))[1]
+    df = pd.DataFrame([{c: nuv._num(r_.get(c)) for c in COLS} for r_ in g])
+    win = gaia[gaia.source_id != SID].reset_index(drop=True)
+    gap = win.source_id >= 1900
+    _, info = nuv2.coverage(win, df, (RA0, DEC0), 1.5, nuv2.DEFAULTS)
+    assert info["edge_margin_deg"] == 0.02 and info["r_edge_deg"] == pytest.approx(info["r_cut_deg"] - 0.02)
+    off = df.copy()
+    idx = off.index[:max(1, int(0.015 * len(off)))]                                      # 1.5% of rows off by 0.03 deg
+    off.loc[idx, "r.fov"] = off.loc[idx, "r.fov"] - 0.03
+    loose = {**nuv2.DEFAULTS, "fov_check_deg": 0.05}     # with the registered 0.02 check, q99 > 0.02 fails it
+    _, info = nuv2.coverage(win, off, (RA0, DEC0), 1.5, loose)
+    assert info["fields"]["passed"] and info["fields"]["abs_delta_q99_deg"] > 0.02
+    assert info["edge_margin_deg"] == pytest.approx(info["fields"]["abs_delta_q99_deg"])
+    assert info["r_edge_deg"] == pytest.approx(info["r_cut_deg"] - info["edge_margin_deg"])
+    stray = pd.DataFrame([{**{c: None for c in COLS}, "RAJ2000": RA0 + 1.2, "DEJ2000": DEC0, "NUVmag": 20.0,
+                           "e_NUVmag": 0.1, "Nafl": 0, "Nexf": 0, "r.fov": 0.61}])
+    fb_df = pd.concat([df, stray], ignore_index=True).drop(columns=list(nuv2.GALEX_FIELD_COLS))
+    fb, info = nuv2.coverage(win, fb_df, (RA0, DEC0), 1.5, nuv2.DEFAULTS)
+    assert info["rule"].startswith("fallback") and info["r_cut_deg"] == 0.50 and info["rfov"]["n_above_r_cut"] == 1
+    assert info["edge_margin_deg"] == 0.02 and not fb.covered[gap].any() and fb.covered[~gap].mean() > 0.95
 
 
 def test_histogram_adql_and_reference_too_large(tmp_path):
