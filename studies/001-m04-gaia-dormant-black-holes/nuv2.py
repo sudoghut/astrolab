@@ -235,21 +235,24 @@ def robust_r_cut(rfov, prm):
 
 def coverage(stars, gx, centre, analysis_radius_deg, prm):
     """T-094's matching (nuv.match_and_cover: match, one-to-one flag, T-094's coverage as covered_t094) plus the
-    T-096 coverage: within R_cut - edge_margin of a field centre (fallback without field columns: some GUVcat row j
+    T-096 coverage: within R_cut - max(edge_margin, measured q99 |delta|) of a field centre (fallback without field columns: some GUVcat row j
     within cover_arcmin with r.fov_j + sep_j <= R_cut - edge_margin), and cover_arcmin inside the analysis radius."""
     out = nuv.match_and_cover(stars, gx, centre, analysis_radius_deg, prm)
     out = out.rename(columns={"covered": "covered_t094"})
     rfov = gx["r.fov"].to_numpy(float) if "r.fov" in gx else np.array([])
     r_cut, rsum = robust_r_cut(rfov, prm)
-    info = {"r_cut_deg": r_cut, "r_edge_deg": None if r_cut is None else r_cut - prm["edge_margin_deg"], "rfov": rsum}
+    info = {"r_cut_deg": r_cut, "r_edge_deg": None, "rfov": rsum}
     out["d_field"] = np.nan
     if r_cut is None or not len(out):
         out["covered"] = False
         info["rule"] = "none (no r.fov)"
         return out, info
-    r_edge = r_cut - prm["edge_margin_deg"]
     cen, chk = fields_of(gx, prm)
     info["fields"] = chk
+    # gate 2: the edge margin is at least the measured 99th percentile of |r.fov - separation from the field centre|
+    margin = max(float(prm["edge_margin_deg"]), float(chk.get("abs_delta_q99_deg") or 0.0))
+    r_edge = r_cut - margin
+    info["edge_margin_deg"], info["r_edge_deg"] = margin, r_edge
     xs = nuv._unit(out.ra, out.dec)
     from scipy.spatial import cKDTree
     if cen is not None:
