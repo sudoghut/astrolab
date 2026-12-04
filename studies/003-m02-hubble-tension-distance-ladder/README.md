@@ -2237,7 +2237,7 @@ in log.md), `"csj_rerun_reason": ""`, and fixed values `"csj_n_mocks": 500`, `"c
 `"csj_k_min": 10`, `"csj_tie": 1e-6`; the scales, grid and draws are R2-RE-SN's (`csn_*`). A formal run uses one
 thread, refuses other `csj_*` values, and a rerun after a formal outcome needs `csj_rerun_reason` also present in
 log.md. Progress is checkpointed per mock in the system cache (`s003_csj_mocks`, keyed by the settings and the code of
-`csnj.py`, `csnsc.py`, `csn.py` and `nu.py`; a line cut by an interrupted write is dropped and recomputed; explorations under `s003_csj_mocks_explore/<folder>`), so an interrupted run resumes from the
+`csnj.py`, `csnsc.py`, `csn.py`, `nu.py` and `shape.py`; a line cut by an interrupted write is dropped and recomputed; explorations under `s003_csj_mocks_explore/<folder>`), so an interrupted run resumes from the
 checkpoints; the record gives how many mocks were read back. Result `results/r2_re_sn_j.json` (under 1 MB:
 per mock D, M, h* and the injection draws, not the 37 removals) and the key `R2_RE_SN_J` in `summary.json` (every
 other key byte-identical); a full study run copies the key from the file. Offline tests on synthetic inputs (the

@@ -186,7 +186,7 @@ class Checkpoint:
         self.done[int(s)] = {"s": int(s), **x}
 
 
-CODE_MODULES = ("csnj.py", "csnsc.py", "csn.py", "nu.py")
+CODE_MODULES = ("csnj.py", "csnsc.py", "csn.py", "nu.py", "shape.py")
 
 
 def code_text():
@@ -275,6 +275,9 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, log, rec_sn, rec_sc, 
     for s_ in range(n_j2):                          # J2 on the read-back mocks first (fails early)
         if s_ in ck.done:
             j2 = max(j2, abs(ck.done[s_]["P"]["D"] - float(rec_p[s_]["D"])))
+    if j2 > J2_ATOL:
+        out["checks"]["J2"] = {"max_dev": j2, "ok": False, "at": "read back"}
+        return csnsc._not_evaluable(out, "J2: the (P) mocks do not reproduce R2-RE-SN's recorded D", t0)
     for s_ in range(n):
         if s_ in ck.done:
             continue
