@@ -2477,7 +2477,7 @@ passed (T5_old, T5_all and T4_all equal R1-FLOOR2's; the wide truths reproduce).
 - *Decomposition (bin [−0.3, −0.1)).* The per-cell contributions sum to T5_old within 1e-11 (7.52 / 10.50 / 10.62 for
   S15E / S15N / Full). Registered label (S15N): **"a few cells"** (top 5% of cells: share 5.89 of T5_old). By observed
   age (S15N): +12.7 in [9.5, 10.0), +28.4 in [10.0, 10.5), +12.0 in [10.5, 11.0) Gyr, against −15.1 in [8.5, 9.0), −12.3
-  in [9.0, 9.5) and −15.8 in [11.0, 13.0); the ten largest cells lie at 7.98-10.43 Gyr with errors 0.16-0.22 Gyr.
+  in [9.0, 9.5) and −15.8 in [11.0, 13.0); the ten largest cells lie at 7.98-10.43 Gyr with errors 0.16-0.30 Gyr.
 - *Pile-up.* 442 S15N stars in [9.85, 9.95) Gyr against a neighbour mean of 465 (largest bin [9.75, 9.85) with 534):
   **"no pile-up"** (Full: 490 against 496).
 - *Over-deconvolution.* Data-consistent wide truths (old σ at the 0.3 Gyr bound, μ 10.0-10.14 Gyr, weight 0.17-0.22);
@@ -2495,16 +2495,18 @@ see below); the over-deconvolution reading had been left uncertain.
 - **The decomposition label is uninformative by its definition.** T5_old is the small net of large positive and negative
   sums (+94.2 and −83.7 for S15N, referee), so the share of the top cells exceeds 1 and any cancelling decomposition
   reads "a few cells". The by-age table shows the real structure: the narrow fit trades the ridge's wings
-  ([8.5, 9.5) and [11, 13) Gyr) for its core ([9.5, 11) Gyr, about 6,700 stars), spread over many stars (half the positive
+  ([8.5, 9.5) and [11, 13) Gyr) for its core ([9.5, 11) Gyr, thousands of stars), spread over many stars (half the positive
   mass needs about 1,500 stars, referee), not a handful of cells or a catalogue spike.
 - **The narrow-component preference is not robust to the error scale.** With true errors 2.4·e (15% below F = 2.81) and a
   0.3 Gyr ridge, fitting at F gives T5_old at or above the data's about half the time, against a 95th percentile of
   0.5-0.7 when the errors are right (R1-FLOOR2's control); at g = 2.0 the data lie in the mocks' lower tail, so the
   reading rests mainly on g = 2.4 (referee). F = 2.81 is a heuristic upper value, not a measured one. So the p = 1/51
-  preference is not evidence for σ < 0.3 Gyr; it says nothing about whether a ridge of about 0.3 Gyr is real (the truths
-  themselves are such a ridge at about 10.0 Gyr, and the data at f = g still prefer σ below 0.3).
+  preference is not robust evidence for σ < 0.3 Gyr; it says nothing about whether a ridge of about 0.3 Gyr is real (the
+  truths themselves are such a ridge at about 10.0 Gyr). At f = g = 2.0 the data still prefer σ below 0.3 (T5_old 3.3-3.5),
+  at 2.4 only 0.2-0.7, within the control's range; by the caveat of section 2.12 the "can produce" reading therefore
+  rests on g = 2.4.
 - **T5_old is fragile in f** (S15N: 3.49 / 7.21 / 0.71 / 3.85 / 10.50 / 14.19 at f = 2.0 / 2.2 / 2.4 / 2.6 / 2.81 / 3.0,
-  referee), because the K = 5 surface trades the 7.5 Gyr component's width against the old ridge; T4_old is stable and
+  referee), because the K = 5 surface trades the 7.5 Gyr component's width against the old ridge; T4_old in this bin is stable and
   large (13.7-21.1 over the same f).
 - **The deciding bin's K = 4 verdict uses a capped, misspecified model.** At K = 4 and F = 2.81 forcing the old ridge
   to σ ≥ 0.3 costs 10.9 (S15N) and 11.6 (Full) in NLL, so the K = 4 fit genuinely uses the floor; but K = 5 beats K = 4
@@ -2680,8 +2682,8 @@ at f = 2.81. Triage (post hoc):
 |---|---|---|---|
 | 1 | The decomposition share is the top cells' sum over the net T5_old, the small difference of +94.2 and −83.7 (S15N), so any cancelling decomposition reads "a few cells"; the by-age table shows the narrow fit trading the wings for the core over thousands of stars | the by-age table and the label: yes (`r1_floor3.json`); the sums the referee's | **Accepted**: the label stands as registered and is read as uninformative (section 5.8) |
 | 2 | The over-deconvolution rule is one-sided: at g = 2.0 the data lie in the mocks' lower tail (0.98 and 1.00 ≥ data), so the reading rests mainly on g = 2.4 | yes | Accepted (section 5.8) |
-| 3 | T5_old is non-monotone and wide in f (S15N 3.49 / 7.21 / 0.71 / 3.85 / 10.50 / 14.19 at f = 2.0-3.0); T4_old stable (13.7-21.1); no optimiser failure found by cross-starting | the referee's scan | Accepted (section 5.8) |
-| 4 | The truths are not wide: their old σ is on the 0.3 Gyr bound, and the data at f = g still prefer σ < 0.3 | yes (`over_deconvolution_truths`) | Accepted (section 5.8) |
+| 3 | T5_old is non-monotone and wide in f (S15N 3.49 / 7.21 / 0.71 / 3.85 / 10.50 / 14.19 at f = 2.0-3.0); T4_old in bin [−0.3, −0.1) stable (13.7-21.1); no optimiser failure found by cross-starting | the referee's scan | Accepted (section 5.8) |
+| 4 | The truths are not wide: their old σ is on the 0.3 Gyr bound, and the data at f = g = 2.0 still prefer σ < 0.3 (at 2.4 only weakly) | yes (`over_deconvolution_truths`) | Accepted (section 5.8) |
 | 5 | Mock fits start from the data's F fits (R1-FLOOR2's convention), which could favour the narrow optimum | yes | Noted |
 | 6 | `MockStore` logs a replay of a fully finished store as "continued"; the pile-up docstring says "weighted" (counts are used) | yes | Noted (harmless; a finished store is removed by `finish()`) |
 | 7 | The pile-up test cannot see a narrow component blurred to 0.2-0.6 Gyr; the largest neighbour bin [9.75, 9.85) has 534, about 3σ above the mean | yes (the counts) | Noted (section 5.8) |
