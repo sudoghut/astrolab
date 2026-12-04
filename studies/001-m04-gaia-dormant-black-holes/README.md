@@ -1238,6 +1238,34 @@ post-hoc work on the source stops here: everything decisive needs a high-resolut
 photometry, outside this project. One retry of the catalogue record is registered (T-089): an endpoint probe, then the
 record, then the queries are frozen so that later runs cannot change it.
 
+### 5n. Retry and freeze of the public-catalogue record (2026-12-04, T-089)
+
+The plan of section 2 (T-089); `results/catalogue_record.json` (frozen 2026-12-04) and `summary.json`
+`post_hoc_dr4.t089`. One run (`python -m astrolab run 001`, 551 s); the two catalogue queries went to the CfA
+mirrors once (about 2.6 kB); every other result file is unchanged apart from line endings and the run records, and
+T-088's record is copied as committed ("not evaluable").
+
+*GALEX* (reading 2): **"GALEX has an NUV detection within 5 arcsec (separation recorded)"**: one GUVcat_AIS row at
+0.24 arcsec from the Gaia position, NUV = 19.22 ± 0.09 (AB), no FUV magnitude. *SIMBAD* (reading 3, by the identifier
+`Gaia DR3 5296919570584886016`): **"SIMBAD lists the source without a spectral type"**: main identifier UCAC2 3641786,
+object type SB* (spectroscopic binary), 5 references. The SIMBAD expectation held; the GALEX one ("uncertain") is now
+answered by a detection.
+
+*Reading (with the referee, 6p; post hoc).*
+- The separation is consistent with the giant itself: its proper motion (about 7 mas/yr) moves it by at most about
+  0.09 arcsec between the GALEX epochs and 2016.0, well below GALEX's astrometric scatter. Blending by a fainter Gaia
+  neighbour within the 5 arcsec PSF was not checked, and the GALEX flags and exposure times were not stored; the
+  missing FUV may simply mean no FUV exposure, so it carries no information.
+- SB* with a UCAC2 main identifier most likely comes from SIMBAD's ingestion of the Gaia DR3 orbit itself; the
+  references shown are catalogue entries (Gaia, RAVE DR6 and astrometric catalogues), not a study of this object. It
+  is not an independent confirmation of the orbit.
+- No inference about an inner triple is drawn, as registered. The referee's order-of-magnitude estimate (from memory of
+  GALEX colour–temperature grids, unverified) is that a reddened K giant alone predicts NUV ≈ 19.1–19.7 (± about
+  1 mag), while a main-sequence inner pair of 2 × 1.5–1.7 Msun would be 1–2.4 mag brighter in NUV than observed and a
+  pair of 2 × 1.1 Msun would add about 25% of the flux, within the uncertainty. So the record could discriminate
+  against the heavier inner pairs if the photosphere were modelled; that needs verified inputs (the star's RAVE DR6
+  parameters, a dust map, a UV colour calibration), registered as T-094. The frozen record stays as it is.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -1644,6 +1672,30 @@ sample (T-079).
    (FLAME; which parallax its luminosity used); Panuzzo et al. 2404.10486; Shahaf et al. 2209.00828; El-Badry
    2403.12146. **Noted** (to verify before citing).
 
+### 6p. Referee of the catalogue-record retry (independent subagent, 2026-12-04, T-089)
+
+1. *The record says more than "no inference" suggests*: a reddened K giant alone predicts NUV ≈ 19.1–19.7 (± about
+   1 mag), a main-sequence inner pair of 2 × 1.5–1.7 Msun would be 1–2.4 mag brighter than the observed 19.22, a pair
+   of 2 × 1.1 Msun within the uncertainty (the referee's estimates from memory, unverified). **Accepted** as a reading
+   (5n, labelled unverified); the quantitative comparison is registered as T-094; the registered scope sentence stands.
+2. *Blending not checked*: the GALEX PSF is about 5 arcsec; no Gaia neighbour cone, and the GALEX artefact flags,
+   field radius and exposure times were not stored. **Accepted**: part of T-094 (the frozen record is not changed).
+3. *Epoch*: proper motion about 7.4 mas/yr gives at most about 0.09 arcsec; the haversine separation is right.
+   **Noted** (5n).
+4. *A code change in the run commit* (the SIMBAD header check). **Rejected**: the run commit contains only result
+   files; the header change is the gate commit before it, and the run was the only one that queried the mirrors
+   (provenance times).
+5. *Parser edge case*: a header without a dashes line returns no rows, read as "no GALEX row". **Noted** (the column
+   and `#Name` checks make it unlikely; not the case here).
+6. *SIMBAD*: SB* most likely from Gaia DR3's own NSS solution; the bibcodes are catalogue entries (RAVE DR6 among
+   them). **Accepted** (5n).
+7. *Readings applied as registered*; the plan was committed before the queries. **Noted**.
+8. *Literature* (unverified): El-Badry et al. 2209.06833; Tanikawa et al. 2209.05632; Gaia Collaboration, Arenou et al.
+   2206.05595; Shahaf et al. 2209.00828; Bianchi et al. 1704.05903 (GUVcat). **Noted** (to verify before citing).
+9. *Most important check*: the star's RAVE DR6 parameters and epoch RVs, a predicted photospheric NUV against giant
+   plus inner pair with E(B−V) from a 3D dust map, and one GALEX query with flags, exposure times and a Gaia neighbour
+   cone. **Accepted**: T-094.
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -1713,7 +1765,13 @@ sample (T-079).
   catalogue record was not evaluable (CDS unavailable); the post-hoc line on this source stops.*
 
 - *2026-12-03 (T-088 referee):* retry the public-catalogue record once (endpoint probe on a known object, then GALEX and
-  SIMBAD), then freeze the queries so that later runs cannot change `summary.json` (T-089).
+  SIMBAD), then freeze the queries so that later runs cannot change `summary.json` (T-089). *Done 2026-12-04 (5n):
+  GALEX NUV 19.22 at 0.24 arcsec, SIMBAD SB* without a spectral type; frozen in `catalogue_record.json`.*
+
+- *2026-12-04 (T-089 referee):* turn the NUV detection into a quantitative check of the inner-pair alternative: the
+  star's RAVE DR6 parameters and epoch RVs, its predicted photospheric NUV with E(B−V) from a 3D dust map against
+  giant plus a main-sequence inner pair over the M2 range, and one GALEX query with flags, exposure times and a Gaia
+  neighbour cone (T-094).
 
 ## 8. Exploring via chat
 

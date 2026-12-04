@@ -3,6 +3,18 @@
 按时间倒序追加。
 
 
+## 2026-12-04（T-089：运行、审稿与收尾）
+
+- 正式运行：`python -m astrolab run 001`，551 秒；两个星表查询经 CfA 镜像各发送一次（约 2.6 kB），结果冻结在 `results/catalogue_record.json`；其他结果文件除行尾与运行记录外不变。
+- GALEX（GUVcat_AIS）：距 Gaia 位置 0.24 角秒有一行，NUV = 19.22 ± 0.09，没有 FUV；读数"GALEX has an NUV detection within 5 arcsec"。
+- SIMBAD：主编号 UCAC2 3641786，类型 SB*，没有光谱型，5 篇文献；读数"SIMBAD lists the source without a spectral type"。
+- 独立审稿（事后）：
+  - 历元差可忽略（至多约 0.09 角秒）；没有检查 5 角秒内的邻星混合，GALEX 标记与曝光时间未保存；缺 FUV 不带信息。
+  - SB* 多半来自 Gaia DR3 自己的轨道，不是独立确认。
+  - 量级估计（未核实）：单颗红化 K 巨星预测 NUV ≈ 19.1–19.7，2 × 1.5–1.7 Msun 的主序内层双星会亮 1–2.4 星等，所以建模后这一记录可能排除较重的内层双星。
+  - "运行提交夹带代码改动"不成立（运行提交只有结果文件）。
+- 后续登记为 T-094：RAVE DR6 参数、尘埃图与紫外颜色定标下的定量 NUV 比较，以及带标记与邻星检索的 GALEX 查询。
+
 ## 2026-12-03（T-089：端点探测、事后计划与双闸审查）
 
 - 端点探测（经 `astrolab.fetch`，单行查询，注记"T-089 endpoint probe"）：
