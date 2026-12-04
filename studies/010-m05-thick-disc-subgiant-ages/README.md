@@ -1742,10 +1742,14 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   condition and its prominence rule, so the constraint is slightly stricter than the rule. Two nulls:
   **"nodip"**, c = 0.90 (a dip shallower than 10% is not a valley under 2.1's prominence rule: the valley-free null)
   and **"cap"**, c = 0.25 (d ≥ 0.25: not almost disjoint at 2.1's cap, the boundary of the 2.1 null). The constraint
-  acts only on window cells: features outside the window (the 2.7 Gyr peak) are free, the old ridge near 10.5 Gyr is
+  acts only on window cells: features outside the window (the 2.7 Gyr peak) are free, and the old ridge near 10.5 Gyr is
   allowed as long as the density between it and the younger side does not fall below c times the lower of the two
-  sides' highest densities, and a dip just below 5 Gyr or above 11 Gyr is allowed, as 2.1's rule ignores it. Nothing
-  else forces the 2.7 and 10.5 Gyr features; whether the null latent keeps a peak within 0.5 Gyr of R1-KFREE's data
+  sides' highest densities. *Revised at gate 1, before any registered fit:* a dip centred just outside 5–11 Gyr is not
+  always allowed, because the window-edge cells on its flank are constrained against the highest densities on both
+  sides; and since the penalty aims at c + δ (below) while acceptance is at c, the nulls actually fitted sit at
+  D ≥ 0.255 (cap) and D ≥ 0.905 (nodip). A rejection of the cap null therefore means "the data require D < 0.25" (in
+  dip ratio), which implies a dip but is stricter than 2.1's rule (D ignores the side-mass and prominence conditions).
+  Nothing else forces the 2.7 and 10.5 Gyr features; whether the null latent keeps a peak within 0.5 Gyr of R1-KFREE's data
   fit peaks near 2.7 and 10.5 Gyr is recorded (reported only).
 - *Constrained fit (fixed now).* Maximum likelihood of a K-component mixture (2.0's parametrisation, bounds and 0.1 Gyr
   floor) under D ≥ c, by a quadratic penalty: minimise NLL(θ) + λ Σ_j max(0, c + δ − p_j / M_j)² over the window cells,
@@ -1771,7 +1775,8 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   PARAMS except `parts` and the `vfnull_*` keys; for f ∈ {2.0, 2.4, 2.81} and both variants, R1-KFREE's recorded K = 1–6
   data fits, re-evaluated on the data model at f, reproduce the recorded BIC (absolute 10⁻⁶), the chosen K and, by
   2.1's rule (with the K = 7 mode matching if K = 6), the recorded d (10⁻⁹); R1-KFREE's power sets at 2.4 and 2.81 hold
-  50 mocks each. A failure makes every reading "not evaluable (reproduction)" and nothing else runs.
+  50 mocks each, and its bin decision at each F records `power_model_invalid` as true or false (revised at gate 1: a
+  missing flag is a mismatch, not a default). A failure makes every reading "not evaluable (reproduction)" and nothing else runs.
 - *Mocks.* Catalogues by R1-ERR's generator (2.7) from a null latent (the Gaussian mixture, each component truncated to
   [0, 20] Gyr as in the model; R1-FLOOR2's mixture sampler), with the bin's star count, error pools, S15 cut and
   selection term of the variant. Every mock is refitted at F by R1-KFREE's procedure (K = 1–6: fit (o) from R1-KFREE's
@@ -1781,13 +1786,19 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   mock's own unconstrained fit at that K, and for K = 6 the mock's best constrained K = 5 fit embedded as above.
   **T = min_{K ∈ {5, 6}} NLL_c(K) − min(NLL_u*, that)** with NLL_u* the minimum over the mock's unconstrained
   K = 1–6 fits; T ≥ 0 (the log-likelihood gain of the unconstrained over the constrained fit). A mock with no accepted
-  constrained fit at either K has no T (`c_fail`).
+  constrained fit at either K has no T (`c_fail`). *Revised at gate 1, before any registered fit:* after the
+  constrained fits at K = 5 and 6, an unpenalised fit (L-BFGS-B, the same bounds) is started from each accepted
+  constrained solution, and its NLL joins the candidates for NLL_u* (the minimum over all unconstrained candidates), so
+  that the unconstrained side is optimised at least as well as the constrained side; the same is done for the data's
+  T. Whether this polish lowered NLL_u* (by more than 0.01) is recorded per mock and counted per set.
   - *Part A (calibration), drawn and fitted at F.* Per (F, variant): nodip and cap null latents at F × the two error
     mechanisms (e = r·τ, e = r·A): 4 sets of 50.
   - *Part B (over-deconvolution), drawn with true errors g·e = 2.0·e from the null latent at f = 2.0 and fitted at F.*
     Per (F, variant): nodip and cap × e = r·τ only: 2 sets of 50. The null latents at 2.0 are fitted with the model at
     2.0, so they are data-consistent at the draw scale (as 2.12, revised at its gate 1). If the data's d at 2.0 stays
-    above c + δ = 0.255, the cap constraint does not bind at 2.0 and the cap null at 2.0 is R1-KFREE's data fit there.
+    above c + δ = 0.255, the cap constraint does not bind at 2.0, and the cap null at 2.0 is expected to equal
+    R1-KFREE's data fit there; *revised at gate 1:* this is not assumed but recorded for every null latent (whether K
+    agrees, the NLL difference and, at the same K, the largest absolute parameter difference).
   - *The data's T (primary).* The data are treated as one more mock: the unresampled bin through R1-ERRMM's replicate
     fit (`errmm_boot_fit`: the mock procedure on the data's own catalogue, the parent as in 2.9) at F with K = 1–6, then
     the constrained fits as for a mock of that null; fit (o) and the constrained perturbations from
@@ -1807,7 +1818,11 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
     a set make reading 2 (part A) or the p_OD reading (part B) of that null "not evaluable (constrained fits)". A data
     constrained fit with no accepted K ∈ {5, 6}, or no accepted K at all, makes everything of that (f, variant, null)
     "not evaluable (constrained fits)"; with the null at F missing, the (F, variant)'s reading 1 is
-    "not evaluable (constrained fits)" and its part-A sets are not run.
+    "not evaluable (constrained fits)" and its part-A sets are not run. *Revised at gate 1:* such sets are skipped up
+    front (no mock is drawn and nothing is recorded as a generator failure). Part B needs only the null latent at
+    g = 2.0: its 3-of-50 reading is evaluated whenever that latent exists, even if the null at F is missing (its p_OD,
+    which needs T_data at F, is then "not evaluable (constrained fits)"); a part-B set whose latent at 2.0 is missing is
+    skipped up front.
 - *Part C: bootstrap of the data's d at F.* Per (F, variant) 100 replicates, as 2.9 part B: the bin's parent (`valid`,
   finite [Fe/H], catalogue order, size n_parent) resampled by `rng.integers(0, n_parent, n_parent)` from
   `default_rng([seed, 94, b, r])` (r = 0…99, shared by both F and both variants), fitted at F by `errmm_boot_fit` with
@@ -1827,8 +1842,9 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
      disjoint".
   2. *Likelihood-ratio readings*, per null, on part A: p_m = (1 + #{mocks with T ≥ T_data}) / (n_m + 1) over the
      n_m mocks of the mechanism-m set that have a T; p = the larger of the two mechanisms' p_m. nodip: "the data require
-     a dip" if p < 0.05, else "a valley-free latent is consistent with the data"; cap: "the data require d < 0.25" if
-     p < 0.05, else "d ≥ 0.25 is consistent with the data". The smallest attainable p is 1/51.
+     a dip" if p < 0.05, else "a valley-free latent is consistent with the data"; cap: "the data require D < 0.25" if
+     p < 0.05, else "D ≥ 0.25 is consistent with the data" (strings revised at gate 1: the test is on the dip ratio D,
+     see the constraint above). The smallest attainable p is 1/51.
   3. *Over-deconvolution*, per null, on part B: "over-deconvolution from g = 2.0 produces the data's dip" if at least
      3 of the 50 mocks have a valley with d ≤ R1-KFREE's data d at F (2.1's 3-of-50 convention), else
      "over-deconvolution from g = 2.0 does not produce the data's dip"; and p_OD (as in 2, over this set) with "the
@@ -1839,11 +1855,14 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
      `selaux.errmm_reading_b`); more than 5 failed replicates: "not evaluable (fits)"; without d*_VF: "not evaluable
      (no d*)".
   5. *Label R1-VFNULL* (S15 term E, primary; term N reported next to it): "at f = 2.4: <summary>; at f = 2.81:
-     <summary>". Summary per (F, variant): reading 1 if it is not evaluable or "cannot resolve"; else
-     "almost disjoint (calibrated)" if reading 1 is "almost disjoint", the cap reading 2 is "the data require d < 0.25"
-     and reading 4 is "stable under resampling"; "not almost disjoint (calibrated)" if reading 1 is "not almost
-     disjoint" and the cap reading 2 is "d ≥ 0.25 is consistent with the data"; otherwise "mixed". The nodip and
-     over-deconvolution readings are reported with the label, not in it.
+     <summary>". Summary per (F, variant), *revised at gate 1, before any registered fit*: reading 1 if it is not
+     evaluable or "cannot resolve"; else, if a calibration component (the cap reading 2, the nodip reading 2 or
+     reading 4) is not evaluable, "<reading 1> (calibration incomplete: <components> not evaluable)"; else, if reading 4
+     is "unstable", "mixed (bootstrap unstable)"; else "almost disjoint (calibrated)" if reading 1 is "almost disjoint"
+     and the cap reading 2 is "the data require D < 0.25"; "not almost disjoint (calibrated)" if reading 1 is "not
+     almost disjoint" and the cap reading 2 is "D ≥ 0.25 is consistent with the data"; otherwise "mixed" (a real
+     disagreement between the quantile rule and the likelihood). Both calibrated labels need a stable bootstrap. The
+     nodip and over-deconvolution readings are reported with the label, not in it.
   6. *Meaning.* "almost disjoint (calibrated)" at F: against null latents of the data's own complexity that have no
      valley or a valley no deeper than 0.25, fitted at the same F, the data's dip is deeper than the nulls give (the
      quantile rule), the likelihood requires d < 0.25, and resampling does not change the status; R1-KFREE's reading
@@ -1852,12 +1871,16 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
      latent that is not almost disjoint (the cap null at 2.0) gives with true errors 2.0·e when fitted at F, so the
      reading holds only if the true errors are close to F·e. "not almost disjoint (calibrated)": R1-KFREE's reading at
      F was set by the uncalibrated cap. "mixed": the quantile rule, the likelihood and resampling disagree; the
-     components say how. The nodip reading answers whether the data need any dip in 5–11 Gyr at F, not whether it is
-     almost disjoint. None of this says that any f is plausible (2.7's notes and the f_max caveat apply); no recorded
+     components say how. Readings 1 and 2 are not independent confirmations (revised at gate 1): d*_VF is set mostly
+     by the cap null's mocks, so the quantile rule and the cap likelihood ratio test nearly the same hypothesis on the
+     same mocks; the bootstrap adds the sampling spread of the data's d. The nodip reading answers whether the data need
+     any dip in 5–11 Gyr at F, not whether it is almost disjoint. None of this says that any f is plausible (2.7's notes and the f_max caveat apply); no recorded
      label changes, and no five-bin verdict is formed.
 - *Reported (no reading).* Per data fit: the constrained fits per K (θ, NLL, D, accepted or not, peaks, the age of
   the smallest window ratio), BIC, the null latent (K, components, d by 2.1's rule, D, the features kept), T40, T_data
-  and R1-KFREE's NLL_u*. Per set: d (percentiles 5, 50, 80, 95 over all mocks and over mocks with a valley), the
+  and R1-KFREE's NLL_u*; revised at gate 1: per null latent the age of its binding cell (smallest window ratio) and
+  d_rule − D, the comparison with R1-KFREE's data fit at f (above), and T_data − T40 as an optimisation diagnostic.
+  Per set (also the count of mocks whose NLL_u* the polish lowered): d (percentiles 5, 50, 80, 95 over all mocks and over mocks with a valley), the
   fraction with a valley, q_s, K chosen, use of (i) per K and of the K = 7 fit, NLL rising with K, the median valley
   age, T per mock and its 5th, 50th and 95th percentiles, the `c_fail` count, the mean pass rate and the time per
   mock. Bootstrap: the 16th, 50th and 84th percentiles of the rule's d and of the K = 5 d, the fraction with a valley
@@ -1891,7 +1914,7 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   PARAMS and code; projection groups per (part, F, variant) and a stop at 16 h (resuming needs the user's consent).
   The data fits are fixed by the first session (written to the checkpoint folder) and a later session must reproduce
   them exactly (2.8 amendment 11). Results file under 1 MB.
-- *Code (none exists yet).* A part `"vfnull"` that runs alone; PARAMS `vfnull_f = [2.4, 2.81]`, `vfnull_g = 2.0`,
+- *Code (none existed when this plan was committed).* A part `"vfnull"` that runs alone; PARAMS `vfnull_f = [2.4, 2.81]`, `vfnull_g = 2.0`,
   `vfnull_variants = ["S15E", "S15N"]`, `vfnull_bin = 1`, `vfnull_kmax = 6`, `vfnull_k_lrt = [5, 6]`,
   `vfnull_nulls = [["nodip", 0.9], ["cap", 0.25]]`, `vfnull_margin = 0.005`, `vfnull_lambdas = [1e3, 1e5, 1e7]`,
   `vfnull_n_mock = 50`, `vfnull_n_boot = 100`, `vfnull_seed_tags = [93, 193, 94, 194, 95, 195]`,

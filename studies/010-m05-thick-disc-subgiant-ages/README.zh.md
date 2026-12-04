@@ -615,7 +615,9 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
   D 不考虑 2.1 每侧 10% 质量的条件与其显著性（prominence）规则，因此约束比该规则略严。两个零假设：
   **"nodip"**，c = 0.90（浅于 10% 的下凹在 2.1 的显著性规则下不算谷：无谷零假设）；**"cap"**，c = 0.25（d ≥ 0.25：在 2.1 的上限处不是"almost disjoint"，即 2.1 零假设的边界）。
   约束只作用于窗口内的格子：窗口外的结构（2.7 Gyr 的峰）不受约束；10.5 Gyr 附近的老脊允许存在，只要它与较年轻一侧之间的密度不低于两侧最高密度中较低者的 c 倍；
-  恰在 5 Gyr 以下或 11 Gyr 以上的下凹也允许，因为 2.1 的规则不看它。没有其他条件强制保留 2.7 与 10.5 Gyr 的结构；零假设潜在分布是否在 R1-KFREE 数据拟合 2.7 与 10.5 Gyr 附近的峰的 0.5 Gyr 以内保留一个峰，会记录下来（只报告）。
+  *第 1 闸审查后修订，在任何注册拟合之前：* 中心恰在 5–11 Gyr 之外的下凹并不总是允许的，因为其侧翼上窗口边缘的格子要与两侧的最高密度比较而受到约束；
+  又因为罚函数的目标是 c + δ（见下）而接受条件是 c，实际拟合的零假设是 D ≥ 0.255（cap）与 D ≥ 0.905（nodip）。所以 cap 零假设被拒绝意味着"数据要求 D < 0.25"（以下凹比计），
+  这意味着存在下凹，但比 2.1 的规则更严（D 不考虑每侧质量与显著性条件）。没有其他条件强制保留 2.7 与 10.5 Gyr 的结构；零假设潜在分布是否在 R1-KFREE 数据拟合 2.7 与 10.5 Gyr 附近的峰的 0.5 Gyr 以内保留一个峰，会记录下来（只报告）。
 - *约束拟合（现在固定）。* 在 D ≥ c 下求 K 成分混合模型（2.0 的参数化、边界与 0.1 Gyr 下限）的最大似然，用二次罚函数（quadratic penalty）：
   在窗口格子上最小化 NLL(θ) + λ Σ_j max(0, c + δ − p_j / M_j)²，δ = 0.005，依次取 λ = 10³、10⁵、10⁷（L-BFGS-B，解析梯度；每一阶段从上一阶段的解出发）。
   一个起点在最后一阶段之后若满足 D ≥ c 且 2.1 的规则对其潜在分布给出 d ≥ c（没有谷时 d = 1），则**被接受**；其 NLL 取不含罚项的 NLL。
@@ -629,14 +631,17 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
     每个 (f, 变体, 零假设) 都报告 T40 与 T_data（见下）。
 - *检查 (a)，在任何约束拟合之前。* `r1_kfree.json` 的状态为"evaluated"，其 params 除 `parts` 与 `vfnull_*` 键外与当前 PARAMS 相同；对 f ∈ {2.0, 2.4, 2.81} 与两个变体，
   R1-KFREE 记录的 K = 1–6 数据拟合在 f 下的数据模型上重新求值后，复现记录的 BIC（绝对差 10⁻⁶）、所选的 K，并按 2.1 的规则（K = 6 时含 K = 7 的众数匹配）复现记录的 d（10⁻⁹）；
-  R1-KFREE 在 2.4 与 2.81 的功效组各有 50 个模拟。不通过则所有读数为"not evaluable (reproduction)"，其余都不运行。
+  R1-KFREE 在 2.4 与 2.81 的功效组各有 50 个模拟，且它在每个 F 下的箱判定把 `power_model_invalid` 记为 true 或 false（第 1 闸审查后修订：缺少该标记算作不一致，不取默认值）。不通过则所有读数为"not evaluable (reproduction)"，其余都不运行。
 - *模拟。* 目录由 R1-ERR 的生成器（2.7）从某个零假设潜在分布生成（高斯混合，每个成分如模型中一样截断到 [0, 20] Gyr；R1-FLOOR2 的混合抽样器），使用该箱的星数、误差池、该变体的 S15 截断与选择项。
   每个模拟在 F 下按 R1-KFREE 的流程重新拟合（K = 1–6：拟合 (o) 以 R1-KFREE 在 F 下的数据拟合加 2 个扰动为起点，拟合 (i) 每个 K 用 8 个与数据无关的起点，每个 K 取较好的拟合（平局容差 0.01），BIC，K = 7 众数匹配），由此得到 d；
   然后在 F 下对该模拟自身的零假设 c 做 K = 5 与 6 的约束拟合，起点为：该 K 与零假设在 F 下的数据约束拟合加 2 个扰动（`m0.perturb`，尺度 0.2）、模拟自身在该 K 的无约束拟合，以及 K = 6 时按上面方式嵌入的模拟最佳约束 K = 5 拟合。
   **T = min_{K ∈ {5, 6}} NLL_c(K) − min(NLL_u*, 该值)**，NLL_u* 为模拟 K = 1–6 无约束拟合中的最小值；T ≥ 0（无约束拟合相对约束拟合的对数似然增益）。两个 K 都没有被接受约束拟合的模拟没有 T（`c_fail`）。
+  *第 1 闸审查后修订，在任何注册拟合之前：* 在 K = 5 与 6 的约束拟合之后，从每个被接受的约束解出发做一次不含罚项的拟合（L-BFGS-B，同样的边界），其 NLL 加入 NLL_u* 的候选（取所有无约束候选中的最小值），
+  使无约束一侧的优化至少与约束一侧一样充分；数据的 T 也同样处理。这一"打磨"（polish）是否使 NLL_u* 降低（超过 0.01）逐个模拟记录、按组计数。
   - *A 部分（校准），在 F 下生成并拟合。* 每个 (F, 变体)：F 下的 nodip 与 cap 零假设潜在分布 × 两种误差机制（e = r·τ、e = r·A）：4 组，每组 50 个。
   - *B 部分（过度反卷积），以真实误差 g·e = 2.0·e 从 f = 2.0 下的零假设潜在分布生成，在 F 下拟合。* 每个 (F, 变体)：nodip 与 cap × 只用 e = r·τ：2 组，每组 50 个。
-    2.0 下的零假设潜在分布用 2.0 下的模型拟合，因此在生成尺度上与数据一致（同 2.12，在其第 1 闸后修订）。若数据在 2.0 下的 d 保持在 c + δ = 0.255 以上，cap 约束在 2.0 不起作用，2.0 下的 cap 零假设就是 R1-KFREE 在那里的数据拟合。
+    2.0 下的零假设潜在分布用 2.0 下的模型拟合，因此在生成尺度上与数据一致（同 2.12，在其第 1 闸后修订）。若数据在 2.0 下的 d 保持在 c + δ = 0.255 以上，cap 约束在 2.0 不起作用，预期 2.0 下的 cap 零假设等于 R1-KFREE 在那里的数据拟合；*第 1 闸审查后修订：* 这一点不作假定，
+    而是对每个零假设潜在分布记录下来（K 是否相同、NLL 之差，以及 K 相同时参数的最大绝对差）。
   - *数据的 T（主统计量）。* 把数据当作再多一个模拟：未重抽样的箱经过 R1-ERRMM 的重抽样拟合（`errmm_boot_fit`：对数据自身目录用模拟的流程，母样本同 2.9）在 F 下以 K = 1–6 拟合，
     然后像该零假设的模拟一样做约束拟合；拟合 (o) 与约束扰动取自 `default_rng([seed, 95, b, code_v, round(100·F), 10 + i_c])`，拟合 (i) 取自
     `default_rng([seed, 195, b, code_v, round(100·F), 10 + i_c])`。所以 T_data 与模拟的 T 来自同一流程；T40 一并报告。
@@ -646,7 +651,9 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
   - *失败（同 2.13）。* A 部分某组的生成器失败或无约束规则的拟合错误：该 (F, 变体) 的 A 部分各组不再运行其他模拟，其读数 1 为"not evaluable (generator)"或"not evaluable (fit error)"；
     B 部分某组：该组停止，其读数 3 同样处理。d、谷、k 或通过率不有限（`selaux.nonfinite`）："not evaluable (non-finite)"。`c_fail` 的模拟保留其 d；一组中超过 5 个 `c_fail`，
     则该零假设的读数 2（A 部分）或 p_OD 读数（B 部分）为"not evaluable (constrained fits)"。某个数据约束拟合在 K ∈ {5, 6} 都没有被接受，或任何 K 都没有被接受，
-    则该 (f, 变体, 零假设) 的一切为"not evaluable (constrained fits)"；F 下的零假设缺失时，该 (F, 变体) 的读数 1 为"not evaluable (constrained fits)"，其 A 部分各组不运行。
+    则该 (f, 变体, 零假设) 的一切为"not evaluable (constrained fits)"；F 下的零假设缺失时，该 (F, 变体) 的读数 1 为"not evaluable (constrained fits)"，其 A 部分各组不运行。*第 1 闸审查后修订：* 这些组在开始前就跳过（不抽取任何模拟，也不记作生成器失败）。
+    B 部分只需要 g = 2.0 下的零假设潜在分布：只要它存在，即使 F 下的零假设缺失，B 部分的 50 取 3 读数也照常评估（其 p_OD 需要 F 下的 T_data，此时为"not evaluable (constrained fits)"）；
+    2.0 下的潜在分布缺失的 B 部分组在开始前跳过。
 - *C 部分：F 下数据 d 的自助法。* 每个 (F, 变体) 100 个重抽样，同 2.9 B 部分：该箱的母样本（`valid`、[Fe/H] 有限、目录顺序、大小 n_parent）用 `default_rng([seed, 94, b, r])` 的
   `rng.integers(0, n_parent, n_parent)` 重抽样（r = 0…99，两个 F 与两个变体共用），由 `errmm_boot_fit` 在 F 下以 K = 1–6 拟合（拟合 (o) 以 R1-KFREE 在 F 下的数据拟合为起点，用
   `default_rng([seed, 94, b, r, 1 + 10·i_F + code_v])`；拟合 (i) 用 `default_rng([seed, 194, b, r, 1 + 10·i_F + code_v])`；2.4 时 i_F = 0，2.81 时为 1）。
@@ -657,20 +664,23 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
      d*_VF 下的功效取自 R1-KFREE 在 F 下记录的功效组（每种机制 50 个模拟中有谷且 d < d*_VF 的比例），功效模型是否有效按 R1-KFREE 的记录。
      箱读数（2.13 的字符串）：任一机制下功效低于 0.80 或功效模型无效时为"cannot resolve"；否则 R1-KFREE 在 F 下的数据拟合有谷且 d < d*_VF 时为"almost disjoint"；否则为"not almost disjoint"。
   2. *似然比读数*，每个零假设，基于 A 部分：p_m = (1 + #{T ≥ T_data 的模拟}) / (n_m + 1)，在机制 m 那组有 T 的 n_m 个模拟上计算；p = 两种机制 p_m 中较大者。
-     nodip：p < 0.05 时为"the data require a dip"，否则为"a valley-free latent is consistent with the data"；cap：p < 0.05 时为"the data require d < 0.25"，否则为"d ≥ 0.25 is consistent with the data"。可达到的最小 p 为 1/51。
+     nodip：p < 0.05 时为"the data require a dip"，否则为"a valley-free latent is consistent with the data"；cap：p < 0.05 时为"the data require D < 0.25"，否则为"D ≥ 0.25 is consistent with the data"（字符串在第 1 闸审查后修订：检验针对下凹比 D，见上面的约束）。可达到的最小 p 为 1/51。
   3. *过度反卷积*，每个零假设，基于 B 部分：50 个模拟中至少 3 个有谷且 d ≤ R1-KFREE 在 F 下的数据 d（2.1 的 50 取 3 约定）时为"over-deconvolution from g = 2.0 produces the data's dip"，
      否则为"over-deconvolution from g = 2.0 does not produce the data's dip"；另有 p_OD（同 2，在该组上计算）：p_OD ≥ 0.05 时为"the data's preference is within over-deconvolution"，否则为"the data's preference is beyond over-deconvolution"。
   4. *自助法。* 100 个重抽样中（失败的算作不一致）状态（有谷且 d < d*_VF）与数据在 F 下相同的比例：≥ 0.80 时为"stable under resampling"，否则为"unstable"（2.9 的规则，`selaux.errmm_reading_b`）；
      失败的重抽样超过 5 个："not evaluable (fits)"；没有 d*_VF 时："not evaluable (no d*)"。
-  5. *标签 R1-VFNULL*（S15 term E，主变体；term N 一并报告）："at f = 2.4: <概要>; at f = 2.81: <概要>"。每个 (F, 变体) 的概要：读数 1 为不可评估或"cannot resolve"时取读数 1；
-     否则读数 1 为"almost disjoint"、cap 的读数 2 为"the data require d < 0.25"且读数 4 为"stable under resampling"时为"almost disjoint (calibrated)"；
-     读数 1 为"not almost disjoint"且 cap 的读数 2 为"d ≥ 0.25 is consistent with the data"时为"not almost disjoint (calibrated)"；其他情况为"mixed"。nodip 与过度反卷积的读数与标签一起报告，不进入标签。
+  5. *标签 R1-VFNULL*（S15 term E，主变体；term N 一并报告）："at f = 2.4: <概要>; at f = 2.81: <概要>"。每个 (F, 变体) 的概要（*第 1 闸审查后修订，在任何注册拟合之前*）：读数 1 为不可评估或"cannot resolve"时取读数 1；
+     否则若某个校准分项（cap 的读数 2、nodip 的读数 2 或读数 4）不可评估，为"<读数 1> (calibration incomplete: <分项> not evaluable)"；否则若读数 4 为"unstable"，为"mixed (bootstrap unstable)"；
+     否则读数 1 为"almost disjoint"且 cap 的读数 2 为"the data require D < 0.25"时为"almost disjoint (calibrated)"；读数 1 为"not almost disjoint"且 cap 的读数 2 为"D ≥ 0.25 is consistent with the data"时为"not almost disjoint (calibrated)"；
+     其他情况为"mixed"（分位数规则与似然真正不一致）。两个校准标签都要求自助法稳定。nodip 与过度反卷积的读数与标签一起报告，不进入标签。
   6. *含义。* F 下的"almost disjoint (calibrated)"：对照与数据同样复杂、没有谷或谷不深于 0.25、在同一 F 下拟合的零假设潜在分布，数据的下凹比零假设给出的更深（分位数规则），似然要求 d < 0.25，
      重抽样也不改变这一状态；此时 R1-KFREE 在 F 下的读数不依赖未校准的 d*。它仍依赖误差尺度 F、0.1 Gyr 的下限与高斯混合模型族。若此外 B 部分的 cap 零假设在 F 下"produces the data's dip"，
      那么同样的下凹也是一个不"almost disjoint"的潜在分布（2.0 下的 cap 零假设）在真实误差 2.0·e、以 F 拟合时给出的，所以该读数只在真实误差接近 F·e 时成立。
      "not almost disjoint (calibrated)"：R1-KFREE 在 F 下的读数由未校准的上限决定。"mixed"：分位数规则、似然与重抽样不一致；各分项说明如何不一致。
+     读数 1 与读数 2 不是彼此独立的确认（第 1 闸审查后修订）：d*_VF 主要由 cap 零假设的模拟决定，所以分位数规则与 cap 的似然比在同一批模拟上检验几乎相同的假设；自助法补充的是数据 d 的抽样离散。
      nodip 的读数回答的是在 F 下数据是否需要 5–11 Gyr 内有任何下凹，而不是它是否"almost disjoint"。这些都不说明任何 f 是合理的（2.7 的说明与 f_max 的附加说明适用）；不改变任何已记录的标签，也不形成五个箱的判定。
-- *报告（不给读数）。* 每个数据拟合：各 K 的约束拟合（θ、NLL、D、是否被接受、峰、窗口比最小处的年龄）、BIC、零假设潜在分布（K、各成分、2.1 规则给出的 d、D、保留的结构）、T40、T_data 与 R1-KFREE 的 NLL_u*。
+- *报告（不给读数）。* 每个数据拟合：各 K 的约束拟合（θ、NLL、D、是否被接受、峰、窗口比最小处的年龄）、BIC、零假设潜在分布（K、各成分、2.1 规则给出的 d、D、保留的结构）、T40、T_data 与 R1-KFREE 的 NLL_u*；第 1 闸审查后修订：每个零假设潜在分布的约束起作用的格子（窗口比最小处）的年龄与 d_rule − D、与 R1-KFREE 在 f 下数据拟合的比较（见上），以及作为优化诊断的 T_data − T40。
+  每组还报告打磨使 NLL_u* 降低的模拟个数。
   每组：d（全部模拟与只算有谷模拟的第 5、50、80、95 百分位）、有谷的比例、q_s、所选的 K、各 K 使用 (i) 与 K = 7 拟合的次数、NLL 随 K 上升的次数、谷年龄中位数、每个模拟的 T 及其第 5、50、95 百分位、
   `c_fail` 的个数、平均通过率与每个模拟的时间。自助法：规则 d 与 K = 5 的 d 的第 16、50、84 百分位、有谷且 d < 0.25 的比例（两者）、所选的 K，以及相对 0.25 与相对 d*_VF 的一致比例。
 - *写这一节之前已经看到的。* R1-KFREE 的全部结果及其审稿（S15E / S15N 的数据 d 在 2.0 为 0.324 / 0.304，在 2.4 为 0.257 / 0.234，在 2.81 为 0.176 / 0.145；处处选 K = 5；d* 在上限；功效 0.98–1.00；
@@ -688,7 +698,7 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
   预估：12 个数据拟合约 0.4 小时；A 与 B 部分 600 × 16 秒（S15E）+ 600 × 10 秒（S15N，按 R1-KFREE 中 S15N 与 S15E 的比例换算）约 4.4 小时；自助法 200 × 14 秒 + 200 × 7.5 秒约 1.2 小时；
   合计约 6 小时（若机器一直被共用，至多约 8 小时），远低于 16 小时的停止线。每个模拟的检查点放在系统缓存中（`s010_vfnull_mocks`；探索放在 `s010_vfnull_mocks_explore/<日期>-<主题>`），以 PARAMS 与代码为键；
   按 (部分, F, 变体) 分组预估，16 小时停止（续跑需要用户同意）。数据拟合由第一次会话固定（写入检查点文件夹），之后的会话必须完全复现（2.8 补充第 11 条）。结果文件小于 1 MB。
-- *代码（尚不存在）。* 一个单独运行的部分 `"vfnull"`；PARAMS `vfnull_f = [2.4, 2.81]`、`vfnull_g = 2.0`、`vfnull_variants = ["S15E", "S15N"]`、`vfnull_bin = 1`、`vfnull_kmax = 6`、`vfnull_k_lrt = [5, 6]`、
+- *代码（提交本计划时尚不存在）。* 一个单独运行的部分 `"vfnull"`；PARAMS `vfnull_f = [2.4, 2.81]`、`vfnull_g = 2.0`、`vfnull_variants = ["S15E", "S15N"]`、`vfnull_bin = 1`、`vfnull_kmax = 6`、`vfnull_k_lrt = [5, 6]`、
   `vfnull_nulls = [["nodip", 0.9], ["cap", 0.25]]`、`vfnull_margin = 0.005`、`vfnull_lambdas = [1e3, 1e5, 1e7]`、`vfnull_n_mock = 50`、`vfnull_n_boot = 100`、`vfnull_seed_tags = [93, 193, 94, 194, 95, 195]`、
   `vfnull_alpha = 0.05`、`vfnull_max_fail = 5`、`vfnull_stable = 0.80`、`vfnull_stop_h = 16`；注册值固定在代码中，任何其他取值都使运行成为探索。它复用 `selfit_fits`（加一个返回各 K 拟合与模型的选项；不改变以前任何部分的数字）、
   `errmm_boot_fit`、R1-FLOOR2 的混合抽样器与目录生成，以及 `selaux.run_mock_sets` / `MockStore`；其他部分的 params 检查忽略 `vfnull_*`。
