@@ -72,15 +72,18 @@ def test_table_counts_and_bands():
     mk = lambda D, M, **kw: {"D": D, "M": M, "h": kw.pop("h", "A"), "bound": kw.pop("bound", False), **kw}
     res = {"P": [mk(3, 0.5), mk(1, 0), mk(2.5, 0.0005)],
            "PT": [mk(3, 0.0, bound=True), mk(0.1, 0.0)],
-           "OR": [mk(3, 0, host="A", mag=0.25, sign=1.0), mk(4, 0.001, h="B", host="A", mag=0.45, sign=-1.0),
-                  mk(1, 0, host="C", mag=0.35, sign=1.0)]}
+           "OR": [mk(3, 0, host="A", mag=0.25, sign=1.0, D_off=0.0),
+                  mk(4, 0.001, h="B", host="A", mag=0.45, sign=-1.0, D_off=0.001),
+                  mk(1, 0, host="C", mag=0.35, sign=1.0, D_off=0.5)]}
     tab, k, r = csnj.table_of(res, data, P)
     assert k == {"P": 1, "PT": 0, "OR": 2}
     assert tab["PT"]["n_excluded_bound"] == 1 and tab["PT"]["n_included"] == 1
     assert r == pytest.approx((2.5 / 4) / max(1.5 / 4, 0.5 / 2))
     assert tab["OR"]["k_by_band"] == {"[0.2,0.3)": 1, "[0.3,0.4)": 0, "[0.4,0.5]": 1}
     assert tab["OR"]["k_by_sign"] == {"+": 1, "-": 1}
-    assert tab["OR"]["h_star_is_offset_host"] == pytest.approx(1 / 3)
+    assert tab["OR"]["first_minimiser_is_offset_host"] == pytest.approx(1 / 3)
+    assert tab["OR"]["offset_host_attains_M"] == pytest.approx(2 / 3)
+    assert tab["OR"]["r_by_band"]["[0.2,0.3)"] == pytest.approx((1.5 / 2) / max(1.5 / 4, 0.5 / 2))
 
 
 def test_weighted_scan():
@@ -100,6 +103,12 @@ def test_checkpoint_resume(tmp_path):
     ck.add(1, {"P": {"D": 2.0}})
     ck2 = csnj.Checkpoint(tmp_path, "k")
     assert ck2.read_back == 2 and ck2.done[1]["P"]["D"] == 2.0
+    with open(ck2.path, "a", encoding="utf-8") as fh:
+        fh.write('{"s": 2, "P": {"D"')               # a write cut by an interruption
+    ck3 = csnj.Checkpoint(tmp_path, "k")
+    assert ck3.read_back == 2 and ck3.dropped == 1
+    ck3.add(2, {"P": {"D": 3.0}})
+    assert csnj.Checkpoint(tmp_path, "k").read_back == 3
     assert csnj.checkpoint_key(RUN.PARAMS, "a") != csnj.checkpoint_key(RUN.PARAMS, "b")
     assert csnj.checkpoint_key(dict(RUN.PARAMS, csj_check=True), "a") == csnj.checkpoint_key(RUN.PARAMS, "a")
 
@@ -154,7 +163,8 @@ def test_block_end_to_end_small(ladder, monkeypatch, tmp_path):
     assert out["data"]["D"] == pytest.approx(sc["data"]["D"], abs=1e-6)
     assert out["data"]["M"] == pytest.approx(min(v["D"] for v in sc["loo"]["hosts"].values()), abs=1e-6)
     assert set(out["table"]) == set(csnj.INJECTIONS) and len(out["mocks"]["OR"]) == 3
-    assert out["checkpoint"]["read_back"] == 0
+    assert out["checkpoint"]["read_back"] == 0 and "path" not in out["checkpoint"]
+    assert all("D_off" in m for m in out["mocks"]["OR"])
     again = csnj.run(*args, lambda m: None, sn_out, sc, {"chi2": 3445.0, "dof": 3445}, test_sn._consts(), tmp_path)
     assert again["checkpoint"]["read_back"] == 3 and again["k"] == out["k"]       # resumed from the checkpoints
     json.dumps(nu.json_like(out))

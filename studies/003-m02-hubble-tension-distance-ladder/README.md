@@ -2152,7 +2152,8 @@ the mock table and the readings; R2-RE-SN's post-hoc paragraph gains a pointer.
 things: the data chose N5584 (the host whose removal kills D), and the offset-host injections were tuned to the data
 (δ̂ fitted on N5584 and placed on N5584). The joint pattern "large D, near-zero D after removing one host" occurred in
 0 of 200 diffuse mocks and 34 of 200 tuned offset mocks. This addendum builds the host choice into the statistic,
-uses offset-host alternatives that are not tuned to N5584, adds a heavy-tailed diffuse alternative, and uses 500
+uses an offset-host alternative that is not placed on N5584 (its magnitude range was chosen knowing δ̂), adds a
+heavy-tailed diffuse alternative, and uses 500
 mocks per injection. **It is reported and non-decisive: it changes no verdict, label, reading or statement of R2
 through R2-RE-SN-SC, and R2-RE's row stays the headline.**
 
@@ -2178,18 +2179,23 @@ R2-RE-SN-SC):
 - **(PT)** heavy-tailed diffuse: per calibrator SN group a Student-t offset with ν = 4 (R2-RE-GT's tail weight
   `gt_nu`), scaled to the same variance as (P) (scale 0.0767·√((ν−2)/ν)); b_cal / √(g/ν) with g ~ χ²_ν per group from
   `default_rng(1_350_000 + s)`; Z_h as (P).
-- **(OR)** one offset host, untuned: a host j drawn uniformly from the 37, |δ| uniform in [0.2, 0.5] mag with a random
+- **(OR)** one offset host, not placed on N5584: a host j drawn uniformly from the 37, |δ| uniform in [0.2, 0.5] mag with a random
   sign, all from `default_rng(1_360_000 + s)` (in that order: j, |δ|, sign); δ added to every calibrator row of host
   j, plus the common per-SN scale 0.0142024 on Z_s and Z_h (R2-RE-SN's Hubble-flow scale, as (O14)). The δ range was
   chosen knowing δ̂ = 0.336 (disclosed); the readouts also give the count in R by |δ| band ([0.2, 0.3), [0.3, 0.4),
-  [0.4, 0.5]) and by sign.
+  [0.4, 0.5]) and by sign, and r per band (reported next to the pooled r). (OR)'s background scatter is only the
+  Hubble-flow scale, against (P)'s 0.0767: r compares one offset host on a clean background with diffuse scatter of
+  R2-RE's size (inherited from (O14); stated, gate 1).
 For each mock: D, every D_(−h), M and h*. A mock whose D or whose minimising D_(−h*) hits the bound is counted,
-reported and left out of that injection's readouts.
+reported and left out of that injection's readouts; if more than `csn_mock_excl_max` = 5% of an injection's mocks are
+left out, the record is "not evaluable (bound exclusions)" (gate 1: dropping them could favour one injection). J2 is
+checked as each (P) mock with s < 200 finishes, and the run stops at the first deviation.
 
 *Readouts per injection.* n included; k = the number of included mocks in R; the frequency f = (k + 0.5)/(n + 1)
 (Jeffreys); the 5/50/95% quantiles of D and of M; the zero mass of M (≤ 10⁻⁶); the mid-rank percentiles of D_data
-and M_data; for (OR) the fraction of included mocks with h* equal to the offset host. The likelihood ratio
-r = f_OR / max(f_P, f_PT).
+and M_data; for (OR) the fraction of included mocks whose offset host's own removal attains M (D_(−j) ≤ M + 10⁻⁶; several
+removals often tie at 0, so the first minimiser h* understates it; both are reported). The ratio of region
+frequencies r = f_OR / max(f_P, f_PT) (a likelihood ratio for the event R, not for the full data).
 
 *Reading, fixed now (reported, non-decisive; the first that applies).*
 1. k_OR < 10 and k_P < 10 and k_PT < 10: "the data's joint pattern is rare under every injection".
@@ -2206,7 +2212,10 @@ weights w ∝ exp(−½[Δm2l + ΔQ(a)]), with m2l the stack's −2ℓ_R at the 
 Cepheid covariance, using R1's full-ladder χ² = 3,552.76 and dof = 3,445 (`r1.json`) as χ²_C and n_C (an
 approximation: R1's χ² covers the whole ladder, not only the propagated part). Readouts: the weighted mean of D, the
 weight on D ≥ 4 and on D < 1, the point of largest weight; the same with the stack term only (ΔQ = 0). Records only,
-no fit.
+no fit. These values follow from records already in hand, so this is not a pre-registered test: gate 1 computed them
+before the run (with the Cepheid term: weighted mean D 2.08, top point (1, 0.8, 0.9); stack only: mean D 3.29, weight
+0.55 on D ≥ 4, top point at the grid corner (0.5, 0.8, 0.9)); the stack-only weights sit at the grid's edges and depend
+on where the grid stops, and the Cepheid term pins a to 1 (ΔQ about 1,165 at a = 0.5 and 213 at 1.5).
 
 *Checks (a failure makes the record "not evaluable (<check>)").* R2-RE-SN's structure and grouping checks (42 and
 242 groups); J1; J2; R2-RE-SN-SC's record must be the formal evaluated one. Bound: if the data's D or D_(−h*) hits
@@ -2227,8 +2236,8 @@ in log.md), `"csj_rerun_reason": ""`, and fixed values `"csj_n_mocks": 500`, `"c
 `"csj_delta_range": [0.2, 0.5]`, `"csj_seeds": {"t": 1350000, "o": 1360000}`, `"csj_r_cuts": [3, 10]`,
 `"csj_k_min": 10`, `"csj_tie": 1e-6`; the scales, grid and draws are R2-RE-SN's (`csn_*`). A formal run uses one
 thread, refuses other `csj_*` values, and a rerun after a formal outcome needs `csj_rerun_reason` also present in
-log.md. Progress is checkpointed per mock in the system cache (`s003_csj_mocks`, keyed by the settings and
-`csnj.py`'s code; explorations under `s003_csj_mocks_explore/<folder>`), so an interrupted run resumes from the
+log.md. Progress is checkpointed per mock in the system cache (`s003_csj_mocks`, keyed by the settings and the code of
+`csnj.py`, `csnsc.py`, `csn.py` and `nu.py`; a line cut by an interrupted write is dropped and recomputed; explorations under `s003_csj_mocks_explore/<folder>`), so an interrupted run resumes from the
 checkpoints; the record gives how many mocks were read back. Result `results/r2_re_sn_j.json` (under 1 MB:
 per mock D, M, h* and the injection draws, not the 37 removals) and the key `R2_RE_SN_J` in `summary.json` (every
 other key byte-identical); a full study run copies the key from the file. Offline tests on synthetic inputs (the
