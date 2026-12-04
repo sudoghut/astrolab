@@ -1529,13 +1529,14 @@ zero-point refits reproducing R22-FWD-SC all held; P1's σ̂ (2.09) fell below t
 stayed above the guessed 0.10–0.20 for the power-law arms.
 
 *Reading (with the referee, T2-POW referee section; post hoc).* The registered reading holds as a statement about
-these mocks, but not as evidence about the data's density profile.
+these mocks, but it is not yet usable as evidence about the data's density profile.
 - **The power-law mocks do not have the data's latitude footprint.** With q = 0.2285 most accepted mock stars lie at
   |b| < 5° (pooled D(|b|) 0.68; in the referee's geometry check 91% of in-field draws at |b| < 5°, 79% at |b| < 3°),
   where the data have 594 of 30,589 stars (1.9%; `t2.json`). The mocks use the full footprint because the data's σ̂ does
   (4.18), but the data's footprint is effectively |b| ≳ 3–5° (the XP selection and extinction near the plane are not
   modelled, and the fixed extinction law was tuned on colours, not counts). The mocks' σ̂ is therefore measured mostly
-  on low-latitude sightlines; "σ̂ below the data" is at least partly a footprint artefact. Even at 20–30°, P1's median ϖ
+  on low-latitude sightlines; "σ̂ below the data" is likely at least partly a footprint artefact (plausible because the likelihood is
+  direction-conditional, but untested until T-095). Even at 20–30°, P1's median ϖ
   is 0.196 mas against the data's 0.125 (D(ϖ) 0.36 in that bin).
 - **The inputs are fitted, not true, parameters.** P1 and P2 use T2b's fitted (r_c, α, q) as truth, with q at its fit
   bound, while T2-CAL showed that the estimator recovers about 0.82 σ for a Gaussian; P1's 2.090 / 2.713 = 0.77 is of
@@ -1659,7 +1660,7 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 
 | # | Point | Status |
 |---|---|---|
-| P1 | **Latitude footprint mismatch (decisive)**: with q = 0.2285 about 91% of in-field P1/P2 draws are at \|b\| < 5° (79% at < 3°; G2 25%), the data have 1.9% (594 of 30,589); pooled D(\|b\|) 0.68 against 0.09 for G2; the data's effective footprint is \|b\| ≳ 3–5°, which the mocks (full footprint, `bmin = 0`) and the fixed extinction law do not reproduce; "σ̂ below the data" is at least partly an artefact. | Accepted (section 5); the data fraction verified (`t2.json` n_b_ge_5 = 29,995); follow-up T-095. |
+| P1 | **Latitude footprint mismatch (decisive)**: with q = 0.2285 about 91% of in-field P1/P2 draws are at \|b\| < 5° (79% at < 3°; G2 25%), the data have 1.9% (594 of 30,589); pooled D(\|b\|) 0.68 against 0.09 for G2; the data's effective footprint is \|b\| ≳ 3–5°, which the mocks (full footprint, `bmin = 0`) and the fixed extinction law do not reproduce; "σ̂ below the data" is likely at least partly an artefact (untested until T-095). | Accepted (section 5); the data fraction verified (`t2.json` n_b_ge_5 = 29,995); follow-up T-095. |
 | P2 | **Fitted parameters used as truth**: the estimator's recovery bias (0.82 σ for a Gaussian in T2-CAL) is inherited twice; P1's ratio 0.77 is of that size; no power-law closure (refit of the mocks with T2b's power-law fit); q at its fit bound. | Accepted (section 5); T-095. |
 | P3 | **High-latitude bins also disagree**: at 20–30° P1's median ϖ 0.196 against 0.125 and G 13.16 against 14.01 (D(ϖ) 0.36); the mocks' magnitude selection is not in the version (ii) likelihood. | Accepted (section 5); verified from `bin_medians`. |
 | P4 | **\|b\| and BP − RP distances**: \|b\| is not constrained by the direction-conditional likelihood, so its mismatch disqualifies the mocks rather than the power law; BP − RP is dominated by the reddened plane (the restricted LF lowers the colour SSD 0.247 → 0.057). | Accepted (section 5). |

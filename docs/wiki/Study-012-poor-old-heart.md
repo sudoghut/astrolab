@@ -906,7 +906,7 @@ earlier label.
   Follow-up T-076: power-law known-answer mocks, inflated parallax errors and zero-point shifts.
 
 *T2-POW (T-076, 2026-12-04; README section 4.18, section 5, section 6 referee).* Known-answer mocks from the data's own
-best power-law fit give a spherical σ̂ of 2.09 kpc (2.06 with a metal-poor-only luminosity function), not the data's
+best power-law fit (its flattening q at the fit's bound) give a spherical σ̂ of 2.09 kpc (2.06 with a metal-poor-only luminosity function), not the data's
 2.71: registered reading "a power law like T2b's does not reproduce the data's σ̂". But these flattened mocks put most
 of their stars within 5° of the Galactic plane, where the data have 2% of theirs, and they take fitted parameters as the
 truth without checking that a refit recovers them (referee), so the model-family question stays open. A
@@ -1482,7 +1482,7 @@ exact ⟨m, c, a, pg⟩
 
   后续 T-076：幂律的已知答案模拟、放大的视差误差与零点平移。
 
-*T2-POW（T-076，2026-12-04；README 第 4.18 节，第 5 节，第 6 节审稿）。* 用数据自身最好的幂律拟合生成已知答案模拟，球对称 σ̂ 为 2.09 kpc（只用贫金属星的光度函数时 2.06），不是数据的 2.71：登记的读数为"a power law like T2b's does not reproduce the data's σ̂"。但这些扁平的模拟把大多数星放在银道面 5° 以内，而数据只有 2% 在那里；它们还把拟合参数当作真值，没有检查重拟合能否恢复（审稿），所以模型族问题仍未解决。匹配足迹的闭合检验为 T-095。
+*T2-POW（T-076，2026-12-04；README 第 4.18 节，第 5 节，第 6 节审稿）。* 用数据自身最好的幂律拟合（其扁率 q 在拟合边界上）生成已知答案模拟，球对称 σ̂ 为 2.09 kpc（只用贫金属星的光度函数时 2.06），不是数据的 2.71：登记的读数为"a power law like T2b's does not reproduce the data's σ̂"。但这些扁平的模拟把大多数星放在银道面 5° 以内，而数据只有 2% 在那里；它们还把拟合参数当作真值，没有检查重拟合能否恢复（审稿），所以模型族问题仍未解决。匹配足迹的闭合检验为 T-095。
 
 *R22-FWD 与 R22-FWD-SC（T-072 与 T-090，2026-12-03；README 第 4.16–4.17 节，第 5 节，第 6 节审稿）。* 对 R_GC < 4 kpc 内 [M/H] < −1.5 的星做正向建模计数：每颗星的后验距离把其视差误差与用数据拟合的密度模型（作为先验）结合起来。
 三个密度在零点 0.02 mas 拟合、另加一个作为敏感度边界的更宽的球、用于 0 与 0.04（R22-FWD）时，四个密度不一致（"不确定（密度）"，18,510–22,138）。在每个零点重新拟合（R22-FWD-SC）时，只有很扁的幂律通过校准约定（其概率积分变换（probability integral transform，PIT）距离 0.020–0.026；这是约定而不是检验），
