@@ -39,6 +39,9 @@ finally:
 # the committed results files, fingerprinted before any test of this module runs (checked by the last test)
 GUARDED = ("r6_shuf.json", "r6_ka3_knn.json")
 FINGERPRINT = {f: hashlib.sha256((RESULTS / f).read_bytes()).hexdigest() for f in GUARDED}
+# the formal R6-SHUF-KA3-KNN2 result (2026-12-04, T-068), if present, must not change while the tests run
+KNN2_FILE = RESULTS / "r6_ka3_knn2.json"
+KNN2_FINGERPRINT = hashlib.sha256(KNN2_FILE.read_bytes()).hexdigest() if KNN2_FILE.exists() else None
 
 SHA = "ba050dc4b15c945c2185398c21b97d0c8116208afc872bd71c842592323aff76"
 SUR = ka3.load(HERE / "surrogate_t063.json", SHA)
@@ -433,4 +436,8 @@ def test_zz_committed_results_untouched():
     assert knn["label"] == "mixed (D6: toward, DS: none, D5: none)"
     assert knn["settings"]["r6_ka3_knn_seeds"] == [25, 26, 27, 28, 29]
     assert not any(k.startswith("r6_ka3_knn2") for k in knn["settings"])
-    assert not (RESULTS / "r6_ka3_knn2.json").exists()
+    if KNN2_FINGERPRINT is None:
+        assert not KNN2_FILE.exists()
+    else:
+        assert hashlib.sha256(KNN2_FILE.read_bytes()).hexdigest() == KNN2_FINGERPRINT
+        assert json.loads(KNN2_FILE.read_text(encoding="utf-8"))["summary"]["run_flow_part"] is False
