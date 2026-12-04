@@ -520,6 +520,52 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - *预期（现在写明，同 T-088）。* GALEX 的 NUV 探测不确定（G 约 11.5，b 约 −11° 的冷巨星；GALEX AIS 避开了银盘的部分区域）；SIMBAD 收录该源，可能没有光谱型。
 - *范围。* 不对内层三星作推断（T-088 的读数 2 仍适用：定量的紫外检验需要本项目已核实输入之外的恒星大气模型）。
 
+### 内层双星替代解释的事后近紫外检验（T-094；写于 2026-12-04，在 T-089 之后、运行之前）
+
+不是判据；预注册的内容都不变，冻结的 `catalogue_record.json` 也不改动。它回应 T-089 的审稿（6p 第 1、2、9 点）：5296919570584886016 的 GALEX 近紫外（NUV, near-ultraviolet）探测（NUV = 19.22 ± 0.09 AB，角距 0.24 角秒，5n）是否与单颗巨星相容，它是否排除总质量为 M2 的主序内层双星（main-sequence inner pair）？
+检验是经验的（empirical）：用同一天区、同一距离的场星的 NUV − G 代替恒星大气模型（model atmospheres）与紫外消光定律（ultraviolet extinction law），后两者不在本项目已核实的输入之中。
+
+- *写这一节之前已看过的内容（2026-12-04）。* 冻结的 T-089 记录（一行 GUVcat_AIS，NUV 19.22 ± 0.09，没有 FUV 星等）与审稿人未经核实的估计（6p 第 1 点）。只看了文档，没有看过该天区星表的任何行：
+  VizieR 对 `II/335/galex_ais` 的说明（在 `vizier.cfa.harvard.edu` 上阅读：存在 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag、Nafl 与 Fafl（伪迹标记，artifact flags）、Nexf 与 Fexf（提取标记，extraction flags）、NUVexp 与 FUVexp（曝光时间，秒）、r.fov（到视场中心的距离，度）与 E(B-V)（Schlegel 等人的红化）这些列）；
+  GUVcat 论文的摘要（Bianchi, Shiao & Thilker 2017, ApJS 230, 24, arXiv:1704.05903，已读：AIS 深度 NUV 约 20.8 AB，重复测量已去除）；Gaia 存档的 `TAP_SCHEMA`（元数据：`gaiadr3.gaia_source` 有 ag_gspphot、ebpminrp_gspphot、teff_gspphot、logg_gspphot、mh_gspphot、ruwe；`gaiadr3.astrophysical_parameters` 有 teff_gspspec、logg_gspspec、mh_gspspec、flags_gspspec）；
+  以及 Mamajek 的在线矮星序列（dwarf sequence）`https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt`（通过网页读取工具阅读："Version 2022.04.16"，列 SpT、Teff、……、Bp-Rp、……、M_G、……、Msun，缺失值记为"..."，以及 A5V–K0V 的 Teff、Bp-Rp 与 Msun，例如 F0V 7220 K、0.377、1.61 Msun；表中 Msun 随 Teff 不单调：A7V 1.77，A8V 1.81）。
+  该表配合 Pecaut & Mamajek 2013（ApJS 208, 9；arXiv:1307.2657，只来自搜索结果，[S]）；文件的版本行与列为 [V]，表行由运行取得（见下），不手工转录。
+  下面用到的该源数值来自已提交的结果：DR4 视差 0.3527 mas，暂定偏差（tentative bias）−0.0612 mas，所以偏差改正后的视差 ϖ_s = 0.4139 mas（T-081），距离模数（distance modulus）11.92；不依赖视差的 M2（T-082 中位数）3.34（FLAME）、3.63（FLAME-spec）、2.93（0.7 x FLAME）与 3.71 Msun（1.3 x FLAME），所以等质量双星的每个成员为 1.46–1.85 Msun；DR3 位置、G = 11.485 与 BP − RP = 1.592（T-088）。
+- *数据（新查询，各发送一次，然后冻结）。*
+  1. GALEX：在 CfA 镜像（T-089 的途径，用 `ctx.http`）取该源 DR3 位置 1.5 度内 `II/335/galex_ais` 的 ASU TSV（`-c.rd=1.5`、`-sort=_r`、`-out.max=100000`），列 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag、Nafl、Nexf、Fafl、NUVexp、FUVexp、r.fov、E(B-V)。若 VizieR 返回错误，去掉最后两列（可选、仅作描述）再发送一次。
+     VizieR 的 ASU 没有行数统计，所以回复改为设上限而不是先计数：至多 100,000 行，`max_bytes` 20 MB（低于 50 MB 的上限）。预计约 20,000–45,000 行（GUVcat_AIS 平均每平方度约 3,300 个源；7.1 平方度），3–6 MB。
+     若回复恰好 100,000 行，则视为被截断：此时各行必须按距离递增排列（用我们自己算的角距检查；否则"not evaluable"），分析半径变为返回的最大角距。
+  2. Gaia DR3 窗口（Gaia 存档 TAP，异步）：`gaiadr3.gaia_source` 中 1.5 度以内、`phot_g_mean_mag < 17`、`parallax_over_error > 5`、`ruwe < 1.4`、`parallax` 在 0.75 ϖ_s 与 1.25 ϖ_s 之间（0.310–0.517 mas）的行，另加按 source_id 取该源本身；列 source_id、ra、dec、phot_g_mean_mag、bp_rp、parallax、parallax_error、ruwe、ag_gspphot、ebpminrp_gspphot、teff_gspphot、logg_gspphot、mh_gspphot。
+     先在服务器端计数（`ctx.count`）；超过 50,000 行则整个检验为"not evaluable"，什么也不取（不收窄）。预计 2,000–15,000 行，2 MB 以下。DR3 视差直接使用（不做零点改正：DR3 的偏移约 −0.02 mas（Lindegren et al. 2021，[U]），不到窗口中心的 5%，也小于 ±25% 的窗口宽度）。
+  3. 邻星（neighbours）：该源 6 角秒内 `gaiadr3.gaia_source` 的所有行（不设星等限制；source_id、ra、dec、phot_g_mean_mag、bp_rp、parallax），至多 50 行。
+  4. 该源在 `gaiadr3.astrophysical_parameters` 中的行：teff_gspspec、logg_gspspec、mh_gspspec、flags_gspspec（一行；Gaia RVS 光谱参数，只报告）。
+  5. Mamajek 的矮星表（上面的网址，用 `ctx.http`，1 MB 以下）；记录其版本行。
+  合计约 5–10 MB，在研究预算之内。不查询 RAVE DR6：其列名在这里没有核实，少数几个历元无法约束 1,125 天轨道的内层双星，而第 4 项已给出该星的光谱参数。
+- *匹配与覆盖（现在固定）。* M_G,obs = G + 5 log10(ϖ / mas) − 10，用每颗星的 DR3 原始视差（该源用 ϖ_s，M_G,obs = −0.43）；M_G,obs 与 BP − RP 都是观测的、含红化的量。Gaia 星的 GALEX 匹配是 3 角秒内最近的 GUVcat 行。
+  若一颗星 3 角分内至少有 5 个 GUVcat 行（任何标记），且它在分析半径以内至少 3 角分处，则它是*被覆盖的*（covered）（GUVcat 只列探测到的源；以此区分未观测与未探测）。被覆盖而没有匹配的星是*未探测*（non-detection），在 NUV 上算作比所有探测都暗（在所有排序与分位数中 NUV − G = +无穷大）。
+  若 Nafl = 0 且 Nexf 为 0 或 1，则匹配是*干净的*（clean）（Nexf 按 SExtractor 的 FLAGS 理解，1 = 有邻近源或坏像素，2 = 经过去混合（deblended），更高位更差；这一理解是我们的，[U]）；被覆盖但匹配不干净的星被剔除。
+  该源自己的 GALEX 行是锥形查询中离其 DR3 位置 3 角秒内最近的 GUVcat 行；它的 NUV 与 e_NUV 即观测值（若没有，所有读数为"not evaluable"）。
+- *(a) 单颗巨星。* 轨迹巨星（locus giants）：除该源外、满足 |BP − RP − 1.592| ≤ 0.15 与 |M_G,obs − (−0.43)| ≤ 1.0、被覆盖、干净或未探测的窗口星。p = 其中 NUV − G 小于（更蓝于）该源 NUV − G（19.22 − 11.485 = 7.73）的比例。这样的巨星少于 10 颗时为"not evaluable"。
+  读数（原文）：p < 0.05 时为"NUV excess relative to the single-giant locus"；p > 0.95 时为"NUV deficit relative to the single-giant locus"；否则为"consistent with the single-giant locus"。另外保存：n、未探测数、轨迹 NUV − G 的中位数与第 16/84 百分位数。
+- *(b) 内层双星。* 对每个 M2 键（flame、flame_spec、flame_x0.7、flame_x1.3；T-082 不依赖视差的中位数），成员质量 m = M2 / 2（等分：总质量固定时它给出最少的主序光，因为光度随质量的增长远快于线性（[implied]，标准的恒星结构理论），所以是最难排除的双星）。
+  由 Mamajek 的表（Teff 5,000–10,000 K 且 Msun、M_G 与 Bp-Rp 有限的行，按 Msun 排序，相同质量取平均）：M_G(m) 与 (BP − RP)_0(m) 按 Msun 线性插值，M_G,faint(m) = |Msun − m| ≤ 0.1 的各行中最大的 M_G（没有这样的行时用插值）。
+  消光，两种变体：*窗口*（window）= 除该源外窗口星的 ag_gspphot 与 ebpminrp_gspphot 的中位数（有限值）；*源*（source）= 该源自己的 GSP-Phot A_G 与 E(BP − RP)（缺失时该变体为"not evaluable"）。
+  质量 m 的模板星（templates）：满足 |BP − RP − ((BP − RP)_0(m) + E)| ≤ 0.10 与 |M_G,obs − (M_G(m) + A_G)| ≤ 0.5、被覆盖、干净或未探测的窗口星。它们与该源距离相同，所以观测的 NUV − G 带有与该源相近的红化，不需要紫外消光系数。
+  令 σ_ϖ = 该源 DR4 视差误差与 0.007 mas 下限（floor，T-081）的合成，DM_far = 5 log10(100 / (ϖ_s − 2 σ_ϖ))：G_pair,faint = M_G,faint(m) + A_G + DM_far − 2.5 log10 2；NUV_pair,faint = G_pair,faint + 模板星 NUV − G 的第 97.7 百分位数。
+  每个 M2 键与变体的读数（原文）：若 NUV_pair,faint < NUV_obs − 2 e_NUV 则为"excluded at the registered threshold"（双星本身在各方面都取偏暗时，给出的 NUV 流量仍比观测多、且超过测量误差的两倍；忽略巨星自身的 NUV，这只会使检验更宽松）；否则为"not excluded"；模板星少于 10 颗、或第 97.7 百分位数是未探测时为"not evaluable"。
+  另外保存：中心预测（M_G(m)、由 ϖ_s 得的 DM、模板星的中位数）与 NUV_obs 减去它的差、模板星数目以及所用的 A_G 与 E。
+  汇总（原文）："excluded at every M2 value under every evaluable extinction variant"（窗口变体必须可评估）；"not excluded at some M2 value or extinction variant"；"not evaluable"（窗口变体不可评估）。
+- *(c) 混合（blending，审稿 6p 第 2 点）。* 读数（原文）："no other Gaia DR3 source within 6 arcsec"；"Gaia DR3 neighbours within 6 arcsec, none with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour"；"a Gaia DR3 neighbour within 6 arcsec with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour: the NUV may be blended"；"not evaluable"（查询失败）。保存邻星（G、BP − RP、视差、角距）。
+- *(d) 该源的 GALEX 行。* "the source's GALEX row is clean (Nafl = 0, Nexf 0 or 1)"、"the source's GALEX row is flagged (values recorded)" 或 "not evaluable"；保存 NUVexp、FUVexp、r.fov 与 E(B-V)（FUVexp 为 0 可以解释没有 FUV 星等）。行被标记不改变读数 (a)–(b)；与它们一起报告。
+- *(e) 参数（只报告）。* 该源的 GSP-Spec Teff、log g、[M/H] 与标记，以及 GSP-Phot 的 Teff、log g、[M/H]、A_G、E(BP − RP)；没有读数。
+- *失败。* 任何查询失败都会记录，需要它的读数为"not evaluable"；下载上限的错误像本项目各处一样会停止运行。
+- *冻结。* 运行写出 `results/nuv_record.json`：查询元数据（端点、行数、截断、分析半径、Mamajek 的版本行）、该源的 GALEX 行、邻星、该源的 Gaia 参数、窗口消光中位数、所用的 Mamajek 表行、上面的该源输入，以及读数用到的逐星行（位于巨星窗口或任一模板窗口内的窗口星，连同其匹配与覆盖），并记日期。
+  它与其他结果文件一起在整次运行成功后才写出；无法读取的冻结文件会在写出任何内容之前停止运行。之后的每次运行都读取此文件、不发送这些查询，并由它重算读数；`summary.json` 增加 `post_hoc_dr4.t094`（读数及其数值）。修改冻结文件需要新的待办条目。
+- *预期（现在写明）。* (a) "consistent with the single-giant locus"；(b) "excluded at every M2 value under every evaluable extinction variant"，双星在 NUV 上比观测亮约 1.5–2.5 星等（审稿人的估计）；(c) 没有蓝色邻星；(d) 干净，没有或只有很短的 FUV 曝光。
+- *范围与局限。* (b) 只检验由两颗等质量、所述质量的主序星组成的内层双星；含演化成员或致密成员的不等质量双星不在检验之内，而比巨星更重的同龄（coeval）双星会先于巨星演化（这里不使用这一点）。排除只去掉这一种替代解释，不能确立致密天体。
+  检验假设 ±25% 视差窗口内的场星与该源消光相同（b = −10.9 度，在银盘下约 0.46 kpc：大部分尘埃柱都在它们前方；是假设，未检验），模板星的金属丰度与年龄同可能的双星一致，GSP-Phot 中位数对双星的 A_G 足够；未探测通过排序与分位数处理，不对 GALEX 深度建模。(a) 为"consistent"本身并不排除双星，(b) 为"not excluded"也不是双星的证据。
+- 输出：`summary.json` `post_hoc_dr4.t094`；`results/nuv_record.json`。
+
 ## 3. 数据（附大小估计）
 
 | 输入 | 来源 | 选择条件 | 预估行数 / 大小 |
@@ -548,6 +594,7 @@ DR3 表共有约 443k 个解；我们从不下载它。质量
 | 事后 T-085 参考样本（2026-12-03） | DR4 `nss_two_body_orbit` JOIN `gaia_source`（异步） | f / sin³ i < 0.02 M☉ 的 AstroSpectroSB1 巨星，`MOD(source_id, 11) = 0`（第 2 节 T-085） | 已计数：2,738 行（不取子样本 29,315 行），约 3 MB |
 | 事后 T-088 公开星表记录（2026-12-03；已由 T-089 取代：表名有误且 CDS 不可用） | 按编号查 `gaiadr3.gaia_source`；VizieR `II/335/gr6x7`（GALEX）5 角秒锥形查询；SIMBAD 按标识符（查不到时 5 角秒锥形查询） | 仅 5296919570584886016（第 2 节 T-088） | 3–4 次单行查询，约 10 kB |
 | 事后 T-089 重试（2026-12-03） | CfA 镜像：VizieR ASU `II/335/galex_ais`（GALEX GUVcat_AIS GR6+7）5 角秒锥形查询；SIMBAD sim-tap（`simbad.cfa.harvard.edu`），T-088 的两条查询；之后冻结在 `results/catalogue_record.json` | 仅 5296919570584886016（第 2 节 T-089） | 2–3 次单行请求，约 10 kB，一次 |
+| 事后 T-094 近紫外检验（2026-12-04） | CfA VizieR ASU `II/335/galex_ais` 1.5 度锥形查询（13 列，含标记与曝光时间）；Gaia DR3 `gaia_source` 1.5 度视差窗口（G < 17，先计数）与 6 角秒邻星锥形查询；该源的 `astrophysical_parameters` 行；Mamajek 矮星表（已读版本 2022.04.16）；之后冻结在 `results/nuv_record.json` | 5296919570584886016 周围的天区（第 2 节 T-094） | GALEX 约 20,000–45,000 行，3–6 MB（上限 100,000 行、20 MB）；Gaia 2,000–15,000 行（超过 50,000 则停止），2 MB 以下；其余不到 0.1 MB；一次 |
 | DR3 参考值 | `results/dr3/`（归档的 DR3 运行：周期及其误差、a0、所用 M1；`reference_ids.json` 含 109 个 id 的 DR3 位置和 G，在 2026-11-25 之前的 DR3 重跑中获取） | 已提交的文件 | < 1 MB |
 
 发布日的计数及其大小估计（行数 x 约 300 字节）在获取筛选结果之前
