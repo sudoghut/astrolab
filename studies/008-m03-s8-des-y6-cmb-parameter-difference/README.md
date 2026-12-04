@@ -1573,8 +1573,8 @@ Means over 20 seeds (data seeds 0–19, surrogates 30–49) at k = 20 / 50 / 100
 | Pd | 1.409 / 1.363 / 1.345 / 1.320 | 0.662 / 0.691 / 0.693 / 0.696 | 0.396 / 0.350 / 0.332 / 0.318 |
 | Ed | 1.449 / 1.390 / 1.380 / 1.375 | 0.736 / 0.742 / 0.734 / 0.751 | 0.424 / 0.377 / 0.363 / 0.345 |
 
-- **Reading 1 (registered): "discreteness does not explain it".** The data's mean D6 slope in log k is −0.278
-  (s.e. 0.041); Pd's +0.089 (0.024), P's +0.020 (0.021): z = 7.8 and 6.5 combined standard errors.
+- **Reading 1 (registered): "discreteness does not explain it".** The data's mean D6 slope s = n(k = 20) − n(k = 200)
+  (2.12) is −0.278 (s.e. 0.041); Pd's +0.089 (0.024), P's +0.020 (0.021): z = 7.8 and 6.5 combined standard errors.
 - **Reading 2 (registered), k = 100:** a gap in every variant: D6 G = 0.215, M = 0.035 (σ 0.021), c = 0.16; DS
   G = 0.167, M = 0.041 (σ 0.019), c = 0.25; D5 G = 0.193, M = 0.031 (σ 0.028), c = 0.16.
 - **Reading 3 (registered decision): "flow part not run: T-068 closes with this test (the flow part is not worth
@@ -1584,7 +1584,8 @@ Means over 20 seeds (data seeds 0–19, surrogates 30–49) at k = 20 / 50 / 100
 
 *Against the expectations stated before the run:* the decision (flow part not run; the edge closing about a quarter
 of what remains: c 0.16–0.25) held; the expected data-like k-slope of Pd and Ed failed (reading 1 "does not explain"
-instead of "explains").
+instead of "explains"), and the expected shrinking of the gap at matched discreteness was slight (k = 100, data − E
+0.249 / 0.183 / 0.217 against data − Pd 0.215 / 0.167 / 0.193).
 
 *Reading (with the referee, section 6 R6-SHUF-KA3-KNN2; post hoc).*
 - **The decision is robust.** It does not depend on k = 100 or the 2σ factor: c_D6 = −0.28 / 0.19 / 0.16 / 0.24 and
@@ -1592,10 +1593,12 @@ instead of "explains").
 - **The registered z values overstate the separations.** The data's standard error measures only resampling noise
   around one fixed chain, while the surrogates' also include pool-to-pool variation; against the spread of single
   surrogate seeds the k = 100 gaps are about 2.6 (D6), 3.2 (DS) and 2.4 (D5) seed standard deviations and reading 1's
-  about 3.4, not 6–10 (referee). No Pd seed reaches the data in any variant at k = 100, and the lowest Pd slope (−0.081)
+  about 3.4, against the registered 6.5–7.8 (reading 1) and 9.0–10.5 (reading 2's G over its combined standard error),
+  so about 2–4 times smaller (referee). No Pd seed reaches the data's mean in any variant at k = 100 (the data's lowest seeds do overlap the highest Pd
+  seeds), and the lowest Pd slope (−0.081)
   stays above the data's (−0.278), so both conclusions stand with smaller significances.
 - **"Paired" gave no variance reduction for Pd/Ed**: rejection shifts the Ed pool rows, so the shared permutation and
-  resampling attach to different points (seed-wise correlations 0.33 / −0.16 / −0.34; referee). The paired σ is still
+  resampling attach to different points (seed-wise correlations 0.33 / −0.16 / −0.34, against 0.49 / 0.20 / 0.04 for P/E; referee). The paired σ is still
   valid. The repeated-row fraction (data 0.044%, Pd 0.042%) counts identical (DES, CMB) pairs, not the reuse of each
   component (about ten per effective point), which Pd matches by construction.
 - **Where the gap comes from.** Both chains are nautilus importance samples (not autocorrelated), and the core's
@@ -1603,7 +1606,8 @@ instead of "explains").
   referee finds the truncated DES mixture has about 40% less Σmν mass in [0.06, 0.10] eV than the chain, and D5 (no Σmν
   column) shows a similar gap, which points to the mixture's shape in five or six dimensions, not the edge or the
   discreteness, as the source of the remaining gap (referee's computation, not in a results file).
-- So T-068 closes: the Σmν edge closes at most a quarter of the surrogate's kNN gap, the flow test on the edge surrogate
+- So T-068 closes: the Σmν edge closes about a quarter of the surrogate's kNN gap at k = 100 (c_DS up to 0.43 at
+  k = 200), the flow test on the edge surrogate
   is not run, and the bias of φ on the data stays undetermined to about ±0.05–0.07 (section 7). No follow-up is
   registered; the referee's optional chain bootstrap (the data's own realization variance and whether its k-slope is a
   property of the posterior) is recorded in section 7.
@@ -1760,7 +1764,7 @@ only). Triage, post hoc, 2026-12-04 (no label or decision changes):
 | # | Point | Verified | Action |
 |---|---|---|---|
 | 1 | **The data's standard error is too small**: it measures resampling around one fixed chain, the surrogates' include pool variation; against single surrogate seeds the k = 100 gaps are 2.6 / 3.2 / 2.4 seed sd and reading 1 about 3.4, not 6–10; both conclusions survive (no Pd seed reaches the data; lowest Pd slope −0.081 against −0.278) | the sd values and slopes: yes (`stats`, `slopes`) | Accepted (section 5) |
-| 2 | **Pd and Ed are paired in name only**: rejection shifts the Ed pool rows (seed-wise correlation 0.33 / −0.16 / −0.34 against much higher for P/E); the paired σ is valid; the test checks only equal repeated fractions | correlations the referee's | Accepted (section 5); not changed after the run |
+| 2 | **Pd and Ed are paired in name only**: rejection shifts the Ed pool rows (seed-wise correlation 0.33 / −0.16 / −0.34 against 0.49 / 0.20 / 0.04 for P/E); the paired σ is valid; the test checks only equal repeated fractions | correlations the referee's | Accepted (section 5); not changed after the run |
 | 3 | **The repeated-row fraction measures identical pairs**, not component reuse (about N/ESS ≈ 10 per effective point), which Pd matches by construction | yes | Noted (section 5) |
 | 4 | **Discreteness caveat largely moot**: both chains are nautilus importance samples (not autocorrelated); weight correlates with position only in the outer 2.5% of the CMB mass; the core's effective resolution matches Pd's | the referee's computation | Accepted (section 5) |
 | 5 | **Mixture shape, not edge**: the truncated DES mixture has about 40% less Σmν mass in [0.06, 0.10] eV than the chain; D5 (no Σmν) has a similar gap (G 0.193) | G_D5: yes; the Σmν marginal the referee's | Accepted (section 5) |
