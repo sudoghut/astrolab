@@ -418,7 +418,7 @@ simulation checks (README sections 2.11 and 5.7), about 4.3 h.
   ridge's core (thousands of stars, no age pile-up) and is not robust to the error scale: if the true errors are 15%
   smaller than the scale assumed in the fit, mocks reproduce it about half the time. More importantly for the verdict,
   in the deciding bin the four-component fit that the verdict uses is a capped model that five components beat clearly
-  (about 160 in BIC), and its use of the narrowest width disappears at smaller error scales (referee). The width-floor
+  (about 160 in BIC), and its use of the narrowest width shrinks at smaller error scales and disappears at the smallest one tried (referee). The width-floor
   line stops; the verdict will be rechecked with the number of components uncapped (T-092).
 
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
@@ -677,7 +677,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **A 部分按登记**在全部 18 格中读作"the gap-free sharp-edge null reproduces the data's dip"。但没有一个陡峭边缘的年龄分布能拟合数据（似然差 910–1986，允许值为 10），每个模拟拟合都塌缩到最窄的宽度，也没有一个模拟的下凹与数据相差 0.5 Gyr 以内。因此审稿人（事后）认为 A 部分没有信息量：它不是"下凹是人为产物"的证据。
 - **B 部分按登记：** 决定性的箱 [−0.5, −0.3) 为"undetermined (power)"；箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（三个变体 p 都是 1/51）。
 - **这意味着什么（审稿，事后）。** 在决定性的箱中，一旦允许五个成分，最好拟合就不再需要最窄的宽度，所以宽真值与窄真值实质上相同（在优化器精度内），检验按构造几乎没有功效；而对登记判定有意义的四成分代价没有计算。在下一个箱中，数据偏好允许的最窄老脊而不是 0.3 Gyr 的老脊，但这么窄的爆发不合理，用过大的误差尺度拟合年龄、或 9.9 Gyr 附近的年龄堆积也会给出同样的结果。后续：T-075。
-- **2026-12-03 更新（T-075，事后）。** 下一个箱中对最窄老脊的偏好分散在老脊核心上（数千颗星，没有年龄堆积），而且对误差尺度不稳健：若真实误差比拟合假定的尺度小 15%，模拟约有一半能重现它。对判定更重要的是，在决定性的箱中，判定所用的四成分拟合是被截断的模型，五个成分明显更好（BIC 约低 160），而且误差尺度较小时它对最窄宽度的使用就消失了（审稿）。宽度下限这条线到此为止；判定将在不设成分数上限的情况下重新检查（T-092）。
+- **2026-12-03 更新（T-075，事后）。** 下一个箱中对最窄老脊的偏好分散在老脊核心上（数千颗星，没有年龄堆积），而且对误差尺度不稳健：若真实误差比拟合假定的尺度小 15%，模拟约有一半能重现它。对判定更重要的是，在决定性的箱中，判定所用的四成分拟合是被截断的模型，五个成分明显更好（BIC 约低 160），而且误差尺度较小时它对最窄宽度的使用减弱，在所试最小的误差尺度下消失（审稿）。宽度下限这条线到此为止；判定将在不设成分数上限的情况下重新检查（T-092）。
 
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
