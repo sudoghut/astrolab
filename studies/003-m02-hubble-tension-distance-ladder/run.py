@@ -116,7 +116,7 @@ PARAMS = {
     # R2-RE-SN-J (README section 2, addendum 2026-12-03, T-080): a joint test of one offset host with the host choice
     # built in; reported, non-decisive. Runs only standalone (csj_check and csj_only true for the formal run only, back
     # afterwards); fixed values in csnj.PREREGISTERED (and R2-RE-SN's csn_* values)
-    "csj_check": False, "csj_only": False, "csj_rerun_reason": "",
+    "csj_check": True, "csj_only": True, "csj_rerun_reason": "",
     "csj_n_mocks": 500, "csj_nu": 4, "csj_delta_range": [0.2, 0.5], "csj_seeds": {"t": 1_350_000, "o": 1_360_000},
     "csj_r_cuts": [3, 10], "csj_k_min": 10, "csj_tie": 1e-6,
 }
