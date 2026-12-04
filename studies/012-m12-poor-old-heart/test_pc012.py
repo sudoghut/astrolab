@@ -40,22 +40,23 @@ trun = tcal.trun
 TD = [1.3909, 4.5585, 0.2285]
 TOL = [0.15, 0.15, 0.02]
 BOUNDS = [[0.05, 5.0], [1.5, 8.0], [0.1, 1.5]]
+FIT = [[0.05, 3.0], [1.0, 8.0], [0.2, 1.5]]
 
 
 # ---------------------------------------------------------------------------------------------
 # stage update, closure, best stage
 
 def test_next_input_and_clipping():
-    th, raw = PC.next_input(TD, [1.2, 4.9, 0.25], TD, BOUNDS)
+    th, raw, _ = PC.next_input(TD, [1.2, 4.9, 0.25], TD, BOUNDS)
     assert th == pytest.approx([1.3909 + 0.1909, 4.5585 - 0.3415, 0.2285 - 0.0215]) and raw == pytest.approx(th)
     # each component clipped to its generator bound; the unclipped step is returned too
-    th, raw = PC.next_input([4.9, 1.6, 0.12], [1.0, 5.0, 0.5], TD, BOUNDS)
+    th, raw, _ = PC.next_input([4.9, 1.6, 0.12], [1.0, 5.0, 0.5], TD, BOUNDS)
     assert th == [5.0, 1.5, 0.1]
     assert raw == pytest.approx([4.9 + 1.3909 - 1.0, 1.6 + 4.5585 - 5.0, 0.12 + 0.2285 - 0.5])
-    th, _ = PC.next_input([0.06, 7.9, 1.45], [2.0, 2.0, 0.1], TD, BOUNDS)
+    th, _, _ = PC.next_input([0.06, 7.9, 1.45], [2.0, 2.0, 0.1], TD, BOUNDS)
     assert th == [0.05, 8.0, 1.5]
     # q may go below the fit's 0.2 bound (the generator accepts it)
-    th, _ = PC.next_input([0.2285] * 3, [0.2285, 0.2285, 0.3], [0.2285] * 3, BOUNDS)
+    th, _, _ = PC.next_input([0.2285] * 3, [0.2285, 0.2285, 0.3], [0.2285] * 3, BOUNDS)
     assert th[2] == pytest.approx(0.157)
 
 
@@ -85,11 +86,70 @@ def test_best_stage():
 def test_stage_record():
     mocks = [{"i": i, "sigma_ii": 2.0 + 0.1 * i, "theta": [1.4, 4.5 + 0.01 * i, 0.23], "secs": 10.0, "secs_sigma": 2.0}
              for i in range(5)] + [{"i": 5, "sigma_ii": 2.2, "theta": None, "secs": 9.0, "secs_sigma": 2.0}]
-    r = PC.stage_record(0, TD, mocks, TD, TOL)
+    r = PC.stage_record(0, TD, mocks, TD, TOL, FIT)
     assert r["n_failed"] == 1 and r["n_mocks"] == 6 and r["closure"]
     assert r["median_theta"] == pytest.approx([1.4, 4.52, 0.23]) and r["compute_s"] == pytest.approx(59.0)
     assert r["sigma_ii"]["n"] == 6 and len(r["per_mock"]) == 6 and r["per_mock"][5]["theta"] is None
+    assert r["pinned"] == [False, False, False] and r["n_at_bound"] == [0, 0, 0] and r["noise"]["n_valid"] == 5
     json.dumps(r)
+
+
+def test_fit_bounds_match_model():
+    assert [list(b) for b in M.BOUNDS["pow"]] == FIT
+
+
+def test_pinned_step_doubles():
+    # q's median at the fit bound 0.2 (within 1e-3): pinned; r_c and alpha not
+    med = [1.2, 4.9, 0.2005]
+    pins = PC.pinned(med, FIT)
+    assert pins == [False, False, True]
+    assert PC.pinned([0.05 + 0.0011, 7.9995, 1.0], FIT) == [False, True, False]
+    # stage 0 (no previous step): the normal step
+    th, raw, step = PC.next_input(TD, med, TD, BOUNDS, pins, None)
+    assert step == pytest.approx([1.3909 - 1.2, 4.5585 - 4.9, 0.2285 - 0.2005])
+    # still pinned: max(|theta_D - median|, 2 x previous step) towards theta_D, doubling stage after stage
+    th2, _, step2 = PC.next_input(th, med, TD, BOUNDS, pins, step)
+    assert step2[2] == pytest.approx(2 * 0.028) and step2[:2] == pytest.approx(step[:2])
+    assert th2[2] == pytest.approx(th[2] + 0.056)
+    th3, _, step3 = PC.next_input(th2, med, TD, BOUNDS, pins, step2)
+    assert step3[2] == pytest.approx(4 * 0.028)
+    # the step points towards theta_D (median at the upper bound of alpha), and a large |diff| wins over doubling
+    _, _, st = PC.next_input(TD, [1.3909, 8.0, 0.2285], TD, BOUNDS, [False, True, False], [0.0, 0.1, 0.0])
+    assert st[1] == pytest.approx(-(8.0 - 4.5585))
+    _, _, st = PC.next_input(TD, [1.3909, 8.0, 0.2285], TD, BOUNDS, [False, True, False], [0.0, -3.0, 0.0])
+    assert st[1] == pytest.approx(-6.0)
+    # clipped to the generator bounds as before
+    th, raw, _ = PC.next_input([1.0, 4.5, 0.12], [1.0, 4.5, 0.2], [1.0, 4.5, 0.2285], BOUNDS, [False, False, True],
+                               [0.0, 0.0, -0.5])
+    assert raw[2] == pytest.approx(0.12 + 1.0) and th[2] == pytest.approx(1.12)
+
+
+def test_pinned_blocks_closure():
+    med = [1.3909, 4.5585, 0.2005]                       # q-hat median at the fit bound 0.2
+    tgt = [1.3909, 4.5585, 0.21]
+    assert PC.closure_ok(med, tgt, TOL)                  # within 0.02 ...
+    assert not PC.closure_ok(med, tgt, TOL, PC.pinned(med, FIT))      # ... but pinned at q = 0.2: no closure
+    mocks = [{"i": i, "theta": [1.3909, 4.5585, 0.2 + 1e-4 * i], "sigma_ii": 2.0, "secs": 1.0, "converged": i != 0}
+             for i in range(5)]
+    r = PC.stage_record(0, tgt, mocks, tgt, TOL, FIT)
+    assert r["pinned"] == [False, False, True] and not r["closure"]
+    assert r["n_at_bound"] == [0, 0, 5] and r["frac_any_at_bound"] == 1.0 and r["n_not_converged"] == 1
+
+
+def test_effective_tolerance():
+    th = [[1.0, 4.0, 0.3], [2.0, 5.0, 0.4], [3.0, 6.0, 0.5], [1.5, 4.5, 0.35], [2.5, 5.5, 0.45]]
+    nz = PC.median_noise(th, TOL)
+    # medians 2.0, 5.0, 0.4; MAD 0.5, 0.5, 0.05; SE = 1.2533 x 1.4826 x MAD / sqrt(5)
+    se = [1.2533 * 1.4826 * m / np.sqrt(5) for m in (0.5, 0.5, 0.05)]
+    assert nz["mad"] == pytest.approx([0.5, 0.5, 0.05]) and nz["se_median"] == pytest.approx(se)
+    assert nz["eff_tol"] == pytest.approx([max(0.15, 2 * se[0]), max(0.15, 2 * se[1]), max(0.02, 2 * se[2])])
+    assert nz["eff_tol"][0] > 0.15
+    # a median off by more than the registered 0.15 but within 2 SE closes; the best-stage distance keeps t2pc_tol
+    tgt = [2.0 + 0.5, 5.0, 0.4]
+    r = PC.stage_record(0, tgt, [{"i": i, "theta": t, "sigma_ii": 2.0} for i, t in enumerate(th)], tgt, TOL, FIT)
+    assert r["closure"] and r["distance"] == pytest.approx(0.5 / 0.15)
+    # a quiet stage: the registered tolerance
+    assert PC.median_noise([[1.0, 4.0, 0.3]] * 4, TOL)["eff_tol"] == TOL
 
 
 # ---------------------------------------------------------------------------------------------
@@ -286,13 +346,18 @@ def test_t2pc_tiny_run_real_fits_writes_only_t2pc(tmp_path, monkeypatch):
     assert res["baseline"]["passed"] and abs(res["baseline"]["sigma_shift_kpc"]) <= 1e-12
     assert res["baseline"]["lnl_rel_diff"] <= 1e-12
     st = res["stages"]
-    assert len(st) == 1 and st[0]["closure"] and st[0]["theta_in"] == SYN_THETA        # huge tolerances: stage 0
+    # huge tolerances: closure at stage 0 unless a median is pinned at a fit bound (gate 1), as the tiny sample's
+    # r_c often is
+    assert st[0]["theta_in"] == SYN_THETA
+    for s_ in st:
+        assert s_["closure"] == (not any(s_["pinned"]))
     assert st[0]["n_mocks"] == 3 and all(len(m["theta"]) == 3 for m in st[0]["per_mock"])
-    assert res["closure"]["reading"] == "reached at stage 0"
+    assert res["closure"]["reading"] in ("reached at stage 0", "reached at stage 1", "not reached (best stage 0)",
+                                         "not reached (best stage 1)")
     assert res["final"]["n_mocks"] == 3 and res["final"]["sigma_ii"]["n"] == 3 and res["final"]["n_ppc"] == 1
     assert res["final"]["ppc"]["judged"] == ["plx", "g", "bp_rp", "abs_b"]
     assert set(res["final"]["ppc"]["bin_medians_mocks"]) == {"5-10", "10-20", "20-30"}
-    assert res["reading"] in (PC.OVERALL_1, PC.OVERALL_2, PC.OVERALL_3)
+    assert res["reading"] in (PC.OVERALL_1, PC.OVERALL_2, PC.OVERALL_3, PC.OVERALL_4)
     assert res["readings"]["sigma"] in (PC.READ_REPRO, PC.READ_BELOW, PC.READ_ABOVE)
     assert res["footprint_control"]["t2pow_p2_median_sigma_ii"] == 2.057
     assert res["budget"]["n_later_stages"] in (3, 2) and res["compute_hours"] >= 0
@@ -331,8 +396,11 @@ def test_t2pc_stage_logic_closure_at_stage_1(tmp_path, monkeypatch):
     assert st[0]["next_input"] == pytest.approx(th1) and st[1]["theta_in"] == pytest.approx(th1)
     # stage 1: r_c and alpha exact, q-hat = 0.96 q0, within 0.02 of q0 = 0.4 (0.016)
     assert st[1]["closure"] and len(st) == 2
-    assert res["closure"] == {"reached": True, "stage": 1, "best_stage": 1, "reading": "reached at stage 1"}
+    assert {k_: res["closure"][k_] for k_ in ("reached", "stage", "best_stage", "reading")} == {"reached": True, "stage": 1, "best_stage": 1, "reading": "reached at stage 1"}
     assert res["final"]["theta_in"] == pytest.approx(th1) and res["final"]["stage"] == 1
+    assert [r_["k"] for r_ in res["stage_table"]] == [0, 1]
+    assert res["stage_table"][1]["median_sigma_ii"] == pytest.approx(2.0 + 0.1 * th1[2])
+    assert res["closure"]["closure_stage_frac_any_at_bound"] == 0.0 and len(res["closure"]["per_stage"]) == 2
     assert res["footprint_control"]["stage0_median_sigma_ii"] == pytest.approx(2.0 + 0.1 * q0)
     assert _no_checkpoints(tmp_path)
 
@@ -386,6 +454,40 @@ def test_t2pc_budget_rule_reduces_later_stages(tmp_path, monkeypatch):
     _fake_mock(run, monkeypatch, secs=60.0)
     run.main(ctx)
     assert [s["n_mocks"] for s in _res(ctx)["stages"]] == [3, 3] and not _res(ctx)["budget"]["reduced"]
+
+
+def test_t2pc_generation_failures_count(tmp_path, monkeypatch):
+    run, ctx, before = _setup(tmp_path, monkeypatch, t2pc_tol=[100.0] * 3)
+    real = run.t2pc_gen
+    bad = {"t2pc_0_1"}
+
+    def gen(P, mi, name, n_target, theta):
+        if name in bad:
+            def g():
+                raise RuntimeError("mock acceptance too low")
+            return g
+        return real(P, mi, name, n_target, theta)
+    monkeypatch.setattr(run, "t2pc_gen", gen)
+    assert run.main(ctx)["status"] == "evaluated"          # one failed generation of 3: within t2pc_max_fail = 1
+    res = _res(ctx)
+    assert res["stages"][0]["n_failed"] == 1 and res["stages"][0]["n_generation_failed"] == 1
+    assert res["stages"][0]["per_mock"][1]["generation_failed"] is True
+    # two in a stage: not evaluable (fits); no final mock
+    bad.update({"t2pc_0_2"})
+    assert run.main(ctx)["status"] == "not evaluable (fits)"
+    # two in the final set: not evaluable (generation); one: the final set has the rest
+    bad.clear()
+    bad.update({"t2pc_final_0", "t2pc_final_2"})
+    assert run.main(ctx)["status"] == "not evaluable (generation)"
+    bad.discard("t2pc_final_2")
+    assert run.main(ctx)["status"] == "evaluated"
+    res = _res(ctx)
+    assert res["final"]["n_generation_failed"] == 1 and res["final"]["sigma_ii"]["n"] == 2 and res["final"]["n_ppc"] == 1
+    # any other exception propagates
+    monkeypatch.setattr(run, "t2pc_gen", lambda *a, **k: (lambda: (_ for _ in ()).throw(RuntimeError("other"))))
+    with pytest.raises(RuntimeError, match="other"):
+        run.main(ctx)
+    tcal._unchanged(ctx, before)
 
 
 def test_t2pc_baseline_failure_runs_no_mock(tmp_path, monkeypatch):

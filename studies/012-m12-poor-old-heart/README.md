@@ -1204,6 +1204,27 @@ fit fails (non-finite) counts as failed; more than 2 failed mocks in a stage mak
 Stage 0 is also the footprint control: its median σ̂(ii) against T2-POW P2's 2.057 kpc shows the footprint effect alone
 (reported, no reading).
 
+*Revised at gate 1, before any stage mock (2026-12-04).* (a) **Pinned components.** A component is "pinned" when
+its stage median lies within 10⁻³ of a power-law fit bound (`model012.BOUNDS["pow"]`: r_c [0.05, 3.0] kpc, α [1.0, 8.0],
+q [0.2, 1.5]); the implementation's timing mock at θ_D refitted to r_c and q at their bounds. For a pinned component
+the step is max(|θ_D − median|, 2 × that component's previous step) in the direction of θ_D − median (so it doubles
+while the component stays pinned; the previous step is the unclipped one, zero before stage 1), the normal step
+otherwise, then clipped as before; closure cannot be reached while any median is pinned (a pinned median never counts
+as within tolerance). Each stage records, per component, the number of fits at a fit bound (`M.at_bound`, tol 10⁻³)
+and the number of non-converged power-law fits; they are reported with the closure reading, and if closure is
+reached, also the fraction of the closure stage's fits with any component at a bound. (b) **Noise-tied tolerance.**
+Per stage and component, SE_median = 1.2533 × 1.4826 × MAD/√n_valid; the closure test uses the effective tolerance
+max(t2pc_tol_j, 2 × SE_median_j), and each stage records the MAD, SE and effective tolerance. The best-stage distance
+keeps the registered `t2pc_tol`. (c) **Failures.** A mock whose generation stops with "mock acceptance too low" counts
+as a failed mock, like a non-finite fit (other exceptions stop the run); in the final set more than `t2pc_max_fail`
+failed generations make the record "not evaluable (generation)", and the remaining mocks form the set (the PPC pools
+the first five generated ones). The stage medians use the valid fits only, at least n − `t2pc_max_fail` of them
+(else "not evaluable (fits)"); with the reduced stages 2 failures of 10 (20%) are accepted as registered. The budget
+reduction applies to stages 1–3; stage 0 keeps its 20 mocks. (d) **Report.** A per-stage table of θ_in, median
+σ̂(ii) and median θ̂ is reported; it shows how σ̂ moves with θ_in within the tolerance. (e) **Bounds.** The input
+bounds (r_c up to 5 kpc, α from 1.5, q from 0.1) differ from the fit bounds on purpose: the input is a truth for the
+generator, the fit has its own bounds; the target θ_D lies inside both.
+
 **(2) Final set.** 100 mocks (streams `"t2pc_final_<i>"`) at the closure input (or the best stage's), σ̂(ii) only;
 the median, 2.5/16/84/97.5 percentiles and MAD. PPC: the first five pooled against the data's |b| ≥ 5° stars, KS D of
 ϖ, G, BP − RP and |b| (all judged), classified as T2-CAL (≤ 0.05 established, > 0.10 not established, else marginal).
