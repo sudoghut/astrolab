@@ -997,7 +997,7 @@ def t089_record(ctx, position):
         url = CFA_SIMBAD_TAP + "?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=" + quote(adql)
         p = Path(ctx.http(url, label=label, max_bytes=200_000))
         head = p.read_text(encoding="utf-8-sig", errors="replace").lstrip()[:200]
-        if not head.split("\n", 1)[0].replace('"', "").startswith("main_id"):   # an error page, not the CSV
+        if "main_id" not in [c.strip() for c in head.split("\n", 1)[0].replace('"', "").split(",")]:   # not the CSV
             raise RuntimeError("SIMBAD reply is not the expected CSV: " + head[:120].replace("\n", " "))
         return pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig")
     try:
