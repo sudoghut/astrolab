@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from astrolab.results import write_json
+
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -24,8 +26,13 @@ run = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = run
 spec.loader.exec_module(run)
 
-# sha256 of results/nuv_record.json as frozen by T-094 (commit 664c84b's run; README 5o)
+# sha256 of results/nuv_record.json as frozen by T-094 (commit 664c84b's run; README 5o), line endings normalised to
+# LF (gate 1, S2: a formal run on Windows rewrites the file with CRLF through astrolab.results.write_json)
 NUV_RECORD_SHA256 = "ec53ef51428877c64da6b98bcefffe7c69ffa45bdc1d9b18ed1b76b551718c11"
+
+
+def lf_sha256(path):
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 T094 = json.loads((HERE / "results" / "nuv_record.json").read_text(encoding="utf-8"))
 SRC = nuv2.t094_inputs(T094)
 SID = SRC["source_id"]
@@ -72,7 +79,7 @@ def grow(ra, dec, nuv_=21.0, flags=0):
             "r.fov": round(r, 5), "E(B-V)": 0.3, "RAfdeg": FC[0], "DEfdeg": FC[1], "tile": 50001, "img": 1}
 
 
-def field(seed=2, giant_c=(8.5, 9.5), tmpl_c=3.0, n_gap=10, a_g=1.0, e_bp=0.5, act=None):
+def field(seed=2, giant_c=(8.5, 9.5), tmpl_c=3.0, n_gap=10, a_g=1.0, e_bp=0.5, act=None, n_red=0):
     """Synthetic field: (GALEX rows, Gaia window). All window stars lie within 0.42 deg of one field centre except
     n_gap bright blue stars at 0.53 deg (a tile gap), each with six GUVcat rows inside the field within 3 arcmin:
     T-094's rule calls them covered (non-detections), T-096's does not."""
@@ -112,6 +119,8 @@ def field(seed=2, giant_c=(8.5, 9.5), tmpl_c=3.0, n_gap=10, a_g=1.0, e_bp=0.5, a
                  mp["bp_rp0"] + 0.15 + e_bp, plx, tmpl_c)
     for j in range(40):                                        # bright blue stars inside the field: detected
         star(800 + j, 13.0, 0.4, plx_s, 2.5)
+    for j in range(n_red):                                     # depth-limited red stars inside the field (S1)
+        star(700 + j, 14.8, 0.9, plx_s, 6.0, detect=False)
     for j in range(n_gap):                                     # bright blue stars in a tile gap: no GUVcat row
         star(900 + j, 13.0, 0.4, plx_s, 2.5, r=0.53, detect=False)
     gx.append({**grow(RA0 + 0.2 / 3600, DEC0), "NUVmag": 19.2179, "e_NUVmag": 0.0916, "Nafl": 1})
@@ -180,9 +189,16 @@ def test_monotonic_rows_synthetic_and_real():
     assert list(rd.SpT) == ["A7V", "A3V"]
     assert np.all(np.diff(rk.sort_values("Teff").Msun.to_numpy()) >= 0)
     new = nuv2.members(rk.to_dict(orient="records"), SRC["m2"], nuv2.DEFAULTS)
-    for key in ("flame_x0.7", "flame"):
+    for key in ("flame_x0.7", "flame", "flame_spec"):                                 # unchanged
         assert new[key]["mg"] == pytest.approx(T094["members"][key]["mg"])
         assert new[key]["mg_faint"] == pytest.approx(T094["members"][key]["mg_faint"])
+    assert new["flame_x1.3"]["mg"] == pytest.approx(2.039, abs=1e-3)                   # T-094: 1.780
+    assert new["flame_x1.3"]["bp_rp0"] == pytest.approx(0.209, abs=1e-3)               # T-094: 0.135
+    # the alternative (dropping the cooler A8V instead of A7V; README, gate 1 M4): flame_spec at 2.118 / 0.234
+    alt = pd.DataFrame(T094["mamajek_rows"])
+    alt = alt[~alt.SpT.isin(["A8V", "A3V"])].sort_values(["Msun", "Teff"]).to_dict(orient="records")
+    a = nuv.member_props(alt, SRC["m2"]["flame_spec"] / 2, 0.1)
+    assert a["mg"] == pytest.approx(2.118, abs=1e-3) and a["bp_rp0"] == pytest.approx(0.234, abs=1e-3)
 
 
 def test_coverage_rule_and_fallback():
@@ -208,13 +224,67 @@ def test_coverage_rule_and_fallback():
 
 def test_known_answer_counts():
     st = pd.DataFrame({"covered": [True] * 40, "covered_t094": [True] * 40, "shared": [False] * 40,
-                       "matched": [True] * 39 + [False]})
+                       "matched": [True] * 38 + [False] * 2})
     m = np.ones(40, bool)
     r = nuv2.known_answer(st, m, nuv2.DEFAULTS)
-    assert r["reading"] == "passed" and r["max_unmatched"] == 1
+    assert r["reading"] == "passed" and r["max_unmatched"] == 2                       # floor(0.05 x 40)
     st.loc[0, "matched"] = False
-    assert nuv2.known_answer(st, m, nuv2.DEFAULTS)["reading"] == "failed (2 of 40 unmatched)"
-    assert nuv2.known_answer(st.iloc[:29], m[:29], nuv2.DEFAULTS)["reading"] == nuv2.READ_KA[2]
+    assert nuv2.known_answer(st, m, nuv2.DEFAULTS)["reading"] == "failed (3 of 40 unmatched)"
+    r = nuv2.known_answer(st.iloc[18:38], m[18:38], nuv2.DEFAULTS)                     # n = 20: at least 1 allowed
+    assert r["max_unmatched"] == 1 and r["reading"] == "passed"
+    assert nuv2.known_answer(st.iloc[:19], m[:19], nuv2.DEFAULTS)["reading"] == nuv2.READ_KA[2]
+
+
+def test_known_answer_box_excludes_depth_limited_red_stars(tmp_path):
+    """Gate 1 (S1): red, faint stars inside the field that GALEX's depth misses fail T-094's box, not T-096's."""
+    gx, gaia = field(n_red=8)
+    rd, fr = nuv2.nuv2_record(Ctx(tmp_path, [asu(gx)], gaia), T094, dict(nuv2.DEFAULTS), tmp_path)
+    ka = rd["known_answer"]
+    assert ka["reading"] == "passed" and ka["n_unmatched"] == 0
+    old = ka["t094_sample"]
+    k = old["t096_coverage"]["n_unmatched"]          # the red stars (one may meet another star's row by chance)
+    assert k >= 6 and old["t096_coverage"]["reading"].startswith("failed")
+    assert old["t094_coverage"]["n_unmatched"] == k + 10                                 # plus the 10 in the gap
+
+
+def test_robust_r_cut_and_fov_summary():
+    prm = nuv2.DEFAULTS
+    r = np.concatenate([np.linspace(0.0, 0.499, 5000), [0.61]])                          # one outlier row
+    rc, summ = nuv2.robust_r_cut(r, prm)
+    assert rc == 0.50 and summ["max"] == 0.61 and summ["n_above_r_cut"] == 1
+    rc, _ = nuv2.robust_r_cut(np.linspace(0.0, 0.549, 5000), prm)
+    assert rc == 0.55
+    rc, _ = nuv2.robust_r_cut(np.linspace(0.0, 0.58, 5000), prm)
+    assert rc == pytest.approx(np.percentile(np.linspace(0.0, 0.58, 5000), 99.9))        # above both snaps
+    assert nuv2.robust_r_cut(np.array([np.nan]), prm)[0] is None
+    gx, gaia = field()
+    g = nuv.parse_asu_tsv(asu(gx))[1]
+    df = pd.DataFrame([{c: nuv._num(r_.get(c)) for c in COLS} for r_ in g])
+    _, chk = nuv2.fields_of(df, prm)
+    assert chk["abs_delta_median_deg"] < 1e-3 and chk["abs_delta_q99_deg"] < prm["fov_check_deg"]
+
+
+def test_histogram_adql_and_reference_too_large(tmp_path):
+    fw = nuv2.act_reference_where(4340.0, 1.69, nuv2.DEFAULTS)
+    assert "ap.teff_gspphot BETWEEN 4090.0 AND 4590.0" in fw and "ap.logg_gspphot BETWEEN 1.190 AND 2.190" in fw
+    assert "gs.phot_g_mean_mag BETWEEN 10.5 AND 12.5" in fw and "activityindex_espcs IS NOT NULL" in fw
+    assert nuv2.histogram_adql(fw, nuv2.DEFAULTS) == (
+        "SELECT b, COUNT(*) AS n FROM (SELECT FLOOR(ap.activityindex_espcs / 0.005) AS b FROM " + fw
+        + ") AS t GROUP BY b ORDER BY b")
+
+    class TooLarge(RuntimeError):
+        pass
+
+    class Big(Ctx):
+        def tap(self, adql, service="gaia", label=None, **kw):
+            if label == "T-096 ESP-CS reference histogram":
+                raise TooLarge("over the row cap")
+            return super().tap(adql, service, label, **kw)
+    gx, gaia = field()
+    act = pd.DataFrame([{"activityindex_espcs": 0.2, "activityindex_espcs_uncertainty": 0.001,
+                         "activityindex_espcs_input": "M2"}])
+    rd, fr = nuv2.nuv2_record(Big(tmp_path, [asu(gx)], gaia, act=act), T094, dict(nuv2.DEFAULTS), tmp_path)
+    assert fr["status"] == "frozen" and rd["activity"]["reading"] == nuv2.READ_ACT[5]
 
 
 def test_full_flow_readings_and_freeze(tmp_path):
@@ -340,7 +410,7 @@ def test_activity_reading():
     prm = nuv2.DEFAULTS
     ref = {"count": 200, "bins": bins, "teff": 4340.0}
     r = lambda a, s=0.001: nuv2.activity_reading({"index": a, "uncertainty": s, "input": "M2"}, ref, prm)  # noqa: E731
-    assert r(0.2)["reading"] == nuv2.READ_ACT[0]
+    assert r(0.2)["reading"] == nuv2.READ_ACT[0] and set(r(0.2)) >= {"q50", "q84", "q97_7"}
     assert r(0.0)["reading"] == nuv2.READ_ACT[1]
     assert r(0.07)["reading"] == nuv2.READ_ACT[2]
     assert r(0.079, s=0.01)["reading"] == nuv2.READ_ACT[2]                               # A - 2s not above q97.7
@@ -370,14 +440,16 @@ def test_activity_reference_queried_when_the_source_has_an_index(tmp_path):
 
 def test_nuv_record_untouched(tmp_path):
     f = HERE / "results" / "nuv_record.json"
-    assert hashlib.sha256(f.read_bytes()).hexdigest() == NUV_RECORD_SHA256
+    assert lf_sha256(f) == NUV_RECORD_SHA256
+    resaved = write_json(tmp_path / "resaved" / "nuv_record.json", T094)               # as a formal run rewrites it
+    assert lf_sha256(resaved) == NUV_RECORD_SHA256
     assert nuv2.NUV2_RECORD != nuv.NUV_RECORD and T094["status"] == "frozen"
     res = tmp_path / "results"
     res.mkdir()
     shutil.copy(f, res / "nuv_record.json")
     gx, gaia = field()
     nuv2.nuv2_record(Ctx(tmp_path, [asu(gx)], gaia), T094, dict(nuv2.DEFAULTS), res)
-    assert hashlib.sha256((res / "nuv_record.json").read_bytes()).hexdigest() == NUV_RECORD_SHA256
+    assert lf_sha256(res / "nuv_record.json") == NUV_RECORD_SHA256
     t94 = json.loads((HERE / "results" / "summary.json").read_text(encoding="utf-8"))["post_hoc_dr4"]["t094"]
     again = json.loads(json.dumps(nuv.t094_readings(T094), default=nuv._json_default))
     assert again["a_reading"] == t94["a_reading"] and again["b_summary"] == t94["b_summary"]
