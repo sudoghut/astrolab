@@ -28,6 +28,7 @@ import fwd012 as FW
 import data012 as D
 import kin012 as K
 import model012 as M
+import pc012 as PC
 import pow012 as PW
 import stats012 as S
 import store012 as C
@@ -164,6 +165,17 @@ PARAMS = {
     "t2pow_g2_sigma": 2.7,
     "t2pow_err_scale": [1.1, 1.2, 1.3],
     "t2pow_zp": [0.0, 0.04],
+    # T2-PC (README 4.19, T-095): used only by parts == ["t2pc"]
+    "t2pc_bmin_deg": 5,
+    "t2pc_n_stage": 20,
+    "t2pc_n_stage_reduced": 10,
+    "t2pc_max_stages": 4,
+    "t2pc_tol": [0.15, 0.15, 0.02],
+    "t2pc_in_bounds": [[0.05, 5.0], [1.5, 8.0], [0.1, 1.5]],
+    "t2pc_n_final": 100,
+    "t2pc_n_ppc": 5,
+    "t2pc_max_fail": 2,
+    "t2pc_budget_h": 10,
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
@@ -225,8 +237,17 @@ T2POW_PARTS = ["t2pow"]
 T2POW_REGISTERED = {"t2pow_n": 100, "t2pow_n_ppc": 5, "t2pow_pow": [1.391, 4.559, 0.2285], "t2pow_mmax_kpc": 170,
                     "t2pow_lf_mh_max": -1.5, "t2pow_g2_sigma": 2.7, "t2pow_err_scale": [1.1, 1.2, 1.3],
                     "t2pow_zp": [0.0, 0.04], "t2cal_ks_good": 0.05, "t2cal_ks_bad": 0.10, "t2cal_ext": [3.6, 2.5]}
+# README 4.19: a formal T2-PC run is parts == ["t2pc"] with these registered values, the restricted LF and m bound
+# of T2-POW (4.18), T2-CAL's PPC thresholds and extinction, T2b's five starts, and every FORMAL_FIXED value except
+# parts.
+T2PC_PARTS = ["t2pc"]
+T2PC_REGISTERED = {"t2pc_bmin_deg": 5, "t2pc_n_stage": 20, "t2pc_n_stage_reduced": 10, "t2pc_max_stages": 4,
+                   "t2pc_tol": [0.15, 0.15, 0.02], "t2pc_in_bounds": [[0.05, 5.0], [1.5, 8.0], [0.1, 1.5]],
+                   "t2pc_n_final": 100, "t2pc_n_ppc": 5, "t2pc_max_fail": 2, "t2pc_budget_h": 10,
+                   "t2pow_lf_mh_max": -1.5, "t2pow_mmax_kpc": 170, "t2cal_ks_good": 0.05, "t2cal_ks_bad": 0.10,
+                   "t2cal_ext": [3.6, 2.5], "t2b_starts": 5}
 # PARAMS keys added after the formal T2 run (results/t2.json): not compared with its recorded params
-LATER_PREFIXES = ("t2cal_", "chk_", "fwd_", "fwdsc_", "t2pow_")
+LATER_PREFIXES = ("t2cal_", "chk_", "fwd_", "fwdsc_", "t2pow_", "t2pc_")
 # T2-POW baseline refit (sigma_plx x 1.0, the formal zero point) must reproduce t2.json's sigma-hat (ii) within this
 # (kpc) before any mock is drawn; a module constant, not a PARAMS knob.
 T2POW_BASELINE_TOL = 1e-3
@@ -971,6 +992,10 @@ def main(ctx):
         return main_t2pow(ctx, P)
     if "t2pow" in P["parts"]:
         raise ValueError('T2-POW runs alone: parts = ["t2pow"] (README 4.18)')
+    if list(P["parts"]) == T2PC_PARTS:
+        return main_t2pc(ctx, P)
+    if "t2pc" in P["parts"]:
+        raise ValueError('T2-PC runs alone: parts = ["t2pc"] (README 4.19)')
     if list(P["parts"]) == FWD_PARTS:
         return main_fwd(ctx, P)
     if list(P["parts"]) == FWDSC_PARTS:
@@ -1920,4 +1945,303 @@ def run_t2pow(P, ctx, mh, load, rec, cal):
     out["compute_seconds"] = round(spent, 1)
     out["compute_hours"] = round(spent / 3600.0, 3)
     ctx.log(f"T2-POW: {out['reading']}; sigma_q rule {out['sigma_q_rule']['value']}")
+    return out
+
+
+# =============================================================================================
+# T2-PC (README 4.19, T-095): its own branch, dispatched at the top of main(). It reads results/t2.json and writes
+# only results/t2pc.json (records with the suffix _t2pc), never load.json, summary.json, t1-t6, r22_chk.json,
+# t2cal.json or t2pow.json. Per-mock checkpoints in the system cache (T2PC_SUBDIR), keyed by PARAMS and code. StopRun
+# and record failures are saved as "not evaluable"; unexpected exceptions propagate and write nothing.
+
+T2PC_SUBDIR = "s012_t2pc_mocks"
+# baseline check before any mock (README 4.19 'Baseline check'): module constants, not PARAMS knobs
+T2PC_BASELINE_TOL_KPC = 1e-3
+T2PC_BASELINE_LNL_REL = 1e-6
+# T2-POW P2's median sigma-hat (ii) on the full footprint (README 4.18 results), the stage-0 footprint control
+T2PC_P2_MEDIAN = 2.057
+T2PC_ALLOW_LF_FALLBACK = False       # tests only (tiny synthetic samples); a formal run never falls back
+
+
+def check_t2pc_params(P):
+    off = {k: P[k] for k, v in T2PC_REGISTERED.items() if P[k] != v}
+    off |= {k: P[k] for k, v in FORMAL_FIXED.items() if k != "parts" and P[k] != v}
+    if P["first_download"] is not False:
+        off["first_download"] = P["first_download"]
+    if off:
+        raise ValueError(f"a formal T2-PC run needs the registered t2pc_* and FORMAL_FIXED values of README 4.19: {off}")
+
+
+def t2pc_root(P, ctx):
+    """Formal: <cache>/s012_t2pc_mocks; explorations: <cache>/s012_t2pc_mocks/explore/<name>, so an exploration
+    never reads or deletes the formal run's checkpoints."""
+    root = Path(_cache_dir()) / T2PC_SUBDIR
+    if not is_formal_run(ctx):
+        root = root / "explore" / Path(ctx.results).name
+    return root
+
+
+def t2pc_key(P, data_ids):
+    return C.checkpoint_key({k: v for k, v in P.items() if k not in _RUN_ONLY},
+                            [HERE / f for f in ("data012.py", "model012.py", "kin012.py", "stats012.py",
+                                                "store012.py", "t2cal012.py", "pc012.py")], data_ids,
+                            params_source=HERE / "run.py")
+
+
+def t2pc_records(ctx, P):
+    """t2.json's checks (t2cal_records: extinction = t2cal_ext, PARAMS as the formal T2 run) and its T2b record on
+    |b| >= t2b_bmin_deg: n, spherical sigma-hat (ii), power-law theta and lnL."""
+    import json
+    rec = t2cal_records(ctx, P)
+    t2 = json.loads(Path(t2_record_path()).read_text(encoding="utf-8"))
+    try:
+        d = t2["t2b"]["data"]
+        rec |= {"t2b_n": int(d["n"]), "t2b_sigma_sph": float(d["sph"]["sigma"]),
+                "t2b_pow_theta": [float(x) for x in d["pow"]["theta"]], "t2b_pow_lnl": float(d["pow"]["lnl"])}
+    except (KeyError, TypeError, IndexError, ValueError) as e:
+        raise T2calStop(f"records: t2.json lacks the T2b data record ({e})") from None
+    if len(rec["t2b_pow_theta"]) != 3:
+        raise T2calStop("records: t2.json's T2b power-law theta does not have three entries")
+    if float(P["t2pc_bmin_deg"]) != float(P["t2b_bmin_deg"]):
+        raise T2calStop(f"records: t2pc_bmin_deg {P['t2pc_bmin_deg']} differs from T2b's {P['t2b_bmin_deg']}")
+    return rec
+
+
+def _t2pc_not_evaluable(ctx, P, e):
+    out = {"status": "not evaluable", "reason": f"stopped: {e.args[0]}", "params": P}
+    ctx.save("t2pc", out)
+    ctx.log(f"T2-PC not evaluable: {e.args[0]}")
+    return {"status": out["status"], "reason": out["reason"]}
+
+
+def main_t2pc(ctx, P):
+    if is_formal_run(ctx):
+        check_t2pc_params(P)            # raises before anything is read: nothing is written
+    ctx.record_suffix = "_t2pc"
+    try:
+        paths = fetch_files(ctx, dict(P, first_download=False))      # cache only (README 4.19)
+        mh, kin, joined, load = load_and_check(paths, P, ctx)
+        if load["L2"]["t2_columns_missing"]:
+            raise D.StopRun(f"L2: T2 columns missing: {load['L2']['t2_columns_missing']}")
+        rec = t2pc_records(ctx, P)
+    except (D.StopRun, T2calStop) as e:
+        return _t2pc_not_evaluable(ctx, P, e)
+    store = C.Store(t2pc_root(P, ctx), t2pc_key(P, [load["L1"][k]["md5"] for k in FILES]),
+                    float(P["stop_after_hours"]) * 3600 if P["stop_after_hours"] else None)
+    ctx.log(f"T2-PC checkpoints: {checkpoint_label(store.dir)}")
+    try:
+        res = run_t2pc(P, ctx, store, mh, load, rec)
+    except C.Paused as e:
+        out = {"status": "paused", "reason": str(e), "checkpoints": checkpoint_label(store.dir),
+               "progress": {"computed_this_session": store.computed}, "params": P}
+        ctx.save("t2pc", out)
+        ctx.log(f"T2-PC PAUSED: {e}")
+        return {"status": "paused", "reason": str(e)}
+    except T2calStop as e:
+        return _t2pc_not_evaluable(ctx, P, e)
+    res["checkpoints"] = checkpoint_label(store.dir)
+    ctx.save("t2pc", res | {"params": P})
+    size = store.size_bytes()
+    ok = store.remove_all()          # as T2-CAL: the key folder is deleted once the record is written
+    ctx.log(f"T2-PC checkpoints {'removed' if ok else 'could NOT be removed'} ({size / 1024 ** 2:.1f} MB)")
+    return {"status": res["status"], "reading": res["reading"]}
+
+
+def t2pc_gen(P, mi, name, n_target, theta):
+    """One T2-PC mock (README 4.19): the cored power law of 4.18 at theta = (r_c, alpha, q), drawn to m <=
+    t2pow_mmax_kpc, the restricted LF, only stars at |b| >= t2pc_bmin_deg; stream rng_for(seed, name)."""
+    rc, alpha, q = (float(x) for x in theta)
+    R0, mmax = float(P["R0_kpc"]), float(P["t2pow_mmax_kpc"])
+
+    def pos(rng, n):
+        return M.draw_positions_pow(rng, n, rc, alpha, q, R0, mmax)
+
+    def gen():
+        return M.simulate(rng_for(P["seed"], name), n_target, sigma=None, q=None, lf=mi["lf"], ext=mi["ext"],
+                          errs=mi["errs"], R0=P["R0_kpc"], zp=P["plx_zp_mas"], declared=mi["declared"],
+                          bmin=float(P["t2pc_bmin_deg"]), pos=pos)
+    return gen
+
+
+def t2pc_fit(P, k, sim, rng=None):
+    """T2b's fits on one mock: spherical sigma-hat (ii) (M.fit_sigma); with rng, also the power law (M.step1 without
+    the q profile for the flattened start, then M.fit_pow, t2b_starts starts each). A power-law fit with a
+    non-finite theta or lnL is failed (theta None, README 4.19)."""
+    import time
+    t0 = time.perf_counter()
+    lik = lik_from_sim(sim, "ii", P, k)
+    sph = M.fit_sigma(lik, bounds=tuple(P["sigma_bounds_kpc"]))
+    out = {"sigma_ii": float(sph["sigma"]), "n_stars": int(sim["l"].size),
+           "min_abs_b": float(np.min(np.abs(sim["b"]))) if sim["l"].size else None,
+           "secs_sigma_fit": time.perf_counter() - t0}
+    if rng is None:
+        return out
+    t1 = time.perf_counter()
+    s1 = M.step1(lik, rng, sph=sph, n_starts=int(P["t2b_starts"]), profile=False)
+    pw = M.fit_pow(lik, rng, s1["flat"]["theta"], n_starts=int(P["t2b_starts"]))
+    th = [float(x) for x in pw["theta"]]
+    ok = bool(PC.finite_theta(th) and np.isfinite(pw["lnl"]))
+    out |= {"theta": th if ok else None, "theta_raw": th, "lnl_pow": float(pw["lnl"]), "failed": not ok,
+            "converged": bool(pw["converged"]), "nfev_pow": int(pw["nfev"]), "nfev_flat": int(s1["flat"]["nfev"]),
+            "flat_theta": [float(x) for x in s1["flat"]["theta"]], "secs_pow": time.perf_counter() - t1}
+    return out
+
+
+def _theta_tag(theta):
+    return "_".join(f"{float(x):.6f}" for x in theta)
+
+
+def t2pc_mock(P, mi, k, name, n_target, theta, pow_fit):
+    """A checkpointable unit: generate the mock of stream `name` at theta and fit it (the power law too if pow_fit,
+    its starts from the stream name + '_starts'). Times: secs_sigma is the generation plus sigma-hat (what a
+    sigma-only mock costs), secs the whole unit. Returns a function for Store.cached."""
+    import time
+
+    def run():
+        t0 = time.perf_counter()
+        sim = t2pc_gen(P, mi, name, n_target, theta)()
+        t_gen = time.perf_counter() - t0
+        out = t2pc_fit(P, k, sim, rng_for(P["seed"], f"{name}_starts") if pow_fit else None)
+        out["secs_gen"] = t_gen
+        out["secs_sigma"] = t_gen + out["secs_sigma_fit"]
+        out["secs"] = time.perf_counter() - t0
+        out["theta_in"] = [float(x) for x in theta]
+        return out
+    return run
+
+
+def t2pc_baseline(P, arr, mask, k, rec):
+    """README 4.19 'Baseline check': the data's |b| >= t2pc_bmin_deg sample refitted (sigma-hat (ii) within
+    T2PC_BASELINE_TOL_KPC of t2.json's T2b value; lnL at the recorded power-law theta within T2PC_BASELINE_LNL_REL
+    relative of t2.json's). The sample size must also equal T2b's recorded n (the mocks use it)."""
+    import time
+    t0 = time.perf_counter()
+    lik = lik_from(arr, "ii", P, k, mask=mask)
+    f = M.fit_sigma(lik, bounds=tuple(P["sigma_bounds_kpc"]))
+    lnl = lik.lnl("pow", rec["t2b_pow_theta"])
+    n = int(mask.sum())
+    ds = float(f["sigma"] - rec["t2b_sigma_sph"])
+    rel = float(abs(lnl - rec["t2b_pow_lnl"]) / abs(rec["t2b_pow_lnl"]))
+    out = {"n": n, "n_recorded": rec["t2b_n"], "sigma_ii": float(f["sigma"]), "sigma_recorded": rec["t2b_sigma_sph"],
+           "sigma_shift_kpc": ds, "sigma_tol_kpc": T2PC_BASELINE_TOL_KPC, "lnl_pow": float(lnl),
+           "lnl_recorded": rec["t2b_pow_lnl"], "lnl_rel_diff": rel, "lnl_rel_tol": T2PC_BASELINE_LNL_REL,
+           "secs": time.perf_counter() - t0}
+    out["passed"] = bool(n == rec["t2b_n"] and abs(ds) <= T2PC_BASELINE_TOL_KPC and rel <= T2PC_BASELINE_LNL_REL)
+    return out
+
+
+def run_t2pc(P, ctx, store, mh, load, rec):
+    import time
+    lo, hi = P["t2_mh_range"]
+    arr = t2_arrays(mh, lo, hi)
+    k = int(P["grid_nodes"])
+    bmin = float(P["t2pc_bmin_deg"])
+    m5 = np.abs(arr["b"]) >= bmin
+    nb5 = int(m5.sum())
+    good, bad = float(P["t2cal_ks_good"]), float(P["t2cal_ks_bad"])
+    target = [float(x) for x in rec["t2b_pow_theta"]]                  # theta_D, the data's T2b power-law fit
+    tol = [float(x) for x in P["t2pc_tol"]]
+    bounds = [[float(a), float(b)] for a, b in P["t2pc_in_bounds"]]
+    sigma_data = float(rec["t2b_sigma_sph"])
+    out = {"status": "evaluated", "sample": {"n": int(arr["l"].size), "n_b_ge_bmin": nb5, "bmin_deg": bmin},
+           "records": rec, "theta_data": target, "sigma_data_ii": sigma_data, "tol": tol, "in_bounds": bounds}
+    spent = 0.0
+
+    def finish(status):
+        out["status"] = status
+        out["reading"] = status
+        out["compute_seconds"] = round(spent, 1)
+        out["compute_hours"] = round(spent / 3600.0, 3)
+        ctx.log(f"T2-PC {status}")
+        return out
+
+    # --- baseline check, before any mock
+    base = t2pc_baseline(P, arr, m5, k, rec)
+    spent += base["secs"]
+    out["baseline"] = base
+    if not base["passed"]:
+        return finish("not evaluable (baseline)")
+    lf_r, errs, mrec_r = mock_inputs(mh, dict(P, lf_mh_max=float(P["t2pow_lf_mh_max"])))
+    if "all metallicities" in mrec_r["lf_rule"] and not T2PC_ALLOW_LF_FALLBACK:     # as T2-POW: no silent fallback
+        raise T2calStop(f"restricted LF fell back to all metallicities ({mrec_r['lf_stars']} stars)")
+    out["mock_inputs"] = mrec_r
+    mi = {"lf": lf_r, "errs": errs, "ext": tuple(float(x) for x in rec["ext"]), "declared": sim_cuts(load)}
+
+    # --- closure stages
+    n_stage, n_max = int(P["t2pc_n_stage"]), int(P["t2pc_max_stages"])
+    max_fail = int(P["t2pc_max_fail"])
+    stages, theta, reached, dec = [], list(target), None, None
+    for kk in range(n_max):
+        n_k = n_stage if kk == 0 else int(dec["n_later_stages"])
+        mocks = []
+        for i in range(n_k):
+            name = f"t2pc_{kk}_{i}"
+            m = store.cached(f"{name}_K{k}_{_theta_tag(theta)}", t2pc_mock(P, mi, k, name, nb5, theta, True))
+            mocks.append(m | {"i": i})
+        if kk == 0:          # the budget rule: stage 0's timings only, decided before its medians are computed
+            if store.has("t2pc_budget"):
+                dec = store.get("t2pc_budget")
+            else:
+                dec = PC.budget_decision([m["secs"] for m in mocks], [m["secs_sigma"] for m in mocks], n_stage, n_max,
+                                         int(P["t2pc_n_final"]), int(P["t2pc_n_stage_reduced"]),
+                                         float(P["t2pc_budget_h"]))
+                store.put("t2pc_budget", dec)
+            out["budget"] = dec
+        srec = PC.stage_record(kk, theta, mocks, target, tol)
+        spent += srec["compute_s"]
+        stages.append(srec)
+        ctx.log(f"T2-PC stage {kk}: input {srec['theta_in']}, median theta-hat {srec['median_theta']}, "
+                f"sigma-hat {srec['sigma_ii'].get('median')}, failed {srec['n_failed']}, closure {srec['closure']}")
+        if srec["n_failed"] > max_fail or srec["median_theta"] is None:
+            out["stages"] = stages
+            return finish("not evaluable (fits)")
+        if srec["closure"]:
+            reached = kk
+            break
+        if kk < n_max - 1:
+            theta, raw = PC.next_input(theta, srec["median_theta"], target, bounds)
+            srec["next_input"], srec["next_input_unclipped"] = theta, raw
+    out["stages"] = stages
+    best = reached if reached is not None else PC.best_stage(stages)
+    out["closure"] = {"reached": reached is not None, "stage": reached, "best_stage": best,
+                      "reading": PC.closure_reading(reached, best)}
+    s0 = stages[0]["sigma_ii"]
+    out["footprint_control"] = {"stage0_median_sigma_ii": s0.get("median"), "t2pow_p2_median_sigma_ii": T2PC_P2_MEDIAN,
+                                "shift_kpc": (s0["median"] - T2PC_P2_MEDIAN) if s0.get("n") else None,
+                                "note": "reported, no reading (README 4.19 (1))"}
+
+    # --- final set at the closure (or best) input: sigma-hat (ii) only
+    theta_f = stages[best]["theta_in"]
+    nf, npp = int(P["t2pc_n_final"]), int(P["t2pc_n_ppc"])
+    final = [store.cached(f"t2pc_final_{i}_K{k}_{_theta_tag(theta_f)}",
+                          t2pc_mock(P, mi, k, f"t2pc_final_{i}", nb5, theta_f, False)) for i in range(nf)]
+    spent += sum(float(m["secs"]) for m in final)
+    vals = [m["sigma_ii"] for m in final]
+    fsum = T.set_summary(vals)
+    if fsum["n"] == 0:
+        raise T2calStop("final set: no finite sigma-hat")
+    fsum["n_at_bound"] = int(sum(M.at_bound(v, *P["sigma_bounds_kpc"]) for v in vals if np.isfinite(v)))
+    # PPC: the first n_ppc final mocks, regenerated from their streams, pooled against the data's |b| >= bmin stars
+    t0 = time.perf_counter()
+    data5 = {q: v[m5] for q, v in T.ppc_columns(arr["l"], arr["b"], arr["parallax"], arr["g"], arr["bp_rp"]).items()}
+    cols = []
+    for i in range(min(npp, nf)):
+        sim = t2pc_gen(P, mi, f"t2pc_final_{i}", nb5, theta_f)()
+        cols.append(T.ppc_columns(sim["l"], sim["b"], sim["plx"], sim["g"], sim["bp_rp"]))
+    ppc = T.ppc(data5, cols, T.PPC_JUDGED_FLAT, T.PPC_B_BINS_FLAT, good, bad) if cols else None
+    spent += time.perf_counter() - t0
+    out["final"] = {"stage": best, "theta_in": theta_f, "n_mocks": nf, "sigma_ii": fsum,
+                    "sigma_ii_values": [round(float(v), 5) for v in vals],
+                    "secs": [round(float(m["secs"]), 2) for m in final],
+                    "compute_s": round(sum(float(m["secs"]) for m in final), 1), "ppc": ppc, "n_ppc": len(cols)}
+    # --- readings (README 4.19 'Readings')
+    sread = PC.sigma_reading(fsum, sigma_data)
+    pcls = ppc["class"] if ppc else None
+    out["readings"] = {"closure": out["closure"]["reading"], "sigma": sread, "ppc": pcls,
+                       "best_stage_sigma_ii": stages[best]["sigma_ii"]}
+    out["reading"] = PC.overall_reading(reached is not None, sread, pcls)
+    out["compute_seconds"] = round(spent, 1)
+    out["compute_hours"] = round(spent / 3600.0, 3)
+    ctx.log(f"T2-PC: {out['closure']['reading']}; final sigma-hat median {fsum['median']:.4f} kpc, {sread}; "
+            f"PPC {pcls}; {out['reading']}")
     return out

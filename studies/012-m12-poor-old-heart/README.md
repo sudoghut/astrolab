@@ -1223,7 +1223,7 @@ guess. Most likely overall reading: 3 or 4; reading 1 would need the PPC to pass
 unlikely.
 
 **Cost and run.** One power-law fit on about 30,000 stars took 963 likelihood evaluations on the data (`t2.json`); the
-implementation measures the time per mock before the run and writes it here. At most 80 closure mocks with power-law
+implementation measures the time per mock before the run and writes it here. *Measured 2026-12-04 at implementation, before the run* (one mock each at θ_D on unregistered streams, seed 99, `explore/t2pc_timing.py`, while another study's run shared the machine): a closure mock took 193 s (generation 0.1 s, σ̂(ii) 1.9 s, power law 191 s) and a σ̂-only mock 2.1 s, so the full plan projects to 80 × 193 s + 100 × 2.1 s ≈ 4.4 h, within the 10 h budget. At most 80 closure mocks with power-law
 fits and 100 σ̂-only mocks; if stage 0's mean time per mock × 80 plus the final set exceeds 10 h, the closure stages use
 10 mocks each (decided from stage 0's timing only, before its medians are looked at). Checkpoints per mock in the
 system cache (`s012_t2pc_mocks`), keyed by PARAMS and code. A standalone part `"t2pc"` (a temporary committed PARAMS
