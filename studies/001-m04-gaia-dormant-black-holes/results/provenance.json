@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T08:12:10+00:00",
+  "generated_at": "2026-12-04T14:13:30+00:00",
   "inputs": [
     {
       "source": "tap:gaia",
@@ -135,21 +135,56 @@
     },
     {
       "source": "http",
-      "request": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F335%2Fgalex_ais&-c=137.1967613+-63.9613735&-c.rs=5&-out.max=50&-out=RAJ2000%2CDEJ2000%2CNUVmag%2Ce_NUVmag%2CFUVmag%2Ce_FUVmag",
-      "retrieved_at": "2026-12-04T08:12:09+00:00",
-      "sha256": "0e9f7e64b0cde0e6a4e5539b1b187c5f2f1d07b664a319ef1b54b50ef7edb8b4",
-      "bytes": 2542,
-      "cache_key": "53c1bdf0205beef684028ecf",
-      "label": "T-089 GALEX (CfA VizieR)"
+      "request": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F335%2Fgalex_ais&-c=137.1967613+-63.9613735&-c.rd=1.5&-sort=_r&-out.max=100000&-out=RAJ2000%2CDEJ2000%2CNUVmag%2Ce_NUVmag%2CFUVmag%2Ce_FUVmag%2CNafl%2CNexf%2CFafl%2CNUVexp%2CFUVexp%2Cr.fov%2CE%28B-V%29",
+      "retrieved_at": "2026-12-04T14:12:35+00:00",
+      "sha256": "babd54258da2aa7c95ffc3296767338bfeba772729571011ad9a102347d127b4",
+      "bytes": 684213,
+      "cache_key": "cff18a3e068f7cc7a635cc85",
+      "note": "T-094 GUVcat_AIS cone",
+      "label": "T-094 GALEX cone (CfA VizieR)"
+    },
+    {
+      "source": "tap:gaia",
+      "request": "SELECT source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, parallax_error, ruwe, ag_gspphot, ebpminrp_gspphot, teff_gspphot, logg_gspphot, mh_gspphot FROM gaiadr3.gaia_source WHERE (1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 137.1967613, -63.9613735, 1.5)) AND phot_g_mean_mag < 17 AND parallax_over_error > 5 AND ruwe < 1.4 AND parallax BETWEEN 0.310414 AND 0.517357) OR source_id = 5296919570584886016",
+      "release": "Gaia DR3",
+      "retrieved_at": "2026-12-04T14:13:13+00:00",
+      "sha256": "826827ccfa2748cf4e5bf649b8e6d82c37815510755456c5132a8f65c796b6d6",
+      "rows": 15052,
+      "bytes": 1228825,
+      "cache_key": "1f7a758433e2e24534e3fdf0",
+      "label": "T-094 Gaia DR3 window"
+    },
+    {
+      "source": "tap:gaia",
+      "request": "SELECT source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 137.1967613, -63.9613735)) * 3600 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 137.1967613, -63.9613735, 0.00166667))",
+      "release": "Gaia DR3",
+      "retrieved_at": "2026-12-04T14:13:25+00:00",
+      "sha256": "5a6cfdfff9f99b274a8b37a490a886194977f51e232318a595c6dd635cb4cfe2",
+      "rows": 1,
+      "bytes": 5061,
+      "cache_key": "a25a99777565f2f31b76942f",
+      "label": "T-094 Gaia DR3 neighbours"
+    },
+    {
+      "source": "tap:gaia",
+      "request": "SELECT teff_gspspec, logg_gspspec, mh_gspspec, flags_gspspec FROM gaiadr3.astrophysical_parameters WHERE source_id = 5296919570584886016",
+      "release": "Gaia DR3",
+      "retrieved_at": "2026-12-04T14:13:29+00:00",
+      "sha256": "26eab7ca1ece0f468f587e6c680796a8d2af8d8bebbaebbc32e9f56466eaa888",
+      "rows": 1,
+      "bytes": 3385,
+      "cache_key": "1552039e6d37059b304d05b3",
+      "label": "T-094 GSP-Spec"
     },
     {
       "source": "http",
-      "request": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT%20b.main_id%2C%20b.otype%2C%20b.sp_type%2C%20b.nbref%20FROM%20basic%20AS%20b%20JOIN%20ident%20AS%20i%20ON%20i.oidref%20%3D%20b.oid%20WHERE%20i.id%20%3D%20%27Gaia%20DR3%205296919570584886016%27",
-      "retrieved_at": "2026-12-04T08:12:10+00:00",
-      "sha256": "22ae7ee0815683910949fb9e937f9af0efd03c3c882fb949bbe20768605b4156",
-      "bytes": 55,
-      "cache_key": "9de17b685f80c34e25743767",
-      "label": "T-089 SIMBAD (CfA)"
+      "request": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+      "retrieved_at": "2026-12-04T14:13:29+00:00",
+      "sha256": "1de2edeec17bb3346e0e4e70b999de5ee29947df38474e64cddb7cfacc164b7f",
+      "bytes": 55680,
+      "cache_key": "9e7e914c15f44701b35a975c",
+      "note": "T-094 mass-M_G relation",
+      "label": "T-094 Mamajek dwarf table"
     }
   ]
 }

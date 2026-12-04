@@ -46,7 +46,43 @@
     2.0
    ],
    "t084_age_exponent": 2.5,
-   "plx_floor_mas": 0.007
+   "plx_floor_mas": 0.007,
+   "t094": {
+    "radius_deg": 1.5,
+    "out_max": 100000,
+    "galex_max_bytes": 20000000,
+    "g_max": 17.0,
+    "plx_snr_min": 5.0,
+    "ruwe_max": 1.4,
+    "plx_window": [
+     0.75,
+     1.25
+    ],
+    "gaia_max_rows": 50000,
+    "match_arcsec": 3.0,
+    "cover_arcmin": 3.0,
+    "cover_min": 5,
+    "neigh_arcsec": 6.0,
+    "giant_dcolour": 0.15,
+    "giant_dmg": 1.0,
+    "min_n": 10,
+    "p_excess": 0.05,
+    "p_deficit": 0.95,
+    "teff_range": [
+     5000.0,
+     10000.0
+    ],
+    "dmsun": 0.1,
+    "tmpl_dcolour": 0.1,
+    "tmpl_dmg": 0.5,
+    "tmpl_q": 97.7,
+    "k_err": 2.0,
+    "n_plx_sig": 2.0,
+    "blend_g": 20.5,
+    "blend_bp_rp": 1.0,
+    "evolved_dcolour": 0.15,
+    "evolved_dmg": 0.75
+   }
   }
  },
  "astrometric_types": [
@@ -2789,6 +2825,343 @@
     "nbref": 5
    },
    "simbad_reading": "SIMBAD lists the source without a spectral type"
+  },
+  "t094": {
+   "frozen_on": "2026-12-04",
+   "mamajek_version": "Version 2022.04.16",
+   "d_reading": "the source's GALEX row is flagged (values recorded)",
+   "d_row": {
+    "NUVmag": 19.2179,
+    "e_NUVmag": 0.0916,
+    "FUVmag": null,
+    "Nafl": 1.0,
+    "Nexf": 0.0,
+    "Fafl": 0.0,
+    "NUVexp": 189.05,
+    "FUVexp": 189.05,
+    "r.fov": 0.460101,
+    "E(B-V)": 0.2,
+    "sep_arcsec": 0.24265888233410485
+   },
+   "c_reading": "no other Gaia DR3 source within 6 arcsec",
+   "c_neighbours": [],
+   "e_parameters": {
+    "gspspec": {
+     "teff": 4366.0,
+     "logg": 1.63,
+     "mh": -0.17,
+     "flags": "00000000000009999999900999900999999999999"
+    },
+    "gspphot": {
+     "teff_gspphot": 4340.25537109375,
+     "logg_gspphot": 1.6931999921798706,
+     "mh_gspphot": -0.4740000069141388,
+     "ag_gspphot": 0.44510000944137573,
+     "ebpminrp_gspphot": 0.23479999601840973
+    }
+   },
+   "extinction": {
+    "window": {
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "n": 14237
+    },
+    "source": {
+     "a_g": 0.44510000944137573,
+     "e_bp_rp": 0.23479999601840973
+    }
+   },
+   "a_reading": "NUV excess relative to the single-giant locus",
+   "a": {
+    "source_nuv_minus_g": 7.732459745788574,
+    "n": 20,
+    "n_non_detected": 17,
+    "n_in_window": 90,
+    "n_shared_dropped": 2,
+    "p": 0.0,
+    "p_detections_only": 0.0,
+    "median": null,
+    "q16": null,
+    "q84": null
+   },
+   "b": {
+    "window:flame": {
+     "m2": 3.337010611908026,
+     "m": 1.668505305954013,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 2,
+       "n_non_detected": 1,
+       "n_in_window": 39,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.35610524787356684,
+       "mg_window": 2.451494694045987,
+       "mg_pair": 2.51,
+       "mg": 2.451494694045987,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      },
+      "evolved": {
+       "n_templates": 14,
+       "n_non_detected": 3,
+       "n_in_window": 74,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.5061052478735668,
+       "mg_window": 1.7599999999999998,
+       "mg_pair": 1.7599999999999998,
+       "mg": 2.451494694045987,
+       "reading": "not evaluable",
+       "why": "the template percentile is a non-detection"
+      }
+     },
+     "reading": "not evaluable"
+    },
+    "window:flame_spec": {
+     "m2": 3.6259783395541874,
+     "m": 1.8129891697770937,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 1,
+       "n_non_detected": 1,
+       "n_in_window": 36,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.3053530680922413,
+       "mg_window": 2.2430974720061574,
+       "mg_pair": 2.37,
+       "mg": 2.2430974720061574,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      },
+      "evolved": {
+       "n_templates": 9,
+       "n_non_detected": 1,
+       "n_in_window": 52,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.4553530680922413,
+       "mg_window": 1.62,
+       "mg_pair": 1.62,
+       "mg": 2.2430974720061574,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      }
+     },
+     "reading": "not evaluable"
+    },
+    "window:flame_x0.7": {
+     "m2": 2.9252960078909056,
+     "m": 1.4626480039454528,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 12,
+       "n_non_detected": 0,
+       "n_in_window": 112,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.48629279447636603,
+       "mg_window": 2.8767599802727357,
+       "mg_pair": 3.1,
+       "mg": 2.8767599802727357,
+       "template_q": 4.345724400000001,
+       "template_median": 4.137999999999999,
+       "g_pair_faint": 15.008068764633608,
+       "nuv_pair_faint": 19.353793164633608,
+       "g_pair": 14.320282386119944,
+       "nuv_pair": 18.458282386119944,
+       "nuv_obs_minus_pair": 0.7596176138800566,
+       "threshold": 19.0347,
+       "reading": "not excluded"
+      },
+      "evolved": {
+       "n_templates": 47,
+       "n_non_detected": 10,
+       "n_in_window": 395,
+       "n_shared_dropped": 1,
+       "bp_rp0": 0.636292794476366,
+       "mg_window": 2.35,
+       "mg_pair": 2.35,
+       "mg": 2.8767599802727357,
+       "reading": "not evaluable",
+       "why": "the template percentile is a non-detection"
+      }
+     },
+     "reading": "not excluded"
+    },
+    "window:flame_x1.3": {
+     "m2": 3.706429706641088,
+     "m": 1.853214853320544,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 0,
+       "n_non_detected": 0,
+       "n_in_window": 5,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.1353312142699697,
+       "mg_window": 1.7804686223927488,
+       "mg_pair": 2.27,
+       "mg": 1.7804686223927488,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      },
+      "evolved": {
+       "n_templates": 1,
+       "n_non_detected": 0,
+       "n_in_window": 26,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.28533121426996966,
+       "mg_window": 1.52,
+       "mg_pair": 1.52,
+       "mg": 1.7804686223927488,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      }
+     },
+     "reading": "not evaluable"
+    },
+    "source:flame": {
+     "m2": 3.337010611908026,
+     "m": 1.668505305954013,
+     "a_g": 0.44510000944137573,
+     "e_bp_rp": 0.23479999601840973,
+     "templates": {
+      "dwarf": {
+       "n_templates": 9,
+       "n_non_detected": 0,
+       "n_in_window": 76,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.35610524787356684,
+       "mg_window": 2.451494694045987,
+       "mg_pair": 2.51,
+       "mg": 2.451494694045987,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      },
+      "evolved": {
+       "n_templates": 14,
+       "n_non_detected": 3,
+       "n_in_window": 139,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.5061052478735668,
+       "mg_window": 1.7599999999999998,
+       "mg_pair": 1.7599999999999998,
+       "mg": 2.451494694045987,
+       "reading": "not evaluable",
+       "why": "the template percentile is a non-detection"
+      }
+     },
+     "reading": "not evaluable"
+    },
+    "source:flame_spec": {
+     "m2": 3.6259783395541874,
+     "m": 1.8129891697770937,
+     "a_g": 0.44510000944137573,
+     "e_bp_rp": 0.23479999601840973,
+     "templates": {
+      "dwarf": {
+       "n_templates": 3,
+       "n_non_detected": 1,
+       "n_in_window": 52,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.3053530680922413,
+       "mg_window": 2.2430974720061574,
+       "mg_pair": 2.37,
+       "mg": 2.2430974720061574,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      },
+      "evolved": {
+       "n_templates": 14,
+       "n_non_detected": 3,
+       "n_in_window": 90,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.4553530680922413,
+       "mg_window": 1.62,
+       "mg_pair": 1.62,
+       "mg": 2.2430974720061574,
+       "reading": "not evaluable",
+       "why": "the template percentile is a non-detection"
+      }
+     },
+     "reading": "not evaluable"
+    },
+    "source:flame_x0.7": {
+     "m2": 2.9252960078909056,
+     "m": 1.4626480039454528,
+     "a_g": 0.44510000944137573,
+     "e_bp_rp": 0.23479999601840973,
+     "templates": {
+      "dwarf": {
+       "n_templates": 49,
+       "n_non_detected": 8,
+       "n_in_window": 464,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.48629279447636603,
+       "mg_window": 2.8767599802727357,
+       "mg_pair": 3.1,
+       "mg": 2.8767599802727357,
+       "reading": "not evaluable",
+       "why": "the template percentile is a non-detection"
+      },
+      "evolved": {
+       "n_templates": 95,
+       "n_non_detected": 23,
+       "n_in_window": 696,
+       "n_shared_dropped": 2,
+       "bp_rp0": 0.636292794476366,
+       "mg_window": 2.35,
+       "mg_pair": 2.35,
+       "mg": 2.8767599802727357,
+       "reading": "not evaluable",
+       "why": "the template percentile is a non-detection"
+      }
+     },
+     "reading": "not evaluable"
+    },
+    "source:flame_x1.3": {
+     "m2": 3.706429706641088,
+     "m": 1.853214853320544,
+     "a_g": 0.44510000944137573,
+     "e_bp_rp": 0.23479999601840973,
+     "templates": {
+      "dwarf": {
+       "n_templates": 1,
+       "n_non_detected": 1,
+       "n_in_window": 19,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.1353312142699697,
+       "mg_window": 1.7804686223927488,
+       "mg_pair": 2.27,
+       "mg": 1.7804686223927488,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      },
+      "evolved": {
+       "n_templates": 4,
+       "n_non_detected": 0,
+       "n_in_window": 41,
+       "n_shared_dropped": 0,
+       "bp_rp0": 0.28533121426996966,
+       "mg_window": 1.52,
+       "mg_pair": 1.52,
+       "mg": 1.7804686223927488,
+       "reading": "not evaluable",
+       "why": "fewer than 10 templates"
+      }
+     },
+     "reading": "not evaluable"
+    }
+   },
+   "b_summary": "not evaluable",
+   "nuv_obs": 19.2179,
+   "e_nuv_obs": 0.0916,
+   "dm": 11.91559740025237,
+   "dm_far": 12.38014375903877
   },
   "b_targets": {
    "Gaia BH1": {
