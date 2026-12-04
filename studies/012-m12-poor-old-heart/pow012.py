@@ -142,6 +142,9 @@ def t2cal_inputs(t2cal):
     sph = t2cal["ppc"]["spherical"]
     return {"grid": grid, "medians_ii": med,
             "median_2_7": float(sets["2.7"]["ii"]["median"]) if "2.7" in sets else None,
+            "mad_2_7": float(sets["2.7"]["ii"]["mad"]) if "2.7" in sets else None,
+            "n_2_7": int(sets["2.7"]["ii"]["n"]) if "2.7" in sets else None,
+            "records": t2cal.get("records"),
             "ppc_spherical": {"sigma": float(sph["sigma"]), "d_pooled": dict(sph["d_pooled"]), "class": sph["class"]},
             "compute_hours_recorded": t2cal.get("compute_hours")}
 
@@ -153,6 +156,11 @@ def lf_effect(g2_summary, g2_ppc, cal):
     d_g2 = g2_ppc["d_pooled"].get("bp_rp") if g2_ppc else None
     return {"g2_median_ii": g2_summary.get("median"), "t2cal_2_7_median_ii": m27,
             "median_shift_kpc": (g2_summary["median"] - m27) if (m27 is not None and g2_summary.get("n")) else None,
+            # Monte Carlo standard error of the shift: 1.2533 x 1.4826 x MAD / sqrt(n) per set, in quadrature
+            "median_shift_se_kpc": (math.hypot(1.2533 * 1.4826 * g2_summary["mad"] / math.sqrt(g2_summary["n"]),
+                                               1.2533 * 1.4826 * cal["mad_2_7"] / math.sqrt(cal["n_2_7"]))
+                                    if (cal.get("mad_2_7") is not None and cal.get("n_2_7") and g2_summary.get("n")
+                                        and g2_summary.get("mad") is not None) else None),
             "g2_d_bp_rp": d_g2, "t2cal_spherical_d_bp_rp": d_cal,
             "t2cal_spherical_ppc_sigma": cal["ppc_spherical"]["sigma"],
             "d_bp_rp_shift": (d_g2 - d_cal) if (d_g2 is not None and d_cal is not None) else None,

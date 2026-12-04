@@ -1072,7 +1072,7 @@ Post hoc; changes no earlier label. It answers the R22-FWD referee (F2, F5, F9):
 - *Formal run.* `parts = ["fwdsc"]` (a temporary committed PARAMS edit, reset afterwards); it writes only
   `results/r_fwd_sc.json`.
 
-### 4.18 T2-POW: the model family behind T2-CAL (2026-12-03, T-076), pre-registered before any of these mocks or fits
+### 4.18 T2-POW: the model family behind T2-CAL (2026-12-03, T-076), registered before its own mocks and refits
 
 **Why.** T2-CAL (4.15, section 5) mapped the data's σ̂ = 2.713 kpc beyond its Gaussian grid (> 3.6 kpc), and both
 posterior-predictive checks failed on BP − RP (D ≈ 0.25) and the spherical one on ϖ (D 0.13). Its referee (section 6,
@@ -1085,8 +1085,12 @@ summary or `test_conclusions.py`.** Post hoc: it was written after T2-CAL's resu
 **Seen before this addendum.** Everything in sections 5–7 and `log.md`, in particular T2-CAL's tables (Part A medians
 2.209 / 2.359 / 2.495 / 2.623 kpc at σ = 2.7 / 3.0 / 3.3 / 3.6; the PPC D values; the colour offsets of 0.1–0.2 mag
 at |b| ≥ 5°) and T2b's power-law fit on the data (|b| ≥ 5°: r_c = 1.391 kpc, α = 4.559, q = 0.2285; `t2.json`). No
-power-law mock, no mock with a different luminosity-function sample and no refit of the data with scaled σ_ϖ or a
-shifted zero point has been computed.
+power-law mock, no mock with a different luminosity-function sample and no refit of the data with scaled σ_ϖ has been
+computed. *Corrected at gate 1, before any T2-POW fit:* refits with a shifted zero point **were** already seen:
+R22-FWD-SC (4.17, section 5) reports the spherical version (ii) σ̂ on the same T2a sample and likelihood as 3.509 /
+2.713 / 2.425 kpc at zp 0 / 0.02 / 0.04 mas, the power-law fit at its q bound (q within 0.05 of 0.2) at every zero
+point, and the power-law prior calibrated for ϖ (PIT D 0.023). T2b's q = 0.2285 is itself within 0.05 of the fit
+bound 0.2 (the project's at_bound rule), so P1 and P2 inherit a bound-limited q, not a free best fit.
 
 **Common settings.** As T2-CAL: the formal machinery (`M.simulate` with the formal error sampler, the declared cuts,
 the extinction point (a, b_d) = (3.6 mag, 2.5°) of `t2.json`), every `FORMAL_FIXED` value except `parts`, full
@@ -1095,9 +1099,12 @@ footprint, as many stars per mock as the data's [M/H] < −1.5 sample (30,589), 
 
 **(1) Known-answer arms** (100 mocks each; streams `rng_for(seed, "t2pow_<arm>_<i>")`):
 - **P1**: the cored power law of T2b's data fit, ρ ∝ (m² + r_c²)^(−α/2) with m² = x² + y² + z²/q² (Galactocentric,
-  R0 = 8.2 kpc), r_c = 1.391 kpc, α = 4.559, q = 0.2285, drawn to m ≤ 40 kpc (the mock's field and distance cuts
-  apply as in `M.simulate`), with the formal luminosity function ([M/H] < −1.0).
-- **P2**: as P1, with the luminosity function built from the [M/H] < −1.5 stars only (the "restricted LF").
+  R0 = 8.2 kpc), r_c = 1.391 kpc, α = 4.559, q = 0.2285, drawn to m ≤ 170 kpc (every star the mocks can accept has
+  d < 30 kpc, so |r_GC| ≤ 38.2 kpc and m ≤ 38.2/q ≈ 167 kpc: the bound changes nothing on the accepted region, so the
+  sampler draws the likelihood's untruncated model there; revised at gate 1 from 40 kpc, before any mock), with the
+  formal luminosity function ([M/H] < −1.0).
+- **P2**: as P1, with the luminosity function built from the [M/H] < −1.5 stars only (the "restricted LF"; if fewer
+  than `lf_min_stars` such stars exist, the record is "not evaluable" rather than falling back to all metallicities).
 - **G2**: T2-CAL's Gaussian at σ = 2.7 kpc, q = 1, with the restricted LF: it separates the effect of the LF from
   that of the model family (against T2-CAL's 2.7 set, median 2.209 kpc).
 Positions for P1 and P2: m by inverse-CDF sampling of p(m) ∝ m²(m² + r_c²)^(−α/2) on a fine grid in [0, 40] kpc, the
@@ -1105,8 +1112,9 @@ direction isotropic, z scaled by q. The power law was fitted at |b| ≥ 5°; the
 data's σ̂ does (stated).
 Per arm: the median, 2.5th, 16th, 84th and 97.5th percentiles and MAD of σ̂ (ii), the number at a bound, and the
 colour SSD against the data (as T2-CAL). **PPC per arm**: the first five mocks of the arm pooled against the data's
-[M/H] < −1.5 stars, the two-sample KS distance D of ϖ, G, BP − RP and |b| (|b| reported, not judged, as T2-CAL's
-spherical PPC), classified as T2-CAL: established if every judged D ≤ 0.05, not established if any > 0.10, marginal
+[M/H] < −1.5 stars, the two-sample KS distance D of ϖ, G, BP − RP and |b| (|b| judged for the flattened power-law
+arms P1 and P2, as T2-CAL's flattened PPC; reported, not judged, for the spherical G2, as T2-CAL's spherical PPC;
+revised at gate 1), classified as T2-CAL: established if every judged D ≤ 0.05, not established if any > 0.10, marginal
 otherwise; the medians in the four |b| bins are reported.
 
 **Readings (fixed now; reported, no T2 label changes).**
@@ -1118,14 +1126,17 @@ otherwise; the medians in the four |b| bins are reported.
   2. P1 or P2 reproduces σ̂, but neither of those arms' PPCs is established or marginal: **"a power law reproduces
      σ̂ but not the observables (mock realism not established)"**;
   3. neither reproduces σ̂: **"a power law like T2b's does not reproduce the data's σ̂"** (if neither reproduces σ̂ and
-     a power-law arm is not evaluable, the reading is "not evaluable (<reason>)" instead).
-- The LF effect (reported, no reading): G2's median σ̂ and D(BP − RP) against T2-CAL's 2.7 set and spherical PPC.
+     a power-law arm is not evaluable, the reading is "not evaluable (<reason>)" instead; an arm with no finite σ̂
+     makes the whole record not evaluable).
+- The LF effect (reported, no reading): G2's median σ̂ and D(BP − RP) against T2-CAL's 2.7 set and spherical PPC,
+  with the Monte Carlo standard error of the median shift (1.2533 × 1.4826 × MAD/√n per set, in quadrature; G2 uses
+  its own streams).
 
 **(2) Data refits (reported, no reading).** First a baseline refit (σ_ϖ × 1.0, zero point 0.02) must reproduce
 `t2.json`'s σ̂(ii) = 2.7128 kpc within 10⁻³ kpc, else the record is "not evaluable (baseline refit)" and no mock is run
 (added at implementation, before any fit). Then the data's version (ii) σ̂ refitted with σ_ϖ scaled by 1.1, 1.2 and 1.3,
-and with the zero point 0.00 and 0.04 mas instead of 0.02 (one at a time; five fits), each with `f5_sph` at the
-refitted σ̂ (not calibrated: the T2-CAL mapping is not rerun) and the shift from 2.713 kpc.
+and with the zero point 0.00 and 0.04 mas instead of 0.02 (one at a time; five fits; the two zero-point refits
+replicate R22-FWD-SC's 3.509 and 2.425 kpc, the new information being f5_sph), each with `f5_sph` at the refitted σ̂ (not calibrated: the T2-CAL mapping is not rerun) and the shift from 2.713 kpc.
 
 **(3) `compute_hours`.** `main_t2cal` sums every mock set (Part A, its closure, Part B, its closure, the completeness
 sets and the PPCs) into `compute_hours`; an offline test covers it. T2-CAL is not rerun: `results/t2cal.json` keeps its
@@ -1138,21 +1149,23 @@ bias follows the spherical one's dependence on σ (check (c) still tests it). T2
 Part A gives (computed from the record only). *Amendment before any mock or fit (2026-12-03, from the record only):*
 with ρ = 0.818 / 0.786 / 0.756 / 0.729 at σ = 2.7 / 3.0 / 3.3 / 3.6 kpc, the extrapolated σ·ρ(σ) peaks at about
 3.06 kpc (σ ≈ 5.8 kpc) and never reaches 3.735 kpc, so the rule has no solution: no Gaussian σ_q makes the flattened
-fit's σ̂ match the data under this recovery relation. It is reported as "no solution" with the maximum, which itself
-says that the Gaussian calibration cannot reproduce the data's flattened σ̂. Part B is not rerun here: with the model family in doubt a
+fit's σ̂ match the data under this recovery relation. It is reported as "no solution" with the maximum: under this pre-chosen
+linear-ρ extrapolation, which reaches 2.2 kpc beyond the grid, the Gaussian calibration cannot reproduce the data's
+flattened σ̂ (a linear extrapolation of the medians instead would reach 3.735 kpc near σ ≈ 6.2 kpc; gate 1). Part B is not rerun here: with the model family in doubt a
 Gaussian q calibration would not settle q (post-hoc decision, recorded).
 
 **Expected outcome (stated now).** A centrally concentrated power law gives a smaller spherical σ̂ than a Gaussian
 with similar f₅; P1's σ̂ is hard to guess (2.3–3.0 kpc). The restricted LF should make the mocks bluer and lower
 D(BP − RP) (to perhaps 0.10–0.20), and G2's σ̂ may move by a few hundredths. Most likely overall reading: 2 or 3. The
-data refits: σ_ϖ × 1.3 lowers σ̂ (a broader error kernel), perhaps by 0.1–0.2 kpc; the zero point moves σ̂ by
-perhaps ±0.1 kpc.
+data refits: σ_ϖ × 1.3 lowers σ̂ (a broader error kernel), perhaps by 0.1–0.2 kpc; the zero-point refits should
+reproduce R22-FWD-SC's 3.509 and 2.425 kpc (the first version of this text guessed ±0.1 kpc without these values in
+mind; corrected at gate 1).
 
 **Run.** A standalone part `"t2pow"` (a temporary committed PARAMS edit, reset afterwards), dispatched at the top of
 `main()` like `"t2cal"`; it writes only `results/t2pow.json` (records `provenance_t2pow.json`, `run_info_t2pow.json`),
 and never `load.json`, `summary.json`, `t1.json`–`t6.json`, `r22_chk.json` or `t2cal.json`. New PARAMS (used only
 by `"t2pow"`, registered values enforced in a formal run): `t2pow_n` 100, `t2pow_n_ppc` 5, `t2pow_pow`
-[1.391, 4.559, 0.2285], `t2pow_mmax_kpc` 40, `t2pow_lf_mh_max` −1.5, `t2pow_g2_sigma` 2.7, `t2pow_err_scale`
+[1.391, 4.559, 0.2285], `t2pow_mmax_kpc` 170, `t2pow_lf_mh_max` −1.5, `t2pow_g2_sigma` 2.7, `t2pow_err_scale`
 [1.1, 1.2, 1.3], `t2pow_zp` [0.0, 0.04]. No checkpoints are needed: about 300 mocks × 6–8 s ≈ 0.6 h plus five data fits.
 Offline tests: the power-law sampler (the distribution of m and the axis ratio), the readings, the σ_q rule, the
 `compute_hours` sum, the parts guard. Not run while another study runs.
