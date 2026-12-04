@@ -22,7 +22,6 @@ GALEX_REQUIRED = ("RAJ2000", "DEJ2000", "NUVmag", "e_NUVmag", "FUVmag", "e_FUVma
 GALEX_OPTIONAL = ("r.fov", "E(B-V)")                 # descriptive; dropped once if VizieR answers with an error
 MAMAJEK_URL = "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt"
 MAMAJEK_VERSION_READ = "Version 2022.04.16"          # read 2026-12-04 (README section 2, T-094)
-M2_KEYS = ("flame", "flame_spec", "flame_x0.7", "flame_x1.3")   # or dr3_m1* under T-082's FLAME fallback
 TEMPLATE_KINDS = ("dwarf", "evolved")                # gate 1 (M1): mean dwarf and near-terminal-age templates
 GAIA_COLS = ("source_id", "ra", "dec", "phot_g_mean_mag", "bp_rp", "parallax", "parallax_error", "ruwe",
              "ag_gspphot", "ebpminrp_gspphot", "teff_gspphot", "logg_gspphot", "mh_gspphot")
@@ -53,13 +52,17 @@ SENTINEL = 99.0                                      # NUV - G of a non-detectio
 # ---------------------------------------------------------------------------------------------
 # Parsing (shared with T-089's record in run.py)
 
+class ReplyError(RuntimeError):
+    """The reply arrived but its content is not usable (a VizieR error line, no table, missing columns, an unsorted
+    truncated reply, a dwarf table without its header): an outcome that is frozen, not a failed query (gate 2)."""
+
 def parse_asu_tsv(text):
     """Rows of a VizieR ASU TSV reply as dicts of strings: '#' lines skipped, then the header line, the unit
     line and the dashes line; the data rows follow the dashes line (none: an empty list). An empty result has
     only the '#Column' lines (no header): their names are returned with no rows. A '#INFO Error=' line raises."""
     for ln in text.splitlines():
         if ln.startswith("#INFO") and "Error=" in ln:
-            raise RuntimeError("VizieR error: " + ln.split("Error=", 1)[1].strip()[:200])
+            raise ReplyError("VizieR error: " + ln.split("Error=", 1)[1].strip()[:200])
     lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
     if not lines:
         cols = [ln.split("\t")[1].strip() for ln in text.splitlines()
@@ -97,11 +100,11 @@ def parse_mamajek(text):
     version = next((ln.strip().lstrip("#").strip() for ln in lines if "Version" in ln), None)
     h = next((i for i, ln in enumerate(lines) if ln.startswith("#SpT") and "Msun" in ln.split()), None)
     if h is None:
-        raise RuntimeError("no '#SpT ... Msun' header in the dwarf table")
+        raise ReplyError("no '#SpT ... Msun' header in the dwarf table")
     names = lines[h].lstrip("#").split()
     need = ("SpT", "Teff", "Bp-Rp", "M_G", "Msun")
     if any(c not in names for c in need):
-        raise RuntimeError(f"dwarf table without the columns {[c for c in need if c not in names]}")
+        raise ReplyError(f"dwarf table without the columns {[c for c in need if c not in names]}")
     rows = []
     for ln in lines[h + 1:]:
         if ln.startswith("#SpT"):
@@ -126,7 +129,8 @@ def _fatal(e):
 
 
 def _err(e, failed=False):
-    """A recorded error; failed=True marks a query failure (README T-094, 'Freeze': such a record is not frozen)."""
+    """A recorded error; failed=True marks a query failure (network, HTTP, timeout: README T-094, 'Freeze': such a
+    record is not frozen); a ReplyError (the content of a reply) is an outcome and is frozen."""
     return {"status": NE, "error": f"{type(e).__name__}: {e}"[:500], **({"failed": True} if failed else {})}
 
 
@@ -153,12 +157,12 @@ def query_galex(ctx, ra, dec, prm):
         text = p.read_text(encoding="utf-8", errors="replace")
         if not any(ln.startswith("#INFO") and "Error=" in ln for ln in text.splitlines()) or not optional:
             break
+    names, rows = parse_asu_tsv(text)              # a VizieR error line raises first
     if "#Table" not in text and "#Name" not in text:
-        raise RuntimeError("no table in the ASU reply: " + text[-300:].replace("\n", " "))
-    names, rows = parse_asu_tsv(text)
+        raise ReplyError("no table in the ASU reply: " + text[-300:].replace("\n", " "))
     missing = [c for c in GALEX_REQUIRED if c not in names]
     if missing:
-        raise RuntimeError(f"ASU reply without the columns {missing}")
+        raise ReplyError(f"ASU reply without the columns {missing}")
     cols = [c for c in GALEX_REQUIRED + GALEX_OPTIONAL if c in names]
     df = pd.DataFrame([{c: _num(r.get(c)) for c in cols} for r in rows], columns=cols)
     df = df[df.RAJ2000.notna() & df.DEJ2000.notna()].reset_index(drop=True)
@@ -170,7 +174,7 @@ def query_galex(ctx, ra, dec, prm):
     if truncated:
         s = df.sep_deg.to_numpy()
         if len(s) > 1 and np.any(np.diff(s) < -1e-6):
-            raise RuntimeError("truncated ASU reply not sorted by distance")
+            raise ReplyError("truncated ASU reply not sorted by distance")
         meta["analysis_radius_deg"] = float(s.max()) if len(s) else 0.0
     else:
         meta["analysis_radius_deg"] = float(prm["radius_deg"])
@@ -187,7 +191,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001 (recorded, never fatal except download limits)
         if _fatal(e):
             raise
-        q["galex"] = _err(e, failed=True)
+        q["galex"] = _err(e, failed=not isinstance(e, ReplyError))
     try:
         where = gaia_window_where(ra, dec, plx_s, prm)
         n = ctx.count(f"gaiadr3.gaia_source WHERE {where}")
@@ -201,7 +205,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["gaia"] = _err(e, failed=True)
+        q["gaia"] = _err(e, failed=not isinstance(e, ReplyError))
     try:
         r = prm["neigh_arcsec"] / 3600.0
         nb = ctx.tap(f"SELECT source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, "
@@ -215,7 +219,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["neighbours"] = _err(e, failed=True)
+        q["neighbours"] = _err(e, failed=not isinstance(e, ReplyError))
     try:
         sp = ctx.tap(f"SELECT teff_gspspec, logg_gspspec, mh_gspspec, flags_gspspec "
                      f"FROM gaiadr3.astrophysical_parameters WHERE source_id = {sid}",
@@ -226,7 +230,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["gspspec"] = _err(e, failed=True)
+        q["gspspec"] = _err(e, failed=not isinstance(e, ReplyError))
     try:
         p = Path(ctx.http(MAMAJEK_URL, label="T-094 Mamajek dwarf table", max_bytes=1_000_000,
                           note="T-094 mass-M_G relation"))
@@ -235,7 +239,7 @@ def query_all(ctx, src, prm):
     except Exception as e:   # noqa: BLE001
         if _fatal(e):
             raise
-        q["mamajek"] = _err(e, failed=True)
+        q["mamajek"] = _err(e, failed=not isinstance(e, ReplyError))
     return q
 
 
@@ -507,8 +511,13 @@ def t094_readings(fr):
     out["extinction"] = fr.get("extinction")
     st = fr.get("stars")
     if nuv_obs is None or st is None:
-        why = "no source GALEX row" if nuv_obs is None else "no Gaia window or GALEX cone"
-        out.update(a_reading=NE, b_summary=NE, b={}, why=why)
+        qs = fr.get("queries", {})
+        why = next((qs[k]["error"] for k in ("galex", "gaia", "mamajek") if qs.get(k, {}).get("error")),
+                   "no source GALEX row" if nuv_obs is None else "no Gaia window or GALEX cone")
+        why = str(why)[:200]
+        out.update(a_reading=f"{NE} ({why})", b_summary=f"{NE} ({why})", b={}, why=why)
+        if nuv_obs is None:
+            out["d_reading"] = f"{NE} ({why})"
         return out
     stars = pd.DataFrame(st)
     stars["mg_obs"] = stars.mg_obs.astype(float)

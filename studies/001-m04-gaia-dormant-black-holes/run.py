@@ -1051,8 +1051,18 @@ def t094_record(ctx, src, params, t088_rec, results_dir=None):
     pos = (t088_rec or {}).get("position") or {}
     vals = {k: _num(pos.get(k)) for k in ("ra", "dec", "g", "bp_rp")}
     rd_ = Path(results_dir) if results_dir is not None else Path(__file__).parent / "results"
-    if not (rd_ / f"{nuv.NUV_RECORD}.json").exists() and (None in vals.values() or not np.isfinite(src["parallax_bias"])):
-        return {"status": "not evaluable (no DR3 position or parallax bias)"}, None
+    f = rd_ / f"{nuv.NUV_RECORD}.json"
+    frozen = False
+    if f.exists():               # a frozen file needs no position; an unreadable one is refused by nuv_record
+        try:
+            frozen = json.loads(f.read_text(encoding="utf-8")).get("status") == "frozen"
+        except (OSError, ValueError, AttributeError):
+            frozen = True
+    if not frozen:               # absent or "not frozen": the queries would be sent (gate 2: guard before any retry)
+        if None in vals.values():
+            return {"status": "not evaluable (no position)"}, None
+        if not np.isfinite(src["parallax_bias"]):
+            return {"status": "not evaluable (no parallax bias)"}, None
     return nuv.nuv_record(ctx, {**src, **vals}, prm, rd_)
 
 

@@ -239,10 +239,14 @@ def test_stop_rule_retry_and_failures(tmp_path):
     assert "r.fov" in ctx.urls[0] and "r.fov" not in ctx.urls[1]                      # one retry without optionals
     assert fr["queries"]["galex"]["optional_columns"] is False
     assert "T-094 Gaia DR3 window" not in ctx.labels and fr["queries"]["gaia"]["count"] == 60000
-    assert rd["a_reading"] == nuv.NE and rd["b_summary"] == nuv.NE and rd["d_reading"] == nuv.READ_D[0]
+    assert rd["a_reading"].startswith(nuv.NE) and rd["b_summary"].startswith(nuv.NE)
+    assert rd["d_reading"] == nuv.READ_D[0] and fr["status"] == "frozen"
     ctx = Ctx(tmp_path, ["<html>down</html>"], gaia)
     rd, fr = nuv.nuv_record(ctx, SRC, dict(nuv.DEFAULTS), tmp_path)
-    assert fr["queries"]["galex"]["status"] == nuv.NE and rd["d_reading"] == nuv.NE and rd["a_reading"] == nuv.NE
+    assert fr["queries"]["galex"]["status"] == nuv.NE and "failed" not in fr["queries"]["galex"]
+    assert fr["status"] == "frozen"                      # a reply without a table is an outcome (gate 2)
+    assert rd["d_reading"] == rd["a_reading"] == f"{nuv.NE} ({fr['queries']['galex']['error']})"
+    assert "no table in the ASU reply" in rd["a_reading"]
 
     class TooLarge(RuntimeError):
         pass
@@ -299,7 +303,7 @@ def test_gate1_failed_query_is_not_frozen_and_is_retried(tmp_path):
                 raise RuntimeError("HTTP 503")
             return super().http(url, label, **kw)
     rd, fr = nuv.nuv_record(MamajekDown(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
-    assert fr["status"] == "not frozen (query failed: mamajek)" and rd["b_summary"] == nuv.NE
+    assert fr["status"] == "not frozen (query failed: mamajek)" and rd["b_summary"].startswith(nuv.NE)
     (tmp_path / "nuv_record.json").write_text(json.dumps(fr), encoding="utf-8")
     ctx = Ctx(tmp_path, [asu(gx)], gaia)
     rd, fr = nuv.nuv_record(ctx, SRC, dict(nuv.DEFAULTS), tmp_path)                    # queried again
@@ -367,3 +371,32 @@ def test_gate1_dr3_m1_keys(tmp_path):
     assert fr["m2_keys"] == ["dr3_m1", "flame_spec", "dr3_m1_x0.7", "dr3_m1_x1.3"]
     assert sorted(rd["b"]) == sorted(f"{v}:{k}" for v in ("window", "source") for k in fr["m2_keys"])
     assert rd["b"]["window:dr3_m1"]["reading"] == nuv.READ_B[0]
+
+
+def test_gate2_content_errors_are_frozen_network_errors_are_not(tmp_path):
+    gx, gaia = field()
+    err = "#INFO\tError=Unknown column\n"
+    _, fr = nuv.nuv_record(Ctx(tmp_path, [err, err], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    assert fr["status"] == "frozen" and "VizieR error" in fr["queries"]["galex"]["error"]
+    rev = list(reversed(gx))
+    rd, fr = nuv.nuv_record(Ctx(tmp_path, [asu(rev)], gaia), SRC, {**nuv.DEFAULTS, "out_max": len(gx)}, tmp_path)
+    assert fr["status"] == "frozen" and "not sorted" in rd["a_reading"]
+
+    class Timeout(Ctx):
+        def tap(self, adql, service="gaia", label=None, **kw):
+            if label == "T-094 Gaia DR3 neighbours":
+                raise TimeoutError("read timed out")
+            return super().tap(adql, service, label, **kw)
+    _, fr = nuv.nuv_record(Timeout(tmp_path, [asu(gx)], gaia), SRC, dict(nuv.DEFAULTS), tmp_path)
+    assert fr["status"] == "not frozen (query failed: neighbours)"
+
+
+def test_gate2_no_position_guard_before_a_retry(tmp_path):
+    (tmp_path / "nuv_record.json").write_text(json.dumps({"status": "not frozen (query failed: galex)"}),
+                                               encoding="utf-8")
+    src = {k: v for k, v in SRC.items() if k not in ("ra", "dec", "g", "bp_rp")}
+    rd, fr = run.t094_record(NoNet(), src, run.PARAMS, {"position": {"status": "not evaluable"}}, results_dir=tmp_path)
+    assert fr is None and rd["status"] == "not evaluable (no position)"
+    rd, fr = run.t094_record(NoNet(), {**src, "parallax_bias": float("nan")}, run.PARAMS,
+                             {"position": {k: SRC[k] for k in ("ra", "dec", "g", "bp_rp")}}, results_dir=tmp_path)
+    assert fr is None and rd["status"] == "not evaluable (no parallax bias)"
