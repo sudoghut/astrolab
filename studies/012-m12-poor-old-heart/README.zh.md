@@ -643,6 +643,28 @@ P1 与 P2 的位置：m 在 [0, 170] kpc 的细网格上按 p(m) ∝ m²(m² + r
 `t2pow_mmax_kpc` 170、`t2pow_lf_mh_max` −1.5、`t2pow_g2_sigma` 2.7、`t2pow_err_scale` [1.1, 1.2, 1.3]、`t2pow_zp` [0.0, 0.04]。不需要检查点：约 300 个模拟 × 6–8 秒 ≈ 0.6 小时，另加五次数据拟合。
 离线测试：幂律抽样器（m 的分布与轴比）、读数、σ_q 规则、`compute_hours` 的求和、parts 守卫。不在其他研究运行时运行。
 
+### 4.19 T2-PC：T2 的匹配足迹的幂律闭合检验（2026-12-04，T-095），在其任何模拟之前登记
+
+**为什么。** T2-POW（4.18，第 5 节）读作"a power law like T2b's does not reproduce the data's σ̂"（P1/P2 的 σ̂(ii) 为 2.09/2.06 kpc，数据 2.713），但其审稿（第 6 节 P1、P2、P11）发现两个设计缺陷：扁平的模拟把大多数被接受的星放在 |b| < 5°，而数据只有 1.9% 在那里；模拟把 T2b *拟合出的* (r_c, α, q) 当作真值，没有检查重拟合能否恢复它们。T2-PC 在数据自身的 T2b 足迹（|b| ≥ 5°）上重做这一检验，并调整输入，直到模拟重拟合出的幂律与数据的相符。**它有自己的读数；不改变任何 T1–T6、T2-CAL 或 T2-POW 的标签；不被 `stats012.py`、汇总或 `test_conclusions.py` 读取。** 事后。
+
+**写本节之前已看到的。** 第 5–7 节的全部内容，包括 T2-POW 的结果与审稿，以及 `t2.json` 中 |b| ≥ 5°（n = 29,995）上的 T2b 记录：球对称 σ̂(ii) 2.6950 kpc，扁平 (3.735, 0.397)，幂律 (r_c, α, q) = (1.3909, 4.5585, 0.2285)，以及 3° 与 8° 的纬度变体。没有看到：任何限于 |b| ≥ 5° 的幂律模拟，任何模拟的幂律重拟合（T2b 在模拟上的第 2 步从未执行）。
+
+**样本与机器。** 同 T2-POW 的 P2（正式机器、`M.simulate`、消光点 (3.6 mag, 2.5°)、受限光度函数 [M/H] < −1.5、版本 (ii) 似然、只用缓存），模拟位置来自 4.18 的有核幂律，**只取 |b| ≥ 5° 的星**（`simulate(..., bmin=5)`），每个模拟 29,995 颗星，与数据的 T2b 样本一致。拟合与 T2b 在该样本上的相同：球对称 σ̂(ii)（`M.fit_sigma`）与幂律（先用不含 q 剖面的 `M.step1` 得到扁平起点，再用 `M.fit_pow`，起点数 `t2b_starts` = 5）。
+*基准检查（在任何模拟之前）。* 对数据 |b| ≥ 5° 样本重拟合，σ̂(ii) 必须在 2.6950 的 10⁻³ kpc 以内，记录的幂律 θ 处的 lnL 必须在 `t2.json` 记录值的 10⁻⁶（相对）以内；否则为"not evaluable (baseline)"。
+
+**(1) 闭合阶段**（至多四个，k = 0…3；每个 20 个模拟；随机数流 `rng_for(seed, "t2pc_<k>_<i>")`）。阶段 0 用数据的 θ_D = (1.3909, 4.5585, 0.2285)。每个模拟都重拟合（σ̂(ii) 与 θ̂）；把该阶段 θ̂ 的中位数与 θ_D 比较。**达到闭合**是指第一个满足 |r̂_c − 1.3909| ≤ 0.15 kpc、|α̂ − 4.5585| ≤ 0.15 且 |q̂ − 0.2285| ≤ 0.02（中位数）的阶段。否则下一个输入为 θ_{k+1} = θ_k + (θ_D − θ̂_k 的中位数)，截断到 r_c ∈ [0.05, 5] kpc、α ∈ [1.5, 8]、q ∈ [0.1, 1.5]（生成器接受低于拟合边界 0.2 的 q）。若没有阶段达到闭合，Σ|θ̂ 中位数 − θ_D|/容差最小的阶段为"最佳"，闭合为"未达到"。幂律拟合失败（非有限值）的模拟算作失败；一个阶段中失败超过 2 个时，记录为"not evaluable (fits)"。阶段 0 同时是足迹对照：它的 σ̂(ii) 中位数与 T2-POW P2 的 2.057 kpc 相比，显示单独由足迹造成的影响（报告，不给读数）。
+
+**(2) 最终组。** 在闭合输入（或最佳阶段的输入）处生成 100 个模拟（随机数流 `"t2pc_final_<i>"`），只拟合 σ̂(ii)；给出中位数、2.5/16/84/97.5 百分位与 MAD。PPC：前五个合并后与数据 |b| ≥ 5° 的星比较，ϖ、G、BP − RP 与 |b| 的 KS 距离 D（全部判定），按 T2-CAL 分类（≤ 0.05 established，> 0.10 not established，其余 marginal）。
+
+**读数（现在固定）。**
+- 闭合："reached at stage k" 或 "not reached (best stage k)"。
+- σ̂：若 2.6950 kpc 在最终组的 2.5–97.5% 范围内，为"reproduces the data's σ̂ (|b| ≥ 5°)"；否则为"σ̂ below the data"或"σ̂ above the data"。
+- 总读数（取第一个适用的）：(1) 达到闭合、σ̂ 复现、PPC established 或 marginal：**"a closure-matched power law reproduces the data's σ̂ and observables at |b| ≥ 5°: T2-CAL's σ beyond its grid reflects the Gaussian model family"**；(2) 达到闭合、σ̂ 复现、PPC not established：**"a closure-matched power law reproduces σ̂ but not the observables"**；(3) 达到闭合、σ̂ 不复现：**"a closure-matched power law does not reproduce the data's σ̂ (|b| ≥ 5°)"**；(4) 未达到闭合：**"undetermined (closure not reached)"**，并报告最佳阶段的 σ̂。
+
+**预期（现在写下）。** 限于 |b| ≥ 5° 会使阶段 0 的 σ̂ 远高于 T2-POW 的 2.06（也许 2.3–2.6 kpc）。重拟合的 q̂ 有偏差（T2-CAL：q = 1 时 q̂ 偏低），所以输入会移动，最可能是 q 上升；α 与 r_c 难以猜测。最可能的总读数：3 或 4；读数 1 需要 PPC 通过，而被红化的颜色使这不太可能。
+
+**用时与运行。** 在数据上，对约 30,000 颗星的一次幂律拟合用了 963 次似然计算（`t2.json`）；实现时在运行前测量每个模拟的用时并写在这里。至多 80 个带幂律拟合的闭合模拟与 100 个只拟合 σ̂ 的模拟；若阶段 0 每个模拟的平均用时 × 80 再加最终组超过 10 小时，闭合阶段每个用 10 个模拟（只按阶段 0 的用时决定，在看它的中位数之前）。每个模拟在系统缓存中有检查点（`s012_t2pc_mocks`），以 PARAMS 与代码为键。独立的部分 `"t2pc"`（临时提交的 PARAMS 改动，之后复原）；只写 `results/t2pc.json`（记录 `provenance_t2pc.json`、`run_info_t2pc.json`）。新 PARAMS（只由 `"t2pc"` 使用，正式运行时强制为登记值）：`t2pc_bmin_deg` 5、`t2pc_n_stage` 20、`t2pc_n_stage_reduced` 10、`t2pc_max_stages` 4、`t2pc_tol` [0.15, 0.15, 0.02]、`t2pc_in_bounds` [[0.05, 5.0], [1.5, 8.0], [0.1, 1.5]]、`t2pc_n_final` 100、`t2pc_n_ppc` 5、`t2pc_max_fail` 2、`t2pc_budget_h` 10。离线测试：阶段更新与截断、闭合判定、读数、模拟中的 |b| 截断、parts 守卫。不在其他研究运行时运行。
+
 ## 5. 结果
 
 正式运行于 2026-11-23/24 进行（`python -m astrolab run 012`，PARAMS 按第 3–4 节，包括修订 4.12 与 4.13；网页
