@@ -993,20 +993,26 @@ any flow test: about 20 seeds, k ∈ {20, 50, 100, 200}, and P and E matched to 
 0–4, k = 20 and 100) and `results/r6_ka3_knn.json` (P, E, E_D at seeds 25–29). The referee's discreteness resampling
 (rows repeated as in the chains) "did not reproduce the data's k pattern" (referee; computed outside the run; its
 construction is not recorded). No kNN value at k = 50 or 200, none at seeds 30–49, and none on a
-discreteness-matched surrogate has been computed by our code.
+discreteness-matched surrogate has been computed by our code (the offline timing test uses seed 99).
 
 *Samples* (N = `r6_n` = 100,000 rows per side and seed; variants D6, DS, D5 as in section 2.8):
 - **Data**: the data's rows by `flowshift.variant_difference` from the cached chains (as R6-SHUF), seeds 0–19.
   *Check (a):* seeds 0–4 at k = 20 and 100 must reproduce `r6_shuf.json`'s `knn.per_seed` within 10⁻⁹, else the record
-  is "not evaluable (data reproduction)".
+  is "not evaluable (data reproduction)". The recorded values were computed in the TensorFlow environment (numpy 2.5.5),
+  this run uses the project venv (numpy 1.26.4); the rows are exact and a flip of a distance comparison would move n_σ
+  by about 10⁻⁵, but if check (a) fails the record is not evaluable and the TensorFlow environment is not reinstalled
+  for this test.
 - **P** and **E**: R6-SHUF-KA3-KNN's plain and edge surrogates (same code and streams), seeds 30–49.
 - **Pd** and **Ed** (discreteness-matched): for each side, a finite pool of the chain's size is drawn from the
   surrogate (Pd: `sur_sample`; Ed: the same rejection-truncated sampler as E) and given the chain's own weight vector
   (the cached chain's weights, randomly permuted); the N rows are then drawn with replacement from the two pools by
   `flowshift.variant_difference`, exactly as the data's rows are drawn from the chains (the same DS permutation and D5
   column drop). Seeds 30–49; streams `default_rng(o + seed)` with offsets o = 12000 (DES pool), 13000 (CMB pool),
-  14000 (weight permutations) and the data's offsets for the resampling. So Pd and Ed have the data's repetition
-  pattern in distribution.
+  14000 (weight permutations) and the data's offsets for the resampling. So Pd and Ed have the data's weight-induced multiplicity
+  (an iid pool with the chain's weights permuted independently of position). They do not reproduce how weight
+  correlates with position (small weights in the tails) or the near-duplicates of an autocorrelated chain, so a reading
+  1 of "does not explain" leaves those open (gate 1). Each chain's Kish effective sample size is reported with the
+  repeated-row fractions.
 - kNN: `flowshift.knn_nsigma_multi` at k ∈ {20, 50, 100, 200} on every sample, seed and variant.
 
 *Readouts.* For every sample and variant: the 20-seed mean and standard deviation per k; the k-slope
@@ -1021,7 +1027,8 @@ standard error σ = s(Δ)/√20.
 2. **The edge at matched discreteness**, per variant at k = 100: the gap G_v = m_v(data) − m_v(Pd) and the movement
    M_v = sign(G_v)·(m_v(Ed) − m_v(Pd)) with paired σ_v; the share closed c_v = M_v / |G_v| (if |G_v| > 2 combined
    standard errors; otherwise "no gap at matched discreteness").
-3. **Decision on T-068's flow part (fixed now).** The flow test on E is run only if, at k = 100, M_v > 2σ_v **and**
+3. **Decision on T-068's flow part (fixed now).** The flow test (on Ed, the discreteness-matched edge surrogate,
+   because the flows train on resampled, discrete rows like the data's) is run only if, at k = 100, M_v > 2σ_v **and**
    c_v ≥ 0.5 for D6 and for DS (the edge closes at least half of the gap at the data's discreteness in the variants
    that φ's numerator uses). Otherwise the flow part is **not run**: T-068 closes with this test, and the flow
    part is recorded as not worth running, with the reason. "No gap at matched discreteness" in D6 and DS also closes it
