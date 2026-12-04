@@ -18,6 +18,7 @@ from screen import (AP_TABLES, ASTROMETRIC_TYPES, FLAME_COLS, ORBIT_ERR_PARAMS, 
                     mass_function_subquery, orbit_from, screen_adql, screen_from_where)
 import selection as sel
 import nuv
+import nuv2
 from nuv import _num, parse_asu_tsv, sep_arcsec   # shared with T-094 (nuv.py)
 
 # Knobs (AGENTS.md section 2). Read inside main(); saved with the results.
@@ -54,7 +55,10 @@ PARAMS = {
                  "plx_floor_mas": 0.007,
                  # T-094 (2026-12-04): empirical NUV test of the inner-pair alternative (README section 2); the
                  # pre-registered values are nuv.DEFAULTS; a partial dict here is merged with them in main()
-                 "t094": dict(nuv.DEFAULTS)},
+                 "t094": dict(nuv.DEFAULTS),
+                 # T-096 (2026-12-04): NUV re-derivation and activity check (README section 2); pre-registered values
+                 # are nuv2.DEFAULTS (T-094's plus the coverage, known-answer and activity keys)
+                 "t096": dict(nuv2.DEFAULTS)},
 }
 
 # Per-release constants. Part of the pre-registration (README DR4 addendum): changes are recorded.
@@ -144,7 +148,7 @@ SOLUTION_KEY = ["source_id", "nss_solution_type", "period", "a_thiele_innes", "b
 # so results/ never mixes files of two releases.
 OUTPUTS = ["targets", "reproduction", "vetting_controls", "bh_candidates", "screen_points", "ns_recall",
            "dr4_screen_query", "reference_ids", "survivors_dr4", "new_candidates_dr4", "new_candidate_ids_dr4_a",
-           "new_candidate_ids_dr4_b", "summary", "release", "catalogue_record", "nuv_record"]
+           "new_candidate_ids_dr4_b", "summary", "release", "catalogue_record", "nuv_record", "nuv2_record"]
 IDS_PER_FILE = 25000   # S3 ids in full over two files: < 50,000 screen rows -> each file < 1 MB
 
 RESULT_MAX_BYTES = 1024**2       # AGENTS.md section 1: each results file < 1 MB
@@ -528,7 +532,8 @@ POST_HOC_DEFAULTS = {"plx_shift_mas": 0.03, "giant_m1": [1.0, 1.5], "rv_grvs_max
                      "t086_ps_sd_mas": 0.015, "t086_match_pct": 16,
                      "t087_k_cut": 18.6, "t087_a0_cut": 40.7, "t087_window": [0.3, 0.5], "t087_min_n": 30, "t087_n_real": 20,
                      "t084_n_mocks": 200, "t084_sigma_sys_mas": [0.0, 0.02], "t084_lum_dex": 0.1,
-                     "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5, "t094": dict(nuv.DEFAULTS)}
+                     "t084_tams_factor": [1.0, 2.0], "t084_age_exponent": 2.5, "t094": dict(nuv.DEFAULTS),
+                     "t096": dict(nuv2.DEFAULTS)}
 
 # DR4 dormant-black-hole paper, Gaia Collaboration, Mazeh et al., arXiv:2612.04279, Table 1 (read 2026-12-03; [V]):
 # companion masses from improved orbits with bias-corrected parallaxes. Descriptive comparison only (T-081).
@@ -1064,6 +1069,14 @@ def t094_record(ctx, src, params, t088_rec, results_dir=None):
         if not np.isfinite(src["parallax_bias"]):
             return {"status": "not evaluable (no parallax bias)"}, None
     return nuv.nuv_record(ctx, {**src, **vals}, prm, rd_)
+
+
+def t096_record(ctx, t094_fr, params, results_dir=None):
+    """README section 2, T-096: (readings, frozen content or None). The source inputs are T-094's frozen ones (the
+    content of nuv_record.json, never written here); without a frozen T-094 record nothing is queried."""
+    prm = {**nuv2.DEFAULTS, **(post_hoc_params(params).get("t096") or {})}
+    rd_ = Path(results_dir) if results_dir is not None else Path(__file__).parent / "results"
+    return nuv2.nuv2_record(ctx, t094_fr, prm, rd_)
 
 
 def fetch_parallax_bias(ctx, schema, label, ids):
@@ -1645,6 +1658,9 @@ def main(ctx):
             dr4["_post_hoc"]["t094"], nuv_frozen = t094_record(ctx, src94, params, t088_rec)
             if nuv_frozen is not None:
                 out[nuv.NUV_RECORD] = nuv_frozen
+            dr4["_post_hoc"]["t096"], nuv2_frozen = t096_record(ctx, nuv_frozen, params)   # T-096 (README 2, T-096)
+            if nuv2_frozen is not None:
+                out[nuv2.NUV2_RECORD] = nuv2_frozen
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}

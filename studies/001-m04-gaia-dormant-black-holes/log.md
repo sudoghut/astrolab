@@ -14,6 +14,7 @@
   - (b) 四种预测并列：中心/保守 × 有/无 DR4 视差偏差改正（parallax-bias correction），各自按明确的汇总规则读数，并读出是否依赖偏差改正。
   - 活动判别：该源的 Gaia DR3 ESP-CS Ca II 红外三重线（infrared triplet, IRT）活动指数；只有指数不为空时才在服务器端取相似星的直方图作参考；与 (a) 组合成登记好的组合读数。XP 光谱不用（分辨率不足以分开 Ca II H、K 发射，且需要未核实的模型光谱）。比较巨星的 [M/H] 这次保存（只作描述）。
   - 数据：GALEX 锥形查询加四个视场列（新网址，约 0.9 MB）；Gaia 窗口与 Mamajek 表沿用 T-094 的请求（可能来自缓存）；活动指数一行；结果冻结在新的 `results/nuv2_record.json`，`nuv_record.json` 不改。
+- 实现：`nuv2.py`（复用 `nuv.py` 的解析、匹配与模板函数，不改 T-094 的行为）、`run.py` 接线（`post_hoc_dr4.t096`、输出 `nuv2_record`，在常规 `run 001` 路径中 T-094 之后运行，不需要临时开关）、离线测试 `test_nuv2_record.py`（覆盖规则与后备、已知答案、单调插值、汇总规则、四种预测的算术与 T-094 代码一致、活动读数、冻结回读、`nuv_record.json` 的 sha256 不变）。尚未运行，双闸审查（dual-gate review）待做。
 
 ## 2026-12-04（T-094：运行、审稿与收尾）
 
