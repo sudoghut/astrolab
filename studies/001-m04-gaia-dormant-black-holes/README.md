@@ -1253,18 +1253,19 @@ answered by a detection.
 
 *Reading (with the referee, 6p; post hoc).*
 - The separation is consistent with the giant itself: its proper motion (about 7 mas/yr) moves it by at most about
-  0.09 arcsec between the GALEX epochs and 2016.0, well below GALEX's astrometric scatter. Blending by a fainter Gaia
+  0.09 arcsec between the GALEX epochs and 2016.0, well below GALEX's astrometric scatter. Blending by a Gaia
   neighbour within the 5 arcsec PSF was not checked, and the GALEX flags and exposure times were not stored; the
   missing FUV may simply mean no FUV exposure, so it carries no information.
 - SB* with a UCAC2 main identifier most likely comes from SIMBAD's ingestion of the Gaia DR3 orbit itself; the
-  references shown are catalogue entries (Gaia, RAVE DR6 and astrometric catalogues), not a study of this object. It
-  is not an independent confirmation of the orbit.
-- No inference about an inner triple is drawn, as registered. The referee's order-of-magnitude estimate (from memory of
-  GALEX colour–temperature grids, unverified) is that a reddened K giant alone predicts NUV ≈ 19.1–19.7 (± about
-  1 mag), while a main-sequence inner pair of 2 × 1.5–1.7 Msun would be 1–2.4 mag brighter in NUV than observed and a
-  pair of 2 × 1.1 Msun would add about 25% of the flux, within the uncertainty. So the record could discriminate
-  against the heavier inner pairs if the photosphere were modelled; that needs verified inputs (the star's RAVE DR6
-  parameters, a dust map, a UV colour calibration), registered as T-094. The frozen record stays as it is.
+  referee, reading the SIMBAD page, found the references to be catalogue entries (Gaia, RAVE DR6 and astrometric
+  catalogues), not a study of this object (unverified: the run stored only the number of references). So SB* is not
+  taken as an independent confirmation of the orbit.
+- No inference about an inner triple is drawn here, as registered. For the record only: the referee's
+  order-of-magnitude estimate (from memory of GALEX colour–temperature grids, unverified) puts a reddened K giant alone
+  at NUV ≈ 19.1–19.7 (± about 1 mag), a main-sequence inner pair of 2 × 1.5–1.7 Msun 1–2.4 mag brighter than
+  observed, and a pair of 2 × 1.1 Msun within the uncertainty. Whether the NUV can constrain the inner pair at all is
+  left to a new pre-registration with verified inputs (the star's spectroscopic parameters, if a survey such as RAVE
+  DR6 has them; a dust map; a UV colour calibration), registered as T-094. The frozen record stays as it is.
 
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
@@ -1676,19 +1677,19 @@ sample (T-079).
 
 1. *The record says more than "no inference" suggests*: a reddened K giant alone predicts NUV ≈ 19.1–19.7 (± about
    1 mag), a main-sequence inner pair of 2 × 1.5–1.7 Msun would be 1–2.4 mag brighter than the observed 19.22, a pair
-   of 2 × 1.1 Msun within the uncertainty (the referee's estimates from memory, unverified). **Accepted** as a reading
-   (5n, labelled unverified); the quantitative comparison is registered as T-094; the registered scope sentence stands.
+   of 2 × 1.1 Msun within the uncertainty (the referee's estimates from memory, unverified). **Noted** in 5n (labelled
+   unverified, no inference drawn); the quantitative comparison is registered as T-094; the registered scope sentence stands.
 2. *Blending not checked*: the GALEX PSF is about 5 arcsec; no Gaia neighbour cone, and the GALEX artefact flags,
    field radius and exposure times were not stored. **Accepted**: part of T-094 (the frozen record is not changed).
 3. *Epoch*: proper motion about 7.4 mas/yr gives at most about 0.09 arcsec; the haversine separation is right.
    **Noted** (5n).
 4. *A code change in the run commit* (the SIMBAD header check). **Rejected**: the run commit contains only result
    files; the header change is the gate commit before it, and the run was the only one that queried the mirrors
-   (provenance times).
+   for this source (provenance times; the earlier endpoint probe queried M 31).
 5. *Parser edge case*: a header without a dashes line returns no rows, read as "no GALEX row". **Noted** (the column
    and `#Name` checks make it unlikely; not the case here).
 6. *SIMBAD*: SB* most likely from Gaia DR3's own NSS solution; the bibcodes are catalogue entries (RAVE DR6 among
-   them). **Accepted** (5n).
+   them; read by the referee on the SIMBAD page, not stored by the run). **Accepted** (5n, labelled unverified).
 7. *Readings applied as registered*; the plan was committed before the queries. **Noted**.
 8. *Literature* (unverified): El-Badry et al. 2209.06833; Tanikawa et al. 2209.05632; Gaia Collaboration, Arenou et al.
    2206.05595; Shahaf et al. 2209.00828; Bianchi et al. 1704.05903 (GUVcat). **Noted** (to verify before citing).
@@ -1768,8 +1769,8 @@ sample (T-079).
   SIMBAD), then freeze the queries so that later runs cannot change `summary.json` (T-089). *Done 2026-12-04 (5n):
   GALEX NUV 19.22 at 0.24 arcsec, SIMBAD SB* without a spectral type; frozen in `catalogue_record.json`.*
 
-- *2026-12-04 (T-089 referee):* turn the NUV detection into a quantitative check of the inner-pair alternative: the
-  star's RAVE DR6 parameters and epoch RVs, its predicted photospheric NUV with E(B−V) from a 3D dust map against
+- *2026-12-04 (T-089 referee):* pre-register whether the NUV detection can check the inner-pair alternative: the
+  star's spectroscopic parameters and epoch RVs (RAVE DR6, if listed), its predicted photospheric NUV with E(B−V) from a 3D dust map against
   giant plus a main-sequence inner pair over the M2 range, and one GALEX query with flags, exposure times and a Gaia
   neighbour cone (T-094).
 
