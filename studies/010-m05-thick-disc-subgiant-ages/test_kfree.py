@@ -72,7 +72,8 @@ def _dec(binlohi, res, dis, edge, k=5):
 def test_post_readings_and_conditional_verdict():
     P2 = run.kfree_params(dict(run.PARAMS))
     bins = P2["r1_bins"]
-    ev = {"variants": {}, "label": "x", "labels": {}}
+    ev = {"variants": {}, "label": "x", "labels": {},
+          "per_set": [{"variant": "Full", "f": 2.4, "fit_fail": 1}, {"variant": "S15E", "f": 2.4, "gen_fail": 1}]}
     rcal = {"variants": {}}
     cases = {"S15E": (True, True), "S15N": (True, False), "Full": (False, False)}
     for v, (res, dis) in cases.items():
@@ -96,6 +97,7 @@ def test_post_readings_and_conditional_verdict():
     assert V["S15N"]["readings"]["2.0"] == "not almost disjoint"
     assert V["Full"]["readings"]["2.81"] == "cannot resolve"
     assert V["S15N"]["readings"]["2.81"] == "not almost disjoint (at the K = 6 cap)"
+    assert V["Full"]["readings"]["2.4"] == run.KFREE_FIT and V["S15N"]["readings"]["2.4"] == selaux.ERRCAL_GENERATOR
     assert out["label"] == f"at f = 2.0: almost disjoint; at f = 2.4: {selaux.ERRCAL_GENERATOR}; at f = 2.81: almost disjoint"
     # conditional verdicts at 2.0 and 2.81 only; this bin replaces R1-ERRCAL's
     assert set(V["S15E"]["conditional_verdicts"]) == {"2.0", "2.81"}

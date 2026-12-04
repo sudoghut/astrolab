@@ -1702,8 +1702,9 @@ in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts":
   fitted orders goes from 10–15 to 21–28), so about 17 s and 8 s: about 900 × (17 + 8 + 8) s ≈ 8 h. Gate 1 noted that
   this bin's R1-ERRCAL mocks were slower than the average (term E 11–13 s for nulls) and that the cost grows faster
   than the sum of K, so the estimate is 8–14 h, on an otherwise idle machine with the default thread settings
-  (recorded). A fit error in a mock (every start non-finite with no other fit for that K) stops the run as in R1-ERRCAL;
-  it is resumed from the checkpoints (with consent), and such a stop is recorded. Checkpoints per mock in the system cache (`s010_kfree_mocks`;
+  (recorded). A fit error in a mock (every start non-finite with no other fit for that K) would recur on a resume (the
+  streams are fixed), so it is treated like a generator failure (gate 1, round 2): the mock is checkpointed with the
+  error, no further mock of that (f, variant) is run, and its reading is "not evaluable (fit error)". Checkpoints per mock in the system cache (`s010_kfree_mocks`;
   explorations under `s010_kfree_mocks_explore/<date>-<tag>`), keyed by PARAMS and code; R1-ERRCAL's projection groups
   per (f, variant) and the 16 h stop (resuming needs the user's consent); the first session's data and null fits are
   fixed and a later session must reproduce them exactly (2.8 amendment 11). Results file well under 1 MB (2,700 d values).
