@@ -2146,6 +2146,97 @@ is positive definite and equals W at 1, the leave-one-out stack, the injections,
 *What changes in section 5.* A subsection "R2-RE-SN-SC" with the checks, the grid table, the leave-one-out values,
 the mock table and the readings; R2-RE-SN's post-hoc paragraph gains a pointer.
 
+### Addendum 2026-12-03: R2-RE-SN-J, a joint test of one offset host with the host choice built in (T-080), pre-registered before any of these simulations
+
+*Why.* The R2-RE-SN-SC referee (section 6, R2-RE-SN-SC points 1 and 2) found that its marginal rule ignores two
+things: the data chose N5584 (the host whose removal kills D), and the offset-host injections were tuned to the data
+(δ̂ fitted on N5584 and placed on N5584). The joint pattern "large D, near-zero D after removing one host" occurred in
+0 of 200 diffuse mocks and 34 of 200 tuned offset mocks. This addendum builds the host choice into the statistic,
+uses offset-host alternatives that are not tuned to N5584, adds a heavy-tailed diffuse alternative, and uses 500
+mocks per injection. **It is reported and non-decisive: it changes no verdict, label, reading or statement of R2
+through R2-RE-SN-SC, and R2-RE's row stays the headline.**
+
+*Seen before this addendum.* Everything in sections 5–7 and log.md, in particular R2-RE-SN-SC's record
+(`r2_re_sn_sc.json`: D = 2.0720, D without N5584 = 0.0003, without any other host 1.26–2.71; its 600 mocks) and the
+referee's look-elsewhere numbers (0 of 83 (P) mocks with the pattern after the smallest single-host removal, against
+29% of (O14)). No mock with a random offset host, a random δ or heavy-tailed SN scatter, and no smallest-removal value
+of any mock, has been computed by our code.
+
+*Statistic.* For a sample u (the data or a mock) in R2-RE-SN's stacked system (unscaled, a = b = c = 1): D(u) as in
+R2-RE-SN (`csn.minimise_d`, grid 0…0.30, refinement, bound rule) and M(u) = min over the 37 hosts h of D_(−h)(u), D
+with host h's calibrator rows removed as in R2-RE-SN-SC (b); h*(u) is the minimising host (ties: the first in the
+host order). For the data, D and every D_(−h) must reproduce R2-RE-SN-SC's record (`data.D` and `loo.hosts`) within
+10⁻⁶ (check J1); M_data and h*_data follow from them (expected 0.0003 and N5584). The data's joint region is
+R = {D ≥ D_data − 10⁻⁶ and M ≤ M_data + 10⁻⁶}: at least as large a D and at least as clean a single-host removal,
+with the host chosen by the sample itself.
+
+*Injections* (500 mocks each, s = 0, …, 499; R2-RE-SN's draws ε, b_cal, b_hf from `csn_mock_seeds` eps, cal, hf with
+seed base + s, shared by all injections as common random numbers; for s < 200 they are the draws of R2-RE-SN and
+R2-RE-SN-SC):
+- **(P)** diffuse, R2-RE-SN's power injection unchanged: 0.0767 on Z_s (per calibrator SN group), 0.0142024 on Z_h.
+  For s < 200 its D must reproduce R2-RE-SN's recorded D within 2·10⁻⁶ (check J2).
+- **(PT)** heavy-tailed diffuse: per calibrator SN group a Student-t offset with ν = 4 (R2-RE-GT's tail weight
+  `gt_nu`), scaled to the same variance as (P) (scale 0.0767·√((ν−2)/ν)); b_cal / √(g/ν) with g ~ χ²_ν per group from
+  `default_rng(1_350_000 + s)`; Z_h as (P).
+- **(OR)** one offset host, untuned: a host j drawn uniformly from the 37, |δ| uniform in [0.2, 0.5] mag with a random
+  sign, all from `default_rng(1_360_000 + s)` (in that order: j, |δ|, sign); δ added to every calibrator row of host
+  j, plus the common per-SN scale 0.0142024 on Z_s and Z_h (R2-RE-SN's Hubble-flow scale, as (O14)). The δ range was
+  chosen knowing δ̂ = 0.336 (disclosed); the readouts also give the count in R by |δ| band ([0.2, 0.3), [0.3, 0.4),
+  [0.4, 0.5]) and by sign.
+For each mock: D, every D_(−h), M and h*. A mock whose D or whose minimising D_(−h*) hits the bound is counted,
+reported and left out of that injection's readouts.
+
+*Readouts per injection.* n included; k = the number of included mocks in R; the frequency f = (k + 0.5)/(n + 1)
+(Jeffreys); the 5/50/95% quantiles of D and of M; the zero mass of M (≤ 10⁻⁶); the mid-rank percentiles of D_data
+and M_data; for (OR) the fraction of included mocks with h* equal to the offset host. The likelihood ratio
+r = f_OR / max(f_P, f_PT).
+
+*Reading, fixed now (reported, non-decisive; the first that applies).*
+1. k_OR < 10 and k_P < 10 and k_PT < 10: "the data's joint pattern is rare under every injection".
+2. r ≥ 10: "the joint pattern favours one offset host over diffuse calibrator scatter".
+3. 3 ≤ r < 10: "the joint pattern mildly favours one offset host".
+4. 1/3 < r < 3: "the joint pattern does not separate one offset host from diffuse scatter".
+5. r ≤ 1/3: "the joint pattern favours diffuse calibrator scatter".
+None of these says which host is offset or why; N5584's own evidence (Riess et al. 2023, arXiv:2307.15806) is
+outside this test.
+
+*Secondary (reported, no reading): a data-weighted normalisation scan.* Over R2-RE-SN-SC's 45 grid points (a, b, c),
+weights w ∝ exp(−½[Δm2l + ΔQ(a)]), with m2l the stack's −2ℓ_R at the two-scale optimum (`m2l_two` in
+`r2_re_sn_sc.json`) and Q(a) = χ²_C/a + n_C·ln a the Cepheid-side term of a uniform rescaling of the propagated
+Cepheid covariance, using R1's full-ladder χ² = 3,552.76 and dof = 3,445 (`r1.json`) as χ²_C and n_C (an
+approximation: R1's χ² covers the whole ladder, not only the propagated part). Readouts: the weighted mean of D, the
+weight on D ≥ 4 and on D < 1, the point of largest weight; the same with the stack term only (ΔQ = 0). Records only,
+no fit.
+
+*Checks (a failure makes the record "not evaluable (<check>)").* R2-RE-SN's structure and grouping checks (42 and
+242 groups); J1; J2; R2-RE-SN-SC's record must be the formal evaluated one. Bound: if the data's D or D_(−h*) hits
+the bound, "not evaluable (bound)".
+
+*Expected outcome (stated now).* M_data = 0.0003 with h* = N5584. Under (P) the region should be rare (SC: 0 of 200
+for the looser N5584-only pattern; referee 0 of 83 with the smallest removal): k_P about 0–3. Under (PT) a single
+heavy-tailed SN group can mimic one offset host: k_PT perhaps 3–15. Under (OR) offsets near 0.2 mag or of negative
+sign on hosts with few rows will often not give D ≥ 2.07: k_OR perhaps 20–60. So r is most likely 3–20, between
+readings 2 and 3; reading 4 if (PT) mimics well.
+
+*Runtime.* 38 D per mock (D and 37 removals), about 0.6 s each (R2-RE-SN-SC: 1,281 D in 793 s): about 23 s per mock,
+1,500 mocks ≈ 9.5 h single-threaded, plus 38 D for the data. Not run while another study runs.
+
+*Switch and code.* A new module `csnj.py` (imports `csn` and `csnsc`; does not import run). `PARAMS` gets
+`"csj_check": false`, `"csj_only": false` (both true only for the formal run, set back afterwards with a dated note
+in log.md), `"csj_rerun_reason": ""`, and fixed values `"csj_n_mocks": 500`, `"csj_nu": 4`,
+`"csj_delta_range": [0.2, 0.5]`, `"csj_seeds": {"t": 1350000, "o": 1360000}`, `"csj_r_cuts": [3, 10]`,
+`"csj_k_min": 10`, `"csj_tie": 1e-6`; the scales, grid and draws are R2-RE-SN's (`csn_*`). A formal run uses one
+thread, refuses other `csj_*` values, and a rerun after a formal outcome needs `csj_rerun_reason` also present in
+log.md. Progress is checkpointed per mock in the system cache (`s003_csj_mocks`, keyed by the settings and
+`csnj.py`'s code; explorations under `s003_csj_mocks_explore/<folder>`), so an interrupted run resumes from the
+checkpoints; the record gives how many mocks were read back. Result `results/r2_re_sn_j.json` (under 1 MB:
+per mock D, M, h* and the injection draws, not the 37 removals) and the key `R2_RE_SN_J` in `summary.json` (every
+other key byte-identical); a full study run copies the key from the file. Offline tests on synthetic inputs (the
+injections, the region count, the frequency and ratio, the readings, the weighted scan).
+
+*What changes in section 5.* A subsection "R2-RE-SN-J" with the checks, the per-injection table, r, the reading and
+the weighted scan; R2-RE-SN-SC's post-hoc paragraph gains a pointer.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
