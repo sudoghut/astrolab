@@ -1584,7 +1584,7 @@ Means over 20 seeds (data seeds 0–19, surrogates 30–49) at k = 20 / 50 / 100
 
 *Against the expectations stated before the run:* the decision (flow part not run; the edge closing about a quarter
 of what remains: c 0.16–0.25) held; the expected data-like k-slope of Pd and Ed failed (reading 1 "does not explain"
-instead of "explains"), and the expected shrinking of the gap at matched discreteness was slight (k = 100, data − E
+instead of "explains"), and the expected shrinking of the gap at matched discreteness was slight (k = 100, data − P
 0.249 / 0.183 / 0.217 against data − Pd 0.215 / 0.167 / 0.193).
 
 *Reading (with the referee, section 6 R6-SHUF-KA3-KNN2; post hoc).*
