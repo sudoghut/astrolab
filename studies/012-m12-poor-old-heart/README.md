@@ -1107,7 +1107,7 @@ footprint, as many stars per mock as the data's [M/H] < −1.5 sample (30,589), 
   than `lf_min_stars` such stars exist, the record is "not evaluable" rather than falling back to all metallicities).
 - **G2**: T2-CAL's Gaussian at σ = 2.7 kpc, q = 1, with the restricted LF: it separates the effect of the LF from
   that of the model family (against T2-CAL's 2.7 set, median 2.209 kpc).
-Positions for P1 and P2: m by inverse-CDF sampling of p(m) ∝ m²(m² + r_c²)^(−α/2) on a fine grid in [0, 40] kpc, the
+Positions for P1 and P2: m by inverse-CDF sampling of p(m) ∝ m²(m² + r_c²)^(−α/2) on a fine grid in [0, 170] kpc, the
 direction isotropic, z scaled by q. The power law was fitted at |b| ≥ 5°; the mocks use the full footprint, as the
 data's σ̂ does (stated).
 Per arm: the median, 2.5th, 16th, 84th and 97.5th percentiles and MAD of σ̂ (ii), the number at a bound, and the

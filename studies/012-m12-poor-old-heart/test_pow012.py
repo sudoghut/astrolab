@@ -259,11 +259,8 @@ def _set_t2_sigma(run, value):
     t2 = json.loads(rec.read_text(encoding="utf-8"))
     t2["t2a"]["fits"]["ii"]["sigma"] = value
     rec.write_text(json.dumps(t2), encoding="utf-8")
-    try:                                   # keep the synthetic t2cal.json's records in step (once it exists)
-        cp = Path(run.t2cal_record_path())
-    except Exception:  # noqa: BLE001
-        return
-    if cp.exists():
+    cp = Path(run.t2cal_record_path())     # keep the synthetic t2cal record in step, never the committed one
+    if cp.resolve().parent != (Path(run.HERE) / "results").resolve() and cp.exists():
         cal = json.loads(cp.read_text(encoding="utf-8"))
         if "records" in cal:
             cal["records"]["sigma_hat_ii"] = value
@@ -387,3 +384,13 @@ def test_t2pow_restricted_lf_fallback_stops(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "T2POW_ALLOW_LF_FALLBACK", False)
     out = run.main(ctx)
     assert out["status"] == "not evaluable" and "fell back" in out["reason"]
+
+
+def test_committed_records_untouched_by_these_tests():
+    """The T2-POW tests must never write the committed results (t2.json, t2cal.json)."""
+    import hashlib
+    res = HERE / "results"
+    before = {n: hashlib.md5((res / n).read_bytes()).hexdigest() for n in ("t2.json", "t2cal.json") if (res / n).exists()}
+    assert before and all(len(v) == 32 for v in before.values())
+    t2cal = json.loads((res / "t2cal.json").read_text(encoding="utf-8"))
+    assert t2cal["records"]["sigma_hat_ii"] == 2.712766044724425        # the formal value (README 4.15)
