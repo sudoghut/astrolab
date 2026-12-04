@@ -2748,6 +2748,48 @@
    },
    "reading": "ok"
   },
+  "t089": {
+   "endpoints": {
+    "galex": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv -source=II/335/galex_ais",
+    "simbad": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
+   },
+   "galex": {
+    "n_rows": 1,
+    "rows": [
+     {
+      "raj2000": 137.196648,
+      "dej2000": -63.961419,
+      "nuvmag": 19.2179,
+      "e_nuvmag": 0.0916,
+      "fuvmag": null,
+      "e_fuvmag": null,
+      "sep_arcsec": 0.24265888233410485
+     }
+    ],
+    "columns": [
+     "RAJ2000",
+     "DEJ2000",
+     "NUVmag",
+     "e_NUVmag",
+     "FUVmag",
+     "e_FUVmag"
+    ],
+    "reply_info": [
+     "#Name: II/335",
+     "#Table\tII_335_galex_ais:",
+     "#Name: II/335/galex_ais"
+    ]
+   },
+   "uv_reading": "GALEX has an NUV detection within 5 arcsec (separation recorded)",
+   "simbad_by": "identifier",
+   "simbad": {
+    "main_id": "UCAC2   3641786",
+    "otype": "SB*",
+    "sp_type": null,
+    "nbref": 5
+   },
+   "simbad_reading": "SIMBAD lists the source without a spectral type"
+  },
   "b_targets": {
    "Gaia BH1": {
     "m2_central": 10.358386904372107,
