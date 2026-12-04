@@ -616,7 +616,7 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
   **"nodip"**，c = 0.90（浅于 10% 的下凹在 2.1 的显著性规则下不算谷：无谷零假设）；**"cap"**，c = 0.25（d ≥ 0.25：在 2.1 的上限处不是"almost disjoint"，即 2.1 零假设的边界）。
   约束只作用于窗口内的格子：窗口外的结构（2.7 Gyr 的峰）不受约束；10.5 Gyr 附近的老脊允许存在，只要它与较年轻一侧之间的密度不低于两侧最高密度中较低者的 c 倍；
   *第 1 闸审查后修订，在任何注册拟合之前：* 中心恰在 5–11 Gyr 之外的下凹并不总是允许的，因为其侧翼上窗口边缘的格子要与两侧的最高密度比较而受到约束；
-  又因为罚函数的目标是 c + δ（见下）而接受条件是 c，实际拟合的零假设是 D ≥ 0.255（cap）与 D ≥ 0.905（nodip）。所以 cap 零假设被拒绝意味着"数据要求 D < 0.25"（以下凹比计），
+  又因为罚函数的目标是 c + δ（见下）而接受条件是 c，实际拟合的零假设是 D ≥ 0.255（cap）与 D ≥ 0.905（nodip）。所以 cap 零假设被拒绝是反对所拟合的零假设 D ≥ 0.255（在 D ≥ 0.25 处接受）的证据（第 2 闸审查后修订），
   这意味着存在下凹，但比 2.1 的规则更严（D 不考虑每侧质量与显著性条件）。没有其他条件强制保留 2.7 与 10.5 Gyr 的结构；零假设潜在分布是否在 R1-KFREE 数据拟合 2.7 与 10.5 Gyr 附近的峰的 0.5 Gyr 以内保留一个峰，会记录下来（只报告）。
 - *约束拟合（现在固定）。* 在 D ≥ c 下求 K 成分混合模型（2.0 的参数化、边界与 0.1 Gyr 下限）的最大似然，用二次罚函数（quadratic penalty）：
   在窗口格子上最小化 NLL(θ) + λ Σ_j max(0, c + δ − p_j / M_j)²，δ = 0.005，依次取 λ = 10³、10⁵、10⁷（L-BFGS-B，解析梯度；每一阶段从上一阶段的解出发）。
@@ -625,7 +625,7 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
   - *数据拟合。* 对每个 f ∈ {2.0, 2.4, 2.81}、变体与零假设：K = 1–6，起点按此顺序：R1-KFREE 记录的该 K 在 f 下的数据拟合；K ≥ 2 时，最佳的约束 K − 1 拟合嵌入一个额外成分
     （μ 取观测年龄中位数，σ = 1 Gyr，logit −12，同 2.11）；40 个与数据无关的起点（`m0.mixture_starts`，`nstart_r1_data`），按 K = 1–6 的顺序从
     `default_rng([seed, 95, b, code_v, round(100·f), i_c])` 抽取（code_v 同 `selaux.R1_CODES`；nodip 时 i_c = 1，cap 时为 2）。f 下的**零假设潜在分布**是 K = 1–6 中 BIC 最低的被接受约束拟合
-    （2.0 的 BIC，3K − 1 个参数）。用这些拟合，T40 = min_{K ∈ {5, 6}} NLL_c(K) − NLL_u*，其中 NLL_u* 是 R1-KFREE 在 f 下重新求值的 K = 1–6 数据拟合与这些约束拟合中的最小值（所以 T40 ≥ 0）。
+    （2.0 的 BIC，3K − 1 个参数）。用这些拟合，T40 = min_{K ∈ {5, 6}} NLL_c(K) − NLL_u*，其中 NLL_u* 是 R1-KFREE 在 f 下重新求值的 K = 1–6 数据拟合、这些约束拟合，以及（第 2 闸审查后修订）同下面 T 一样从 K = 5 与 6 的约束拟合出发的不含罚项拟合中的最小值（所以 T40 ≥ 0）。
   - *约束拟合远差于数据时（现在固定；2.11 的教训）。* 不使用 2.11 中 ΔNLL_match ≤ 10 那样的匹配门槛：约束拟合按构造就是满足约束、最接近数据的 K ≤ 6 潜在分布，其代价由下面的似然比检验校准。
     若约束拟合远差于数据（T 很大），该零假设的各组仍进入 d*（2.1 取各零假设组的最小值），而检验的拒绝本身就是读数：在 K ≤ 6 的高斯混合中，数据需要一个比该零假设允许的更深的下凹。
     每个 (f, 变体, 零假设) 都报告 T40 与 T_data（见下）。
@@ -664,22 +664,22 @@ R1-VFNULL 用与数据同样复杂的零假设校准该箱 2.13 的判定：在 
      d*_VF 下的功效取自 R1-KFREE 在 F 下记录的功效组（每种机制 50 个模拟中有谷且 d < d*_VF 的比例），功效模型是否有效按 R1-KFREE 的记录。
      箱读数（2.13 的字符串）：任一机制下功效低于 0.80 或功效模型无效时为"cannot resolve"；否则 R1-KFREE 在 F 下的数据拟合有谷且 d < d*_VF 时为"almost disjoint"；否则为"not almost disjoint"。
   2. *似然比读数*，每个零假设，基于 A 部分：p_m = (1 + #{T ≥ T_data 的模拟}) / (n_m + 1)，在机制 m 那组有 T 的 n_m 个模拟上计算；p = 两种机制 p_m 中较大者。
-     nodip：p < 0.05 时为"the data require a dip"，否则为"a valley-free latent is consistent with the data"；cap：p < 0.05 时为"the data require D < 0.25"，否则为"D ≥ 0.25 is consistent with the data"（字符串在第 1 闸审查后修订：检验针对下凹比 D，见上面的约束）。可达到的最小 p 为 1/51。
+     nodip：p < 0.05 时为"the data require a dip"，否则为"a valley-free latent is consistent with the data"；cap：p < 0.05 时为"the data require D < 0.255"，否则为"D ≥ 0.255 is consistent with the data"（字符串在第 1、2 闸审查后修订：检验针对所拟合零假设的下凹比 D，见上面的约束）。可达到的最小 p 为 1/51。
   3. *过度反卷积*，每个零假设，基于 B 部分：50 个模拟中至少 3 个有谷且 d ≤ R1-KFREE 在 F 下的数据 d（2.1 的 50 取 3 约定）时为"over-deconvolution from g = 2.0 produces the data's dip"，
      否则为"over-deconvolution from g = 2.0 does not produce the data's dip"；另有 p_OD（同 2，在该组上计算）：p_OD ≥ 0.05 时为"the data's preference is within over-deconvolution"，否则为"the data's preference is beyond over-deconvolution"。
   4. *自助法。* 100 个重抽样中（失败的算作不一致）状态（有谷且 d < d*_VF）与数据在 F 下相同的比例：≥ 0.80 时为"stable under resampling"，否则为"unstable"（2.9 的规则，`selaux.errmm_reading_b`）；
      失败的重抽样超过 5 个："not evaluable (fits)"；没有 d*_VF 时："not evaluable (no d*)"。
   5. *标签 R1-VFNULL*（S15 term E，主变体；term N 一并报告）："at f = 2.4: <概要>; at f = 2.81: <概要>"。每个 (F, 变体) 的概要（*第 1 闸审查后修订，在任何注册拟合之前*）：读数 1 为不可评估或"cannot resolve"时取读数 1；
      否则若某个校准分项（cap 的读数 2、nodip 的读数 2 或读数 4）不可评估，为"<读数 1> (calibration incomplete: <分项> not evaluable)"；否则若读数 4 为"unstable"，为"mixed (bootstrap unstable)"；
-     否则读数 1 为"almost disjoint"且 cap 的读数 2 为"the data require D < 0.25"时为"almost disjoint (calibrated)"；读数 1 为"not almost disjoint"且 cap 的读数 2 为"D ≥ 0.25 is consistent with the data"时为"not almost disjoint (calibrated)"；
-     其他情况为"mixed"（分位数规则与似然真正不一致）。两个校准标签都要求自助法稳定。nodip 与过度反卷积的读数与标签一起报告，不进入标签。
-  6. *含义。* F 下的"almost disjoint (calibrated)"：对照与数据同样复杂、没有谷或谷不深于 0.25、在同一 F 下拟合的零假设潜在分布，数据的下凹比零假设给出的更深（分位数规则），似然要求 d < 0.25，
+     否则读数 1 为"almost disjoint"且 cap 的读数 2 为"the data require D < 0.255"时为"almost disjoint (calibrated)"；读数 1 为"not almost disjoint"且 cap 的读数 2 为"D ≥ 0.255 is consistent with the data"时为"not almost disjoint (calibrated)"；
+     其他情况为"mixed"（分位数规则与似然真正不一致）。两个校准标签都要求自助法稳定。nodip 与过度反卷积的读数与标签一起报告，不进入标签（只是 nodip 读数不可评估时会在概要中写明）。
+  6. *含义。* F 下的"almost disjoint (calibrated)"：对照与数据同样复杂、没有谷或谷不深于 0.25、在同一 F 下拟合的零假设潜在分布，数据的下凹比零假设给出的更深（分位数规则），似然拒绝所拟合的 cap 零假设 D ≥ 0.255（第 2 闸审查后修订），
      重抽样也不改变这一状态；此时 R1-KFREE 在 F 下的读数不依赖未校准的 d*。它仍依赖误差尺度 F、0.1 Gyr 的下限与高斯混合模型族。若此外 B 部分的 cap 零假设在 F 下"produces the data's dip"，
      那么同样的下凹也是一个不"almost disjoint"的潜在分布（2.0 下的 cap 零假设）在真实误差 2.0·e、以 F 拟合时给出的，所以该读数只在真实误差接近 F·e 时成立。
-     "not almost disjoint (calibrated)"：R1-KFREE 在 F 下的读数由未校准的上限决定。"mixed"：分位数规则、似然与重抽样不一致；各分项说明如何不一致。
+     "not almost disjoint (calibrated)"：R1-KFREE 在 F 下的读数由未校准的上限决定。"mixed"：分位数规则与似然不一致（第 2 闸审查后修订）；"mixed (bootstrap unstable)"：重抽样改变状态；"<读数 1> (calibration incomplete: …)"：某个校准分项无法评估。
      读数 1 与读数 2 不是彼此独立的确认（第 1 闸审查后修订）：d*_VF 主要由 cap 零假设的模拟决定，所以分位数规则与 cap 的似然比在同一批模拟上检验几乎相同的假设；自助法补充的是数据 d 的抽样离散。
      nodip 的读数回答的是在 F 下数据是否需要 5–11 Gyr 内有任何下凹，而不是它是否"almost disjoint"。这些都不说明任何 f 是合理的（2.7 的说明与 f_max 的附加说明适用）；不改变任何已记录的标签，也不形成五个箱的判定。
-- *报告（不给读数）。* 每个数据拟合：各 K 的约束拟合（θ、NLL、D、是否被接受、峰、窗口比最小处的年龄）、BIC、零假设潜在分布（K、各成分、2.1 规则给出的 d、D、保留的结构）、T40、T_data 与 R1-KFREE 的 NLL_u*；第 1 闸审查后修订：每个零假设潜在分布的约束起作用的格子（窗口比最小处）的年龄与 d_rule − D、与 R1-KFREE 在 f 下数据拟合的比较（见上），以及作为优化诊断的 T_data − T40。
+- *报告（不给读数）。* 每个数据拟合：各 K 的约束拟合（θ、NLL、D、是否被接受、峰、窗口比最小处的年龄）、BIC、零假设潜在分布（K、各成分、2.1 规则给出的 d、D、保留的结构）、T40、T_data 与 R1-KFREE 的 NLL_u*；第 1 闸审查后修订：每个零假设潜在分布的约束起作用的格子（窗口比最小处）的年龄与 d_rule − D、与 R1-KFREE 在 f 下数据拟合的比较（见上），以及作为优化诊断的 T_data − T40（两侧都经过打磨，第 2 闸审查后修订，使比较对等）。
   每组还报告打磨使 NLL_u* 降低的模拟个数。
   每组：d（全部模拟与只算有谷模拟的第 5、50、80、95 百分位）、有谷的比例、q_s、所选的 K、各 K 使用 (i) 与 K = 7 拟合的次数、NLL 随 K 上升的次数、谷年龄中位数、每个模拟的 T 及其第 5、50、95 百分位、
   `c_fail` 的个数、平均通过率与每个模拟的时间。自助法：规则 d 与 K = 5 的 d 的第 16、50、84 百分位、有谷且 d < 0.25 的比例（两者）、所选的 K，以及相对 0.25 与相对 d*_VF 的一致比例。

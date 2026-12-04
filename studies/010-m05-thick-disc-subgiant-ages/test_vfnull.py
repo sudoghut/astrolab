@@ -267,7 +267,7 @@ def test_evaluate_readings():
     assert c["bootstrap"]["reading"] == "stable under resampling" and c["bootstrap"]["agree_at_d_star"] == 1.0
     assert c["summary"] == run.VF_CAL_DISJOINT
     assert ev["label"] == f"at f = 2.4: {run.VF_CAL_DISJOINT}; at f = 2.81: {run.VF_CAL_DISJOINT}"
-    # the data's T within the cap mocks' range: "d >= 0.25 is consistent", summary "mixed"
+    # the data's T within the cap mocks' range: "D >= 0.255 is consistent", summary "mixed"
     ev2 = run.vfnull_evaluate(P, sets, res, {}, _edata(P, Tdata={"nodip": 500.0, "cap": 2.2}))
     c2 = ev2["variants"]["S15N"]["per_f"]["2.4"]
     assert c2["lrt"]["cap"]["reading"] == run.VF_READ_CAP[1] and c2["summary"] == run.VF_MIXED

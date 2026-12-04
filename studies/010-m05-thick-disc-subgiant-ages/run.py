@@ -4355,7 +4355,7 @@ VF_CFIT = "not evaluable (constrained fits)"
 VF_NO_DSTAR = "not evaluable (no d*)"
 VF_EXPLORATION = "no reading (exploration: vfnull_* differ from the registered values)"
 VF_READ_DIP = ("the data require a dip", "a valley-free latent is consistent with the data")
-VF_READ_CAP = ("the data require D < 0.25", "D ≥ 0.25 is consistent with the data")   # dip ratio D (gate 1)
+VF_READ_CAP = ("the data require D < 0.255", "D ≥ 0.255 is consistent with the data")  # the fitted null (gate 2)
 VF_OD = ("over-deconvolution from g = 2.0 produces the data's dip",
          "over-deconvolution from g = 2.0 does not produce the data's dip")
 VF_OD_P = ("the data's preference is within over-deconvolution", "the data's preference is beyond over-deconvolution")
@@ -5026,6 +5026,11 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
                             keepf[nmf] = {"data_peak": t_ref,
                                           "kept": bool(any(abs(t - t_ref) <= P["mode_match"] for t in fx["peaks"]))}
                     ncs = [fits[int(K)]["nll"] for K in P["vfnull_k_lrt"] if fits.get(int(K)) is not None]
+                    # README 2.14 (gate 2): T40's unconstrained side also polished from the K = 5, 6 constrained fits
+                    pol = [vf_polish(model, int(K), fits[int(K)]["theta"]) for K in P["vfnull_k_lrt"]
+                           if fits.get(int(K)) is not None]
+                    nu_p = float(min([nu] + [z for z in pol if np.isfinite(z)]))
+                    rec["nll_u_polished"] = nu_p
                     kk = int(x["k"])          # README 2.14 (gate 1): the null latent against R1-KFREE's data fit at f
                     same = bool(Kn == kk)
                     rec["vs_kfree"] = {"kfree_K": kk, "same_K": same, "dnll": float(fx["nll"] - nll_u[(f, v)][kk]),
@@ -5034,7 +5039,7 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
                     rec.update({"binding_t": fx["t_min_ratio"], "d_rule_minus_D": float(fx["d_rule"] - fx["D"])})
                     rec.update({"null_K": int(Kn), "null_at_cap": bool(Kn == int(P["vfnull_kmax"])),
                                 "bic": {str(K): x_ for K, x_ in bics.items()}, "null": _vf_public(fx),
-                                "features": keepf, "T40": float(min(ncs) - min(nu, min(ncs)))})
+                                "features": keepf, "T40": float(min(ncs) - min(nu_p, min(ncs)))})
                 dfits_out[f"{selaux.ffmt(f)}_{v}_{nm}"] = rec
                 ctx.log(f"R1-VFNULL data constrained fits f={f} {v} {nm}: null_ok={rec['null_ok']} ({rec['seconds']} s)")
     null_ok_g = {(v, nm): (g, v, nm) in nullat for v in vs for nm, _ in nulls}
