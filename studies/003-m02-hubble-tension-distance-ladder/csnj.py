@@ -118,7 +118,10 @@ def table_of(res, data, P):
                "D_q": csnsc.quantiles(Dv), "M_q": csnsc.quantiles(Mv), "zero_mass_M": csnsc.zero_mass(Mv, tie),
                "pct_D": csnsc.percentile(Dv, data["D"], tie), "pct_M": csnsc.percentile(Mv, data["M"], tie)}
         if inj == "OR":
-            row["h_star_is_offset_host"] = (float(np.mean([m["h"] == m["host"] for m in incl])) if incl else None)
+            row["first_minimiser_is_offset_host"] = (float(np.mean([m["h"] == m["host"] for m in incl]))
+                                                     if incl else None)
+            row["offset_host_attains_M"] = (float(np.mean([m["D_off"] <= m["M"] + tie for m in incl]))
+                                            if incl and all("D_off" in m for m in incl) else None)
             bands = {"[0.2,0.3)": (0.2, 0.3), "[0.3,0.4)": (0.3, 0.4), "[0.4,0.5]": (0.4, 0.5 + 1e-12)}
             row["k_by_band"] = {b: sum(in_region(m["D"], m["M"], data["D"], data["M"], tie) for m in incl
                                        if lo <= m["mag"] < hi) for b, (lo, hi) in bands.items()}
@@ -127,6 +130,9 @@ def table_of(res, data, P):
                                         if (m["sign"] > 0) == (sg == "+")) for sg in ("+", "-")}
         tab[inj] = row
     r = f["OR"] / max(f["P"], f["PT"])
+    fb = max(f["P"], f["PT"])                       # reported only: r per |delta| band of (OR)
+    tab["OR"]["r_by_band"] = {b: jeffreys(tab["OR"]["k_by_band"][b], tab["OR"]["n_by_band"][b]) / fb
+                              for b in tab["OR"]["k_by_band"]}
     return tab, k, r
 
 
@@ -156,17 +162,37 @@ class Checkpoint:
         self.path = Path(root) / f"{key}.jsonl"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.done = {}
+        self.dropped = 0
         if self.path.exists():
+            good = []
             for line in self.path.read_text(encoding="utf-8").splitlines():
-                if line.strip():
+                if not line.strip():
+                    continue
+                try:                                # a line cut by an interrupted write is dropped and rewritten
                     x = json.loads(line)
                     self.done[int(x["s"])] = x
+                    good.append(line)
+                except (ValueError, KeyError, TypeError):
+                    self.dropped += 1
+            if self.dropped:
+                self.path.write_text("".join(g + "\n" for g in good), encoding="utf-8")
         self.read_back = len(self.done)
 
     def add(self, s, x):
+        line = json.dumps({"s": int(s), **x}) + "\n"
         with open(self.path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"s": int(s), **x}) + "\n")
+            fh.write(line)                          # one call per finished mock
+            fh.flush()
         self.done[int(s)] = {"s": int(s), **x}
+
+
+CODE_MODULES = ("csnj.py", "csnsc.py", "csn.py", "nu.py")
+
+
+def code_text():
+    """The source of every module the mocks' numbers depend on (the checkpoint key)."""
+    here = Path(__file__).parent
+    return "".join((here / m).read_text(encoding="utf-8") for m in CODE_MODULES)
 
 
 def checkpoint_key(P, code):
@@ -236,11 +262,19 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, log, rec_sn, rec_sc, 
 
     # mocks (no y read), checkpointed per s
     KW = csn.pd("W (mocks)", linalg.cholesky, st.W, lower=True)
-    code = Path(__file__).read_text(encoding="utf-8")
-    ck = Checkpoint(store_root, checkpoint_key(P, code))
-    out["checkpoint"] = {"path": str(ck.path), "read_back": ck.read_back}
+    key = checkpoint_key(P, code_text())
+    ck = Checkpoint(store_root, key)
+    out["checkpoint"] = {"store": Path(store_root).name, "key": key, "read_back": ck.read_back,
+                         "dropped_lines": ck.dropped}
     rec_p = rec_sn["mocks"]["P"]
     n = int(P["csj_n_mocks"])
+    n_j2 = min(N_J2, n)
+    if n < 1 or len(rec_p) < n_j2:
+        return csnsc._not_evaluable(out, f"J2: {len(rec_p)} recorded (P) mocks, {n_j2} needed", t0)
+    j2 = 0.0
+    for s_ in range(n_j2):                          # J2 on the read-back mocks first (fails early)
+        if s_ in ck.done:
+            j2 = max(j2, abs(ck.done[s_]["P"]["D"] - float(rec_p[s_]["D"])))
     for s_ in range(n):
         if s_ in ck.done:
             continue
@@ -259,16 +293,27 @@ def _run(L, y, C, rows_a, cls, nz, col_host, table6_mb, P, log, rec_sn, rec_sc, 
                 us = inj_or(KW, ns, Zs, Zh, draws, P, ind, sign * mag)
                 extra = {"host": names[j], "mag": mag, "sign": sign}
             m = stat_of(st, st_loo, us, ns, keeps, names, tmax, step)
+            if inj == "OR":                         # the offset host's own removal (for the h* readout)
+                extra["D_off"] = round(m["loo"][names.index(extra["host"])]["D"], 7)
             row[inj] = {"D": round(m["D"], 7), "M": round(m["M"], 7), "h": m["h"], "bound": m["bound"], **extra}
+        if s_ < n_j2:                               # J2 as each mock finishes: stop at the first deviation
+            j2 = max(j2, abs(row["P"]["D"] - float(rec_p[s_]["D"])))
+            if j2 > J2_ATOL:
+                out["checks"]["J2"] = {"max_dev": j2, "ok": False, "at": s_}
+                return csnsc._not_evaluable(out, "J2: the (P) mocks do not reproduce R2-RE-SN's recorded D", t0)
         ck.add(s_, row)
         if s_ % 10 == 9:
             log(f"R2-RE-SN-J mocks: {s_ + 1}/{n} ({CLOCK() - t0:.0f} s)")
     res = {inj: [ck.done[s_][inj] for s_ in range(n)] for inj in INJECTIONS}
-    j2 = max(abs(res["P"][s_]["D"] - float(rec_p[s_]["D"])) for s_ in range(min(N_J2, n, len(rec_p))))
-    out["checks"]["J2"] = {"max_dev": j2, "ok": bool(j2 <= J2_ATOL)}
+    out["checks"]["J2"] = {"max_dev": j2, "ok": bool(j2 <= J2_ATOL), "n": n_j2}
     if not out["checks"]["J2"]["ok"]:
         return csnsc._not_evaluable(out, "J2: the (P) mocks do not reproduce R2-RE-SN's recorded D", t0)
     tab, k, r = table_of(res, data, P)
+    excl = {inj: tab[inj]["n_excluded_bound"] / n for inj in INJECTIONS}
+    out["checks"]["exclusions"] = {"fraction": excl, "max": float(P["csn_mock_excl_max"])}
+    if any(v > float(P["csn_mock_excl_max"]) for v in excl.values()):
+        out.update({"table": tab, "k": k, "r": r, "mocks": res})
+        return csnsc._not_evaluable(out, "bound exclusions", t0)
     scan = weighted_scan(rec_sc["grid"]["points"], float(rec_r1["chi2"]), int(rec_r1["dof"]))
     out.update({"status": "evaluated", "checks": {**out["checks"], "problem": None}, "table": tab,
                 "k": k, "r": r, "reading": reading(k, r, P), "weighted_scan": scan,
