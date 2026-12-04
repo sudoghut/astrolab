@@ -905,6 +905,13 @@ earlier label.
 
   Follow-up T-076: power-law known-answer mocks, inflated parallax errors and zero-point shifts.
 
+*T2-POW (T-076, 2026-12-04; README section 4.18, section 5, section 6 referee).* Known-answer mocks from the data's own
+best power-law fit give a spherical σ̂ of 2.09 kpc (2.06 with a metal-poor-only luminosity function), not the data's
+2.71: registered reading "a power law like T2b's does not reproduce the data's σ̂". But these flattened mocks put most
+of their stars within 5° of the Galactic plane, where the data have 2% of theirs, and they take fitted parameters as the
+truth without checking that a refit recovers them (referee), so the model-family question stays open. A
+footprint-matched closure test is T-095.
+
 *R22-FWD and R22-FWD-SC (T-072 and T-090, 2026-12-03; README sections 4.16-4.17, section 5, section 6 referee).*
 Forward-modelled counts of [M/H] < −1.5 stars within R_GC < 4 kpc, each star's posterior distance combining its parallax
 error with a density model fitted to the data as a prior. With three densities fitted at a zero point of 0.02 mas and a
@@ -937,6 +944,9 @@ stop here.
 
 Newest first.
 
+- 2026-12-04: T2-POW (T-076): power-law known-answer mocks give σ̂ 2.06–2.09 kpc, below the data's 2.71 (registered
+  reading "a power law like T2b's does not reproduce the data's σ̂"); referee (post hoc): the mocks' latitude footprint
+  is not the data's and the inputs were not closure-tested, so the model family stays open; follow-up T-095.
 - 2026-12-03: post hoc (R22-FWD-SC, T-090), the density models refitted at each parallax zero point and checked against
   the observed parallaxes: only a strongly flattened power law passes the calibration convention (D <= 0.05), and with it the count within 4 kpc
   of the Centre is about 18,000 only for a zero point of 0 (about 20,800-21,500 for the more plausible 0.02-0.04 mas);
@@ -1472,6 +1482,8 @@ exact ⟨m, c, a, pg⟩
 
   后续 T-076：幂律的已知答案模拟、放大的视差误差与零点平移。
 
+*T2-POW（T-076，2026-12-04；README 第 4.18 节，第 5 节，第 6 节审稿）。* 用数据自身最好的幂律拟合生成已知答案模拟，球对称 σ̂ 为 2.09 kpc（只用贫金属星的光度函数时 2.06），不是数据的 2.71：登记的读数为"a power law like T2b's does not reproduce the data's σ̂"。但这些扁平的模拟把大多数星放在银道面 5° 以内，而数据只有 2% 在那里；它们还把拟合参数当作真值，没有检查重拟合能否恢复（审稿），所以模型族问题仍未解决。匹配足迹的闭合检验为 T-095。
+
 *R22-FWD 与 R22-FWD-SC（T-072 与 T-090，2026-12-03；README 第 4.16–4.17 节，第 5 节，第 6 节审稿）。* 对 R_GC < 4 kpc 内 [M/H] < −1.5 的星做正向建模计数：每颗星的后验距离把其视差误差与用数据拟合的密度模型（作为先验）结合起来。
 三个密度在零点 0.02 mas 拟合、另加一个作为敏感度边界的更宽的球、用于 0 与 0.04（R22-FWD）时，四个密度不一致（"不确定（密度）"，18,510–22,138）。在每个零点重新拟合（R22-FWD-SC）时，只有很扁的幂律通过校准约定（其概率积分变换（probability integral transform，PIT）距离 0.020–0.026；这是约定而不是检验），
 每个密度都只在零点为 0（柱坐标）或 0.04（三维）时进入"∼18,000"的窗口；已校准先验在零点为 0 时的相符需要幂律的 q ≈ 0.21（q ≥ 0.4 时计数约为 19,000，审稿）。所以 R22"∼18,000"的子集解读既不被支持也不被否定，
@@ -1499,6 +1511,7 @@ exact ⟨m, c, a, pg⟩
 
 按时间倒序。
 
+- 2026-12-04：T2-POW（T-076）：幂律已知答案模拟的 σ̂ 为 2.06–2.09 kpc，低于数据的 2.71（登记读数"a power law like T2b's does not reproduce the data's σ̂"）；审稿（事后）：模拟的纬度足迹不是数据的，输入也没有做闭合检验，所以模型族问题仍未解决；后续 T-095。
 - 2026-12-03：事后（R22-FWD-SC，T-090），在每个视差零点重新拟合密度模型，并用观测视差检验：只有很扁的幂律通过校准约定（D <= 0.05）；用它时，银心 4 kpc 内的计数只有在零点为 0 时约为 18,000（更合理的 0.02–0.04 mas 时约为 20,800–21,500）；在三维下，相符的零点变为 0.04。审稿人认为接近 18,000 的值取决于这一扁度，而不对巡天的选择建模，其余各项选择都无法确定，所以 R22 的"约 18,000"仍既不被支持也不被否定，没有反对 R22 的证据。这些计数检验到此为止。
 - 2026-12-03：事后（R22-FWD，T-072），对银心 4 kpc 内的贫金属星做正向建模计数，用每颗星的视差误差与作为先验的密度模型：四个密度模型不一致（"不确定（密度）"），期望计数约 18,500–22,100，取决于模型与视差零点。审稿人表明，在每个零点重新拟合先验后，只有零点为 0（数据文件的约定）时计数约为 18,000，在更合理的 0.02–0.04 mas 时为 20,700–22,600，所以 R22 的"4 kpc 内约 18,000"这一解读仍有可能，但既不被支持也不被否定；金属丰度标尺更要紧（±0.1 dex 使计数变化约 25–30%）。下一步是自洽的先验（T-090）。
 - 2026-12-01：第三部分补上 T2-CAL（T-069）：σ 为"different from 2.7 kpc"，f₅ 为"not most within 5 kpc"，q 为

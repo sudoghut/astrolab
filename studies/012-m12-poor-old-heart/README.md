@@ -1503,6 +1503,51 @@ and missed at zp 0, so the zero point that supports "∼18,000" flips with the r
 of R22's "∼18,000" is neither supported nor refuted; the remaining levers move the count by about 0.25-5k (error scale about 0.25k, zero point and q 1-4k, 3D against cylindrical 4-5k) and the metallicity scale by 25-30%, none pinned down without modelling the luminosity function and
 selection, which this study does not do. Nothing here is evidence against R22. The post-hoc count checks stop here.
 
+### T2-POW (addendum 4.18, T-076)
+
+Formal run of 2026-12-04 (`parts = ["t2pow"]`, a temporary committed PARAMS edit, reset afterwards; cache only;
+0.16 h). Every number is in `results/t2pow.json`; no earlier result file changed. The baseline refit reproduced
+σ̂(ii) = 2.7128 kpc (within 10⁻³ kpc); the restricted luminosity function has 5,250 stars (formal: 16,596).
+
+| Arm | median σ̂(ii) (kpc) | 2.5–97.5% | reading | PPC D (ϖ / G / BP − RP / \|b\|) | PPC |
+|---|---|---|---|---|---|
+| P1 (power law, formal LF) | 2.090 | 2.072–2.104 | σ̂ below the data | 0.134 / 0.151 / 0.492 / 0.675 | not established |
+| P2 (power law, restricted LF) | 2.057 | 2.036–2.074 | σ̂ below the data | 0.123 / 0.132 / 0.427 / 0.686 | not established |
+| G2 (Gaussian 2.7, restricted LF) | 2.214 | 2.190–2.236 | σ̂ below the data | 0.134 / 0.057 / 0.167 / (0.092) | not established |
+
+No mock σ̂ at a bound. **Overall reading (registered): "a power law like T2b's does not reproduce the data's σ̂"**
+(both power-law arms about 0.6 kpc below 2.713 kpc). LF effect (reported): G2's median minus T2-CAL's 2.7 set is
++0.006 ± 0.002 kpc; D(BP − RP) 0.167 against T2-CAL's spherical 0.265 (drawn at σ = 3.31 kpc, not 2.7, so the shift
+mixes σ and LF); the colour SSD falls from 0.247 (P1) to 0.057 (P2). Data refits (reported): σ̂(ii) 2.661 / 2.617 /
+2.578 kpc at σ_ϖ × 1.1 / 1.2 / 1.3 (f5_sph 0.683 / 0.698 / 0.711) and 3.509 / 2.425 kpc at zp 0 / 0.04 mas (f5_sph
+0.434 / 0.764; R22-FWD-SC reproduced). σ_q rule: no solution (σ·ρ(σ) peaks at 3.055 kpc at σ = 5.77 kpc, target
+3.735). `compute_hours` now sums every T2-CAL mock set (offline test; `t2cal.json` keeps its recorded 6.935 h).
+
+*Against the expectations stated before the run:* reading 3 (one of the two expected), the restricted LF making the
+mocks bluer (SSD 0.247 → 0.057), G2 moving by a few hundredths (+0.006), σ_ϖ × 1.3 lowering σ̂ (by 0.13 kpc) and the
+zero-point refits reproducing R22-FWD-SC all held; P1's σ̂ (2.09) fell below the guessed 2.3–3.0 kpc and D(BP − RP)
+stayed above the guessed 0.10–0.20 for the power-law arms.
+
+*Reading (with the referee, T2-POW referee section; post hoc).* The registered reading holds as a statement about
+these mocks, but not as evidence about the data's density profile.
+- **The power-law mocks do not have the data's latitude footprint.** With q = 0.2285 most accepted mock stars lie at
+  |b| < 5° (pooled D(|b|) 0.68; in the referee's geometry check 91% of in-field draws at |b| < 5°, 79% at |b| < 3°),
+  where the data have 594 of 30,589 stars (1.9%; `t2.json`). The mocks use the full footprint because the data's σ̂ does
+  (4.18), but the data's footprint is effectively |b| ≳ 3–5° (the XP selection and extinction near the plane are not
+  modelled, and the fixed extinction law was tuned on colours, not counts). The mocks' σ̂ is therefore measured mostly
+  on low-latitude sightlines; "σ̂ below the data" is at least partly a footprint artefact. Even at 20–30°, P1's median ϖ
+  is 0.196 mas against the data's 0.125 (D(ϖ) 0.36 in that bin).
+- **The inputs are fitted, not true, parameters.** P1 and P2 use T2b's fitted (r_c, α, q) as truth, with q at its fit
+  bound, while T2-CAL showed that the estimator recovers about 0.82 σ for a Gaussian; P1's 2.090 / 2.713 = 0.77 is of
+  the same size. No power-law closure was run (the mocks were not refitted with T2b's power-law fit), so whether a
+  power law whose *recovered* parameters match the data's gives σ̂ ≈ 2.713 is untested.
+- The LF matters about six times more for the power law (P1 − P2 0.033 kpc) than for the Gaussian (0.006); no single
+  data-side lever (σ_ϖ × 1.3: −0.13 kpc; zero point) closes the 0.6 kpc gap. The σ_q "no solution" is forced by the
+  chosen linear-ρ extrapolation (stated in 4.18).
+- So T2-CAL's model-family question stays open: the single-Gaussian calibration is not rescued, and the power law is
+  neither confirmed nor excluded. The test that would decide it, a footprint-matched (|b| ≥ 5°) power-law closure, is
+  registered as T-095.
+
 ## 6. Referee notes
 
 Independent referee (2026-11-25; a subagent given sections 1–4, the code, the results and the Lean
@@ -1610,6 +1655,22 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 | G8 | **Literature** (unverified): Rix et al. arXiv:2209.02722; Lindegren et al. 2012.01742; Zinn 2012.01916; Huang et al. 2101.09691; El-Badry, Rix & Heintz 2101.05282; Maíz Apellániz 2110.01475; Andrae et al. 2302.02611; Gneiting, Balabdaoui & Raftery 2007, JRSS-B 69, 243. | Noted. |
 | G9 | **Stop here**: a joint fit of the power law with zp and an error scale under a Lindegren-like prior would likely give about 18,000-22,000, not discriminating; the levers move the count by about 0.25-5k against the metallicity scale's 25-30%. | Accepted: no follow-up registered; the count checks stop. |
 
+### Referee, T2-POW (independent subagent, 2026-12-04)
+
+| # | Point | Status |
+|---|---|---|
+| P1 | **Latitude footprint mismatch (decisive)**: with q = 0.2285 about 91% of in-field P1/P2 draws are at \|b\| < 5° (79% at < 3°; G2 25%), the data have 1.9% (594 of 30,589); pooled D(\|b\|) 0.68 against 0.09 for G2; the data's effective footprint is \|b\| ≳ 3–5°, which the mocks (full footprint, `bmin = 0`) and the fixed extinction law do not reproduce; "σ̂ below the data" is at least partly an artefact. | Accepted (section 5); the data fraction verified (`t2.json` n_b_ge_5 = 29,995); follow-up T-095. |
+| P2 | **Fitted parameters used as truth**: the estimator's recovery bias (0.82 σ for a Gaussian in T2-CAL) is inherited twice; P1's ratio 0.77 is of that size; no power-law closure (refit of the mocks with T2b's power-law fit); q at its fit bound. | Accepted (section 5); T-095. |
+| P3 | **High-latitude bins also disagree**: at 20–30° P1's median ϖ 0.196 against 0.125 and G 13.16 against 14.01 (D(ϖ) 0.36); the mocks' magnitude selection is not in the version (ii) likelihood. | Accepted (section 5); verified from `bin_medians`. |
+| P4 | **\|b\| and BP − RP distances**: \|b\| is not constrained by the direction-conditional likelihood, so its mismatch disqualifies the mocks rather than the power law; BP − RP is dominated by the reddened plane (the restricted LF lowers the colour SSD 0.247 → 0.057). | Accepted (section 5). |
+| P5 | **LF effect confounded**: T2-CAL's spherical PPC was at σ = 3.31, so the −0.098 change in D(BP − RP) mixes σ and LF (the record says so); σ̂ shift +0.0057 ± 0.0020 kpc, SE formula correct; the LF matters about six times more for the power law. | Noted (section 5). |
+| P6 | **Per-arm interval ignores the data's own uncertainty** ([2.687, 2.738]); immaterial at a 0.6 kpc gap. | Noted. |
+| P7 | **σ_q rule**: checked by hand (maximum 3.056 kpc at σ = 5.77); the "no solution" is forced by the linear-ρ extrapolation, as 4.18 states. | Noted. |
+| P8 | **Sampler, m bound, data refits**: no bug; m ≤ 170 kpc sufficient; refits consistent (baseline and R22-FWD-SC reproduced). | No change. |
+| P9 | **Readings applied as written**; the wording "like T2b's" overreaches without the footprint and closure qualifiers. | Accepted: the qualifiers are stated with the reading (section 5) and in the summary rows; the registered label is unchanged. |
+| P10 | **Literature** (unverified): Rix et al. 2209.02722; Andrae, Rix & Chandra 2302.02611; Zhang, Green & Rix 2303.02189; Martin et al. 2308.01344; Arentsen et al. 1910.06337; Ardern-Arentsen et al. 2312.07664; Horta et al. 2007.10374; Belokurov & Kravtsov 2203.04980; Iorio et al. 1707.03833 (no support for q ≈ 0.23 in metal-poor inner populations). | Noted. |
+| P11 | **Most important test**: fit σ̂(ii) for data and P1/P2 mocks on \|b\| ≥ 5° (or resample the mocks to the data's (l, b)); refit T2b's power law on the mocks and check recovery of (1.391, 4.559, 0.2285); iterate the inputs until the recovered parameters match, then compare σ̂(ii). | Accepted: T-095. |
+
 ## 7. Open questions
 
 - **T-090: self-consistent priors for R22-FWD.** R22-FWD (T-072, 2026-12-03) read "undetermined (density)", but its
@@ -1627,6 +1688,13 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
     2.713 kpc and whether the PPC distances fall below 0.10;
   - refits with σ_ϖ inflated and the zero point shifted;
   - fixes to `compute_hours` and to the σ_q rule.
+
+  *Done 2026-12-04 (section 5 T2-POW): "a power law like T2b's does not reproduce the data's σ̂" (P1/P2 2.09/2.06 kpc),
+  but the mocks' latitude footprint is not the data's and the inputs were not closure-tested (referee), so the model
+  family stays open; σ_q rule "no solution"; `compute_hours` fixed.*
+- **T-095: a footprint-matched power-law closure for T2.** Fit σ̂(ii) for the data and power-law mocks on |b| ≥ 5°
+  (or resample the mocks to the data's (l, b)); refit T2b's power law on the mocks and iterate the inputs until the
+  recovered (r_c, α, q) match the data's; then compare σ̂(ii) (T2-POW referee P1, P2, P11).
 - **T-070: the J_φ/J_tot curve and the count definition.** Tested by R22-CHK (section 4.14; results in
   section 5, referee in section 6, both 2026-11-29). The curve label is "matched by V8" (the median over all
   apocentres), which is not a physical explanation (referee R2). The subset label is "not supported", but
