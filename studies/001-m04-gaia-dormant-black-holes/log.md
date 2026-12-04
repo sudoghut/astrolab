@@ -3,6 +3,18 @@
 按时间倒序追加。
 
 
+## 2026-12-04（T-096：近紫外重导出与活动检查的计划，尚未运行）
+
+- 计划（README 第 2 节"Post-hoc NUV re-derivation and activity check"，中英）在任何新查询之前提交；这是事后检验（post hoc），写计划前已看到的内容（T-094 的全部结果与审稿数字）逐项列在该节。之后这条线停止。
+- 写计划前只读了文档：VizieR 对 `II/335/galex_ais` 的列说明（CfA 镜像）有视场中心列 RAfdeg、DEfdeg（"RA/DE of center of field"）与 tile、img；GUVcat 摘要（arXiv:1704.05903）有 fov055 与 fov050 两个版本；Gaia DR3 数据模型中 `activityindex_espcs`、`activityindex_espcs_uncertainty`、`activityindex_espcs_input` 的说明；ESP-CS 文档写明只处理 log g 3.0–5.0（以及 G ≲ 13、Teff 3000–7000 K、[M/H] −0.5 到 1.0）的星，所以该源（log g 1.63/1.69）的活动指数预计为空。由冻结的 `mamajek_rows`（没有新数据）算出单调规则剔除 A7V 与 A3V。
+- 要点：
+  - 覆盖（coverage）：用 GUVcat 行的视场中心判断，星在某个视场中心 R_cut − 0.02 度之内才算已覆盖（R_cut 为锥形查询中最大的 r.fov）；没有视场列时用 r.fov + 角距的三角不等式作后备规则（fallback rule）；先检查 r.fov 与视场中心角距一致。
+  - 已知答案检查（known-answer check）：BP − RP < 1.0、G < 15 的已覆盖星至少 30 颗，无匹配者不超过 floor(0.03 n) 才通过；否则 (a)、(b) 为"not evaluable (coverage)"。
+  - Mamajek 质量序列按 Teff 升序保留 Msun 不减的行（单调化，monotonic）；只用窗口消光变体（去掉审稿第 3 点指出的 source 变体）。
+  - (b) 四种预测并列：中心/保守 × 有/无 DR4 视差偏差改正（parallax-bias correction），各自按明确的汇总规则读数，并读出是否依赖偏差改正。
+  - 活动判别：该源的 Gaia DR3 ESP-CS Ca II 红外三重线（infrared triplet, IRT）活动指数；只有指数不为空时才在服务器端取相似星的直方图作参考；与 (a) 组合成登记好的组合读数。XP 光谱不用（分辨率不足以分开 Ca II H、K 发射，且需要未核实的模型光谱）。比较巨星的 [M/H] 这次保存（只作描述）。
+  - 数据：GALEX 锥形查询加四个视场列（新网址，约 0.9 MB）；Gaia 窗口与 Mamajek 表沿用 T-094 的请求（可能来自缓存）；活动指数一行；结果冻结在新的 `results/nuv2_record.json`，`nuv_record.json` 不改。
+
 ## 2026-12-04（T-094：运行、审稿与收尾）
 
 - 正式运行：`python -m astrolab run 001`，570.6 秒（提交 664c84b）；五个查询各发送一次，结果冻结在 `results/nuv_record.json`（2026-12-04）。GALEX 锥形查询（CfA VizieR `II/335/galex_ais`，1.5 度）684,213 字节、6,947 行、没有截断（预估 20,000–45,000 行：这一天区覆盖稀疏）；Gaia DR3 窗口计数 15,051（返回 15,052 行）；6 角秒邻星 0 行；GSP-Spec 1 行；Mamajek 表 55,680 字节（Version 2022.04.16）。
