@@ -1281,7 +1281,7 @@ Q(a) = χ²_C/a + n_C·ln a 是对传播的造父协方差做均匀缩放时造�
 
 *开关与代码。* 新模块 `csnj.py`（导入 `csn` 与 `csnsc`；不导入 run）。`PARAMS` 增加 `"csj_check": false`、`"csj_only": false`（两者只在正式运行时为 true，之后改回，并在 log.md 中写明日期）、`"csj_rerun_reason": ""`，
 以及固定值 `"csj_n_mocks": 500`、`"csj_nu": 4`、`"csj_delta_range": [0.2, 0.5]`、`"csj_seeds": {"t": 1350000, "o": 1360000}`、`"csj_r_cuts": [3, 10]`、`"csj_k_min": 10`、`"csj_tie": 1e-6`；尺度、网格与抽样沿用 R2-RE-SN 的（`csn_*`）。
-正式运行使用单线程，拒绝其他 `csj_*` 取值；正式结果之后的重跑需要 `csj_rerun_reason`，且该文字也出现在 log.md 中。进度按模拟写入系统缓存的检查点（`s003_csj_mocks`，以设置与 `csnj.py`、`csnsc.py`、`csn.py`、`nu.py` 的代码为键；被中断的写入截断的行会丢弃并重算；探索放在 `s003_csj_mocks_explore/<文件夹>`），中断后从检查点续跑；记录中写明读回了多少个模拟。
+正式运行使用单线程，拒绝其他 `csj_*` 取值；正式结果之后的重跑需要 `csj_rerun_reason`，且该文字也出现在 log.md 中。进度按模拟写入系统缓存的检查点（`s003_csj_mocks`，以设置与 `csnj.py`、`csnsc.py`、`csn.py`、`nu.py`、`shape.py` 的代码为键；被中断的写入截断的行会丢弃并重算；探索放在 `s003_csj_mocks_explore/<文件夹>`），中断后从检查点续跑；记录中写明读回了多少个模拟。
 结果为 `results/r2_re_sn_j.json`（小于 1 MB：每个模拟的 D、M、h* 与注入抽样，不含 37 个移除值）以及 `summary.json` 的键 `R2_RE_SN_J`（其他键逐字节不变）；完整的研究运行从该文件复制此键。
 离线测试用合成输入（注入、区域计数、频率与比值、读数、加权扫描）。
 
