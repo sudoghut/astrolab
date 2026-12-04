@@ -1421,7 +1421,10 @@ VizieR `II/335/galex_ais`, 1.5 deg): 6,947 rows, 684,213 bytes, not truncated, a
 20,000-45,000 rows: GALEX AIS coverage of this field is sparse. Gaia DR3 window: counted 15,051 rows (15,052 returned
 with the source); 6 arcsec neighbour cone: 0 rows; GSP-Spec: 1 row; Mamajek's table: 55,680 bytes, "Version
 2022.04.16". Window extinction medians (14,237 stars): A_G 0.280, E(BP − RP) 0.152; the source's own: 0.445, 0.235.
-The other result files and the earlier post-hoc readouts are unchanged; `catalogue_record.json` is not touched.
+The earlier post-hoc readouts are unchanged, and so are the other result files except the run records: `run_info.json`
+and `provenance.json` changed; `provenance.json` gained the T-094 query entries and lost T-089's GALEX and SIMBAD query
+entries, because the frozen `catalogue_record.json` is now read instead of queried (that file keeps its own endpoints,
+row counts and reply lines, not the request URLs). `catalogue_record.json` is not touched.
 
 *Readings (as registered, mechanical).*
 - (a) **"NUV excess relative to the single-giant locus"**: the source's NUV − G is 7.73; n = 20 comparison giants
@@ -1455,20 +1458,22 @@ exposure; read flagged, FUV exposed for 189 s).
   (a) are coverage artefacts. The frozen readings are left as computed.
 - (a)'s excess is large in size (the source is at least 1.3 mag bluer than every detected locus giant, whose NUV of
   21.3-21.8 lies beyond the AIS depth of about 20.8 and is therefore biased bright) but weak in probability: the source
-  ranks first of 21 (about 0.048), and p_det rests on 3 detections. A flag of Nafl = 1 is common in this field (81 of
-  234 covered matches) and flagged stars' NUV − G look like clean ones, but flagged comparison stars are dropped while
+  ranks first of 21 (about 0.048), and p_det rests on 3 detections. GALEX artifact flags are common in this field
+  (96 of 234 covered matches have Nafl ≠ 0: 30 with Nafl = 1, 51 with Nafl = 17, 15 with other values) and flagged stars' NUV − G look like clean ones, but flagged comparison stars are dropped while
   the source is kept. Working against an excess: the source's larger A_G (0.445 against the window's 0.28). Working
   for it: the source's lower metallicity ([M/H] −0.17 / −0.47; the comparison giants' [M/H] are not stored).
 - The excess has the size of the hypothesised pair: removing a giant at NUV ≳ 21 leaves about 19.3-19.5, near the
-  faint-side pair prediction of 19.35. Competing explanations are chromospheric Mg II emission (an active giant) and
+  faint-side pair prediction of 19.35. That match holds only for the faint-side prediction of the lightest key pair
+  (2 × 1.46 Msun); its central prediction (18.46) and the heavier keys would over-produce the NUV. Competing explanations are chromospheric Mg II emission (an active giant) and
   metallicity; neither is tested here.
 - (b)'s "not excluded" rests on stacked conservative choices (6q item 5): DM_far ignores the −0.061 mas DR4 parallax
-  bias and subtracts 2σ (+0.46 mag, 0.34 of it from ignoring the bias), M_G,faint adds +0.22 and the 97.7th percentile
+  bias and subtracts 2σ (+0.46 mag, about 0.35 of it from ignoring the bias), M_G,faint adds +0.22 and the 97.7th percentile
   +0.21. Centrally the 2 × 1.46 Msun pair would be at NUV 18.46, 0.76 mag brighter than observed, i.e. excluded; so
-  whether it is excluded rests mainly on whether DR4's tentative parallax bias is real. The heavier M2 keys could not
+  whether it is excluded rests mainly on whether DR4's tentative parallax bias is real. The margin is thin: with the bias correction applied (DM_far from ϖ_s − 2σ_ϖ, 12.01 instead of 12.38) the faint-side pair NUV becomes 18.99 against the threshold 19.035, excluded by only about 0.05 mag (post hoc, our arithmetic from the stored numbers). The heavier M2 keys could not
   be evaluated, partly because Mamajek's masses are not monotonic in Teff (6q item 4).
 - Honest summary (post hoc): in this record the source shows an NUV excess of at least 1.3 mag over the single-giant
-  locus, of the size an equal-mass main-sequence inner pair would produce; the inner-pair alternative is not excluded
+  locus, comparable to the faint-side prediction (19.35) for the lightest key pair (2 × 1.46 Msun; the central prediction
+  18.46 and the heavier keys would over-produce it); the inner-pair alternative is not excluded
   (centrally it would be, conservatively it is not). No black-hole claim follows either way, and the earlier
   "dark-consistent by the rule" reading (5g, 5m) stands as it was. One tightly scoped re-derivation with a
   chromospheric-activity discriminator is registered as T-096, after which this line stops.
@@ -1925,22 +1930,22 @@ We verified items 1, 2, 4 and 5 against the code and the frozen record.
    1.86 at 8600 K, 1.88 at 8100 K), producing jumps ((BP − RP)_0 0.305 at m = 1.813 against 0.135 at m = 1.853), which
    is why the flame_x1.3 cells have few templates. **Accepted**: fixed in T-096.
 5. *(b)'s threshold stacks conservative choices*: DM_far ignores the −0.061 mas DR4 parallax-bias correction and
-   subtracts 2σ (+0.46 mag, 0.34 of it from ignoring the bias), M_G,faint (+0.22), the 97.7th percentile (+0.21).
+   subtracts 2σ (+0.46 mag, about 0.35 of it from ignoring the bias), M_G,faint (+0.22), the 97.7th percentile (+0.21).
    Centrally the 1.46 Msun pair would be at NUV 18.46, 0.76 mag brighter than observed: excluded centrally. "Not
-   excluded" rests mainly on whether the tentative DR4 parallax bias is real. **Accepted**, reported post hoc (5o).
+   excluded" rests mainly on whether the tentative DR4 parallax bias is real. The margin is thin: with the bias correction applied (DM_far from ϖ_s − 2σ_ϖ, 12.01 instead of 12.38) the faint-side pair NUV becomes 18.99 against the threshold 19.035, excluded by only about 0.05 mag (post hoc, our arithmetic from the stored numbers). **Accepted**, reported post hoc (5o).
 6. *Minor*: template M_G from raw DR3 parallaxes (zero-point about −0.02 mas, about 0.1 mag); no AB/Vega issue (the
    comparison is empirical NUV − G); the shared-match logic is correct. **Noted**.
 7. *Systematics*: (a)'s excess is large in size (the source at least 1.3 mag bluer than the giant locus; the 3
    detections at the survey limit, Eddington-biased bright) but weak in probability (rank 1 of 21, about 0.048; p_det
-   from 3 detections). Nafl = 1 is common in this field (81 of 234 covered matches) and flagged stars' NUV − G look like
-   clean ones, though flagged comparison stars are dropped while the source is kept (an asymmetry); the source lies
+   from 3 detections). Artifact flags are common in this field (96 of 234 covered matches have Nafl ≠ 0: 30 with Nafl = 1, 51 with Nafl = 17, 15 with other values) and flagged
+   stars' NUV − G look like clean ones, though flagged comparison stars are dropped while the source is kept (an asymmetry); the source lies
    near the r.fov edge (0.46 deg). Metallicity: the source's [M/H] is −0.17 / −0.47 and more metal-poor giants are
    brighter in NUV; the comparison giants' [M/H] are not stored. The source's higher A_G (0.445 against the window's
    0.28) works against the excess. The excess has the size of the hypothesised pair: subtracting a giant at NUV ≳ 21
    leaves about 19.3-19.5, near the faint-side pair prediction 19.35; competing explanations: chromospheric Mg II
    emission, metallicity. **Accepted** (5o).
-8. *Honest summary* (referee, post hoc): an NUV excess of at least 1.3 mag over the giant locus, of the size an inner
-   pair would produce; the inner-pair alternative is not excluded (centrally it would be, conservatively it is not);
+8. *Honest summary* (referee, post hoc): an NUV excess of at least 1.3 mag over the giant locus, comparable to the
+   faint-side prediction for the lightest key pair (2 × 1.46 Msun; the central prediction and heavier keys would over-produce); the inner-pair alternative is not excluded (centrally it would be, conservatively it is not);
    no black-hole claim either way; the earlier "dark-consistent by the rule" reading stands as it was. **Accepted** (5o).
 9. *Literature*: Bianchi, Shiao & Thilker 2017, arXiv:1704.05903 (already verified in section 2); unverified: Anguiano
    et al. 2022 (identifier not checked), El-Badry et al. 2023 (Gaia BH1), arXiv:2209.06833, the GALEX GR6/7 artifact-flag
@@ -2037,7 +2042,7 @@ We verified items 1, 2, 4 and 5 against the code and the frozen record.
 - *2026-12-04 (T-094 referee):* one tightly scoped re-derivation of the NUV test, then stop: coverage from the GUVcat
   r.fov of neighbouring rows (known-answer check: the bright F-star non-detections vanish), a monotonic Mamajek mass
   sequence, an explicit (b) summary rule, central and conservative predictions side by side with their dependence on
-  the DR4 parallax bias, plus the source's Gaia DR3 `activityindex_espcs` (and XP spectrum) as a discriminator against
+  the DR4 parallax bias, plus the source's Gaia DR3 `activityindex_espcs` and/or its XP spectrum as a discriminator against
   chromospheric activity (T-096; a new post-hoc pre-registration).
 
 ## 8. Exploring via chat
