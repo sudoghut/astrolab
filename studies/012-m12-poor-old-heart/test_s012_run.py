@@ -409,7 +409,7 @@ def test_params_defaults_are_preregistered():
     assert P["t2_mh_range"][1] == -1.5 and P["subsample_seed"] == 12012
     assert len(run.frange(P["ext_a_grid"])) == 101 and len(run.frange(P["ext_bd_grid_deg"])) == 39
     # the committed parts are the six-part run, or ["chk"] while an R22-CHK run is triggered (README 4.14)
-    assert P["parts"] in (run.ALL_PARTS, run.CHK_PARTS, run.T2CAL_PARTS)
+    assert P["parts"] in (run.ALL_PARTS, run.CHK_PARTS, run.T2CAL_PARTS, run.T2POW_PARTS)
     for k, v in run.FORMAL_FIXED.items():
         if k != "parts":
             assert P[k] == v
