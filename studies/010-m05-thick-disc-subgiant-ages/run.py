@@ -33,6 +33,10 @@ R1-FLOOR2 part A, a gap-free sharp-edge null (the valley region of the floor-0.3
     ridge) drawn at g = 1.0, 1.5 and fitted at 2.81; part B, a parametric-bootstrap likelihood-ratio test of the
     width floor with three nested fit stages (README 2.11, T-067 step 2; PARAMS["parts"] = ["floor2"], results
     r1_floor2.json, records provenance_floor2/run_info_floor2).
+R1-VFNULL  the deciding bin's d* calibrated with nulls of the data's complexity: K <= 6 mixtures constrained to have no
+    valley (nodip) or no valley deeper than 0.25 (cap) in 5-11 Gyr, with a likelihood-ratio test, over-deconvolution
+    mocks from g = 2.0 and a bootstrap of the data's d (README 2.14, T-093; PARAMS["parts"] = ["vfnull"], results
+    r1_vfnull.json, records provenance_vfnull/run_info_vfnull).
 """
 from __future__ import annotations
 
@@ -127,6 +131,12 @@ PARAMS = {
     # R1-KFREE (README 2.13, T-092, post hoc): run alone with "parts": ["kfree"]
     "kfree_f": [2.0, 2.4, 2.81], "kfree_bins": [1], "kfree_kmax": 6, "kfree_n_mock": 50, "kfree_seed_tag": 92,
     "kfree_seed_tag_indep": 192, "kfree_stop_h": 16.0,
+    # R1-VFNULL (README 2.14, T-093, post hoc): run alone with "parts": ["vfnull"]; registered values in VFNULL_REGISTERED
+    "vfnull_f": [2.4, 2.81], "vfnull_g": 2.0, "vfnull_variants": ["S15E", "S15N"], "vfnull_bin": 1, "vfnull_kmax": 6,
+    "vfnull_k_lrt": [5, 6], "vfnull_nulls": [["nodip", 0.9], ["cap", 0.25]], "vfnull_margin": 0.005,
+    "vfnull_lambdas": [1e3, 1e5, 1e7], "vfnull_n_mock": 50, "vfnull_n_boot": 100,
+    "vfnull_seed_tags": [93, 193, 94, 194, 95, 195], "vfnull_alpha": 0.05, "vfnull_max_fail": 5, "vfnull_stable": 0.80,
+    "vfnull_stop_h": 16.0,
 }
 
 
@@ -460,10 +470,10 @@ def fit_mixB(C, model, seq=None, th=None, rng=None):
 def main(ctx):
     P = dict(PARAMS)
     parts = list(P["parts"])
-    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3", "kfree")
-                        for x in parts):
+    if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3", "kfree",
+                                  "vfnull") for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
-                         f"'errmm', 'floor', 'floor2', 'floor3', 'kfree'], got {parts}")
+                         f"'errmm', 'floor', 'floor2', 'floor3', 'kfree', 'vfnull'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['selfit'] runs alone (it reads r1_sel.json and keeps its own records)")
     if "err" in parts and len(parts) > 1:
@@ -480,6 +490,8 @@ def main(ctx):
                          "and r1_errmm.json and keeps its own records)")
     if "kfree" in parts and len(parts) > 1:
         raise ValueError('R1-KFREE runs alone: "parts": ["kfree"] (README 2.13)')
+    if "vfnull" in parts and len(parts) > 1:
+        raise ValueError('R1-VFNULL runs alone: "parts": ["vfnull"] (README 2.14)')
     if "floor3" in parts and len(parts) > 1:
         raise ValueError('R1-FLOOR3 runs alone: "parts": ["floor3"] (README 2.12)')
     if "floor2" in parts and len(parts) > 1:
@@ -507,6 +519,8 @@ def main(ctx):
         out = main_floor3(ctx, P)
     if "kfree" in parts:
         out = main_kfree(ctx, P)
+    if "vfnull" in parts:
+        out = main_vfnull(ctx, P)
     return out
 
 
@@ -1618,10 +1632,11 @@ def selfit_catalogue(C, D, kind, mech, floor, rng, pools, f=1.0, stats=None):
     return mocks.catalogue_sel(draw, D["_n"], mech, rng, s15=s15, cut=P["cut"], tmax=P["tmax"], f=f, stats=stats)
 
 
-def selfit_fits(C, D, cat, par, rngs, nstart, f=1.0):
+def selfit_fits(C, D, cat, par, rngs, nstart, f=1.0, keep_fits=False):
     """Fits (o) and (i) of an R1-SEL-FIT / R1-ERR / R1-ERRCAL mock catalogue. The model is built with the
     error scale f: f = 1 for R1-SEL-FIT and R1-ERR (README 2.6, 2.7), the mock's own f for R1-ERRCAL
-    (README 2.8). At f = 1 this is the R1-SEL-FIT fit path, unchanged."""
+    (README 2.8). At f = 1 this is the R1-SEL-FIT fit path, unchanged. keep_fits (README 2.14, R1-VFNULL): the result
+    also carries the private keys _fits (K -> (theta, nll), the better fit per K) and _model; nothing else changes."""
     P = C.P
     rng, rng2 = rngs
     variant = D["variant"]
@@ -1673,7 +1688,8 @@ def selfit_fits(C, D, cat, par, rngs, nstart, f=1.0):
     v = m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"],
                   prom=P["prom"], keep_peaks=keep)
     nll = {K: float(fits[K][1]) for K in fits}
-    return {"d": float(v["d"]), "valley": bool(v["valley"]), "k": int(kb),
+    private = {"_fits": fits, "_model": model} if keep_fits else {}
+    return {**private, "d": float(v["d"]), "valley": bool(v["valley"]), "k": int(kb),
             "valley_t": (float(v["t"]) if v["t"] is not None else None),
             # README 2.9 (added fields; no other number changes): young-side edge, components at the bounds
             "edge": (float(v["edge"]) if v.get("edge") is not None else None), **mixture_bounds(fits[kb][0], kb),
@@ -2728,7 +2744,7 @@ def errmm_resample(n_parent, j, nboot, rng):
     return rng.integers(0, n_parent, n_parent)
 
 
-def errmm_boot_fit(C, D, Ap, Ep, variant, rngs_fit, nstart, f):
+def errmm_boot_fit(C, D, Ap, Ep, variant, rngs_fit, nstart, f, keep_fits=False):
     """Fit one bootstrap replicate (README 2.9 part B): Ap, Ep the replicate's parent (bin stars with finite
     Age, e_Age > 0, finite [Fe/H]); the S15 sample is e/A < cut with A > 0; term E's pass table comes from the
     replicate's parent (selfit_fits); fitted with f by the mock procedure. The pass rate is the S15 size over
@@ -2745,7 +2761,7 @@ def errmm_boot_fit(C, D, Ap, Ep, variant, rngs_fit, nstart, f):
     D2 = dict(D, _n=n_used)
     try:
         with np.errstate(divide="ignore", invalid="ignore"):          # e/A of Age <= 0 rows in term E's table
-            res = selfit_fits(C, D2, cat, par, rngs_fit, nstart, f=f)
+            res = selfit_fits(C, D2, cat, par, rngs_fit, nstart, f=f, **({"keep_fits": True} if keep_fits else {}))
     except RuntimeError:
         return {"fit_fail": True, "d": None, "valley": None, "k": None, "pass_rate": None, "n": n_used}
     res["pass_rate"] = (n_used / len(Ap)) if variant != "Full" else None
@@ -3674,7 +3690,7 @@ def errmm_boot_left_s(b_left, a_times, b_times):
 def params_ok_except(P, rec_params, prefixes):
     """The recorded params equal the current PARAMS except parts and the keys starting with one of prefixes
     (keys added by later parts, which the recorded run could not have)."""
-    later = tuple(prefixes) + ("floor3_", "kfree_")  # added by README 2.12 (T-075) and 2.13 (T-092) after every recorded run
+    later = tuple(prefixes) + ("floor3_", "kfree_", "vfnull_")  # added by README 2.12 (T-075), 2.13 (T-092) and 2.14 (T-093)
     keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(later)}
     return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
         json.dumps(keep(rec_params), sort_keys=True)
@@ -4325,3 +4341,760 @@ def main_floor3(ctx, P):
     ctx.save("r1_floor3", out)
     return {"R1-FLOOR3": out["readings"], "status": "evaluated"}
 
+
+# =============================================================================================
+# R1-VFNULL (README 2.14, T-093, post hoc): nulls of the data's complexity for the deciding bin
+# =============================================================================================
+VFNULL_REGISTERED = {
+    "vfnull_f": [2.4, 2.81], "vfnull_g": 2.0, "vfnull_variants": ["S15E", "S15N"], "vfnull_bin": 1, "vfnull_kmax": 6,
+    "vfnull_k_lrt": [5, 6], "vfnull_nulls": [["nodip", 0.9], ["cap", 0.25]], "vfnull_margin": 0.005,
+    "vfnull_lambdas": [1e3, 1e5, 1e7], "vfnull_n_mock": 50, "vfnull_n_boot": 100,
+    "vfnull_seed_tags": [93, 193, 94, 194, 95, 195], "vfnull_alpha": 0.05, "vfnull_max_fail": 5, "vfnull_stable": 0.80,
+}
+VF_CFIT = "not evaluable (constrained fits)"
+VF_NO_DSTAR = "not evaluable (no d*)"
+VF_EXPLORATION = "no reading (exploration: vfnull_* differ from the registered values)"
+VF_READ_DIP = ("the data require a dip", "a valley-free latent is consistent with the data")
+VF_READ_CAP = ("the data require d < 0.25", "d ≥ 0.25 is consistent with the data")
+VF_OD = ("over-deconvolution from g = 2.0 produces the data's dip",
+         "over-deconvolution from g = 2.0 does not produce the data's dip")
+VF_OD_P = ("the data's preference is within over-deconvolution", "the data's preference is beyond over-deconvolution")
+VF_CAL_DISJOINT = "almost disjoint (calibrated)"
+VF_CAL_NOT = "not almost disjoint (calibrated)"
+VF_MIXED = "mixed"
+
+
+def vfnull_registered(P):
+    """README 2.14: True if every vfnull_* value (except the stop limit) equals the registered one."""
+    return all(json.dumps(P.get(k), default=float) == json.dumps(v, default=float) for k, v in VFNULL_REGISTERED.items())
+
+
+def vfnull_params_ok(P, rec_params):
+    """README 2.14 check (a): r1_kfree.json's params equal the current PARAMS except parts and the vfnull_* keys."""
+    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith("vfnull_")}
+    return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
+        json.dumps(keep(rec_params), sort_keys=True)
+
+
+def vf_window(grid, P):
+    """Indices of the cells whose centres lie in 2.1's valley window [valley_lo, valley_hi]."""
+    return np.flatnonzero((grid.mid >= P["valley_lo"]) & (grid.mid <= P["valley_hi"]))
+
+
+VF_M_FLOOR = 1e-12        # README 2.14: floor of M_j (cell mass) in the dip ratio, against division by zero
+
+
+def _vf_running(p):
+    """Running maxima of the cell masses p from the left (L, its argmax aL) and from the right (R, aR)."""
+    n = len(p)
+    idx = np.arange(n)
+    L = np.maximum.accumulate(p)
+    aL = np.maximum.accumulate(np.where(p >= L, idx, 0))
+    pr = p[::-1]
+    Rr = np.maximum.accumulate(pr)
+    aRr = np.maximum.accumulate(np.where(pr >= Rr, idx, 0))
+    return L, aL, Rr[::-1], (n - 1 - aRr)[::-1]
+
+
+def vf_dip(grid, p, W):
+    """README 2.14 dip ratio D = min over the window cells j of p_j / min(max_{i<=j} p_i, max_{i>=j} p_i), and the age
+    of the cell where it is attained."""
+    p = np.asarray(p, float)
+    L, _, R, _ = _vf_running(p)
+    M = np.maximum(np.minimum(L, R), VF_M_FLOOR)
+    rat = p[W] / M[W]
+    i = int(np.argmin(rat))
+    return float(rat[i]), float(grid.mid[W[i]])
+
+
+def vf_penalty(p, W, target):
+    """README 2.14 penalty sum_j max(0, target - p_j / M_j)^2 over the window cells W, and its gradient in p."""
+    p = np.asarray(p, float)
+    L, aL, R, aR = _vf_running(p)
+    useL = L <= R
+    Mraw = np.where(useL, L, R)
+    M = np.maximum(Mraw, VF_M_FLOOR)
+    aM = np.where(useL, aL, aR)
+    rat = p[W] / M[W]
+    r = target - rat
+    act = r > 0
+    grad = np.zeros_like(p)
+    if not np.any(act):
+        return 0.0, grad
+    Wa, ra, Ma, rta = W[act], r[act], M[W][act], rat[act]
+    np.add.at(grad, Wa, -2.0 * ra / Ma)
+    live = Mraw[Wa] > VF_M_FLOOR                 # the floored M does not depend on p
+    np.add.at(grad, aM[Wa][live], (2.0 * ra * rta / Ma)[live])
+    return float(np.sum(ra ** 2)), grad
+
+
+def vf_objective(theta, model, K, W, target, lam):
+    """Penalised NLL of a K-component mixture and its analytic gradient (README 2.14)."""
+    p, J = m0.mix_cells(model.grid, theta, K, grad=True)
+    ll, g = model.ll_p(p, grad=True)
+    pen, gp = vf_penalty(p, W, target)
+    return -ll + lam * pen, -(J @ g) + lam * (J @ gp)
+
+
+def vf_embed(th, K, mu_new):
+    """A K-component theta with a (K + 1)-th component (mu_new, sigma 1 Gyr, logit -12), as README 2.11's embedding."""
+    th = np.asarray(th, float)
+    return np.concatenate([th[:K], [mu_new], th[K:2 * K], [0.0], th[2 * K:3 * K - 1], [-12.0]])
+
+
+def vf_median_age(model):
+    """The weighted median observed age of a model's cells (README 2.11's embedding mean)."""
+    A, w = model.cells.A, model.cells.w
+    order = np.argsort(A)
+    cw = np.cumsum(w[order]) / w.sum()
+    return float(A[order][np.searchsorted(cw, 0.5)])
+
+
+def vf_fit(C, model, K, starts, c):
+    """README 2.14 constrained fit at K: per start, the penalty stages lambda = vfnull_lambdas in turn (L-BFGS-B, each
+    from the previous stage's solution); a start is accepted if D >= c and 2.1's rule gives d >= c; among the accepted
+    starts the lowest unpenalised NLL wins, ties within 0.01 to the earlier start. Returns a dict, or None."""
+    from scipy.optimize import minimize
+    P = C.P
+    W = vf_window(C.grid, P)
+    bounds = m0.mixture_param_bounds(K, model.sigma_floor)
+    lo, hi = np.array([b_[0] for b_ in bounds]), np.array([b_[1] for b_ in bounds])
+    target = float(c) + float(P["vfnull_margin"])
+    best, n_acc = None, 0
+    for i, th0 in enumerate(starts):
+        th = np.clip(np.asarray(th0, float), lo, hi)
+        ok = True
+        for lam in P["vfnull_lambdas"]:
+            r = minimize(vf_objective, th, args=(model, K, W, target, float(lam)), jac=True, method="L-BFGS-B",
+                         bounds=bounds)
+            if not np.isfinite(r.fun):
+                ok = False
+                break
+            th = np.asarray(r.x, float)
+        if not ok:
+            continue
+        p = m0.mix_cells(C.grid, th, K)
+        D, tD = vf_dip(C.grid, p, W)
+        v = m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"])
+        if not (D >= c and v["d"] >= c):
+            continue
+        nll = float(model.mix_negll(th, K)[0])
+        if not np.isfinite(nll):
+            continue
+        n_acc += 1
+        if best is None or nll < best["nll"] - 0.01:
+            best = {"K": int(K), "theta": th, "nll": nll, "D": D, "t_min_ratio": tD, "d_rule": float(v["d"]),
+                    "valley_rule": bool(v["valley"]), "peaks": [float(t) for t in v["peaks"]], "start": int(i)}
+    if best is not None:
+        best.update({"n_accepted": n_acc, "n_starts": len(starts)})
+    return best
+
+
+def vf_data_fits(C, model, rec_fits, c, rng):
+    """README 2.14 data constrained fits at one (f, variant, null): K = 1..vfnull_kmax with the starts R1-KFREE's data fit
+    at K, the best constrained K - 1 fit embedded (K >= 2), then nstart_r1_data data-independent starts drawn from rng
+    (K in order). Returns K -> fit dict or None."""
+    P = C.P
+    A, w = model.cells.A, model.cells.w
+    med = vf_median_age(model)
+    out = {}
+    for K in range(1, int(P["vfnull_kmax"]) + 1):
+        starts = [np.asarray(rec_fits[K], float)]
+        if K >= 2 and out.get(K - 1) is not None:
+            starts.append(vf_embed(out[K - 1]["theta"], K - 1, med))
+        starts += m0.mixture_starts(A, w, K, int(P["nstart_r1_data"]), rng)
+        out[K] = vf_fit(C, model, K, starts, c)
+    return out
+
+
+def vf_null_choice(fits, nstar):
+    """The null latent: the accepted constrained fit with the lowest BIC (ties to the lower K). Returns (K, bics) or
+    None if no K is accepted."""
+    acc = {K: x for K, x in fits.items() if x is not None}
+    if not acc:
+        return None
+    bics = {int(K): float(m0.bic(x["nll"], 3 * K - 1, nstar)) for K, x in acc.items()}
+    return min(bics, key=lambda k: (bics[k], k)), bics
+
+
+def vf_mock_constrained(C, model, fits_u, cstart, c, rng):
+    """README 2.14 constrained fits of a mock (or of the data by the mock procedure) at K in vfnull_k_lrt, with starts
+    the data's constrained fit at K plus 2 perturbations (on rng), the mock's own unconstrained fit at K and, for a later
+    K, the best constrained fit of the previous K embedded. T = min_K NLL_c - min(NLL_u*, that) (None if no K is
+    accepted: c_fail)."""
+    P = C.P
+    med = vf_median_age(model)
+    ks = [int(k) for k in P["vfnull_k_lrt"]]
+    res, prev = {}, None
+    for K in ks:
+        starts = []
+        if cstart.get(K) is not None:
+            starts += [np.asarray(x, float) for x in m0.perturb(np.asarray(cstart[K], float), P["mock_extra_starts"], rng)]
+        starts.append(np.asarray(fits_u[K][0], float))
+        if prev is not None and res.get(prev) is not None:
+            starts.append(vf_embed(res[prev]["theta"], prev, med))
+        res[K] = vf_fit(C, model, K, starts, c)
+        prev = K
+    nll_u = float(min(x[1] for x in fits_u.values()))
+    acc = [x for x in res.values() if x is not None]
+    out = {"nll_u": nll_u, **{f"nll_c{K}": (res[K]["nll"] if res[K] is not None else None) for K in ks}}
+    if not acc:
+        out.update({"T": None, "c_fail": True, "D_c": None, "T_raw": None})
+        return out
+    b = min(acc, key=lambda x: x["nll"])
+    out.update({"T": float(b["nll"] - min(nll_u, b["nll"])), "c_fail": False, "D_c": float(b["D"]),
+                "T_raw": float(b["nll"] - nll_u)})
+    return out
+
+
+def vf_rule_d(C, th_kb, kb, th_mm):
+    """2.1's valley rule on a fit chosen at K = kb, with the mode matching of the K = kmax + 1 fit th_mm when kb = kmax
+    (as selfit_fits)."""
+    P = C.P
+    p = m0.mix_cells(C.grid, np.asarray(th_kb, float), kb)
+    keep = None
+    if kb == P["kmax"]:
+        p5 = m0.mix_cells(C.grid, np.asarray(th_mm, float), kb + 1)
+        pk5 = [C.grid.mid[i] for i in m0.peaks(p5 / C.grid.step, P["prom"])]
+        keep = lambda t: any(abs(t - u) <= P["mode_match"] for u in pk5)
+    return m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"],
+                     keep_peaks=keep)
+
+
+def vfnull_sets(P):
+    """README 2.14 sets, numbered k in the loop nest part (A, B, bootstrap) > F > variant > null > mechanism. Part B
+    uses e = r*tau only; the bootstrap has vfnull_n_boot / vfnull_n_mock sets of replicates per (F, variant)."""
+    Fs = [float(x) for x in P["vfnull_f"]]
+    vs = list(P["vfnull_variants"])
+    nulls = [(str(n), float(c)) for n, c in P["vfnull_nulls"]]
+    nmock, nboot = int(P["vfnull_n_mock"]), int(P["vfnull_n_boot"])
+    if nboot % nmock:
+        raise ValueError("README 2.14: vfnull_n_boot must be a multiple of vfnull_n_mock")
+    sets = []
+    for F in Fs:
+        for v in vs:
+            for ic, (nm, c) in enumerate(nulls):
+                for mech in P["mechs"]:
+                    sets.append({"k": len(sets), "part": "A", "F": F, "draw": F, "variant": v, "null": nm, "c": c,
+                                 "i_c": ic + 1, "mech": mech, "group": f"A:{v}@F={F}"})
+    for F in Fs:
+        for v in vs:
+            for ic, (nm, c) in enumerate(nulls):
+                sets.append({"k": len(sets), "part": "B", "F": F, "draw": float(P["vfnull_g"]), "variant": v, "null": nm,
+                             "c": c, "i_c": ic + 1, "mech": "rtau", "group": f"B:{v}@F={F}"})
+    for iF, F in enumerate(Fs):
+        for v in vs:
+            for h in range(nboot // nmock):
+                sets.append({"k": len(sets), "part": "boot", "F": F, "i_F": iF, "variant": v, "half": h,
+                             "group": f"C:{v}@F={F}"})
+    return sets
+
+
+def vfnull_rngs(seed, P, s, j):
+    """README 2.14 streams. Parts A, B: default_rng([seed, 93, k, j]) (catalogue, fit (o) perturbations, then the
+    constrained perturbations) and default_rng([seed, 193, k, j]) (fit (i)). Bootstrap replicate r = half * n_mock + j:
+    the resample default_rng([seed, 94, b, r]), fit (o) [seed, 94, b, r, 1 + 10 i_F + code_v], fit (i)
+    [seed, 194, b, r, 1 + 10 i_F + code_v]; r is returned last."""
+    t93, t193, t94, t194 = [int(x) for x in P["vfnull_seed_tags"][:4]]
+    if s["part"] in ("A", "B"):
+        return (selaux.mock_rng(seed, t93, s["k"], j), np.random.default_rng([int(seed), t193, int(s["k"]), int(j)]))
+    b = int(P["vfnull_bin"])
+    r = int(s["half"]) * int(P["vfnull_n_mock"]) + int(j)
+    c = 1 + 10 * int(s["i_F"]) + selaux.R1_CODES[s["variant"]]
+    return (np.random.default_rng([int(seed), t94, b, r]), np.random.default_rng([int(seed), t94, b, r, c]),
+            np.random.default_rng([int(seed), t194, b, r, c]), r)
+
+
+def vfnull_data_rngs(seed, P, f, variant, i_c, mock_procedure=False):
+    """README 2.14 data streams: the constrained data fits from default_rng([seed, 95, b, code_v, round(100 f), i_c]);
+    the data's T by the mock procedure from [seed, 95, ..., 10 + i_c] (fit (o), then the constrained perturbations) and
+    [seed, 195, ..., 10 + i_c] (fit (i))."""
+    t95, t195 = int(P["vfnull_seed_tags"][4]), int(P["vfnull_seed_tags"][5])
+    base = [int(P["vfnull_bin"]), selaux.R1_CODES[variant], int(round(100 * float(f)))]
+    if not mock_procedure:
+        return np.random.default_rng([int(seed), t95] + base + [int(i_c)])
+    return (np.random.default_rng([int(seed), t95] + base + [10 + int(i_c)]),
+            np.random.default_rng([int(seed), t195] + base + [10 + int(i_c)]))
+
+
+def vfnull_cut(s, res):
+    """README 2.14 failure rule: a generator failure or fit error in a part-A set stops that (F, variant)'s part-A sets;
+    in a part-B set, that set. Bootstrap fit errors are failed replicates, not cuts."""
+    if not res.get("gen_fail"):
+        return None
+    if s["part"] == "A":
+        F0, v0 = s["F"], s["variant"]
+        return lambda s2: s2["part"] == "A" and s2["F"] == F0 and s2["variant"] == v0
+    if s["part"] == "B":
+        k0 = s["k"]
+        return lambda s2: s2["k"] == k0
+    return None
+
+
+def vf_q(ds_valley, rank=3, cap=0.25):
+    """2.1's q_s: the rank-th smallest d among mocks with a valley (ties counted), cap if fewer."""
+    ds = sorted(ds_valley)
+    return float(ds[rank - 1]) if len(ds) >= rank else float(cap)
+
+
+def vf_p(t_data, ts):
+    """One-sided parametric-bootstrap p = (1 + #{T >= T_data}) / (n + 1) over the mocks with a T."""
+    ts = [t for t in ts if t is not None]
+    return (1 + sum(1 for t in ts if t >= t_data)) / (len(ts) + 1.0)
+
+
+def vf_status(groups, nmock):
+    """Not-evaluable status of a group of sets (lists of mock results; README 2.13 order: a fit error, then a generator
+    failure, anywhere in the group; then the non-finite rule), or None. A set with fewer than nmock mocks and no
+    failure in the group is a code error."""
+    rows = [r for rr in groups for r in rr]
+    if any(r.get("fit_fail") for r in rows):
+        return KFREE_FIT
+    if any(r.get("gen_fail") for r in rows):
+        return selaux.ERRCAL_GENERATOR
+    if any(len(rr) < nmock for rr in groups):
+        raise RuntimeError(f"R1-VFNULL: a set has fewer than {nmock} mocks without a failure")
+    if any(selaux.nonfinite({fld: r.get(fld) for fld in USED_FIELDS}) for r in rows):
+        return selaux.ERRCAL_NONFINITE
+    return None
+
+
+def vf_summary(r1, cap_reading, boot_reading):
+    """README 2.14 reading 5: the summary of one (F, variant)."""
+    if r1 not in (KFREE_DISJOINT, KFREE_NOT):
+        return r1
+    if r1 == KFREE_DISJOINT and cap_reading == VF_READ_CAP[0] and boot_reading == "stable under resampling":
+        return VF_CAL_DISJOINT
+    if r1 == KFREE_NOT and cap_reading == VF_READ_CAP[1]:
+        return VF_CAL_NOT
+    return VF_MIXED
+
+
+def _vf_set_row(P, s, rr, times):
+    row = {k: s.get(k) for k in ("k", "part", "F", "draw", "variant", "null", "mech", "half")}
+    row.update({"n_run": len(rr), "d": [r.get("d") for r in rr], "valley": [r.get("valley") for r in rr],
+                "k_list": [r.get("k") for r in rr]})
+    ok = [r for r in rr if not r.get("gen_fail") and not r.get("fit_fail")]
+    if s["part"] in ("A", "B"):
+        row["T"] = [r.get("T") for r in rr]
+        row["c_fail"] = sum(1 for r in ok if r.get("c_fail"))
+        ts = [r["T"] for r in ok if r.get("T") is not None]
+        row["T_pct_5_50_95"] = _pct(ts, [5, 50, 95]) if ts else None
+    else:
+        row["d_k5"] = [r.get("d_k5") for r in rr]
+        row["valley_k5"] = [r.get("valley_k5") for r in rr]
+        row["fit_fail"] = sum(1 for r in rr if r.get("fit_fail"))
+    if ok:
+        vt = [r["valley_t"] for r in ok if r.get("valley") and r.get("valley_t") is not None]
+        kmax = int(P["vfnull_kmax"])
+        row.update({
+            "frac_valley": sum(1 for r in ok if r["valley"]) / len(ok),
+            "d_pct_5_50_80_95": _pct([r["d"] for r in ok], ERR_PCT_D),
+            "d_pct_5_50_80_95_valley_only": _pct([r["d"] for r in ok if r["valley"]], ERR_PCT_D),
+            "k_chosen": {str(K): sum(1 for r in ok if r.get("k") == K) for K in range(1, kmax + 1)},
+            "i_used_by_k": {str(K): sum(1 for r in ok if r.get(f"i_used_k{K}")) for K in range(1, kmax + 1)},
+            "i_used_kmm": sum(1 for r in ok if r.get("i_used_kmm") == 1),
+            "nonmonotone": sum(1 for r in ok if (r.get("nonmonotone") or 0) > 0),
+            "median_valley_t_mocks": float(np.median(vt)) if vt else None,
+            "mean_pass_rate": (float(np.mean([r["pass_rate"] for r in ok]))
+                               if all(r.get("pass_rate") is not None for r in ok) else None)})
+    tt = times.get(s["k"], [])
+    row["mean_s_per_mock"] = float(np.mean(tt)) if tt else None
+    return row
+
+
+def vfnull_evaluate(P, sets, results, times, data):
+    """README 2.14 readings and reported items (pure). data[(F, variant)]: d and valley (R1-KFREE's data fit at F),
+    power {mech: (d list, valley list)} (R1-KFREE's power sets), power_model_invalid, T_data {null: T or None},
+    null_ok {null: bool}; data["null_ok_g"][(variant, null)]: the part-B latents at g exist."""
+    nmock, nboot = int(P["vfnull_n_mock"]), int(P["vfnull_n_boot"])
+    alpha, maxf, cap = float(P["vfnull_alpha"]), int(P["vfnull_max_fail"]), float(P["d_cap"])
+    mechs = list(P["mechs"])
+    per_set = [_vf_set_row(P, s, results.get(s["k"], []), times) for s in sets]
+    ps = {r["k"]: r for r in per_set}
+    nulls = [str(n) for n, _ in P["vfnull_nulls"]]
+    cells = {}
+    for F in [float(x) for x in P["vfnull_f"]]:
+        for v in P["vfnull_variants"]:
+            dd = data[(F, v)]
+            sA = [s for s in sets if s["part"] == "A" and s["F"] == F and s["variant"] == v]
+            sB = [s for s in sets if s["part"] == "B" and s["F"] == F and s["variant"] == v]
+            sC = [s for s in sets if s["part"] == "boot" and s["F"] == F and s["variant"] == v]
+            cell = {"data_d": dd["d"], "data_valley": dd["valley"], "T_data": dd["T_data"]}
+            # ---- reading 1: d* and the bin reading (all part-A sets of the (F, variant) together)
+            all_ok = all(dd["null_ok"].get(n) for n in nulls)
+            stA = VF_CFIT if not all_ok else vf_status([results.get(s["k"], []) for s in sA], nmock)
+            dstar = None
+            if stA is not None:
+                r1 = stA
+            else:
+                q = {f"{s['null']}_{s['mech']}": vf_q([r["d"] for r in results[s["k"]] if r["valley"]], 3, cap)
+                     for s in sA}
+                dstar = min([cap] + list(q.values()))
+                fpr = {f"{s['null']}_{s['mech']}": float(np.mean([bool(r["valley"] and r["d"] < dstar)
+                                                                  for r in results[s["k"]]])) for s in sA}
+                power = {m: float(np.mean([bool(vl) and d_ < dstar for d_, vl in zip(*dd["power"][m])])) for m in mechs}
+                resolvable = bool(all(x >= float(P["power_needed"]) for x in power.values())
+                                  and not dd["power_model_invalid"])
+                disjoint = bool(dd["valley"] and dd["d"] < dstar)
+                r1 = KFREE_CANNOT if not resolvable else (KFREE_DISJOINT if disjoint else KFREE_NOT)
+                cell.update({"q": q, "d_star": dstar, "applied": (min(q, key=q.get) if dstar < cap else "cap"),
+                             "fpr_at_d_star": fpr, "power_at_d_star": power, "resolvable": resolvable,
+                             "almost_disjoint": disjoint})
+                for s in sA:
+                    ps[s["k"]]["q_s"] = q[f"{s['null']}_{s['mech']}"]
+            cell["reading_bin"] = r1
+            # ---- reading 2: likelihood ratio per null (part A)
+            lrt = {}
+            for n in nulls:
+                strs = VF_READ_DIP if n == "nodip" else VF_READ_CAP
+                ss = [s for s in sA if s["null"] == n]
+                if not all_ok or dd["T_data"].get(n) is None:
+                    lrt[n] = {"reading": VF_CFIT}
+                elif stA is not None:
+                    lrt[n] = {"reading": stA}
+                elif any(ps[s["k"]]["c_fail"] > maxf for s in ss):
+                    lrt[n] = {"reading": VF_CFIT, "c_fail": {s["mech"]: ps[s["k"]]["c_fail"] for s in ss}}
+                else:
+                    pm = {s["mech"]: vf_p(dd["T_data"][n], [r.get("T") for r in results[s["k"]]]) for s in ss}
+                    p = max(pm.values())
+                    lrt[n] = {"p_by_mech": pm, "p": p, "reading": strs[0] if p < alpha else strs[1]}
+            cell["lrt"] = lrt
+            # ---- reading 3: over-deconvolution per null (part B)
+            od = {}
+            for s in sB:
+                n = s["null"]
+                rows = results.get(s["k"], [])
+                if not data["null_ok_g"].get((v, n)) or not dd["null_ok"].get(n):
+                    od[n] = {"reading": VF_CFIT, "reading_p": VF_CFIT}
+                    continue
+                st = vf_status([rows], nmock)
+                if st is not None:
+                    od[n] = {"reading": st, "reading_p": st}
+                    continue
+                nreach = sum(1 for r in rows if r["valley"] and r["d"] <= dd["d"])
+                e = {"n_reach": nreach, "reading": VF_OD[0] if nreach >= 3 else VF_OD[1]}
+                if ps[s["k"]]["c_fail"] > maxf or dd["T_data"].get(n) is None:
+                    e.update({"p_OD": None, "reading_p": VF_CFIT})
+                else:
+                    pod = vf_p(dd["T_data"][n], [r.get("T") for r in rows])
+                    e.update({"p_OD": pod, "reading_p": VF_OD_P[0] if pod >= alpha else VF_OD_P[1]})
+                od[n] = e
+            cell["over_deconvolution"] = od
+            # ---- reading 4: bootstrap
+            reps = [r for s in sC for r in results.get(s["k"], [])]
+            if len(reps) < nboot:
+                raise RuntimeError(f"R1-VFNULL bootstrap {v} F={F} has {len(reps)} of {nboot} replicates")
+            failed = [bool(r.get("fit_fail")) or selaux.nonfinite({fld: r.get(fld) for fld in USED_FIELDS}) for r in reps]
+            data_st = lambda thr: bool(dd["valley"] and dd["d"] < thr)
+            rep_st = lambda r, thr: bool(r.get("valley") and r.get("d") is not None and r["d"] < thr)
+            boot = {"n": len(reps), "n_failed": int(sum(failed))}
+            okr = [r for r, f_ in zip(reps, failed) if not f_]
+            if okr:
+                d5 = [r for r in okr if r.get("d_k5") is not None]
+                boot.update({"d_pct_16_50_84": _pct([r["d"] for r in okr], [16, 50, 84]),
+                             "d_k5_pct_16_50_84": _pct([r["d_k5"] for r in d5], [16, 50, 84]) if d5 else None,
+                             "frac_valley_d_lt_cap": float(np.mean([rep_st(r, cap) for r in okr])),
+                             "frac_valley_d_k5_lt_cap": (float(np.mean([bool(r.get("valley_k5")) and r["d_k5"] < cap
+                                                                        for r in d5])) if d5 else None),
+                             "k_chosen": {str(K): sum(1 for r in okr if r.get("k") == K)
+                                          for K in range(1, int(P["vfnull_kmax"]) + 1)}})
+            boot["agree_at_cap"], boot["reading_at_cap"] = selaux.errmm_reading_b(
+                [rep_st(r, cap) for r in reps], failed, data_st(cap), nboot, maxf, float(P["vfnull_stable"]))
+            if dstar is None:
+                boot["reading"] = VF_NO_DSTAR
+            else:
+                boot["agree_at_d_star"], boot["reading"] = selaux.errmm_reading_b(
+                    [rep_st(r, dstar) for r in reps], failed, data_st(dstar), nboot, maxf, float(P["vfnull_stable"]))
+            cell["bootstrap"] = boot
+            cell["summary"] = vf_summary(r1, lrt["cap"]["reading"], boot["reading"])
+            cells[(F, v)] = cell
+    variants = {}
+    for v in P["vfnull_variants"]:
+        per_f = {selaux.ffmt(F): cells[(F, v)] for F in [float(x) for x in P["vfnull_f"]]}
+        variants[v] = {"per_f": per_f, "label": "; ".join(f"at f = {fk}: {c['summary']}" for fk, c in per_f.items())}
+    out = {"variants": variants, "per_set": per_set, "labels": {v: variants[v]["label"] for v in variants}}
+    out["label"] = variants[P["vfnull_variants"][0]]["label"]
+    if not vfnull_registered(P):                    # README 2.14: an exploration gives no reading
+        out["computed_labels_not_used"] = out["labels"]
+        out["label"] = VF_EXPLORATION
+        out["labels"] = {v: VF_EXPLORATION for v in variants}
+        for v in variants:
+            for c in variants[v]["per_f"].values():
+                c["computed_summary_not_used"] = c.pop("summary")
+                c["summary"] = VF_EXPLORATION
+            variants[v]["label"] = VF_EXPLORATION
+    return out
+
+
+def _vf_public(fit):
+    """A constrained fit for the record (theta as a list, with its components)."""
+    if fit is None:
+        return None
+    x = dict(fit)
+    x["theta"] = [float(t) for t in fit["theta"]]
+    mu, s, w = m0.mix_unpack(np.asarray(fit["theta"], float), fit["K"])
+    x["components"] = [{"mu": float(a), "sigma": float(b_), "weight": float(c)} for a, b_, c in zip(mu, s, w)]
+    return x
+
+
+def vfnull_check_a(C, P, rk, models, b):
+    """README 2.14 check (a) on R1-KFREE's record: status, params, the K = 1-6 data fits re-evaluated on the models at
+    each f (BIC within 1e-6, K, d by 2.1's rule within 1e-9), the power sets at each F (50 mocks per mechanism).
+    models: (f, variant) -> (model, star count). Returns (mismatches, nll per (f, variant) and K, power sets)."""
+    bad, nll_u, power = [], {}, {}
+    if rk.get("status") != "evaluated":
+        bad.append(f"r1_kfree.status={rk.get('status')!r}")
+    if not vfnull_params_ok(P, rk.get("params", {})):
+        bad.append("r1_kfree.params")
+    if bad:
+        return bad, nll_u, power
+    bins = list(rk.get("bins", []))
+    ib = bins.index(b) if b in bins else None
+    kmax = int(P["vfnull_kmax"])
+    for (f, v), (model, nsel) in models.items():
+        tag = f"{v}@f={selaux.ffmt(f)}"
+        try:
+            x = rk["data_fits"][selaux.ffmt(f)][v][ib]
+        except (KeyError, TypeError, IndexError):
+            bad.append(f"{tag}.missing")
+            continue
+        if int(x["n"]) != int(nsel):
+            bad.append(f"{tag}.n")
+        th = {int(K): np.asarray(t, float) for K, t in x["fits"].items()}
+        if sorted(th) != list(range(1, kmax + 1)):
+            bad.append(f"{tag}.fits.keys")
+            continue
+        nl = {K: float(model.mix_negll(t, K)[0]) for K, t in th.items()}
+        nll_u[(f, v)] = nl
+        bics = {K: float(m0.bic(nl[K], 3 * K - 1, model.cells.nstar)) for K in nl}
+        if any(abs(bics[K] - float(x["bic"].get(str(K), np.nan))) > 1e-6 or not np.isfinite(bics[K]) for K in bics):
+            bad.append(f"{tag}.bic")
+        kb = min(bics, key=lambda k: (bics[k], k))
+        if kb != int(x["k"]):
+            bad.append(f"{tag}.k")
+            continue
+        if kb == kmax and x.get("k5") is None:
+            bad.append(f"{tag}.k7.missing")
+            continue
+        vv = vf_rule_d(C, th[kb], kb, x.get("k5"))
+        if not abs(float(vv["d"]) - float(x["d"])) <= 1e-9:
+            bad.append(f"{tag}.d")
+    for F in [float(z) for z in P["vfnull_f"]]:
+        for v in P["vfnull_variants"]:
+            for mech in P["mechs"]:
+                rows = [r for r in rk.get("per_set", []) if r.get("kind") == "power" and float(r.get("f", -1)) == F
+                        and r.get("variant") == v and r.get("mech") == mech and int(r.get("bin", -1)) == b]
+                if len(rows) != 1 or len(rows[0]["d"]) != 50 or any(d_ is None for d_ in rows[0]["d"]):
+                    bad.append(f"power.{v}@f={selaux.ffmt(F)}.{mech}")
+                    continue
+                power.setdefault((F, v), {})[mech] = (list(rows[0]["d"]), list(rows[0]["valley"]))
+    return bad, nll_u, power
+
+
+def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
+    """R1-VFNULL (README 2.14, T-093). Writes r1_vfnull.json; r1_kfree.json is read, never written. recorded (tests):
+    {"r1_kfree": dict} in place of the file; data (tests): the catalogue frame in place of the download."""
+    import hashlib
+    t_start = time.time()
+    if hasattr(ctx, "record_suffix"):
+        ctx.record_suffix = "_vfnull"            # provenance_vfnull.json, run_info_vfnull.json
+    P2 = dict(P, kmax=int(P["vfnull_kmax"]))    # README 2.13's K rule (K = 1-6, K = 7 mode matching)
+    C = Ctx(P2)
+    df = data if data is not None else load(ctx, P)
+    Fl = flags(df, P)
+    A_all, E_all = df["age"].to_numpy(), df["eage"].to_numpy()
+    feh = df["feh"].to_numpy()
+    if data is None:
+        assert len(df) == P["n_rows"], f"row count {len(df)} != {P['n_rows']}"
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel_all = E_all / A_all
+    Fl = dict(Fl, s15=Fl["s15"] & (A_all > 0))   # as R1-ERRCAL and R1-KFREE
+    if recorded is not None:
+        rk, h_in = recorded["r1_kfree"], None
+    else:
+        rk = json.loads((HERE / "results" / "r1_kfree.json").read_text(encoding="utf-8"))
+        h_in = _sha256(HERE / "results" / "r1_kfree.json")
+    b = int(P["vfnull_bin"])
+    Fs = [float(x) for x in P["vfnull_f"]]
+    g = float(P["vfnull_g"])
+    fs_all = sorted(set(Fs) | {g})
+    vs = list(P["vfnull_variants"])
+    nulls = [(str(n), float(c)) for n, c in P["vfnull_nulls"]]
+    nmock = int(P["vfnull_n_mock"])
+    nstart, seed = int(P["selfit_nstart"]), int(P["seed"])
+    out = {"status": None, "post_hoc": True, "registered": vfnull_registered(P), "inputs_sha256": {"r1_kfree": h_in},
+           "threads": {**{k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")},
+                       "cpu_count": os.cpu_count()}}
+    lo, hi = P["r1_bins"][b]
+    mask = Fl["valid"] & (feh >= lo) & (feh < hi)
+    tab = _pass_table(P, A_all[mask], rel_all[mask], None, 1)
+    coef = m0.pass_coefs(tab)
+    pools = _pools(tab, rel_all[mask])
+    parent = (A_all[mask], E_all[mask])
+    models = {}
+    for f in fs_all:
+        for v in vs:
+            m = (Fl["s15"] if v != "Full" else Fl["valid"]) & (feh >= lo) & (feh < hi)
+            models[(f, v)] = (onedim(C, A_all[m], E_all[m], v != "Full", f=f, sel=R1_SEL_MODE[v],
+                                     ptab=coef if v == "S15E" else None), int(m.sum()))
+    # ---- check (a), before any constrained fit
+    bad, nll_u, power = vfnull_check_a(C, P, rk, models, b)
+    out["checks"] = {"reproduction_mismatches": bad}
+    if bad:
+        out["status"] = "not evaluable (reproduction)"
+        out["label"] = out["status"]
+        out["labels"] = {v: out["status"] for v in vs}
+        out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+        ctx.save("r1_vfnull", out)
+        return {"R1-VFNULL": out["label"], "status": out["status"]}
+    ib = list(rk["bins"]).index(b)
+    recfit = {(f, v): rk["data_fits"][selaux.ffmt(f)][v][ib] for f in fs_all for v in vs}
+    # ---- the data's constrained fits (null latents) at g and at each F
+    cfits, nullat, dfits_out = {}, {}, {}
+    for f in fs_all:
+        for v in vs:
+            x = recfit[(f, v)]
+            model = models[(f, v)][0]
+            th_rec = {int(K): np.asarray(t, float) for K, t in x["fits"].items()}
+            peaks_data = [float(t) for t in (x.get("peaks") or [])]
+            nu = min(nll_u[(f, v)].values())
+            for ic, (nm, c) in enumerate(nulls):
+                t0 = time.time()
+                fits = vf_data_fits(C, model, th_rec, c, vfnull_data_rngs(seed, P, f, v, ic + 1))
+                cfits[(f, v, nm)] = fits
+                ch = vf_null_choice(fits, model.cells.nstar)
+                ok = any(fits.get(int(K)) is not None for K in P["vfnull_k_lrt"])
+                rec = {"f": f, "variant": v, "null": nm, "c": c, "seconds": round(time.time() - t0, 1),
+                       "fits": {str(K): _vf_public(fx) for K, fx in fits.items()},
+                       "null_ok": bool(ok and ch is not None), "nll_u_kfree": nu}
+                if rec["null_ok"]:
+                    Kn, bics = ch
+                    fx = fits[Kn]
+                    nullat[(f, v, nm)] = (Kn, np.asarray(fx["theta"], float))
+                    keepf = {}
+                    for ref, nmf in ((2.7, "young_2p7"), (10.5, "old_10p5")):
+                        if peaks_data:
+                            t_ref = min(peaks_data, key=lambda t: abs(t - ref))
+                            keepf[nmf] = {"data_peak": t_ref,
+                                          "kept": bool(any(abs(t - t_ref) <= P["mode_match"] for t in fx["peaks"]))}
+                    ncs = [fits[int(K)]["nll"] for K in P["vfnull_k_lrt"] if fits.get(int(K)) is not None]
+                    rec.update({"null_K": int(Kn), "null_at_cap": bool(Kn == int(P["vfnull_kmax"])),
+                                "bic": {str(K): x_ for K, x_ in bics.items()}, "null": _vf_public(fx),
+                                "features": keepf, "T40": float(min(ncs) - min(nu, min(ncs)))})
+                dfits_out[f"{selaux.ffmt(f)}_{v}_{nm}"] = rec
+                ctx.log(f"R1-VFNULL data constrained fits f={f} {v} {nm}: null_ok={rec['null_ok']} ({rec['seconds']} s)")
+    null_ok_g = {(v, nm): (g, v, nm) in nullat for v in vs for nm, _ in nulls}
+    starts_kf = {(f, v): errmm_starts(recfit[(f, v)], int(P["vfnull_kmax"])) for f in fs_all for v in vs}
+    cstart = {key: {int(K): (fx["theta"] if fx is not None else None) for K, fx in fits.items()}
+              for key, fits in cfits.items()}
+    # ---- the data's T by the mock procedure, per (F, variant, null)
+    tdata, tdata_rec = {}, {}
+    for F in Fs:
+        for v in vs:
+            for ic, (nm, c) in enumerate(nulls):
+                tk = f"{selaux.ffmt(F)}_{v}_{nm}"
+                if (F, v, nm) not in nullat:
+                    tdata[(F, v, nm)] = None
+                    tdata_rec[tk] = {"T": None, "status": VF_CFIT}
+                    continue
+                ro, ri = vfnull_data_rngs(seed, P, F, v, ic + 1, mock_procedure=True)
+                res = errmm_boot_fit(C, {"variant": v, "_starts": starts_kf[(F, v)]}, parent[0], parent[1], v, (ro, ri),
+                                     nstart, F, keep_fits=True)
+                if res.get("fit_fail"):
+                    tdata[(F, v, nm)] = None
+                    tdata_rec[tk] = {"T": None, "status": "fit error"}
+                    continue
+                fits_u, model = res.pop("_fits"), res.pop("_model")
+                cr = vf_mock_constrained(C, model, fits_u, cstart[(F, v, nm)], c, ro)
+                tdata[(F, v, nm)] = cr["T"]
+                tdata_rec[tk] = {**{k: res.get(k) for k in ("d", "valley", "k", "valley_t", "n")}, **cr}
+                ctx.log(f"R1-VFNULL data T at F={F} {v} {nm}: computed")
+    out["data_fits"] = dfits_out
+    out["data_T"] = tdata_rec
+    # ---- parts A, B and the bootstrap, checkpointed per mock
+    sets = vfnull_sets(P)
+    base = _sel_key(P, df)
+    key = hashlib.sha256((base + json.dumps({"r1_kfree": h_in}, sort_keys=True)).encode()).hexdigest()[:24]
+    root = _store_root(ctx, store_root, "s010_vfnull_mocks")
+    store = selaux.MockStore(root, key, name="R1-VFNULL", rule="README 2.14")
+    ctx.log(f"R1-VFNULL checkpoints: {store.dir} ({'resumed with consent' if store.resumed else 'new or continued'})")
+    side = Path(store.dir) / "vfnull_data_fits.json"     # README 2.14 (as 2.8 amendment 11)
+    fixed = {"data_fits": {k: {kk: vv for kk, vv in r.items() if kk != "seconds"} for k, r in dfits_out.items()},
+             "data_T": tdata_rec}
+    cur = json.dumps(fixed, sort_keys=True, default=float)
+    if side.exists():
+        if side.read_text(encoding="utf-8") != cur:
+            store.release()
+            raise RuntimeError("R1-VFNULL refused: the data fits differ from the first session's (the same thread "
+                               "settings are required in every session, README 2.14)")
+    else:
+        side.write_text(cur, encoding="utf-8")
+    nsel = {v: models[(Fs[0], v)][1] for v in vs}
+
+    def run_one(s, rngs):
+        v, F = s["variant"], s["F"]
+        D = {"variant": v, "_n": nsel[v], "_starts": starts_kf[(F, v)]}
+        if s["part"] == "boot":
+            rs, ro, ri, r = rngs
+            idx = errmm_resample(len(parent[0]), r, int(P["vfnull_n_boot"]), rs)
+            res = errmm_boot_fit(C, D, parent[0][idx], parent[1][idx], v, (ro, ri), nstart, F, keep_fits=True)
+            if res.get("fit_fail"):
+                return dict(res, r=r)
+            fits_u = res.pop("_fits")
+            res.pop("_model")
+            v5 = m0.valley(C.grid, m0.mix_cells(C.grid, np.asarray(fits_u[5][0], float), 5), lo=P["valley_lo"],
+                           hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"])
+            res.update({"r": r, "d_k5": float(v5["d"]), "valley_k5": bool(v5["valley"]),
+                        "valley_t_k5": (float(v5["t"]) if v5["t"] is not None else None)})
+            return res
+        rng0, rng1 = rngs
+        lat = nullat.get((s["draw"], v, s["null"]))
+        if lat is None:                           # README 2.14: no null latent (the reading is not evaluable)
+            return {"gen_fail": True, "null_missing": True, "d": None, "valley": None, "k": None, "pass_rate": None}
+        Kn, thn = lat
+        try:
+            cat, par = floor2_catalogue(C, nsel[v], v, floor2_mixture_sampler(thn, Kn, rng0, P["tmax"]), s["mech"],
+                                        rng0, pools, s["draw"])
+        except RuntimeError:
+            return {"gen_fail": True, "d": None, "valley": None, "k": None, "pass_rate": None}
+        try:
+            res = selfit_fits(C, D, cat, par, (rng0, rng1), nstart, f=F, keep_fits=True)
+        except RuntimeError as exc:               # README 2.13 / 2.14: a fit error cuts like a generator failure
+            return {"gen_fail": True, "fit_fail": True, "fit_error": str(exc)[:200], "d": None, "valley": None,
+                    "k": None, "pass_rate": None}
+        fits_u, model = res.pop("_fits"), res.pop("_model")
+        cr = vf_mock_constrained(C, model, fits_u, cstart[(F, v, s["null"])], s["c"], rng0)
+        res.update({"gen_fail": False, **cr})
+        return res
+
+    bysk = {s["k"]: s for s in sets}
+
+    def make_rng(k, j):
+        return vfnull_rngs(seed, P, bysk[k], j)
+    try:
+        results, state, proj_log = selaux.run_mock_sets(sets, nmock, store, run_one, make_rng, P["vfnull_stop_h"],
+                                                        ctx.log, cut=vfnull_cut, name="R1-VFNULL", rule="README 2.14")
+        mock_info = {"n_sets": len(sets), "projections": proj_log, "elapsed_h_total": store.elapsed_s() / 3600,
+                     "resumed": store.resumed, "resumes": store.resumes(),
+                     "stop_limit_h": store.limit_h if store.limit_h is not None else P["vfnull_stop_h"],
+                     "memory_peak_mb": selaux.peak_memory_mb()}
+    finally:
+        store.release()
+    edata = {"null_ok_g": null_ok_g}
+    for F in Fs:
+        for v in vs:
+            x = recfit[(F, v)]
+            dec = ((((rk.get("variants") or {}).get(v, {}).get("per_f") or {}).get(selaux.ffmt(F)) or {}).get("bins")
+                   or [{}])
+            edata[(F, v)] = {"d": float(x["d"]), "valley": bool(x["valley"]), "power": power[(F, v)],
+                             "power_model_invalid": bool(dec[0].get("power_model_invalid", False)),
+                             "T_data": {nm: tdata.get((F, v, nm)) for nm, _ in nulls},
+                             "null_ok": {nm: (F, v, nm) in nullat for nm, _ in nulls}}
+    ev = vfnull_evaluate(P2, sets, results, {k: st["times"] for k, st in state.items()}, edata)
+    out.update(ev)
+    out["status"] = "evaluated" if vfnull_registered(P) else "exploration (no reading)"
+    out["mocks"] = mock_info
+    out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+    ctx.save("r1_vfnull", out)
+    return {"R1-VFNULL": out["label"], "labels": out["labels"], "status": out["status"]}
