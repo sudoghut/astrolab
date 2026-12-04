@@ -28,6 +28,7 @@ import fwd012 as FW
 import data012 as D
 import kin012 as K
 import model012 as M
+import pow012 as PW
 import stats012 as S
 import store012 as C
 import t2cal012 as T
@@ -154,6 +155,15 @@ PARAMS = {
     # R22-FWD-SC (README 4.17, T-090): self-consistent priors per zero point
     "fwdsc_n_random_starts": 4,
     "fwdsc_pit_dmax": 0.05,
+    # T2-POW (README 4.18, T-076): used only by parts == ["t2pow"]
+    "t2pow_n": 100,
+    "t2pow_n_ppc": 5,
+    "t2pow_pow": [1.391, 4.559, 0.2285],
+    "t2pow_mmax_kpc": 40,
+    "t2pow_lf_mh_max": -1.5,
+    "t2pow_g2_sigma": 2.7,
+    "t2pow_err_scale": [1.1, 1.2, 1.3],
+    "t2pow_zp": [0.0, 0.04],
     # running
     "parts": ["t1", "t2", "t3", "t4", "t5", "t6"],
     "timing_evals": 5,
@@ -208,6 +218,18 @@ T2CAL_REGISTERED = {"t2cal_sigma_grid": [2.7, 3.0, 3.3, 3.6], "t2cal_n_sigma": 1
                     "t2cal_ks_bad": 0.10, "t2cal_rep_tol_kpc": 0.005, "t2cal_close_tol": [0.005, 0.005],
                     "t2cal_sigq_tol": 0.03, "t2cal_reduce_h": 15, "t2cal_n_reduced": 50,
                     "t2cal_ext": [3.6, 2.5]}
+
+# README 4.18: a formal T2-POW run is parts == ["t2pow"] with these registered values, T2-CAL's PPC thresholds
+# and extinction, and every FORMAL_FIXED value except parts.
+T2POW_PARTS = ["t2pow"]
+T2POW_REGISTERED = {"t2pow_n": 100, "t2pow_n_ppc": 5, "t2pow_pow": [1.391, 4.559, 0.2285], "t2pow_mmax_kpc": 40,
+                    "t2pow_lf_mh_max": -1.5, "t2pow_g2_sigma": 2.7, "t2pow_err_scale": [1.1, 1.2, 1.3],
+                    "t2pow_zp": [0.0, 0.04], "t2cal_ks_good": 0.05, "t2cal_ks_bad": 0.10, "t2cal_ext": [3.6, 2.5]}
+# PARAMS keys added after the formal T2 run (results/t2.json): not compared with its recorded params
+LATER_PREFIXES = ("t2cal_", "chk_", "fwd_", "fwdsc_", "t2pow_")
+# T2-POW baseline refit (sigma_plx x 1.0, the formal zero point) must reproduce t2.json's sigma-hat (ii) within this
+# (kpc) before any mock is drawn; a module constant, not a PARAMS knob.
+T2POW_BASELINE_TOL = 1e-3
 
 
 def rng_for(seed, name):
@@ -945,6 +967,10 @@ def main(ctx):
         raise ValueError('R22-CHK runs alone: parts = ["chk"] (README 4.14)')
     if list(P["parts"]) == T2CAL_PARTS:
         return main_t2cal(ctx, P)
+    if list(P["parts"]) == T2POW_PARTS:
+        return main_t2pow(ctx, P)
+    if "t2pow" in P["parts"]:
+        raise ValueError('T2-POW runs alone: parts = ["t2pow"] (README 4.18)')
     if list(P["parts"]) == FWD_PARTS:
         return main_fwd(ctx, P)
     if list(P["parts"]) == FWDSC_PARTS:
@@ -1473,12 +1499,12 @@ def t2cal_records(ctx, P):
     if [float(x) for x in ext] != [float(x) for x in P["t2cal_ext"]]:
         raise T2calStop(f"records: t2.json extinction {ext} differs from t2cal_ext {P['t2cal_ext']}")
     # every PARAMS entry that the formal T2 depended on must equal the formal run's (not run-only keys, and not
-    # the chk_* / t2cal_* keys added after it)
+    # the keys added after it: LATER_PREFIXES)
     tp = t2.get("params")
     if not isinstance(tp, dict):
         raise T2calStop("records: t2.json has no params")
     diff = {k: (P[k], tp.get(k, "<missing>")) for k in P
-            if k not in _RUN_ONLY and not k.startswith(("t2cal_", "chk_")) and tp.get(k, "<missing>") != P[k]}
+            if k not in _RUN_ONLY and not k.startswith(LATER_PREFIXES) and tp.get(k, "<missing>") != P[k]}
     if diff:
         raise T2calStop(f"records: PARAMS differ from the formal run's t2.json params: {diff}")
     return rec
@@ -1625,6 +1651,7 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     check_c = None
     if checks_b is None and q_pt is not None:
         cq = _set(store, P, mi, k, "b", "qclose", n_close_b, nb5, sig_q, q_pt, bmin)
+        spent += sum(m["secs"] for m in cq)
         sq = _summ(cq, "q", "Part B closure")
         sf = _summ(cq, "sigma_flat", "Part B closure")
         closeB = abs(sq["median"] - rec["q_hat"]) <= float(P["t2cal_close_tol"][1])
@@ -1648,6 +1675,7 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     comp = {}
     for qv in comp_qs:
         cs = _set(store, P, mi, k, "b", f"qc{qv:.1f}", n_comp, nb5, sig_q, qv, bmin, completeness=True)
+        spent += sum(m["secs"] for m in cs)
         sm = _summ(cs, "q", f"completeness q {qv:.1f}")
         lb = (sm["median"] - T.Z95 * T.MAD_TO_SIGMA * sm["mad"]) if dec["reduced"] else sm["p2_5"]
         comp[f"{qv:g}"] = {"summary": sm, "lower_bound": lb}
@@ -1658,7 +1686,9 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     if beltA["monotone"]:
         f_lo, f_hi = T.f5_interval(M.f5_sph, beltA["lower"], beltA["upper"])
         out["f5"] = {"point": (M.f5_sph(sig_pt) if sig_pt is not None else None), "lower": f_lo, "upper": f_hi}
-    # --- PPCs
+    # --- PPCs (their generation time counts in compute_hours, README 4.18 (3))
+    import time
+    t_ppc = time.perf_counter()
     data_all = T.ppc_columns(arr["l"], arr["b"], arr["parallax"], arr["g"], arr["bp_rp"])
     data_5 = {kk: v[m5] for kk, v in data_all.items()}
     npp = int(P["t2cal_n_ppc"])
@@ -1676,6 +1706,7 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     yard = (T.ks_d(np.concatenate(y30), np.concatenate(y33))
             if y30 and y33 else None)
     out["ppc"] = {"spherical": sph, "flattened": flat, "yardstick_d_plx_3_0_vs_3_3": yard}
+    spent += time.perf_counter() - t_ppc
 
     # --- labels and tags
     lab_s = T.sigma_label(checks_a, closeA if sig_pt is not None else None, beltA.get("lower"), beltA.get("upper")) \
@@ -1689,6 +1720,193 @@ def run_t2cal(P, ctx, store, mh, load, rec):
     out["labels"] = {"sigma_true": T.tag(lab_s, sph["class"]), "f5": T.tag(lab_f, sph["class"]),
                      "q_true": T.tag(lab_q, flat["class"] if flat else None), "ppc_spherical": sph["class"],
                      "ppc_flattened": flat["class"] if flat else "not run (no q point value)"}
+    # README 4.18 (3): every mock set (Part A, its closure, Part B, its closure, the completeness sets, the PPCs)
     out["compute_hours"] = round(spent / 3600.0, 3)
     ctx.log(f"T2-CAL: {out['labels']}")
+    return out
+
+
+# =============================================================================================
+# T2-POW (README 4.18, T-076): its own branch, dispatched at the top of main(). It reads results/t2.json and
+# results/t2cal.json and writes only results/t2pow.json (records with the suffix _t2pow), never load.json,
+# summary.json, t1-t6, r22_chk.json or t2cal.json. No checkpoints (README 4.18 'Run'). StopRun and record
+# failures are saved as "not evaluable"; unexpected exceptions propagate and write nothing.
+
+def check_t2pow_params(P):
+    off = {k: P[k] for k, v in T2POW_REGISTERED.items() if P[k] != v}
+    off |= {k: P[k] for k, v in FORMAL_FIXED.items() if k != "parts" and P[k] != v}
+    if P["first_download"] is not False:
+        off["first_download"] = P["first_download"]
+    if off:
+        raise ValueError(f"a formal T2-POW run needs the registered t2pow_* and FORMAL_FIXED values of README 4.18: {off}")
+
+
+def t2cal_record_path():
+    """The committed T2-CAL record (results/t2cal.json); tests patch this."""
+    return HERE / "results" / "t2cal.json"
+
+
+def t2pow_cal_record():
+    import json
+    p = Path(t2cal_record_path())
+    if not p.exists():
+        raise T2calStop("records: results/t2cal.json missing")
+    try:
+        return PW.t2cal_inputs(json.loads(p.read_text(encoding="utf-8")))
+    except (KeyError, TypeError, ValueError) as e:
+        raise T2calStop(f"records: t2cal.json unusable: {e}") from None
+
+
+def _t2pow_not_evaluable(ctx, P, e):
+    out = {"status": "not evaluable", "reason": f"stopped: {e.args[0]}", "params": P}
+    ctx.save("t2pow", out)
+    ctx.log(f"T2-POW not evaluable: {e.args[0]}")
+    return {"status": out["status"], "reason": out["reason"]}
+
+
+def main_t2pow(ctx, P):
+    if is_formal_run(ctx):
+        check_t2pow_params(P)           # raises before anything is read: nothing is written
+    ctx.record_suffix = "_t2pow"
+    try:
+        paths = fetch_files(ctx, dict(P, first_download=False))      # cache only (README 4.18)
+        mh, kin, joined, load = load_and_check(paths, P, ctx)
+        if load["L2"]["t2_columns_missing"]:
+            raise D.StopRun(f"L2: T2 columns missing: {load['L2']['t2_columns_missing']}")
+        rec = t2cal_records(ctx, P)      # t2.json: extinction (= t2cal_ext), sigma-hat (ii), flattened sigma-hat
+        cal = t2pow_cal_record()
+    except (D.StopRun, T2calStop) as e:
+        return _t2pow_not_evaluable(ctx, P, e)
+    try:
+        res = run_t2pow(P, ctx, mh, load, rec, cal)
+    except T2calStop as e:
+        return _t2pow_not_evaluable(ctx, P, e)
+    ctx.save("t2pow", res | {"params": P})
+    return {"status": res["status"], "reading": res["reading"]}
+
+
+def t2pow_gen(P, mi, arm, i, n_target):
+    """One T2-POW mock (README 4.18 (1)): stream rng_for(seed, "t2pow_<arm>_<i>"), full footprint."""
+    a = mi["arms"][arm]
+
+    def gen():
+        return M.simulate(rng_for(P["seed"], f"t2pow_{arm}_{i}"), n_target, sigma=a["sigma"], q=a["q"], lf=a["lf"],
+                          ext=mi["ext"], errs=mi["errs"], R0=P["R0_kpc"], zp=P["plx_zp_mas"],
+                          declared=mi["declared"], pos=a["pos"])
+    return gen
+
+
+def t2pow_fit(P, k, sim):
+    """Version (ii) spherical sigma-hat (the quantity T2-CAL's Part A maps) and the colour statistics."""
+    s = M.fit_sigma(lik_from_sim(sim, "ii", P, k), bounds=tuple(P["sigma_bounds_kpc"]))["sigma"]
+    return {"ii": float(s), "colour": M.colour_stats(sim["b"], sim["bp_rp"]).tolist()}
+
+
+def t2pow_arms(P, lf, lf_r):
+    """README 4.18 (1): P1 (power law, formal LF), P2 (power law, restricted LF), G2 (Gaussian, restricted LF)."""
+    rc, alpha, qp = (float(x) for x in P["t2pow_pow"])
+    R0, mmax = float(P["R0_kpc"]), float(P["t2pow_mmax_kpc"])
+
+    def pos(rng, n):
+        return M.draw_positions_pow(rng, n, rc, alpha, qp, R0, mmax)
+    return {"P1": {"lf": lf, "pos": pos, "sigma": None, "q": None},
+            "P2": {"lf": lf_r, "pos": pos, "sigma": None, "q": None},
+            "G2": {"lf": lf_r, "pos": None, "sigma": float(P["t2pow_g2_sigma"]), "q": 1.0}}
+
+
+def t2pow_refit_variants(P, arr):
+    """README 4.18 (2): (kind, value, star arrays, PARAMS) for sigma_plx scaled and the zero point changed, one
+    at a time."""
+    return ([("err_scale", float(s), dict(arr, parallax_error=arr["parallax_error"] * float(s)), P)
+             for s in P["t2pow_err_scale"]]
+            + [("zp_mas", float(z), arr, dict(P, plx_zp_mas=float(z))) for z in P["t2pow_zp"]])
+
+
+def t2pow_baseline_variant(P, arr):
+    """The baseline refit: sigma_plx x 1.0 and the formal zero point, built as the five refits."""
+    return [("baseline", 1.0, dict(arr, parallax_error=arr["parallax_error"] * 1.0), P)]
+
+
+def t2pow_refits(P, arr, k, sigma_data, variants=None):
+    """The data's version (ii) sigma-hat for each variant, built as the formal T2a version (ii) fit
+    (lik_from at the formal nodes, fit_sigma within sigma_bounds_kpc)."""
+    import time
+    bnd = tuple(P["sigma_bounds_kpc"])
+    out = []
+    for kind, val, a, PP in (t2pow_refit_variants(P, arr) if variants is None else variants):
+        t0 = time.perf_counter()
+        f = M.fit_sigma(lik_from(a, "ii", PP, k), bounds=bnd)
+        out.append(PW.refit_record(kind, val, f["sigma"], M.at_bound(f["sigma"], *bnd, tol=P["bound_tol_kpc"]),
+                                   M.f5_sph(f["sigma"]), sigma_data, time.perf_counter() - t0))
+    return out
+
+
+def run_t2pow(P, ctx, mh, load, rec, cal):
+    import time
+    lo, hi = P["t2_mh_range"]
+    arr = t2_arrays(mh, lo, hi)
+    n = int(arr["l"].size)
+    k = int(P["grid_nodes"])
+    good, bad = float(P["t2cal_ks_good"]), float(P["t2cal_ks_bad"])
+    lf, errs, mrec = mock_inputs(mh, P)
+    lf_r, _, mrec_r = mock_inputs(mh, dict(P, lf_mh_max=float(P["t2pow_lf_mh_max"])))
+    mi = {"errs": errs, "ext": tuple(float(x) for x in rec["ext"]), "declared": sim_cuts(load),
+          "arms": t2pow_arms(P, lf, lf_r)}
+    sigma_data = float(rec["sigma_hat_ii"])
+    data_stats = M.colour_stats(arr["b"], arr["bp_rp"])
+    data_cols = T.ppc_columns(arr["l"], arr["b"], arr["parallax"], arr["g"], arr["bp_rp"])
+    nm, npp = int(P["t2pow_n"]), int(P["t2pow_n_ppc"])
+    out = {"status": "evaluated", "sample": {"n": n}, "records": rec,
+           "mock_inputs": {"formal_lf": mrec, "restricted_lf": mrec_r}, "sigma_data_ii": sigma_data}
+    spent = 0.0
+    # baseline refit before any mock: it must reproduce the formal sigma-hat (ii)
+    t0 = time.perf_counter()
+    base = t2pow_refits(P, arr, k, sigma_data, t2pow_baseline_variant(P, arr))[0]
+    spent += time.perf_counter() - t0
+    base["tol_kpc"] = T2POW_BASELINE_TOL
+    base["passed"] = bool(abs(base["shift_kpc"]) <= T2POW_BASELINE_TOL)
+    out["data_refits"] = [base]
+    if not base["passed"]:
+        out["status"] = "not evaluable (baseline refit)"
+        out["reading"] = "not evaluable (baseline refit)"
+        out["compute_seconds"] = round(spent, 1)
+        out["compute_hours"] = round(spent / 3600.0, 3)
+        ctx.log(f"T2-POW not evaluable: baseline refit {base['sigma_ii']:.6f} vs {sigma_data:.6f} kpc")
+        return out
+    arms, readings, classes = {}, {}, {}
+    for arm in PW.ARMS:
+        fits, cols, secs = [], [], 0.0
+        for i in range(nm):
+            t0 = time.perf_counter()
+            sim = t2pow_gen(P, mi, arm, i, n)()
+            if i < npp:          # the PPC pools the arm's first n_ppc mocks
+                cols.append(T.ppc_columns(sim["l"], sim["b"], sim["plx"], sim["g"], sim["bp_rp"]))
+            fits.append(t2pow_fit(P, k, sim))
+            secs += time.perf_counter() - t0
+        spent += secs
+        vals = [f["ii"] for f in fits]
+        summ = PW.arm_summary(vals, P["sigma_bounds_kpc"], tol=0.05)
+        if summ["n"] == 0:
+            raise T2calStop(f"arm {arm}: no finite sigma-hat")
+        col = np.nanmedian(np.array([f["colour"] for f in fits], float), axis=0)
+        ppc = (T.ppc(data_cols, cols, T.PPC_JUDGED_SPH, T.PPC_B_BINS_SPH, good, bad, per_bin_plx=True)
+               if cols else None)
+        readings[arm] = PW.arm_reading(summ, sigma_data)
+        classes[arm] = ppc["class"] if ppc else None
+        arms[arm] = {"sigma_ii": summ, "reading": readings[arm], "colour_ssd_vs_data": M.colour_ssd(col, data_stats),
+                     "colour_stats_median": col.tolist(), "ppc": ppc, "n_mocks": nm, "n_ppc": len(cols),
+                     "compute_s": round(secs, 1), "sigma_ii_values": [round(v, 5) for v in vals]}
+        ctx.log(f"T2-POW {arm}: median {summ['median']:.4f} kpc, {readings[arm]}, PPC {classes[arm]} ({secs:.0f} s)")
+    out["arms"] = arms
+    out["data_colour_stats"] = data_stats.tolist()
+    out["reading"] = PW.overall_reading(readings, classes)
+    out["lf_effect"] = PW.lf_effect(arms["G2"]["sigma_ii"], arms["G2"]["ppc"], cal)
+    t0 = time.perf_counter()
+    out["data_refits"] += t2pow_refits(P, arr, k, sigma_data)
+    spent += time.perf_counter() - t0
+    out["sigma_q_rule"] = PW.sigma_q_rule(cal["grid"], cal["medians_ii"], float(rec["flat_sigma"]))
+    out["t2cal_record"] = cal
+    out["compute_seconds"] = round(spent, 1)
+    out["compute_hours"] = round(spent / 3600.0, 3)
+    ctx.log(f"T2-POW: {out['reading']}; sigma_q rule {out['sigma_q_rule']['value']}")
     return out

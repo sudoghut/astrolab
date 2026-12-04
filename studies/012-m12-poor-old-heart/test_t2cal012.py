@@ -264,7 +264,7 @@ def test_t2cal_pause_resume_and_persisted_reduction(tmp_path, monkeypatch):
 
 def test_parts_guard(tmp_path, monkeypatch):
     run = _import("run")
-    assert run.PARAMS["parts"] in (run.ALL_PARTS, run.CHK_PARTS, run.T2CAL_PARTS)
+    assert run.PARAMS["parts"] in (run.ALL_PARTS, run.CHK_PARTS, run.T2CAL_PARTS, run.T2POW_PARTS)
     for k, v in run.T2CAL_REGISTERED.items():
         assert run.PARAMS[k] == v
     P = dict(run.PARAMS)

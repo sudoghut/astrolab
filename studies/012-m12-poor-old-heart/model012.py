@@ -364,6 +364,32 @@ def draw_positions(rng, n, sigma, q, R0):
     return l, b, d
 
 
+def pow_m_cdf(rc, alpha, mmax=40.0, ngrid=40001):
+    """Grid in m on [0, mmax] and the normalised CDF of p(m) ∝ m² (m² + rc²)^(-α/2) (trapezoid rule)."""
+    m = np.linspace(0.0, float(mmax), int(ngrid))
+    p = m * m * (m * m + float(rc) ** 2) ** (-0.5 * float(alpha))
+    cdf = np.concatenate([[0.0], np.cumsum(0.5 * (p[1:] + p[:-1]) * np.diff(m))])
+    return m, cdf / cdf[-1]
+
+
+def draw_positions_pow(rng, n, rc, alpha, q, R0, mmax=40.0, ngrid=40001):
+    """README 4.18: the cored power law ρ ∝ (m² + rc²)^(-α/2), m² = x² + y² + z²/q² (Galactocentric), drawn to
+    m ≤ mmax: m by inverse-CDF sampling on a fine grid, the direction isotropic, z scaled by q. The geometry
+    mirrors draw_positions: x - R0, y, z are Galactocentric, (l, b, d) heliocentric with the Centre at l = 0."""
+    mg, cdf = pow_m_cdf(rc, alpha, mmax, ngrid)
+    m = np.interp(rng.random(n), cdf, mg)
+    uz = rng.uniform(-1.0, 1.0, n)
+    ph = rng.uniform(0.0, 2.0 * np.pi, n)
+    st = np.sqrt(1.0 - uz * uz)
+    x = m * st * np.cos(ph) + R0
+    y = m * st * np.sin(ph)
+    z = q * m * uz
+    d = np.sqrt(x * x + y * y + z * z)
+    l = np.degrees(np.arctan2(y, x))
+    b = np.degrees(np.arcsin(z / d))
+    return l, b, d
+
+
 def apply_extra_cuts(declared, vals):
     """L6-declared cuts (README 3): {quantity: [{"side", "c"}]} applied to simulated observed values."""
     ok = np.ones(next(iter(vals.values())).size, bool)
@@ -380,9 +406,11 @@ def apply_extra_cuts(declared, vals):
 
 def simulate(rng, n_target, *, sigma, q, lf, ext, errs, R0=8.2, zp=0.02, declared=None, bmin=0.0,
              completeness=False, dlim=(0.5, 30.0), bp_max=15.5, col=(1.0, 3.5), plx_max=1.0,
-             field=30.0, batch=None, max_draws=50_000_000):
+             field=30.0, batch=None, max_draws=50_000_000, pos=None):
     """Draw mock stars until n_target pass every cut (README 4.3 'Observed quantities' and 'Size').
-    ext = (a, b_d). Returns a dict of arrays of the accepted stars (in draw order)."""
+    ext = (a, b_d). Returns a dict of arrays of the accepted stars (in draw order).
+    pos: None (the Gaussian of sigma, q via draw_positions) or a callable (rng, n) -> (l, b, d) used
+    instead (README 4.18); sigma and q are then ignored."""
     a, b_d = ext
     mg0_all, c0_all, bpg0_all = lf.intrinsic(a, b_d)
     keep = {k: [] for k in ("l", "b", "plx", "err", "g", "bp_rp", "bp")}
@@ -391,7 +419,7 @@ def simulate(rng, n_target, *, sigma, q, lf, ext, errs, R0=8.2, zp=0.02, declare
     while got < n_target:
         if drawn > max_draws:
             raise RuntimeError("mock acceptance too low")
-        l, b, d = draw_positions(rng, batch, sigma, q, R0)
+        l, b, d = draw_positions(rng, batch, sigma, q, R0) if pos is None else pos(rng, batch)
         drawn += batch
         m = (np.abs(l) < field) & (np.abs(b) < field) & (d > dlim[0]) & (d < dlim[1]) & (np.abs(b) >= bmin)
         if completeness:   # README 4.4 false-positive mocks: c(b, d), random thinning, not in the fit
