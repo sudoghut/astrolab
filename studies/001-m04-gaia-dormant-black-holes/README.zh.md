@@ -510,8 +510,11 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   还没有看过 5296919570584886016 附近的任何行。
 - *重试（一次，经镜像，用 `ctx.http`）。* GALEX：在该源 DR3 位置 5 角秒内取 `II/335/galex_ais` 的 ASU TSV（`-c.rs=5`；列 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag；与 Gaia 位置的角距由我们计算）。
   SIMBAD：T-088 的两条 ADQL 查询不变（先按标识符 `Gaia DR3 <id>`，再 5 角秒锥形查询），以 CSV 发送到 CfA 的 sim-tap 同步端点。DR3 位置沿用 T-088 的（已在记录中）。约 10 kB。
+  不是预期表格的回复（缺少 RAJ2000、DEJ2000 与 NUVmag 的 ASU 回复；第一行不是 CSV 表头的 SIMBAD 回复，例如以 HTTP 200 返回的错误页面）算作查询失败；任何查询失败都会记录，只有下载上限的错误像本项目各处一样会停止运行。
+  探测的回复在缓存中（`astrolab.fetch`，注记"T-089 endpoint probe"）并记在 `log.md`。
 - *读数。* T-088 的读数 2（紫外）与读数 3（SIMBAD），不变；镜像查询失败或没有返回表格时为"not evaluable"。
-- *冻结。* 运行写出 `results/catalogue_record.json`，内含已提交的 T-088 记录（从已提交的 `summary.json` 的 `post_hoc_dr4.t088.record` 复制，不重新查询）与 T-089 的记录，以及日期与端点。
+- *冻结。* 运行写出 `results/catalogue_record.json`，内含已提交的 T-088 记录（从已提交的 `summary.json` 的 `post_hoc_dr4.t088.record` 复制，不重新查询；没有时为"not available"，T-089 为"not evaluable"）与 T-089 的记录，以及日期与端点。
+  它与其他结果文件一起在整次运行成功后才写出，所以冻结在第一次成功运行时生效；无法读取的冻结文件会在写出任何内容之前停止运行。
   之后的每次运行都读取此文件、不发送星表查询，所以重跑不会改变 `summary.json`；`summary.json` 增加 `post_hoc_dr4.t089`（T-089 的记录），`post_hoc_dr4.t088.record` 保持原记录。若镜像也失败，冻结的就是"not evaluable"。修改冻结文件需要新的待办条目。
 - *预期（现在写明，同 T-088）。* GALEX 的 NUV 探测不确定（G 约 11.5，b 约 −11° 的冷巨星；GALEX AIS 避开了银盘的部分区域）；SIMBAD 收录该源，可能没有光谱型。
 - *范围。* 不对内层三星作推断（T-088 的读数 2 仍适用：定量的紫外检验需要本项目已核实输入之外的恒星大气模型）。
@@ -542,7 +545,7 @@ DR3 表共有约 443k 个解；我们从不下载它。质量
 | 目标、对照与幸存者的解 | DR4 `nss_two_body_orbit` JOIN `gaia_source` LEFT JOIN `astrophysical_parameters` | 已解析的 id | < 500 行 |
 | 筛选 | 与 DR3 相同的查询，用于 DR4 schema | 相同的切割 | 发布日计数；DR3 为 3,343。超过 50,000：S1-DR4 不通过并首先记录（运行手册第 2 步） |
 | 事后 T-085 参考样本（2026-12-03） | DR4 `nss_two_body_orbit` JOIN `gaia_source`（异步） | f / sin³ i < 0.02 M☉ 的 AstroSpectroSB1 巨星，`MOD(source_id, 11) = 0`（第 2 节 T-085） | 已计数：2,738 行（不取子样本 29,315 行），约 3 MB |
-| 事后 T-088 公开星表记录（2026-12-03） | 按编号查 `gaiadr3.gaia_source`；VizieR `II/335/gr6x7`（GALEX）5 角秒锥形查询；SIMBAD 按标识符（查不到时 5 角秒锥形查询） | 仅 5296919570584886016（第 2 节 T-088） | 3–4 次单行查询，约 10 kB |
+| 事后 T-088 公开星表记录（2026-12-03；已由 T-089 取代：表名有误且 CDS 不可用） | 按编号查 `gaiadr3.gaia_source`；VizieR `II/335/gr6x7`（GALEX）5 角秒锥形查询；SIMBAD 按标识符（查不到时 5 角秒锥形查询） | 仅 5296919570584886016（第 2 节 T-088） | 3–4 次单行查询，约 10 kB |
 | 事后 T-089 重试（2026-12-03） | CfA 镜像：VizieR ASU `II/335/galex_ais`（GALEX GUVcat_AIS GR6+7）5 角秒锥形查询；SIMBAD sim-tap（`simbad.cfa.harvard.edu`），T-088 的两条查询；之后冻结在 `results/catalogue_record.json` | 仅 5296919570584886016（第 2 节 T-089） | 2–3 次单行请求，约 10 kB，一次 |
 | DR3 参考值 | `results/dr3/`（归档的 DR3 运行：周期及其误差、a0、所用 M1；`reference_ids.json` 含 109 个 id 的 DR3 位置和 G，在 2026-11-25 之前的 DR3 重跑中获取） | 已提交的文件 | < 1 MB |
 

@@ -955,11 +955,12 @@ def t089_record(ctx, position):
     position of T-088's record; T-088's readings 2 and 3. Query failures are recorded, never fatal."""
     from urllib.parse import quote, urlencode
     rec = {"endpoints": {"galex": f"{CFA_VIZIER_ASU} -source={GALEX_TABLE}", "simbad": CFA_SIMBAD_TAP}}
-    if not isinstance(position, dict) or position.get("ra") is None:
+    ra = _num(position.get("ra")) if isinstance(position, dict) else None
+    dec = _num(position.get("dec")) if isinstance(position, dict) else None
+    if ra is None or dec is None:
         rec["uv_reading"] = rec["simbad_reading"] = "not evaluable"
         rec["status"] = "not evaluable (no DR3 position in T-088's record)"
         return rec
-    ra, dec = float(position["ra"]), float(position["dec"])
     try:
         url = CFA_VIZIER_ASU + "?" + urlencode({"-source": GALEX_TABLE, "-c": f"{ra:.7f} {dec:+.7f}", "-c.rs": "5",
                                                  "-out.max": "50", "-out": ",".join(GALEX_COLS)})
@@ -968,6 +969,9 @@ def t089_record(ctx, position):
         if "#Table" not in text and "#Name" not in text:
             raise RuntimeError("no table in the ASU reply: " + text[-300:].replace("\n", " "))
         names, rows_s = parse_asu_tsv(text)
+        missing = [c for c in ("RAJ2000", "DEJ2000", "NUVmag") if c not in names]
+        if missing:
+            raise RuntimeError(f"ASU reply without the columns {missing}")
         rows = []
         for r in rows_s:
             x = {c.lower(): _num(r.get(c)) for c in GALEX_COLS if c in r}
@@ -984,7 +988,11 @@ def t089_record(ctx, position):
 
     def simbad(adql, label):
         url = CFA_SIMBAD_TAP + "?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=" + quote(adql)
-        return pd.read_csv(Path(ctx.http(url, label=label, max_bytes=200_000)), dtype=str, keep_default_na=False)
+        p = Path(ctx.http(url, label=label, max_bytes=200_000))
+        head = p.read_text(encoding="utf-8", errors="replace").lstrip()[:200]
+        if not head.split("\n", 1)[0].replace('"', "").startswith("main_id"):   # an error page, not the CSV
+            raise RuntimeError("SIMBAD reply is not the expected CSV: " + head[:120].replace("\n", " "))
+        return pd.read_csv(p, dtype=str, keep_default_na=False)
     try:
         sb = simbad(f"SELECT b.main_id, b.otype, b.sp_type, b.nbref FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
                     f"WHERE i.id = 'Gaia DR3 {T085_SID}'", "T-089 SIMBAD (CfA)")
@@ -1023,16 +1031,21 @@ def catalogue_records(ctx, label, results_dir=None):
     (t088 record, t089 record, the frozen file's content)."""
     rd_ = Path(results_dir) if results_dir is not None else Path(__file__).parent / "results"
     f = rd_ / f"{CATALOGUE_RECORD}.json"
-    if f.exists():
-        fr = json.loads(f.read_text(encoding="utf-8"))
-        if fr.get("status") == "frozen" and "t088" in fr and "t089" in fr:
-            return fr["t088"], fr["t089"], fr
+    if f.exists():               # a frozen file that cannot be read stops the run (nothing written, no query)
+        try:
+            fr = json.loads(f.read_text(encoding="utf-8"))
+            ok = fr.get("status") == "frozen" and isinstance(fr.get("t088"), dict) and isinstance(fr.get("t089"), dict)
+        except (OSError, ValueError, AttributeError) as e:
+            raise SystemExit(f"results/{CATALOGUE_RECORD}.json cannot be read ({e}); nothing written") from None
+        if not ok:
+            raise SystemExit(f"results/{CATALOGUE_RECORD}.json is not a frozen record; nothing written")
+        return fr["t088"], fr["t089"], fr
     t088 = None
     sp = rd_ / "summary.json"
     if sp.exists():
         t088 = (json.loads(sp.read_text(encoding="utf-8")).get("post_hoc_dr4", {}).get("t088", {}).get("record"))
-    if t088 is None:
-        t088 = t088_record(ctx, label)
+    if not isinstance(t088, dict):           # never re-queried (README section 2, T-089)
+        t088 = {"status": "not available (no committed T-088 record)"}
     t089 = t089_record(ctx, t088.get("position"))
     fr = {"status": "frozen", "frozen_on": time.strftime("%Y-%m-%d"), "rule": "README section 2, T-089",
           "note": "read by every later run instead of querying; changing it needs a new to-do item",
