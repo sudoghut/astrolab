@@ -1182,7 +1182,9 @@ T2-CAL or T2-POW label changes; not read by `stats012.py`, the summary or `test_
 **Seen before this addendum.** Everything in sections 5–7, including T2-POW's results and referee, and `t2.json`'s T2b
 record on |b| ≥ 5° (n = 29,995): spherical σ̂(ii) 2.6950 kpc, flattened (3.735, 0.397), power law (r_c, α, q) =
 (1.3909, 4.5585, 0.2285), and the 3° and 8° latitude variants. Not seen: any power-law mock restricted to |b| ≥ 5°, and
-any power-law refit of any mock (T2b's step 2 on mocks was never reached).
+any power-law refit of any mock (T2b's step 2 on mocks was never reached). *Seen at implementation (2026-12-04,
+before the run):* one timing mock at θ_D on a non-registered stream (seed 99), whose refit gave θ̂ = (0.05, 6.11,
+0.200), r_c and q at the fit's lower bounds; no stage, median or final-set value has been computed.
 
 **Sample and machinery.** As T2-POW P2 (formal machinery, `M.simulate`, the extinction point (3.6 mag, 2.5°), the
 restricted luminosity function [M/H] < −1.5, version (ii) likelihood, cache only), with mock positions from the cored
