@@ -6,6 +6,7 @@ Pre-registered hypotheses and criteria: README.md sections 1-4 (with the DR4 add
 Release parameterisation: design/008-plan_m04-release-parameterisation-and-dr4-pre-registration.md.
 """
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -138,7 +139,7 @@ SOLUTION_KEY = ["source_id", "nss_solution_type", "period", "a_thiele_innes", "b
 # so results/ never mixes files of two releases.
 OUTPUTS = ["targets", "reproduction", "vetting_controls", "bh_candidates", "screen_points", "ns_recall",
            "dr4_screen_query", "reference_ids", "survivors_dr4", "new_candidates_dr4", "new_candidate_ids_dr4_a",
-           "new_candidate_ids_dr4_b", "summary", "release"]
+           "new_candidate_ids_dr4_b", "summary", "release", "catalogue_record"]
 IDS_PER_FILE = 25000   # S3 ids in full over two files: < 50,000 screen rows -> each file < 1 MB
 
 RESULT_MAX_BYTES = 1024**2       # AGENTS.md section 1: each results file < 1 MB
@@ -897,6 +898,148 @@ def t088_record(ctx, label):
     return rec
 
 
+# T-089 (post hoc): one retry of T-088's catalogue record through the CfA mirrors, then frozen in
+# results/catalogue_record.json (README section 2, T-089)
+CATALOGUE_RECORD = "catalogue_record"
+CFA_SIMBAD_TAP = "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
+CFA_VIZIER_ASU = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+GALEX_TABLE = "II/335/galex_ais"          # GUVcat_AIS GR6+7 (T-088's "II/335/gr6x7" does not exist)
+GALEX_COLS = ("RAJ2000", "DEJ2000", "NUVmag", "e_NUVmag", "FUVmag", "e_FUVmag")
+
+
+def parse_asu_tsv(text):
+    """Rows of a VizieR ASU TSV reply as dicts of strings: '#' lines skipped, then the header line, the unit
+    line and the dashes line; the data rows follow the dashes line (none: an empty list)."""
+    lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
+    if not lines:
+        return [], []
+    names = lines[0].split("\t")
+    dash = next((i for i, ln in enumerate(lines) if all(c.strip() and set(c.strip()) <= {"-"} for c in ln.split("\t"))),
+                None)
+    if dash is None:
+        return names, []
+    return names, [dict(zip(names, ln.split("\t"))) for ln in lines[dash + 1:]]
+
+
+def sep_arcsec(ra1, dec1, ra2, dec2):
+    r1, d1, r2, d2 = map(np.radians, (ra1, dec1, ra2, dec2))     # haversine (accurate at arcsec scales)
+    h = np.sin((d2 - d1) / 2) ** 2 + np.cos(d1) * np.cos(d2) * np.sin((r2 - r1) / 2) ** 2
+    return float(np.degrees(2 * np.arcsin(np.sqrt(min(1.0, h)))) * 3600.0)
+
+
+def _num(x):
+    try:
+        v = float(str(x).strip())
+    except ValueError:
+        return None
+    return None if not np.isfinite(v) else v
+
+
+def uv_reading(rows, has_nuv_column):
+    if rows and not has_nuv_column:
+        return "not evaluable"
+    nuv = [r for r in rows if r.get("nuvmag") is not None]
+    return ("GALEX has an NUV detection within 5 arcsec (separation recorded)" if nuv
+            else "no GALEX row within 5 arcsec (not observed or not detected; the catalogue lists detections only)"
+            if not rows else "GALEX rows within 5 arcsec without an NUV magnitude")
+
+
+def simbad_reading(row):
+    if row is None:
+        return "SIMBAD does not list the source"
+    return "SIMBAD lists a spectral type" if row.get("sp_type") else "SIMBAD lists the source without a spectral type"
+
+
+def t089_record(ctx, position):
+    """T-089 (post hoc): GALEX GUVcat_AIS (VizieR ASU at CfA) and SIMBAD (sim-tap at CfA) for T085_SID at the DR3
+    position of T-088's record; T-088's readings 2 and 3. Query failures are recorded, never fatal."""
+    from urllib.parse import quote, urlencode
+    rec = {"endpoints": {"galex": f"{CFA_VIZIER_ASU} -source={GALEX_TABLE}", "simbad": CFA_SIMBAD_TAP}}
+    if not isinstance(position, dict) or position.get("ra") is None:
+        rec["uv_reading"] = rec["simbad_reading"] = "not evaluable"
+        rec["status"] = "not evaluable (no DR3 position in T-088's record)"
+        return rec
+    ra, dec = float(position["ra"]), float(position["dec"])
+    try:
+        url = CFA_VIZIER_ASU + "?" + urlencode({"-source": GALEX_TABLE, "-c": f"{ra:.7f} {dec:+.7f}", "-c.rs": "5",
+                                                 "-out.max": "50", "-out": ",".join(GALEX_COLS)})
+        text = Path(ctx.http(url, label="T-089 GALEX (CfA VizieR)", max_bytes=200_000)).read_text(
+            encoding="utf-8", errors="replace")
+        if "#Table" not in text and "#Name" not in text:
+            raise RuntimeError("no table in the ASU reply: " + text[-300:].replace("\n", " "))
+        names, rows_s = parse_asu_tsv(text)
+        rows = []
+        for r in rows_s:
+            x = {c.lower(): _num(r.get(c)) for c in GALEX_COLS if c in r}
+            if x.get("raj2000") is not None and x.get("dej2000") is not None:
+                x["sep_arcsec"] = sep_arcsec(ra, dec, x["raj2000"], x["dej2000"])
+            rows.append(x)
+        rec["galex"] = {"n_rows": len(rows), "rows": rows, "columns": names}
+        rec["uv_reading"] = uv_reading(rows, "NUVmag" in names)
+    except Exception as e:   # noqa: BLE001 (any query failure is recorded, never fatal)
+        if "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__:
+            raise
+        rec["galex"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"[:500]}
+        rec["uv_reading"] = "not evaluable"
+
+    def simbad(adql, label):
+        url = CFA_SIMBAD_TAP + "?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=" + quote(adql)
+        return pd.read_csv(Path(ctx.http(url, label=label, max_bytes=200_000)), dtype=str, keep_default_na=False)
+    try:
+        sb = simbad(f"SELECT b.main_id, b.otype, b.sp_type, b.nbref FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
+                    f"WHERE i.id = 'Gaia DR3 {T085_SID}'", "T-089 SIMBAD (CfA)")
+        rec["simbad_by"] = "identifier"
+        if not len(sb):
+            sb = simbad(f"SELECT main_id, otype, sp_type, nbref, "
+                        f"DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra}, {dec})) * 3600 AS sep_arcsec FROM basic "
+                        f"WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra}, {dec}, {5 / 3600})) "
+                        f"ORDER BY sep_arcsec", "T-089 SIMBAD cone (CfA)")
+            rec["simbad_by"] = "cone (nearest of the rows within 5 arcsec)"
+            if len(sb):
+                rec["simbad_cone_rows"] = [{"main_id": r["main_id"], "sep_arcsec": _num(r["sep_arcsec"])}
+                                           for _, r in sb.iterrows()]
+        if len(sb) and "main_id" not in sb.columns:
+            raise RuntimeError("SIMBAD reply without a main_id column: " + ",".join(sb.columns)[:200])
+        row = None
+        if len(sb):
+            r = sb.iloc[0]
+            sp = str(r.get("sp_type", "")).strip() or None
+            nb = _num(r.get("nbref"))
+            row = {"main_id": str(r["main_id"]), "otype": str(r.get("otype", "")), "sp_type": sp,
+                   "nbref": None if nb is None else int(nb)}
+        rec["simbad"] = row if row is not None else {"n_rows": 0}
+        rec["simbad_reading"] = simbad_reading(row)
+    except Exception as e:   # noqa: BLE001
+        if "TooLarge" in type(e).__name__ or "Budget" in type(e).__name__:
+            raise
+        rec["simbad"] = {"status": "not evaluable", "error": f"{type(e).__name__}: {e}"[:500]}
+        rec["simbad_reading"] = "not evaluable"
+    return rec
+
+
+def catalogue_records(ctx, label, results_dir=None):
+    """README section 2, T-089: the frozen file if it exists (no query); otherwise T-088's record as committed in
+    summary.json (not re-queried; queried only if no committed record exists) and one T-089 retry. Returns
+    (t088 record, t089 record, the frozen file's content)."""
+    rd_ = Path(results_dir) if results_dir is not None else Path(__file__).parent / "results"
+    f = rd_ / f"{CATALOGUE_RECORD}.json"
+    if f.exists():
+        fr = json.loads(f.read_text(encoding="utf-8"))
+        if fr.get("status") == "frozen" and "t088" in fr and "t089" in fr:
+            return fr["t088"], fr["t089"], fr
+    t088 = None
+    sp = rd_ / "summary.json"
+    if sp.exists():
+        t088 = (json.loads(sp.read_text(encoding="utf-8")).get("post_hoc_dr4", {}).get("t088", {}).get("record"))
+    if t088 is None:
+        t088 = t088_record(ctx, label)
+    t089 = t089_record(ctx, t088.get("position"))
+    fr = {"status": "frozen", "frozen_on": time.strftime("%Y-%m-%d"), "rule": "README section 2, T-089",
+          "note": "read by every later run instead of querying; changing it needs a new to-do item",
+          "t088": t088, "t089": t089}
+    return t088, t089, fr
+
+
 def fetch_parallax_bias(ctx, schema, label, ids):
     """T-081: gaia_source.tentative_parallax_bias [mas] of `ids` (DR4); missing or NULL -> NaN."""
     ids = sorted({int(i) for i in ids})
@@ -1462,8 +1605,11 @@ def main(ctx):
                               label="T-085 reference sample", release=label, max_rows=5000, mode="async")
         dr4, f_rows, new_rows = dr4_criteria(params, rel, res, sol, repro, sc, screen_n, ref_dir, s3_sol, s3_count,
                                              plx_bias=plx_bias, flame_extra=flame_extra, t085_sample=t085_sample)
-        if "t088" in dr4.get("_post_hoc", {}):                                      # T-088 public-catalogue record
-            dr4["_post_hoc"]["t088"]["record"] = t088_record(ctx, label)
+        if "t088" in dr4.get("_post_hoc", {}):          # T-088 record and T-089 retry, frozen (README 2, T-089)
+            t088_rec, t089_rec, frozen = catalogue_records(ctx, label)
+            dr4["_post_hoc"]["t088"]["record"] = t088_rec
+            dr4["_post_hoc"]["t089"] = t089_rec
+            out[CATALOGUE_RECORD] = frozen
         ids = dr4["S3"].pop("_ids", None)
         if ids is not None:
             out["new_candidate_ids_dr4_a"] = {"release": release, "part": 1, "ids": ids[:IDS_PER_FILE]}

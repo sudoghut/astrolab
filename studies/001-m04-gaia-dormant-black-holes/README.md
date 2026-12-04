@@ -694,6 +694,35 @@ Not a criterion; nothing pre-registered changes. It answers the T-087 referee (6
   spectral type.
 - Output: `summary.json` `post_hoc_dr4.t088`.
 
+### Post-hoc retry and freeze of the public-catalogue record (T-089; written 2026-12-03 after T-088, before it is run)
+
+Not a criterion; nothing pre-registered changes. It answers the T-088 referee (6o; section 7: retry once, then freeze).
+
+- *Endpoint probe (done before writing this, 2026-12-03 evening; through `astrolab.fetch`, one-row queries on
+  known objects).* The CDS endpoints still fail: SIMBAD TAP (`simbad.cds.unistra.fr`) returns the "Page unavailable —
+  CDS" page and VizieR TAP (`tapvizier.cds.unistra.fr`) times out (as study 010 already records for this machine). The
+  CfA mirrors answer: SIMBAD TAP at `simbad.cfa.harvard.edu/simbad/sim-tap` (M 31 found) and VizieR's ASU interface at
+  `vizier.cfa.harvard.edu` (study 010's route). The probe also showed that **T-088's GALEX table name was wrong**:
+  `II/335/gr6x7` does not exist; the GR6+7 catalogue in II/335 is `II/335/galex_ais` (GUVcat_AIS, Bianchi et al. 2017,
+  "the revised GALEX catalog of UV sources from GR6+7"). So T-088's GALEX query would have failed even with CDS up. No
+  row near 5296919570584886016 has been looked at.
+- *Retry (once, through the mirrors, by `ctx.http`).* GALEX: the ASU TSV of `II/335/galex_ais` within 5 arcsec of the
+  source's DR3 position (`-c.rs=5`; columns RAJ2000, DEJ2000, NUVmag, e_NUVmag, FUVmag, e_FUVmag; the separation from
+  the Gaia position computed by us). SIMBAD: T-088's two ADQL queries unchanged (by the identifier `Gaia DR3 <id>`,
+  then the 5 arcsec cone), sent to the CfA sim-tap sync endpoint as CSV. The DR3 position is T-088's (already in the
+  record). About 10 kB.
+- *Readings.* T-088's readings 2 (ultraviolet) and 3 (SIMBAD), unchanged, with "not evaluable" if a mirror query
+  fails or returns no table.
+- *Freeze.* The run writes `results/catalogue_record.json` holding T-088's record as committed (copied from the
+  committed `summary.json` `post_hoc_dr4.t088.record`, not re-queried) and the T-089 record, with the date and the
+  endpoints. Every later run reads this file and sends no catalogue query, so reruns cannot change `summary.json`;
+  `summary.json` gains `post_hoc_dr4.t089` (the T-089 record) and keeps `post_hoc_dr4.t088.record` as recorded. If
+  the mirrors also fail, the "not evaluable" outcome is what is frozen. Changing the frozen file needs a new to-do item.
+- *Expected (stated now, as T-088's).* GALEX NUV detection uncertain (G about 11.5, a cool giant at b about −11°;
+  GALEX AIS avoided parts of the plane); SIMBAD lists the source, probably without a spectral type.
+- *Scope.* No inference about an inner triple (T-088's reading 2 still applies: a quantitative UV test needs stellar
+  atmospheres outside this project's verified inputs).
+
 ## 3. Data (with size estimate)
 
 | Input | Source | Selection | Est. rows / size |
@@ -721,6 +750,7 @@ function is evaluated on the server.
 | Screen | same query as DR3 on the DR4 schema | same cuts | counted on release day; DR3 gave 3,343. Above 50,000: S1-DR4 fails and is recorded first (run-book step 2) |
 | Post-hoc T-085 reference sample (2026-12-03) | DR4 `nss_two_body_orbit` JOIN `gaia_source` (async) | AstroSpectroSB1 giants with f / sin³ i < 0.02 Msun, `MOD(source_id, 11) = 0` (section 2, T-085) | counted: 2,738 rows (29,315 without the subsample), about 3 MB |
 | Post-hoc T-088 public-catalogue record (2026-12-03) | `gaiadr3.gaia_source` by id; VizieR `II/335/gr6x7` (GALEX) 5 arcsec cone; SIMBAD by identifier (5 arcsec cone as fallback) | 5296919570584886016 only (section 2, T-088) | 3-4 single-row queries, about 10 kB |
+| Post-hoc T-089 retry (2026-12-03) | CfA mirrors: VizieR ASU `II/335/galex_ais` (GALEX GUVcat_AIS GR6+7) 5 arcsec cone; SIMBAD sim-tap (`simbad.cfa.harvard.edu`), T-088's two queries; then frozen in `results/catalogue_record.json` | 5296919570584886016 only (section 2, T-089) | 2-3 single-row requests, about 10 kB, once |
 | DR3 reference values | `results/dr3/` (archived DR3 run: periods and their errors, a0, M1 used; `reference_ids.json` with DR3 position and G of the 109 ids, fetched in the DR3 rerun before 2026-11-25) | committed files | < 1 MB |
 
 The release-day count and its size estimate (rows x ~300 bytes) are written into this table
