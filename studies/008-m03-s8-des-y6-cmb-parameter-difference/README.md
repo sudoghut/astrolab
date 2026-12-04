@@ -1556,6 +1556,58 @@ the data's recorded five-seed kNN mean, and changes no earlier label.
   (P already 0.640 against 0.639). The data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k (referee). So the Σmν edge is not the main cause of the surrogate's shorter difference, and a flow test on E is
   of limited value; T-068's flow part stays open (section 7).
 
+### R6-SHUF-KA3-KNN2 (addendum 2.12, T-068; run 2026-12-04)
+
+Formal run with `"r6_ka3_knn2": True` (a temporary committed PARAMS edit, reset with the results), project venv, cache
+only, 35 min (faster than the 100–110 min measured under load). Check (a) passed exactly (the data's seeds 0–4 at
+k = 20 and 100 equal `r6_shuf.json`, max |Δ| = 0). Kish ESS: DES 10,472 of 102,431 rows, CMB 10,401 of 27,014.
+`r6_ka3_knn2.json`.
+
+Means over 20 seeds (data seeds 0–19, surrogates 30–49) at k = 20 / 50 / 100 / 200:
+
+| Sample | D6 | DS | D5 |
+|---|---|---|---|
+| data | 1.268 / 1.507 / 1.560 / 1.546 | 0.934 / 0.879 / 0.859 / 0.824 | 0.527 / 0.542 / 0.525 / 0.494 |
+| P | 1.321 / 1.311 / 1.311 / 1.301 | 0.636 / 0.669 / 0.676 / 0.680 | 0.325 / 0.292 / 0.308 / 0.301 |
+| E | 1.385 / 1.363 / 1.347 / 1.350 | 0.652 / 0.693 / 0.716 / 0.740 | 0.344 / 0.345 / 0.334 / 0.311 |
+| Pd | 1.409 / 1.363 / 1.345 / 1.320 | 0.662 / 0.691 / 0.693 / 0.696 | 0.396 / 0.350 / 0.332 / 0.318 |
+| Ed | 1.449 / 1.390 / 1.380 / 1.375 | 0.736 / 0.742 / 0.734 / 0.751 | 0.424 / 0.377 / 0.363 / 0.345 |
+
+- **Reading 1 (registered): "discreteness does not explain it".** The data's mean D6 slope in log k is −0.278
+  (s.e. 0.041); Pd's +0.089 (0.024), P's +0.020 (0.021): z = 7.8 and 6.5 combined standard errors.
+- **Reading 2 (registered), k = 100:** a gap in every variant: D6 G = 0.215, M = 0.035 (σ 0.021), c = 0.16; DS
+  G = 0.167, M = 0.041 (σ 0.019), c = 0.25; D5 G = 0.193, M = 0.031 (σ 0.028), c = 0.16.
+- **Reading 3 (registered decision): "flow part not run: T-068 closes with this test (the flow part is not worth
+  running)"**: the edge does not close at least half of the gap at the data's discreteness in D6 (M ≤ 2σ, c < 0.5) or
+  DS (c < 0.5). The TensorFlow environment is not reinstalled.
+- The data's mean D6 at k = 100 over seeds 0–19 is 1.560 (1.527 over the five seeds of section 2.11).
+
+*Against the expectations stated before the run:* the decision (flow part not run; the edge closing about a quarter
+of what remains: c 0.16–0.25) held; the expected data-like k-slope of Pd and Ed failed (reading 1 "does not explain"
+instead of "explains").
+
+*Reading (with the referee, section 6 R6-SHUF-KA3-KNN2; post hoc).*
+- **The decision is robust.** It does not depend on k = 100 or the 2σ factor: c_D6 = −0.28 / 0.19 / 0.16 / 0.24 and
+  c_DS = 0.27 / 0.27 / 0.25 / 0.43 at k = 20 / 50 / 100 / 200 (referee); D6 alone (about 3σ below 0.5) decides it.
+- **The registered z values overstate the separations.** The data's standard error measures only resampling noise
+  around one fixed chain, while the surrogates' also include pool-to-pool variation; against the spread of single
+  surrogate seeds the k = 100 gaps are about 2.6 (D6), 3.2 (DS) and 2.4 (D5) seed standard deviations and reading 1's
+  about 3.4, not 6–10 (referee). No Pd seed reaches the data in any variant at k = 100, and the lowest Pd slope (−0.081)
+  stays above the data's (−0.278), so both conclusions stand with smaller significances.
+- **"Paired" gave no variance reduction for Pd/Ed**: rejection shifts the Ed pool rows, so the shared permutation and
+  resampling attach to different points (seed-wise correlations 0.33 / −0.16 / −0.34; referee). The paired σ is still
+  valid. The repeated-row fraction (data 0.044%, Pd 0.042%) counts identical (DES, CMB) pairs, not the reuse of each
+  component (about ten per effective point), which Pd matches by construction.
+- **Where the gap comes from.** Both chains are nautilus importance samples (not autocorrelated), and the core's
+  effective resolution of the data and Pd agree (referee), so "discreteness does not explain it" is fairly robust. The
+  referee finds the truncated DES mixture has about 40% less Σmν mass in [0.06, 0.10] eV than the chain, and D5 (no Σmν
+  column) shows a similar gap, which points to the mixture's shape in five or six dimensions, not the edge or the
+  discreteness, as the source of the remaining gap (referee's computation, not in a results file).
+- So T-068 closes: the Σmν edge closes at most a quarter of the surrogate's kNN gap, the flow test on the edge surrogate
+  is not run, and the bias of φ on the data stays undetermined to about ±0.05–0.07 (section 7). No follow-up is
+  registered; the referee's optional chain bootstrap (the data's own realization variance and whether its k-slope is a
+  property of the posterior) is recorded in section 7.
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-15 (subagent with the pre-registration, code and results only; it read
@@ -1699,6 +1751,24 @@ label changes):
 | 7 | Literature (not verified): Loftsgaarden & Quesenberry 1965 and Mack & Rosenblatt 1979 (k-nearest-neighbour density estimation and its k-dependent bias); Raveri & Doux 2021 (arXiv:2105.03324). | Not verified | Noted |
 | 8 | Reading: the label stands; the edge moves D6 and DS up by about a quarter of the gap and is not the main cause, so a flow test on E is of limited value. Before any flow test, test (e): about 20 seeds, k ∈ {20, 50, 100, 200}, P and E matched to the data's row discreteness. | — | Accepted; T-068's flow part stays open with this prerequisite (section 7) |
 
+### Referee, R6-SHUF-KA3-KNN2 (independent subagent, 2026-12-04)
+
+The referee saw sections 2.8–2.12, sections 5–6 for the earlier parts, the code (`r6ka4.py`, `run.py`'s `r6_ka3_knn2`
+block, `test_r6ka4.py`) and the results; it recomputed the readings from `r6_ka3_knn2.json` and the cached chains (read
+only). Triage, post hoc, 2026-12-04 (no label or decision changes):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | **The data's standard error is too small**: it measures resampling around one fixed chain, the surrogates' include pool variation; against single surrogate seeds the k = 100 gaps are 2.6 / 3.2 / 2.4 seed sd and reading 1 about 3.4, not 6–10; both conclusions survive (no Pd seed reaches the data; lowest Pd slope −0.081 against −0.278) | the sd values and slopes: yes (`stats`, `slopes`) | Accepted (section 5) |
+| 2 | **Pd and Ed are paired in name only**: rejection shifts the Ed pool rows (seed-wise correlation 0.33 / −0.16 / −0.34 against much higher for P/E); the paired σ is valid; the test checks only equal repeated fractions | correlations the referee's | Accepted (section 5); not changed after the run |
+| 3 | **The repeated-row fraction measures identical pairs**, not component reuse (about N/ESS ≈ 10 per effective point), which Pd matches by construction | yes | Noted (section 5) |
+| 4 | **Discreteness caveat largely moot**: both chains are nautilus importance samples (not autocorrelated); weight correlates with position only in the outer 2.5% of the CMB mass; the core's effective resolution matches Pd's | the referee's computation | Accepted (section 5) |
+| 5 | **Mixture shape, not edge**: the truncated DES mixture has about 40% less Σmν mass in [0.06, 0.10] eV than the chain; D5 (no Σmν) has a similar gap (G 0.193) | G_D5: yes; the Σmν marginal the referee's | Accepted (section 5) |
+| 6 | **Decision robust**: c_D6 −0.28 / 0.19 / 0.16 / 0.24, c_DS 0.27 / 0.27 / 0.25 / 0.43 at k = 20–200; the 2σ condition irrelevant; only c_min ≤ 0.24 at k = 200 would flip D6 | the referee's computation from the stored values | Accepted (section 5) |
+| 7 | **Honesty**: readings 1–3 follow the rules as written; the expected Pd/Ed slope failed; the data's D6 mean is 1.560 over 20 seeds against 1.527 over five; the reading-3 run text says "on E" while 2.12 names Ed (the registered string) | yes | Accepted (section 5) |
+| 8 | Literature (unverified): Raveri & Doux 2021 arXiv:2105.03324; Raveri, Zacharegkas & Hu 2020 arXiv:1912.04880; Raveri & Hu 2019 arXiv:1806.04649; Lemos et al. 2021 arXiv:2012.09554; Lange 2023 arXiv:2306.16923 (nautilus) | no | Noted |
+| 9 | **Stop the flow line on E/Ed**; optional: a bootstrap of each chain's own points (about 20 bootstraps, k ∈ {20, 100, 200}) for the data's realization variance and whether its k-slope is a property of the posterior; anything about the remaining gap belongs to the mixture fit | — | Accepted: T-068 closes; the bootstrap is recorded in section 7, not registered |
+
 ## 7. Open questions
 
 1. The full-space 1.8σ: R6 (2026-11-18) brackets it at 1.6–1.9σ but is not evaluable because one flow
@@ -1724,7 +1794,12 @@ label changes):
    referee): the label would be lost if the data's bias exceeded about +0.03. The surrogate has no hard Σmν prior edge;
    a test on one that keeps it is T-068. Its kNN pre-check (R6-SHUF-KA3-KNN, 2026-11-29) is "mixed" (D6 toward,
    marginally); post hoc, the edge closes about a quarter of the kNN gap and the data's D6 kNN value is strongly k-dependent (1.247 at k = 20 against 1.527 at k = 100), while the surrogates are nearly flat in k, so T-068's flow part stays open. Recommended before any flow test: the referee's test (e), about 20
-   seeds, k ∈ {20, 50, 100, 200}, and P and E matched to the data's row discreteness.
+   seeds, k ∈ {20, 50, 100, 200}, and P and E matched to the data's row discreteness. *Done (R6-SHUF-KA3-KNN2,
+   2026-12-04, section 5; T-068 closed):* discreteness does not explain the data's k-pattern, the edge closes 16–25%
+   of the gap at matched discreteness, so the flow part is not run; the remaining gap points to the mixture's shape
+   (referee). The bias of φ on the data stays undetermined to about ±0.05–0.07. Not registered (the referee recommends
+   stopping): a bootstrap of each chain's own points for the data's realization variance and whether its k-slope is a
+   property of the posterior.
 2. How much does the S8 difference change with a lensing-inclusive or Planck-PR4-based CMB
    (D26 reports 1.0σ in full space against Planck 2018 alone)?
 3. Do KiDS-1000 and HSC Y3 (2023) quote means or modes? R5 shows a 0.1–0.2σ dependence.
