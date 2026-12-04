@@ -821,7 +821,7 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   evaluable" if missing). Two template kinds per m (gate 1): *dwarf* = Mamajek's mean dwarf, colour (BP − RP)_0(m),
   template window centred on M_G(m), pair magnitude M_G,faint(m); *evolved* = near the end of the main sequence,
   colour (BP − RP)_0(m) + 0.15 (cooler) and M_G = M_G,faint(m) − 0.75 (brighter) for both the template window and the
-  pair. Templates: window stars with |BP − RP − (colour + E)| ≤ 0.10 and |M_G,obs − (window M_G + A_G)| ≤ 0.5,
+  pair (the offsets +0.15 and −0.75 are [reconstructed], ours (typical of 1.5–1.9 Msun stars near the end of the main sequence; not from a verified isochrone)). Templates: window stars with |BP − RP − (colour + E)| ≤ 0.10 and |M_G,obs − (window M_G + A_G)| ≤ 0.5,
   covered, clean or non-detected. Because they lie at the source's distance, their observed NUV − G carries about the
   source's reddening, so no ultraviolet extinction coefficient is needed. With σ_ϖ = the source's DR4 parallax error
   combined with the 0.007 mas floor (T-081) and DM_far = 5 log10(100 / (min(ϖ_raw, ϖ_s) − 2 σ_ϖ)) (ϖ_raw = the DR4
@@ -856,7 +856,10 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   the date. Only a complete record is frozen (gate 1): if any of the five queries failed (an error other than the
   download limits: a timeout, an HTTP error, a host down), the file is written with the status "not frozen (query
   failed: <which>)" and the next run queries again (reusing what `astrolab.fetch` has cached); the registered Gaia
-  count stop rule (above 50,000 rows) is an outcome, not a failure, and is frozen. It is written with the other result
+  count stop rule (above 50,000 rows) is an outcome, not a failure, and is frozen. Likewise (gate 2) a reply that
+  arrived but whose content is unusable (an "#INFO Error" line on the fallback request, no table in the ASU reply,
+  missing columns, an unsorted truncated reply, a dwarf table without its header) is an outcome: it is frozen, and
+  the readings that need it are "not evaluable (<reason>)". It is written with the other result
   files only after the whole run succeeds; a frozen file that cannot be read stops the run before anything is
   written. Every later run reads a frozen file, sends none of these queries and recomputes the readings from it;
   `summary.json` gains `post_hoc_dr4.t094` (the readings and their numbers). Changing the frozen file needs a new
