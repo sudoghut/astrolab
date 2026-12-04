@@ -420,6 +420,12 @@ simulation checks (README sections 2.11 and 5.7), about 4.3 h.
   in the deciding bin the four-component fit that the verdict uses is a capped model that five components beat clearly
   (about 160 in BIC), and its use of the narrowest width shrinks at smaller error scales and disappears at the smallest one tried (referee). The width-floor
   line stops; the verdict will be rechecked with the number of components uncapped (T-092).
+- **Update 2026-12-04 (T-092, post hoc).** With up to six components allowed, five are chosen at every error scale,
+  and the deciding bin's dip becomes "almost disjoint" at 2.81 times the quoted errors in every variant, but not at
+  2.0 times; at 2.4 times the variants differ by less than the noise. The smooth null models never reach the data's
+  complexity, so the threshold stays at its cap and the result amounts to the dip's depth crossing the threshold at
+  about 2.3–2.4 times the quoted errors (referee). A null of the data's complexity without a valley is the next test
+  (T-093).
 
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
 reruns any fit with changed parameters (for example the J_φ cut, the error cut or the high-α
@@ -450,6 +456,10 @@ threshold) without touching the formal results; see the study README section 8.
 
 Newest first.
 
+- 2026-12-04: R1-KFREE (T-092, pre-registered README 2.13): K = 5 chosen everywhere; the deciding bin is "almost
+  disjoint" at f = 2.81 in every variant and not at 2.0 (label S15E: "at f = 2.0: not almost disjoint; at f = 2.4: not
+  almost disjoint; at f = 2.81: almost disjoint"). Referee (post hoc): the smooth nulls do not calibrate the threshold,
+  so the reading is a crossing in the error scale near 2.3–2.4; follow-up T-093.
 - 2026-12-03: R1-FLOOR3 (T-075, post hoc): the narrow-ridge preference is spread over the ridge's core and not robust
   to the error scale; in the deciding bin the four-component verdict rests on a capped model that five components beat
   by about 160 in BIC (referee). Width-floor line closed; follow-up T-092.
@@ -678,6 +688,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **B 部分按登记：** 决定性的箱 [−0.5, −0.3) 为"undetermined (power)"；箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（三个变体 p 都是 1/51）。
 - **这意味着什么（审稿，事后）。** 在决定性的箱中，一旦允许五个成分，最好拟合就不再需要最窄的宽度，所以宽真值与窄真值实质上相同（在优化器精度内），检验按构造几乎没有功效；而对登记判定有意义的四成分代价没有计算。在下一个箱中，数据偏好允许的最窄老脊而不是 0.3 Gyr 的老脊，但这么窄的爆发不合理，用过大的误差尺度拟合年龄、或 9.9 Gyr 附近的年龄堆积也会给出同样的结果。后续：T-075。
 - **2026-12-03 更新（T-075，事后）。** 下一个箱中对最窄老脊的偏好分散在老脊核心上（数千颗星，没有年龄堆积），而且对误差尺度不稳健：若真实误差比拟合假定的尺度小 15%，模拟约有一半能重现它。对判定更重要的是，在决定性的箱中，判定所用的四成分拟合是被截断的模型，五个成分明显更好（BIC 约低 160），而且误差尺度较小时它对最窄宽度的使用减弱，在所试最小的误差尺度下消失（审稿）。宽度下限这条线到此为止；判定将在不设成分数上限的情况下重新检查（T-092）。
+- **2026-12-04 更新（T-092，事后）。** 允许至多六个成分时，每个误差尺度下都选五个成分；决定性箱的下凹在给出误差的 2.81 倍时每个变体都"almost disjoint"，在 2.0 倍时都不是；2.4 倍时各变体的差别小于噪声。平滑的零假设模型达不到数据的复杂度，所以阈值停在上限，结果实际上是下凹深度在给出误差的约 2.3–2.4 倍处越过阈值（审稿）。下一步是与数据同样复杂、但没有谷的零假设（T-093）。
 
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
@@ -704,6 +715,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 按时间倒序。
 
+- 2026-12-04：R1-KFREE（T-092，预注册见 README 2.13）：处处选 K = 5；决定性箱在 f = 2.81 下每个变体都"almost disjoint"，在 2.0 下都不是（S15E 标签："at f = 2.0: not almost disjoint; at f = 2.4: not almost disjoint; at f = 2.81: almost disjoint"）。审稿（事后）：平滑的零假设没有校准阈值，所以读数是误差尺度上约 2.3–2.4 处的越线；后续 T-093。
 - 2026-12-03：R1-FLOOR3（T-075，事后）：对窄老脊的偏好分散在老脊核心上，对误差尺度不稳健；决定性箱中四成分的判定依赖被截断的模型，五个成分的 BIC 约低 160（审稿）。宽度下限这条线结束；后续 T-092。
 - 2026-11-30：R1-FLOOR2（T-067 第二步，预注册见 README 2.11）：A 部分 18 格都是"reproduces"，但没有匹配的零假设（没有信息量，审稿）；B 部分决定性箱为"undetermined (power)"，箱 [−0.3, −0.1) 为"the data prefer a narrow component beyond floor collapse"（p = 1/51）。审稿（事后）：允许 K = 5 时决定性箱的最好拟合不需要下限，K = 4 的代价没有计算；箱 [−0.3, −0.1) 的偏好可能来自误差尺度设定错误。T-067 完成；登记 T-075。
 - 2026-11-29：R1-FLOOR（T-067 第一步，预注册见 README 2.10）：把 2.81 下的九个拟合以宽度下限 0.2 与 0.3 Gyr 重拟合；N 项与 Full 两个下限都"no longer reproduced"（"取决于宽度下限"），E 项不变。审稿：只作报告的权重错误（已修正，重跑结果相同）；所有拟合都在 K = 4 上限，K = 5 拟合保留下凹，所以下限塌缩与窄族群尚未区分（事后）；似然比检验加入第二步。
