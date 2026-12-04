@@ -1170,6 +1170,70 @@ by `"t2pow"`, registered values enforced in a formal run): `t2pow_n` 100, `t2pow
 Offline tests: the power-law sampler (the distribution of m and the axis ratio), the readings, the σ_q rule, the
 `compute_hours` sum, the parts guard. Not run while another study runs.
 
+### 4.19 T2-PC: a footprint-matched power-law closure for T2 (2026-12-04, T-095), registered before any of its mocks
+
+**Why.** T2-POW (4.18, section 5) read "a power law like T2b's does not reproduce the data's σ̂" (P1/P2 σ̂(ii)
+2.09/2.06 kpc against 2.713), but its referee (section 6, P1, P2, P11) found two design faults: the flattened mocks
+put most accepted stars at |b| < 5°, where the data have 1.9% of theirs, and the mocks took T2b's *fitted* (r_c, α, q)
+as the truth without checking that a refit recovers them. T2-PC repeats the test on the data's own T2b footprint
+(|b| ≥ 5°) with inputs tuned until the mocks' refitted power law matches the data's. **Readings of its own; no T1–T6,
+T2-CAL or T2-POW label changes; not read by `stats012.py`, the summary or `test_conclusions.py`.** Post hoc.
+
+**Seen before this addendum.** Everything in sections 5–7, including T2-POW's results and referee, and `t2.json`'s T2b
+record on |b| ≥ 5° (n = 29,995): spherical σ̂(ii) 2.6950 kpc, flattened (3.735, 0.397), power law (r_c, α, q) =
+(1.3909, 4.5585, 0.2285), and the 3° and 8° latitude variants. Not seen: any power-law mock restricted to |b| ≥ 5°, and
+any power-law refit of any mock (T2b's step 2 on mocks was never reached).
+
+**Sample and machinery.** As T2-POW P2 (formal machinery, `M.simulate`, the extinction point (3.6 mag, 2.5°), the
+restricted luminosity function [M/H] < −1.5, version (ii) likelihood, cache only), with mock positions from the cored
+power law of 4.18 and **only stars at |b| ≥ 5°** (`simulate(..., bmin=5)`), 29,995 stars per mock, matching the data's
+T2b sample. The fits are T2b's on that sample: spherical σ̂(ii) (`M.fit_sigma`) and the power law (`M.step1` without the
+q profile for the flattened start, then `M.fit_pow` with `t2b_starts` = 5 starts).
+*Baseline check (before any mock).* The data's |b| ≥ 5° sample refitted must give σ̂(ii) within 10⁻³ kpc of 2.6950 and
+lnL at the recorded power-law θ within 10⁻⁶ (relative) of `t2.json`'s; otherwise "not evaluable (baseline)".
+
+**(1) Closure stages** (at most four, k = 0…3; 20 mocks each; streams `rng_for(seed, "t2pc_<k>_<i>")`). Stage 0 uses
+the data's θ_D = (1.3909, 4.5585, 0.2285). Each mock is refitted (σ̂(ii) and θ̂); the stage's median θ̂ is compared with
+θ_D. **Closure is reached** at the first stage with |r̂_c − 1.3909| ≤ 0.15 kpc, |α̂ − 4.5585| ≤ 0.15 and
+|q̂ − 0.2285| ≤ 0.02 (medians). Otherwise the next input is θ_{k+1} = θ_k + (θ_D − median θ̂_k), clipped to r_c ∈ [0.05,
+5] kpc, α ∈ [1.5, 8], q ∈ [0.1, 1.5] (the generator accepts q below the fit's 0.2 bound). If no stage reaches closure,
+the stage with the smallest Σ|median θ̂ − θ_D|/tolerance is "best" and closure is "not reached". A mock whose power-law
+fit fails (non-finite) counts as failed; more than 2 failed mocks in a stage make the record "not evaluable (fits)".
+Stage 0 is also the footprint control: its median σ̂(ii) against T2-POW P2's 2.057 kpc shows the footprint effect alone
+(reported, no reading).
+
+**(2) Final set.** 100 mocks (streams `"t2pc_final_<i>"`) at the closure input (or the best stage's), σ̂(ii) only;
+the median, 2.5/16/84/97.5 percentiles and MAD. PPC: the first five pooled against the data's |b| ≥ 5° stars, KS D of
+ϖ, G, BP − RP and |b| (all judged), classified as T2-CAL (≤ 0.05 established, > 0.10 not established, else marginal).
+
+**Readings (fixed now).**
+- Closure: "reached at stage k" or "not reached (best stage k)".
+- σ̂: "reproduces the data's σ̂ (|b| ≥ 5°)" if 2.6950 kpc lies within the final set's 2.5–97.5% range, else "σ̂ below
+  the data" or "σ̂ above the data".
+- Overall (first that applies): (1) closure reached, σ̂ reproduced, PPC established or marginal: **"a closure-matched
+  power law reproduces the data's σ̂ and observables at |b| ≥ 5°: T2-CAL's σ beyond its grid reflects the Gaussian
+  model family"**; (2) closure reached, σ̂ reproduced, PPC not established: **"a closure-matched power law reproduces
+  σ̂ but not the observables"**; (3) closure reached, σ̂ not reproduced: **"a closure-matched power law does not
+  reproduce the data's σ̂ (|b| ≥ 5°)"**; (4) closure not reached: **"undetermined (closure not reached)"**, with the
+  best stage's σ̂ reported.
+
+**Expected (stated now).** Restricting to |b| ≥ 5° raises stage 0's σ̂ well above T2-POW's 2.06 (perhaps 2.3–2.6 kpc).
+The refitted q̂ is biased (T2-CAL: q̂ low for q = 1), so the inputs move, most likely q upward; α and r_c are hard to
+guess. Most likely overall reading: 3 or 4; reading 1 would need the PPC to pass, which the reddened colours make
+unlikely.
+
+**Cost and run.** One power-law fit on about 30,000 stars took 963 likelihood evaluations on the data (`t2.json`); the
+implementation measures the time per mock before the run and writes it here. At most 80 closure mocks with power-law
+fits and 100 σ̂-only mocks; if stage 0's mean time per mock × 80 plus the final set exceeds 10 h, the closure stages use
+10 mocks each (decided from stage 0's timing only, before its medians are looked at). Checkpoints per mock in the
+system cache (`s012_t2pc_mocks`), keyed by PARAMS and code. A standalone part `"t2pc"` (a temporary committed PARAMS
+edit, reset afterwards); it writes only `results/t2pc.json` (records `provenance_t2pc.json`, `run_info_t2pc.json`).
+New PARAMS (used only by `"t2pc"`, registered values enforced in a formal run): `t2pc_bmin_deg` 5, `t2pc_n_stage` 20,
+`t2pc_n_stage_reduced` 10, `t2pc_max_stages` 4, `t2pc_tol` [0.15, 0.15, 0.02], `t2pc_in_bounds` [[0.05, 5.0],
+[1.5, 8.0], [0.1, 1.5]], `t2pc_n_final` 100, `t2pc_n_ppc` 5, `t2pc_max_fail` 2, `t2pc_budget_h` 10. Offline tests: the
+stage update and clipping, the closure test, the readings, the |b| cut in the mocks, the parts guard. Not run while
+another study runs.
+
 ## 5. Results
 
 Formal run of 2026-11-23/24 (`python -m astrolab run 012`, the PARAMS specified in sections 3–4, including amendments 4.12 and 4.13; web page
