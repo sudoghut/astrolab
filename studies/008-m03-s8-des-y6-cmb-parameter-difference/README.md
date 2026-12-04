@@ -1605,7 +1605,7 @@ instead of "explains"), and the expected shrinking of the gap at matched discret
   effective resolution of the data and Pd agree (referee), so "discreteness does not explain it" is fairly robust. The
   referee finds the truncated DES mixture has about 40% less Σmν mass in [0.06, 0.10] eV than the chain, and D5 (no Σmν
   column) shows a similar gap, which points to the mixture's shape in five or six dimensions, not the edge or the
-  discreteness, as the source of the remaining gap (referee's computation, not in a results file).
+  discreteness, as the more likely source of the remaining gap (referee's computation, not in a results file).
 - So T-068 closes: the Σmν edge closes about a quarter of the surrogate's kNN gap at k = 100 (c_DS up to 0.43 at
   k = 200), the flow test on the edge surrogate
   is not run, and the bias of φ on the data stays undetermined to about ±0.05–0.07 (section 7). No follow-up is
@@ -1763,7 +1763,7 @@ only). Triage, post hoc, 2026-12-04 (no label or decision changes):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | **The data's standard error is too small**: it measures resampling around one fixed chain, the surrogates' include pool variation; against single surrogate seeds the k = 100 gaps are 2.6 / 3.2 / 2.4 seed sd and reading 1 about 3.4, not 6–10; both conclusions survive (no Pd seed reaches the data; lowest Pd slope −0.081 against −0.278) | the sd values and slopes: yes (`stats`, `slopes`) | Accepted (section 5) |
+| 1 | **The data's standard error is too small**: it measures resampling around one fixed chain, the surrogates' include pool variation; against single surrogate seeds the k = 100 gaps are 2.6 / 3.2 / 2.4 seed sd and reading 1 about 3.4, against the registered 6.5–10.5; both conclusions survive (no Pd seed reaches the data's mean; lowest Pd slope −0.081 against −0.278) | the sd values and slopes: yes (`stats`, `slopes`) | Accepted (section 5) |
 | 2 | **Pd and Ed are paired in name only**: rejection shifts the Ed pool rows (seed-wise correlation 0.33 / −0.16 / −0.34 against 0.49 / 0.20 / 0.04 for P/E); the paired σ is valid; the test checks only equal repeated fractions | correlations the referee's | Accepted (section 5); not changed after the run |
 | 3 | **The repeated-row fraction measures identical pairs**, not component reuse (about N/ESS ≈ 10 per effective point), which Pd matches by construction | yes | Noted (section 5) |
 | 4 | **Discreteness caveat largely moot**: both chains are nautilus importance samples (not autocorrelated); weight correlates with position only in the outer 2.5% of the CMB mass; the core's effective resolution matches Pd's | the referee's computation | Accepted (section 5) |
