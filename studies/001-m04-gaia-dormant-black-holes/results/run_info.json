@@ -1,7 +1,7 @@
 {
  "study": "001-m04-gaia-dormant-black-holes",
- "finished_at": "2026-12-04T08:12:10+00:00",
- "seconds": 550.71,
+ "finished_at": "2026-12-04T14:13:30+00:00",
+ "seconds": 570.57,
  "outputs": [
   "targets.json",
   "reproduction.json",
@@ -17,9 +17,10 @@
   "new_candidate_ids_dr4_b.json",
   "summary.json",
   "release.json",
-  "catalogue_record.json"
+  "catalogue_record.json",
+  "nuv_record.json"
  ],
- "bytes_charged": 2390082,
+ "bytes_charged": 4364649,
  "budget_bytes": 209715200,
  "bytes_exempt": 0,
  "budget_exempt": []
