@@ -3,6 +3,12 @@
 按时间倒序追加。
 
 
+## 2026-12-04（T-094：近紫外检验的计划与实现，尚未运行）
+
+- 计划（README 第 2 节"Post-hoc NUV test of the inner-pair alternative"，中英）在任何新查询之前提交：同天区 GUVcat_AIS 与 Gaia DR3 视差窗口（1.5 度）的经验 NUV − G 轨迹；(a) 单颗巨星的百分位，(b) 等质量主序内层双星（每个成员 M2/2，Mamajek 矮星表）在两种消光变体下的排除读数，(c) 6 角秒内的 Gaia 邻星混合，(d) 该源 GALEX 行的标记与曝光时间，(e) GSP-Spec 参数（只报告）；读数原文事先固定，结果冻结在 `results/nuv_record.json`。
+- 写计划之前只读了文档与元数据：VizieR 对 `II/335/galex_ais` 的列说明（CfA 镜像）、GUVcat 论文摘要（arXiv:1704.05903）、Gaia `TAP_SCHEMA`（GSP-Phot 与 GSP-Spec 列存在）、Mamajek 表的版本行与列（Version 2022.04.16）；没有看过该天区星表的任何行。
+- 实现：`nuv.py`（查询、冻结、读数）、`run.py` 接线（`post_hoc_dr4.t094`、输出 `nuv_record`），离线测试 `test_nuv_record.py`。尚未运行。
+
 ## 2026-12-04（T-089：运行、审稿与收尾）
 
 - 正式运行：`python -m astrolab run 001`，551 秒；两个星表查询经 CfA 镜像各发送一次（约 2.6 kB），结果冻结在 `results/catalogue_record.json`；其他结果文件除行尾与运行记录外不变。
