@@ -740,6 +740,12 @@ T-089 referee (6p items 1, 2 and 9): is the GALEX NUV detection of 5296919570584
 test is empirical: the NUV − G of field stars in the same sky region and at the same distance stands in for model
 atmospheres and for an ultraviolet extinction law, which are not among this project's verified inputs.
 
+*Revised at gate 1, before any query (2026-12-04; review of the plan and code, no data seen):* a failed query is not
+frozen (Freeze); a missing e_NUV makes (b) "not evaluable (no NUV error)"; (b) adds an evolved template variant and
+no longer claims the pair is faint "on every side"; DM_far uses the smaller of the raw and the bias-corrected DR4
+parallax; (a) is decided with non-detections both excluded and ranked redder; GUVcat matches must be one-to-one; the
+M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 mag.
+
 - *Seen before writing this (2026-12-04).* The frozen T-089 record (one GUVcat_AIS row, NUV 19.22 ± 0.09, no FUV
   magnitude) and the referee's unverified estimates (6p item 1). Documentation only, no catalogue row of the field:
   the VizieR description of `II/335/galex_ais` (read on `vizier.cfa.harvard.edu`: the columns RAJ2000, DEJ2000, NUVmag,
@@ -791,33 +797,47 @@ atmospheres and for an ultraviolet extinction law, which are not among this proj
   is 0 or 1 (Nexf read as SExtractor's FLAGS, 1 = neighbours or bad pixels, 2 = deblended, higher bits worse; this
   reading of the column is ours, [U]); a covered star whose match is not clean is dropped. The source's own GALEX row
   is the nearest GUVcat row within 3 arcsec of its DR3 position in the cone; its NUV and e_NUV are the observed
-  values (if it has none, every reading is "not evaluable").
+  values (if it has no NUV, every reading is "not evaluable"; if it has an NUV but no e_NUV, (b) is "not evaluable
+  (no NUV error)"). Matches are one-to-one (gate 1): a GUVcat row that is the match of more than one window star is
+  flagged, those stars are dropped from the locus and the templates, and their number is reported (stars outside the
+  downloaded window cannot be checked this way).
 - *(a) Giant alone.* Locus giants: window stars other than the source with |BP − RP − 1.592| ≤ 0.15 and
-  |M_G,obs − (−0.43)| ≤ 1.0, covered, clean or non-detected. p = the fraction of them with NUV − G smaller (bluer)
-  than the source's NUV − G (19.22 − 11.485 = 7.73). Fewer than 10 such giants: "not evaluable". Readings (exact):
-  "NUV excess relative to the single-giant locus" if p < 0.05; "NUV deficit relative to the single-giant locus" if
-  p > 0.95; otherwise "consistent with the single-giant locus". Also stored: n, the number of non-detections, the
-  locus median and 16th/84th percentiles of NUV − G.
-- *(b) Inner pair.* For each M2 key (flame, flame_spec, flame_x0.7, flame_x1.3; T-082's parallax-free medians) the
-  members have m = M2 / 2 (an equal split: for a fixed total mass it gives the least main-sequence light, since
-  luminosity rises much faster than linearly with mass ([implied], standard stellar structure), so it is the pair
-  hardest to exclude). From Mamajek's table (rows with Teff 5,000-10,000 K and finite Msun, M_G and Bp-Rp, sorted by
-  Msun, equal masses averaged): M_G(m) and (BP − RP)_0(m) by linear interpolation in Msun, and M_G,faint(m) = the
-  largest M_G among rows with |Msun − m| ≤ 0.1 (the interpolated value if there is none). Extinction, two variants:
-  *window* = the medians of ag_gspphot and ebpminrp_gspphot over the window stars other than the source (finite
-  values); *source* = the source's own GSP-Phot A_G and E(BP − RP) (variant "not evaluable" if missing). Templates
-  for m: window stars with |BP − RP − ((BP − RP)_0(m) + E)| ≤ 0.10 and |M_G,obs − (M_G(m) + A_G)| ≤ 0.5, covered,
-  clean or non-detected. Because they lie at the source's distance, their observed NUV − G carries about the source's
-  reddening, so no ultraviolet extinction coefficient is needed. With σ_ϖ = the source's DR4 parallax error combined
-  with the 0.007 mas floor (T-081) and DM_far = 5 log10(100 / (ϖ_s − 2 σ_ϖ)): G_pair,faint = M_G,faint(m) + A_G +
-  DM_far − 2.5 log10 2; NUV_pair,faint = G_pair,faint + the 97.7th percentile of the templates' NUV − G. Reading per
-  M2 key and variant (exact): "excluded at the registered threshold" if NUV_pair,faint < NUV_obs − 2 e_NUV (the
-  pair alone, taken faint on every side, would give more NUV flux than observed by more than twice the measurement
-  error; the giant's own NUV is ignored, which only makes the test more lenient); "not excluded" otherwise; "not
-  evaluable" if fewer than 10 templates, or if the 97.7th percentile is a non-detection. Also stored: the central
-  prediction (M_G(m), DM from ϖ_s, the templates' median) and NUV_obs minus it, the template counts and A_G, E used.
-  Summary (exact): "excluded at every M2 value under every evaluable extinction variant" (the window variant must be
-  evaluable); "not excluded at some M2 value or extinction variant"; "not evaluable" (window variant not evaluable).
+  |M_G,obs − (−0.43)| ≤ 1.0, covered, clean or non-detected. p is computed two ways (gate 1): p_red = the fraction of
+  them with NUV − G smaller (bluer) than the source's NUV − G (19.22 − 11.485 = 7.73), non-detections ranked redder
+  than every detection; p_det = the same fraction among the detected ones only. Fewer than 10 such giants, or no
+  detection among them: "not evaluable". Readings (exact): "NUV excess relative to the single-giant locus" if
+  p < 0.05 both ways; "NUV deficit relative to the single-giant locus" if p > 0.95 both ways; otherwise "consistent
+  with the single-giant locus". Also stored: n, the number of non-detections, both p, the locus median and
+  16th/84th percentiles of NUV − G.
+- *(b) Inner pair.* For each M2 key (T-082's parallax-free medians under the keys T-082 stored: flame, flame_spec,
+  flame_x0.7, flame_x1.3, or dr3_m1, flame_spec, dr3_m1_x0.7, dr3_m1_x1.3 under T-082's FLAME fallback; the keys used
+  are recorded) the members have m = M2 / 2 (an equal split: for a fixed total mass it gives the least main-sequence
+  light, since luminosity rises much faster than linearly with mass ([implied], standard stellar structure), so it is
+  the pair hardest to exclude). From Mamajek's table (rows with Teff 5,000-10,000 K and finite Msun, M_G and Bp-Rp,
+  sorted by Msun, equal masses averaged): M_G(m) and (BP − RP)_0(m) by linear interpolation in Msun, and
+  M_G,faint(m) = the largest M_G among rows with |Msun − m| ≤ 0.1 (the interpolated value if there is none).
+  Extinction, two variants: *window* = the medians of ag_gspphot and ebpminrp_gspphot over the window stars other
+  than the source (finite values only); *source* = the source's own GSP-Phot A_G and E(BP − RP) (variant "not
+  evaluable" if missing). Two template kinds per m (gate 1): *dwarf* = Mamajek's mean dwarf, colour (BP − RP)_0(m),
+  template window centred on M_G(m), pair magnitude M_G,faint(m); *evolved* = near the end of the main sequence,
+  colour (BP − RP)_0(m) + 0.15 (cooler) and M_G = M_G,faint(m) − 0.75 (brighter) for both the template window and the
+  pair. Templates: window stars with |BP − RP − (colour + E)| ≤ 0.10 and |M_G,obs − (window M_G + A_G)| ≤ 0.5,
+  covered, clean or non-detected. Because they lie at the source's distance, their observed NUV − G carries about the
+  source's reddening, so no ultraviolet extinction coefficient is needed. With σ_ϖ = the source's DR4 parallax error
+  combined with the 0.007 mas floor (T-081) and DM_far = 5 log10(100 / (min(ϖ_raw, ϖ_s) − 2 σ_ϖ)) (ϖ_raw = the DR4
+  parallax before the bias correction, 0.3527 mas; gate 1): G_pair = pair M_G + A_G + DM_far − 2.5 log10 2;
+  NUV_pair = G_pair + the 97.7th percentile of the templates' NUV − G (linear interpolation, a non-detection entering
+  as +infinity; if the interpolation touches a non-detection, so that a few non-detections at the faint end suffice,
+  the kind is "not evaluable"). A kind excludes if NUV_pair < NUV_obs − 2 e_NUV. Conservative sides: the distance
+  (DM_far), the dwarf's magnitude (M_G,faint), the template percentile (97.7th) and the giant's own NUV, which is
+  ignored; age and colour within the main sequence are covered only approximately, by the two template kinds.
+  Reading per M2 key and extinction variant (exact): "excluded at the registered threshold" if both template kinds
+  exclude; "not excluded" if either kind does not exclude; otherwise "not evaluable" (fewer than 10 templates of a
+  kind, or a percentile that is a non-detection; or no extinction, or no e_NUV). Also stored per kind: the central
+  prediction (window M_G, DM from ϖ_s, the templates' median) and NUV_obs minus it, the template counts and A_G, E
+  used. Summary (exact): "excluded at every M2 value under every evaluable extinction variant" (the window variant
+  must be evaluable); "not excluded at some M2 value or extinction variant"; "not evaluable" (window variant not
+  evaluable; "not evaluable (no NUV error)" if the source has no e_NUV).
 - *(c) Blending (referee 6p item 2).* Readings (exact): "no other Gaia DR3 source within 6 arcsec"; "Gaia DR3
   neighbours within 6 arcsec, none with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour"; "a Gaia DR3
   neighbour within 6 arcsec with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour: the NUV may be blended";
@@ -832,13 +852,17 @@ atmospheres and for an ultraviolet extinction law, which are not among this proj
 - *Freeze.* The run writes `results/nuv_record.json`: the query metadata (endpoints, row counts, truncation, analysis
   radius, Mamajek's version line), the source's GALEX row, the neighbours, the source's Gaia parameters, the window
   extinction medians, the Mamajek rows used, the source inputs above, and the per-star rows the readings use (the
-  window stars inside the giant window or any template window, with their match and coverage), with the date. It is
-  written with the other result files only after the whole run succeeds; a frozen file that cannot be read stops the
-  run before anything is written. Every later run reads this file, sends none of these queries and recomputes the
-  readings from it; `summary.json` gains `post_hoc_dr4.t094` (the readings and their numbers). Changing the frozen
-  file needs a new to-do item.
+  window stars inside the giant window or any template window, with their match, one-to-one flag and coverage), with
+  the date. Only a complete record is frozen (gate 1): if any of the five queries failed (an error other than the
+  download limits: a timeout, an HTTP error, a host down), the file is written with the status "not frozen (query
+  failed: <which>)" and the next run queries again (reusing what `astrolab.fetch` has cached); the registered Gaia
+  count stop rule (above 50,000 rows) is an outcome, not a failure, and is frozen. It is written with the other result
+  files only after the whole run succeeds; a frozen file that cannot be read stops the run before anything is
+  written. Every later run reads a frozen file, sends none of these queries and recomputes the readings from it;
+  `summary.json` gains `post_hoc_dr4.t094` (the readings and their numbers). Changing the frozen file needs a new
+  to-do item.
 - *Expected (stated now).* (a) "consistent with the single-giant locus"; (b) "excluded at every M2 value under every
-  evaluable extinction variant", the pair about 1.5-2.5 mag brighter in NUV than observed (the referee's estimate);
+  evaluable extinction variant", the pair about 1–2.4 mag brighter in NUV than observed (the referee's estimate, 6p item 1);
   (c) no blue neighbour; (d) clean, with no or a short FUV exposure.
 - *Scope and limits.* (b) tests only a main-sequence inner pair of two equal stars of the stated masses; unequal
   pairs with an evolved or compact member are not tested, and a coeval pair of stars more massive than the giant
