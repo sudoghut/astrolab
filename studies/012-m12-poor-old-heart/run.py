@@ -2099,10 +2099,18 @@ def t2pc_mock(P, mi, k, name, n_target, theta, pow_fit):
 
     def run():
         t0 = time.perf_counter()
-        sim = t2pc_gen(P, mi, name, n_target, theta)()
+        try:
+            sim = t2pc_gen(P, mi, name, n_target, theta)()
+        except RuntimeError as e:      # README 4.19 (gate 1): a failed generation counts as a failed mock
+            if "mock acceptance too low" not in str(e):
+                raise
+            dt = time.perf_counter() - t0
+            return {"generation_failed": True, "failed": True, "sigma_ii": None, "theta": None, "secs": dt,
+                    "secs_sigma": dt, "secs_gen": dt, "theta_in": [float(x) for x in theta], "error": str(e)}
         t_gen = time.perf_counter() - t0
         out = t2pc_fit(P, k, sim, rng_for(P["seed"], f"{name}_starts") if pow_fit else None)
         out["secs_gen"] = t_gen
+        out["generation_failed"] = False
         out["secs_sigma"] = t_gen + out["secs_sigma_fit"]
         out["secs"] = time.perf_counter() - t0
         out["theta_in"] = [float(x) for x in theta]
@@ -2170,7 +2178,8 @@ def run_t2pc(P, ctx, store, mh, load, rec):
     # --- closure stages
     n_stage, n_max = int(P["t2pc_n_stage"]), int(P["t2pc_max_stages"])
     max_fail = int(P["t2pc_max_fail"])
-    stages, theta, reached, dec = [], list(target), None, None
+    fit_bounds = [list(b) for b in M.BOUNDS["pow"]]
+    stages, theta, reached, dec, prev_step = [], list(target), None, None, None
     for kk in range(n_max):
         n_k = n_stage if kk == 0 else int(dec["n_later_stages"])
         mocks = []
@@ -2187,7 +2196,7 @@ def run_t2pc(P, ctx, store, mh, load, rec):
                                          float(P["t2pc_budget_h"]))
                 store.put("t2pc_budget", dec)
             out["budget"] = dec
-        srec = PC.stage_record(kk, theta, mocks, target, tol)
+        srec = PC.stage_record(kk, theta, mocks, target, tol, fit_bounds)
         spent += srec["compute_s"]
         stages.append(srec)
         ctx.log(f"T2-PC stage {kk}: input {srec['theta_in']}, median theta-hat {srec['median_theta']}, "
@@ -2199,12 +2208,23 @@ def run_t2pc(P, ctx, store, mh, load, rec):
             reached = kk
             break
         if kk < n_max - 1:
-            theta, raw = PC.next_input(theta, srec["median_theta"], target, bounds)
-            srec["next_input"], srec["next_input_unclipped"] = theta, raw
+            theta, raw, prev_step = PC.next_input(theta, srec["median_theta"], target, bounds, srec["pinned"], prev_step)
+            srec["next_input"], srec["next_input_unclipped"], srec["step"] = theta, raw, prev_step
     out["stages"] = stages
     best = reached if reached is not None else PC.best_stage(stages)
     out["closure"] = {"reached": reached is not None, "stage": reached, "best_stage": best,
-                      "reading": PC.closure_reading(reached, best)}
+                      "reading": PC.closure_reading(reached, best),
+                      "distance_uses": "the registered t2pc_tol (the closure test uses the effective tolerance)",
+                      # reported with the closure reading (gate 1): fits at a bound and non-converged fits per stage
+                      "per_stage": [{"k": s_["k"], "pinned": s_["pinned"], "n_at_bound": s_["n_at_bound"],
+                                     "n_not_converged": s_["n_not_converged"], "n_failed": s_["n_failed"],
+                                     "n_generation_failed": s_["n_generation_failed"],
+                                     "eff_tol": s_["noise"]["eff_tol"]} for s_ in stages],
+                      "closure_stage_frac_any_at_bound": (stages[reached]["frac_any_at_bound"]
+                                                          if reached is not None else None)}
+    # the per-stage table (gate 1, M4): how sigma-hat moves with the input theta
+    out["stage_table"] = [{"k": s_["k"], "theta_in": s_["theta_in"], "median_sigma_ii": s_["sigma_ii"].get("median"),
+                           "median_theta": s_["median_theta"]} for s_ in stages]
     s0 = stages[0]["sigma_ii"]
     out["footprint_control"] = {"stage0_median_sigma_ii": s0.get("median"), "t2pow_p2_median_sigma_ii": T2PC_P2_MEDIAN,
                                 "shift_kpc": (s0["median"] - T2PC_P2_MEDIAN) if s0.get("n") else None,
@@ -2216,7 +2236,11 @@ def run_t2pc(P, ctx, store, mh, load, rec):
     final = [store.cached(f"t2pc_final_{i}_K{k}_{_theta_tag(theta_f)}",
                           t2pc_mock(P, mi, k, f"t2pc_final_{i}", nb5, theta_f, False)) for i in range(nf)]
     spent += sum(float(m["secs"]) for m in final)
-    vals = [m["sigma_ii"] for m in final]
+    n_gen_fail = sum(1 for m in final if m.get("generation_failed"))
+    out["final_generation_failed"] = n_gen_fail
+    if n_gen_fail > max_fail:              # README 4.19 (gate 1): the final set's limit is t2pc_max_fail too
+        return finish("not evaluable (generation)")
+    vals = [m["sigma_ii"] for m in final if not m.get("generation_failed")]
     fsum = T.set_summary(vals)
     if fsum["n"] == 0:
         raise T2calStop("final set: no finite sigma-hat")
@@ -2225,13 +2249,13 @@ def run_t2pc(P, ctx, store, mh, load, rec):
     t0 = time.perf_counter()
     data5 = {q: v[m5] for q, v in T.ppc_columns(arr["l"], arr["b"], arr["parallax"], arr["g"], arr["bp_rp"]).items()}
     cols = []
-    for i in range(min(npp, nf)):
+    for i in [j for j, m in enumerate(final) if not m.get("generation_failed")][:npp]:   # the first npp generated
         sim = t2pc_gen(P, mi, f"t2pc_final_{i}", nb5, theta_f)()
         cols.append(T.ppc_columns(sim["l"], sim["b"], sim["plx"], sim["g"], sim["bp_rp"]))
     ppc = T.ppc(data5, cols, T.PPC_JUDGED_FLAT, T.PPC_B_BINS_FLAT, good, bad) if cols else None
     spent += time.perf_counter() - t0
     out["final"] = {"stage": best, "theta_in": theta_f, "n_mocks": nf, "sigma_ii": fsum,
-                    "sigma_ii_values": [round(float(v), 5) for v in vals],
+                    "sigma_ii_values": [round(float(v), 5) for v in vals], "n_generation_failed": n_gen_fail,
                     "secs": [round(float(m["secs"]), 2) for m in final],
                     "compute_s": round(sum(float(m["secs"]) for m in final), 1), "ppc": ppc, "n_ppc": len(cols)}
     # --- readings (README 4.19 'Readings')
