@@ -1210,7 +1210,7 @@ q [0.2, 1.5]); the implementation's timing mock at θ_D refitted to r_c and q at
 the step is max(|θ_D − median|, 2 × that component's previous step) in the direction of θ_D − median (so it doubles
 while the component stays pinned; the previous step is the unclipped one, zero before stage 1), the normal step
 otherwise, then clipped as before; closure cannot be reached while any median is pinned (a pinned median never counts
-as within tolerance). Each stage records, per component, the number of fits at a fit bound (`M.at_bound`, tol 10⁻³)
+as within tolerance). Each stage records, per component, the number of fits at a fit bound (within 10⁻³ of the bound, `pc012.at_bound_counts`)
 and the number of non-converged power-law fits; they are reported with the closure reading, and if closure is
 reached, also the fraction of the closure stage's fits with any component at a bound. (b) **Noise-tied tolerance.**
 Per stage and component, SE_median = 1.2533 × 1.4826 × MAD/√n_valid; the closure test uses the effective tolerance
