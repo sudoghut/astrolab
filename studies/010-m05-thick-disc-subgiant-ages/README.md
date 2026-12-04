@@ -2618,9 +2618,9 @@ and 2.81). `r1_kfree.json`.
   at 2.81 (R1-ERRCAL with K ≤ 4: 0.465 / 0.430 / 0.421 at 2.0 and 0.271 / 0.242 / 0.232 at 2.81). Valley ages
   9.03–9.53 Gyr and edges 8.68–8.88 Gyr (K ≤ 4: valleys 9.78–10.23, edges 9.48–9.83). BIC margin of K = 5 over K = 6:
   2.3 / 3.3 / 5.7 at 2.0, 14.7 / 15.4 / 22.5 at 2.4, 25.3 / 22.7 / 28.4 at 2.81.
-- *Mocks.* d* = 0.25 (its cap) in all nine cells: q_s is at the cap in 33 of the 36 null sets and 0.79–0.89 in the
-  other three; 0–8% of null mocks per set have a valley (lowest null d 0.233). Power 0.98–1.00 under both mechanisms
-  (power-mock d 0.001–0.010). K chosen: null mocks mostly K = 4 (564, 484 and 300 of 600 at f = 2.0, 2.4, 2.81; K = 3
+- *Mocks.* d* = 0.25 (its cap) in all nine cells: q_s is at the cap in 32 of the 36 null sets and 0.79–0.89 in the
+  other four; 0–8% of null mocks per set have a valley (lowest null d 0.233). Power 0.98–1.00 under both mechanisms
+  (power-mock d 0.001–0.010, 5th–95th percentiles). K chosen: null mocks mostly K = 4 (564, 484 and 300 of 600 at f = 2.0, 2.4, 2.81; K = 3
   rises to 213 at 2.81), K = 6 in 16 of 1,800; power mocks K = 5 (643 of 900) or 6 (255). Mean time per mock 13.9 s
   (S15E), 7.1 s (S15N), 7.7 s (Full).
 - *Registered label.* R1-KFREE (S15E, primary): **"at f = 2.0: not almost disjoint; at f = 2.4: not almost disjoint;
@@ -2637,7 +2637,7 @@ below its cap; term E was also "almost disjoint" at 2.81.
 
 *Reading (with the referee, section 6 R1-KFREE; post hoc).*
 - **The null mocks do not calibrate d\*.** The skew-normal and split-normal nulls are worse than the K = 5 fits by
-  about 3,300 in NLL, their mocks choose K = 3–4 rather than the data's K = 5 and almost never form a valley, so d*
+  about 2,500–4,000 in NLL, their mocks choose K = 3–4 rather than the data's K = 5 and almost never form a valley, so d*
   sits at its 0.25 cap and each reading reduces to "is the data's K = 5 d below 0.25?". A valley-free null of the
   data's complexity (a K ≤ 6 fit constrained to have no valley, keeping the 2.7 and 10.5 Gyr features) has not been
   tried; it is the most important open test (T-093).
@@ -2645,11 +2645,11 @@ below its cap; term E was also "almost disjoint" at 2.81.
   0.25 near f ≈ 2.25–2.45 (linear interpolation, referee), because the fitted components narrow as f grows (the
   over-deconvolution mechanism of section 5.8). So "almost disjoint" here means "if the true age errors are at least
   about 2.3–2.4 times those quoted"; at 2.0 times the dip is not almost disjoint in any variant.
-- **The variant split at f = 2.4 carries no information.** The three d lie within 0.008–0.027 of 0.25, about the size of
-  R1-ERRMM's K = 4 bootstrap half-width (about 0.014); no K = 5 bootstrap was run.
+- **The variant split at f = 2.4 carries no information.** The three d lie within 0.008–0.027 of 0.25, within about two of
+  R1-ERRMM's K = 4 bootstrap half-widths (about 0.014); no K = 5 bootstrap was run.
 - **K above 5 changes no reading, but d at 2.81 is loose.** The unchosen K = 6 fits give d within 0.005 of K = 5 at 2.0
   and 2.4, and 0.09–0.18 at 2.81 for an NLL gain of 2–5 (referee's recomputation), all below 0.25. Their extra component
-  sits near the 0.1 Gyr floor in 8 of 9 cells; the chosen K = 5 fits have no component narrower than 0.26 Gyr, so the
+  sits near the 0.1 Gyr floor (0.10–0.15 Gyr) in 8 of 9 cells; the chosen K = 5 fits have no component narrower than 0.26 Gyr, so the
   readings do not use the floor directly.
 - **The 2.81 conditional verdict rests on capped bins.** It mixes this bin with R1-ERRCAL's K ≤ 4 bins; S15E's
   [−0.7, −0.5) valley lies at 10.975 Gyr, 0.025 Gyr inside the 11 Gyr window, so an uncapped refit there could flip
@@ -2657,8 +2657,11 @@ below its cap; term E was also "almost disjoint" at 2.81.
 - *Correction to 2.13 (post hoc, 2026-12-04).* 2.13 said the null fits come later on the stream and so differ from
   R1-ERRCAL's. They are identical to R1-ERRCAL's in all six (f, variant) cells (`null_fits_r1_errcal` equals the data
   fits' null parameters), so the only change against R1-ERRCAL is the K rule. No reading changes.
-- So the K cap mattered in the deciding bin: without it, the bin is "almost disjoint" at f = 2.81 in every variant,
-  and still not at f = 2.0. Whether the data require that dip at all, against a valley-free null of their own
+- So, by 2.13 item 4: for term N and Full at 2.81 (already below 0.25 with K ≤ 4), "almost disjoint" means that the
+  reproduction at 2.81 does not rest on the K cap in this bin; it still rests on f = 2.81, the 0.1 Gyr width floor, the
+  other bins' K ≤ 4 fits and an uncalibrated d*. The cap changed a reading only for S15E at 2.81 (d 0.271 to
+  0.176), whose conditional verdict does not replace R1-ERRCAL's label; at f = 2.0 no variant is almost disjoint either
+  way. Whether the data require that dip at all, against a valley-free null of their own
   complexity, is open (T-093).
 
 ## 6. Referee notes
@@ -2844,13 +2847,13 @@ Triage (post hoc):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The nulls do not calibrate d*: they are worse than K = 5 by about 3,300 in NLL, their mocks choose K = 3–4 and rarely form a valley, so d* = 0.25 is the cap in every cell and the reading is "data d < 0.25"; a valley-free null of the data's complexity was not tried (the R1-FLOOR3 referee's "null mocks from the uncapped fits") | q_s and K chosen: yes (`per_set`); the NLL gap from `bic` and `null_nll`: yes | **Accepted** (section 5.9); follow-up T-093 |
+| 1 | The nulls do not calibrate d*: they are worse than K = 5 by about 2,500–4,000 in NLL, their mocks choose K = 3–4 and rarely form a valley, so d* = 0.25 is the cap in every cell and the reading is "data d < 0.25"; a valley-free null of the data's complexity was not tried (the R1-FLOOR3 referee's "null mocks from the uncapped fits") | q_s and K chosen: yes (`per_set`); the NLL gap from `bic` and `null_nll`: yes | **Accepted** (section 5.9); follow-up T-093 |
 | 2 | The readings are a threshold crossing in f: d falls smoothly with f (components narrow), crossing 0.25 near f ≈ 2.25–2.45 | the d values: yes; the interpolation the referee's | Accepted (section 5.9) |
 | 3 | The variant split at f = 2.4 is within about one bootstrap width of the cap (d − 0.25 = +0.008 / −0.016 / −0.027); no K = 5 bootstrap | yes | Accepted (section 5.9); a K = 5 bootstrap in T-093 |
 | 4 | K = 6 fits: d within 0.005 of K = 5 at 2.0 and 2.4, 0.09–0.18 at 2.81 for 2–5 in NLL; no reading flips; the K = 6 optimum is not checked by check (a) | the referee's recomputation | Accepted (section 5.9) |
 | 5 | The 2.81 conditional verdict needs R1-ERRCAL's capped bins; S15E's [−0.7, −0.5) valley at 10.975 Gyr is 0.025 Gyr inside the window | yes (`r1_errcal.json`) | Accepted (section 5.9) |
-| 6 | Power mocks (d about 0.001, valleys at 8.2–8.4 Gyr) do not resemble the data's split (d 0.13–0.32, valleys 9.0–9.5 Gyr), so "resolvable" is automatic | yes | Noted (a 2.8 choice) |
-| 7 | The chosen K = 5 fits use no floor component (smallest σ 0.26 Gyr); the unchosen K = 6 fits put their extra component at about 0.10–0.11 Gyr in 8 of 9 cells, so the floor shapes BIC's choice; mock floor use is recorded per mock but not summarised | the referee's | Noted |
+| 6 | Power mocks (d about 0.001, median valleys at 8.1–8.4 Gyr) do not resemble the data's split (d 0.13–0.32, valleys 9.0–9.5 Gyr), so "resolvable" is automatic | yes | Noted (a 2.8 choice) |
+| 7 | The chosen K = 5 fits use no floor component (smallest σ 0.26 Gyr); the unchosen K = 6 fits put their extra component at 0.10–0.15 Gyr in 8 of 9 cells, so the floor shapes BIC's choice; mock floor use is recorded per mock but not summarised | the referee's | Noted |
 | 8 | `nonmonotone` 1–3 in some null sets (anti-conservative if BIC under-selects K there); `o_nonmonotone` 49–50 of 50 in some power sets (fit (i) rescues them); the null fits are identical to R1-ERRCAL's although 2.13 and a code comment say they differ; the bin decision records carry `t: None` | yes | The null-fit statement corrected (section 5.9, and the comment in `run.py`); the others noted |
 | 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979; Biernacki, Celeux & Govaert 2000 (BIC with misspecified shapes); Shariat, El-Badry & Bhattacharjee 2025 arXiv:2510.08675; Helmi et al. 2018 arXiv:1806.06038 and Bonaca et al. 2020 arXiv:2004.11384 (a merger-era burst could make a narrow ridge real) | not verified | Noted |
 | 10 | Most important test: a data-matched valley-free null (the best K ≤ 6 fit constrained to have no valley or d ≥ 0.25 in 5–11 Gyr), ≥ 50 mocks per mechanism refitted by the full rule, d* and ΔNLL from them, also with true errors g < f; plus a 100-replicate bootstrap of the K = 5 d at 2.4 and 2.81 | — | **Accepted**: T-093 |
