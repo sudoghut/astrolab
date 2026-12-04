@@ -159,7 +159,7 @@ PARAMS = {
     "t2pow_n": 100,
     "t2pow_n_ppc": 5,
     "t2pow_pow": [1.391, 4.559, 0.2285],
-    "t2pow_mmax_kpc": 40,
+    "t2pow_mmax_kpc": 170,
     "t2pow_lf_mh_max": -1.5,
     "t2pow_g2_sigma": 2.7,
     "t2pow_err_scale": [1.1, 1.2, 1.3],
@@ -222,7 +222,7 @@ T2CAL_REGISTERED = {"t2cal_sigma_grid": [2.7, 3.0, 3.3, 3.6], "t2cal_n_sigma": 1
 # README 4.18: a formal T2-POW run is parts == ["t2pow"] with these registered values, T2-CAL's PPC thresholds
 # and extinction, and every FORMAL_FIXED value except parts.
 T2POW_PARTS = ["t2pow"]
-T2POW_REGISTERED = {"t2pow_n": 100, "t2pow_n_ppc": 5, "t2pow_pow": [1.391, 4.559, 0.2285], "t2pow_mmax_kpc": 40,
+T2POW_REGISTERED = {"t2pow_n": 100, "t2pow_n_ppc": 5, "t2pow_pow": [1.391, 4.559, 0.2285], "t2pow_mmax_kpc": 170,
                     "t2pow_lf_mh_max": -1.5, "t2pow_g2_sigma": 2.7, "t2pow_err_scale": [1.1, 1.2, 1.3],
                     "t2pow_zp": [0.0, 0.04], "t2cal_ks_good": 0.05, "t2cal_ks_bad": 0.10, "t2cal_ext": [3.6, 2.5]}
 # PARAMS keys added after the formal T2 run (results/t2.json): not compared with its recorded params
@@ -1741,6 +1741,9 @@ def check_t2pow_params(P):
         raise ValueError(f"a formal T2-POW run needs the registered t2pow_* and FORMAL_FIXED values of README 4.18: {off}")
 
 
+T2POW_ALLOW_LF_FALLBACK = False      # tests only (tiny synthetic samples); a formal run never falls back
+
+
 def t2cal_record_path():
     """The committed T2-CAL record (results/t2cal.json); tests patch this."""
     return HERE / "results" / "t2cal.json"
@@ -1775,6 +1778,10 @@ def main_t2pow(ctx, P):
             raise D.StopRun(f"L2: T2 columns missing: {load['L2']['t2_columns_missing']}")
         rec = t2cal_records(ctx, P)      # t2.json: extinction (= t2cal_ext), sigma-hat (ii), flattened sigma-hat
         cal = t2pow_cal_record()
+        crec = cal.get("records") or {}
+        if (list(map(float, crec.get("ext", []))) != list(map(float, rec["ext"]))
+                or abs(float(crec.get("sigma_hat_ii", float("nan"))) - float(rec["sigma_hat_ii"])) > 1e-9):
+            raise T2calStop("records: t2cal.json's records do not match t2.json")
     except (D.StopRun, T2calStop) as e:
         return _t2pow_not_evaluable(ctx, P, e)
     try:
@@ -1850,6 +1857,7 @@ def run_t2pow(P, ctx, mh, load, rec, cal):
     good, bad = float(P["t2cal_ks_good"]), float(P["t2cal_ks_bad"])
     lf, errs, mrec = mock_inputs(mh, P)
     lf_r, _, mrec_r = mock_inputs(mh, dict(P, lf_mh_max=float(P["t2pow_lf_mh_max"])))
+
     mi = {"errs": errs, "ext": tuple(float(x) for x in rec["ext"]), "declared": sim_cuts(load),
           "arms": t2pow_arms(P, lf, lf_r)}
     sigma_data = float(rec["sigma_hat_ii"])
@@ -1873,6 +1881,8 @@ def run_t2pow(P, ctx, mh, load, rec, cal):
         out["compute_hours"] = round(spent / 3600.0, 3)
         ctx.log(f"T2-POW not evaluable: baseline refit {base['sigma_ii']:.6f} vs {sigma_data:.6f} kpc")
         return out
+    if "all metallicities" in mrec_r["lf_rule"] and not T2POW_ALLOW_LF_FALLBACK:   # README 4.18: no silent fallback
+        raise T2calStop(f"restricted LF fell back to all metallicities ({mrec_r['lf_stars']} stars)")
     arms, readings, classes = {}, {}, {}
     for arm in PW.ARMS:
         fits, cols, secs = [], [], 0.0
@@ -1889,7 +1899,8 @@ def run_t2pow(P, ctx, mh, load, rec, cal):
         if summ["n"] == 0:
             raise T2calStop(f"arm {arm}: no finite sigma-hat")
         col = np.nanmedian(np.array([f["colour"] for f in fits], float), axis=0)
-        ppc = (T.ppc(data_cols, cols, T.PPC_JUDGED_SPH, T.PPC_B_BINS_SPH, good, bad, per_bin_plx=True)
+        judged = T.PPC_JUDGED_FLAT if arm in ("P1", "P2") else T.PPC_JUDGED_SPH   # |b| judged for the flattened arms
+        ppc = (T.ppc(data_cols, cols, judged, T.PPC_B_BINS_SPH, good, bad, per_bin_plx=True)
                if cols else None)
         readings[arm] = PW.arm_reading(summ, sigma_data)
         classes[arm] = ppc["class"] if ppc else None

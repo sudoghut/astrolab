@@ -259,14 +259,28 @@ def _set_t2_sigma(run, value):
     t2 = json.loads(rec.read_text(encoding="utf-8"))
     t2["t2a"]["fits"]["ii"]["sigma"] = value
     rec.write_text(json.dumps(t2), encoding="utf-8")
+    try:                                   # keep the synthetic t2cal.json's records in step (once it exists)
+        cp = Path(run.t2cal_record_path())
+    except Exception:  # noqa: BLE001
+        return
+    if cp.exists():
+        cal = json.loads(cp.read_text(encoding="utf-8"))
+        if "records" in cal:
+            cal["records"]["sigma_hat_ii"] = value
+            cp.write_text(json.dumps(cal), encoding="utf-8")
 
 
 def _setup_t2pow(tmp_path, monkeypatch, match_baseline=True, **kw):
     run, ctx, before = tcal._setup_t2cal(tmp_path, monkeypatch, **(TINY | kw))
+    monkeypatch.setattr(run, "T2POW_ALLOW_LF_FALLBACK", True)     # the tiny sample has too few metal-poor LF stars
     if match_baseline:          # the synthetic t2.json carries the data's own sigma-hat (ii)
         _set_t2_sigma(run, _baseline_sigma(run, ctx))
-    cal = {"status": "evaluated", "compute_hours": 6.935,
-           "part_a": {"sets": {f"{s:g}": {"ii": {"median": 0.8 * s}} for s in (2.7, 3.0, 3.3, 3.6)}},
+    t2 = json.loads(run.t2_record_path().read_text(encoding="utf-8"))
+    recs = {"ext": [t2["mocks"]["extinction"]["a"], t2["mocks"]["extinction"]["b_d"]],
+            "sigma_hat_ii": float(t2["t2a"]["fits"]["ii"]["sigma"])}
+    cal = {"status": "evaluated", "compute_hours": 6.935, "records": recs,
+           "part_a": {"sets": {f"{s:g}": {"ii": {"median": 0.8 * s, "mad": 0.01, "n": 100}}
+                               for s in (2.7, 3.0, 3.3, 3.6)}},
            "ppc": {"spherical": {"sigma": 3.3, "class": "realism not established",
                                  "d_pooled": {"plx": 0.13, "g": 0.07, "bp_rp": 0.27, "abs_b": 0.07}}}}
     p = tmp_path / "t2cal_rec.json"
@@ -289,13 +303,16 @@ def test_t2pow_tiny_run_writes_only_t2pow(tmp_path, monkeypatch):
     res = json.loads(p.read_text(encoding="utf-8"))
     assert set(res["arms"]) == {"P1", "P2", "G2"}
     for a in res["arms"].values():
-        assert a["sigma_ii"]["n"] == 2 and a["n_ppc"] == 1 and a["ppc"]["judged"] == ["plx", "g", "bp_rp"]
+        assert a["sigma_ii"]["n"] == 2 and a["n_ppc"] == 1
         assert a["reading"] in (PW.READ_REPRO, PW.READ_ABOVE, PW.READ_BELOW)
     assert res["reading"] in (PW.OVERALL_1, PW.OVERALL_2, PW.OVERALL_3)
     assert res["data_refits"][0]["passed"] and abs(res["data_refits"][0]["shift_kpc"]) <= 1e-12
     assert [(r["kind"], r["value"]) for r in res["data_refits"]] == [("baseline", 1.0),
         ("err_scale", 1.1), ("err_scale", 1.2), ("err_scale", 1.3), ("zp_mas", 0.0), ("zp_mas", 0.04)]
     assert res["lf_effect"]["t2cal_2_7_median_ii"] == pytest.approx(2.16)
+    assert list(res["arms"]["P1"]["ppc"]["judged"]) == ["plx", "g", "bp_rp", "abs_b"]          # flattened arms
+    assert list(res["arms"]["G2"]["ppc"]["judged"]) == ["plx", "g", "bp_rp"]
+    assert res["lf_effect"]["median_shift_se_kpc"] is not None
     # flattened sigma-hat 3.0 of the synthetic t2.json, rho = 0.8 -> 3.75
     assert res["sigma_q_rule"]["value"] == pytest.approx(3.75, abs=1e-8)
     assert res["compute_hours"] >= 0 and res["params"]["parts"] == ["t2pow"]
@@ -356,3 +373,17 @@ def test_t2pow_baseline_refit_failure_runs_no_mock(tmp_path, monkeypatch):
     _set_t2_sigma(run, base + 0.9e-3)
     assert run.main(ctx)["status"] == "evaluated" and calls
     assert run.T2POW_BASELINE_TOL == 1e-3
+
+
+def test_sampler_bound_covers_every_accepted_star():
+    """README 4.18: with d < 30 kpc, |r_gc| <= R0 + 30, so m <= (R0 + 30)/q; the registered m bound covers it."""
+    P_ = _import("run").PARAMS
+    rc, alpha, q = P_["t2pow_pow"]
+    assert P_["t2pow_mmax_kpc"] >= (P_["R0_kpc"] + 30.0) / q
+
+
+def test_t2pow_restricted_lf_fallback_stops(tmp_path, monkeypatch):
+    run, ctx, before = _setup_t2pow(tmp_path, monkeypatch)
+    monkeypatch.setattr(run, "T2POW_ALLOW_LF_FALLBACK", False)
+    out = run.main(ctx)
+    assert out["status"] == "not evaluable" and "fell back" in out["reason"]
