@@ -97,5 +97,25 @@ def test_t089_failures_are_recorded(tmp_path):
     assert rec["uv_reading"] == "not evaluable" and rec["simbad_reading"] == "SIMBAD does not list the source"
 
 
+def test_bad_replies_and_bad_frozen_file(tmp_path):
+    html = "<!doctype html><title>Page unavailable</title>"
+    rec = run.t089_record(_Ctx(tmp_path, ["#Table x\nA\tB\n-\t-\n", html]), {"ra": "1.0", "dec": 2.0})
+    assert rec["uv_reading"] == "not evaluable" and "columns" in rec["galex"]["error"]
+    assert rec["simbad_reading"] == "not evaluable" and "not the expected CSV" in rec["simbad"]["error"]
+    assert run.t089_record(_Ctx(tmp_path, []), {"ra": "x", "dec": 2.0})["status"].startswith("not evaluable")
+    res = tmp_path / "res"
+    res.mkdir()
+    (res / "catalogue_record.json").write_text("{broken", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run.catalogue_records(_Ctx(tmp_path, []), "dr4", results_dir=res)
+    (res / "catalogue_record.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        run.catalogue_records(_Ctx(tmp_path, []), "dr4", results_dir=res)
+    res2 = tmp_path / "res2"
+    res2.mkdir()                                          # no committed T-088 record: never re-queried
+    a, b, fr = run.catalogue_records(_Ctx(tmp_path, []), "dr4", results_dir=res2)
+    assert a["status"].startswith("not available") and b["uv_reading"] == "not evaluable"
+
+
 def test_catalogue_record_is_an_output():
     assert "catalogue_record" in run.OUTPUTS
