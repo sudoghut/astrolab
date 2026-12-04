@@ -1636,6 +1636,59 @@ these mocks, but it is not yet usable as evidence about the data's density profi
   neither confirmed nor excluded. The test that would decide it, a footprint-matched (|b| ≥ 5°) power-law closure, is
   registered as T-095.
 
+### T2-PC (addendum 4.19, T-095)
+
+Formal run of 2026-12-04, 04:05–09:03 (`parts = ["t2pc"]`, a temporary committed PARAMS edit, 5107abd, reset
+afterwards, a220cde; cache only). Compute 18,157 s ≈ 5.04 h against the projected 4.40 h, so the stages were not
+reduced (20 mocks each). Every number is in `results/t2pc.json`; no earlier result file changed. The baseline check
+passed: the data's |b| ≥ 5° sample (n = 29,995) refitted to σ̂(ii) = 2.6950 kpc (shift 0) and to the recorded
+power-law lnL (relative difference 0). No mock generation or fit failed and every power-law fit converged; the
+effective tolerance equalled the registered one at every stage (2 × SE_median was below it).
+
+| Stage | θ_in (r_c, α, q) | median θ̂ (r̂_c, α̂, q̂) | fits at a bound (r_c / α / q, of 20) | median σ̂(ii) (kpc) | distance |
+|---|---|---|---|---|---|
+| 0 | (1.391, 4.559, 0.2285) | (0.05, 6.105, 0.200) | 15 / 0 / 20 (r_c and q pinned) | 2.290 | 20.68 |
+| 1 | (2.732, 3.012, 0.2570) | (1.598, 4.757, 0.2051) | 0 / 0 / 1 | 2.594 | 3.87 |
+| 2 | (2.525, 2.813, 0.2804) | (1.607, 4.634, 0.2217) | 0 / 0 / 0 | 2.623 | 2.28 |
+| 3 | (2.309, 2.738, 0.2872) | (1.569, 4.598, 0.2269) | 0 / 0 / 0 | 2.632 | 1.53 |
+
+Target θ_D = (1.391, 4.559, 0.2285), tolerance (0.15 kpc, 0.15, 0.02); the distance is Σ|median θ̂ − θ_D|/tolerance.
+
+- **Closure (registered): "not reached (best stage 3)".** Stage 3 misses only on r_c (|Δ| 0.178 kpc > 0.15); α
+  (0.039) and q (0.0016) are inside.
+- **Footprint control** (reported, no reading): stage 0's median σ̂(ii) is 2.290 kpc against T2-POW P2's 2.057, a
+  shift of +0.233 kpc from the footprint alone.
+- **Final set** (100 mocks at stage 3's input, none failed, no σ̂ at a bound): σ̂(ii) median 2.625 kpc, 2.5–97.5%
+  2.606–2.651, 16–84% 2.616–2.636 (MAD 0.0065); the data's 2.6950 lies above: **"σ̂ below the data"**. PPC (five
+  mocks pooled against the data's |b| ≥ 5° stars): D(ϖ) 0.032, D(G) 0.075, D(BP − RP) 0.191, D(|b|) 0.220:
+  **"realism not established"**.
+- **Overall reading (registered): "undetermined (closure not reached)"**; the best stage's σ̂(ii) median is 2.632 kpc
+  (2.5–97.5% 2.610–2.654, 20 mocks).
+
+*Against the expectations stated before the run:* the footprint raised stage 0's σ̂ well above 2.06 (2.290, at the
+lower edge of the guessed 2.3–2.6 kpc); the input q moved upward (0.2285 → 0.287), as guessed; the overall reading is
+4, one of the two expected; the PPC did not pass, as expected. Not guessed: the input α had to fall from 4.56 to about
+2.7 and r_c to rise to about 2.3 kpc.
+
+*Reading (with the referee, T2-PC referee section; post hoc).* The registered reading stands: "undetermined (closure
+not reached)".
+- The footprint alone raised σ̂ by 0.23 kpc, closing most of T2-POW's 0.6 kpc gap.
+- With near-closure the remaining gap is about 0.07 kpc (2.4%): the referee's regression over stages 1–3, which we
+  checked, predicts σ̂ 2.622–2.630 kpc at θ̂ = θ_D, and the r_c miss contributes about 0.016 kpc. The 2.5–97.5% band
+  is Monte Carlo scatter only; T2-POW's data refits show σ_ϖ × 1.1 moving σ̂ by −0.05 kpc and a zero point of ±0.02 mas
+  by +0.80/−0.29 kpc, so the gap is inside known systematics (precise, not accurate). T2-CAL's σ beyond its grid is
+  therefore not settled by the model family either way.
+- The mocks are still not realistic (D(|b|) 0.22, D(BP − RP) 0.19), so the input that reaches near-closure is tuned in
+  a mock world whose selection differs from the data's; θ_in and the final σ̂ could move with a better selection
+  model.
+- The substantive finding is the selection bias of the version (ii) power-law fit, which the likelihood omits: in
+  this mock world the data's α̂ 4.56 corresponds to an input α of about 2.7, q is biased by about −0.06, and at θ_D
+  the refit pins r_c and q at their bounds. T2b's α (4.56) is therefore not a slope measurement and should not be
+  compared with literature slopes (such as the 4.5 quoted in 4.4) without a selection correction; the size of the
+  correction is uncertain while the mocks are not realistic.
+- Nothing here changes the T1–T6, T2-CAL or T2-POW labels or the claims' status. The closure line stops here (section
+  6); a direction-conditional test is left as an open question (section 7).
+
 ## 6. Referee notes
 
 Independent referee (2026-11-25; a subagent given sections 1–4, the code, the results and the Lean
@@ -1759,6 +1812,20 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 | P10 | **Literature** (unverified): Rix et al. 2209.02722; Andrae, Rix & Chandra 2302.02611; Zhang, Green & Rix 2303.02189; Martin et al. 2308.01344; Arentsen et al. 1910.06337; Ardern-Arentsen et al. 2312.07664; Horta et al. 2007.10374; Belokurov & Kravtsov 2203.04980; Iorio et al. 1707.03833 (no support for q ≈ 0.23 in metal-poor inner populations). | Noted. |
 | P11 | **Most important test**: fit σ̂(ii) for data and P1/P2 mocks on \|b\| ≥ 5° (or resample the mocks to the data's (l, b)); refit T2b's power law on the mocks and check recovery of (1.391, 4.559, 0.2285); iterate the inputs until the recovered parameters match, then compare σ̂(ii). | Accepted: T-095. |
 
+### Referee, T2-PC (independent subagent, 2026-12-04)
+
+| # | Point | Status |
+|---|---|---|
+| PC1 | **Mocks still not realistic**: D(\|b\|) 0.22 (the mocks crowd toward the 5° edge: in the 5–10° bin median \|b\| 7.18° against the data's 8.12°); D(BP − RP) 0.19 (at 20–30° the mocks are redder, 1.41 against 1.28); the extinction model A_G = 3.6 e^(−\|b\|/2.5°) is weak; the closure mapping is tuned in a mock world whose selection differs, so θ_in and the final σ̂ could move. | Accepted as a limitation: it is what the PPC label says; no change. |
+| PC2 | **Slow convergence in r_c**: the unit-gain fixed-point update moved the input r_c 2.73 → 2.52 → 2.31 kpc while the median r̂_c stayed at 1.598/1.607/1.569 (r_c is barely identifiable near the solution; the α gain is about 0.5–0.6); a fifth stage or a damped or Newton update would probably have closed, so "not reached" says little. The pinned-doubling rule never fired. | Accepted as a limitation of the design; no rerun (it would be post hoc). |
+| PC3 | **Implied result not in the readings**: the version (ii) power-law fit is strongly biased by the selection the likelihood omits: in this mock world the data's α̂ 4.56 corresponds to an input α of about 2.7, q is biased by about −0.06, and at θ_D the refit pins r_c and q at their bounds. T2b's α is not a slope measurement without a selection correction; its size is uncertain given PC1. | Accepted; reported as post hoc (section 5, descriptive, no label). |
+| PC4 | **σ̂ would very likely be "below" even with closure**: a regression over stages 1–3 (60 mocks, stage intercepts; slopes r_c +0.088, α −0.413, q −1.568; residual SD 0.0047) predicts σ̂ 2.622–2.630 kpc at θ̂ = θ_D, about 0.065 kpc below 2.695; the r_c miss contributes about 0.016. But the 2.5–97.5% band is Monte Carlo scatter only, and T2-POW's data refits move σ̂ by −0.05 kpc (σ_ϖ × 1.1) and +0.80/−0.29 kpc (zp ±0.02 mas), so a 2.4% gap is inside known systematics: precise, not accurate. | Accepted (we verified the regression); post hoc (section 5). |
+| PC5 | **Rules applied as written**: baseline, budget, failures, pinned flags, effective tolerance, closure, best stage, final set, σ̂ reading, PPC class and overall reading 4; the disclosed seed-99 timing mock matched stage 0. | Confirmed. |
+| PC6 | **Minor code**: the footprint control hard-codes T2PC_P2_MEDIAN = 2.057 (`run.py` line 1962) instead of reading `t2pow.json` (correct now); the m ≤ 170 kpc truncation would cut the model at q_in near 0.1 (the generator allows it; not hit: minimum q_in 0.2285); percentiles at n = 20 are near the extremes (reported only). | Accepted as limitations; no code change. |
+| PC7 | **Tolerances not on a common noise scale** (about 1σ for r_c, 5σ for α and 7σ for q of the mock-to-mock SD); θ_D has no bootstrap uncertainty. | Accepted as a limitation. |
+| PC8 | **Literature**: Rix et al. 2022 arXiv:2209.02722; Lindegren et al. 2021 arXiv:2012.01742; Rix & Bovy 2013 arXiv:1301.3168; Gourieroux, Monfort & Renault 1993 (indirect inference, J. Appl. Econometrics); unverified: Gonzalez et al. 2012 arXiv:1204.4004, Cantat-Gaudin et al. 2023 arXiv:2208.09335. | Noted. |
+| PC9 | **Most important test**: direction-conditional mocks (each data star's own (l, b), distance from the model times the full selection along that line of sight, refit). The referee recommends stopping the closure line (reading 1 is blocked by the PPC; the σ̂ gap is far below the systematics), and at most running that test once. | Decided on the user's behalf under the user's 2026-11-29 delegation, following the user's decision habits: no follow-up registered; T2's closure line stops here (the referee recommends stopping; the direction-conditional mocks are left as an open question in section 7). |
+
 ## 7. Open questions
 
 - **T-090: self-consistent priors for R22-FWD.** R22-FWD (T-072, 2026-12-03) read "undetermined (density)", but its
@@ -1783,6 +1850,15 @@ Gaussian is the wrong model family; the power-law fit that T2b prefers gives f�
 - **T-095: a footprint-matched power-law closure for T2.** Fit σ̂(ii) for the data and power-law mocks on |b| ≥ 5°
   (or resample the mocks to the data's (l, b)); refit T2b's power law on the mocks and iterate the inputs until the
   recovered (r_c, α, q) match the data's; then compare σ̂(ii) (T2-POW referee P1, P2, P11).
+
+  *Done 2026-12-04 (section 5 T2-PC): "undetermined (closure not reached)" (the best stage, 3, misses only on r_c); the
+  final set's σ̂(ii) 2.625 kpc [2.606, 2.651] lies about 2.4% below the data's 2.6950, inside the known zero-point and
+  error-scale systematics, and the PPC fails (D(|b|) 0.22, D(BP − RP) 0.19); post hoc, the version (ii) power-law fit
+  is strongly biased by selection (α̂ 4.56 from an input α of about 2.7). No follow-up; the closure line stops (section
+  6, PC9).*
+- **Direction-conditional mocks for T2 (not scheduled).** Mocks placed on each data star's own (l, b), with distances
+  drawn from the model times the full selection along that line of sight, then refitted (T2-PC referee PC9): the one
+  test left that addresses the mocks' realism. The referee would run it at most once; not registered.
 - **T-070: the J_φ/J_tot curve and the count definition.** Tested by R22-CHK (section 4.14; results in
   section 5, referee in section 6, both 2026-11-29). The curve label is "matched by V8" (the median over all
   apocentres), which is not a physical explanation (referee R2). The subset label is "not supported", but
