@@ -3068,8 +3068,9 @@ inside only because the band is closed, as the expected-outcome text warned.
   200 (P) mocks, 34 of 200 (O14) and 23 of 200 (O31) (from the record); with any single host removed, the referee
   finds 0 of 83 (P) against 29% (O14). That favours one offset host: from the record alone, 0 of 200 under (P) bounds the ratio
   of frequencies at about ≥ 7.7–11.3 (rule of three on the (P) side only, taking the (O) frequencies as exact; the referee's rougher estimate is 10–25), with the caveat that (O) is tuned to these data (δ̂ fitted on N5584 and placed on it). A test with the host choice built
-  in and untuned alternatives is registered as T-080. *(2026-12-04: done as R2-RE-SN-J, T-080: "mildly favours one offset host", r = 3.62,
-  not robust to its Monte Carlo error; see that subsection.)*
+  in and untuned alternatives is registered as T-080. *(2026-12-04: done as R2-RE-SN-J, T-080: the offset host and δ are drawn at random, but the δ range was
+  chosen knowing δ̂; "mildly favours one offset host", r = 3.62, not robust to its Monte Carlo error; see that
+  subsection.)*
 - **(a): the likelihood does not settle which normalisation holds (post hoc, referee and gate-1 review).** Along
   the a axis the D-removing points are worse than a = 1 (−2ℓ_R +4.4 at a = 2, +8.1 at a = 3, from the record), and a
   uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049 (referee). Off the axis this does not hold:
@@ -3085,7 +3086,7 @@ inside only because the band is closed, as the expected-outcome text warned.
 
 Run of 2026-12-04, standalone (`csj_check` and `csj_only` true in dce96ad, set back to false afterwards),
 single-threaded, cache only, 33,938 s (9.4 h; none of the 1,500 mocks read back from a checkpoint); settings and code
-in 2c164b7, results in 303a3d1. Numbers: `results/r2_re_sn_j.json`. Reported, non-decisive: nothing of R2 through
+in 2c164b7, switches set in dce96ad, results in 303a3d1. Numbers: `results/r2_re_sn_j.json`. Reported, non-decisive: nothing of R2 through
 R2-RE-SN-SC changes, and R2-RE's row stays the headline.
 
 **Checks.** Grouping 42 / 242; J1: D and all 37 D_(−h) reproduce R2-RE-SN-SC's record exactly (maximum deviation 0);
@@ -3114,10 +3115,10 @@ mean D 2.08, weight 0.009 on D ≥ 4 and 0.036 on D < 1, top point (a, b, c) = (
 the stack-only weights sit at the grid's edge, and the Cepheid term (an approximation: R1's full-ladder χ²) pins a
 to 1.
 - **Post-hoc (2026-12-04, referee; not part of the registered reading): reading 3 is not robust.** r = 3.62 sits just
-  above the cut at 3 and its denominator rests on k_PT = 6: with k_PT = 7 r would be 3.13, with 8 it would be 2.76
+  above the cut at 3 and its denominator rests on k_PT = 6 of 500: with k_PT = 7 r would be 3.13, with 8 it would be 2.76
   (reading 4). A bootstrap of the 500 mocks per injection gives r a 68% interval of 2.45–5.44 and a 90% interval of
   1.93–7.29, with P(r ≥ 3) = 0.69 (verified from the record). The registered rules have no Monte Carlo outcome, and
-  `csj_k_min` only fires when all three k are below 10. Tightening the region's M threshold differently, M ≤ 0.001 or
+  `csj_k_min` only fires when all three k are below 10. Loosening the region's M threshold, M ≤ 0.001 or
   M ≤ 0.01 instead of the data's 0.0003, gives r = 3.13 or 2.79; the band values (1.6 / 4.4 / 5.3) show that the lower
   edge of the δ range, chosen knowing δ̂, carries the pooled r above 3. So, read with its Monte Carlo error, the record
   does not separate reading 3 from reading 4.
@@ -3428,11 +3429,13 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
   separate one offset host from diffuse scatter (post hoc, with injections tuned to the data, the joint pattern
   favours one offset host); a host-choice-aware test with untuned alternatives is registered as T-080. R2-RE-SN-J
   (T-080, 2026-12-04): "the joint pattern mildly favours one offset host" (r = 3.62), but post hoc the reading is not
-  robust (bootstrap 90% interval 1.9–7.3; the δ range and the region's threshold move r across 3), and for a
+  robust (bootstrap 90% interval 1.9–7.3; M ≤ 0.01 instead of the data's corner gives r = 2.79, and per the referee a δ
+  range reaching towards 0 would too), and for a
   single-SN host the statistic cannot tell one offset host from one heavy-tailed SN draw. **This line of mock tests
   stops** (referee). Open, not scheduled: a direct likelihood comparison (one offset host marginalised over the hosts
   with a data-independent δ prior against t scatter with ν marginalised), reporting a Bayes factor and its prior
-  sensitivity; outside this data set, an independent distance to N5584 remains the deciding measurement.
+  sensitivity; outside this data set, an independent distance to N5584 would test whether its distance is offset (it
+  would not separate an offset host from one heavy-tailed SN draw on the SN side; the JWST Cepheids already agree with HST).
 
 - *2026-12-03 (R2-RE-SN-SC referee):* a joint test of one offset host against diffuse calibrator scatter with the
   host choice built in (T = D together with the smallest D over single-host removals) and untuned alternatives

@@ -362,15 +362,17 @@ section were added after the run (study README section 5; [web page](https://sud
   diffuse scatter; the referee showed, post hoc, that the joint pattern (large D that vanishes when one host is removed)
   never occurs under diffuse scatter in 200 mocks and occurs in 11.5–17% under one offset host, but those scenarios were
   tuned to the data, so a fair test is registered (T-080). Numbers: [`results/r2_re_sn_sc.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_sc.json).
-- **Update 2026-12-04, R2-RE-SN-J (T-080, pre-registered addendum): a fair joint test, but a fragile reading.** The
+- **Update 2026-12-04, R2-RE-SN-J (T-080, pre-registered addendum): a joint test with the host choice built in, but a fragile reading.** The
   statistic now lets each sample pick its own host to remove, and the one-offset-host scenario puts an offset of
-  0.2–0.5 mag on a random host. The data's pattern (D at least 2.07 and essentially 0 after removing one host) occurs
+  0.2–0.5 mag on a random host (a range chosen knowing the offset fitted to N5584). The data's pattern (D at least 2.07 and essentially 0 after removing one host) occurs
   in 3 of 500 mocks with diffuse Gaussian scatter, 6 of 500 with heavy-tailed (Student-t) scatter and 23 of 500 with
   one offset host: a ratio r = 3.6, which the pre-registered rule reads as "mildly favours one offset host". The
   referee showed, post hoc, that this is not robust: r rests on 6 mock hits, its bootstrap 90% interval is 1.9–7.3
-  (straddling the cut at 3), and lowering the offset range or loosening the region pushes r below 3. Because N5584
+  (straddling the cut at 3), and loosening the region (r = 2.79 at a looser threshold) or, by the referee's estimate, extending the offset
+  range towards 0 can push r below 3. Because N5584
   has a single supernova, an offset host and one heavy-tailed supernova draw look the same to this statistic. This
-  line of mock tests stops here; an independent distance to N5584 would decide it. Numbers: [`results/r2_re_sn_j.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_j.json).
+  line of mock tests stops here; an independent distance to N5584 would test whether its distance is
+  offset, though not the supernova side. Numbers: [`results/r2_re_sn_j.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_j.json).
 
 ### Glossary
 
@@ -384,7 +386,7 @@ section were added after the run (study README section 5; [web page](https://sud
 
 ### Changelog
 
-- 2026-12-04: R2-RE-SN-J (T-080): with the host choice built in and an untuned offset host, r = 3.62, "mildly
+- 2026-12-04: R2-RE-SN-J (T-080): with the host choice built in and a randomly placed offset host (range chosen knowing δ̂), r = 3.62, "mildly
   favours one offset host", but not robust (bootstrap 90% interval 1.9–7.3; the offset range and the region move it
   across 3); for a single-SN host the statistic cannot tell an offset host from a heavy-tailed SN draw; part 3 updated;
   independent referee done; the line of mock tests stops.
@@ -567,12 +569,12 @@ exact p .gap_rule (p .stat_full) (p .stat_sel) (p .stat_drop) (p .stat_agree) (p
   似然并不挑出一个保留或消掉 D 的缩放。去掉 N5584 后 D 为 0.0003。我们预注册的比较（三种模拟情形下的边缘百分位）不能区分一个偏移宿主与弥散散布；审稿人事后指出，
   联合模式（D 大，而去掉一个宿主后消失）在弥散散布的 200 个模拟中从未出现，在一个偏移宿主下出现 11.5–17%，但这些情形是按数据调过的，
   所以登记了一个公平的检验（T-080）。数字见 [`results/r2_re_sn_sc.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_sc.json)。
-- **2026-12-04 更新，R2-RE-SN-J（T-080，预注册补充）：检验公平了，读数却脆弱。** 现在统计量让每个样本自己选要去掉的宿主，
-  一个偏移宿主的情形则把 0.2–0.5 mag 的偏移放在随机的一个宿主上。数据的模式（D 至少 2.07，去掉一个宿主后基本为 0）在高斯弥散散布的
+- **2026-12-04 更新，R2-RE-SN-J（T-080，预注册补充）：纳入了宿主选择，读数却脆弱。** 现在统计量让每个样本自己选要去掉的宿主，
+  一个偏移宿主的情形则把 0.2–0.5 mag 的偏移放在随机的一个宿主上（这个范围是在知道 N5584 拟合偏移时选定的）。数据的模式（D 至少 2.07，去掉一个宿主后基本为 0）在高斯弥散散布的
   500 个模拟中出现 3 次，在重尾（Student-t）散布下 6 次，在一个偏移宿主下 23 次：比值 r = 3.6，按预注册规则读作"略微支持一个偏移宿主"。
-  审稿人事后指出这不稳健：r 只靠 6 次模拟命中，自助法（bootstrap）90% 区间为 1.9–7.3（跨过 3 这条线），降低偏移范围或放宽区域都会使
+  审稿人事后指出这不稳健：r 只靠 6 次模拟命中，自助法（bootstrap）90% 区间为 1.9–7.3（跨过 3 这条线），放宽区域（较宽阈值下 r = 2.79）或按审稿人的估计把偏移范围延伸到接近 0，都可能使
   r 低于 3。由于 N5584 只有一颗超新星，一个偏移宿主与一次重尾的超新星抽样在这个统计量看来是一样的。这一系列模拟检验到此停止；
-  N5584 的独立距离才能判定。数字见 [`results/r2_re_sn_j.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_j.json)。
+  N5584 的独立距离可以检验它的距离是否偏移，但不能检验超新星一侧。数字见 [`results/r2_re_sn_j.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_j.json)。
 
 ### 术语表
 
@@ -586,7 +588,7 @@ exact p .gap_rule (p .stat_full) (p .stat_sel) (p .stat_drop) (p .stat_agree) (p
 
 ### 研究进展
 
-- 2026-12-04：R2-RE-SN-J（T-080）：统计量纳入宿主选择、偏移宿主不按数据调参，r = 3.62，"略微支持一个偏移宿主"，但不稳健（自助法 90% 区间 1.9–7.3；偏移范围与区域都能把它移过 3）；对单超新星宿主，这一统计量无法区分偏移宿主与一次重尾的超新星抽样；更新第三部分；独立审稿已做；这一系列模拟检验停止。
+- 2026-12-04：R2-RE-SN-J（T-080）：统计量纳入宿主选择、偏移宿主随机放置（范围在知道 δ̂ 时选定），r = 3.62，"略微支持一个偏移宿主"，但不稳健（自助法 90% 区间 1.9–7.3；偏移范围与区域都能把它移过 3）；对单超新星宿主，这一统计量无法区分偏移宿主与一次重尾的超新星抽样；更新第三部分；独立审稿已做；这一系列模拟检验停止。
 - 2026-12-03：R2-RE-SN-SC（T-073）：R2-RE-SN 的 D 取决于 C 各部分的缩放，数据在扫描网格上的似然不能判定哪种缩放成立；去掉 N5584 后 D 消失；登记的边缘比较不能区分一个偏移宿主与弥散散布，事后看联合模式支持一个偏移宿主（注入按数据调过；T-080）。
 - 2026-11-29：R2-RE-SN（T-066）：校准星与哈勃流散布的联合检验此方法无法判定（功效 0.22）；事后看，D 来自 N5584，并取决于 C 的相对归一化（T-073）；更新第三部分；独立审稿已做。
 - 2026-11-24：R2-RE-NU（T-062）：哈勃流在 C 之外没有额外散布，ν 不可评估；事后看，与校准星同样大小的哈勃流散布不受支持（约 3.5σ）；更新第三部分；独立审稿已做；同类比较登记为 T-066。
