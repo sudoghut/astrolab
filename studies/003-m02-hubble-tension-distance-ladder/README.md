@@ -3068,7 +3068,8 @@ inside only because the band is closed, as the expected-outcome text warned.
   200 (P) mocks, 34 of 200 (O14) and 23 of 200 (O31) (from the record); with any single host removed, the referee
   finds 0 of 83 (P) against 29% (O14). That favours one offset host: from the record alone, 0 of 200 under (P) bounds the ratio
   of frequencies at about ≥ 7.7–11.3 (rule of three on the (P) side only, taking the (O) frequencies as exact; the referee's rougher estimate is 10–25), with the caveat that (O) is tuned to these data (δ̂ fitted on N5584 and placed on it). A test with the host choice built
-  in and untuned alternatives is registered as T-080.
+  in and untuned alternatives is registered as T-080. *(2026-12-04: done as R2-RE-SN-J, T-080: "mildly favours one offset host", r = 3.62,
+  not robust to its Monte Carlo error; see that subsection.)*
 - **(a): the likelihood does not settle which normalisation holds (post hoc, referee and gate-1 review).** Along
   the a axis the D-removing points are worse than a = 1 (−2ℓ_R +4.4 at a = 2, +8.1 at a = 3, from the record), and a
   uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049 (referee). Off the axis this does not hold:
@@ -3079,6 +3080,53 @@ inside only because the band is closed, as the expected-outcome text warned.
   likelihood over this grid does not single out a normalisation that keeps or removes D. b ≠ c is itself an
   alternative explanation (different SN error scales for calibrators and the Hubble flow), not a nuisance.
 - The coupling C_sh does not matter (D changes by < 0.25 with unscaled or zero C_sh; referee).
+
+### R2-RE-SN-J (addendum 2026-12-03, T-080)
+
+Run of 2026-12-04, standalone (`csj_check` and `csj_only` true in dce96ad, set back to false afterwards),
+single-threaded, cache only, 33,938 s (9.4 h; none of the 1,500 mocks read back from a checkpoint); settings and code
+in 2c164b7, results in 303a3d1. Numbers: `results/r2_re_sn_j.json`. Reported, non-decisive: nothing of R2 through
+R2-RE-SN-SC changes, and R2-RE's row stays the headline.
+
+**Checks.** Grouping 42 / 242; J1: D and all 37 D_(−h) reproduce R2-RE-SN-SC's record exactly (maximum deviation 0);
+J2: the 200 (P) mocks with s < 200 reproduce R2-RE-SN's D to 5.0 × 10⁻⁷; no bound hit in the data or in any mock
+(0 exclusions in each injection). Data: D = 2.0720, M = 0.0003 with h* = N5584, as expected.
+
+| Injection | n | k (in R) | f (Jeffreys) | D 5/50/95% | M 5/50/95% | zero mass of M | data percentile: D / M |
+|---|---|---|---|---|---|---|---|
+| P (diffuse, 0.0767 / 0.0142) | 500 | 3 | 0.0070 | 0.001 / 1.37 / 8.63 | 0.000 / 0.215 / 5.03 | 0.146 | 0.594 / 0.198 |
+| PT (t₄ diffuse, same variance) | 500 | 6 | 0.0130 | 0.000 / 1.10 / 8.90 | 0.000 / 0.110 / 3.90 | 0.184 | 0.630 / 0.232 |
+| OR (one random host, \|δ\| 0.2–0.5, + 0.0142) | 500 | 23 | 0.0469 | 0.000 / 0.44 / 6.89 | 0.000 / 0.008 / 1.18 | 0.336 | 0.772 / 0.388 |
+
+(OR) by |δ| band: k = 3 / 9 / 11 of 167 / 166 / 167 for [0.2, 0.3) / [0.3, 0.4) / [0.4, 0.5], r per band 1.6 /
+4.4 / 5.3; by sign 9 (+) and 14 (−). The offset host's own removal attains M in 48% of the (OR) mocks; it is the
+first minimiser h* in 31.6%.
+
+**r = f_OR / max(f_P, f_PT) = 0.0469 / 0.0130 = 3.62. Reading: "the joint pattern mildly favours one offset host"**
+(reading 3; k_OR = 23 ≥ 10, so reading 1 does not apply). As stated in the addendum, it does not say which host is
+offset or why. The outcome lies in the expected range for k_P (0–3) and k_PT (3–15), at the low end for k_OR
+(expected 20–60), and r falls in reading 3, inside the stated "most likely 3–20".
+
+**Secondary (records only, not a test): the data-weighted normalisation scan.** With the Cepheid-side term: weighted
+mean D 2.08, weight 0.009 on D ≥ 4 and 0.036 on D < 1, top point (a, b, c) = (1, 0.8, 0.9) with D 2.18 and weight
+0.65. Stack term only: weighted mean D 3.29, weight 0.55 on D ≥ 4 and 0.044 on D < 1, top point the grid corner
+(0.5, 0.8, 0.9) with D 4.08 (weight 0.47). These are the values gate 1 computed before the run; as stated there,
+the stack-only weights sit at the grid's edge, and the Cepheid term (an approximation: R1's full-ladder χ²) pins a
+to 1.
+- **Post-hoc (2026-12-04, referee; not part of the registered reading): reading 3 is not robust.** r = 3.62 sits just
+  above the cut at 3 and its denominator rests on k_PT = 6: with k_PT = 7 r would be 3.13, with 8 it would be 2.76
+  (reading 4). A bootstrap of the 500 mocks per injection gives r a 68% interval of 2.45–5.44 and a 90% interval of
+  1.93–7.29, with P(r ≥ 3) = 0.69 (verified from the record). The registered rules have no Monte Carlo outcome, and
+  `csj_k_min` only fires when all three k are below 10. Tightening the region's M threshold differently, M ≤ 0.001 or
+  M ≤ 0.01 instead of the data's 0.0003, gives r = 3.13 or 2.79; the band values (1.6 / 4.4 / 5.3) show that the lower
+  edge of the δ range, chosen knowing δ̂, carries the pooled r above 3. So, read with its Monte Carlo error, the record
+  does not separate reading 3 from reading 4.
+- **What r measures (post hoc, referee, verified).** N5584 has one SN (2007af), so an offset on that host and one large
+  t₄ draw on its SN group are the same pattern; (OR) and (PT) differ mainly in the scatter of the other groups
+  (0.0142 against a t₄ core of about 0.054). r therefore mostly restates that the other 36 hosts show no excess
+  calibrator scatter once N5584 is removed (R2-RE-SN-SC: D_(−N5584) = 0.0003). All 23 (OR) hits recover the
+  injected host as h*; the (P) and (PT) hits fall mostly on the two-SN hosts N5468 and N5643 (3 of 3 and 4 of 6);
+  (OR) mocks placed on N5584 itself entered R in 1 of 13.
 
 ## 6. Referee notes
 
@@ -3296,6 +3344,25 @@ changes):
 | 6 | N5584's host-mean residual is 0.313 ± 0.100 mag (z = 3.1); one such host among 37 has a chance of about 3–7% | the referee's computation | Noted |
 | 7 | Literature: Riess et al. 2023 (arXiv:2307.15806, JWST): N5584's Cepheid distance and SN are about 2–2.5σ (about 0.25 mag) from the mean, SN 2007af normal and low-reddening, JWST and HST Cepheids agree [verified by the referee]; Javanmardi et al. 2021 (arXiv:2102.12489): an independent HST re-reduction of N5584's Cepheids agrees with SH0ES [snippet only]; a 2025 R_V study of N5584 [unverified] | as marked | Noted |
 
+### Referee, R2-RE-SN-J (independent subagent, 2026-12-04)
+
+The referee saw the R2-RE-SN-J addendum (with R2-RE-SN's and R2-RE-SN-SC's for context), `csnj.py`, `csnsc.py`,
+`csn.py`, the `csj_*` path of `run.py`, the tests and the records, not sections 5–7 or log.md. It found no code bug
+(statistic, first-minimiser ties, region, Jeffreys frequency, (PT) variance matching with common random numbers,
+(OR) draw order, closed top band, exclusions, J1/J2, preflight) and judged the rules applied as written, with the
+outcome inside the stated expectations. Triage (post hoc, no reading changes):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | r has a large Monte Carlo error the rules ignore: k_PT = 7 gives 3.13, 8 gives 2.76 (reading 4); bootstrap 90% interval 1.9–7.3, P(r ≥ 3) = 0.69; the `csj_k_min` guard needs all three k below 10 | yes (our bootstrap: 68% 2.45–5.44, 90% 1.93–7.29, P(r ≥ 3) 0.693) | **Accepted**: section 5, post hoc; reading 3 is reported with its interval and read as not separated from reading 4 |
+| 2 | The δ range, chosen knowing δ̂, sets the reading: r by band 1.6 / 4.4 / 5.3; extending \|δ\| towards 0 would lower f_OR and r towards about 2 | the band values from the record (yes); the extension is the referee's estimate | **Accepted limitation** (disclosed in the addendum); section 5 |
+| 3 | For a single-SN host such as N5584, (OR) and (PT) produce the same deviation; r mainly reflects the other groups' background scatter (0.0142 against a t₄ core of about 0.054), i.e. restates D_(−N5584) ≈ 0; only ν = 4 and Gaussian are tried, so max(P, PT) is not a maximum over the diffuse family | yes (by construction; SN rows in `run.py`) | **Accepted**: section 5, post hoc |
+| 4 | The region is fragile: M ≤ 0.001 gives r 3.13, M ≤ 0.01 gives 2.79; D ≥ 1.5 gives 2.4–3.1 | the M cuts from the record (yes); the D cuts are the referee's | **Accepted**; section 5 |
+| 5 | Which hosts land in R: all 23 (OR) hits recover the injected host; (P)/(PT) hits fall mostly on the two-SN hosts N5468 and N5643; restricted to a single-SN h* (as in the data) k = (0, 2, 19), r 7.8 (post hoc, pulls the other way); (OR) placed on N5584 enters R 1 time in 13 | the host counts and the N5584 placements (yes); the single-SN restriction is the referee's | Noted in section 5; the restriction is not adopted (post hoc; it shows only that R's treatment of host multiplicity moves r by more than a factor of 2) |
+| 6 | Minor: `r_by_band` uses the pooled diffuse denominator (n = 500 against a band n of about 167); the weighted scan's Cepheid term pins a = 1 largely by construction (disclosed) | yes | Noted |
+| 7 | Literature: Riess et al. 2023 (arXiv:2307.15806): JWST and HST Cepheids agree in N5584 [as verified in R2-RE-SN-SC's referee]; Riess et al. 2024 (arXiv:2401.04773), Follin & Knox 2018 (arXiv:1707.01175), Efstathiou 2020 (arXiv:2007.10716) on calibrator residuals [unverified] | as marked | Noted |
+| 8 | Recommendation: **stop this line of mock tests**: every refinement since R2-RE-D has ended near a cut, and a host-removal statistic cannot tell one offset host from one heavy-tailed SN draw for a single-SN host. If anything, a direct likelihood comparison (one offset host marginalised over the 37 hosts with a data-independent δ prior, against t scatter with ν marginalised), reporting a Bayes factor and its prior sensitivity | — | **Accepted: the line stops**, no follow-up registered (decided under the user's standing delegation of 2026-11-29, since the referee recommends stopping); the likelihood comparison is listed in section 7 as an open question, not scheduled |
+
 ## 7. Open questions
 
 - Why the public `lstsq_results.txt` differs from the printed baseline (a later or variant fit).
@@ -3359,13 +3426,19 @@ changes):
   offset are registered as T-073. R2-RE-SN-SC (T-073, 2026-12-03): D depends on C's normalisation and the grid's
   likelihood does not settle which holds; D = 0.0003 without N5584; the registered marginal comparison does not
   separate one offset host from diffuse scatter (post hoc, with injections tuned to the data, the joint pattern
-  favours one offset host); a host-choice-aware test with untuned alternatives is registered as T-080.
+  favours one offset host); a host-choice-aware test with untuned alternatives is registered as T-080. R2-RE-SN-J
+  (T-080, 2026-12-04): "the joint pattern mildly favours one offset host" (r = 3.62), but post hoc the reading is not
+  robust (bootstrap 90% interval 1.9–7.3; the δ range and the region's threshold move r across 3), and for a
+  single-SN host the statistic cannot tell one offset host from one heavy-tailed SN draw. **This line of mock tests
+  stops** (referee). Open, not scheduled: a direct likelihood comparison (one offset host marginalised over the hosts
+  with a data-independent δ prior against t scatter with ν marginalised), reporting a Bayes factor and its prior
+  sensitivity; outside this data set, an independent distance to N5584 remains the deciding measurement.
 
 - *2026-12-03 (R2-RE-SN-SC referee):* a joint test of one offset host against diffuse calibrator scatter with the
   host choice built in (T = D together with the smallest D over single-host removals) and untuned alternatives
   (offset host drawn at random, δ drawn or refitted per mock; diffuse (P) and a heavy-tailed version), at least 500
   mocks per injection (about 7 h per 1,000 mocks single-threaded); secondary, a normalisation scan weighted by the
-  data (Cepheid-side χ², Hubble-flow REML) (T-080).
+  data (Cepheid-side χ², Hubble-flow REML) (T-080). *(Done 2026-12-04 as R2-RE-SN-J; the line stops.)*
 
 ## 8. Exploring via chat
 
@@ -3387,6 +3460,7 @@ How a coding agent answers "what if" questions about this study without touching
 | `nu_check`, `nu_only`, `nu_stage`, `nu_grid`, `nu_tau_gate`, `nu_group_corr`, `nu_group_corr_sens`, `nu_q_prior_frac`, `nu_n_is`, `nu_n_is_escalate`, `nu_is_seed`, `nu_is_seed_escalate`, `nu_n_mocks`, `nu_n_is_mock`, `nu_cut_sigma`, `nu_cut_attempts`, `nu_mock_seeds`, `nu_profile_m`, `nu_profile_seed`, `nu_vbase_seed`, `nu_group_sens_seed`, `nu_rerun_reason` | run R2-RE-NU (an outside constraint on the tail weight ν from the Hubble-flow supernovae, addendum 2026-11-24, T-062; module `nu.py`); standalone mode and its stage; the ν grid; Stage 1's gate (mag); the SN grouping's correlation threshold and its sensitivity; the prior fraction of the defensive proposal; importance draws per stream and after an escalation, and their seed bases; mocks per injection and draws per mock; the truncation cut (σ) and the total number of attempts per truncated mock (attempt 0, the plain t₃ mock, included: 99 retries); the mock seeds; the profile's multiples of τ̂_HF and its seed base; the seed bases of the V(τ̂_obs)-base and the 0.45-grouping sensitivities; the reason for rerunning a formal outcome | `nu_check` and `nu_only` false, `nu_stage` "check" (true together only for the formal runs, first with `nu_stage` "check", then "full", or for an exploration after the formal `r2_re_nu.json` is committed: before it, nothing may be computed from the Hubble-flow rows of y, and an exploration is refused; `nu_check` outside `nu_only` is refused: the block never runs in a full study run, which copies `R2_RE_NU` from `r2_re_nu.json`); `nu_grid` cannot be changed (also not in an exploration); every other `nu_*` value as pre-registered ([3, 4, 6, 10, 30, "inf"], 0.02, 0.3, 0.45, 0.1, 4,000, 32,000, 730,000, 740,000, 200, 2,000, 3.5, 100, the seed dictionary of the addendum, [0.5, 0.75, 1, 1.5, 2], 770,000, 820,000, 830,000): a formal run refuses to start otherwise, and with any of `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` not 1; `nu_rerun_reason` "" (a formal rerun over an existing check record or outcome needs a non-empty reason also present in log.md). The check stage writes `r2_re_nu_check.json` (checks, Stage 1, the per-mock τ̂_s, P_s, ESS, k̂; never L(ν) on the data), `provenance_nuc.json`, `run_info_nuc.json`; the full stage writes `r2_re_nu.json`, `provenance_nu.json`, `run_info_nu.json` and only the `R2_RE_NU` key of `summary.json`. The count check reads `Pantheon+SH0ES.dat` (0.58 MB, cached; through `ctx.http`) with `usecols` CID and USED_IN_SH0ES_HF only. The profile's seed bases are 770,000 + 100k with k = 0, 1, 2, 3 for m = 0.5, 0.75, 1.5, 2 (k counted from 0) | cache only (Pantheon+SH0ES.dat may be fetched again, 0.58 MB, if evicted) |
 | `csn_check`, `csn_only`, `csn_tau_ref`, `csn_tau_hf_ref`, `csn_d_crit`, `csn_fp_switch`, `csn_mock_excl_max`, `csn_grid_max`, `csn_grid_step`, `csn_m0b_tol`, `csn_m0b_margin`, `csn_n_mocks`, `csn_null_taus`, `csn_null_max_frac`, `csn_power_min_frac`, `csn_b_calib_max_frac`, `csn_mock_seeds`, `csn_rerun_reason` | run R2-RE-SN (a common SN-side scatter for the calibrator and Hubble-flow supernovae, addendum 2026-11-29, T-066; module `csn.py`); the two run-control switches; R2-RE's and R2-RE-NU's scales; the critical value 4, the false-positive rate above which c becomes the mock 95th percentile, and the mock-exclusion limit; the τ grid; the Table 6 identity tolerance and margin; mocks per injection, the common scales of N3 and N5, the pass-rule fractions and qualifier B's calibration limit; the mock seeds; the reason for rerunning a formal outcome | `csn_check` and `csn_only` false (true together only for the formal run, or for an exploration after the formal `r2_re_sn.json` is committed: before it, an exploration is refused; `csn_check` outside `csn_only` is refused; the block never runs in a full study run, which copies `R2_RE_SN` from `r2_re_sn.json`); every other `csn_*` value fixed as in the addendum (`csn.PREREGISTERED`: 0.0766988, 0.0142024, 4.0, 0.10, 0.05, 0.30, 0.01, 0.005, 0.005, 200, [0.03, 0.05], 0.25, 0.5, 0.25, the seed dictionary): a formal run refuses to start otherwise (the two switches and `csn_rerun_reason` are not part of that comparison), and with any of `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` not 1; `csn_rerun_reason` "" (a formal rerun over an existing `r2_re_sn.json` needs a non-empty reason also present in log.md). Writes `r2_re_sn.json`, `provenance_csn.json`, `run_info_csn.json` and only the `R2_RE_SN` key of `summary.json` | cache only |
 | `csc_check`, `csc_only`, `csc_a`, `csc_b`, `csc_c`, `csc_delta`, `csc_tau_n`, `csc_inside`, `csc_rerun_reason` | Run R2-RE-SN-SC (R2-RE-SN's D under covariance rescaling, leave one host out and one offset host, addendum 2026-12-03, T-073; module `csnsc.py`); the two run-control switches; the rescaling factors of the propagated Cepheid term, C_ss and C_hh; N5584's offset and R2-RE-D's tau_N; the "inside" band; the rerun reason | `csc_check` and `csc_only` false (both true only for the formal run, or in a chat exploration after the formal `r2_re_sn_sc.json` is committed); the other `csc_*` the fixed values (`csnsc.PREREGISTERED`) and every `csn_*` R2-RE-SN's fixed values, otherwise a formal run refuses; one thread. Writes `r2_re_sn_sc.json`, `provenance_csc.json`, `run_info_csc.json` and only the `R2_RE_SN_SC` key of `summary.json` | cache only |
+| `csj_check`, `csj_only`, `csj_rerun_reason`, `csj_n_mocks`, `csj_nu`, `csj_delta_range`, `csj_seeds`, `csj_r_cuts`, `csj_k_min`, `csj_tie` | Run R2-RE-SN-J (joint test of one offset host with the host choice built in, addendum 2026-12-03, T-080; module `csnj.py`); the two run-control switches; the rerun reason; mocks per injection, (PT)'s ν, (OR)'s \|δ\| range, the seed bases of (PT) and (OR), the reading's cuts on r, the k floor and the tie tolerance | `csj_check` and `csj_only` false (both true only for the formal run, or in a chat exploration after the formal `r2_re_sn_j.json` is committed); the other `csj_*` the fixed values (500, 4, [0.2, 0.5], {t: 1,350,000, o: 1,360,000}, [3, 10], 10, 10⁻⁶) and every `csn_*` R2-RE-SN's, otherwise a formal run refuses; one thread; about 23 s per mock (9.4 h for the formal 1,500); checkpoints per mock in the system cache (explorations under `s003_csj_mocks_explore/<folder>`). Writes `r2_re_sn_j.json`, `provenance_csj.json`, `run_info_csj.json` and only the `R2_RE_SN_J` key of `summary.json` | cache only |
 
 - Rerun with an override: `python -m astrolab explore 003-m02-hubble-tension-distance-ladder --tag <topic> --set KEY=VALUE`
   (outputs in `explore/<date>-<topic>/`, not committed; about 28 min with the default R4 and R2-RE;
@@ -3397,6 +3471,7 @@ How a coding agent answers "what if" questions about this study without touching
 - R2-RE-NU's formal run, in two stages (README section 2, addendum 2026-11-24, T-062), with one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1): (1) set `nu_check` and `nu_only` to true and `nu_stage` to "check" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; timed on synthetic inputs at n_g = 240 about 35 min for the 800 mocks on an idle CPU, plus a few minutes for loading, Stage 1 and the pointwise checks; up to twice that on a shared CPU): it runs the checks, Stage 1 and, if the gate passes, the known-answer check, writes `r2_re_nu_check.json` and logs one line (`nu.check_log_line`); it never computes L(ν) on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch. (3) Set `nu_stage` to "full" and run again (about 10–15 min) with the same thread environment and `nu_*` values; it refuses to start unless the line is present in log.md, recomputes the checks, Stage 1 and the first 20 mocks of each injection (they must equal the check record exactly, else label 1), then computes L(ν), the weights, the label, p_int and the sensitivities. If the check stage gave label 1, 2 or 3, the full stage only writes that label. If the upper end of τ̂_HF's 68% interval is "not determined", the interval is taken as [lower end, ∞) for the scale condition and reported as `upper_end: "not determined"` (amendment 2). (4) Set `nu_check` and `nu_only` back to false and `nu_stage` to "check", with dated notes in log.md.
 - R2-RE-SN's formal run, in one stage (README section 2, addendum 2026-11-29, T-066), with one thread: set `csn_check` and `csn_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 20–30 min on an idle CPU, timed at 1.1 s per D at the formal size; up to twice that on a shared CPU). It runs the checks R0–R3 and the grouping (a failure gives label 1 and stops), then the 800 known-answer mocks (they read no y; their record and the known-answer outcome are written to `r2_re_sn.json` with status "mocks done" before the data's J is evaluated), then D, qualifier B and the reported variants on the data, and writes `r2_re_sn.json` and the `R2_RE_SN` key. Then set both switches back to false, with dated notes in log.md.
 - R2-RE-SN-SC's formal run (README section 2, addendum 2026-12-03, T-073), with one thread: set `csc_check` and `csc_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 1,300 D; section 2 estimates about 1–1.5 h single-threaded, at about 1 s per D possibly less). It runs R2-RE-SN's structure and grouping checks, the rescaling grid with check S1, leave one host out, and the 600 mock pairs with check S2, and writes `r2_re_sn_sc.json` and the `R2_RE_SN_SC` key. Then set both switches back to false, with dated notes in log.md.
+- R2-RE-SN-J's formal run (README section 2, addendum 2026-12-03, T-080), with one thread: set `csj_check` and `csj_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; 1,500 mocks of 38 D each, 9.4 h on 2026-12-04; resumable from the per-mock checkpoints). It runs the grouping checks and J1, then the mocks with J2, and writes `r2_re_sn_j.json` and the `R2_RE_SN_J` key. Then set both switches back to false, with dated notes in log.md.
 - Analyses `run.py` does not cover: a script `explore/<name>.py` with `def main(ctx)`, run with
   `python -m astrolab explore 003-m02-hubble-tension-distance-ladder --tag <topic> --script explore/<name>.py`.
   Existing: `explore/diag_hosts.py` (which checks link each L column to which host).
