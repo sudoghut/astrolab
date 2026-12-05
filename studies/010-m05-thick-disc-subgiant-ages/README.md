@@ -2879,6 +2879,70 @@ below its cap; term E was also "almost disjoint" at 2.81.
   way. Whether the data require that dip at all, against a valley-free null of their own
   complexity, is open (T-093).
 
+### 5.10 R1-VFNULL: the deciding bin's 2.1 decision calibrated with valley-free nulls of the data's complexity (T-093; run 2026-12-04/05)
+
+Pre-registered in section 2.14 (passed the dual gate before any constrained fit or any of these mocks). Formal run
+`"parts": ["vfnull"]` (a temporary committed PARAMS edit, reset with the results), cache only, 5.15 h in one session (no
+resume), 1,600 units (1,200 mocks and 400 bootstrap replicates) with no generator, fit or constrained-fit failure (no
+`c_fail` mock, no failed replicate). Check (a) passed (no mismatch with R1-KFREE). `r1_vfnull.json`.
+
+- *Null latents.* nodip: K = 6 (the cap) in every (f, variant), D = 0.905; it keeps a peak near 10.5 Gyr at f = 2.0 and
+  for S15E at 2.4, but not for S15N at 2.4 or at 2.81. cap: K = 5 in every cell, D = 0.255–0.262; at f = 2.0 and for
+  S15E at 2.4 it is R1-KFREE's data fit (the constraint does not bind). T40: nodip 302–418; cap 0 at 2.0 and for S15E at
+  2.4, 0.48 (S15N, 2.4), 2.02 / 3.14 (S15E / S15N, 2.81).
+- *The data's T (mock procedure).* nodip 340 / 413 at 2.4 and 303 / 348 at 2.81 (S15E / S15N); cap 0.00 / 0.48 at 2.4
+  and 2.02 / 3.14 at 2.81. T − T40 is within 0.01 for the cap null; for nodip it is −7.7 / −4.3 at 2.4 and +0.06 / −0.62
+  at 2.81 (the 42-start constrained data fits are not always the best constrained optimum). The polish lowered no data
+  NLL_u*; in the mocks it lowered NLL_u* in 1–15 of 50 per set.
+- *Part A.* Every mock of every set has a valley. nodip mocks: median d 0.46–0.68, q_s 0.41–0.61; cap mocks: median d
+  0.10–0.20, q_s 0.064–0.161. d*_VF (set by the cap null under e = r·τ, under e = r·A for S15N at 2.81): 0.113 / 0.131 at
+  2.4 and 0.064 / 0.084 at 2.81 (S15E / S15N). Power at d*_VF 1.00 under both mechanisms (R1-KFREE's power sets). The
+  data's d (0.257 / 0.234 at 2.4, 0.176 / 0.145 at 2.81) lies above d*_VF everywhere: reading 1 "not almost disjoint"
+  in all four cells. K chosen: nodip mocks K = 4 in 36–50 of 50; cap mocks K = 4 in 19–39 of 50 (37–39 at 2.81), K = 5
+  otherwise; no mock chose K = 6. Median mock T: nodip 4–52, cap 2.8–12.2.
+- *Reading 2.* nodip: p = 1/51 in all four cells, "the data require a dip". cap: p = 1.00 / 0.94 at 2.4 and 1.00 / 0.49 at
+  2.81, "D ≥ 0.255 is consistent with the data".
+- *Part B (null latents at f = 2.0, true errors 2.0·e, fitted at F).* "over-deconvolution from g = 2.0 produces the
+  data's dip" for both nulls in all four cells (mocks with a valley and d ≤ the data's d: nodip 17 / 12 at 2.4 and
+  50 / 7 at 2.81, cap 50 of 50 everywhere). p_OD: nodip 1/51 ("beyond over-deconvolution"), cap 0.96–1.00 ("within
+  over-deconvolution").
+- *Bootstrap (part C).* 100 replicates, none failed; K = 5 in 84–99. Percentiles 16 / 50 / 84 of d: 0.239 / 0.255 /
+  0.274 (S15E, 2.4), 0.213 / 0.229 / 0.249 (S15N, 2.4), 0.151 / 0.174 / 0.194 (S15E, 2.81), 0.120 / 0.142 / 0.160 (S15N,
+  2.81); the K = 5 d is nearly identical. Agreement at d*_VF 0.98–1.00: "stable under resampling" everywhere. Against
+  0.25 (reported): 0.61 for S15E at 2.4 (unstable), 0.87, 1.00, 1.00.
+- *Registered label.* R1-VFNULL (S15E, primary): **"at f = 2.4: not almost disjoint (calibrated); at f = 2.81: not almost
+  disjoint (calibrated)"**. S15N the same.
+
+*Against the expectations stated before the run:* the nodip null was rejected at p = 1/51 at both F and its q_s stayed
+high, as expected, although every nodip mock has a valley (not "rarely"). The cap q_s were 0.064–0.161, lower than the
+expected 0.18–0.22, so at 2.81 the label is "not almost disjoint (calibrated)", not the guessed "almost disjoint
+(calibrated)" or "mixed"; at 2.4 as guessed. Part B as expected. Bootstrap half-widths 0.018–0.020 (expected about
+0.015), stable at both F (2.4 was expected to be unstable; it is unstable only against 0.25, for S15E).
+
+*Reading (with the referee, section 6 R1-VFNULL; post hoc).*
+- **The data require a dip, but the fitted d does not measure its depth.** The valley-free nulls are rejected at both F
+  (data T 303–413 against mock T of at most about 90). But a latent with D = 0.255, refitted at the same F, returns a
+  median d of 0.10–0.20, and a valley-free latent returns a valley in every mock: the fit biases d low (narrow
+  components sharpen the peaks), so 2.1's raw "d < 0.25" says little without a calibrated threshold. Calibrated, the
+  data's d is what a D ≈ 0.255 latent gives; R1-KFREE's "almost disjoint" at 2.81 came from the uncalibrated cap
+  (2.14, reading 6).
+- **"Not almost disjoint (calibrated)" means "consistent with D ≥ 0.255", not "excludes D < 0.25".** The power at
+  d*_VF comes from R1-KFREE's power sets, whose gaps are nearly empty (d 0.001–0.01); latents with D = 0.10–0.20 were not
+  tried. For S15E at 2.4 the data's d (0.2575) is above 0.25, so no d* could make it almost disjoint and its cap test is
+  empty (T ≈ 2·10⁻⁵).
+- **The cap test may be conservative.** The data's constrained fits start from their own constrained optimum, the
+  mocks' do not (`vf_mock_constrained` in `run.py`), so mock T may be inflated by a few units; at S15N, 2.81 (T_data
+  3.14 against a mock median of 2.8, p = 0.49) that could hide a rejection.
+- **The nulls' mocks are simpler than the data.** The data and their replicates choose K = 5 (84–99%); the cap mocks
+  choose K = 4 in 19–39 of 50, the nodip mocks almost always; the nodip latent drops the 10.5 Gyr peak at 2.81 (and for
+  S15N at 2.4). Readings 1 and 2 use the same mocks and are one test, not two.
+- **Over-deconvolution makes d non-identifiable at 2.81.** A valley-free latent drawn with 2.0·e and fitted at 2.81 gives
+  d at or below the data's in 50 of 50 mocks (S15E); only the likelihood ratio separates it from the data.
+- So the deciding bin's dip is required by the data (within K ≤ 6 Gaussian mixtures, at both error scales tried) but,
+  with the threshold calibrated, it is not shown to be almost disjoint at any of them. No recorded label changes. Open,
+  the referee's most important test, after which this line stops: an injection–recovery scan across the boundary
+  (latents with D = 0.10–0.255, symmetric constrained starts), registered as T-097.
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-16 (a subagent that saw README sections 1-4, the code, the results, the
@@ -3073,6 +3137,26 @@ Triage (post hoc):
 | 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979; Biernacki, Celeux & Govaert 2000 (BIC with misspecified shapes); Shariat, El-Badry & Bhattacharjee 2025 arXiv:2510.08675; Helmi et al. 2018 arXiv:1806.06038 and Bonaca et al. 2020 arXiv:2004.11384 (a merger-era burst could make a narrow ridge real) | not verified | Noted |
 | 10 | Most important test: a data-matched valley-free null (the best K ≤ 6 fit constrained to have no valley or d ≥ 0.25 in 5–11 Gyr), ≥ 50 mocks per mechanism refitted by the full rule, d* and ΔNLL from them, also with true errors g < f; plus a 100-replicate bootstrap of the K = 5 d at 2.4 and 2.81 | — | **Accepted**: T-093 |
 
+### Referee of R1-VFNULL (2026-12-05)
+
+The independent referee was a subagent with section 2.14 (and 2.0–2.13 as needed), the code and the results
+(`r1_vfnull.json`, `r1_kfree.json`), not sections 5–7 or the log. It recomputed d*_VF, the p-values, the part-B counts,
+the bootstrap agreement and the labels from the JSON (all match) and found the readings evaluated as registered.
+Triage (post hoc):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | The constrained fits start asymmetrically: the data's from their own constrained optimum (T − T40 ≈ 0 for cap), a mock's from the data's optimum plus perturbations, so mock T can be inflated by a few units and the cap p biased upward (S15N, 2.81: T_data 3.14, mock median 2.8); the polish only lowers the unconstrained side | yes (`vf_mock_constrained`, `run.py`) | **Accepted** (section 5.10); symmetric starts in T-097 |
+| 2 | The cap test is empty for S15E at 2.4: the data's d 0.2575 > 0.255, T ≈ 2·10⁻⁵, p = 1, and no d* ≤ 0.25 could make it almost disjoint | yes | Accepted (section 5.10) |
+| 3 | The penalty's gradient takes an argmax through L and R (non-smooth at ties), a plausible source of the nodip optimiser noise (T − T40 −7.7 / −4.3 at 2.4); D ≥ c is accepted without a tolerance (harmless: accepted D ≥ 0.2549) | the noise: yes; the cause plausible | Noted |
+| 4 | d is biased low: cap latents (D = 0.255) refitted at F give median d 0.10–0.20, valley-free latents a valley in every mock (d 0.46–0.68); so 2.1's raw d < 0.25 means little uncalibrated, and the data's d is what a D ≈ 0.255 latent gives | yes (`per_set`) | **Accepted** (section 5.10) |
+| 5 | No power near the boundary: power at d*_VF is from R1-KFREE's near-empty-gap sets; latents with D = 0.10–0.20 untested, so the label means "consistent with D ≥ 0.255", not "excludes D < 0.25" | yes | **Accepted** (section 5.10); T-097 |
+| 6 | The nulls' mocks are simpler than the data: data and replicates K = 5 (84–99%), cap mocks K = 4 in 37–39 of 50 at 2.81, nodip mocks K = 4 almost always | yes | Accepted (section 5.10) |
+| 7 | Over-deconvolution makes d non-identifiable at 2.81: a valley-free latent drawn with 2.0·e gives d ≤ the data's in 50 of 50 (S15E); only T separates them, so the nodip likelihood ratio is the robust result | yes | Accepted (section 5.10) |
+| 8 | The quantile rule and the likelihood ratio use the same mocks (one test); d* is the minimum over sets and the r·τ sets give lower d; the nodip latent drops the 10.5 Gyr peak at 2.81 | yes (`features`) | Noted (the first stated in 2.14) |
+| 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110 describe a "rather sharp transition" near 8 Gyr, not an empty gap (consistent with a required but not almost disjoint dip); Bovy, Hogg & Roweis 2011 arXiv:0905.2979 on deconvolution artefacts; Sahlholdt et al. on isochrone-age artefacts (ID unverified) | not verified by us | Noted |
+| 10 | Most important test: an injection–recovery scan across the boundary (constrained latents with D = 0.10, 0.15, 0.20, 0.255 at F, 50 mocks each, the mocks' constrained fits given the data's advantage), giving the power near 0.25, a debiased d-to-D curve and the T inflation; then stop this line | — | **Accepted**: T-097 (by the user's standing delegation; then the line stops) |
+
 ## 7. Open questions
 
 - **A selection term consistent with the error mechanism (T-031, done).** Re-tested in section 5.1
@@ -3135,7 +3219,11 @@ Triage (post hoc):
   smooth nulls never reach the data's complexity, so the reading is a crossing of d = 0.25 near f ≈ 2.3–2.4. Open,
   registered as T-093: a valley-free null of the data's complexity (a K ≤ 6 fit constrained to have no valley) to
   calibrate d* and a likelihood-ratio test, also with true errors smaller than the fitted scale, and a bootstrap of
-  the K = 5 d.
+  the K = 5 d. **Done (R1-VFNULL, 2026-12-05, section 5.10; T-093 closed):** the valley-free nulls are rejected
+  (p = 1/51) at f = 2.4 and 2.81, so the data require a dip; but against the cap null (D ≥ 0.255) the calibrated
+  threshold falls to 0.06–0.13 and the bin reads "not almost disjoint (calibrated)" at both f in both variants, because
+  the fit biases d low. Open, registered as T-097 (after which the line stops): an injection–recovery scan across the
+  boundary to give the power near d = 0.25 and a debiased d-to-D calibration.
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.
