@@ -3084,6 +3084,74 @@ expected 0.18–0.22, so at 2.81 the label is "not almost disjoint (calibrated)"
   the referee's most important test, after which this line stops: an injection–recovery scan across the boundary
   (latents with D = 0.10–0.255, symmetric constrained starts), registered as T-097.
 
+### 5.11 R1-VFSCAN: injection–recovery scan of the deciding bin's dip ratio across the boundary (T-097; run 2026-12-05)
+
+Pre-registered in section 2.15 (passed the dual gate before any level fit or any of these mocks). Formal run
+`"parts": ["vfscan"]` (a temporary committed PARAMS edit, reset with the results), cache only, 6.09 h in one session (no
+resume), 2,400 mocks in 48 sets with no generator, fit or constrained-fit failure (no `c_fail` in either round). Check
+(a) passed (no mismatch; the data's cap T reproduced within 10⁻⁶). `r1_vfscan.json`.
+
+- *Level latents.* All 24 accepted (41–42 of 42 starts), |D − D₀| < 10⁻⁴; on each latent 2.1's d equals D₀. NLL cost
+  against R1-KFREE's K = 5 data fit at F, for D₀ = 0.10 / 0.15 / 0.20 / 0.255 / 0.35 / 0.50: S15E 2.4: 31.9 / 14.3 /
+  4.5 / 0.01 / 11.9 / 59.7; S15N 2.4: 24.1 / 9.3 / 1.6 / 0.7 / 19.3 / 82.1; S15E 2.81: 5.4 / 0.7 / 0.5 / 6.2 / 27.9 /
+  70.9; S15N 2.81: 2.0 / 0.03 / 3.2 / 12.2 / 38.7 / 93.0. The data's own D at K = 5 equals its d: 0.257 / 0.234 at 2.4,
+  0.176 / 0.145 at 2.81 (S15E / S15N). Valleys at 9.1–9.7 Gyr; at D₀ = 0.10–0.15 (both variants at 2.4, S15E at 0.10 at
+  2.81) the latent reaches its D with a fourth peak at 7.1–7.3 Gyr, otherwise three peaks (about 2.7, 4.4–4.9 and 10.5
+  Gyr).
+- *Calibration curve* (median mock d, r·τ / r·A, D₀ = 0.10, 0.15, 0.20, 0.255, 0.35, 0.50): S15E 2.4: 0.058/0.064,
+  0.083/0.107, 0.115/0.160, 0.143/0.187, 0.205/0.270, 0.257/0.337; S15N 2.4: 0.055/0.057, 0.091/0.099, 0.127/0.138,
+  0.166/0.182, 0.245/0.264, 0.332/0.318; S15E 2.81: 0.037/0.046, 0.052/0.080, 0.079/0.113, 0.097/0.150, 0.169/0.214,
+  0.173/0.228; S15N 2.81: 0.037/0.040, 0.070/0.065, 0.100/0.099, 0.132/0.139, 0.195/0.197, 0.174/0.193. The mock d lies
+  below D₀ everywhere (about 0.4–0.75 D₀) and rises with D₀ up to 0.35; at 2.81 it flattens (S15E) or falls (S15N)
+  from 0.35 to 0.50. r·A gives a larger d than r·τ (by up to 0.08 for S15E). Every mock has a valley; K = 4 in 8–48 of
+  50 per set, K = 5 otherwise, never K = 6.
+- *Reading 1 (power at d*_VF, minimum over the mechanisms, at D₀ = 0.10 / 0.15 / 0.20).* S15E 2.4: 0.98 / 0.64 / 0.04,
+  "the calibrated rule detects D ≤ 0.10"; S15N 2.4: 0.98 / 0.84 / 0.40, "detects D ≤ 0.15"; S15E 2.81: 0.78 / 0.26 /
+  0.02, "lacks power at D = 0.10"; S15N 2.81: 0.98 / 0.80 / 0.22, "detects D ≤ 0.15".
+- *Reading 2.* D₀ = 0.10, 0.15 and 0.20: "excluded (the data's dip is too shallow)" in all four cells, p_shallow = 1/51
+  under both mechanisms (no mock reaches the data's d). D₀ = 0.255: excluded at 2.4 in both variants (0 of 100 mocks),
+  consistent at 2.81 (p_shallow 0.098 for S15E, where 4 r·A mocks reach the data's d; 0.33 for S15N). 0.35 and 0.50
+  consistent everywhere (for S15E at 2.4 no r·τ mock at 0.35 reaches the data's d; the maximum over the mechanisms makes
+  it consistent). No level is excluded as too deep. Consistent sets {0.35, 0.50} at 2.4 and {0.255, 0.35, 0.50} at 2.81
+  (both variants). Summary "D ≤ 0.20 excluded" in all four cells.
+- *Reading 3 (cap likelihood ratio with T_ext).* p = 1.00 / 0.84 at 2.4 and 1.00 / 0.47 at 2.81 (S15E / S15N): "D ≥
+  0.255 is consistent with the data" everywhere; with T_std the same p. The data's T_ext 1.5·10⁻⁵ / 0.47 / 2.02 / 3.14,
+  T_std − T_ext at most 0.019; mocks: median T_std − T_ext 0.01–0.10 per set, maximum 1.1–9.6, above 0.5 in 1–14 of 50.
+- *Registered label.* R1-VFSCAN (S15E, primary): **"at f = 2.4: D ≤ 0.20 excluded; at f = 2.81: D ≤ 0.20 excluded"**.
+  S15N the same.
+
+*Against the expectations stated before the run:* the mock d rose with D₀ and lay below it (the flattening from 0.35 to
+0.50 at 2.81 was not expected). "D ≤ 0.20 excluded" at 2.4 and for S15E at 2.81 as expected, and also for S15N at 2.81
+(where "not excluded" at 0.20 was thought possible). Consistent sets at 2.4 as expected (0.35–0.50), at 2.81 wider than
+expected (0.255–0.50). Power high at 0.10 (except S15E at 2.81, 0.78) and falling at 0.20, as expected. The extended T
+lower by a few units in some mocks and the cap reading unchanged, as expected.
+
+*Reading (with the referee, section 6 R1-VFSCAN; post hoc).*
+- **The calibration fails closure on the data's own latent, so the label does not constrain D.** The level at the
+  data's own D (0.255 at 2.4, which is essentially the data's fit: NLL cost 0.01 for S15E, 0.7 for S15N; 0.15 and 0.20
+  at 2.81, cost 0.03–0.7) gives mock d below the data's in every mock (0 of 100 per variant and level reach it; for
+  example S15E at 2.4: median 0.143 / 0.187 against 0.257; S15N at 2.81, level 0.15: 0.070 / 0.065 against 0.145). The
+  caveat registered in 2.15 (reading 5) is triggered in all four cells: a mismatch of the generator or the error scale
+  and a shallower latent cannot be told apart here.
+- **The likelihood and the d calibration disagree.** The levels consistent on d (0.35, 0.50) cost 12–93 in NLL against
+  the data's K = 5 fit, while the levels that fit (cost ≤ 1) are excluded on d. Something in the mock generator (error
+  pools, mechanisms, truncation, Gaussian errors) or in F is misspecified, and that, not the latent, sets the readings.
+- **The mocks are simpler than the data.** The data prefer K = 5 over K = 4 by 122–184 in BIC (R1-KFREE at 2.4 and
+  2.81); mocks from K = 5 latents choose K = 4 in 16–96% of a set's mocks and never K = 6, as in R1-VFNULL. The low
+  levels also differ in shape (a fourth peak at 7.1–7.3 Gyr at D₀ ≤ 0.15), so the curve mixes depth with topology; all
+  valleys lie at 9.1–9.7 Gyr, not near Xiang & Rix's 8 Gyr.
+- **Not the optimiser.** A mock's fit (o) starts from the data's fit (whose D is the data's d), which would pull the
+  mocks toward the data's d; they still come out deeper. The extended round removed up to 9.6 units of the mocks' T
+  disadvantage and changed no cap reading; for S15E at 2.4 the cap test is empty (T ≈ 2·10⁻⁵).
+- **The error mechanism matters about as much as the effect** (r·A shallower than r·τ by 0.03–0.05 at the low levels;
+  under r·τ alone 0.35 is excluded for S15E at 2.4).
+- So "D ≤ 0.20 excluded" holds only conditional on a mock generator that fails closure on the data's own
+  maximum-likelihood latent; it is not evidence that the latent is not almost disjoint. With R1-VFNULL: the deciding
+  bin's dip is required by the data, but its depth is not determined by injection calibrations with this generator. No
+  recorded label or five-bin verdict changes. As pre-registered, the R1 line in the deciding bin stops here. Not
+  scheduled (the referee recommends stopping): a closure check of the generator against the data on statistics other
+  than d (section 7).
+
 ## 6. Referee notes
 
 Independent referee, 2026-11-16 (a subagent that saw README sections 1-4, the code, the results, the
@@ -3298,6 +3366,26 @@ Triage (post hoc):
 | 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110 describe a "rather sharp transition" near 8 Gyr, not an empty gap (consistent with a required but not almost disjoint dip); Bovy, Hogg & Roweis 2011 arXiv:0905.2979 on deconvolution artefacts; Sahlholdt et al. on isochrone-age artefacts (ID unverified) | not verified by us | Noted |
 | 10 | Most important test: an injection–recovery scan across the boundary (constrained latents with D = 0.10, 0.15, 0.20, 0.255 at F, 50 mocks each, the mocks' constrained fits given the data's advantage), giving the power near 0.25, a debiased d-to-D curve and the T inflation; then stop this line | — | **Accepted**: T-097 (by the user's standing delegation; then the line stops) |
 
+### Referee of R1-VFSCAN (2026-12-05)
+
+The independent referee was a subagent with sections 1–4 of this README (2.13–2.15 in particular), the code
+(`run.py`, `test_vfscan.py`) and the results (`r1_vfscan.json`, `r1_vfnull.json`, `r1_kfree.json`), not sections 5–7
+or the log. It found no code bug that changes a reading and every reading evaluated as registered (α/2 per tail, the
+maximum over the mechanisms, reading 1's run of levels, the summary logic, the cap test with T_ext). Triage (post hoc):
+
+| # | Point | Verified | Action |
+|---|---|---|---|
+| 1 | Closure failure: the level at the data's own D (0.255 at 2.4, NLL cost 0.01 for S15E; 0.15 and 0.20 at 2.81, cost 0.03–0.7) is "excluded (too shallow)" with 0 of 50 mocks reaching the data's d under each mechanism; the caveat of 2.15 (reading 5) is triggered in every cell, so the label does not constrain D | yes (`latents`, `per_set`) | **Accepted** (section 5.11) |
+| 2 | The likelihood contradicts the d calibration: the consistent levels (0.35, 0.50) cost 12–93 in NLL, a true latent would cost O(1); the generator, the error model or F is misspecified | yes (`dnll_vs_kfree_k5`) | **Accepted** (section 5.11) |
+| 3 | The mocks are simpler than the data: the data prefer K = 5 over K = 4 by 122–184 in BIC, mocks choose K = 4 in 16–96% and never K = 6; part of the d bias may be a K-selection artefact | yes (`r1_kfree.json` BIC, `k_chosen`) | Accepted (section 5.11) |
+| 4 | The optimiser asymmetry is not the cause: fit (o) starts every mock at the data's fit and the mock procedure reproduces the data's d, yet mocks come out deeper | yes | Accepted (section 5.11) |
+| 5 | The low levels change shape: at D₀ = 0.10–0.15 a fourth peak at 7.1–7.3 Gyr; all valleys at 9.1–9.7 Gyr, not near 8 Gyr; the curve mixes depth with topology | yes (`latents` peaks) | Accepted (section 5.11) |
+| 6 | The mechanism matters about as much as the effect: r·A shallower by 0.03–0.05; under r·τ alone 0.35 is excluded for S15E at 2.4 | yes (set 8: 0 of 50) | Accepted (section 5.11) |
+| 7 | The 1/51 floor and the four uncorrected cells are not an issue: every exclusion is 0 of 50 under both mechanisms with the 84th percentile well below the data's d; the summary needs all three low levels | yes | Noted |
+| 8 | The test name `test_extended_round_never_raises_T` reads stronger than 2.15 ("T_ext need not be below T_std") | the test asserts only T_ext ≥ 0 (with a comment saying so) | Noted (name only) |
+| 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979 (deconvolution depends on the error model); isochrone-grid pile-ups as a source of extra structure (no ID) | not verified by us | Noted |
+| 10 | Most important test: a closure check of the generator on statistics other than d (ΔBIC K = 4 → 5, the chosen-K distribution, a goodness-of-fit statistic) from mocks of the data's own K = 5 fit; if the data fall outside, every injection-calibrated reading from R1-ERRCAL on inherits the problem. Stop this line as pre-registered; further work should fix the generator, not the decision rule | — | **Not scheduled** (the referee recommends stopping; by the user's standing delegation); recorded in section 7 |
+
 ## 7. Open questions
 
 - **A selection term consistent with the error mechanism (T-031, done).** Re-tested in section 5.1
@@ -3364,7 +3452,13 @@ Triage (post hoc):
   (p = 1/51) at f = 2.4 and 2.81, so the data require a dip; but against the cap null (D ≥ 0.255) the calibrated
   threshold falls to 0.06–0.13 and the bin reads "not almost disjoint (calibrated)" at both f in both variants, because
   the fit biases d low. Open, registered as T-097 (after which the line stops): an injection–recovery scan across the
-  boundary to give the power near d = 0.25 and a debiased d-to-D calibration.
+  boundary to give the power near d = 0.25 and a debiased d-to-D calibration. **Done (R1-VFSCAN, 2026-12-05, section
+  5.11; T-097 closed):** latents at D = 0.10–0.20 give deeper dips than the data's in every mock, so "D ≤ 0.20
+  excluded" at f = 2.4 and 2.81 in both variants, but mocks from the data's own maximum-likelihood latent never reach
+  the data's d (the generator fails closure), so the dip's depth is not determined; the line stops here. Not scheduled
+  (referee): a closure check of the mock generator against the data on statistics other than d (ΔBIC K = 4 → 5, the
+  chosen-K distribution, a goodness-of-fit statistic), which would bear on every injection-calibrated reading from
+  R1-ERRCAL on.
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.

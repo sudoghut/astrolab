@@ -433,6 +433,13 @@ simulation checks (README sections 2.11 and 5.7), about 4.3 h.
   bin reads "not almost disjoint" at both scales in both variants, and the earlier "almost disjoint" at 2.81 rested
   on the uncalibrated threshold. The test has not yet been checked against dips that really are almost disjoint
   (referee); one injection–recovery scan across the boundary is registered (T-097), after which this line stops.
+- **Update 2026-12-05 (T-097, post hoc).** The injection–recovery scan put in age distributions with dips of fixed
+  depth, from almost disjoint to shallow, and refitted them like the data. Every almost-disjoint input (dip ratio
+  0.10–0.20) came back with a deeper dip than the data's, so the registered label is "D ≤ 0.20 excluded" at 2.4 and
+  2.81 times the quoted errors. But the same is true of the input that matches the data's own best fit: mocks made from
+  it never come back as shallow as the data. The simulated catalogues therefore do not behave like the real one
+  (they also need fewer components), and the scan cannot say how deep the dip really is (referee). The line stops
+  here: the data require a dip in this bin, and its depth is left undetermined.
 
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
 reruns any fit with changed parameters (for example the J_φ cut, the error cut or the high-α
@@ -463,6 +470,10 @@ threshold) without touching the formal results; see the study README section 8.
 
 Newest first.
 
+- 2026-12-05: R1-VFSCAN (T-097, pre-registered README 2.15): latents with dip ratio 0.10–0.20 give deeper dips than the
+  data's in every mock, label "D ≤ 0.20 excluded" at f = 2.4 and 2.81 in both variants; the cap likelihood ratio stays
+  consistent. Referee (post hoc): mocks from the data's own best-fit latent never reach the data's d (the generator
+  fails closure), so the dip's depth is undetermined; part 3 updated; the line stops (no follow-up).
 - 2026-12-05: R1-VFNULL (T-093, pre-registered README 2.14): the valley-free nulls are rejected (p = 1/51), so
   the data require a dip; calibrated against the cap null the threshold falls to 0.06–0.13 and the deciding bin reads
   "not almost disjoint (calibrated)" at f = 2.4 and 2.81 in both variants. Referee (post hoc): the fitted d is biased
@@ -701,6 +712,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **2026-12-03 更新（T-075，事后）。** 下一个箱中对最窄老脊的偏好分散在老脊核心上（数千颗星，没有年龄堆积），而且对误差尺度不稳健：若真实误差比拟合假定的尺度小 15%，模拟约有一半能重现它。对判定更重要的是，在决定性的箱中，判定所用的四成分拟合是被截断的模型，五个成分明显更好（BIC 约低 160），而且误差尺度较小时它对最窄宽度的使用减弱，在所试最小的误差尺度下消失（审稿）。宽度下限这条线到此为止；判定将在不设成分数上限的情况下重新检查（T-092）。
 - **2026-12-04 更新（T-092，事后）。** 允许至多六个成分时，每个误差尺度下都选五个成分；决定性箱的下凹在给出误差的 2.81 倍时每个变体都"almost disjoint"，在 2.0 倍时都不是；2.4 倍时各变体的差别小于噪声。平滑的零假设模型达不到数据的复杂度，所以阈值停在上限，结果实际上是下凹深度在给出误差的约 2.3–2.4 倍处越过阈值（审稿）。下一步是与数据同样复杂、但没有谷的零假设（T-093）。
 - **2026-12-05 更新（T-093，事后）。** 面对与数据同样复杂的零假设模型，没有下凹的年龄分布在给出误差的 2.4 倍与 2.81 倍时都被明确拒绝：数据需要 5–11 Gyr 之间的一个下凹。但下凹刚好浅到不算"几乎不相交"的分布，用同样方式重拟合，得到的下凹比数据的还深，因为拟合会使峰变尖。用这些模型校准阈值后，该箱在两个尺度、两个变体下都读作"not almost disjoint"，此前 2.81 倍下的"almost disjoint"依赖的是未校准的阈值。检验还没有对真正几乎不相交的下凹做过（审稿）；登记了一次跨边界的注入与恢复扫描（T-097），之后这条线停止。
+- **2026-12-05 更新（T-097，事后）。** 注入与恢复扫描放入下凹深度固定的年龄分布（从几乎不相交到较浅），按数据的方式重拟合。每个几乎不相交的输入（下凹比 0.10–0.20）恢复出的下凹都比数据的深，所以登记的标签是：在给出误差的 2.4 倍与 2.81 倍下"D ≤ 0.20 excluded"。但与数据自身最佳拟合相符的输入也是如此：由它生成的模拟从来没有像数据那样浅。因此模拟星表的表现与真实星表不同（它们需要的成分也更少），扫描说不出下凹实际有多深（审稿）。这条线到此停止：该箱的数据要求一个下凹，深度未定。
 
 对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
@@ -727,6 +739,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 按时间倒序。
 
+- 2026-12-05：R1-VFSCAN（T-097，预注册见 README 2.15）：下凹比 0.10–0.20 的潜在分布在每个模拟中给出比数据更深的下凹，标签在 f = 2.4 与 2.81、两个变体下都是"D ≤ 0.20 excluded"；cap 似然比仍然相容。审稿（事后）：由数据自身最佳拟合生成的模拟从未达到数据的 d（生成器不闭合），所以下凹深度未定；更新第三部分；这条线停止（不设后续）。
 - 2026-12-05：R1-VFNULL（T-093，预注册见 README 2.14）：没有谷的零假设被拒绝（p = 1/51），数据要求一个下凹；对 cap 零假设校准后阈值降到 0.06–0.13，决定性箱在 f = 2.4 与 2.81、两个变体下都是"not almost disjoint (calibrated)"。审稿（事后）：拟合出的 d 偏低，边界附近的功效没有测；更新第三部分；后续 T-097（之后这条线停止）。
 - 2026-12-04：R1-KFREE（T-092，预注册见 README 2.13）：处处选 K = 5；决定性箱在 f = 2.81 下每个变体都"almost disjoint"，在 2.0 下都不是（S15E 标签："at f = 2.0: not almost disjoint; at f = 2.4: not almost disjoint; at f = 2.81: almost disjoint"）。审稿（事后）：平滑的零假设没有校准阈值，所以读数是误差尺度上约 2.3–2.4 处的越线；后续 T-093。
 - 2026-12-03：R1-FLOOR3（T-075，事后）：对窄老脊的偏好分散在老脊核心上，对误差尺度不稳健；决定性箱中四成分的判定依赖被截断的模型，五个成分的 BIC 约低 160（审稿）。宽度下限这条线结束；后续 T-092。
