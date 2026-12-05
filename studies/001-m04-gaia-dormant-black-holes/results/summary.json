@@ -82,6 +82,72 @@
     "blend_bp_rp": 1.0,
     "evolved_dcolour": 0.15,
     "evolved_dmg": 0.75
+   },
+   "t096": {
+    "radius_deg": 1.5,
+    "out_max": 100000,
+    "galex_max_bytes": 20000000,
+    "g_max": 17.0,
+    "plx_snr_min": 5.0,
+    "ruwe_max": 1.4,
+    "plx_window": [
+     0.75,
+     1.25
+    ],
+    "gaia_max_rows": 50000,
+    "match_arcsec": 3.0,
+    "cover_arcmin": 3.0,
+    "cover_min": 5,
+    "neigh_arcsec": 6.0,
+    "giant_dcolour": 0.15,
+    "giant_dmg": 1.0,
+    "min_n": 10,
+    "p_excess": 0.05,
+    "p_deficit": 0.95,
+    "teff_range": [
+     5000.0,
+     10000.0
+    ],
+    "dmsun": 0.1,
+    "tmpl_dcolour": 0.1,
+    "tmpl_dmg": 0.5,
+    "tmpl_q": 97.7,
+    "k_err": 2.0,
+    "n_plx_sig": 2.0,
+    "blend_g": 20.5,
+    "blend_bp_rp": 1.0,
+    "evolved_dcolour": 0.15,
+    "evolved_dmg": 0.75,
+    "edge_margin_deg": 0.02,
+    "field_round_deg": 0.0001,
+    "fov_check_deg": 0.02,
+    "fov_check_frac": 0.99,
+    "r_cut_q": 99.9,
+    "r_cut_snap": [
+     0.5,
+     0.55
+    ],
+    "r_cut_snap_tol": 0.005,
+    "ka_bp_rp_max": 0.8,
+    "ka_g_max": 14.5,
+    "ka_min_n": 20,
+    "ka_max_frac": 0.05,
+    "ka_min_allowed": 1,
+    "ka_t094_bp_rp_max": 1.0,
+    "ka_t094_g_max": 15.0,
+    "central_q": 50.0,
+    "act_dteff": 250.0,
+    "act_dlogg": 0.5,
+    "act_g": [
+     10.5,
+     12.5
+    ],
+    "act_bin_nm": 0.005,
+    "act_min_n": 100,
+    "act_max_bins": 2000,
+    "act_q_hi": 97.7,
+    "act_q_lo": 84.0,
+    "act_k": 2.0
    }
   }
  },
@@ -3162,6 +3228,511 @@
    "e_nuv_obs": 0.0916,
    "dm": 11.91559740025237,
    "dm_far": 12.38014375903877
+  },
+  "t096": {
+   "frozen_on": "2026-12-04",
+   "mamajek_version": "Version 2022.04.16",
+   "mamajek_dropped": [
+    "A7V",
+    "A3V"
+   ],
+   "coverage": {
+    "r_cut_deg": 0.55,
+    "r_edge_deg": 0.53,
+    "rfov": {
+     "n": 6947,
+     "median": 0.365466,
+     "q99": 0.54687586,
+     "q99_9": 0.5495646740000001,
+     "max": 0.549876,
+     "n_above_r_cut": 0
+    },
+    "fields": {
+     "n_fields": 3,
+     "n_checked": 6947,
+     "frac_consistent": 1.0,
+     "abs_delta_median_deg": 2.7654784351405226e-07,
+     "abs_delta_q99_deg": 9.008985150077419e-07,
+     "passed": true
+    },
+    "edge_margin_deg": 0.02,
+    "rule": "field centres"
+   },
+   "extinction": {
+    "a_g": 0.28049999475479126,
+    "e_bp_rp": 0.1518000066280365,
+    "n": 14237,
+    "variant": "window"
+   },
+   "extinction_note": "window variant only; the source variant is dropped (6q item 3); the source's A_G (T-094) is larger than the window median, which works toward 'not excluded'",
+   "activity": {
+    "reading": "not evaluable (no ESP-CS index for the source)",
+    "uncertainty": null,
+    "input": ""
+   },
+   "nuv_obs": 19.2179,
+   "e_nuv_obs": 0.0916,
+   "known_answer": {
+    "n": 29,
+    "n_unmatched": 2,
+    "max_unmatched": 1,
+    "reading": "failed (2 of 29 unmatched)",
+    "t094_rule": {
+     "n": 31,
+     "n_unmatched": 3,
+     "max_unmatched": 1,
+     "reading": "failed (3 of 31 unmatched)"
+    },
+    "t094_sample": {
+     "t096_coverage": {
+      "n": 125,
+      "n_unmatched": 7,
+      "max_unmatched": 6,
+      "reading": "failed (7 of 125 unmatched)"
+     },
+     "t094_coverage": {
+      "n": 150,
+      "n_unmatched": 21,
+      "max_unmatched": 7,
+      "reading": "failed (21 of 150 unmatched)"
+     }
+    }
+   },
+   "a_reading": "not evaluable (coverage)",
+   "a": {
+    "source_nuv_minus_g": 7.732459745788574,
+    "n": 18,
+    "n_non_detected": 15,
+    "n_in_window": 90,
+    "comparison_mh_gspphot": {
+     "n": 18,
+     "median": -0.2022,
+     "q16": -0.281428,
+     "q84": -0.06586800000000001,
+     "source_gspphot": -0.4740000069141388,
+     "source_gspspec": -0.17
+    },
+    "p_with_flagged_detections": 0.0
+   },
+   "dm": {
+    "central_corrected": 11.91559740025237,
+    "central_raw": 12.263067779225524,
+    "conservative_corrected": 12.01495863135249,
+    "conservative_raw": 12.38014375903877
+   },
+   "b": {
+    "flame": {
+     "m2": 3.337010611908026,
+     "m": 1.668505305954013,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 1,
+       "n_non_detected": 0,
+       "n_in_window": 39,
+       "mg_window": 2.451494694045987,
+       "mg_pair": 2.51,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": 4.144499999999999,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": 4.144499999999999,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": 4.144499999999999,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": 4.144499999999999,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        }
+       }
+      },
+      "evolved": {
+       "n_templates": 13,
+       "n_non_detected": 2,
+       "n_in_window": 74,
+       "mg_window": 1.7599999999999998,
+       "mg_pair": 1.7599999999999998,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": 3.9974000000000007,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "g_pair": 13.203522405847208,
+         "nuv_pair": 17.20092240584721,
+         "nuv_obs_minus_pair": 2.0169775941527917,
+         "reading": "excluded at the registered threshold"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": 3.9974000000000007,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "g_pair": 13.550992784820362,
+         "nuv_pair": 17.548392784820365,
+         "nuv_obs_minus_pair": 1.6695072151796353,
+         "reading": "excluded at the registered threshold"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "the template quantile is a non-detection"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "the template quantile is a non-detection"
+        }
+       }
+      }
+     },
+     "readings": {
+      "central_corrected": "not evaluable",
+      "central_raw": "not evaluable",
+      "conservative_corrected": "not evaluable",
+      "conservative_raw": "not evaluable"
+     }
+    },
+    "flame_spec": {
+     "m2": 3.6259783395541874,
+     "m": 1.8129891697770937,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 0,
+       "n_non_detected": 0,
+       "n_in_window": 36,
+       "mg_window": 2.2430974720061574,
+       "mg_pair": 2.37,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": null,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": null,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        }
+       }
+      },
+      "evolved": {
+       "n_templates": 9,
+       "n_non_detected": 1,
+       "n_in_window": 52,
+       "mg_window": 1.62,
+       "mg_pair": 1.62,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": 3.8793000000000006,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": 3.8793000000000006,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        }
+       }
+      }
+     },
+     "readings": {
+      "central_corrected": "not evaluable",
+      "central_raw": "not evaluable",
+      "conservative_corrected": "not evaluable",
+      "conservative_raw": "not evaluable"
+     }
+    },
+    "flame_x0.7": {
+     "m2": 2.9252960078909056,
+     "m": 1.4626480039454528,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 12,
+       "n_non_detected": 0,
+       "n_in_window": 112,
+       "mg_window": 2.8767599802727357,
+       "mg_pair": 3.1,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": 4.137999999999999,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "g_pair": 14.320282386119944,
+         "nuv_pair": 18.458282386119944,
+         "nuv_obs_minus_pair": 0.7596176138800566,
+         "reading": "excluded at the registered threshold"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": 4.137999999999999,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "g_pair": 14.667752765093098,
+         "nuv_pair": 18.805752765093096,
+         "nuv_obs_minus_pair": 0.41214723490690375,
+         "reading": "excluded at the registered threshold"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": 4.345724400000001,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "g_pair": 14.642883636947328,
+         "nuv_pair": 18.98860803694733,
+         "nuv_obs_minus_pair": 0.2292919630526704,
+         "reading": "excluded at the registered threshold"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": 4.345724400000001,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "g_pair": 15.008068764633608,
+         "nuv_pair": 19.353793164633608,
+         "nuv_obs_minus_pair": -0.13589316463360746,
+         "reading": "not excluded"
+        }
+       }
+      },
+      "evolved": {
+       "n_templates": 39,
+       "n_non_detected": 2,
+       "n_in_window": 395,
+       "mg_window": 2.35,
+       "mg_pair": 2.35,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": 4.432400000000001,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "g_pair": 13.793522405847208,
+         "nuv_pair": 18.225922405847207,
+         "nuv_obs_minus_pair": 0.9919775941527931,
+         "reading": "excluded at the registered threshold"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": 4.432400000000001,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "g_pair": 14.140992784820362,
+         "nuv_pair": 18.573392784820363,
+         "nuv_obs_minus_pair": 0.6445072151796367,
+         "reading": "excluded at the registered threshold"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "the template quantile is a non-detection"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "the template quantile is a non-detection"
+        }
+       }
+      }
+     },
+     "readings": {
+      "central_corrected": "excluded at the registered threshold",
+      "central_raw": "excluded at the registered threshold",
+      "conservative_corrected": "not evaluable",
+      "conservative_raw": "not excluded"
+     }
+    },
+    "flame_x1.3": {
+     "m2": 3.706429706641088,
+     "m": 1.853214853320544,
+     "a_g": 0.28049999475479126,
+     "e_bp_rp": 0.1518000066280365,
+     "templates": {
+      "dwarf": {
+       "n_templates": 0,
+       "n_non_detected": 0,
+       "n_in_window": 17,
+       "mg_window": 2.0389273226948035,
+       "mg_pair": 2.27,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": null,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": null,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": null,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        }
+       }
+      },
+      "evolved": {
+       "n_templates": 4,
+       "n_non_detected": 0,
+       "n_in_window": 33,
+       "mg_window": 1.52,
+       "mg_pair": 1.52,
+       "predictions": {
+        "central_corrected": {
+         "quantile": 50.0,
+         "template_q": 3.623049999999999,
+         "dm": 11.91559740025237,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "central_raw": {
+         "quantile": 50.0,
+         "template_q": 3.623049999999999,
+         "dm": 12.263067779225524,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_corrected": {
+         "quantile": 97.7,
+         "template_q": 3.8119062000000015,
+         "dm": 12.01495863135249,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        },
+        "conservative_raw": {
+         "quantile": 97.7,
+         "template_q": 3.8119062000000015,
+         "dm": 12.38014375903877,
+         "threshold": 19.0347,
+         "reading": "not evaluable",
+         "why": "fewer than 10 templates"
+        }
+       }
+      }
+     },
+     "readings": {
+      "central_corrected": "not evaluable",
+      "central_raw": "not evaluable",
+      "conservative_corrected": "not evaluable",
+      "conservative_raw": "not evaluable"
+     }
+    }
+   },
+   "b_summary": {
+    "central_corrected": "not evaluable (coverage)",
+    "central_raw": "not evaluable (coverage)",
+    "conservative_corrected": "not evaluable (coverage)",
+    "conservative_raw": "not evaluable (coverage)"
+   },
+   "bias_dependence": {
+    "central": "not evaluable",
+    "conservative": "not evaluable"
+   },
+   "combined": "not evaluable"
   },
   "b_targets": {
    "Gaia BH1": {
