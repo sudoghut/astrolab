@@ -1963,7 +1963,8 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
   accepted start is "not evaluable (latent)" at that (F, variant). Recorded per latent: θ, components, NLL and its
   difference from R1-KFREE's K = 5 data fit at F, D, 2.1's d and valley on it, and its peaks.
 - *Check (a), before any level fit.* `r1_vfnull.json` has status "evaluated" and `registered` true, and its params
-  equal the current PARAMS except `parts` and the `vfscan_*` keys; R1-VFNULL's check (a) on `r1_kfree.json` (2.14)
+  equal the current PARAMS except `parts` and the `vfscan_*` keys; R1-VFNULL's check (a) on `r1_kfree.json` (2.14),
+  at the F of this part (2.4 and 2.81; *revised at gate 1*: f = 2.0 is not re-checked, since nothing here uses it),
   passes with the current code (2.14's params checks are extended to ignore `vfscan_*`; nothing else of R1-VFNULL
   changes); and the data's cap T at each (F, variant), recomputed by R1-VFNULL's mock procedure with its streams and
   starts, reproduces the recorded `data_T` T within 10⁻⁶ (absolute). A failure makes every reading "not evaluable
@@ -2014,18 +2015,28 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
   4. *Label R1-VFSCAN* (S15E primary, S15N next to it): "at f = 2.4: <reading 2 summary>; at f = 2.81: <reading 2
      summary>". Readings 1 and 3 are reported with it, not in it.
   5. *Meaning.* "D ≤ 0.20 excluded" at F: latents of the data's own complexity (K = 5) with an almost disjoint dip (D at
-     0.10, 0.15 or 0.20), drawn and refitted at F, give dips deeper than the data's in more than 95% of mocks under
-     both error mechanisms; so, at error scale F, within K ≤ 6 Gaussian mixtures with the 0.1 Gyr floor, the data's dip
-     is not that of an almost disjoint latent at those levels. Levels between 0.20 and 0.25 are not tried. "D ≤ 0.20 not
+     0.10, 0.15 or 0.20), drawn and refitted at F, give dips deeper than the data's in at least 49 of 50 mocks under
+     each error mechanism; so, at error scale F, within K ≤ 6 Gaussian mixtures with the 0.1 Gyr floor, the data's dip
+     is not that of an almost disjoint latent at those three levels (*revised at gate 1*: D below 0.10 and between
+     0.20 and 0.25 is not tried; the label covers D < 0.10 only if d keeps rising with D, which the per-level
+     readings show). "D ≤ 0.20 not
      excluded": an almost disjoint latent at some tried level gives the data's d often enough, and R1-VFNULL's
      "not almost disjoint (calibrated)" at F then means only that the data are also consistent with D ≥ 0.255. The
-     consistent set is the debiased calibration: the dip ratios of K = 5 latents that reproduce the data's d at F. It
-     still rests on F (R1-VFNULL's part B: over-deconvolution from 2.0 produces the data's dip), so no f is endorsed and
+     consistent set is the debiased calibration: the dip ratios of K = 5 latents that reproduce the data's d at F.
+     *Revised at gate 1:* "consistent" refers to the d statistic only, not to the likelihood: each level's NLL cost
+     against the data's K = 5 fit is reported next to its reading, and a level that is consistent on d but costly in
+     NLL is not a plausible latent. The debiasing also assumes that the generator reproduces how the data's own fit
+     behaves; if mocks from a latent at the data's own D (the D of R1-KFREE's K = 5 data fit at F, reported) do not
+     give the data's d, the generator or the error scale is mismatched as much as the latent is shallower, and the two
+     cannot be told apart here. It still rests on F (R1-VFNULL's part B: over-deconvolution from 2.0 produces the data's dip), so no f is endorsed and
      no recorded label or five-bin verdict changes. Reading 3 says whether R1-VFNULL's cap reading survives a symmetric
      extended search.
 - *Reported (no reading).* Per set: d percentiles (5, 16, 50, 84, 95, over all mocks and over mocks with a valley), the
   fraction with a valley, K chosen, the median valley age, time per mock; per (F, variant) the mock d percentiles
-  against D₀ (the calibration curve); in the 0.255 sets also T_std and T_ext per mock, `c_fail` and polish counts.
+  (16, 50, 84) per mechanism against D₀ (the calibration curve), each level's NLL cost against R1-KFREE's K = 5 data
+  fit and the data's own D at K = 5; in the 0.255 sets also T_std and T_ext per mock, `c_fail` and polish counts, and
+  the data's T_std − T_ext (T_ext need not be below T_std: the round's polish can lower NLL_u* more than NLL_c).
+  *Revised at gate 1:* in an exploration every reading (1–3 and each level's) is withheld, not only the label.
 - *Seen before writing this.* All of R1-VFNULL and its referee and gate-1 notes: the data's d (0.257 / 0.234 at 2.4,
   0.176 / 0.145 at 2.81 for S15E / S15N) lies above every D = 0.255 cap mock in 6 of 8 sets (S15E 2.81 r·A: 4% of mocks
   reach it; S15N 2.81: 26% and 36%); d*_VF 0.113 / 0.131 (2.4) and 0.064 / 0.084 (2.81); valley-free mocks have d

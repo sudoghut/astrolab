@@ -5411,7 +5411,8 @@ def vfscan_evaluate(P, sets, results, times, data):
     for F in [float(x) for x in P["vfscan_f"]]:
         for v in P["vfscan_variants"]:
             dd = data[(F, v)]
-            cell = {"data_d": dd["d"], "data_valley": dd["valley"], "d_star_vfnull": dd["d_star"], "levels": {}}
+            cell = {"data_d": dd["d"], "data_valley": dd["valley"], "d_star_vfnull": dd["d_star"],
+                    "data_own_D_k5": dd.get("own_D"), "levels": {}}
             st_lev = {}
             for lev in [float(x) for x in P["vfscan_levels"]]:
                 ss = [s for s in sets if s["F"] == F and s["variant"] == v and s["level"] == lev]
@@ -5419,7 +5420,7 @@ def vfscan_evaluate(P, sets, results, times, data):
                     st_lev[lev] = VS_LATENT
                 else:
                     st_lev[lev] = vf_status([results.get(s["k"], []) for s in ss], nmock)
-                e = {"status": st_lev[lev]}
+                e = {"status": st_lev[lev], "dnll_vs_kfree_k5": (dd.get("dnll") or {}).get(lev)}
                 if st_lev[lev] is None:
                     rows = {s["mech"]: results[s["k"]] for s in ss}
                     pp = {m: vs_p_level(dd["d"], rows[m]) for m in mechs}
@@ -5427,7 +5428,9 @@ def vfscan_evaluate(P, sets, results, times, data):
                     e.update({"p_shallow_by_mech": {m: pp[m][0] for m in mechs},
                               "p_deep_by_mech": {m: pp[m][1] for m in mechs}, "p_shallow": psh, "p_deep": pdp,
                               "reading": VS_SHALLOW if psh < alpha else (VS_DEEP if pdp < alpha else VS_CONSISTENT),
-                              "d_median_by_mech": {m: float(np.median([r["d"] for r in rows[m]])) for m in mechs}})
+                              "d_median_by_mech": {m: float(np.median([r["d"] for r in rows[m]])) for m in mechs},
+                              "d_pct_16_50_84_by_mech": {m: _pct([r["d"] for r in rows[m]], [16, 50, 84])
+                                                         for m in mechs}})
                     if lev in lows:
                         pw = {m: float(np.mean([bool(r["valley"]) and r["d"] < dd["d_star"] for r in rows[m]]))
                               for m in mechs}
@@ -5471,7 +5474,9 @@ def vfscan_evaluate(P, sets, results, times, data):
                 if dd.get("T_std") is not None:
                     pms = {s["mech"]: vf_p(dd["T_std"], [r.get("T") for r in results[s["k"]]]) for s in sc}
                     lr.update({"p_std_by_mech": pms, "p_std": max(pms.values())})
-            lr.update({"T_ext_data": dd.get("T_ext"), "T_std_data": dd.get("T_std")})
+            lr.update({"T_ext_data": dd.get("T_ext"), "T_std_data": dd.get("T_std"),
+                       "T_std_minus_ext_data": (float(dd["T_std"] - dd["T_ext"]) if dd.get("T_std") is not None
+                                                and dd.get("T_ext") is not None else None)})
             cell["cap_lrt_ext"] = lr
             cells[(F, v)] = cell
     variants = {}
@@ -5488,6 +5493,16 @@ def vfscan_evaluate(P, sets, results, times, data):
             for c in variants[v]["per_f"].values():
                 c["computed_summary_not_used"] = c.pop("summary")
                 c["summary"] = VS_EXPLORATION
+                c["computed_reading_power_not_used"] = c.pop("reading_power")
+                c["reading_power"] = VS_EXPLORATION
+                c["computed_consistent_levels_not_used"] = c.pop("consistent_levels")
+                for e in c["levels"].values():
+                    if "reading" in e:
+                        e["computed_reading_not_used"] = e.pop("reading")
+                        e["reading"] = VS_EXPLORATION
+                if "reading" in c["cap_lrt_ext"]:
+                    c["cap_lrt_ext"]["computed_reading_not_used"] = c["cap_lrt_ext"].pop("reading")
+                    c["cap_lrt_ext"]["reading"] = VS_EXPLORATION
             variants[v]["label"] = VS_EXPLORATION
     return out
 
@@ -5612,12 +5627,13 @@ def main_vfscan(ctx, P, store_root=None, recorded=None, data=None):
             tdata_rec[f"{selaux.ffmt(F)}_{v}"] = {"T_std": float(x["std"]["T"]), **ext,
                                                   "nll_u_std": x["std"]["nll_u"]}
     # ---- the level latents
-    latents, lat_rec = {}, {}
+    latents, lat_rec, own_D = {}, {}, {}
     for F in Fs:
         for v in vs:
             model = models[(F, v)][0]
             th_rec = {int(K): np.asarray(t, float) for K, t in recfit[(F, v)]["fits"].items()}
             nll_k = float(model.mix_negll(th_rec[Kl], Kl)[0])
+            own_D[(F, v)] = vf_dip(C.grid, m0.mix_cells(C.grid, th_rec[Kl], Kl), vf_window(C.grid, P))[0]
             for il, lev in enumerate(levels):
                 t0 = time.time()
                 starts = [th_rec[Kl]]
@@ -5706,7 +5722,9 @@ def main_vfscan(ctx, P, store_root=None, recorded=None, data=None):
             t = tdata[(F, v)]
             edata[(F, v)] = {"d": float(x["d"]), "valley": bool(x["valley"]), "d_star": t["d_star"],
                              "T_std": float(t["std"]["T"]), "T_ext": t["ext"]["T_ext"],
-                             "latent_ok": {lev: (F, v, lev) in latents for lev in levels}}
+                             "latent_ok": {lev: (F, v, lev) in latents for lev in levels}, "own_D": own_D[(F, v)],
+                             "dnll": {lev: lat_rec[f"{selaux.ffmt(F)}_{v}_{lev}"].get("dnll_vs_kfree_k5")
+                                      for lev in levels}}
     ev = vfscan_evaluate(P2, sets, results, {k: st["times"] for k, st in state.items()}, edata)
     out.update(ev)
     out["status"] = "evaluated" if vfscan_registered(P) else "exploration (no reading)"

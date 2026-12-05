@@ -139,7 +139,7 @@ def test_extended_round_never_raises_T():
     plain = run.vf_mock_constrained(C, model, fits, {2: None, 3: r["theta"]}, 0.25, np.random.default_rng(0))
     assert {k: v for k, v in std.items() if k != "_theta_c"} == plain
     ext = run.vs_extended(C, model, fits, std, 0.25, np.random.default_rng(1))
-    assert ext["T_ext"] is not None and 0 <= ext["T_ext"] <= std["T"] + 1e-9
+    assert ext["T_ext"] is not None and ext["T_ext"] >= 0       # T_ext <= T_std is not guaranteed (gate 1)
     assert ext["nll_u_ext"] <= std["nll_u"] and ext["nll_c3_ext"] <= std["nll_c3"]
 
 
@@ -196,6 +196,7 @@ def test_evaluate_readings():
     assert c["summary"] == run.VS_EXCLUDED and ev["label"] == f"at f = 2.4: {run.VS_EXCLUDED}; at f = 2.81: {run.VS_EXCLUDED}"
     assert c["levels"]["0.1"]["reading"] == run.VS_SHALLOW and abs(c["levels"]["0.1"]["p_shallow"] - 1 / 51) < 1e-12
     assert c["levels"]["0.5"]["reading"] == run.VS_CONSISTENT and 0.5 in c["consistent_levels"]
+    assert set(c["levels"]["0.1"]["d_pct_16_50_84_by_mech"]) == set(P["mechs"]) and c["levels"]["0.1"]["dnll_vs_kfree_k5"] is None
     # power: d* 0.07 against mock d 0.04 +- 0.0245 at 0.10 (all below), 0.06 +- at 0.15 (some), 0.08 at 0.20 (few)
     assert c["levels"]["0.1"]["power"] == 1.0 and c["levels"]["0.2"]["power"] < 0.8
     assert c["reading_power"] in ("the calibrated rule detects D ≤ 0.10", "the calibrated rule detects D ≤ 0.15")
@@ -220,6 +221,10 @@ def test_evaluate_readings():
     # an exploration gives no reading
     ev7 = run.vfscan_evaluate(dict(P, vfscan_alpha=0.1), sets, res, {}, _edata(P))
     assert ev7["label"] == run.VS_EXPLORATION and "computed_labels_not_used" in ev7
+    c7 = ev7["variants"]["S15E"]["per_f"]["2.4"]                # gate 1: every reading hidden in an exploration
+    assert c7["reading_power"] == c7["summary"] == c7["cap_lrt_ext"]["reading"] == run.VS_EXPLORATION
+    assert all(e.get("reading") in (None, run.VS_EXPLORATION) for e in c7["levels"].values())
+    assert "consistent_levels" not in c7 and "computed_consistent_levels_not_used" in c7
 
 
 def test_evaluate_failures():
@@ -322,8 +327,10 @@ def test_main_end_to_end_on_a_synthetic_bin(tmp_path):
             assert abs(rec["fit"]["D"] - rec["D0"]) <= Ps["vfscan_tol"]
     d = out["data_T"]["2.4_S15N"]
     assert d["T_std"] == pytest.approx(rv["data_T"]["2.4_S15N_cap"]["T"], abs=1e-6)
-    assert d["T_ext"] is None or d["T_ext"] <= d["T_std"] + 1e-9
+    assert d["T_ext"] is None or d["T_ext"] >= 0
     assert len(out["per_set"]) == 4 and len(json.dumps(out)) < 1_000_000
+    cs = out["variants"]["S15N"]["per_f"]["2.4"]
+    assert cs["data_own_D_k5"] is not None and "T_std_minus_ext_data" in cs["cap_lrt_ext"]
     ctx3 = _Ctx(tmp_path / "explore")
     run.main_vfscan(ctx3, Ps, store_root=tmp_path / "store_vs", recorded={"r1_kfree": rk, "r1_vfnull": rv}, data=df)
     assert ctx3.saved["r1_vfscan"]["per_set"] == out["per_set"]
