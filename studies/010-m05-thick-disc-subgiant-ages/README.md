@@ -3145,8 +3145,8 @@ lower by a few units in some mocks and the cap reading unchanged, as expected.
   disadvantage and changed no cap reading; for S15E at 2.4 the cap test is empty (T ≈ 2·10⁻⁵).
 - **For S15E the error mechanism matters about as much as the effect** (r·A shallower than r·τ by 0.02–0.05 at D₀ = 0.15–0.20; for S15N the two differ by at most 0.02;
   under r·τ alone 0.35 is excluded for S15E at 2.4).
-- So "D ≤ 0.20 excluded" holds only conditional on a mock generator that fails closure on the data's own
-  maximum-likelihood latent; it is not evidence that the latent is not almost disjoint. With R1-VFNULL: the deciding
+- So "D ≤ 0.20 excluded" holds only conditional on a mock generator that fails closure at or next to the data's own
+  maximum-likelihood D; it is not evidence that the latent is not almost disjoint. With R1-VFNULL: the deciding
   bin's dip is required by the data, but its depth is not determined by injection calibrations with this generator. No
   recorded label or five-bin verdict changes. As pre-registered, the R1 line in the deciding bin stops here. Not
   scheduled (the referee recommends stopping): a closure check of the generator against the data on statistics other
