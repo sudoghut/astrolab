@@ -2887,7 +2887,7 @@ resume), 1,600 units (1,200 mocks and 400 bootstrap replicates) with no generato
 `c_fail` mock, no failed replicate). Check (a) passed (no mismatch with R1-KFREE). `r1_vfnull.json`.
 
 - *Null latents.* nodip: K = 6 (the cap) in every (f, variant), D = 0.905; it keeps a peak near 10.5 Gyr at f = 2.0 and
-  for S15E at 2.4, but not for S15N at 2.4 or at 2.81. cap: K = 5 in every cell, D = 0.255–0.262; at f = 2.0 and for
+  for S15E at 2.4, but not for S15N at 2.4 or at 2.81. cap: K = 5 in every cell, D = 0.255–0.258 at F (0.324 / 0.304 at 2.0); at f = 2.0 and for
   S15E at 2.4 it is R1-KFREE's data fit (the constraint does not bind). T40: nodip 302–418; cap 0 at 2.0 and for S15E at
   2.4, 0.48 (S15N, 2.4), 2.02 / 3.14 (S15E / S15N, 2.81).
 - *The data's T (mock procedure).* nodip 340 / 413 at 2.4 and 303 / 348 at 2.81 (S15E / S15N); cap 0.00 / 0.48 at 2.4
@@ -2916,16 +2916,19 @@ resume), 1,600 units (1,200 mocks and 400 bootstrap replicates) with no generato
 *Against the expectations stated before the run:* the nodip null was rejected at p = 1/51 at both F and its q_s stayed
 high, as expected, although every nodip mock has a valley (not "rarely"). The cap q_s were 0.064–0.161, lower than the
 expected 0.18–0.22, so at 2.81 the label is "not almost disjoint (calibrated)", not the guessed "almost disjoint
-(calibrated)" or "mixed"; at 2.4 as guessed. Part B as expected. Bootstrap half-widths 0.018–0.020 (expected about
+(calibrated)" or "mixed"; at 2.4 as guessed. Part B as expected. Bootstrap half-widths 0.017–0.021 (expected about
 0.015), stable at both F (2.4 was expected to be unstable; it is unstable only against 0.25, for S15E).
 
 *Reading (with the referee, section 6 R1-VFNULL; post hoc).*
 - **The data require a dip, but the fitted d does not measure its depth.** The valley-free nulls are rejected at both F
-  (data T 303–413 against mock T of at most about 90). But a latent with D = 0.255, refitted at the same F, returns a
-  median d of 0.10–0.20, and a valley-free latent returns a valley in every mock: the fit biases d low (narrow
-  components sharpen the peaks), so 2.1's raw "d < 0.25" says little without a calibrated threshold. Calibrated, the
-  data's d is what a D ≈ 0.255 latent gives; R1-KFREE's "almost disjoint" at 2.81 came from the uncalibrated cap
-  (2.14, reading 6).
+  (data T 303–413 against part-A mock T of at most about 90). But a latent with D = 0.255, refitted at the same F,
+  returns a median d of 0.10–0.20, and a valley-free latent returns a valley in every mock: the fit biases d low
+  (plausibly because narrow components sharpen the peaks; not tested), so 2.1's raw "d < 0.25" says little without a
+  calibrated threshold. The data's dip is shallower than these mocks': in 6 of the 8 cap sets no mock has a d as
+  high as the data's (the exceptions are S15E at 2.81 under e = r·A, 4%, and S15N at 2.81, 26% and 36%), so the
+  data sit at or beyond the shallow end of the D ≈ 0.255 null, not inside an almost-disjoint region. R1-KFREE's
+  "almost disjoint" at 2.81 came from the uncalibrated cap (2.14, reading 6). (The cap likelihood ratio, p =
+  0.49–1.00, does not use d and tests a different aspect of the same null.)
 - **"Not almost disjoint (calibrated)" means "consistent with D ≥ 0.255", not "excludes D < 0.25".** The power at
   d*_VF comes from R1-KFREE's power sets, whose gaps are nearly empty (d 0.001–0.01); latents with D = 0.10–0.20 were not
   tried. For S15E at 2.4 the data's d (0.2575) is above 0.25, so no d* could make it almost disjoint and its cap test is
@@ -2934,7 +2937,7 @@ expected 0.18–0.22, so at 2.81 the label is "not almost disjoint (calibrated)"
   mocks' do not (`vf_mock_constrained` in `run.py`), so mock T may be inflated by a few units; at S15N, 2.81 (T_data
   3.14 against a mock median of 2.8, p = 0.49) that could hide a rejection.
 - **The nulls' mocks are simpler than the data.** The data and their replicates choose K = 5 (84–99%); the cap mocks
-  choose K = 4 in 19–39 of 50, the nodip mocks almost always; the nodip latent drops the 10.5 Gyr peak at 2.81 (and for
+  choose K = 4 in 19–39 of 50, the nodip mocks in 36–50 of 50; the nodip latent drops the 10.5 Gyr peak at 2.81 (and for
   S15N at 2.4). Readings 1 and 2 use the same mocks and are one test, not two.
 - **Over-deconvolution makes d non-identifiable at 2.81.** A valley-free latent drawn with 2.0·e and fitted at 2.81 gives
   d at or below the data's in 50 of 50 mocks (S15E); only the likelihood ratio separates it from the data.
@@ -3149,9 +3152,9 @@ Triage (post hoc):
 | 1 | The constrained fits start asymmetrically: the data's from their own constrained optimum (T − T40 ≈ 0 for cap), a mock's from the data's optimum plus perturbations, so mock T can be inflated by a few units and the cap p biased upward (S15N, 2.81: T_data 3.14, mock median 2.8); the polish only lowers the unconstrained side | yes (`vf_mock_constrained`, `run.py`) | **Accepted** (section 5.10); symmetric starts in T-097 |
 | 2 | The cap test is empty for S15E at 2.4: the data's d 0.2575 > 0.255, T ≈ 2·10⁻⁵, p = 1, and no d* ≤ 0.25 could make it almost disjoint | yes | Accepted (section 5.10) |
 | 3 | The penalty's gradient takes an argmax through L and R (non-smooth at ties), a plausible source of the nodip optimiser noise (T − T40 −7.7 / −4.3 at 2.4); D ≥ c is accepted without a tolerance (harmless: accepted D ≥ 0.2549) | the noise: yes; the cause plausible | Noted |
-| 4 | d is biased low: cap latents (D = 0.255) refitted at F give median d 0.10–0.20, valley-free latents a valley in every mock (d 0.46–0.68); so 2.1's raw d < 0.25 means little uncalibrated, and the data's d is what a D ≈ 0.255 latent gives | yes (`per_set`) | **Accepted** (section 5.10) |
+| 4 | d is biased low: cap latents (D = 0.255) refitted at F give median d 0.10–0.20, valley-free latents a valley in every mock (d 0.46–0.68); so 2.1's raw d < 0.25 means little uncalibrated | yes (`per_set`); in 6 of 8 cap sets the data's d is above every mock's (our check), so the data's dip is shallower than a typical D ≈ 0.255 latent's, not equal to it | **Accepted** (section 5.10) |
 | 5 | No power near the boundary: power at d*_VF is from R1-KFREE's near-empty-gap sets; latents with D = 0.10–0.20 untested, so the label means "consistent with D ≥ 0.255", not "excludes D < 0.25" | yes | **Accepted** (section 5.10); T-097 |
-| 6 | The nulls' mocks are simpler than the data: data and replicates K = 5 (84–99%), cap mocks K = 4 in 37–39 of 50 at 2.81, nodip mocks K = 4 almost always | yes | Accepted (section 5.10) |
+| 6 | The nulls' mocks are simpler than the data: data and replicates K = 5 (84–99%), cap mocks K = 4 in 37–39 of 50 at 2.81, nodip mocks K = 4 in 36–50 of 50 | yes | Accepted (section 5.10) |
 | 7 | Over-deconvolution makes d non-identifiable at 2.81: a valley-free latent drawn with 2.0·e gives d ≤ the data's in 50 of 50 (S15E); only T separates them, so the nodip likelihood ratio is the robust result | yes | Accepted (section 5.10) |
 | 8 | The quantile rule and the likelihood ratio use the same mocks (one test); d* is the minimum over sets and the r·τ sets give lower d; the nodip latent drops the 10.5 Gyr peak at 2.81 | yes (`features`) | Noted (the first stated in 2.14) |
 | 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110 describe a "rather sharp transition" near 8 Gyr, not an empty gap (consistent with a required but not almost disjoint dip); Bovy, Hogg & Roweis 2011 arXiv:0905.2979 on deconvolution artefacts; Sahlholdt et al. on isochrone-age artefacts (ID unverified) | not verified by us | Noted |
