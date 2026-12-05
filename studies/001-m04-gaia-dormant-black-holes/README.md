@@ -1707,7 +1707,8 @@ T-094's (their record stays in commit e05105d and in `nuv_record.json`).
 *Known-answer check:* **"failed (2 of 29 unmatched)"** (allowance max(1, floor(0.05 × 29)) = 1). The two unmatched
 stars are 5296497564275129600 (G 14.47, BP − RP 0.63, 0.477 deg from its field centre, 30 GUVcat rows within 3 arcmin)
 and 5296846865377476992 (G 13.81, BP − RP 0.73, 0.491 deg, 18 rows). Descriptive: T-094's coverage on the new box 3 of
-31 unmatched; T-094's box under the new coverage 7 of 125, under T-094's 21 of 150.
+31 unmatched (the plan's "3 of 26" came from T-094's frozen rows, which hold 139 of the box's stars; T-096's record
+stores all 161); T-094's box under the new coverage 7 of 125, under T-094's 21 of 150.
 
 *Readings (as registered, mechanical).* With the check failed: (a) **"not evaluable (coverage)"**; (b) all four
 summaries **"not evaluable (coverage)"**, and the bias dependence "not evaluable"; (f) **"not evaluable (no ESP-CS
