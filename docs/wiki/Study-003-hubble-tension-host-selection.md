@@ -361,7 +361,7 @@ section were added after the run (study README section 5; [web page](https://sud
   pre-registered comparison (marginal percentiles under three simulated scenarios) cannot separate one offset host from
   diffuse scatter; the referee showed, post hoc, that the joint pattern (large D that vanishes when one host is removed)
   never occurs under diffuse scatter in 200 mocks and occurs in 11.5–17% under one offset host, but those scenarios were
-  tuned to the data, so a fair test is registered (T-080). Numbers: [`results/r2_re_sn_sc.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_sc.json).
+  tuned to the data, so a test with the host choice built in and offsets not fitted to the data is registered (T-080; as run, the offset range was chosen knowing the fitted offset). Numbers: [`results/r2_re_sn_sc.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_sc.json).
 - **Update 2026-12-04, R2-RE-SN-J (T-080, pre-registered addendum): a joint test with the host choice built in, but a fragile reading.** The
   statistic now lets each sample pick its own host to remove, and the one-offset-host scenario puts an offset of
   0.2–0.5 mag on a random host (a range chosen knowing the offset fitted to N5584). The data's pattern (D at least 2.07 and essentially 0 after removing one host) occurs
@@ -568,7 +568,7 @@ exact p .gap_rule (p .stat_full) (p .stat_sel) (p .stat_drop) (p .stat_agree) (p
 - **2026-12-03 更新，R2-RE-SN-SC（T-073，预注册补充）。** 缩放 C 的各部分会使 D 在 0 到 7.9 之间变化，而数据自身在扫描范围内的
   似然并不挑出一个保留或消掉 D 的缩放。去掉 N5584 后 D 为 0.0003。我们预注册的比较（三种模拟情形下的边缘百分位）不能区分一个偏移宿主与弥散散布；审稿人事后指出，
   联合模式（D 大，而去掉一个宿主后消失）在弥散散布的 200 个模拟中从未出现，在一个偏移宿主下出现 11.5–17%，但这些情形是按数据调过的，
-  所以登记了一个公平的检验（T-080）。数字见 [`results/r2_re_sn_sc.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_sc.json)。
+  所以登记了一个纳入宿主选择、偏移不按数据拟合的检验（T-080；实际运行时偏移范围是在知道拟合偏移时选定的）。数字见 [`results/r2_re_sn_sc.json`](https://github.com/sudoghut/astrolab/blob/main/studies/003-m02-hubble-tension-distance-ladder/results/r2_re_sn_sc.json)。
 - **2026-12-04 更新，R2-RE-SN-J（T-080，预注册补充）：纳入了宿主选择，读数却脆弱。** 现在统计量让每个样本自己选要去掉的宿主，
   一个偏移宿主的情形则把 0.2–0.5 mag 的偏移放在随机的一个宿主上（这个范围是在知道 N5584 拟合偏移时选定的）。数据的模式（D 至少 2.07，去掉一个宿主后基本为 0）在高斯弥散散布的
   500 个模拟中出现 3 次，在重尾（Student-t）散布下 6 次，在一个偏移宿主下 23 次：比值 r = 3.6，按预注册规则读作"略微支持一个偏移宿主"。

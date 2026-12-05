@@ -3068,7 +3068,7 @@ inside only because the band is closed, as the expected-outcome text warned.
   200 (P) mocks, 34 of 200 (O14) and 23 of 200 (O31) (from the record); with any single host removed, the referee
   finds 0 of 83 (P) against 29% (O14). That favours one offset host: from the record alone, 0 of 200 under (P) bounds the ratio
   of frequencies at about ≥ 7.7–11.3 (rule of three on the (P) side only, taking the (O) frequencies as exact; the referee's rougher estimate is 10–25), with the caveat that (O) is tuned to these data (δ̂ fitted on N5584 and placed on it). A test with the host choice built
-  in and untuned alternatives is registered as T-080. *(2026-12-04: done as R2-RE-SN-J, T-080: the offset host and δ are drawn at random, but the δ range was
+  in and alternatives not fitted to the data (as run in R2-RE-SN-J: offset host and δ drawn at random, but the δ range chosen knowing δ̂) is registered as T-080. *(2026-12-04: done as R2-RE-SN-J, T-080: the offset host and δ are drawn at random, but the δ range was
   chosen knowing δ̂; "mildly favours one offset host", r = 3.62, not robust to its Monte Carlo error; see that
   subsection.)*
 - **(a): the likelihood does not settle which normalisation holds (post hoc, referee and gate-1 review).** Along
@@ -3337,7 +3337,7 @@ changes):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The marginal rule discards the joint information and ignores that N5584 was chosen by the data: with the choice corrected the data's (P) percentile is about 0.20; the joint pattern (D ≥ 1.5 with D_(−N5584) ≤ 10⁻³) is 0/200 under (P) against 34/200 (O14) and 23/200 (O31); with any single host removed 0/83 (P) against 29% (O14) | the joint counts from the record (yes); the look-elsewhere values are the referee's (83 and 41 mocks) | **Accepted**: section 5, post hoc; a host-choice-aware joint test with untuned alternatives registered as T-080 |
+| 1 | The marginal rule discards the joint information and ignores that N5584 was chosen by the data: with the choice corrected the data's (P) percentile is about 0.20; the joint pattern (D ≥ 1.5 with D_(−N5584) ≤ 10⁻³) is 0/200 under (P) against 34/200 (O14) and 23/200 (O31); with any single host removed 0/83 (P) against 29% (O14) | the joint counts from the record (yes); the look-elsewhere values are the referee's (83 and 41 mocks) | **Accepted**: section 5, post hoc; a host-choice-aware joint test with alternatives not fitted to the data (as run in R2-RE-SN-J: offset host and δ drawn at random, but the δ range chosen knowing δ̂) registered as T-080 |
 | 2 | (O) is tuned to the data (δ̂ fitted on N5584 and placed on it; (P)'s 0.0767 fitted with N5584 in), so "inside (O)" is close to guaranteed | yes (by construction) | **Accepted limitation**; part of T-080 (offset host drawn at random, δ drawn or refitted) |
 | 3 | The marginals have little power: D alone does not discriminate; D_(−N5584) only through its zero mass (0.05 against 0.275/0.14); one mock decides the (P) edge | yes (`table`) | **Accepted**; section 5 |
 | 4 | The grid is not weighted by plausibility: the D-removing points a = 2, 3 are worse than a = 1 by 4.4/8.1 in −2ℓ_R; the best point is the corner (0.5, 0.8, 0.9), 8.9 better, with D = 4.08; a uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049; b ≠ c is an alternative hypothesis | the REML values from the record (yes, along the a axis); off the axis, gate-1 review found small-D points as good as or better than (1, 1, 1) (e.g. (2, 0.8, 0.9): D 0.47, Δ(−2ℓ_R) −1.83 vs (1, 1, 1)) | **Accepted in part**: section 5, post hoc, reworded: the likelihood over the grid does not settle the normalisation; a data-weighted normalisation scan is part of T-080's secondary item |
@@ -3427,7 +3427,7 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
   offset are registered as T-073. R2-RE-SN-SC (T-073, 2026-12-03): D depends on C's normalisation and the grid's
   likelihood does not settle which holds; D = 0.0003 without N5584; the registered marginal comparison does not
   separate one offset host from diffuse scatter (post hoc, with injections tuned to the data, the joint pattern
-  favours one offset host); a host-choice-aware test with untuned alternatives is registered as T-080. R2-RE-SN-J
+  favours one offset host); a host-choice-aware test with alternatives not fitted to the data (as run in R2-RE-SN-J: offset host and δ drawn at random, but the δ range chosen knowing δ̂) is registered as T-080. R2-RE-SN-J
   (T-080, 2026-12-04): "the joint pattern mildly favours one offset host" (r = 3.62), but post hoc the reading is not
   robust (bootstrap 90% interval 1.9–7.3; M ≤ 0.01 instead of the data's corner gives r = 2.79, and per the referee a δ
   range reaching towards 0 would too), and for a
@@ -3438,7 +3438,7 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
   would not separate an offset host from one heavy-tailed SN draw on the SN side; the JWST Cepheids already agree with HST).
 
 - *2026-12-03 (R2-RE-SN-SC referee):* a joint test of one offset host against diffuse calibrator scatter with the
-  host choice built in (T = D together with the smallest D over single-host removals) and untuned alternatives
+  host choice built in (T = D together with the smallest D over single-host removals) and alternatives not fitted to the data (as run in R2-RE-SN-J: offset host and δ drawn at random, but the δ range chosen knowing δ̂)
   (offset host drawn at random, δ drawn or refitted per mock; diffuse (P) and a heavy-tailed version), at least 500
   mocks per injection (about 7 h per 1,000 mocks single-threaded); secondary, a normalisation scan weighted by the
   data (Cepheid-side χ², Hubble-flow REML) (T-080). *(Done 2026-12-04 as R2-RE-SN-J; the line stops.)*
