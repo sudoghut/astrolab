@@ -440,7 +440,13 @@ one evaluable case (two 1.46 Msun stars) is "not excluded" at the conservative t
 would exclude it, so the outcome hangs mainly on DR4's tentative parallax bias. No Gaia neighbour within 6 arcsec; the
 GALEX row carries an artifact flag. Chromospheric activity and metallicity could also explain the excess. The referee
 found coverage gaps counted as non-detections and a non-monotonic mass table; one narrow re-derivation with an
-activity-index check is registered (T-096), after which this line stops. No black-hole claim either way.
+activity-index check is registered (T-096), after which this line stops. No black-hole claim either way. *Update
+2026-12-04 (T-096, post hoc):* the re-derivation's known-answer check failed (2 of 29 bright blue stars that GALEX
+should detect were missing, against an allowance of 1), so by its own rules it could not tell coverage gaps from
+non-detections and every reading is "not evaluable"; the star has no Gaia activity index (the index covers dwarfs and
+subgiants, not giants). The referee traced the missing stars to GALEX incompleteness near bright ultraviolet sources
+at the field rim, and noted that the star's own NUV detection is a single flagged rim measurement. T-094's readings
+stand; the NUV line stops here, and only new ultraviolet data could take it further.
 
 ### Glossary
 
@@ -469,6 +475,10 @@ activity-index check is registered (T-096), after which this line stops. No blac
 
 Newest first.
 
+- 2026-12-04: post hoc (T-096), NUV re-derivation with field-centre coverage and the Gaia activity index: the
+  known-answer check failed (2 of 29 unmatched), so all readings are "not evaluable (coverage)"; no activity index
+  for the source; referee: incompleteness near bright rim sources, and the source's NUV is one flagged rim detection;
+  part 3 updated; the NUV line stops (no follow-up).
 - 2026-12-04: post hoc (T-094), NUV test of the inner-pair alternative for 5296919570584886016 against the field stars
   at its distance: an NUV excess over the single-giant locus (at least 1.3 mag; 3 detected comparison giants); the
   exclusion test "not evaluable", its one evaluable case not excluded conservatively but excluded centrally (depends on
@@ -813,7 +823,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 *DR4 运行之后的事后工作（T-077 至 T-088，2026-12-03；README 第 5c–5m 节，第 6 节）。* 传播 DR4 的协方差并做视差偏差改正后，BH1、BH2、BH3 都与原论文在 2 sigma 内相符（9.70、8.55、31.88 M☉）。
 在 DR4 上仍在的 9 个 DR3 候选中没有一个得到确认；它们的质量依赖不确定的主星质量。其中 5296919570584886016（一颗带约 3 M☉ 看不见伴星的巨星）通过了事后的暗伴星相容规则（T-082），但只是勉强：
 它的最窄余量是所试最低主星质量下的一条条件，巨星亮 0.056 dex 或视差零点偏约 7.5 µas 即翻转（T-088，审稿），而且规则不能把暗伴星与约 1.1 M☉ 星组成的内层三星区分开（T-083）。在 Gaia 数据上对规则的定标
-（T-084 至 T-087）没有改变这一点，只有 T-086 外推的误差模型例外，而其审稿人认为它不稳健；光谱才能改变。不作黑洞或发现声明；对该源的 Gaia 定标工作线到此为止（公开星表记录在 T-089 中重试）。*2026-12-04 更新（T-089）：* 经 CfA 镜像，GALEX 在距该星 0.24 角秒处有一次近紫外探测（NUV 19.22，没有 FUV），SIMBAD 把它列为分光双星（多半来自 Gaia 轨道本身），没有光谱型；记录已冻结。粗略估计（审稿，未核实）：这一 NUV 与单颗巨星一致，也与较轻的内层双星一致，而较重的主序内层双星会更亮；不作推断，NUV 能否检验内层双星是新的预注册（T-094）。*2026-12-04 更新（T-094，事后）：* 以同一距离上的场星为参照的经验检验（冻结在 `nuv_record.json`）发现，相对光学亮度，该星的 NUV 比 GALEX 探测到的少数可比巨星至少亮 1.3 星等（超出幅度大，但只依赖 3 颗探测），与所试最轻的等质量主序内层双星（2 × 1.46 M☉）的暗端预测相当（其中心预测与更重的双星会给出过多 NUV）。登记的排除检验为"不可评估"；其唯一可评估的情形（两颗 1.46 M☉ 的星）在保守阈值下"未被排除"，而按中心预测会被排除，所以结果主要取决于 DR4 的暂定视差偏差。6 角秒内没有 Gaia 邻星；GALEX 行带伪影标记。色球活动与金属丰度也能解释这一超出。审稿发现覆盖空隙被算作未探测、质量表不单调；登记一次带活动指数检查的窄范围重导出（T-096），之后这条线停止。无论哪一方向都不作黑洞声明。
+（T-084 至 T-087）没有改变这一点，只有 T-086 外推的误差模型例外，而其审稿人认为它不稳健；光谱才能改变。不作黑洞或发现声明；对该源的 Gaia 定标工作线到此为止（公开星表记录在 T-089 中重试）。*2026-12-04 更新（T-089）：* 经 CfA 镜像，GALEX 在距该星 0.24 角秒处有一次近紫外探测（NUV 19.22，没有 FUV），SIMBAD 把它列为分光双星（多半来自 Gaia 轨道本身），没有光谱型；记录已冻结。粗略估计（审稿，未核实）：这一 NUV 与单颗巨星一致，也与较轻的内层双星一致，而较重的主序内层双星会更亮；不作推断，NUV 能否检验内层双星是新的预注册（T-094）。*2026-12-04 更新（T-094，事后）：* 以同一距离上的场星为参照的经验检验（冻结在 `nuv_record.json`）发现，相对光学亮度，该星的 NUV 比 GALEX 探测到的少数可比巨星至少亮 1.3 星等（超出幅度大，但只依赖 3 颗探测），与所试最轻的等质量主序内层双星（2 × 1.46 M☉）的暗端预测相当（其中心预测与更重的双星会给出过多 NUV）。登记的排除检验为"不可评估"；其唯一可评估的情形（两颗 1.46 M☉ 的星）在保守阈值下"未被排除"，而按中心预测会被排除，所以结果主要取决于 DR4 的暂定视差偏差。6 角秒内没有 Gaia 邻星；GALEX 行带伪影标记。色球活动与金属丰度也能解释这一超出。审稿发现覆盖空隙被算作未探测、质量表不单调；登记一次带活动指数检查的窄范围重导出（T-096），之后这条线停止。无论哪一方向都不作黑洞声明。*2026-12-04 更新（T-096，事后）：* 重导出的已知答案检查失败（GALEX 应能探测到的 29 颗亮蓝星中缺了 2 颗，只允许 1 颗），所以按它自己的规则无法区分覆盖空隙与未探测，全部读数为"不可评估"；该星没有 Gaia 活动指数（该指数覆盖矮星与亚巨星，不覆盖巨星）。审稿人把缺失的星归因于视场边缘亮紫外源附近 GALEX 的不完备，并指出该星自己的 NUV 探测只是一次带标记的边缘测量。T-094 的读数保持不变；近紫外这条线到此停止，只有新的紫外数据才能推进。
 
 ### 术语表
 
@@ -838,6 +848,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 
 按时间倒序。
 
+- 2026-12-04：事后（T-096），以视场中心定义覆盖、加 Gaia 活动指数的近紫外重导出：已知答案检查失败（29 颗中 2 颗未匹配），全部读数为"不可评估（覆盖）"；该源没有活动指数；审稿：边缘亮源附近的不完备，该源的 NUV 是一次带标记的边缘探测；更新第三部分；近紫外这条线停止（不登记后续）。
 - 2026-12-04：事后（T-094），以同距离场星为参照检验 5296919570584886016 的内层双星替代解释：相对单颗巨星轨迹有 NUV 超出（至少 1.3 星等；3 颗探测到的比较巨星）；排除检验"不可评估"，唯一可评估的情形按保守值未被排除、按中心值被排除（取决于 DR4 的视差偏差）；6 角秒内没有 Gaia 邻星；GALEX 行带标记。审稿：覆盖空隙被算作未探测；色球活动与金属丰度是竞争解释。登记一次带活动指数的重导出（T-096）。不作黑洞声明。
 - 2026-12-04：事后（T-089），经 CfA 镜像重试并冻结 5296919570584886016 的公开星表记录：GALEX 在 0.24 角秒处 NUV 19.22（没有 FUV）；SIMBAD 为 SB*、没有光谱型。NUV 能否检验内层双星解释在 T-094 中重新预注册。
 - 2026-12-03：事后（T-088），5296919570584886016 在规则下的余量：它的最窄余量出现在所试的最低主星质量（FLAME 值的 0.7 倍）下的一条条件；在那里，巨星亮 0.056 dex，或视差零点偏约 7.5 微角秒，就会使它翻转；而用 FLAME 的名义质量时，巨星要亮约一倍它才翻转（审稿）。公开星表检查没能运行（CDS 服务不可用），将重试一次（T-089）。对该源的这一系列检验到此为止：能决定它的是光谱。不作黑洞声明。
