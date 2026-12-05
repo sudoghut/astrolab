@@ -1691,6 +1691,55 @@ exposure; read flagged, FUV exposed for 189 s).
   "dark-consistent by the rule" reading (5g, 5m) stands as it was. One tightly scoped re-derivation with a
   chromospheric-activity discriminator is registered as T-096, after which this line stops.
 
+### 5p. Post-hoc NUV re-derivation and activity check (2026-12-04, T-096)
+
+The plan of section 2 (T-096); `results/nuv2_record.json` (frozen 2026-12-04) and `summary.json` `post_hoc_dr4.t096`.
+One run (`python -m astrolab run 001`, 590.0 s; code b36b525, results 6b7dee0). GALEX with the field columns (CfA
+VizieR `II/335/galex_ais`, 1.5 deg): 6,947 rows, 913,859 bytes; T-094's Gaia DR3 window and Mamajek table were read
+from the cache (the same requests); the ESP-CS activity row was queried (1 row); no reference histogram was needed.
+`nuv_record.json` and `catalogue_record.json` are unchanged; `provenance.json` gained the T-096 entries and lost
+T-094's (their record stays in commit e05105d and in `nuv_record.json`).
+
+*Coverage.* Three GALEX fields; all 6,947 rows' r.fov agree with the distance to their field centre (median |Δ| 3 ×
+10⁻⁷ deg, 99th percentile 9 × 10⁻⁷ deg); the 99.9th percentile of r.fov is 0.5496, so R_cut = 0.55 deg and R_edge =
+0.53 deg (margin 0.02 deg). Mamajek version 2022.04.16; A7V and A3V dropped by the monotonic rule.
+
+*Known-answer check:* **"failed (2 of 29 unmatched)"** (allowance max(1, floor(0.05 × 29)) = 1). The two unmatched
+stars are 5296497564275129600 (G 14.47, BP − RP 0.63, 0.477 deg from its field centre, 30 GUVcat rows within 3 arcmin)
+and 5296846865377476992 (G 13.81, BP − RP 0.73, 0.491 deg, 18 rows). Descriptive: T-094's coverage on the new box 3 of
+31 unmatched; T-094's box under the new coverage 7 of 125, under T-094's 21 of 150.
+
+*Readings (as registered, mechanical).* With the check failed: (a) **"not evaluable (coverage)"**; (b) all four
+summaries **"not evaluable (coverage)"**, and the bias dependence "not evaluable"; (f) **"not evaluable (no ESP-CS
+index for the source)"** (the source has no `activityindex_espcs`); combined **"not evaluable"**. The per-key cells
+are computed and stored in `summary.json` but, by the registered order of checks, are not readings and are not quoted
+as results. T-094's frozen readings (5o) stand as they are.
+
+*Against the expectations (stated before the run).* The known-answer check was stated as uncertain, with the failure
+branch spelled out ("T-096 cannot then tell tile gaps from non-detections, T-094's frozen readings stand, and the line
+stops anyway"); that branch applies. The activity null was expected (ESP-CS covers log g 3-5; the source's GSP-Spec
+log g is 1.63).
+
+*Reading (with the referee, 6r; post hoc, 2026-12-04).*
+- The failure is not a tile gap, a matching problem or a code error: both unmatched stars lie inside an observed field
+  with detections from the same tile and image 33-57 arcsec away, and matched separations (median 0.5-0.6 arcsec) do
+  not change with distance from the field centre (referee; the positions and counts verified from the record).
+- It is local GALEX incompleteness near bright NUV sources at the field rim (exploratory, the referee's post-hoc cut):
+  only 4 GUVcat rows in the cone have NUV < 13, and 3 of the 7 unmatched stars of T-094's box lie within 90 arcsec of
+  one, against 1 of 118 matched stars (verified with the referee's read-only script). No field-centre rule can see it.
+  A rule excluding such stars would make the check pass (0 of 27), but adopting it now would move the goalposts; it is
+  not adopted.
+- The check is strict by construction: with n = 29 and an allowance of 1 it fails with probability 0.11, 0.22 and 0.43
+  for true per-star loss rates of 2%, 3% and 5% (binomial, verified).
+- What the whole NUV line rests on (post hoc): the source's single 189 s detection is flagged (Nafl = 1) and lies in the
+  rim zone (r.fov 0.46 deg), where GALEX's edge flag (bit 1) is set on 52% of rows at r.fov 0.40-0.45 and on 98-99%
+  beyond 0.45, and on 28 of the 31 rows within 3 arcmin of the source. The (a) rule also drops flagged detections while
+  keeping non-detections (6r item 2), which near the rim pushes comparisons toward "non-detection". So T-094's NUV
+  excess rests on one flagged rim detection with no clean comparison detections in the same zone.
+- As registered, **this line stops**: no further re-analysis of these data. Progress needs new ultraviolet data (a
+  second GALEX visit is not available in AIS; a Swift/UVOT image or an ultraviolet spectrum would). No black-hole
+  claim follows either way, and the "dark-consistent by the rule" reading (5g, 5m) stands as it was.
+
 ## 6. Referee notes (independent subagent, 2026-11-11)
 
 Triage of the referee report (verified = checked by us against code, results or the paper text):
@@ -2172,6 +2221,41 @@ We verified items 1, 2, 4 and 5 against the code and the frozen record.
     important test is registered as T-096 (one tightly scoped re-derivation plus the activity-index discriminator,
     after which this line stops).
 
+### 6r. Referee of the NUV re-derivation (independent subagent, 2026-12-04, T-096)
+
+The referee saw the T-096 plan, `nuv2.py`, `nuv.py`, the `t096_record` path of `run.py`, the tests and the frozen
+records (and read the cached GALEX reply locally; no queries), not sections 5-7 or log.md. It found no code bug that
+changes a reading and judged the rules applied as registered (the failure was not rescued). We verified items 1, 3
+and 4 against the record and the cached reply.
+
+1. *Why the known-answer check failed.* Not tile gaps (both stars inside a field, same-tile detections 33-57 arcsec
+   away), not matching (separations stable with radius, no shared match), but suppression near bright NUV sources at
+   the rim: one NUV 11.70 row 57 arcsec from the first star, which sits in an empty hole about 57 arcsec in radius
+   (about 7.6 rows expected), one NUV 11.96 row 83 arcsec from the second; in T-094's box 3 of 7 unmatched against 1
+   of 118 matched lie within 90 arcsec of an NUV < 13 row (one-sided Fisher p about 4 × 10⁻⁴; the cut and radius are
+   the referee's post-hoc choices). **Accepted** as a post-hoc explanation (5p); the registered reading is unchanged.
+2. *Asymmetric flag rule (inherited from T-094):* clean detections need Nafl = 0 while non-detections are kept, and
+   near the rim nearly every detection carries the edge flag, so the rule pushes template quantiles toward
+   "non-detection" and (a) toward "excess". It did not change a reading here (`p_with_flagged_detections` = 0).
+   **Accepted limitation** of T-094's rule; 5p.
+3. *The check is strict:* P(fail) 0.11 / 0.22 / 0.43 at per-star loss 2% / 3% / 5%; it tests "loss below about 3%".
+   **Accepted**; 5p.
+4. *The source's own row:* Nafl = 1 at r.fov 0.46, 28 of 31 rows within 3 arcmin edge-flagged; the NUV excess rests on
+   one flagged rim detection. **Accepted**; 5p and section 7.
+5. *Honesty:* the box was chosen after seeing T-094's rows (disclosed) and still failed; the per-key cells must not be
+   quoted as results; a bright-neighbour exclusion would make the check pass but would move the goalposts. **Agreed**;
+   not adopted.
+6. Minor: `query_galex` retries once on any `#INFO ... Error=` line (harmless here). **Noted.**
+7. Literature (all unverified by the referee): Bianchi et al. 2017 (arXiv:1704.05903, GUVcat_AIS: r.fov cuts 0.50 and
+   0.55 deg, the rim discouraged); Morrissey et al. 2007 (ApJS 173, 682: NUV edge flag, reflections near bright
+   sources); Bianchi et al. 2014 (Adv. Space Res. 53, 900); Lanzafame et al. 2023 (arXiv:2206.05766, ESP-CS: log g
+   3.0-5.0, consistent with the null). **Noted** (to verify before citing).
+8. *Most important test:* a rim-matched, flag-symmetric version of (a), or a check whether the source's NUV flux is an
+   edge reflection (another ultraviolet image). The referee recommends **stopping the line as registered**, since the
+   first would be new post-hoc analysis of the same data. **Accepted: the line stops**, no follow-up registered (by the
+   user's authorisation of 2026-11-29, decided on the user's behalf following their decision habits: the plan and the
+   referee both say stop); new ultraviolet data are listed in section 7 as an open question, not scheduled.
+
 ## 7. Open questions
 
 - *Done 2026-12-03 (5b):* DR4 release day (2026-12-02): confirm schema via TAP_SCHEMA, run the screen and the vetoes, and
@@ -2256,7 +2340,10 @@ We verified items 1, 2, 4 and 5 against the code and the frozen record.
   r.fov of neighbouring rows (known-answer check: the bright F-star non-detections vanish), a monotonic Mamajek mass
   sequence, an explicit (b) summary rule, central and conservative predictions side by side with their dependence on
   the DR4 parallax bias, plus the source's Gaia DR3 `activityindex_espcs` and/or its XP spectrum as a discriminator against
-  chromospheric activity (T-096; a new post-hoc pre-registration).
+  chromospheric activity (T-096; a new post-hoc pre-registration). *Done 2026-12-04 (5p): the known-answer check
+  failed (2 of 29), so every reading is "not evaluable (coverage)"; no ESP-CS index for the source; post hoc, the
+  failure is incompleteness near bright rim sources, and the NUV excess rests on one flagged rim detection. The line
+  stops; only new ultraviolet data (a UVOT image or a spectrum) could take it further (not scheduled).*
 
 ## 8. Exploring via chat
 
