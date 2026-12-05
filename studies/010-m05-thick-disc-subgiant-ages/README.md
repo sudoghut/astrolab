@@ -2003,8 +2003,10 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
      lacks power at D = 0.10" if power(0.10) < 0.80; "not evaluable (…)" if a level ≤ 0.20 is not evaluable.
   2. *Level test (the debiased calibration).* For each evaluable D₀: p_shallow,m = (1 + #{mocks without a valley or with
      d ≥ d_data}) / 51 and p_deep,m = (1 + #{mocks with a valley and d ≤ d_data}) / 51 for mechanism m;
-     p_shallow = max_m, p_deep = max_m. D₀ is "excluded (the data's dip is too shallow)" if p_shallow < 0.05,
-     "excluded (the data's dip is too deep)" if p_deep < 0.05, else "consistent". The consistent set (levels) is
+     p_shallow = max_m, p_deep = max_m. D₀ is "excluded (the data's dip is too shallow)" if p_shallow < 0.025,
+     "excluded (the data's dip is too deep)" if p_deep < 0.025, else "consistent" (*revised at the Codex gate*: α/2 =
+     0.025 per tail, so that the two tails together are a 5% test; with 50 mocks a tail excludes only when no mock of
+     either mechanism is on the data's side, p = 1/51). The consistent set (levels) is
      reported. **Summary (the label component):** "D ≤ 0.20 excluded" if all three levels 0.10, 0.15, 0.20 are
      evaluable and excluded as too shallow; "D ≤ 0.20 not excluded" if any of them is consistent or excluded as too
      deep; otherwise "not evaluable (…)" (naming the cause).
@@ -2015,8 +2017,8 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
   4. *Label R1-VFSCAN* (S15E primary, S15N next to it): "at f = 2.4: <reading 2 summary>; at f = 2.81: <reading 2
      summary>". Readings 1 and 3 are reported with it, not in it.
   5. *Meaning.* "D ≤ 0.20 excluded" at F: latents of the data's own complexity (K = 5) with an almost disjoint dip (D at
-     0.10, 0.15 or 0.20), drawn and refitted at F, give dips deeper than the data's in at least 49 of 50 mocks under
-     each error mechanism; so, at error scale F, within K ≤ 6 Gaussian mixtures with the 0.1 Gyr floor, the data's dip
+     0.10, 0.15 or 0.20), drawn and refitted at F, give dips deeper than the data's in all 50 mocks under each error
+     mechanism; so, at error scale F, within K ≤ 6 Gaussian mixtures with the 0.1 Gyr floor, the data's dip
      is not that of an almost disjoint latent at those three levels (*revised at gate 1*: D below 0.10 and between
      0.20 and 0.25 is not tried; the label covers D < 0.10 only if d keeps rising with D, which the per-level
      readings show). "D ≤ 0.20 not

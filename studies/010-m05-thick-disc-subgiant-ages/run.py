@@ -5427,7 +5427,8 @@ def vfscan_evaluate(P, sets, results, times, data):
                     psh, pdp = max(x[0] for x in pp.values()), max(x[1] for x in pp.values())
                     e.update({"p_shallow_by_mech": {m: pp[m][0] for m in mechs},
                               "p_deep_by_mech": {m: pp[m][1] for m in mechs}, "p_shallow": psh, "p_deep": pdp,
-                              "reading": VS_SHALLOW if psh < alpha else (VS_DEEP if pdp < alpha else VS_CONSISTENT),
+                              "reading": (VS_SHALLOW if psh < alpha / 2 else             # README 2.15 (Codex gate):
+                                          (VS_DEEP if pdp < alpha / 2 else VS_CONSISTENT)),  # alpha / 2 per tail
                               "d_median_by_mech": {m: float(np.median([r["d"] for r in rows[m]])) for m in mechs},
                               "d_pct_16_50_84_by_mech": {m: _pct([r["d"] for r in rows[m]], [16, 50, 84])
                                                          for m in mechs}})
