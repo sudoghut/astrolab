@@ -3102,8 +3102,8 @@ resume), 2,400 mocks in 48 sets with no generator, fit or constrained-fit failur
   0.083/0.107, 0.115/0.160, 0.143/0.187, 0.205/0.270, 0.257/0.337; S15N 2.4: 0.055/0.057, 0.091/0.099, 0.127/0.138,
   0.166/0.182, 0.245/0.264, 0.332/0.318; S15E 2.81: 0.037/0.046, 0.052/0.080, 0.079/0.113, 0.097/0.150, 0.169/0.214,
   0.173/0.228; S15N 2.81: 0.037/0.040, 0.070/0.065, 0.100/0.099, 0.132/0.139, 0.195/0.197, 0.174/0.193. The mock d lies
-  below D₀ everywhere (about 0.4–0.75 D₀) and rises with D₀ up to 0.35; at 2.81 it flattens (S15E) or falls (S15N)
-  from 0.35 to 0.50. r·A gives a larger d than r·τ (by up to 0.08 for S15E). Every mock has a valley; K = 4 in 8–48 of
+  below D₀ everywhere (about 0.35–0.80 D₀) and rises with D₀ up to 0.35; at 2.81 it flattens (S15E) or falls (S15N)
+  from 0.35 to 0.50. For S15E r·A gives a larger d than r·τ (by up to 0.08); for S15N the two are within 0.02 (reversed in places). Every mock has a valley; K = 4 in 8–48 of
   50 per set, K = 5 otherwise, never K = 6.
 - *Reading 1 (power at d*_VF, minimum over the mechanisms, at D₀ = 0.10 / 0.15 / 0.20).* S15E 2.4: 0.98 / 0.64 / 0.04,
   "the calibrated rule detects D ≤ 0.10"; S15N 2.4: 0.98 / 0.84 / 0.40, "detects D ≤ 0.15"; S15E 2.81: 0.78 / 0.26 /
@@ -3129,11 +3129,11 @@ lower by a few units in some mocks and the cap reading unchanged, as expected.
 *Reading (with the referee, section 6 R1-VFSCAN; post hoc).*
 - **The calibration fails closure on the data's own latent, so the label does not constrain D.** The level at the
   data's own D (0.255 at 2.4, which is essentially the data's fit: NLL cost 0.01 for S15E, 0.7 for S15N; 0.15 and 0.20
-  at 2.81, cost 0.03–0.7) gives mock d below the data's in every mock (0 of 100 per variant and level reach it; for
+  at 2.81 for S15E, cost 0.7 and 0.5; 0.15 for S15N, cost 0.03) gives mock d below the data's in every mock (0 of 100 per variant and level reach it; for
   example S15E at 2.4: median 0.143 / 0.187 against 0.257; S15N at 2.81, level 0.15: 0.070 / 0.065 against 0.145). The
   caveat registered in 2.15 (reading 5) is triggered in all four cells: a mismatch of the generator or the error scale
   and a shallower latent cannot be told apart here.
-- **The likelihood and the d calibration disagree.** The levels consistent on d (0.35, 0.50) cost 12–93 in NLL against
+- **The likelihood and the d calibration disagree.** The levels consistent on d cost 6–93 in NLL (0.35 and 0.50: 12–93; 0.255 at 2.81: 6.2 / 12.2) against
   the data's K = 5 fit, while the levels that fit (cost ≤ 1) are excluded on d. Something in the mock generator (error
   pools, mechanisms, truncation, Gaussian errors) or in F is misspecified, and that, not the latent, sets the readings.
 - **The mocks are simpler than the data.** The data prefer K = 5 over K = 4 by 122–184 in BIC (R1-KFREE at 2.4 and
@@ -3143,7 +3143,7 @@ lower by a few units in some mocks and the cap reading unchanged, as expected.
 - **Not the optimiser.** A mock's fit (o) starts from the data's fit (whose D is the data's d), which would pull the
   mocks toward the data's d; they still come out deeper. The extended round removed up to 9.6 units of the mocks' T
   disadvantage and changed no cap reading; for S15E at 2.4 the cap test is empty (T ≈ 2·10⁻⁵).
-- **The error mechanism matters about as much as the effect** (r·A shallower than r·τ by 0.03–0.05 at the low levels;
+- **For S15E the error mechanism matters about as much as the effect** (r·A shallower than r·τ by 0.02–0.05 at D₀ = 0.15–0.20; for S15N the two differ by at most 0.02;
   under r·τ alone 0.35 is excluded for S15E at 2.4).
 - So "D ≤ 0.20 excluded" holds only conditional on a mock generator that fails closure on the data's own
   maximum-likelihood latent; it is not evidence that the latent is not almost disjoint. With R1-VFNULL: the deciding
@@ -3375,12 +3375,12 @@ maximum over the mechanisms, reading 1's run of levels, the summary logic, the c
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | Closure failure: the level at the data's own D (0.255 at 2.4, NLL cost 0.01 for S15E; 0.15 and 0.20 at 2.81, cost 0.03–0.7) is "excluded (too shallow)" with 0 of 50 mocks reaching the data's d under each mechanism; the caveat of 2.15 (reading 5) is triggered in every cell, so the label does not constrain D | yes (`latents`, `per_set`) | **Accepted** (section 5.11) |
-| 2 | The likelihood contradicts the d calibration: the consistent levels (0.35, 0.50) cost 12–93 in NLL, a true latent would cost O(1); the generator, the error model or F is misspecified | yes (`dnll_vs_kfree_k5`) | **Accepted** (section 5.11) |
+| 1 | Closure failure: the level at the data's own D (0.255 at 2.4, NLL cost 0.01 for S15E; 0.15 and 0.20 at 2.81 for S15E, cost 0.7 and 0.5; 0.15 for S15N, cost 0.03) is "excluded (too shallow)" with 0 of 50 mocks reaching the data's d under each mechanism; the caveat of 2.15 (reading 5) is triggered in every cell, so the label does not constrain D | yes (`latents`, `per_set`) | **Accepted** (section 5.11) |
+| 2 | The likelihood contradicts the d calibration: the consistent levels (0.35, 0.50) cost 12–93 in NLL, a true latent would cost O(1); the generator, the error model or F is misspecified | yes (`dnll_vs_kfree_k5`; also 0.255 at 2.81 is consistent, cost 6.2 / 12.2) | **Accepted** (section 5.11) |
 | 3 | The mocks are simpler than the data: the data prefer K = 5 over K = 4 by 122–184 in BIC, mocks choose K = 4 in 16–96% and never K = 6; part of the d bias may be a K-selection artefact | yes (`r1_kfree.json` BIC, `k_chosen`) | Accepted (section 5.11) |
 | 4 | The optimiser asymmetry is not the cause: fit (o) starts every mock at the data's fit and the mock procedure reproduces the data's d, yet mocks come out deeper | yes | Accepted (section 5.11) |
 | 5 | The low levels change shape: at D₀ = 0.10–0.15 a fourth peak at 7.1–7.3 Gyr; all valleys at 9.1–9.7 Gyr, not near 8 Gyr; the curve mixes depth with topology | yes (`latents` peaks) | Accepted (section 5.11) |
-| 6 | The mechanism matters about as much as the effect: r·A shallower by 0.03–0.05; under r·τ alone 0.35 is excluded for S15E at 2.4 | yes (set 8: 0 of 50) | Accepted (section 5.11) |
+| 6 | The mechanism matters about as much as the effect: r·A shallower by 0.03–0.05; under r·τ alone 0.35 is excluded for S15E at 2.4 | for S15E (0.02–0.05 at D₀ = 0.15–0.20; set 8: 0 of 50); for S15N the two differ by at most 0.02 | Accepted in part (section 5.11) |
 | 7 | The 1/51 floor and the four uncorrected cells are not an issue: every exclusion is 0 of 50 under both mechanisms with the 84th percentile well below the data's d; the summary needs all three low levels | yes | Noted |
 | 8 | The test name `test_extended_round_never_raises_T` reads stronger than 2.15 ("T_ext need not be below T_std") | the test asserts only T_ext ≥ 0 (with a comment saying so) | Noted (name only) |
 | 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979 (deconvolution depends on the error model); isochrone-grid pile-ups as a source of extra structure (no ID) | not verified by us | Noted |
@@ -3454,7 +3454,7 @@ maximum over the mechanisms, reading 1's run of levels, the summary logic, the c
   the fit biases d low. Open, registered as T-097 (after which the line stops): an injection–recovery scan across the
   boundary to give the power near d = 0.25 and a debiased d-to-D calibration. **Done (R1-VFSCAN, 2026-12-05, section
   5.11; T-097 closed):** latents at D = 0.10–0.20 give deeper dips than the data's in every mock, so "D ≤ 0.20
-  excluded" at f = 2.4 and 2.81 in both variants, but mocks from the data's own maximum-likelihood latent never reach
+  excluded" at f = 2.4 and 2.81 in both variants, but mocks from latents at or next to the data's own maximum-likelihood D never reach
   the data's d (the generator fails closure), so the dip's depth is not determined; the line stops here. Not scheduled
   (referee): a closure check of the mock generator against the data on statistics other than d (ΔBIC K = 4 → 5, the
   chosen-K distribution, a goodness-of-fit statistic), which would bear on every injection-calibrated reading from
