@@ -218,6 +218,9 @@ def test_evaluate_readings():
     r6 = {k: [dict(x) for x in v] for k, v in res.items()}
     r6[0][0].update({"valley": False, "d": 1.0})
     assert run.vs_p_level(0.18, r6[0])[0] == pytest.approx(2 / 51)
+    # Codex gate: alpha / 2 per tail, so one shallow mock (p = 2/51 > 0.025) no longer excludes the level
+    c6 = run.vfscan_evaluate(P, sets, r6, {}, _edata(P))["variants"]["S15E"]["per_f"]["2.4"]
+    assert c6["levels"]["0.1"]["reading"] == run.VS_CONSISTENT and c6["summary"] == run.VS_NOT_EXCLUDED
     # an exploration gives no reading
     ev7 = run.vfscan_evaluate(dict(P, vfscan_alpha=0.1), sets, res, {}, _edata(P))
     assert ev7["label"] == run.VS_EXPLORATION and "computed_labels_not_used" in ev7
