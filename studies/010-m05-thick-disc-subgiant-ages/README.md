@@ -1932,6 +1932,131 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
 - *Not modelled.* Full; f = 2.0 as a fit scale; draw scales other than 2.0; other bins; K above 6; non-Gaussian
   component shapes; the width floor (kept at 0.1 Gyr).
 
+### 2.15 R1-VFSCAN (addendum 2026-12-05, T-097), pre-registered before any level-constrained fit or any of these mocks
+
+Post hoc; changes no label. It answers the R1-VFNULL referee (section 6, R1-VFNULL points 1, 5 and 10). R1-VFNULL read
+"not almost disjoint (calibrated)" in the deciding bin [−0.5, −0.3) at F = 2.4 and 2.81 for S15E and S15N, but (i) the
+calibrated rule's power was taken from power sets with nearly empty gaps (d 0.001–0.01), so whether latents that are
+almost disjoint but not empty (D = 0.10–0.20) would be detected is untested; (ii) the fitted d is biased low (a D = 0.255
+latent refitted at F gives median d 0.10–0.20), so the data's d says nothing about the latent's D without a calibration
+curve; (iii) the cap likelihood ratio gave the data's constrained fit a start at its own optimum and the mocks' not.
+R1-VFSCAN draws mocks from latents of the data's complexity at fixed dip ratios D₀ across the boundary, refits them by
+R1-KFREE's rule at F, and from them gives the calibrated rule's power, a test of each D₀ against the data's d, and the
+cap likelihood ratio with one extended constrained search applied identically to the data and the mocks. Cache only.
+Run alone with `"parts": ["vfscan"]`; it writes `r1_vfscan.json`, `provenance_vfscan.json` and `run_info_vfscan.json`,
+and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in the deciding bin) stops, whatever it reads.
+
+- *Scope.* Bin [−0.5, −0.3) (b = 1), variants S15E (primary) and S15N, fit scales F = 2.4 and 2.81 (as R1-VFNULL), both
+  error mechanisms (e = r·τ, e = r·A), mocks drawn and fitted at F. **Levels D₀ ∈ {0.10, 0.15, 0.20, 0.255, 0.35,
+  0.50}**: three almost disjoint ones, R1-VFNULL's boundary and two above it (needed because the data's d lies above
+  most D = 0.255 mocks). K rule of 2.13 everywhere (K = 1–6 by BIC, K = 7 mode matching), width floor 0.1 Gyr.
+- *Level latents (fixed now).* At each (F, variant, D₀): the maximum-likelihood K = 5 mixture (2.0's parametrisation,
+  bounds and floor; K = 5 is what BIC chose for the data at both F in R1-KFREE and for R1-VFNULL's cap nulls) with dip
+  ratio D = D₀ (2.14's D, window [5, 11] Gyr), fitted by a two-sided quadratic penalty: minimise
+  NLL(θ) + λ [Σ_j max(0, D₀ − p_j / M_j)² + max(0, D(θ) − D₀)²] (the first sum over the window cells as 2.14's penalty
+  with target D₀; the second term on the minimum ratio, its gradient through the minimising cell and its M_j's argmax),
+  λ = 10³, 10⁵, 10⁷ in turn (L-BFGS-B, analytic gradient, each stage from the previous one). A start is accepted if
+  |D − D₀| ≤ 0.005 after the last stage; the lowest unpenalised NLL among accepted starts wins (ties within 0.01 to the
+  earlier start). Starts in this order: R1-KFREE's recorded K = 5 data fit at F; R1-VFNULL's recorded K = 5 cap
+  constrained data fit at F; 40 data-independent starts (`m0.mixture_starts`, K = 5) from
+  `default_rng([seed, 98, b, code_v, round(100·F), i_lev])`, i_lev = 1–6 in the order of the levels. A level with no
+  accepted start is "not evaluable (latent)" at that (F, variant). Recorded per latent: θ, components, NLL and its
+  difference from R1-KFREE's K = 5 data fit at F, D, 2.1's d and valley on it, and its peaks.
+- *Check (a), before any level fit.* `r1_vfnull.json` has status "evaluated" and `registered` true, and its params
+  equal the current PARAMS except `parts` and the `vfscan_*` keys; R1-VFNULL's check (a) on `r1_kfree.json` (2.14)
+  passes with the current code (2.14's params checks are extended to ignore `vfscan_*`; nothing else of R1-VFNULL
+  changes); and the data's cap T at each (F, variant), recomputed by R1-VFNULL's mock procedure with its streams and
+  starts, reproduces the recorded `data_T` T within 10⁻⁶ (absolute). A failure makes every reading "not evaluable
+  (reproduction)" and nothing else runs.
+- *Mocks.* Catalogues by R1-ERR's generator (2.7) from a level latent (R1-FLOOR2's mixture sampler, components truncated
+  to [0, 20] Gyr), the bin's star count, error pools, S15 cut and selection term of the variant, true errors F·e; each
+  refitted at F by R1-KFREE's procedure (as R1-VFNULL's part A: fit (o) from R1-KFREE's data fit at F plus 2
+  perturbations, fit (i) from 8 data-independent starts per K), which gives d, valley and K. Sets numbered k in the loop
+  nest F (2.4, 2.81) > variant (S15E, S15N) > level (in the order above) > mechanism (r·τ, r·A): k = 0–47, 50 mocks
+  each (2,400). Mock j of set k: catalogue, fit (o) perturbations and the constrained perturbations from
+  `default_rng([seed, 97, k, j])`, fit (i) from `default_rng([seed, 197, k, j])`, the extended round (below) from
+  `default_rng([seed, 96, k, j])`. Tags 96, 196, 97, 197 and 98 are used by no earlier stream (numpy's trailing-zero
+  coincidence with `default_rng([seed, 97])` as noted in 2.14; the uses are unrelated).
+  - *Cap T in the D₀ = 0.255 sets only (8 sets, 400 mocks).* First R1-VFNULL's constrained procedure
+    (`vf_mock_constrained`, c = 0.25, K = 5 and 6, starts from R1-VFNULL's recorded cap data fits at F plus 2
+    perturbations, the mock's own unconstrained fit at K, the K = 5 solution embedded for K = 6, the polish of NLL_u*),
+    giving **T_std**. Then one **extended round**, identical for the data and the mocks: for K = 5 and 6, constrained
+    fits (c = 0.25) from the best accepted constrained solution at K (or, if none, the catalogue's own unconstrained fit
+    at K) and 4 perturbations of it (`m0.perturb`, scale 0.2); NLL_c(K) is the lower of the two rounds; the polish
+    (unpenalised L-BFGS-B) from each accepted solution of the round joins NLL_u*; **T_ext** = min_K NLL_c(K) −
+    min(NLL_u*, that) ≥ 0. The data's T_ext applies the same round to the data's R1-VFNULL mock-procedure fit (its
+    T_std is the recorded R1-VFNULL T), with the round's perturbations from
+    `default_rng([seed, 196, b, code_v, round(100·F)])`. The data keep the advantage that their first-round start is
+    their own constrained optimum; the extended round narrows, not removes, the asymmetry; the per-mock T_std − T_ext
+    measures how much of it the round removes.
+  - *Failures.* A generator failure or fit error of the unconstrained rule in a set stops that set (its level and
+    mechanism "not evaluable (generator)" or "not evaluable (fit error)"); a non-finite d, valley or K:
+    "not evaluable (non-finite)". In the 0.255 sets, a mock with no accepted constrained fit in either round has no T
+    (`c_fail`); more than 5 in a set make reading 3 "not evaluable (constrained fits)". Sets of a level whose latent is
+    missing are skipped up front.
+- *Readings fixed now*, per (F, variant). With any `vfscan_*` value other than the registered ones (an exploration), no
+  reading is given. d_data is R1-KFREE's recorded data d at F; d*_VF is R1-VFNULL's recorded d* at (F, variant).
+  1. *Power of the calibrated rule.* For D₀ ∈ {0.10, 0.15, 0.20}: power_m(D₀) = the fraction of the 50 mocks of
+     mechanism m with a valley and d < d*_VF; power(D₀) = min over the two mechanisms. Reading: "the calibrated rule
+     detects D ≤ L" with L the largest level such that power ≥ 0.80 at every tried level up to L; "the calibrated rule
+     lacks power at D = 0.10" if power(0.10) < 0.80; "not evaluable (…)" if a level ≤ 0.20 is not evaluable.
+  2. *Level test (the debiased calibration).* For each evaluable D₀: p_shallow,m = (1 + #{mocks without a valley or with
+     d ≥ d_data}) / 51 and p_deep,m = (1 + #{mocks with a valley and d ≤ d_data}) / 51 for mechanism m;
+     p_shallow = max_m, p_deep = max_m. D₀ is "excluded (the data's dip is too shallow)" if p_shallow < 0.05,
+     "excluded (the data's dip is too deep)" if p_deep < 0.05, else "consistent". The consistent set (levels) is
+     reported. **Summary (the label component):** "D ≤ 0.20 excluded" if all three levels 0.10, 0.15, 0.20 are
+     evaluable and excluded as too shallow; "D ≤ 0.20 not excluded" if any of them is consistent or excluded as too
+     deep; otherwise "not evaluable (…)" (naming the cause).
+  3. *Cap likelihood ratio, extended.* With the 0.255 sets' T_ext: p_m = (1 + #{T_ext ≥ T_ext,data}) / (n_m + 1) over
+     the mocks with a T, p = max_m; "the data require D < 0.255" if p < 0.05, else "D ≥ 0.255 is consistent with the
+     data" (2.14's strings). Reported with it: the same p with T_std (data: R1-VFNULL's T), the median and maximum of
+     T_std − T_ext per set, and the data's T_std − T_ext.
+  4. *Label R1-VFSCAN* (S15E primary, S15N next to it): "at f = 2.4: <reading 2 summary>; at f = 2.81: <reading 2
+     summary>". Readings 1 and 3 are reported with it, not in it.
+  5. *Meaning.* "D ≤ 0.20 excluded" at F: latents of the data's own complexity (K = 5) with an almost disjoint dip (D at
+     0.10, 0.15 or 0.20), drawn and refitted at F, give dips deeper than the data's in more than 95% of mocks under
+     both error mechanisms; so, at error scale F, within K ≤ 6 Gaussian mixtures with the 0.1 Gyr floor, the data's dip
+     is not that of an almost disjoint latent at those levels. Levels between 0.20 and 0.25 are not tried. "D ≤ 0.20 not
+     excluded": an almost disjoint latent at some tried level gives the data's d often enough, and R1-VFNULL's
+     "not almost disjoint (calibrated)" at F then means only that the data are also consistent with D ≥ 0.255. The
+     consistent set is the debiased calibration: the dip ratios of K = 5 latents that reproduce the data's d at F. It
+     still rests on F (R1-VFNULL's part B: over-deconvolution from 2.0 produces the data's dip), so no f is endorsed and
+     no recorded label or five-bin verdict changes. Reading 3 says whether R1-VFNULL's cap reading survives a symmetric
+     extended search.
+- *Reported (no reading).* Per set: d percentiles (5, 16, 50, 84, 95, over all mocks and over mocks with a valley), the
+  fraction with a valley, K chosen, the median valley age, time per mock; per (F, variant) the mock d percentiles
+  against D₀ (the calibration curve); in the 0.255 sets also T_std and T_ext per mock, `c_fail` and polish counts.
+- *Seen before writing this.* All of R1-VFNULL and its referee and gate-1 notes: the data's d (0.257 / 0.234 at 2.4,
+  0.176 / 0.145 at 2.81 for S15E / S15N) lies above every D = 0.255 cap mock in 6 of 8 sets (S15E 2.81 r·A: 4% of mocks
+  reach it; S15N 2.81: 26% and 36%); d*_VF 0.113 / 0.131 (2.4) and 0.064 / 0.084 (2.81); valley-free mocks have d
+  0.46–0.68. **Not seen:** any level-constrained fit, any mock from a level latent, any extended-round T.
+- *Expected (stated now).* The mock d increases with D₀ and lies below D₀ at every level. At 2.4 (both variants) and
+  at 2.81 for S15E, "D ≤ 0.20 excluded" (the data's dip is already shallower than most D = 0.255 mocks'); at 2.81 for
+  S15N possibly "D ≤ 0.20 not excluded" at 0.20. Consistent sets around 0.35–0.50 at 2.4 and 0.255–0.35 at 2.81. The
+  calibrated rule's power: high at 0.10, falling at 0.20 (d*_VF is 0.06–0.13). Extended T lower than T_std by a few
+  units in some mocks; the cap reading unchanged.
+- *Sizes and runtime.* No new data. Check (a): 4 data T recomputations (about 1–2 min each). Level latents: 24 K = 5
+  fits with 42 starts × 3 stages (about 20–40 s each). Mocks: 2,400 refits by the rule (R1-VFNULL measured about 12 s
+  for S15E and 6.5 s for S15N per part-A rule fit) plus 400 constrained fits with an extended round (about 8 s each):
+  1,200 × 12 + 1,200 × 6.5 + 400 × 8 s ≈ 7.1 h, plus about 0.3 h of data and latent fits, so about 7.5 h, well inside a
+  16 h stop. Checkpoints per mock in the system cache (`s010_vfscan_mocks`; explorations under
+  `s010_vfscan_mocks_explore/<date>-<tag>`), keyed by PARAMS, code and the input files' hashes; the level latents and
+  the data's T are fixed by the first session (written to the checkpoint folder) and a later session must reproduce
+  them exactly; resuming after the stop needs the user's consent. Results file under 1 MB.
+- *Code (none existed when this plan was committed).* A part `"vfscan"` that runs alone; PARAMS
+  `vfscan_f = [2.4, 2.81]`, `vfscan_variants = ["S15E", "S15N"]`, `vfscan_bin = 1`,
+  `vfscan_levels = [0.10, 0.15, 0.20, 0.255, 0.35, 0.50]`, `vfscan_k_latent = 5`, `vfscan_tol = 0.005`,
+  `vfscan_cap_level = 0.255`, `vfscan_low_levels = [0.10, 0.15, 0.20]`, `vfscan_n_mock = 50`,
+  `vfscan_n_ext = 4`, `vfscan_seed_tags = [96, 196, 97, 197, 98]`, `vfscan_alpha = 0.05`, `vfscan_power = 0.80`,
+  `vfscan_max_fail = 5`, `vfscan_stop_h = 16`; the registered values are fixed in the code and any other value makes the
+  run an exploration. It reuses R1-VFNULL's functions (`vf_window`, `vf_penalty`, `vf_fit`'s staging,
+  `vf_mock_constrained`, `vf_polish`, `vf_p`), `selfit_fits`, R1-FLOOR2's sampler and catalogue, `errmm_boot_fit`
+  and `selaux.run_mock_sets` / `MockStore`. Offline tests: the upper penalty and its gradient; a level fit on a synthetic
+  two-peak bin (accepted fits have |D − D₀| ≤ 0.005 from above and below); the set numbering and streams; readings 1–4
+  on synthetic sets; check (a) on synthetic records.
+- *Not modelled.* Full; other bins; f other than 2.4 and 2.81; draw scales other than F; K ≠ 5 latents; levels between
+  0.20 and 0.255; non-Gaussian components; a wider floor.
+
 ## 3. Data (with size estimate)
 
 | Input | Source (service / URL) | Selection | Est. rows / size |

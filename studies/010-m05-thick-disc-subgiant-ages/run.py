@@ -37,6 +37,10 @@ R1-VFNULL  the deciding bin's d* calibrated with nulls of the data's complexity:
     valley (nodip) or no valley deeper than 0.25 (cap) in 5-11 Gyr, with a likelihood-ratio test, over-deconvolution
     mocks from g = 2.0 and a bootstrap of the data's d (README 2.14, T-093; PARAMS["parts"] = ["vfnull"], results
     r1_vfnull.json, records provenance_vfnull/run_info_vfnull).
+R1-VFSCAN  injection-recovery scan across the almost-disjoint boundary: mocks from K = 5 latents of the data's
+    complexity at dip ratios D0 = 0.10-0.50, refitted by R1-KFREE's rule at F = 2.4 and 2.81; the calibrated rule's
+    power, a test of each D0 against the data's d, and the cap likelihood ratio with an extended constrained search
+    (README 2.15, T-097; PARAMS["parts"] = ["vfscan"], results r1_vfscan.json, records provenance_vfscan/run_info_vfscan).
 """
 from __future__ import annotations
 
@@ -137,6 +141,12 @@ PARAMS = {
     "vfnull_lambdas": [1e3, 1e5, 1e7], "vfnull_n_mock": 50, "vfnull_n_boot": 100,
     "vfnull_seed_tags": [93, 193, 94, 194, 95, 195], "vfnull_alpha": 0.05, "vfnull_max_fail": 5, "vfnull_stable": 0.80,
     "vfnull_stop_h": 16.0,
+    # R1-VFSCAN (README 2.15, T-097, post hoc): run alone with "parts": ["vfscan"]; registered values in VFSCAN_REGISTERED
+    "vfscan_f": [2.4, 2.81], "vfscan_variants": ["S15E", "S15N"], "vfscan_bin": 1,
+    "vfscan_levels": [0.10, 0.15, 0.20, 0.255, 0.35, 0.50], "vfscan_k_latent": 5, "vfscan_tol": 0.005,
+    "vfscan_cap_level": 0.255, "vfscan_low_levels": [0.10, 0.15, 0.20], "vfscan_n_mock": 50, "vfscan_n_ext": 4,
+    "vfscan_seed_tags": [96, 196, 97, 197, 98], "vfscan_alpha": 0.05, "vfscan_power": 0.80, "vfscan_max_fail": 5,
+    "vfscan_stop_h": 16.0,
 }
 
 
@@ -471,9 +481,9 @@ def main(ctx):
     P = dict(PARAMS)
     parts = list(P["parts"])
     if not parts or any(x not in ("orig", "sel", "selfit", "err", "errcal", "errmm", "floor", "floor2", "floor3", "kfree",
-                                  "vfnull") for x in parts):
+                                  "vfnull", "vfscan") for x in parts):
         raise ValueError("PARAMS['parts'] must be a non-empty subset of ['orig', 'sel', 'selfit', 'err', 'errcal', "
-                         f"'errmm', 'floor', 'floor2', 'floor3', 'kfree', 'vfnull'], got {parts}")
+                         f"'errmm', 'floor', 'floor2', 'floor3', 'kfree', 'vfnull', 'vfscan'], got {parts}")
     if "selfit" in parts and len(parts) > 1:
         raise ValueError("PARAMS['parts'] = ['selfit'] runs alone (it reads r1_sel.json and keeps its own records)")
     if "err" in parts and len(parts) > 1:
@@ -492,6 +502,8 @@ def main(ctx):
         raise ValueError('R1-KFREE runs alone: "parts": ["kfree"] (README 2.13)')
     if "vfnull" in parts and len(parts) > 1:
         raise ValueError('R1-VFNULL runs alone: "parts": ["vfnull"] (README 2.14)')
+    if "vfscan" in parts and len(parts) > 1:
+        raise ValueError('R1-VFSCAN runs alone: "parts": ["vfscan"] (README 2.15)')
     if "floor3" in parts and len(parts) > 1:
         raise ValueError('R1-FLOOR3 runs alone: "parts": ["floor3"] (README 2.12)')
     if "floor2" in parts and len(parts) > 1:
@@ -521,6 +533,8 @@ def main(ctx):
         out = main_kfree(ctx, P)
     if "vfnull" in parts:
         out = main_vfnull(ctx, P)
+    if "vfscan" in parts:
+        out = main_vfscan(ctx, P)
     return out
 
 
@@ -3690,7 +3704,8 @@ def errmm_boot_left_s(b_left, a_times, b_times):
 def params_ok_except(P, rec_params, prefixes):
     """The recorded params equal the current PARAMS except parts and the keys starting with one of prefixes
     (keys added by later parts, which the recorded run could not have)."""
-    later = tuple(prefixes) + ("floor3_", "kfree_", "vfnull_")  # added by README 2.12 (T-075), 2.13 (T-092) and 2.14 (T-093)
+    later = tuple(prefixes) + ("floor3_", "kfree_", "vfnull_", "vfscan_")  # added by README 2.12-2.15 (T-075, T-092,
+    # T-093, T-097)
     keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(later)}
     return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
         json.dumps(keep(rec_params), sort_keys=True)
@@ -4371,8 +4386,9 @@ def vfnull_registered(P):
 
 
 def vfnull_params_ok(P, rec_params):
-    """README 2.14 check (a): r1_kfree.json's params equal the current PARAMS except parts and the vfnull_* keys."""
-    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith("vfnull_")}
+    """README 2.14 check (a): r1_kfree.json's params equal the current PARAMS except parts and the vfnull_* keys (and,
+    README 2.15, the vfscan_* keys added later)."""
+    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith(("vfnull_", "vfscan_"))}
     return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
         json.dumps(keep(rec_params), sort_keys=True)
 
@@ -4518,11 +4534,12 @@ def vf_null_choice(fits, nstar):
     return min(bics, key=lambda k: (bics[k], k)), bics
 
 
-def vf_mock_constrained(C, model, fits_u, cstart, c, rng):
+def vf_mock_constrained(C, model, fits_u, cstart, c, rng, keep=False):
     """README 2.14 constrained fits of a mock (or of the data by the mock procedure) at K in vfnull_k_lrt, with starts
     the data's constrained fit at K plus 2 perturbations (on rng), the mock's own unconstrained fit at K and, for a later
     K, the best constrained fit of the previous K embedded. T = min_K NLL_c - min(NLL_u*, that) (None if no K is
-    accepted: c_fail)."""
+    accepted: c_fail). keep (README 2.15): also return the private key _theta_c (K -> accepted theta or None); nothing
+    else changes."""
     P = C.P
     med = vf_median_age(model)
     ks = [int(k) for k in P["vfnull_k_lrt"]]
@@ -4544,6 +4561,8 @@ def vf_mock_constrained(C, model, fits_u, cstart, c, rng):
     acc = [x for x in res.values() if x is not None]
     out = {"nll_u": nll_u, "nll_u_rule": nll_rule, "polish_improved": bool(nll_u < nll_rule - 0.01),
            **{f"nll_c{K}": (res[K]["nll"] if res[K] is not None else None) for K in ks}}
+    if keep:
+        out["_theta_c"] = {K: (np.asarray(res[K]["theta"], float) if res[K] is not None else None) for K in ks}
     if not acc:
         out.update({"T": None, "c_fail": True, "D_c": None, "T_raw": None})
         return out
@@ -5163,3 +5182,535 @@ def main_vfnull(ctx, P, store_root=None, recorded=None, data=None):
     out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
     ctx.save("r1_vfnull", out)
     return {"R1-VFNULL": out["label"], "labels": out["labels"], "status": out["status"]}
+
+
+# =============================================================================================
+# R1-VFSCAN (README 2.15, T-097, post hoc): injection-recovery scan across the almost-disjoint boundary
+# =============================================================================================
+VFSCAN_REGISTERED = {
+    "vfscan_f": [2.4, 2.81], "vfscan_variants": ["S15E", "S15N"], "vfscan_bin": 1,
+    "vfscan_levels": [0.10, 0.15, 0.20, 0.255, 0.35, 0.50], "vfscan_k_latent": 5, "vfscan_tol": 0.005,
+    "vfscan_cap_level": 0.255, "vfscan_low_levels": [0.10, 0.15, 0.20], "vfscan_n_mock": 50, "vfscan_n_ext": 4,
+    "vfscan_seed_tags": [96, 196, 97, 197, 98], "vfscan_alpha": 0.05, "vfscan_power": 0.80, "vfscan_max_fail": 5}
+VS_EXPLORATION = "no reading (exploration: vfscan_* differ from the registered values)"
+VS_LATENT = "not evaluable (latent)"
+VS_EXCLUDED = "D ≤ 0.20 excluded"
+VS_NOT_EXCLUDED = "D ≤ 0.20 not excluded"
+VS_SHALLOW = "excluded (the data's dip is too shallow)"
+VS_DEEP = "excluded (the data's dip is too deep)"
+VS_CONSISTENT = "consistent"
+VS_LACKS = "the calibrated rule lacks power at D = 0.10"
+
+
+def vfscan_registered(P):
+    """README 2.15: True if every vfscan_* value (except the stop limit) equals the registered one."""
+    return all(json.dumps(P.get(k), default=float) == json.dumps(v, default=float) for k, v in VFSCAN_REGISTERED.items())
+
+
+def vfscan_params_ok(P, rec_params):
+    """README 2.15 check (a): r1_vfnull.json's params equal the current PARAMS except parts and the vfscan_* keys."""
+    keep = lambda d: {k: v for k, v in d.items() if k != "parts" and not k.startswith("vfscan_")}
+    return json.dumps(keep(json.loads(json.dumps(P, default=float))), sort_keys=True) == \
+        json.dumps(keep(rec_params), sort_keys=True)
+
+
+def vs_upper_penalty(p, W, target):
+    """README 2.15 upper penalty max(0, D - target)^2 on the dip ratio D = min over the window cells of p_j / M_j, and its
+    gradient in p (through the minimising cell j and the argmax that sets M_j)."""
+    p = np.asarray(p, float)
+    L, aL, R, aR = _vf_running(p)
+    useL = L <= R
+    Mraw = np.where(useL, L, R)
+    M = np.maximum(Mraw, VF_M_FLOOR)
+    aM = np.where(useL, aL, aR)
+    rat = p[W] / M[W]
+    i = int(np.argmin(rat))
+    D = float(rat[i])
+    grad = np.zeros_like(p)
+    if D <= target:
+        return 0.0, grad
+    j = int(W[i])
+    r = D - target
+    grad[j] += 2.0 * r / M[j]
+    if Mraw[j] > VF_M_FLOOR:
+        grad[int(aM[j])] -= 2.0 * r * D / M[j]
+    return float(r * r), grad
+
+
+def vs_objective(theta, model, K, W, D0, lam):
+    """README 2.15 two-sided penalised NLL (2.14's lower penalty with target D0 plus the upper penalty) and gradient."""
+    p, J = m0.mix_cells(model.grid, theta, K, grad=True)
+    ll, g = model.ll_p(p, grad=True)
+    pl, gl = vf_penalty(p, W, D0)
+    pu, gu = vs_upper_penalty(p, W, D0)
+    return -ll + lam * (pl + pu), -(J @ g) + lam * (J @ (gl + gu))
+
+
+def vs_level_fit(C, model, K, starts, D0):
+    """README 2.15 level fit at K: per start the penalty stages vfnull_lambdas in turn (L-BFGS-B, each from the previous
+    stage's solution); accepted if |D - D0| <= vfscan_tol; the lowest unpenalised NLL wins, ties within 0.01 to the
+    earlier start. Returns a dict, or None."""
+    from scipy.optimize import minimize
+    P = C.P
+    W = vf_window(C.grid, P)
+    bounds = m0.mixture_param_bounds(K, model.sigma_floor)
+    lo, hi = np.array([b_[0] for b_ in bounds]), np.array([b_[1] for b_ in bounds])
+    tol = float(P["vfscan_tol"])
+    best, n_acc = None, 0
+    for i, th0 in enumerate(starts):
+        th = np.clip(np.asarray(th0, float), lo, hi)
+        ok = True
+        for lam in P["vfnull_lambdas"]:
+            r = minimize(vs_objective, th, args=(model, K, W, float(D0), float(lam)), jac=True, method="L-BFGS-B",
+                         bounds=bounds)
+            if not np.isfinite(r.fun):
+                ok = False
+                break
+            th = np.asarray(r.x, float)
+        if not ok:
+            continue
+        p = m0.mix_cells(C.grid, th, K)
+        D, tD = vf_dip(C.grid, p, W)
+        if not abs(D - float(D0)) <= tol:
+            continue
+        nll = float(model.mix_negll(th, K)[0])
+        if not np.isfinite(nll):
+            continue
+        n_acc += 1
+        if best is None or nll < best["nll"] - 0.01:
+            v = m0.valley(C.grid, p, lo=P["valley_lo"], hi=P["valley_hi"], side_mass=P["side_mass"], prom=P["prom"])
+            best = {"K": int(K), "D0": float(D0), "theta": th, "nll": nll, "D": D, "t_min_ratio": tD,
+                    "d_rule": float(v["d"]), "valley_rule": bool(v["valley"]), "peaks": [float(t) for t in v["peaks"]],
+                    "start": int(i)}
+    if best is not None:
+        best.update({"n_accepted": n_acc, "n_starts": len(starts)})
+    return best
+
+
+def vs_extended(C, model, fits_u, std, c, rng):
+    """README 2.15 extended round, identical for the data and the mocks. std: vf_mock_constrained(..., keep=True). For
+    K in vfnull_k_lrt, constrained fits from the round-1 solution at K (or the catalogue's own unconstrained fit at K)
+    and vfscan_n_ext perturbations; NLL_c(K) the lower of the two rounds; the polish of each accepted solution of this
+    round joins NLL_u*. T_ext = min_K NLL_c - min(NLL_u*, that) (None: no K accepted in either round)."""
+    P = C.P
+    ks = [int(k) for k in P["vfnull_k_lrt"]]
+    nllc, pol = {}, []
+    for K in ks:
+        base = std["_theta_c"].get(K)
+        base = np.asarray(base if base is not None else fits_u[K][0], float)
+        r = vf_fit(C, model, K, m0.perturb(base, int(P["vfscan_n_ext"]), rng), c)
+        cand = [x for x in (std.get(f"nll_c{K}"), r["nll"] if r is not None else None) if x is not None]
+        nllc[K] = min(cand) if cand else None
+        if r is not None:
+            z = vf_polish(model, K, r["theta"])
+            if np.isfinite(z):
+                pol.append(z)
+    nll_u = float(min([std["nll_u"]] + pol))
+    acc = [x for x in nllc.values() if x is not None]
+    out = {"nll_u_ext": nll_u, **{f"nll_c{K}_ext": nllc[K] for K in ks}}
+    if not acc:
+        out.update({"T_ext": None, "c_fail_ext": True})
+        return out
+    b = min(acc)
+    out.update({"T_ext": float(b - min(nll_u, b)), "c_fail_ext": False})
+    return out
+
+
+def vfscan_sets(P):
+    """README 2.15 sets, numbered k in the loop nest F > variant > level > mechanism."""
+    sets = []
+    for F in [float(x) for x in P["vfscan_f"]]:
+        for v in P["vfscan_variants"]:
+            for il, lev in enumerate(P["vfscan_levels"]):
+                for mech in P["mechs"]:
+                    sets.append({"k": len(sets), "F": F, "variant": v, "level": float(lev), "i_lev": il + 1,
+                                 "mech": mech, "group": f"{v}@F={F}"})
+    return sets
+
+
+def vfscan_rngs(seed, P, s, j):
+    """README 2.15 streams of mock j of set k: default_rng([seed, 97, k, j]) (catalogue, fit (o) perturbations, then the
+    constrained perturbations), [seed, 197, k, j] (fit (i)), [seed, 96, k, j] (the extended round)."""
+    t96, _, t97, t197, _ = [int(x) for x in P["vfscan_seed_tags"]]
+    k = int(s["k"])
+    return (selaux.mock_rng(seed, t97, k, j), np.random.default_rng([int(seed), t197, k, int(j)]),
+            np.random.default_rng([int(seed), t96, k, int(j)]))
+
+
+def vfscan_latent_rng(seed, P, F, variant, i_lev):
+    """README 2.15: the level fit's data-independent starts, default_rng([seed, 98, b, code_v, round(100 F), i_lev])."""
+    t98 = int(P["vfscan_seed_tags"][4])
+    return np.random.default_rng([int(seed), t98, int(P["vfscan_bin"]), selaux.R1_CODES[variant],
+                                  int(round(100 * float(F))), int(i_lev)])
+
+
+def vfscan_data_ext_rng(seed, P, F, variant):
+    """README 2.15: the data's extended round, default_rng([seed, 196, b, code_v, round(100 F)])."""
+    t196 = int(P["vfscan_seed_tags"][1])
+    return np.random.default_rng([int(seed), t196, int(P["vfscan_bin"]), selaux.R1_CODES[variant],
+                                  int(round(100 * float(F)))])
+
+
+def vfscan_cut(s, res):
+    """README 2.15: a generator failure or fit error stops that set only."""
+    if not res.get("gen_fail"):
+        return None
+    k0 = s["k"]
+    return lambda s2: s2["k"] == k0
+
+
+def vs_p_level(d_data, rows):
+    """README 2.15 reading 2 for one mechanism: (p_shallow, p_deep) over the set's mocks."""
+    n = len(rows)
+    sh = sum(1 for r in rows if not r["valley"] or r["d"] >= d_data)
+    dp = sum(1 for r in rows if r["valley"] and r["d"] <= d_data)
+    return (1 + sh) / (n + 1.0), (1 + dp) / (n + 1.0)
+
+
+def _vs_set_row(P, s, rr, times):
+    row = {k: s.get(k) for k in ("k", "F", "variant", "level", "mech")}
+    row.update({"n_run": len(rr), "d": [r.get("d") for r in rr], "valley": [r.get("valley") for r in rr],
+                "k_list": [r.get("k") for r in rr]})
+    ok = [r for r in rr if not r.get("gen_fail") and not r.get("fit_fail")]
+    if s["level"] == float(P["vfscan_cap_level"]):
+        row.update({"T_std": [r.get("T") for r in rr], "T_ext": [r.get("T_ext") for r in rr],
+                    "c_fail": sum(1 for r in ok if r.get("c_fail")),
+                    "c_fail_ext": sum(1 for r in ok if r.get("c_fail_ext")),
+                    "polish_improved": sum(1 for r in ok if r.get("polish_improved"))})
+        dt = [r["T"] - r["T_ext"] for r in ok if r.get("T") is not None and r.get("T_ext") is not None]
+        row["T_std_minus_ext"] = ({"median": float(np.median(dt)), "max": float(np.max(dt)),
+                                   "n_gt_0p5": int(sum(1 for x in dt if x > 0.5))} if dt else None)
+    if ok:
+        vt = [r["valley_t"] for r in ok if r.get("valley") and r.get("valley_t") is not None]
+        kmax = int(P["vfnull_kmax"])
+        row.update({
+            "frac_valley": sum(1 for r in ok if r["valley"]) / len(ok),
+            "d_pct_5_16_50_84_95": _pct([r["d"] for r in ok], [5, 16, 50, 84, 95]),
+            "d_pct_5_16_50_84_95_valley_only": _pct([r["d"] for r in ok if r["valley"]], [5, 16, 50, 84, 95]),
+            "k_chosen": {str(K): sum(1 for r in ok if r.get("k") == K) for K in range(1, kmax + 1)},
+            "median_valley_t_mocks": float(np.median(vt)) if vt else None})
+    tt = times.get(s["k"], [])
+    row["mean_s_per_mock"] = float(np.mean(tt)) if tt else None
+    return row
+
+
+def vfscan_evaluate(P, sets, results, times, data):
+    """README 2.15 readings 1-4 (pure). data[(F, variant)]: d and valley (R1-KFREE's data fit at F), d_star (R1-VFNULL's
+    d* at (F, variant)), T_std and T_ext (the data's cap T), latent_ok {level: bool}; data["skipped"]: skipped set ks."""
+    nmock = int(P["vfscan_n_mock"])
+    alpha, maxf = float(P["vfscan_alpha"]), int(P["vfscan_max_fail"])
+    mechs = list(P["mechs"])
+    lows = [float(x) for x in P["vfscan_low_levels"]]
+    capl = float(P["vfscan_cap_level"])
+    per_set = [_vs_set_row(P, s, results.get(s["k"], []), times) for s in sets]
+    skipped = set(data.get("skipped", []))
+    for row in per_set:
+        row["skipped"] = row["k"] in skipped
+    ps = {r["k"]: r for r in per_set}
+    cells = {}
+    for F in [float(x) for x in P["vfscan_f"]]:
+        for v in P["vfscan_variants"]:
+            dd = data[(F, v)]
+            cell = {"data_d": dd["d"], "data_valley": dd["valley"], "d_star_vfnull": dd["d_star"], "levels": {}}
+            st_lev = {}
+            for lev in [float(x) for x in P["vfscan_levels"]]:
+                ss = [s for s in sets if s["F"] == F and s["variant"] == v and s["level"] == lev]
+                if not dd["latent_ok"].get(lev):
+                    st_lev[lev] = VS_LATENT
+                else:
+                    st_lev[lev] = vf_status([results.get(s["k"], []) for s in ss], nmock)
+                e = {"status": st_lev[lev]}
+                if st_lev[lev] is None:
+                    rows = {s["mech"]: results[s["k"]] for s in ss}
+                    pp = {m: vs_p_level(dd["d"], rows[m]) for m in mechs}
+                    psh, pdp = max(x[0] for x in pp.values()), max(x[1] for x in pp.values())
+                    e.update({"p_shallow_by_mech": {m: pp[m][0] for m in mechs},
+                              "p_deep_by_mech": {m: pp[m][1] for m in mechs}, "p_shallow": psh, "p_deep": pdp,
+                              "reading": VS_SHALLOW if psh < alpha else (VS_DEEP if pdp < alpha else VS_CONSISTENT),
+                              "d_median_by_mech": {m: float(np.median([r["d"] for r in rows[m]])) for m in mechs}})
+                    if lev in lows:
+                        pw = {m: float(np.mean([bool(r["valley"]) and r["d"] < dd["d_star"] for r in rows[m]]))
+                              for m in mechs}
+                        e.update({"power_by_mech": pw, "power": min(pw.values())})
+                cell["levels"][f"{lev:g}"] = e
+            le = lambda lev: cell["levels"][f"{lev:g}"]
+            # ---- reading 1: power of the calibrated rule
+            bad = [st_lev[lev] for lev in lows if st_lev[lev] is not None]
+            if bad:
+                r1 = bad[0]
+            else:
+                L = None
+                for lev in lows:
+                    if le(lev)["power"] >= float(P["vfscan_power"]):
+                        L = lev
+                    else:
+                        break
+                r1 = VS_LACKS if L is None else f"the calibrated rule detects D ≤ {L:.2f}"
+            cell["reading_power"] = r1
+            # ---- reading 2: the level test and its summary (the label component)
+            cell["consistent_levels"] = [lev for lev in [float(x) for x in P["vfscan_levels"]]
+                                         if st_lev[lev] is None and le(lev)["reading"] == VS_CONSISTENT]
+            evl = [lev for lev in lows if st_lev[lev] is None]
+            if any(le(lev)["reading"] != VS_SHALLOW for lev in evl):
+                summ = VS_NOT_EXCLUDED
+            elif len(evl) == len(lows):
+                summ = VS_EXCLUDED
+            else:
+                summ = [st_lev[lev] for lev in lows if st_lev[lev] is not None][0]
+            cell["summary"] = summ
+            # ---- reading 3: the cap likelihood ratio with the extended round
+            sc = [s for s in sets if s["F"] == F and s["variant"] == v and s["level"] == capl]
+            if st_lev[capl] is not None:
+                lr = {"reading": st_lev[capl]}
+            elif dd.get("T_ext") is None or any(ps[s["k"]]["c_fail_ext"] > maxf for s in sc):
+                lr = {"reading": VF_CFIT, "c_fail_ext": {s["mech"]: ps[s["k"]]["c_fail_ext"] for s in sc}}
+            else:
+                pm = {s["mech"]: vf_p(dd["T_ext"], [r.get("T_ext") for r in results[s["k"]]]) for s in sc}
+                p = max(pm.values())
+                lr = {"p_by_mech": pm, "p": p, "reading": VF_READ_CAP[0] if p < alpha else VF_READ_CAP[1]}
+                if dd.get("T_std") is not None:
+                    pms = {s["mech"]: vf_p(dd["T_std"], [r.get("T") for r in results[s["k"]]]) for s in sc}
+                    lr.update({"p_std_by_mech": pms, "p_std": max(pms.values())})
+            lr.update({"T_ext_data": dd.get("T_ext"), "T_std_data": dd.get("T_std")})
+            cell["cap_lrt_ext"] = lr
+            cells[(F, v)] = cell
+    variants = {}
+    for v in P["vfscan_variants"]:
+        per_f = {selaux.ffmt(F): cells[(F, v)] for F in [float(x) for x in P["vfscan_f"]]}
+        variants[v] = {"per_f": per_f, "label": "; ".join(f"at f = {fk}: {c['summary']}" for fk, c in per_f.items())}
+    out = {"variants": variants, "per_set": per_set, "labels": {v: variants[v]["label"] for v in variants}}
+    out["label"] = variants[P["vfscan_variants"][0]]["label"]
+    if not vfscan_registered(P):                    # README 2.15: an exploration gives no reading
+        out["computed_labels_not_used"] = out["labels"]
+        out["label"] = VS_EXPLORATION
+        out["labels"] = {v: VS_EXPLORATION for v in variants}
+        for v in variants:
+            for c in variants[v]["per_f"].values():
+                c["computed_summary_not_used"] = c.pop("summary")
+                c["summary"] = VS_EXPLORATION
+            variants[v]["label"] = VS_EXPLORATION
+    return out
+
+
+def vfscan_check_vfnull(P, rv):
+    """README 2.15 check (a) on r1_vfnull.json's record (status, registered, params); returns mismatches."""
+    bad = []
+    if rv.get("status") != "evaluated":
+        bad.append(f"r1_vfnull.status={rv.get('status')!r}")
+    if rv.get("registered") is not True:
+        bad.append("r1_vfnull.registered")
+    if not vfscan_params_ok(P, rv.get("params", {})):
+        bad.append("r1_vfnull.params")
+    return bad
+
+
+def main_vfscan(ctx, P, store_root=None, recorded=None, data=None):
+    """R1-VFSCAN (README 2.15, T-097). Writes r1_vfscan.json; r1_vfnull.json and r1_kfree.json are read, never written.
+    recorded (tests): {"r1_kfree": dict, "r1_vfnull": dict} in place of the files; data (tests): the catalogue frame."""
+    import hashlib
+    t_start = time.time()
+    if hasattr(ctx, "record_suffix"):
+        ctx.record_suffix = "_vfscan"            # provenance_vfscan.json, run_info_vfscan.json
+    P2 = dict(P, kmax=int(P["vfnull_kmax"]))    # README 2.13's K rule (K = 1-6, K = 7 mode matching)
+    C = Ctx(P2)
+    df = data if data is not None else load(ctx, P)
+    Fl = flags(df, P)
+    A_all, E_all = df["age"].to_numpy(), df["eage"].to_numpy()
+    feh = df["feh"].to_numpy()
+    if data is None:
+        assert len(df) == P["n_rows"], f"row count {len(df)} != {P['n_rows']}"
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel_all = E_all / A_all
+    Fl = dict(Fl, s15=Fl["s15"] & (A_all > 0))   # as R1-ERRCAL, R1-KFREE and R1-VFNULL
+    if recorded is not None:
+        rk, rv, h_k, h_v = recorded["r1_kfree"], recorded["r1_vfnull"], None, None
+    else:
+        rk = json.loads((HERE / "results" / "r1_kfree.json").read_text(encoding="utf-8"))
+        rv = json.loads((HERE / "results" / "r1_vfnull.json").read_text(encoding="utf-8"))
+        h_k, h_v = _sha256(HERE / "results" / "r1_kfree.json"), _sha256(HERE / "results" / "r1_vfnull.json")
+    b = int(P["vfscan_bin"])
+    if b != int(P["vfnull_bin"]):
+        raise ValueError("README 2.15: vfscan_bin must equal vfnull_bin")
+    Fs = [float(x) for x in P["vfscan_f"]]
+    vs = list(P["vfscan_variants"])
+    levels = [float(x) for x in P["vfscan_levels"]]
+    Kl = int(P["vfscan_k_latent"])
+    nmock = int(P["vfscan_n_mock"])
+    nstart, seed = int(P["selfit_nstart"]), int(P["seed"])
+    capc = dict((str(n), float(c)) for n, c in P["vfnull_nulls"])["cap"]
+    i_cap = [str(n) for n, _ in P["vfnull_nulls"]].index("cap") + 1
+    out = {"status": None, "post_hoc": True, "registered": vfscan_registered(P),
+           "inputs_sha256": {"r1_kfree": h_k, "r1_vfnull": h_v},
+           "threads": {**{k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")},
+                       "cpu_count": os.cpu_count()}}
+
+    def stop(bad):
+        out["checks"] = {"reproduction_mismatches": bad}
+        out["status"] = "not evaluable (reproduction)"
+        out["label"] = out["status"]
+        out["labels"] = {v: out["status"] for v in vs}
+        out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+        ctx.save("r1_vfscan", out)
+        return {"R1-VFSCAN": out["label"], "status": out["status"]}
+    lo, hi = P["r1_bins"][b]
+    mask = Fl["valid"] & (feh >= lo) & (feh < hi)
+    tab = _pass_table(P, A_all[mask], rel_all[mask], None, 1)
+    coef = m0.pass_coefs(tab)
+    pools = _pools(tab, rel_all[mask])
+    parent = (A_all[mask], E_all[mask])
+    models = {}
+    for F in Fs:
+        for v in vs:
+            m = (Fl["s15"] if v != "Full" else Fl["valid"]) & (feh >= lo) & (feh < hi)
+            models[(F, v)] = (onedim(C, A_all[m], E_all[m], v != "Full", f=F, sel=R1_SEL_MODE[v],
+                                     ptab=coef if v == "S15E" else None), int(m.sum()))
+    # ---- check (a), before any level fit: r1_vfnull's record, R1-VFNULL's check (a), the data's cap T
+    bad = vfscan_check_vfnull(P, rv)
+    if not bad:
+        bad += vfnull_check_a(C, P, rk, models, b)[0]
+    if bad:
+        return stop(bad)
+    ib = list(rk["bins"]).index(b)
+    recfit = {(F, v): rk["data_fits"][selaux.ffmt(F)][v][ib] for F in Fs for v in vs}
+    starts_kf = {(F, v): errmm_starts(recfit[(F, v)], int(P["vfnull_kmax"])) for F in Fs for v in vs}
+    cstart, tdata = {}, {}
+    for F in Fs:
+        for v in vs:
+            key = f"{selaux.ffmt(F)}_{v}_cap"
+            try:
+                fx = rv["data_fits"][key]["fits"]
+                cstart[(F, v)] = {int(K): (np.asarray(x["theta"], float) if x is not None else None)
+                                  for K, x in fx.items()}
+                t_rec = float(rv["data_T"][key]["T"])
+                d_star = float(rv["variants"][v]["per_f"][selaux.ffmt(F)]["d_star"])
+            except (KeyError, TypeError, ValueError):
+                bad.append(f"r1_vfnull.{key}.missing")
+                continue
+            ro, ri = vfnull_data_rngs(seed, P, F, v, i_cap, mock_procedure=True)
+            res = errmm_boot_fit(C, {"variant": v, "_starts": starts_kf[(F, v)]}, parent[0], parent[1], v, (ro, ri),
+                                 nstart, F, keep_fits=True)
+            if res.get("fit_fail"):
+                bad.append(f"{key}.data_T.fit_fail")
+                continue
+            fits_u, model = res.pop("_fits"), res.pop("_model")
+            std = vf_mock_constrained(C, model, fits_u, cstart[(F, v)], capc, ro, keep=True)
+            if std["T"] is None or not abs(std["T"] - t_rec) <= 1e-6:
+                bad.append(f"{key}.data_T")
+                continue
+            tdata[(F, v)] = {"fits_u": fits_u, "model": model, "std": std, "d_star": d_star}
+            ctx.log(f"R1-VFSCAN check (a): data cap T at F={F} {v} reproduced ({std['T']:.6g})")
+    if bad:
+        return stop(bad)
+    out["checks"] = {"reproduction_mismatches": []}
+    # ---- the data's extended round
+    tdata_rec = {}
+    for F in Fs:
+        for v in vs:
+            x = tdata[(F, v)]
+            ext = vs_extended(C, x["model"], x["fits_u"], x["std"], capc, vfscan_data_ext_rng(seed, P, F, v))
+            x["ext"] = ext
+            tdata_rec[f"{selaux.ffmt(F)}_{v}"] = {"T_std": float(x["std"]["T"]), **ext,
+                                                  "nll_u_std": x["std"]["nll_u"]}
+    # ---- the level latents
+    latents, lat_rec = {}, {}
+    for F in Fs:
+        for v in vs:
+            model = models[(F, v)][0]
+            th_rec = {int(K): np.asarray(t, float) for K, t in recfit[(F, v)]["fits"].items()}
+            nll_k = float(model.mix_negll(th_rec[Kl], Kl)[0])
+            for il, lev in enumerate(levels):
+                t0 = time.time()
+                starts = [th_rec[Kl]]
+                if cstart[(F, v)].get(Kl) is not None:
+                    starts.append(cstart[(F, v)][Kl])
+                starts += m0.mixture_starts(model.cells.A, model.cells.w, Kl, int(P["nstart_r1_data"]),
+                                            vfscan_latent_rng(seed, P, F, v, il + 1))
+                fx = vs_level_fit(C, model, Kl, starts, lev)
+                rec = {"F": F, "variant": v, "D0": lev, "seconds": round(time.time() - t0, 1), "ok": fx is not None}
+                if fx is not None:
+                    latents[(F, v, lev)] = (Kl, np.asarray(fx["theta"], float))
+                    rec.update({"fit": _vf_public(fx), "dnll_vs_kfree_k5": float(fx["nll"] - nll_k)})
+                lat_rec[f"{selaux.ffmt(F)}_{v}_{lev}"] = rec
+                ctx.log(f"R1-VFSCAN level latent F={F} {v} D0={lev}: ok={rec['ok']} ({rec['seconds']} s)")
+    out["data_T"] = tdata_rec
+    out["latents"] = lat_rec
+    # ---- mocks, checkpointed per mock
+    sets = vfscan_sets(P)
+    base = _sel_key(P, df)
+    key = hashlib.sha256((base + json.dumps({"r1_kfree": h_k, "r1_vfnull": h_v}, sort_keys=True)).encode()).hexdigest()[:24]
+    root = _store_root(ctx, store_root, "s010_vfscan_mocks")
+    store = selaux.MockStore(root, key, name="R1-VFSCAN", rule="README 2.15")
+    ctx.log(f"R1-VFSCAN checkpoints: {store.dir} ({'resumed with consent' if store.resumed else 'new or continued'})")
+    side = Path(store.dir) / "vfscan_fixed.json"         # README 2.15: fixed by the first session
+    fixed = {"latents": {k: {kk: vv for kk, vv in r.items() if kk != "seconds"} for k, r in lat_rec.items()},
+             "data_T": tdata_rec}
+    cur = json.dumps(fixed, sort_keys=True, default=float)
+    if side.exists():
+        if side.read_text(encoding="utf-8") != cur:
+            store.release()
+            raise RuntimeError("R1-VFSCAN refused: the level latents or the data's T differ from the first session's "
+                               "(the same thread settings are required in every session, README 2.15)")
+    else:
+        side.write_text(cur, encoding="utf-8")
+    nsel = {v: models[(Fs[0], v)][1] for v in vs}
+    capl = float(P["vfscan_cap_level"])
+
+    def run_one(s, rngs):
+        v, F = s["variant"], s["F"]
+        rng0, rng1, rng2 = rngs
+        lat = latents.get((F, v, s["level"]))
+        if lat is None:                           # such sets are skipped up front (README 2.15)
+            raise RuntimeError(f"R1-VFSCAN set k={s['k']} has no latent but was not skipped")
+        Kn, thn = lat
+        D = {"variant": v, "_n": nsel[v], "_starts": starts_kf[(F, v)]}
+        try:
+            cat, par = floor2_catalogue(C, nsel[v], v, floor2_mixture_sampler(thn, Kn, rng0, P["tmax"]), s["mech"],
+                                        rng0, pools, F)
+        except RuntimeError:
+            return {"gen_fail": True, "d": None, "valley": None, "k": None, "pass_rate": None}
+        try:
+            res = selfit_fits(C, D, cat, par, (rng0, rng1), nstart, f=F, keep_fits=True)
+        except RuntimeError as exc:
+            return {"gen_fail": True, "fit_fail": True, "fit_error": str(exc)[:200], "d": None, "valley": None,
+                    "k": None, "pass_rate": None}
+        fits_u, model = res.pop("_fits"), res.pop("_model")
+        res["gen_fail"] = False
+        if s["level"] == capl:
+            std = vf_mock_constrained(C, model, fits_u, cstart[(F, v)], capc, rng0, keep=True)
+            ext = vs_extended(C, model, fits_u, std, capc, rng2)
+            std.pop("_theta_c")
+            res.update({**std, **ext})
+        return res
+
+    bysk = {s["k"]: s for s in sets}
+
+    def make_rng(k, j):
+        return vfscan_rngs(seed, P, bysk[k], j)
+    skipped = {s["k"] for s in sets if (s["F"], s["variant"], s["level"]) not in latents}
+    run_sets = [s for s in sets if s["k"] not in skipped]
+    if skipped:
+        ctx.log(f"R1-VFSCAN sets skipped (no level latent): {sorted(skipped)}")
+    try:
+        results, state, proj_log = selaux.run_mock_sets(run_sets, nmock, store, run_one, make_rng, P["vfscan_stop_h"],
+                                                        ctx.log, cut=vfscan_cut, name="R1-VFSCAN", rule="README 2.15")
+        mock_info = {"n_sets": len(sets), "projections": proj_log, "elapsed_h_total": store.elapsed_s() / 3600,
+                     "resumed": store.resumed, "resumes": store.resumes(),
+                     "stop_limit_h": store.limit_h if store.limit_h is not None else P["vfscan_stop_h"],
+                     "memory_peak_mb": selaux.peak_memory_mb()}
+    finally:
+        store.release()
+    edata = {"skipped": sorted(skipped)}
+    for F in Fs:
+        for v in vs:
+            x = recfit[(F, v)]
+            t = tdata[(F, v)]
+            edata[(F, v)] = {"d": float(x["d"]), "valley": bool(x["valley"]), "d_star": t["d_star"],
+                             "T_std": float(t["std"]["T"]), "T_ext": t["ext"]["T_ext"],
+                             "latent_ok": {lev: (F, v, lev) in latents for lev in levels}}
+    ev = vfscan_evaluate(P2, sets, results, {k: st["times"] for k, st in state.items()}, edata)
+    out.update(ev)
+    out["status"] = "evaluated" if vfscan_registered(P) else "exploration (no reading)"
+    out["mocks"] = mock_info
+    out.update({"runtime_h": (time.time() - t_start) / 3600, "params": P})
+    ctx.save("r1_vfscan", out)
+    return {"R1-VFSCAN": out["label"], "labels": out["labels"], "status": out["status"]}

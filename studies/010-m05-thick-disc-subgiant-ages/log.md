@@ -5,6 +5,11 @@
 
 
 
+## 2026-12-05（R1-VFSCAN 预注册，T-097）
+
+- 预注册写入 README 第 2.15 节（中英），在任何水平约束拟合或模拟之前：决定性箱 [−0.5, −0.3)，S15E 与 S15N，F = 2.4 与 2.81；在下凹比 D₀ = 0.10、0.15、0.20、0.255、0.35、0.50 上用双侧罚函数拟合 K = 5 的水平潜在分布（level latents），每个水平每种误差机制 50 个模拟（共 2,400），按 R1-KFREE 的规则重拟合。读数：校准规则对 D ≤ 0.20 的功效；每个 D₀ 相对数据 d 的水平检验（去偏的校准，标签为"D ≤ 0.20 excluded / not excluded"）；对数据与模拟施加同一扩展轮（extended round）后的 cap 似然比。检查 (a) 重算 R1-VFNULL 的数据 cap T（10⁻⁶ 以内）。随机流标签 96/196/97/197/98。估计约 7.5 小时。无论结果如何，此后决定性箱中 R1 这条线停止。
+- 代码：`run.py` 的 `"vfscan"` 部分（`vs_upper_penalty`、`vs_level_fit`、`vs_extended`、`vfscan_evaluate`、`main_vfscan`）；`vf_mock_constrained` 增加 `keep` 选项（不改变 R1-VFNULL 的任何数字）；此前各部分的参数检查忽略 `vfscan_*`。离线测试 `test_vfscan.py`。
+
 ## 2026-12-05（R1-VFNULL 运行、审稿与收尾，T-093）
 
 - 正式运行：`"parts": ["vfnull"]`，一次会话 5.15 小时（2026-12-04 19:40 起），1,200 个模拟与 400 次自助法重采样（bootstrap），没有失败；检查 (a) 通过。结束后 `parts` 复原为 `["err"]`（4236eb4）。

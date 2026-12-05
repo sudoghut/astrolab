@@ -215,7 +215,7 @@ class StopRun(RuntimeError):
 
 
 NO_KEY_PARAMS = ("parts", "sel_stop_h", "selfit_stop_h", "err_stop_h", "errcal_stop_h", "errmm_stop_h",
-                 "floor2_stop_h", "kfree_stop_h", "vfnull_stop_h")   # change no mock: not in the checkpoint key
+                 "floor2_stop_h", "kfree_stop_h", "vfnull_stop_h", "vfscan_stop_h")   # change no mock: not in the checkpoint key
 _PARAMS_RE = re.compile(r"^PARAMS = \{\n.*?^\}\n", re.S | re.M)
 
 
