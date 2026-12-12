@@ -139,14 +139,14 @@ new data), example questions, results keys. An agent answering a "what if" quest
   its results, verdicts or status change, also the study's row in the root `README.md` status
   tables (English and Chinese) and in the `STATUS.md` study table (AGENTS.md section 2, "总表保持同步").
 - The wiki article's header links the study's online page (https://sudoghut.github.io/astrolab/studies/<id>/web/);
-  after a merge that changes the page or its results, the site updates only when the Pages workflow runs
-  again (AGENTS.md section 3; ask the user first).
+  the Pages workflow republishes the site after every merge to `main` (AGENTS.md section 3), so do not
+  merge a page that is not ready.
 - The PR that first adds the article also links it from `docs/wiki/Home.md` under "Paper studies"
   in both languages, the Chinese link with the `#中文` anchor (remove "None yet." / "暂无。").
-- Publishing, after the PR merges (outside Dropbox, e.g. in the scratchpad):
-  `git clone https://github.com/sudoghut/astrolab.wiki.git`, copy `docs/wiki/*.md` from an
-  up-to-date `main` over the clone, review `git diff`, commit, push. The wiki repo is never
-  edited directly.
+- Publishing: after the PR merges, the `wiki` workflow copies `docs/wiki/*.md` from `main` into the
+  wiki repository and pushes (pages are added or updated, never deleted). Check that the run
+  succeeded (`gh run list --workflow wiki.yml`). The wiki repo is never edited directly; to remove
+  or rename a page, ask the user.
 
 ## 7. Close
 
