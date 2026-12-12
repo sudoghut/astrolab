@@ -253,6 +253,18 @@
    "evidence": "accelerator measurements",
    "sources": [],
    "marker": "U"
+  },
+  {
+   "id": "K14",
+   "name": "weak interactions (neutron decay and neutron-proton conversion)",
+   "name_zh": "弱相互作用（中子衰变与中子—质子转换）",
+   "classes": [
+    "L"
+   ],
+   "unit": "Z53",
+   "evidence": "laboratory neutron lifetime (beam and bottle experiments); conversion rates follow from it through the tested weak-interaction theory",
+   "sources": [],
+   "marker": "U"
   }
  ],
  "units": [
@@ -865,8 +877,8 @@
     "Z42"
    ],
    "status": "planned",
-   "goal": "blackbody spectrum, isotropy, temperature rising with redshift",
-   "goal_zh": "黑体谱、各向同性、温度随红移升高",
+   "goal": "blackbody spectrum, the measured isotropy of the sky map (an observation, not a cosmological principle), temperature rising with redshift",
+   "goal_zh": "黑体谱、实测天图的各向同性（这是观测，不是宇宙学原理）、温度随红移升高",
    "frontier": "physics of earlier epochs",
    "frontier_zh": "更早时期的物理",
    "frontier_exit": "",
@@ -958,7 +970,8 @@
    "title": "Origin of the light elements",
    "title_zh": "轻元素的起源",
    "blocks": [
-    "K13"
+    "K13",
+    "K14"
    ],
    "prereq": [
     "Z14",
@@ -968,8 +981,8 @@
    "status": "planned",
    "goal": "primordial nucleosynthesis and observed abundances",
    "goal_zh": "原初核合成与观测丰度",
-   "frontier": "physics of earlier epochs; general relativity at cosmological scales (E); weak-interaction rates (neutron-proton freeze-out) are not yet a block",
-   "frontier_zh": "更早时期的物理；宇宙学尺度上的广义相对论（E）；弱相互作用速率（中子—质子冻结）尚不是知识块",
+   "frontier": "physics of earlier epochs; general relativity at cosmological scales (E); laboratory rates used at early-universe temperatures (domain to be checked)",
+   "frontier_zh": "更早时期的物理；宇宙学尺度上的广义相对论（E）；实验室速率用于早期宇宙的温度（适用域待核对）",
    "frontier_exit": "the lithium problem [U]",
    "frontier_exit_zh": "锂问题 [U]",
    "closure": [
@@ -1002,7 +1015,8 @@
     "K10",
     "K11",
     "K12",
-    "K13"
+    "K13",
+    "K14"
    ]
   },
   {

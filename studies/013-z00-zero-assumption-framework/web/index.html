@@ -8,25 +8,129 @@
      use i18n.L(en, zh) for generated HTML and i18n.t(en, zh) + i18n.onLangChange for plain text / charts. -->
 <script src="../../../atlas/web/i18n.js"></script>
 <link rel="stylesheet" href="../../../atlas/web/base.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; }
+  .stat { border: 1px solid #ccc4; border-radius: 6px; padding: .5rem .7rem; }
+  .stat b { display: block; font-size: 1.3rem; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+  .part h3 { font-size: .95rem; margin: .2rem 0 .4rem; }
+  .unit { border: 1px solid #ccc6; border-radius: 6px; padding: .35rem .5rem; margin-bottom: .4rem;
+          cursor: pointer; font-size: .88rem; }
+  .unit .code { font-weight: 600; margin-right: .3rem; }
+  .unit.sel { outline: 2px solid #3a7bd5; }
+  .unit.pre { background: #3a7bd522; }
+  .unit.active { border-color: #2a9d55; }
+  .tag { display: inline-block; font-size: .75rem; border-radius: 3px; padding: 0 .3rem; margin-left: .2rem;
+         border: 1px solid #8886; }
+  .cls-M, .cls-O, .cls-L { background: #2a9d5522; }
+  .cls-E, .cls-H { background: #d9822b33; }
+  #unitinfo { min-height: 3rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid #ccc4; vertical-align: top; }
+</style>
 </head>
 <body>
 <main>
   <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / 013-z00-zero-assumption-framework</p>
   <h1><span class="en">Zero-assumption Z00 · Framework</span><span class="zh">零预设 Z00 · 总纲</span></h1>
-  <p class="muted"><span class="en">Replace this page freely: design whatever this question needs (visualization, interactive analysis, several pages). It does not have to follow the Atlas. Data comes from <code>../results/*.json</code>.</span><span class="zh">可以完全替换本页面：按研究问题的需要来设计（可视化、交互式分析、多个页面），不必遵循 Atlas 的样式。数据来自 <code>../results/*.json</code>。</span></p>
-  <pre id="out"><span class="en">loading…</span><span class="zh">加载中……</span></pre>
+  <p><span class="en">An astronomy built only from direct observations (O), laboratory-tested laws within their tested domain (L) and mathematics (M). Extrapolations (E) and hypothesised entities or models (H) are assumptions: the series tries to resolve them, and records where certainty ends. A conclusion is certain when it holds at the conservative end (value ± 5σ plus a systematic floor) and its chain is checked in Lean.</span><span class="zh">只用直接观测（O）、在检验过的适用域内使用的实验室定律（L）和数学（M）建立的天文学。外推（E）与假设的实体或模型（H）是预设：本系列尝试消解它们，并记下确定性在哪里结束。一条结论在保守端（值 ± 5σ 再加系统误差下限）成立、推理链经 Lean 检查，才算确定。</span></p>
+
+  <section class="card">
+    <h2><span class="en">Status</span><span class="zh">状态</span></h2>
+    <div class="stats" id="stats"><span class="en">loading…</span><span class="zh">加载中……</span></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Syllabus</span><span class="zh">教学大纲</span></h2>
+    <p class="muted"><span class="en">Six parts, from the sky and the Solar System to the universe. Click a unit to highlight everything it builds on (its prerequisites, transitively) and the laboratory laws it may use.</span><span class="zh">六部，从天空与太阳系到宇宙。点击一个单元，高亮它依赖的全部单元（含间接前置）以及它可以使用的实验室定律。</span></p>
+    <div class="parts" id="parts"></div>
+    <div id="unitinfo" class="muted"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Knowledge blocks</span><span class="zh">知识块</span></h2>
+    <table id="blocks"></table>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Ledger</span><span class="zh">账本</span></h2>
+    <p class="muted"><span class="en">Every entry of the series with the class computed through its chain (the weakest input). Certain entries carry a Lean proof of <code>certain_sufficient</code>; frontier entries name what would resolve them.</span><span class="zh">系列的全部条目，类别沿依赖链计算（最弱的输入）。确定条目带有 <code>certain_sufficient</code> 的 Lean 证明；边界条目写明消解它需要什么。</span></p>
+    <table id="ledger"></table>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Worked example X1: the age of the oldest solids</span><span class="zh">示例 X1：最老固体的年龄</span></h2>
+    <p><span class="en">The CAI Pb–Pb age is taken at its 5σ lower end; each uranium half-life is moved to its 5σ ends and the Pb–Pb equation is inverted at the four corners; the worst corner minus a 10 Myr floor is the conservative lower end. Because the half-lives are tested only over decades and the dated inclusions must have stayed closed, the certain statement is a disjunction.</span><span class="zh">CAI 的 Pb–Pb 年龄取 5σ 下端；两个铀半衰期各移到 5σ 端点，在四个角上反解 Pb–Pb 方程；最坏的角再减去 10 Myr 的下限，就是保守下限。由于半衰期只在几十年里检验过、所测包体还必须保持封闭，确定的陈述是一个析取式。</span></p>
+    <table id="x1"></table>
+  </section>
+
   <section id="skylinks" class="card" hidden></section>
 </main>
 <script src="../../../atlas/web/skylinks.js"></script>
 <script>
-fetch('../results/summary.json')
-  .then(r => { if (!r.ok) throw new Error(`results/summary.json: HTTP ${r.status}`); return r.json(); })
-  .then(d => { document.getElementById('out').textContent = JSON.stringify(d, null, 2); })
-  .catch(e => {
-    const msg = String(e).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
-    // Both languages in the DOM, so the message follows later language switches.
-    document.getElementById('out').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + msg;
-  });
+const L = i18n.L;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const get = n => fetch(`../results/${n}.json`).then(r => { if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); });
+
+Promise.all([get('summary'), get('framework'), get('ledger_all'), get('examples')]).then(([s, fw, led, ex]) => {
+  const stat = (v, en, zh) => `<div class="stat"><b>${v}</b>${L(en, zh)}</div>`;
+  const kinds = s.counts || {};
+  document.getElementById('stats').innerHTML =
+    stat(esc(s.framework_version), 'framework version', '总纲版本') +
+    stat(`${s.n_parts} / ${s.n_units} / ${s.n_blocks}`, 'parts / units / knowledge blocks', '部 / 单元 / 知识块') +
+    stat(s.f1_ok ? '✓' : '✗', 'F1 framework valid', 'F1 总纲有效') +
+    stat(s.f2_ok ? '✓' : '✗', 'F2 ledgers valid', 'F2 账本有效') +
+    stat(`${kinds.certain || 0} / ${(kinds.frontier || 0) + (kinds.in_resolution || 0)}`, 'certain / on the frontier', '确定 / 在边界上') +
+    stat(`≥ ${s.x1_lower_myr.toFixed(1)} Myr`, 'X1 lower end (conservative)', 'X1 保守下限');
+
+  // syllabus
+  const units = fw.units.filter(u => u.code !== 'Z00');
+  const byCode = Object.fromEntries(units.map(u => [u.code, u]));
+  document.getElementById('parts').innerHTML = fw.parts.filter(p => p.n > 0).map(p =>
+    `<div class="part"><h3>${p.n}. ${L(esc(p.title), esc(p.title_zh))}</h3>` +
+    units.filter(u => u.part === p.n).map(u =>
+      `<div class="unit ${u.status === 'active' ? 'active' : ''}" data-code="${u.code}"><span class="code">${u.code}</span>` +
+      L(esc(u.title), esc(u.title_zh)) + (u.blocks || []).map(b => `<span class="tag">${b}</span>`).join('') + '</div>'
+    ).join('') + '</div>').join('');
+  const info = document.getElementById('unitinfo');
+  document.querySelectorAll('.unit').forEach(el => el.addEventListener('click', () => {
+    const u = byCode[el.dataset.code];
+    document.querySelectorAll('.unit').forEach(x => {
+      x.classList.toggle('sel', x === el);
+      x.classList.toggle('pre', u.closure.includes(x.dataset.code));
+    });
+    info.innerHTML = `<p><b>${u.code}</b> ${L(esc(u.goal), esc(u.goal_zh))}</p>` +
+      `<p>${L('Builds on', '依赖')}: ${u.closure.join(', ') || '—'} · ${L('laboratory laws available', '可用的实验室定律')}: ${u.available_blocks.join(', ') || '—'}</p>` +
+      `<p>${L('Expected frontier', '预期边界')}: ${L(esc(u.frontier), esc(u.frontier_zh))}` +
+      (u.frontier_exit ? ` · ${L('Exit to current research', '通向当前研究')}: ${L(esc(u.frontier_exit), esc(u.frontier_exit_zh))}` : '') + '</p>';
+  }));
+
+  // knowledge blocks
+  document.getElementById('blocks').innerHTML =
+    `<tr><th>${L('Block', '知识块')}</th><th>${L('Law', '定律')}</th><th>${L('Class', '类别')}</th><th>${L('Enters at', '进入单元')}</th><th>${L('Evidence and tested domain', '证据与适用域')}</th></tr>` +
+    fw.knowledge_blocks.map(b => `<tr><td>${b.id}</td><td>${L(esc(b.name), esc(b.name_zh))}</td>` +
+      `<td>${b.classes.map(c => `<span class="tag cls-${c}">${c}</span>`).join('')}</td><td>${b.unit}</td>` +
+      `<td>${esc(b.evidence)} <span class="muted">[${b.marker}]</span></td></tr>`).join('');
+
+  // ledger
+  const kindName = {certain: ['certain', '确定'], frontier: ['frontier', '边界'], in_resolution: ['in resolution', '消解中'], dialogue_verdict: ['dialogue verdict', '对话判定']};
+  document.getElementById('ledger').innerHTML =
+    `<tr><th>${L('Entry', '条目')}</th><th>${L('Statement', '陈述')}</th><th>${L('Kind', '类型')}</th><th>${L('Class', '类别')}</th><th>${L('Inputs', '输入')}</th></tr>` +
+    led.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td><td>${L(esc(e.statement), esc(e.statement_zh))}` +
+      (e.needs ? `<br><span class="muted">${L('Needs', '需要')}: ${esc(e.needs)}</span>` : '') + '</td>' +
+      `<td>${L(...(kindName[e.kind] || [e.kind, e.kind]))}${e.frontier ? ` (${esc(e.frontier)})` : ''}</td>` +
+      `<td><span class="tag cls-${e.class}">${e.class}</span></td>` +
+      `<td>${e.inputs.map(i => `<span class="tag cls-${i.class === 'DER' ? '' : i.class}">${i.class}</span> ${esc(i.ref || i.what)}`).join('<br>')}</td></tr>`).join('');
+
+  // X1
+  const x = ex.x1;
+  document.getElementById('x1').innerHTML =
+    `<tr><th>${L('Corner (U-238, U-235 half-life at ±5σ)', '角（U-238、U-235 半衰期取 ±5σ）')}</th><th>${L('Age (Myr)', '年龄（Myr）')}</th></tr>` +
+    Object.entries(x.corner_ages_myr).map(([k, v]) => `<tr${k === x.worst_corner ? ' style="font-weight:600"' : ''}><td>${esc(k)}</td><td>${v.toFixed(2)}</td></tr>`).join('') +
+    `<tr><td>${L('worst corner minus floor', '最坏的角减去下限')} (${x.floor_myr} Myr)</td><td><b>${x.lower_myr.toFixed(2)}</b> ${x.certain ? '≥' : '<'} ${x.threshold_myr}</td></tr>`;
+}).catch(e => {
+  document.getElementById('stats').innerHTML = L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + esc(e);
+});
 </script>
 </body>
 </html>
