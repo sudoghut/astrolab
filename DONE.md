@@ -12,6 +12,7 @@
 
 ## 2026-12
 
+- [x] **T-101** 合并到 main 后由 CI 自动发布网站与 Wiki · 完成 2026-12-12 · PR #111 · 计划 [025](design/025-plan_github-pages-static-site-for-atlas-and-study-pages.md) — `pages.yml` 在推送到 `main` 时运行，新增 `wiki.yml` 在 `docs/wiki/` 变化时把 `*.md` 同步到 Wiki（只增改不删，用仓库自带的 `GITHUB_TOKEN`，`contents: write`）；AGENTS.md、README、技能与计划 025 改为"合并即发布"；Codex 审查疑 `GITHUB_TOKEN` 不能写 Wiki，按文档同仓库 Wiki 可以，合并后以实际运行核对
 - [x] **T-100** 零预设 Z11：天空的几何与时间（第一个主线单元） · 完成 2026-12-12 · PR #110 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — 由经典光行差常数（5σ 加观测项目之间的离散）、恒星年、1900 年太阳每日移动之比与光速，1900 年前后按黄经平均的日地距离确定在 148.0–151.5 百万千米（三支析取式：或者地球运动偏离光行差样式超过 0.1 km/s，或者恒星参考架每年转动超过 1″），Lean 证明 `certain_sufficient`；天文单位（148.0–151.6）需要开普勒第一、第二定律，留在推理边界（Z12）；独立审稿后样式改为只讲形状、κ 作为 `O` 承担真假（修订 2）；第 1 闸 4 轮、第 2 闸 5 轮（Codex 只读沙箱）；排除法未用到；历表作为信任管线的 `O` 待用户确认
 - [x] **T-098** 零预设天文学系列：工作计划与总纲研究 Z00 · 完成 2026-12-12 · PR #109 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — 系列定名零预设、代号 z；总纲 v1（准入类别 M/O/L/E/H、k = 5 的确定性判据、三条消解途径与暂行排除法、六部 22 个单元与 14 个知识块）与确定性账本（`astrolab/ledger.py`、Lean 账本格式与测试）；Z00 首次运行：X1 确定（析取式，保守下限 4528.7 Myr），X2 在推理边界之外；Wiki 手册首页；登记 T-099、T-100
 - [x] **T-097** M5：研究 010 决定性箱跨边界的注入与恢复扫描（R1-VFSCAN） · 完成 2026-12-05 · PR #105 — 下凹比 0.10–0.20 的潜在分布在每个模拟中给出比数据更深的下凹，f = 2.4 与 2.81、两个变体下都是"D ≤ 0.20 excluded"；但由位于或紧邻数据自身 D 的潜在分布生成的模拟也从未达到数据的 d（生成器不闭合，审稿，事后），下凹深度未定；决定性箱的 R1 这条线停止
