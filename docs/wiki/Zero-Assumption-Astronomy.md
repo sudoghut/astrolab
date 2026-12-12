@@ -77,3 +77,5 @@ Ask a coding agent questions such as "how strict could k be before the first exa
 
 - 2026-12-12: framework v1 published (Z00): classes, criterion, syllabus, ledger with Lean checks; worked examples X1 (certain, a disjunction) and X2 (beyond the inference frontier).
   2026-12-12：发布总纲 v1（Z00）：类别、判据、大纲、带 Lean 检查的账本；示例 X1（确定，析取式）与 X2（推理边界之外）。
+- 2026-12-12: first run: framework and ledger checks pass; X1's conservative lower end is 4528.7 Myr. Before the run, review turned X1 into a three-way disjunction and replaced a linear error term by a full interval propagation; the 10 Myr floor is justified by the measured range of uranium isotope ratios in CAIs and by gravimetric calibration.
+  2026-12-12：首次运行：总纲与账本检查通过；X1 的保守下限为 4528.7 Myr。运行之前，审查把 X1 改为三支的析取式，并把线性误差项换成完整的区间传播；10 Myr 的下限以 CAI 中实测的铀同位素比范围与重量法校准为依据。

@@ -1,7 +1,7 @@
 /-
 One ledger entry of a zero-assumption series study, as a Lean module (template).
 
-Rules: studies/013-z00-zero-assumption-framework/README.md section 4.4 and plan 030 section 11.
+Rules: studies/013-z00-zero-assumption-framework/README.md section 4.4 and plan 030 section 10.
 Checked by tests/test_lean_ledger.py. Copy this folder to studies/<id>/ledger/, give each entry its
 own file (Name.lean, ASCII), keep FIXED BLOCK A and FIXED BLOCK B unchanged and keep the names of
 the required theorems. Every module uses `namespace Ledger`.

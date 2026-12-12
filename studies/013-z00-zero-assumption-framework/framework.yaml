@@ -36,6 +36,7 @@ knowledge_blocks:
     classes: [M, O]
     unit: Z11
     evidence: mathematics; atomic clocks define the second (SI)
+    evidence_zh: "数学；原子钟定义秒（SI）"
     sources: []
     marker: U
   - id: K02
@@ -44,6 +45,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z11
     evidence: laboratory tests of the constancy and isotropy of c (to be cited at Z11); the exact SI value 299 792 458 m/s is a definition, not a test
+    evidence_zh: "实验室对光速恒定与各向同性的检验（在 Z11 引用）；SI 精确值 299 792 458 m/s 是定义，不是检验"
     sources: ["CODATA 2022 (NIST CUU, value of c)", "laboratory isotropy tests [U]"]
     marker: U
   - id: K03
@@ -52,6 +54,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z12
     evidence: orbits of planets and moons in the Solar System; torsion balances measure G; laboratory inverse-square tests at separations down to 52 micrometres (gravitational-strength Yukawa terms excluded above 38.6 micrometres, 95% CL)
+    evidence_zh: "太阳系中行星与卫星的轨道；扭秤测量 G；实验室平方反比检验的间距小至 52 微米（95% 置信度下排除力程大于 38.6 微米、强度为引力级别的汤川项）"
     sources: ["CODATA 2022 (G)", "Lee et al. 2020, PRL 124, 101101, arXiv:2002.11761"]
     marker: V
   - id: K04
@@ -60,6 +63,7 @@ knowledge_blocks:
     classes: [L, E]
     unit: Z13
     evidence: laboratory half-lives; tested domain is decades of laboratory time, so constancy over billions of years is E until Z13 resolves it
+    evidence_zh: "实验室半衰期；适用域是实验室中的几十年，所以数十亿年间不变是 E，直到 Z13 消解"
     sources: ["Jaffey et al. 1971, Phys. Rev. C 4, 1889 (U-238, U-235 half-lives)"]
     marker: V
   - id: K05
@@ -68,6 +72,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z14
     evidence: energy conservation plus geometry; laboratory blackbody measurements (to be cited at Z14); the exact SI value of the Stefan-Boltzmann constant follows from h, k, c and is not a test
+    evidence_zh: "能量守恒加几何；实验室黑体测量（在 Z14 引用）；斯特藩–玻尔兹曼常数的 SI 精确值由 h、k、c 导出，不是检验"
     sources: ["CODATA 2022 (Stefan-Boltzmann constant)", "laboratory blackbody measurements [U]"]
     marker: U
   - id: K06
@@ -76,6 +81,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z14
     evidence: mass defects measured in nuclear physics; direct test 1 - Delta(mc^2)/E = (-1.4 +/- 4.4) x 10^-7
+    evidence_zh: "核物理中测得的质量亏损；直接检验 1 - Δ(mc²)/E = (-1.4 ± 4.4) × 10⁻⁷"
     sources: ["Rainville et al. 2005, Nature 438, 1096"]
     marker: V
   - id: K07
@@ -84,6 +90,7 @@ knowledge_blocks:
     classes: [O, L]
     unit: Z22
     evidence: instrument calibration; blackbody (K05)
+    evidence_zh: "仪器定标；黑体（K05）"
     sources: []
     marker: U
   - id: K08
@@ -92,6 +99,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z23
     evidence: laboratory line wavelengths; tests of the relativistic Doppler effect
+    evidence_zh: "实验室谱线波长；相对论多普勒效应的检验"
     sources: []
     marker: U
   - id: K09
@@ -100,6 +108,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z25
     evidence: laboratory and condensed-matter physics
+    evidence_zh: "实验室与凝聚态物理"
     sources: []
     marker: U
   - id: K10
@@ -108,6 +117,7 @@ knowledge_blocks:
     classes: [E]
     unit: Z31
     evidence: not a law; every use is tested where it can be tested
+    evidence_zh: "不是定律；每次使用都在能检验的地方检验"
     sources: []
     marker: U
   - id: K11
@@ -116,6 +126,7 @@ knowledge_blocks:
     classes: [L, E]
     unit: Z43
     evidence: Solar-System tests (light deflection, radar echo delay, Mercury's perihelion); tested domain is the weak field at Solar-System scales, so galaxy and cluster scales and the strong field are E
+    evidence_zh: "太阳系检验（光线偏折、雷达回波延迟、水星近日点）；适用域是太阳系尺度的弱场，所以星系与星系团尺度以及强场为 E"
     sources: ["Bertotti, Iess & Tortora 2003, Nature 425, 374"]
     marker: V
   - id: K12
@@ -124,6 +135,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z51
     evidence: laboratory
+    evidence_zh: "实验室"
     sources: []
     marker: U
   - id: K13
@@ -132,6 +144,7 @@ knowledge_blocks:
     classes: [L]
     unit: Z53
     evidence: accelerator measurements
+    evidence_zh: "加速器测量"
     sources: []
     marker: U
   - id: K14
@@ -140,6 +153,7 @@ knowledge_blocks:
     classes: [L, E]
     unit: Z53
     evidence: laboratory neutron lifetime (beam and bottle experiments); tested domain is laboratory energies, so neutron-proton conversion rates at early-universe temperatures, computed from it through weak-interaction theory, are E until Z53 checks what laboratory tests cover
+    evidence_zh: "实验室中子寿命（束流法与储存瓶法）；适用域是实验室能量，所以由弱相互作用理论算出的、早期宇宙温度下的中子—质子转换速率为 E，直到 Z53 核对实验室检验覆盖的范围"
     sources: []
     marker: U
 
