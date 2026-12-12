@@ -1,0 +1,57 @@
+{
+ "track": "framework",
+ "framework_version": "v1",
+ "entries": [
+  {
+   "id": "z00.solids_age",
+   "kind": "certain",
+   "statement": "The oldest solids of the Solar System formed at least 4500 Myr ago, or the uranium decay rates were not constant over that time, or the U-Pb system of the dated inclusions was not closed.",
+   "statement_zh": "太阳系最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者所测包体的 U–Pb 体系并不封闭。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Pb isotope ratios of CAIs, expressed as the Pb-Pb age 4567.30 +/- 0.16 Myr",
+     "source": "Connelly et al. 2012, Science 338, 651"
+    },
+    {
+     "class": "L",
+     "block": "K04",
+     "what": "U-238 and U-235 half-lives measured in the laboratory",
+     "source": "Jaffey et al. 1971, Phys. Rev. C 4, 1889"
+    },
+    {
+     "class": "M",
+     "what": "Pb-Pb age equation; monotone interval arithmetic at k sigma"
+    }
+   ],
+   "lean": "ledger/SolidsAge.lean"
+  },
+  {
+   "id": "z00.sun_age",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "The Sun is at least 4500 Myr old.",
+   "statement_zh": "太阳至少 4500 Myr 老。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z00.solids_age"
+    },
+    {
+     "class": "E",
+     "what": "uranium decay rates constant over 4.5 Gyr (laboratory half-lives outside their tested domain)"
+    },
+    {
+     "class": "H",
+     "what": "closed U-Pb system of the dated inclusions, initial lead removed by the isochron model"
+    },
+    {
+     "class": "E",
+     "what": "the Sun formed no later than the oldest solids"
+    }
+   ],
+   "needs": "Z13: constancy of decay rates (independent clocks with different decay modes) and closed-system behaviour (isochron linearity, concordance); a link between the Sun's age and the meteorites' that does not assume they formed together",
+   "lean": "ledger/SunAge.lean"
+  }
+ ]
+}
