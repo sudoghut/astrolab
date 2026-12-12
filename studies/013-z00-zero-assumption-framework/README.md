@@ -1,0 +1,300 @@
+# Zero-assumption Z00 · Framework · 零预设 Z00 · 总纲
+
+> Bilingual in one file: each English paragraph is followed by its Chinese counterpart; English is authoritative (rule for the zero-assumption series, AGENTS.md section 2). Web page online: [https://sudoghut.github.io/astrolab/studies/013-z00-zero-assumption-framework/web/](https://sudoghut.github.io/astrolab/studies/013-z00-zero-assumption-framework/web/)
+>
+> 中英合写：每段英文之后紧跟对应的中文，以英文为准（零预设系列的规则，AGENTS.md 第二条）。
+
+> Sections 1–4 are the pre-registration of the whole zero-assumption series (framework v1, 2026-12-12). Later changes are dated amendments with a new framework version; every series study states the framework version it follows. Work plan: [design/030](../../design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md). Handbook: [wiki Zero-Assumption-Astronomy](https://github.com/sudoghut/astrolab/wiki/Zero-Assumption-Astronomy).
+>
+> 第 1–4 节是整个零预设系列的预注册（pre-registration）（总纲 v1，2026-12-12）。以后的改动写成带日期的修订并升级总纲版本；每个系列研究注明它遵循的总纲版本。工作计划见 design/030，手册见 Wiki 页面 Zero-Assumption-Astronomy。
+
+## 1. Question · 问题
+
+Starting from direct observations, laboratory-tested laws and mathematics only, what can be established about space, celestial bodies, energy and time, where does that certainty end, and how far can the frontier be pushed by resolving the assumptions that stand at it?
+
+只从直接观测、实验室检验过的定律和数学出发，关于空间、天体、能量与时间能确立什么？确定性在哪里结束？通过消解站在边界上的假设，边界能被推多远？
+
+Z00 does not answer this by itself. It fixes how the series answers it: what counts as an input, what counts as certain, how the units are ordered like a textbook, how the ledger and its Lean checks work, and how the series talks to current research without letting that talk leak into the main line. Z00 stays `active` for the life of the series; the series studies are `NNN-zNN-<slug>` (main line) and `NNN-zdNN-<slug>` (dialogue track).
+
+Z00 本身不回答这个问题，而是规定系列怎样回答：什么算输入、什么算确定、单元怎样像教材那样排序、账本（ledger）与 Lean 检查怎样工作，以及系列怎样与当前研究对话而不让对话渗入主线。Z00 在系列存续期间一直保持 `active`；系列研究的目录为 `NNN-zNN-<slug>`（主线）与 `NNN-zdNN-<slug>`（对话线）。
+
+**Name.** "Zero-assumption" is not the statistical null hypothesis. An *assumption* here is anything accepted without having been observed or tested: extrapolations (`E`) and hypothesised entities or models (`H`). Observations (`O`) and laboratory-tested laws (`L`) are tested, so they are not assumptions. Zero-assumption means using nothing untested, not using nothing.
+
+**定名。** "零预设"不是统计学的零假设（null hypothesis）。这里的"预设"指未经观测或检验就接受的东西：外推（`E`）与假设的实体或模型（`H`）。观测（`O`）与实验室定律（`L`）是检验过的，不算预设。零预设的意思是不用未经检验的东西，而不是什么都不用。
+
+## 2. Hypothesis and decision criteria · 假设与判据
+
+### 2.1 Admission classes · 准入类别
+
+Every conclusion is derived from inputs of these classes only; each input records its class, source and (for `L`) its tested domain.
+
+每条结论只能由下列类别的输入推出；每个输入记录类别、出处，以及（对 `L`）检验过的适用域。
+
+| Class · 类别 | Name · 名称 | Meaning · 含义 | Certain? · 确定？ |
+|---|---|---|---|
+| `M` | mathematics · 数学 | logic, arithmetic, geometry; proved in Lean or a standard theorem · 逻辑、算术、几何；在 Lean 中证明或为标准定理 | yes · 是 |
+| `O` | direct observable · 直接观测 | measured by an instrument without a physical model of the source: angles and their changes, arrival times, band fluxes, line wavelengths, counts; implies trust in the instrument and its pipeline, whose known systematics enter as floors · 仪器直接测得、不需要关于源的物理模型的量：角度及其变化、到达时间、波段流量、谱线波长、计数；隐含对仪器与管线的信任，已知的管线系统误差作为下限计入 | yes · 是 |
+| `L` | laboratory-tested law · 实验室定律 | a law tested in the laboratory or the Solar System, used only inside its tested domain; it enters as a knowledge block (4.2) · 在实验室或太阳系中检验过的定律，只在检验过的适用域内使用；以知识块进入（4.2） | yes · 是 |
+| `E` | extrapolation · 外推 | a law used outside its tested domain, or a uniformity assumption (physics elsewhere is the same, Copernican principle, isotropy) · 定律用到检验过的适用域之外，或均匀性假设（别处物理相同、哥白尼原理、各向同性） | no · 否 |
+| `H` | hypothesised entity or model · 假设的实体或模型 | not directly observed, introduced to fit data, or a model with free parameters · 没有被直接观测到、为拟合数据而引入的东西，或带自由参数的模型 | no · 否 |
+
+A conclusion of an earlier study enters as `DER` and inherits that entry's class. The class of a conclusion is the weakest class on its chain (`M < O < L < E < H`).
+
+前面研究的结论以 `DER`（derived）进入，继承该条目的类别。一条结论的类别是它依赖链上最弱的那一类（`M < O < L < E < H`）。
+
+### 2.2 Certainty criterion · 确定性判据
+
+A conclusion is **certain** when all four hold:
+
+一条结论**确定（certain）**，当且仅当以下四条同时成立：
+
+- **C1** only `M`, `O`, `L` and certain `DER` inputs, each `L` inside its tested domain with a source.
+  **C1** 只用 `M`、`O`、`L` 与确定的 `DER` 输入，每个 `L` 都在检验过的适用域内并有出处。
+- **C2** it is an inequality or an interval that holds at the conservative end: every numerical input is taken as `value ± (k·σ_stat + δ_sys)` with **k = 5** and `δ_sys` a registered systematic floor; propagation is monotone interval arithmetic, worst case for correlated inputs, no Gaussian combination. An uncertainty whose kind (1σ, 2σ, ...) is not stated is treated as 1σ (the wider choice).
+  **C2** 结论写成不等式或区间，在保守端成立：每个数值输入取 `值 ± (k·σ_统计 + δ_系统)`，**k = 5**，`δ_系统` 为登记过的系统误差下限；用单调的区间算术（interval arithmetic）传播，相关输入取最坏情况，不做高斯合并。没有写明是 1σ 还是 2σ 的误差按 1σ 处理（更宽）。
+- **C3** its chain is a ledger-format Lean module that passes `tests/test_lean_ledger.py` (4.4), with `certain_sufficient` proved.
+  **C3** 推理链是账本格式的 Lean 模块，通过 `tests/test_lean_ledger.py`（4.4），并证明了 `certain_sufficient`。
+- **C4** its inputs come through the guarded fetch channels or from registered compressed products (paper values, constants), with provenance; it can be rerun.
+  **C4** 输入经受守卫的取数通道或来自登记过的压缩数据产品（论文数值、常数），有来源记录（provenance），可以重跑。
+
+`k` is fixed for the series; floors are fixed in each unit's pre-registration before the data are seen.
+
+`k` 对整个系列固定；系统误差下限在各单元看到数据之前的预注册中定下。
+
+### 2.3 Frontiers · 边界
+
+- **Measurement frontier**: the chain uses only `M`/`O`/`L`, but C2 fails further out because precision runs out.
+  **测量边界（measurement frontier）**：推理链只用 `M`/`O`/`L`，但再往外 C2 不成立，因为精度不够。
+- **Inference frontier**: the next step needs an `E` or `H` input and no resolution route (2.4) has succeeded. The Lean countermodel of `certain_insufficient` is the machine evidence.
+  **推理边界（inference frontier）**：下一步需要一个 `E` 或 `H` 输入，且消解途径（2.4）都没有成功。`certain_insufficient` 的 Lean 反例模型（countermodel）是机器证据。
+
+A certain conclusion may be a disjunction ("unseen mass, or gravity departing at low acceleration"); which branch holds is then beyond the frontier.
+
+确定的结论可以是一个析取式（disjunction）（"存在看不见的质量，或引力在低加速度下偏离"）；哪一支成立则在边界之外。
+
+### 2.4 Resolving assumptions · 消解假设
+
+Conditioning on an assumption A ("if A then C") is not the goal; the series tries to remove A's uncertainty. Whenever a chain needs an `E`/`H` input A, try in order:
+
+以假设 A 为条件（"若 A 则 C"）不是目标；本系列要消解 A 本身的不确定性。推理链每需要一个 `E`/`H` 输入 A，依次尝试：
+
+1. **Derive** A from `M`, `O`, `L` and certain `DER` entries; A then becomes a certain entry.
+   **直接推出**：由 `M`、`O`、`L` 与确定的 `DER` 推出 A，A 成为确定条目。
+2. **Replace A by a measurement**: embed A in a family of possibilities and measure the parameter (gravity ∝ 1/rⁿ: measure n). The result is a certain interval; the weaker remaining premise ("gravity belongs to this family") is written out as an input.
+   **换成一次测量**：把 A 放进一族可能性中，测出参数（引力 ∝ 1/rⁿ：测 n）。结果是一个确定的区间；剩下的较弱前提（"引力属于这一族"）作为输入写出。
+3. **Eliminate the alternatives** (2.5).
+   **排除其余可能**（2.5）。
+
+If none succeeds, A stays on the frontier as a ledger entry with what it has been narrowed to and what data would resolve it.
+
+都不成功时，A 作为账本条目留在边界上，记下它被压缩到的范围以及消解它需要的数据。
+
+### 2.5 Elimination: provisional working method (v1) · 排除法：暂行工作方法（v1）
+
+This method is provisional (`provisional-v1`). It is applied and settled with the user in the first units that need it (for example Z14, the Sun's energy source); until then, entries obtained by elimination carry `resolution.method_version: provisional-v1` and are reviewed again when the method is settled.
+
+本方法是暂行的（`provisional-v1`）。在最先用到它的单元（例如 Z14 太阳的能源）中实际应用，并与用户一起定稿；在此之前，用排除法得到的条目标 `resolution.method_version: provisional-v1`，方法定稿时复核。
+
+1. **State the target** A as a claim about a quantity or a class of mechanisms.
+   **陈述目标**：把 A 写成关于一个量或一类机制的断言。
+2. **Partition** the possibilities before the data are seen, in the unit's pre-registration. Prefer a mathematical partition (parameter ranges such as n < 1.9, 1.9 ≤ n ≤ 2.1, n > 2.1), whose exhaustiveness is a theorem. A physical partition (chemical, gravitational, nuclear, ...) must end with a **residual cell**, "anything not listed".
+   **划分可能性**：在看到数据之前、在单元的预注册中划分。优先用数学划分（参数区间，例如 n < 1.9、1.9 ≤ n ≤ 2.1、n > 2.1），其穷尽性是定理。按物理类别划分（化学、引力、核……）时必须以一个**残余格子（residual cell）**"未列出的任何可能"结尾。
+3. **Exclude each cell** with certain entries under C2; each exclusion is a Lean step (the cell's consequence contradicts a certain premise).
+   **逐格排除**：用 C2 下确定的条目排除每个格子；每次排除是一个 Lean 步骤（该格子的后果与一个确定前提矛盾）。
+4. **Treat the residual cell by a property**: instead of listing what else it could be, derive what any remaining possibility must satisfy (for example "releases at least X J/kg"). That property is a certain conclusion; naming the mechanism that has it is a separate step with its own class.
+   **用性质处理残余格子**：不去列举它还可能是什么，而是推出任何剩余的可能都必须满足的性质（例如"每千克至少释放 X 焦耳"）。这个性质是确定结论；指出具有这一性质的机制是另一步，有自己的类别。
+5. **Status**: *eliminated* (every cell, including the residual, excluded or absorbed by the property) counts as certain; *eliminated to a residual* records the certain property and leaves the residual on the frontier; otherwise the attempt is recorded as in resolution.
+   **状态**：*已排除*（包括残余格子在内的每个格子都被排除或被性质吸收）算确定；*排除到残余*记录确定的性质，残余留在边界上；其余情况记为消解中。
+6. **Gatekeeping**: the partition is fixed in the pre-registration; the dual-gate review and the referee are asked specifically "what cell is missing?"; a missing cell found later demotes the entry, with a dated note.
+   **把关**：划分在预注册中固定；双闸审查（dual-gate review）与独立审稿（referee）专门回答"漏了哪个格子？"；以后发现漏格时降级该条目并写明日期。
+
+### 2.6 Ledger entries and verdicts · 账本条目与判定
+
+| Kind · 类型 | Meaning · 含义 | Required · 要求 |
+|---|---|---|
+| `certain` | satisfies C1–C4 · 满足 C1–C4 | class M/O/L; a Lean module with `certain_sufficient` · 类别为 M/O/L；Lean 模块证明 `certain_sufficient` |
+| `frontier` | needed but not certain: a measurement frontier, or an `E`/`H` input not yet resolved · 需要但不确定：测量边界，或尚未消解的 `E`/`H` 输入 | frontier type; `needs` (what would resolve it); a Lean module, if any, with `certain_insufficient` · 边界类型；`needs`（消解所需）；若有 Lean 模块则证明 `certain_insufficient` |
+| `in_resolution` | an assumption being worked on by one of the routes · 正在用某条途径处理的假设 | `resolution.route` |
+| `dialogue_verdict` | a dialogue study's verdict on a published claim · 对话研究对已发表结论的判定 | `verdict` and the claim · `verdict` 与被对话的结论 |
+
+A Lean module and its ledger entry must agree: `certain_sufficient` exactly when the entry is `certain`; the classes of the Lean premises match the entry's inputs.
+
+Lean 模块与账本条目必须一致：恰在条目为 `certain` 时证明 `certain_sufficient`；Lean 前提的类别与条目的输入一致。
+
+### 2.7 Dialogue track · 对话线
+
+Dialogue studies (`zdNN`) confront results of the last five years, inside and outside this repository (top journals and collaboration releases, verified first), with the main-line ledger:
+
+对话研究（`zdNN`）把近五年的研究结果（本仓库内外：顶级期刊与大型合作组的正式发布，先核实）与主线账本对照：
+
+| Verdict · 判定 | Meaning · 含义 |
+|---|---|
+| proved · 证明 | follows from certain main-line entries and `M`/`O`/`L` alone, at the conservative end · 只由主线的确定条目与 `M`/`O`/`L` 推出，并在保守端成立 |
+| refuted · 证伪 | certain main-line entries contradict it (Lean: the premises are inconsistent) · 主线的确定条目与它矛盾（Lean：前提不相容） |
+| extended · 扩展 | neither, but an assumption it rests on is resolved or a quantity narrowed · 两者都不是，但消解了它依赖的一条假设，或压缩了某个量 |
+| beyond the frontier · 在边界之外 | recorded with the assumptions that separate it from the certain ledger · 记录它与确定账本之间隔着的假设 |
+
+**One-way rule**: dialogue entries may cite main-line entries; main-line entries never cite dialogue entries (checked by `astrolab/ledger.py`). Suggestions for the main line go to the TODO backlog.
+
+**单向规则**：对话条目可以引用主线条目，主线条目从不引用对话条目（`astrolab/ledger.py` 检查）。对主线的建议登记到待办池。
+
+### 2.8 What Z00's own run decides · Z00 自身运行的判定
+
+- **F1** framework v1 is structurally valid: classes and k as above; every knowledge block enters at exactly one unit; no unit introduces more than two blocks; prerequisites form a DAG (`ledger.framework_errors` is empty).
+  **F1** 总纲 v1 结构有效：类别与 k 如上；每个知识块恰在一个单元进入；没有单元引入超过两个知识块；前置关系构成有向无环图（DAG）（`ledger.framework_errors` 为空）。
+- **F2** the series ledgers are valid (`ledger.ledger_errors` is empty), including Z00's own examples.
+  **F2** 系列账本有效（`ledger.ledger_errors` 为空），包括 Z00 自己的示例。
+- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago*. Lower bound = 4567.30 − 5·(0.16 + σ_λ) − δ_sys Myr, with σ_λ the age shift from the U-238 half-life uncertainty (relative 0.0024/4.4683, applied linearly to the age) and δ_sys = 10 Myr for what that linear treatment leaves out (U-235 decay constant, uranium isotope ratio). Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
+  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前*。下限 = 4567.30 − 5·(0.16 + σ_λ) − δ_系统 Myr；σ_λ 是 U-238 半衰期的不确定度（相对值 0.0024/4.4683，线性作用于年龄）造成的年龄偏移，δ_系统 = 10 Myr 涵盖线性处理没有计入的部分（U-235 衰变常数、铀同位素比）。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
+- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus the extrapolation "the Sun formed no later than the oldest solids"; Lean must prove `certain_insufficient`.
+  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上外推"太阳不晚于最老的固体形成"；Lean 必须证明 `certain_insufficient`。
+
+X1 and X2 illustrate the format; they anticipate unit Z13, which will redo them with its own pre-registration.
+
+X1、X2 用来示范格式；它们预告了单元 Z13，Z13 会用自己的预注册重做。
+
+## 3. Data (with size estimate) · 数据（附大小估计）
+
+Z00 fetches nothing. Its inputs are verified constants (compressed products), checked against primary sources on 2026-12-12 [V] (details in `log.md`).
+
+Z00 不取数据。输入是已核实的常数（压缩数据产品），2026-12-12 对照原始出处核实 [V]（细节见 `log.md`）。
+
+| Input · 输入 | Source · 出处 | Selection · 选择 | Est. rows / size · 预估行数与大小 |
+|---|---|---|---|
+| G, c, Stefan–Boltzmann constant · G、c、斯特藩–玻尔兹曼常数 | CODATA 2022, NIST CUU pages | three values · 三个值 | `run.py`, < 1 kB |
+| astronomical unit 149 597 870 700 m (exact) · 天文单位（精确） | IAU 2012 Resolution B2 (IAU Transactions XXVIIIB) | one value · 一个值 | < 1 kB |
+| nominal solar values (R, S, L, T_eff, GM) · 太阳名义值 | IAU 2015 Resolution B3, Prša et al. arXiv:1510.07674 | five values · 五个值 | < 1 kB |
+| CAI age 4567.30 ± 0.16 Myr · CAI 年龄 | Connelly et al. 2012, Science 338, 651 | one value · 一个值 | < 1 kB |
+| U-238 half-life (4.4683 ± 0.0024) × 10⁹ yr · U-238 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |
+| series ledgers · 系列账本 | `studies/*-z*/results/ledger.json` (local · 本地) | all · 全部 | < 100 kB |
+
+## 4. Method · 方法
+
+### 4.1 Syllabus (framework v1) · 教学大纲（总纲 v1）
+
+Units go from near to far and from simple to complex; codes are `Z` + part + unit, so units can be inserted inside a part later. Goals, expected frontiers and frontier exits are in `framework.yaml`; pacing rules are in 4.3.
+
+单元由近及远、由简到繁；代号为 `Z` 加部号加单元号，以后可以在部内插入单元。学习目标、预计的边界与前沿出口见 `framework.yaml`；推进节奏见 4.3。
+
+| Unit · 单元 | Title · 标题 | New knowledge blocks · 新知识块 | Prerequisites · 前置 |
+|---|---|---|---|
+| Z11 | Sky geometry and time · 天空的几何与时间 | K01, K02 | — |
+| Z12 | Scale and gravity of the Solar System · 太阳系的尺度与引力 | K03 | Z11 |
+| Z13 | The scale of time · 时间的刻度 | K04 | Z11 |
+| Z14 | The Sun · 太阳 | K05, K06 | Z12, Z13 |
+| Z21 | The sphere of geometric distances · 几何距离球 | — | Z11 |
+| Z22 | Local census and the HR diagram · 近邻普查与赫罗图 | K07 | Z14, Z21 |
+| Z23 | Masses and sizes of stars · 恒星的质量与大小 | — | Z12, Z21 |
+| Z24 | Composition and motion of stars · 恒星的成分与运动 | K08 | Z22 |
+| Z25 | Energy, lifetimes and ends of stars · 恒星的能源、寿命与终点 | K09 | Z14, Z23 |
+| Z26 | Exoplanets · 系外行星 | — | Z23, Z24 |
+| Z31 | Shape of the Milky Way and our place in it · 银河系的形状与我们的位置 | K10 | Z22, Z25 |
+| Z32 | Motion and mass of the Milky Way · 银河系的运动与质量 | — | Z23, Z31 |
+| Z33 | History of the Milky Way · 银河系的历史 | — | Z25, Z31 |
+| Z41 | Beyond parallax · 越出视差 | — | Z21, Z25, Z31 |
+| Z42 | Redshift and expansion · 红移与膨胀 | — | Z24, Z41 |
+| Z43 | Masses of galaxies · 星系的质量 | K11 | Z32, Z42 |
+| Z51 | The cosmic microwave background · 宇宙微波背景 | K12 | Z42 |
+| Z52 | Age and expansion history · 宇宙的年龄与膨胀史 | — | Z13, Z33, Z42, Z51 |
+| Z53 | Origin of the light elements · 轻元素的起源 | K13 | Z14, Z51 |
+| Z54 | The first galaxies · 最早的星系 | — | Z42, Z52 |
+| Z61 | Compact objects · 致密天体 | — | Z23, Z25, Z43 |
+| Z62 | Gravitational waves · 引力波 | — | Z61 |
+
+Parts: 1 the sky and the Solar System, 2 stars, 3 the Milky Way, 4 galaxies, 5 the universe, 6 compact objects and new windows.
+
+六部：一 天空与太阳系，二 恒星，三 银河系，四 星系，五 宇宙，六 极端天体与新窗口。
+
+### 4.2 Knowledge blocks · 知识块
+
+A block enters at the first unit that needs it, with its laboratory evidence and tested domain; a unit introduces at most two. A series unit may use an `L` block only if it enters at that unit or at one of its prerequisites (checked). Sources marked [U] are verified before the unit that introduces the block.
+
+知识块（knowledge block）在第一次需要它的单元进入，同时讲清实验证据与适用域；一个单元最多引入两个。系列单元只能使用在本单元或其前置单元进入的 `L` 知识块（有检查）。标 [U] 的出处在引入该知识块的单元开工前核实。
+
+| Block · 知识块 | Knowledge · 内容 | Class · 类别 | Enters at · 进入单元 | Evidence (source, marker) · 证据（出处与标记） |
+|---|---|---|---|---|
+| K01 | geometry and timekeeping · 几何与计时 | M, O | Z11 | mathematics; SI second · 数学；SI 秒 [U] |
+| K02 | finite, constant speed of light · 光速有限且恒定 | L | Z11 | CODATA 2022: c exact · c 为精确值 [V] |
+| K03 | law of gravitation, entered as a measurement · 引力定律（以测量引入） | L | Z12 | Solar-System orbits; CODATA 2022 G; Lee et al. 2020 PRL 124, 101101 (separations down to 52 μm · 间距小至 52 μm) [V] |
+| K04 | radioactive decay and dating · 放射性衰变与定年 | L | Z13 | Jaffey et al. 1971 [V] |
+| K05 | radiation: inverse square, blackbody · 辐射：平方反比与黑体 | L | Z14 | CODATA 2022 Stefan–Boltzmann constant [V] |
+| K06 | mass–energy and fusion · 质能关系与核聚变 | L | Z14 | Rainville et al. 2005, Nature 438, 1096 [V] |
+| K07 | photometry and colour · 测光与颜色 | O, L | Z22 | instrument calibration · 仪器定标 [U] |
+| K08 | atomic spectra and Doppler effect · 原子光谱与多普勒效应 | L | Z24 | laboratory wavelengths · 实验室波长 [U] |
+| K09 | degenerate matter · 简并物质 | L | Z25 | laboratory physics · 实验室物理 [U] |
+| K10 | uniformity · 均匀性 | E | Z31 | not a law; tested at every use · 不是定律，每次使用都检验 [U] |
+| K11 | general relativity, weak field · 广义相对论（弱场） | L (strong field E · 强场为 E) | Z43 | Bertotti, Iess & Tortora 2003, Nature 425, 374 [V] |
+| K12 | thermodynamics, thermal radiation · 热力学与热辐射 | L | Z51 | laboratory · 实验室 [U] |
+| K13 | nuclear reaction rates · 核反应速率 | L | Z53 | accelerator measurements · 加速器测量 [U] |
+
+### 4.3 Pacing · 推进节奏
+
+- **Textbook progression**: units in syllabus order once their prerequisites are done; independent units may run in parallel. Each part ends with a part summary page in the handbook.
+  **教材式推进**：前置完成后按大纲顺序做单元；相互独立的单元可以并行。每一部结束时在手册中写一篇部的小结。
+- **Toward the frontier**, never blocking the main line: a "frontier exit" section in every unit; assumption resolution (2.4); dialogue studies opened from the dialogue pool after each part; the frontier map on Z00's page.
+  **向前沿拓展**，不阻塞主线：每个单元有"前沿出口"一节；消解假设（2.4）；每一部完成后从对话候选池开放对话研究；Z00 网页上的前沿地图。
+- **Work in progress**: at most one main unit and one dialogue study at a time (suggested; the user may change it).
+  **在制品上限**：同一时间最多一个主线单元与一个对话研究（建议；用户可以调整）。
+- **Revisions**: the syllabus and blocks are revised here with a new framework version; completed units keep their pre-registrations.
+  **修订**：大纲与知识块在这里修订并升级总纲版本；已完成单元的预注册不变。
+
+### 4.4 The ledger and its Lean checks · 账本与 Lean 检查
+
+- Each series study writes `results/ledger.json` (entries as in 2.6; inputs with class, source, block for `L`, `ref` for `DER`) and keeps one Lean module per Lean-checked entry in `ledger/`.
+  每个系列研究写出 `results/ledger.json`（条目如 2.6；输入带类别、出处，`L` 写知识块，`DER` 写 `ref`），并在 `ledger/` 中为每个经 Lean 检查的条目放一个 Lean 模块。
+- `astrolab/ledger.py` computes each entry's class through its chain, and checks C1, references, cycles, block use against the syllabus and the one-way rule.
+  `astrolab/ledger.py` 沿依赖链计算每个条目的类别，检查 C1、引用、循环依赖、知识块的使用是否符合大纲，以及单向规则。
+- The Lean format (template `studies/_template_ledger/`, specification in plan 030 section 11) adapts the paper-study format: fixed block A is `inductive Cls | math | obs | law | der | extrap | hypo`; fixed block B defines `Premises`, `Without` and `Certain` (premises whose class is not `extrap` or `hypo`); required theorems are `final`, `final_nontrivial`, `consistent`, `alone_insufficient`, `<premise>_needed`/`_redundant`, and exactly one of `certain_sufficient` / `certain_insufficient`. Numbers are computed in `run.py` (interval arithmetic, conservative end) and enter Lean as scaled integer thresholds bound to results by `NUM[...]`. `tests/test_lean_ledger.py` scans, builds outside Dropbox, audits, and checks that each module agrees with its ledger entry.
+  Lean 格式（模板 `studies/_template_ledger/`，规格见计划 030 第 11 节）改自论文研究的格式：固定块 A 为 `inductive Cls | math | obs | law | der | extrap | hypo`；固定块 B 定义 `Premises`、`Without` 与 `Certain`（类别不是 `extrap` 或 `hypo` 的前提）；必须证明 `final`、`final_nontrivial`、`consistent`、`alone_insufficient`、每个前提的 `_needed`/`_redundant`，以及恰好一个 `certain_sufficient` / `certain_insufficient`。数值在 `run.py` 中用区间算术算好、取保守端，以放大后的整数阈值进入 Lean，用 `NUM[...]` 绑定到结果。`tests/test_lean_ledger.py` 扫描源码、在 Dropbox 之外构建、审计，并核对每个模块与其账本条目一致。
+- Cross-study references use option (a): `DER[<entry id>]` in the Lean doc comment, checked against the ledgers; whether modules may import each other (option b) is decided after part 2.
+  跨研究引用用方案 (a)：Lean 文档注释中写 `DER[<条目编号>]`，对照账本检查；是否允许模块互相引用（方案 b）在第二部之后决定。
+
+### 4.5 Z00's run · Z00 的运行
+
+`run.py` reads `framework.yaml`, checks F1, computes X1's bound from `PARAMS` (k, δ_sys) and the constants, writes Z00's own `results/ledger.json` (X1, X2), loads every series ledger, checks F2, and writes `results/framework.json` (the framework as published), `results/examples.json` (X1's numbers), `results/ledger_all.json` (the aggregated ledger and frontier) and `results/summary.json`.
+
+`run.py` 读取 `framework.yaml`，检查 F1，由 `PARAMS`（k、δ_系统）与常数算出 X1 的下限，写出 Z00 自己的 `results/ledger.json`（X1、X2），载入所有系列账本，检查 F2，并写出 `results/framework.json`（发布的总纲）、`results/examples.json`（X1 的数字）、`results/ledger_all.json`（汇总账本与边界）与 `results/summary.json`。
+
+## 5. Results · 结果
+
+Filled after running.
+
+运行后填写。
+
+## 6. Referee notes · 审稿意见
+
+Z00 stays active and is not marked reproduced or concluded, so no referee is required yet. The framework is reviewed through the dual-gate review of each stage (plan 030 execution log); the first units ask the referee to check class labels and missing elimination cells.
+
+Z00 保持 active，不标为 reproduced 或 concluded，所以暂不需要独立审稿。总纲经每个环节的双闸审查（见计划 030 执行记录）；最初的单元会请审稿人核对类别标注与排除法是否漏格。
+
+## 7. Open questions · 开放问题
+
+- The elimination method (2.5) is provisional; settle it in the first units that use it.
+  排除法（2.5）是暂行的，在最先使用它的单元中定稿。
+- Lean cross-study imports (option b) and integer arithmetic inside Lean (unit conversions checked by `decide`) are undecided; whether Lean 4.35's core library has rationals is unverified.
+  Lean 跨研究引用（方案 b）与 Lean 内的整数算术（用 `decide` 检查单位换算）尚未决定；Lean 4.35 核心库是否有有理数未核实。
+- `O` implies trust in instrument pipelines; how far that trust should be itemised (per catalogue, per systematic) is open.
+  `O` 隐含对仪器管线的信任；这种信任要细分到什么程度（按星表、按系统误差）尚未确定。
+
+## 8. Exploring via chat · 对话探索
+
+How a coding agent answers "what if" questions about this study without touching `results/` (rules: AGENTS.md section 2).
+
+编程智能体怎样在不改动 `results/` 的前提下回答关于本研究的"如果……会怎样"（规则见 AGENTS.md 第二条）。
+
+| Knob (`PARAMS`) · 参数 | Meaning · 含义 | Safe range · 安全范围 | Cache only, or new data (size)? · 只用缓存还是新数据（大小）？ |
+|---|---|---|---|
+| `k` | multiple of σ in the conservative interval · 保守区间中 σ 的倍数 | 1–10 | no data · 不取数据 |
+| `x1_floor_myr` | δ_sys of example X1 (Myr) · 示例 X1 的系统误差下限 | 0–50 | no data · 不取数据 |
+| `x1_threshold_myr` | the age X1 asserts (Myr) · X1 断言的年龄 | 4000–4567 | no data · 不取数据 |
+
+- Rerun with an override: `python -m astrolab explore 013-z00-zero-assumption-framework --tag <topic> --set k=3` (outputs in `explore/<date>-<topic>/`, not committed; under a second).
+  带覆盖值重跑：如上命令（输出在 `explore/<日期>-<主题>/`，不入库；不到一秒）。
+- Analyses `run.py` does not cover: a script `explore/<name>.py` with `def main(ctx)`, run with `python -m astrolab explore 013-z00-zero-assumption-framework --tag <topic> --script explore/<name>.py`.
+  `run.py` 不涵盖的分析：写一个带 `def main(ctx)` 的脚本 `explore/<名>.py`，用 `--script` 运行。
+- Results files and keys: `results/examples.json` (`x1.lower_myr`, `x1.certain`), `results/ledger_all.json` (`entries`, `frontier`, `counts`), `results/framework.json` (`units`, `knowledge_blocks`), `results/summary.json` (`f1_ok`, `f2_ok`, `errors`).
+  结果文件与键：同上。
+- Example questions: "how strict could k be before X1 stops being certain?" (`--set k=...`); "which units can start now?" (`results/framework.json`, prerequisites and status); "what stands on the frontier?" (`results/ledger_all.json` `frontier`).
+  示例问题："k 取多大时 X1 不再确定？"（`--set k=...`）；"现在哪些单元可以开工？"（`results/framework.json` 的前置与状态）；"边界上有什么？"（`results/ledger_all.json` 的 `frontier`）。
+- Findings that change what we know go into `log.md` and the handbook on a branch.
+  改变认识的发现写进 `log.md` 与手册，走分支。

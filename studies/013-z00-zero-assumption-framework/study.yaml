@@ -1,0 +1,21 @@
+title: "Zero-assumption Z00 · Framework"
+title_zh: "零预设 Z00 · 总纲"
+id: "013-z00-zero-assumption-framework"
+level: X              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
+status: active                # planned | active | reproduced | concluded | paused | abandoned
+created: 2026-12-12
+question: "Starting from direct observations, laboratory-tested laws and mathematics only, what can be established about space, celestial bodies, energy and time, where does that certainty end, and how far can the frontier be pushed by resolving the assumptions that stand at it?"
+question_zh: "只从直接观测、实验室检验过的定律和数学出发，关于空间、天体、能量与时间能确立什么？确定性在哪里结束？通过消解站在边界上的假设，边界能被推多远？"
+claims: []                    # claim ids in atlas/claims/ this study reproduces or tests
+milestone: null               # roadmap milestone id, e.g. M1
+papers: []                    # paper studies: arXiv ids, e.g. ["2209.06833"]; otherwise leave empty
+wiki: Zero-Assumption-Astronomy   # the series handbook hub (plan 030 section 4.5)
+series: zero-assumption       # plan 030: zero-assumption series (main zNN, dialogue zdNN)
+track: framework              # framework | main | dialogue
+
+# Z00 is the framework of the series: it spans the scales of the whole syllabus (1 AU to the CMB)
+# and has no sky footprint of its own.
+footprint:
+  scale: {min_pc: 4.848e-6, max_pc: 1.4e+10, note: "the syllabus spans 1 AU (Solar System, Z11) to the cosmic microwave background (Z51); Z00 itself fetches no data"}
+  sky: {mode: none}
+  data: ["CODATA 2022 constants (NIST)", "IAU 2012 B2 astronomical unit", "IAU 2015 B3 nominal solar values", "Connelly et al. 2012 CAI age", "Jaffey et al. 1971 U-238 half-life", "series ledgers (local results/ledger.json)"]
