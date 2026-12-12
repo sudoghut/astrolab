@@ -144,13 +144,14 @@ def z11_ledger(fw_version, d, certain):
                 "what_zh": "一年中太阳的黄纬始终小于 1 角秒（运动在黄道面内）",
                 "source": "JPL Horizons API, same series"}
     math_in = {"class": "M", "what": "kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a "
-                                     "steady frame, the bound s <= (rho - 1)/pi; monotone interval arithmetic",
-               "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；单调区间算术"}
+                                     "steady frame, the bound s <= (rho - 1)/pi; K within w of the classical amplitude; the frame rotation "
+                                     "in P and in the measured rate, bounded with r_bar_t <= rho r_bar_lambda; monotone interval arithmetic",
+               "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；K 在经典幅度的 w 以内；参考架转动进入 P 与测得的角速度，用 r̄_t ≤ ρ r̄_λ 界定；单调区间算术"}
     template_h = {"class": "H", "what": f"for some K, at every time of the year Earth's velocity relative to the Sun equals the "
                                         f"pattern K(t_hat - <t_hat>) to within {w} km/s, and a classical reduction of error-free "
-                                        f"star positions over the year would return an amplitude within {w} km/s of K",
+                                        f"star positions over the observing epoch around 1900 would return an amplitude within {w} km/s of K",
                   "what_zh": f"存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，"
-                             f"并且对一年中无误差的恒星位置做经典归算，得到的幅度与 K 相差不超过 {w} km/s"}
+                             f"并且对 1900 年前后观测时代的无误差恒星位置做经典归算，得到的幅度与 K 相差不超过 {w} km/s"}
     frame_h = {"class": "H", "what": f"the star frame rotates by less than {om} arcsec per year relative to inertial space",
                "what_zh": f"恒星参考架相对于惯性空间每年转动不到 {om} 角秒"}
     distance = {

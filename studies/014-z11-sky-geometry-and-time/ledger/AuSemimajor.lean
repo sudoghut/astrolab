@@ -28,7 +28,7 @@ inductive Cls where
 structure Vocab where
   /-- Upper end of the ratio of the Sun's fastest to slowest daily motion among the stars, in hundredths. -/
   rho_hi_c : Nat
-  /-- For some amplitude K, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K. -/
+  /-- For some amplitude K, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K. -/
   TemplateHolds : Prop
   /-- The star frame rotates by less than 1 arcsec per year relative to inertial space. -/
   FrameSteady : Prop
@@ -43,7 +43,7 @@ structure Vocab where
 inductive Field where
   /-- DER[z11.sun_distance] around 1900 the longitude-averaged distance lies between 148.0 and 151.5 million km, or the pattern fails, or the star frame rotates -/
   | der_distance
-  /-- HYPO Earth's velocity relative to the Sun follows the classical aberration pattern to 0.1 km/s all year, which needs dynamics (Z12) or a modern test of its shape -/
+  /-- HYPO Earth's velocity relative to the Sun follows the classical aberration pattern to 0.1 km/s all year, and a classical reduction of error-free star positions returns its amplitude to within 0.1 km/s, which needs dynamics (Z12) or a modern test of its shape -/
   | hypo_template
   /-- HYPO the star frame rotates by less than 1 arcsec per year relative to inertial space, which needs the extragalactic frame -/
   | hypo_frame

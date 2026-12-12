@@ -42,7 +42,7 @@ structure Vocab where
   lat_max_mas : Nat
   /-- Light reaches an observer moving at v from a direction displaced toward v by v_perp / c. -/
   AberrationLaw : Prop
-  /-- For some amplitude K, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K. -/
+  /-- For some amplitude K, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K. -/
   TemplateHolds : Prop
   /-- The star frame rotates by less than 1 arcsec per year relative to inertial space. -/
   FrameSteady : Prop

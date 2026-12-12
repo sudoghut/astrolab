@@ -40,9 +40,9 @@ If Earth went round the Sun on a circle at constant speed v in one year P, the c
 
 `r̄_λ = (P / 2π) · K (1 − s²)`
 
-where K is the pattern's amplitude (κc) and s measures how lopsided the Sun's yearly motion is. s is bounded by the unevenness of the Sun's daily motion: s ≤ (ρ − 1)/π, where ρ is the ratio of the fastest to the slowest daily motion (1.069). So the uneven pace you see in January and July limits the correction to about 0.1 %.
+where K is the pattern's amplitude (within 0.1 km/s of κc) and s measures how lopsided the Sun's yearly motion is. s is bounded by the unevenness of the Sun's daily motion: s ≤ (ρ − 1)/π, where ρ is the ratio of the fastest to the slowest daily motion (1.070 in 1900). So the uneven pace you see in January and July limits the correction to about 0.1 %.
 
-其中 K 是样式的幅度（κc），s 衡量太阳一年中的运动有多偏。s 受太阳每日移动的不均匀程度限制：s ≤ (ρ − 1)/π，ρ 是每日移动最快与最慢之比（1.069）。所以你在一月和七月看到的步子不均，把修正限制在约 0.1 % 以内。
+其中 K 是样式的幅度（与 κc 相差不超过 0.1 km/s），s 衡量太阳一年中的运动有多偏。s 受太阳每日移动的不均匀程度限制：s ≤ (ρ − 1)/π，ρ 是每日移动最快与最慢之比（1900 年为 1.070）。所以你在一月和七月看到的步子不均，把修正限制在约 0.1 % 以内。
 
 ### Why "certain" is a disjunction · 为什么"确定"是一个析取式
 
