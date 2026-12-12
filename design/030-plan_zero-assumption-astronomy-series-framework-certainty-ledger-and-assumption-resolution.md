@@ -371,7 +371,43 @@ Z00 不取观测数据。
 - **结论会显得"弱"**：不等式和析取式比最佳拟合值弱。这正是本系列的意图，手册要讲清楚为什么。
 - **范围蔓延**：长期系列容易一直开着。每个系列研究独立收尾、独立审稿；研究路线只在修订本计划时扩充。
 
-## 10. 执行记录
+## 10. 账本格式规格（ledger specification, v1）
+
+本节是第 4.2、4.4 节与 Z00 README 第 4.4 节所说的"精确规格"（执行记录中"第 11 节"的早期写法即指本节）。代码是 `astrolab/ledger.py`（账本与总纲的校验）与 `tests/test_lean_ledger.py`（Lean 模块），测试是 `tests/test_ledger.py`（不联网的合成用例）与 `tests/test_lean_ledger.py`；规格与代码不一致时以代码为准，并在同一个 PR 中改正本节。
+
+### 10.1 `results/ledger.json`
+
+每个系列研究的 `run.py` 写出一个账本文件：
+
+| 字段 | 内容 |
+|---|---|
+| `track` | `framework`（只有 Z00）、`main`（`zNN`）或 `dialogue`（`zdNN`，且只有它们） |
+| `framework_version` | 遵循的总纲版本；与当前版本不同时报错（重跑，或写明为什么停在旧版本） |
+| `entries[]` | 条目列表 |
+
+条目字段：`id`（`z11.name` 形式，前缀为本研究代号，全系列唯一）；`kind`（`certain`、`frontier`、`in_resolution`、`dialogue_verdict`，最后一种当且仅当对话研究）；`statement` 与 `statement_zh`（后者含中文）；`inputs[]`，每项有 `class`（`M`/`O`/`L`/`E`/`H`/`DER`）、`what`（`DER` 以外必填）、`source`（`O`、`L` 必填）、`block`（`L` 必填，须为总纲中含 `L` 类的知识块，并在本单元的前置闭包（prerequisite closure）中进入；Z00 豁免）、`ref`（`DER` 必填，指向已存在的条目）；`lean`（`ledger/<Name>.lean`，`certain` 必填）；`frontier`（`measurement`/`inference`）与 `needs`（`frontier` 必填）；`resolution.route`（`derive`/`measure`/`eliminate`，`in_resolution` 必填；排除法另记 `resolution.method_version`）；`verdict` 与 `claim`（对话判定必填）；`class`（可选，若写则必须等于沿链计算的类别）。
+
+跨条目的检查：`DER` 解析到被引条目的类别，检测循环与悬空引用；条目的类别是链上最弱的类别；`certain` 的类别必须是 `M`/`O`/`L`，且只能引用 `certain` 条目；推理边界（`inference`）的链上必须有 `E`/`H`；主线不得引用对话条目（单向规则）。
+
+### 10.2 Lean 模块（`studies/<id>/ledger/`）
+
+- 目录只放 `lakefile.toml`、`lean-toolchain`（与模板 `studies/_template_ledger/ledger/` 完全相同；工具链与论文研究模板相同）和若干驼峰命名（CamelCase）的 `.lean` 模块，每个经 Lean 检查的条目一个模块，由该条目的 `lean` 字段指向；每个模块都必须有条目指向它。
+- 每个模块 `namespace Ledger`，单独作为 `Ledger.lean` 构建，所以模块之间不互相引用；跨研究引用用 `DER[<条目编号>]` 写在文档注释中（第 4.4 节方案 (a)）。
+- 固定块 A：`inductive Cls | math | obs | law | der | extrap | hypo`（`deriving DecidableEq`）。固定块 B：`Premises`、`Without`，以及 `Certain v := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo → prem f v`。两块逐字不得改动。
+- `Vocab`、`Field`、`cls`、`prem`、`Conclusion` 的规则与论文研究格式（design/007 第 2.2 节）相同：词项只能是原子；前提是 `Field` 的无参数构造子，`cls` 与 `prem` 每个构造子一条等式；`prem` 与 `Conclusion` 只用 `Vocab` 字段、逻辑联结词、整数字面量与比较；前提不在最外层用 `∧`；禁用的词元、属性、字符串与 `import` 等同第 2.2 节。
+- 前提的文档注释以类别标签开头：`MATH`、`OBS <出处>`、`LAW[Kxx] <内容>`、`DER[<条目编号>]`、`EXTRAP <内容>`、`HYPO <内容>`，标签必须与 `cls` 一致；`OBS` 的内容只能是原子、其否定或比较。形如"字段 比较 字面量"的前提可以带 `NUM[results/<文件>.json:<键> <比较> <值>]`，比较与阈值必须与 Lean 中一致（Lean 中的整数阈值可以是放大 10ᵏ 倍的值）；研究状态为 active 及以后时结果文件与键必须存在并满足比较。
+- 必须证明：`final`、`final_nontrivial`、`consistent`、`alone_insufficient`、每个前提的 `<前提>_needed` 或 `<前提>_redundant`，以及恰好一个 `certain_sufficient`（`∀ v, Certain v → Conclusion v`）或 `certain_insufficient`（其否定）。公理只允许 `propext`、`Quot.sound`、`Classical.choice`。
+- 注意：文档注释中的 `+/-` 会被 Lean 读成嵌套注释的开头，写成"uncertainty"或"plus or minus"。
+
+### 10.3 模块与条目一致
+
+`tests/test_lean_ledger.py` 在 Dropbox 之外构建每个模块（`lake build --wfail`），用不导入该模块的 `tests/lean_audit/LedgerAudit.lean` 审计固定块、陈述与公理，再核对：`certain_sufficient` 当且仅当条目为 `certain`；Lean 前提的类别集合（`M` 除外）等于条目输入的类别集合（`M` 除外）；`DER[...]` 的集合等于条目 `DER` 输入的 `ref` 集合；`LAW[...]` 的知识块集合等于条目 `L` 输入的 `block` 集合。工具链未安装时测试跳过而不是下载。
+
+### 10.4 机器检查不管的事
+
+前提的编码是否忠实于出处、`L` 是否真的用在检验过的适用域内、排除法的划分是否漏格、系统误差下限是否有依据：这些由双闸审查与独立审稿负责（Z00 README 第 2.5、6 节）。
+
+## 11. 执行记录
 
 - 2026-12-12：用户提出立项。登记 T-098，建分支 `feat/t098-ground-up-astronomy-plan`，写出本计划草案，等待用户对第 8 节的决定。
 - 2026-12-12：用户补充"Lean 还要大胆地对未知做推论"，并澄清零假设的意思是消解假设本身的不确定性，而不是以假设为条件往前推。据此加入第 2.5 节（直接推出、换成测量、排除其余可能；消解不了时记录残余）、第 3.1 节与账本条目类型；排除法的工作方式按用户决定先讨论几轮、通过实践再定（D6）。
@@ -387,3 +423,5 @@ Z00 不取观测数据。
 - 2026-12-12：环节 1 第 2 闸第 2 轮：严重 1 项（X1 下限对应的铀同位素比误差），核对后为 Codex 的灵敏度算错（漏了 e^{λt}/(e^{λt} − 1) 因子），改为由 `run.py` 计算、测试用数值导数复核；次要 1 项（K14 的适用域）已改。进入第 3 轮。
 - 2026-12-12：环节 1 第 2 闸第 3 轮：Codex 撤回上一轮的算术；新的严重 1 项（共同的铀同位素比校准偏差），以 Hiess 等 2012 的参考值 137.818 ± 0.045 界定，已写入。进入第 4 轮。
 - 2026-12-12：环节 1 第 2 闸第 4 轮：严重 1 项（共同校准偏差），以 IRMM-3636 双稀释剂的重量法定值（0.016 %，Richter 等 2008）界定，已写入。进入第 5 轮。
+- 2026-12-12：环节 1 第 2 闸第 5 轮：严重 0 项（次要 1 项：校准的溯源，留给 Z13 核对）。**环节 1 通过双闸**（第 1 闸 3 轮、第 2 闸 5 轮；Codex 均用代理模式）。
+- 2026-12-12：写入第 10 节账本格式规格（执行记录改为第 11 节）。

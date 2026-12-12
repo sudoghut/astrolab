@@ -101,7 +101,7 @@ def framework_errors(fw: dict[str, Any]) -> list[str]:
             errs.append(f"framework: block {bid}: classes must be a non-empty list from {CLASSES}")
         if b.get("unit") not in unit_by:
             errs.append(f"framework: block {bid} enters at unknown unit {b.get('unit')!r}")
-        for f in ("name", "name_zh", "evidence"):
+        for f in ("name", "name_zh", "evidence", "evidence_zh"):
             if not isinstance(b.get(f), str) or not b[f].strip():
                 errs.append(f"framework: block {bid}: {f} missing")
         if b.get("marker") not in ("V", "U"):

@@ -1,4 +1,4 @@
-"""Machine checks for the Lean ledger modules of the zero-assumption series (plan 030 section 11;
+"""Machine checks for the Lean ledger modules of the zero-assumption series (plan 030 section 10;
 framework Z00, README section 4.4).
 
 A series study keeps one Lean module per Lean-checked ledger entry in `ledger/` (namespace `Ledger`).

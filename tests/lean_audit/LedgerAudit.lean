@@ -1,5 +1,5 @@
 /-
-Environment-level audit of one ledger module of a zero-assumption series study (plan 030 section 11;
+Environment-level audit of one ledger module of a zero-assumption series study (plan 030 section 10;
 adapted from Audit.lean, the paper-study audit of design/007 section 2.2).
 
 Run inside the built Lake project:  lake env lean Audit.lean
