@@ -2,7 +2,10 @@
 
 The Earth-Sun distance from the annual aberration of starlight, the sidereal year, the range of the
 Sun's daily motion among the stars and the laboratory-tested speed of light, at the conservative
-ends of framework v1 (k = 5). Pre-registration: README sections 1-4 (2026-12-12).
+ends of framework v1 (k = 5). Pre-registration: README sections 1-4 (2026-12-12). Amendment 3
+(framework v2, T-104) adds the dialogue layer (README 2.4, 4.5) and the exploration layer: the ratio of
+the largest to the smallest Earth-Sun distance over 2020 from the Sun's apparent size in SDO/HMI
+images, without any law of gravitation (README 2.5, 4.6).
 
 Run with:      python -m astrolab run 014-z11-sky-geometry-and-time
 Explore with:  python -m astrolab explore 014-z11-sky-geometry-and-time --tag <topic> --set KEY=VALUE
@@ -21,6 +24,13 @@ PARAMS = {
     "rho_floor": 0.03,           # delta_sys added to the measured ratio of the Sun's fastest to slowest daily motion
     "horizons_start": "1900-01-01",  # inside the epoch of the primary kappa (1889-1911; referee point 2)
     "horizons_stop": "1901-01-01",
+    # amendment 3 (README 2.5, 4.6)
+    "shape_eps": 1e-3,           # size of the excluded alternative: change of (Sun's limb radius / HMI image scale) over the year
+    "sdo_offset_km": 42200.0,    # SDO's largest distance from the geocentre (inclined geosynchronous orbit, 42 164 km)
+    "sdo_min_sun_km": 1.0e8,     # lower bound on any Sun-SDO distance used to scale the offset
+    "shape_k": 5,                # multiple of the limb-fit scatter added at each extreme
+    "shape_year": 2020,
+    "min_valid_days": 300,
 }
 
 # Verified inputs (README section 3, log.md 2026-12-12).
@@ -44,6 +54,22 @@ ARCSEC = math.pi / (180 * 3600)
 DAY_S = 86400.0
 IAU_AU_KM = 149597870.7                    # IAU 2012 B2, comparison only
 ECC_COMPARE = 0.0167                       # NSSDCA Earth fact sheet, comparison only
+
+HMI_KEYS = ("http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?ds=hmi.Ic_720s[{year}.01.01_00:00:00_TAI/{days}d@1d]"
+            "&op=rs_list&key=T_REC,RSUN_OBS,CDELT1,DSUN_OBS,QUALITY")
+HORIZONS_DIST = ("https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27"
+                 "&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27"
+                 "&START_TIME=%27{start}%27&STOP_TIME=%27{stop}%27&STEP_SIZE=%271%20d%27"
+                 "&QUANTITIES=%2720,31%27&RANGE_UNITS=%27KM%27&CSV_FORMAT=%27YES%27")
+NUMERIC_FLOOR = 1e-5                        # README 4.6 step 1 (arcsin vs angle, keyword rounding)
+# Dialogue claims (README 2.4; verified, log.md 2026-12-12)
+GLIDE_UAS_PER_YR = 5.05                     # Klioner et al. 2021, A&A 649, A9
+ACCEL_M_S2 = 2.32e-10                       # same
+PRIMARY_PROGRAMME_YR = 22                   # Doolittle's series 1889-1911
+EPOCH_SPAN_YR = 120                         # 1900 to 2020
+BRIGHT_SPIN_UAS_PER_YR = 80.0               # Gaia-CRF3 paper, citing Cantat-Gaudin & Brandt 2021
+CRF3_SPIN_UAS_PER_YR = 0.8                  # Gaia Collaboration, Klioner et al. 2022, A&A 667, A148
+YEAR_S = 365.25 * 86400.0
 
 HORIZONS = ("https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27"
             "&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27"
@@ -112,6 +138,121 @@ def distance_bounds(kappa_lo, kappa_hi, year_lo_d, year_hi_d, rho_hi, w_kms, ome
     return {"K_lo_kms": k_lo, "K_hi_kms": k_hi, "s_max": s_max, "frame_frac": frame_frac,
             "monotone": k_lo * (1 - s_max ** 2) > w_kms, "lo_km": lo, "hi_km": hi,
             "au_hi_km": hi / math.sqrt(1 - s_max ** 2)}
+
+
+def hmi_radii(text):
+    """Daily (date, R) with R = RSUN_OBS / CDELT1, the Sun's measured radius in HMI pixels (JSOC keyword
+    documentation: for HMI, CDELT1 = IM_SCALE is computed from the limb-fit R_SUN and DSUN_OBS, and
+    RSUN_OBS = arcsin(RSUN_REF / DSUN_OBS); so RSUN_OBS / CDELT1 = R_SUN). QUALITY != 0 or missing values dropped.
+    Also returns DSUN_OBS (m, DE441-based; dialogue only)."""
+    import json
+    kw = {k["name"]: k["values"] for k in json.loads(text)["keywords"]}
+    out = []
+    for t, r, c, d, q in zip(kw["T_REC"], kw["RSUN_OBS"], kw["CDELT1"], kw["DSUN_OBS"], kw["QUALITY"]):
+        try:
+            r, c, d, qv = float(r), float(c), float(d), int(q, 16)
+        except (TypeError, ValueError):
+            continue
+        if qv != 0 or not (r > 0 and c > 0 and d > 0) or not all(map(math.isfinite, (r, c, d))):
+            continue
+        out.append({"t_rec": t, "day": _day_index(t), "R_px": r / c, "dsun_m": d})
+    return out
+
+
+def _day_index(t_rec):
+    """Day of the year (0-based) from a JSOC T_REC such as 2020.03.01_00:00:00_TAI."""
+    import datetime
+    d = datetime.date(int(t_rec[0:4]), int(t_rec[5:7]), int(t_rec[8:10]))
+    return (d - datetime.date(d.year, 1, 1)).days
+
+
+def shape_interval(days, eps, sdo_offset_km, sdo_min_sun_km, k):
+    """Conservative interval of Q = largest / smallest Earth-Sun distance (README 4.6)."""
+    days = sorted(days, key=lambda x: x["day"])
+    R = [x["R_px"] for x in days]
+    idx = {x["day"]: i for i, x in enumerate(days)}
+    i_max = max(range(len(R)), key=lambda i: R[i])   # largest image: smallest distance
+    i_min = min(range(len(R)), key=lambda i: R[i])
+    # scatter of the limb fit from second differences over consecutive days
+    sd = [R[i + 1] - 2 * R[i] + R[i - 1] for i in range(1, len(R) - 1)
+          if days[i + 1]["day"] - days[i]["day"] == 1 and days[i]["day"] - days[i - 1]["day"] == 1]
+    sigma = math.sqrt(sum(v * v for v in sd) / len(sd) / 6.0)
+
+    def samp(i):
+        nb = [j for j in (i - 1, i + 1) if 0 <= j < len(R) and abs(days[j]["day"] - days[i]["day"]) == 1]
+        return max(abs(R[j] - R[i]) / R[i] for j in nb) if nb else float("inf")
+
+    def full_neighbourhood(i):
+        d0 = days[i]["day"]
+        return all((d0 + j) in idx for j in range(-5, 6) if 0 <= d0 + j <= days[-1]["day"])
+
+    a = k * sigma + samp(i_max) * R[i_max]
+    b = k * sigma + samp(i_min) * R[i_min]
+    delta_sdo = sdo_offset_km / sdo_min_sun_km
+    ratio = R[i_max] / R[i_min]
+    q_lo = (R[i_max] - a) / (R[i_min] + b) * (1 - eps) / (1 + eps) * (1 - delta_sdo) / (1 + delta_sdo) * (1 - NUMERIC_FLOOR)
+    q_hi = (R[i_max] + a) / (R[i_min] - b) * (1 + eps) / (1 - eps) * (1 + delta_sdo) / (1 - delta_sdo) * (1 + NUMERIC_FLOOR)
+    return {"n_valid_days": len(R), "R_max_px": R[i_max], "R_min_px": R[i_min],
+            "day_of_R_max": days[i_max]["t_rec"], "day_of_R_min": days[i_min]["t_rec"],
+            "ratio_measured": ratio, "sigma_px": sigma, "samp_max": samp(i_max), "samp_min": samp(i_min),
+            "delta_sdo": delta_sdo, "eps": eps, "numeric_floor": NUMERIC_FLOOR,
+            "extremes_covered": full_neighbourhood(i_max) and full_neighbourhood(i_min),
+            "q_lo": q_lo, "q_hi": q_hi,
+            "ecc_lo": (q_lo - 1) / (q_lo + 1), "ecc_hi": (q_hi - 1) / (q_hi + 1)}
+
+
+def product_stability(days):
+    """Dialogue D1 (an H input): R_px times DE441's Sun-SDO distance over the year, relative to its mean;
+    peak-to-peak and a least-squares fit of mean + trend + annual sinusoid."""
+    import numpy as np
+    t = np.array([x["day"] for x in days], float)
+    g = np.array([x["R_px"] * x["dsun_m"] for x in days])
+    rel = g / g.mean() - 1
+    w = 2 * math.pi / 365.25
+    A = np.column_stack([np.ones_like(t), t - t.mean(), np.cos(w * t), np.sin(w * t)])
+    coef, *_ = np.linalg.lstsq(A, rel, rcond=None)
+    resid = rel - A @ coef
+    return {"peak_to_peak": float(rel.max() - rel.min()), "rms": float(rel.std()),
+            "annual_amplitude": float(math.hypot(coef[2], coef[3])), "trend_per_year": float(coef[1] * 365.25),
+            "resid_rms": float(resid.std()), "below_eps": bool(rel.max() - rel.min() < PARAMS["shape_eps"])}
+
+
+def horizons_dist_lon(text):
+    """Distance (km) and ecliptic longitude (deg) of the Sun from Horizons quantities 20 and 31."""
+    body = text.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
+    dist, lon = [], []
+    for line in body.strip().splitlines():
+        nums = []
+        for c in [c.strip() for c in line.split(",")][1:]:
+            try:
+                nums.append(float(c))
+            except ValueError:
+                continue
+        dist.append(nums[0])   # delta (km), deldot, ObsEcLon, ObsEcLat
+        lon.append(nums[2])
+    return dist, lon
+
+
+def longitude_average(dist, lon):
+    """(1/2 pi) times the integral of the distance over one full turn of longitude (trapezoid rule)."""
+    unwrapped = [lon[0]]
+    for a, b in zip(lon, lon[1:]):
+        unwrapped.append(unwrapped[-1] + ((b - a) + 180.0) % 360.0 - 180.0)
+    total, end = 0.0, unwrapped[0] + 360.0
+    for i in range(len(dist) - 1):
+        l0, l1 = unwrapped[i], unwrapped[i + 1]
+        if l1 >= end:
+            frac = (end - l0) / (l1 - l0)
+            d_end = dist[i] + frac * (dist[i + 1] - dist[i])
+            total += 0.5 * (dist[i] + d_end) * (end - l0)
+            return total / 360.0
+        total += 0.5 * (dist[i] + dist[i + 1]) * (l1 - l0)
+    raise ValueError("the series does not cover one full turn of longitude")
+
+
+def _plus_days(date, n):
+    import datetime
+    return (datetime.date.fromisoformat(date) + datetime.timedelta(days=n)).isoformat()
 
 
 def thresholds(kappa, year, rho_hi, lat_arcsec):
@@ -219,6 +360,96 @@ def z11_ledger(fw_version, d, certain):
             "entries": [distance, template, frame, au, precision]}
 
 
+def v2_entries(shape, dlg):
+    """Amendment 3: the exploration entry and the three dialogue verdicts (README 2.4-2.5)."""
+    eps, yr = shape["eps"], shape["year"]
+    hmi_in = {"class": "O", "what": f"the Sun's radius in SDO/HMI pixels from the limb fit of one image a day over {yr} "
+                                     f"(RSUN_OBS / CDELT1 = R_SUN), {shape['n_valid_days']} valid days; scatter and daily "
+                                     "sampling floors computed from the data",
+              "what_zh": f"{yr} 年每天一幅 SDO/HMI 图像边缘拟合得到的以像素计的太阳半径（RSUN_OBS / CDELT1 = R_SUN），"
+                         f"有效 {shape['n_valid_days']} 天；离散与每日抽样的下限由数据算出",
+              "source": "JSOC hmi.Ic_720s keywords; JSOC Keywords for metadata (2013)"}
+    sdo_in = {"class": "O", "what": "SDO is at most 42 200 km from the geocentre (inclined geosynchronous orbit)",
+              "what_zh": "SDO 离地心至多 42 200 km（倾斜地球同步轨道）",
+              "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3"}
+    geo_in = {"class": "M", "what": "a sphere of fixed size seen from distance d has angular radius arcsin(a/d); "
+                                    "the ratio of distances is the inverse ratio of the radii in pixels when a / (image scale) "
+                                    "is constant to within eps; conservative interval arithmetic",
+              "what_zh": "大小固定的球从距离 d 处看，角半径为 arcsin(a/d)；当 a 与像元角尺度之比在 eps 以内不变时，"
+                         "距离之比等于像素半径之比的倒数；保守的区间算术"}
+    q_lo, q_hi = shape["statement_q_lo"], shape["statement_q_hi"]
+    orbit = {
+        "id": "z11.orbit_shape", "kind": "certain" if shape["certain"] else "frontier",
+        "statement": f"Over {yr}, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's "
+                     f"centre lies between {q_lo} and {q_hi}, or the ratio of the Sun's limb radius to the image scale of "
+                     f"SDO/HMI changed during {yr} by more than {eps:g} of itself.",
+        "statement_zh": f"在 {yr} 年，地心与日心之间最大与最小距离之比介于 {q_lo} 与 {q_hi} 之间；或者太阳边缘半径与 "
+                        f"SDO/HMI 像元角尺度之比在 {yr} 年中的变化超过其自身的 {eps:g}。",
+        "inputs": [hmi_in, sdo_in, geo_in],
+        "lean": "ledger/OrbitShape.lean",
+    }
+    if not shape["certain"]:
+        orbit.update(frontier="measurement", needs="enough valid HMI days around both extremes (README 2.5)",
+                     needs_zh="两个极值附近有足够的有效 HMI 日（README 2.5）")
+        orbit.pop("lean")
+    gravity_h = {"class": "H", "what": "the law of gravitation and relativistic N-body dynamics fitted to ranging, VLBI and optical data",
+                 "what_zh": "引力定律与相对论 N 体动力学，拟合测距、VLBI 与光学数据"}
+    d1 = {
+        "id": "z11.dlg_de440", "kind": "dialogue_verdict", "verdict": dlg["d1_verdict"],
+        "claim": "Park, Folkner, Williams & Boggs 2021, AJ 161, 105 (DE440/DE441): planetary orbits fitted to spacecraft "
+                 "ranging, VLBI, lunar laser ranging and optical data with relativistic dynamics; inner-planet orbits aligned "
+                 "with ICRF3 to about 0.2 mas. Horizons serves DE441.",
+        "statement": f"DE441's longitude-averaged Earth-Sun distance over 1900, {dlg['d1_rbar_1900_mkm']:.3f} million km, lies "
+                     f"{'inside' if dlg['d1_rbar_inside'] else 'outside'} our certain interval; its ratio of largest to smallest "
+                     f"distance over {yr}, {dlg['d1_q_2020']:.5f}, lies {'inside' if dlg['d1_q_inside'] else 'outside'} "
+                     f"the interval measured without gravity. Modes: exposing the premises of our own input rho (a gravitational "
+                     f"fit, used as pipeline-trusted O), comparison, redoing with data. Its precision rests on the law of gravitation.",
+        "statement_zh": f"DE441 给出的 1900 年按黄经平均的日地距离 {dlg['d1_rbar_1900_mkm']:.3f} 百万千米，"
+                        f"{'在' if dlg['d1_rbar_inside'] else '不在'}我们的确定区间之内；它给出的 {yr} 年最大与最小距离之比 "
+                        f"{dlg['d1_q_2020']:.5f}，{'在' if dlg['d1_q_inside'] else '不在'}不用引力测得的区间之内。"
+                        f"对话方式：揭示我们自己的输入 ρ 的前提（引力拟合，作为信任管线的 O 使用）、对照、借数据重做。它的精度依赖引力定律。",
+        "inputs": [{"class": "DER", "ref": "z11.sun_distance"}, {"class": "DER", "ref": "z11.orbit_shape"}, gravity_h],
+    }
+    quasar_h = {"class": "H", "what": "objects at cosmological distances show, on average, no collective proper motion or rotation",
+                "what_zh": "宇宙学距离上的天体平均而言没有集体自行或转动"}
+    gaia_o = {"class": "O", "what": "Gaia EDR3 astrometry (pipeline trust; Earth's barycentric velocity from the INPOP10e ephemeris)",
+              "what_zh": "Gaia EDR3 天体测量（信任管线；地球的质心速度取自 INPOP10e 历表）",
+              "source": "Gaia Collaboration, Lindegren et al. 2021"}
+    d2 = {
+        "id": "z11.dlg_gaia_acceleration", "kind": "dialogue_verdict", "verdict": "beyond_frontier",
+        "claim": "Gaia Collaboration, Klioner et al. 2021, A&A 649, A9: the proper motions of quasar-like sources show a glide "
+                 "of 5.05 +/- 0.35 microarcsec per year, an acceleration of the Solar System barycentre of "
+                 "(2.32 +/- 0.16) x 10^-10 m/s^2 toward RA 269.1 deg, Dec -31.6 deg.",
+        "statement": f"Aberration (K02) on the timescale of the Galactic year. Over the 22-year primary programme the secular "
+                     f"aberration changes by {dlg['d2_dkappa_mas']:.3f} mas (threshold {dlg['d2_dkappa_threshold_mas']:.1f}); over "
+                     f"120 years the barycentre's velocity changes by {dlg['d2_dv_ms']:.2f} m/s (threshold "
+                     f"{dlg['d2_dv_threshold_ms']:.0f}): {'negligible for this unit' if dlg['d2_negligible'] else 'NOT negligible'}. "
+                     "Beyond the frontier: reading the glide as acceleration needs the premise that distant sources have no "
+                     "collective motion, and Gaia's pipeline.",
+        "statement_zh": f"时间尺度为银河年的光行差（K02）。在 22 年的主值观测项目中，长期光行差变化 {dlg['d2_dkappa_mas']:.3f} mas"
+                        f"（阈值 {dlg['d2_dkappa_threshold_mas']:.1f}）；120 年里质心速度变化 {dlg['d2_dv_ms']:.2f} m/s"
+                        f"（阈值 {dlg['d2_dv_threshold_ms']:.0f}）：{'对本单元可以忽略' if dlg['d2_negligible'] else '不可忽略'}。"
+                        "在边界之外：把滑移读成加速度，需要遥远的源没有集体运动这一前提，以及 Gaia 的管线。",
+        "inputs": [{"class": "DER", "ref": "z11.sun_distance"}, quasar_h, gaia_o],
+    }
+    d3 = {
+        "id": "z11.dlg_gaia_crf3", "kind": "dialogue_verdict", "verdict": "beyond_frontier",
+        "claim": "Gaia Collaboration, Klioner et al. 2022, A&A 667, A148: Gaia-CRF3 fixes the rotational state of Gaia EDR3 with "
+                 "about 1.6 million quasar-like sources, assuming objects at cosmological distances show on average no "
+                 "rotation; residual spin about 0.8 microarcsec per year; bright stars (G < 13) spin by up to 80 microarcsec "
+                 "per year relative to fainter ones (Cantat-Gaudin & Brandt 2021).",
+        "statement": f"Our excluded alternative is a star-frame rotation faster than 1 arcsec per year; the bright-star frame of "
+                     f"Gaia is fixed to the quasars to 80 microarcsec per year, a margin of {dlg['d3_margin']:.0f}. Beyond the "
+                     "frontier: z11.star_frame would hold with this margin if the no-rotation premise and Gaia's bright-star "
+                     "calibration were admitted; neither is M, O or L here.",
+        "statement_zh": f"我们排除的那一支是恒星参考架每年转动快于 1 角秒；Gaia 的亮星参考架相对类星体固定到每年 80 微角秒以内，"
+                        f"余量为 {dlg['d3_margin']:.0f} 倍。在边界之外：若接受不转动的前提与 Gaia 对亮星的定标，z11.star_frame "
+                        "就以这一余量成立；但两者在这里都不是 M、O 或 L。",
+        "inputs": [{"class": "DER", "ref": "z11.star_frame"}, quasar_h, gaia_o],
+    }
+    return [orbit, d1, d2, d3]
+
+
 def main(ctx):
     k, w, om = PARAMS["k"], PARAMS["w_kms"], PARAMS["omega_arcsec_per_yr"]
     year_floor, rho_floor = PARAMS["year_floor_d"], PARAMS["rho_floor"]
@@ -271,10 +502,58 @@ def main(ctx):
               "thresholds": th, "comparison": comparison, "facts": facts}
     ctx.save("sun_distance", result)
 
+    # ---- amendment 3: exploration (README 2.5, 4.6) ----
+    yr = PARAMS["shape_year"]
+    ndays = 366 if (yr % 4 == 0 and (yr % 100 != 0 or yr % 400 == 0)) else 365
+    hmi_text = Path(ctx.http(HMI_KEYS.format(year=yr, days=ndays), label=f"JSOC HMI keywords {yr}", max_bytes=300_000,
+                             suffix=".json")).read_text(encoding="utf-8", errors="replace")
+    days = hmi_radii(hmi_text)
+    shape = shape_interval(days, PARAMS["shape_eps"], PARAMS["sdo_offset_km"], PARAMS["sdo_min_sun_km"], PARAMS["shape_k"])
+    shape.update(year=yr, q_lo_t=math.floor(shape["q_lo"] * 1e4), q_hi_t=math.ceil(shape["q_hi"] * 1e4))
+    shape.update(statement_q_lo=shape["q_lo_t"] / 1e4, statement_q_hi=shape["q_hi_t"] / 1e4)
+    shape_measured = (shape["n_valid_days"] >= PARAMS["min_valid_days"] and shape["extremes_covered"]
+                      and shape["q_lo"] > 1 and math.isfinite(shape["q_hi"]))
+    ctx.log(f"HMI {yr}: {shape['n_valid_days']} valid days, R {shape['R_min_px']:.3f}..{shape['R_max_px']:.3f} px, "
+            f"ratio {shape['ratio_measured']:.5f}, Q in [{shape['q_lo']:.5f}, {shape['q_hi']:.5f}]")
+    # dialogue D1: DE441 over 1900 and over the exploration year
+    # one full turn of longitude of date takes a tropical year, so the series runs 5 days past the year
+    h1900 = Path(ctx.http(HORIZONS_DIST.format(start=PARAMS["horizons_start"], stop=_plus_days(PARAMS["horizons_stop"], 5)),
+                          label="JPL Horizons DE441: Sun distance and longitude 1900", max_bytes=200_000)).read_text(
+        encoding="utf-8", errors="replace")
+    hyr = Path(ctx.http(HORIZONS_DIST.format(start=f"{yr}-01-01", stop=f"{yr + 1}-01-01"),
+                        label=f"JPL Horizons DE441: Sun distance and longitude {yr}", max_bytes=200_000)).read_text(
+        encoding="utf-8", errors="replace")
+    dist1900, lon1900 = horizons_dist_lon(h1900)
+    rbar1900 = longitude_average(dist1900, lon1900)
+    dist_yr, lon_yr = horizons_dist_lon(hyr)
+    q_de = max(dist_yr) / min(dist_yr)
+    rho_yr = daily_motion_ratio(lon_yr)["ratio"]
+    shape["comparison_q_de441"] = q_de
+    shape["comparison_inside"] = shape["statement_q_lo"] <= q_de <= shape["statement_q_hi"]
+    shape["certain"] = shape_measured and shape["comparison_inside"]
+    stab = product_stability(days)
+    dlg = {"d1_rbar_1900_mkm": rbar1900 / 1e6, "d1_rbar_inside": stmt_lo * 1e6 <= rbar1900 <= stmt_hi * 1e6,
+           "d1_q_2020": q_de, "d1_q_inside": shape["comparison_inside"],
+           "d1_rho_yr": rho_yr, "d1_rho_over_q2": rho_yr / q_de ** 2, "d1_rho_over_qmeas2": rho_yr / shape["ratio_measured"] ** 2,
+           "d1_product_stability": stab,
+           "d2_dkappa_mas": GLIDE_UAS_PER_YR * PRIMARY_PROGRAMME_YR / 1000,
+           "d2_dkappa_threshold_mas": 0.1 * kappa["floor_arcsec"] * 1000,
+           "d2_dv_ms": ACCEL_M_S2 * EPOCH_SPAN_YR * YEAR_S, "d2_dv_threshold_ms": 0.1 * w * 1000,
+           "d3_margin": om * 1e6 / BRIGHT_SPIN_UAS_PER_YR, "d3_crf3_spin_uas_per_yr": CRF3_SPIN_UAS_PER_YR}
+    dlg["d2_negligible"] = (dlg["d2_dkappa_mas"] < dlg["d2_dkappa_threshold_mas"]
+                            and dlg["d2_dv_ms"] < dlg["d2_dv_threshold_ms"])
+    dlg["d1_verdict"] = "extended" if (dlg["d1_rbar_inside"] and dlg["d1_q_inside"]) else "refuted"
+    ctx.log(f"D1: DE441 r_bar(1900) {rbar1900 / 1e6:.3f} Mkm, Q({yr}) {q_de:.6f}, rho {rho_yr:.5f}; "
+            f"HMI x DE441 product peak-to-peak {stab['peak_to_peak']:.2e}, annual {stab['annual_amplitude']:.2e}")
+    ctx.save("exploration", {"params": dict(PARAMS), "shape": shape,
+                             "daily": [{"t_rec": x["t_rec"], "R_px": round(x["R_px"], 5)} for x in days]})
+    ctx.save("dialogue", {"params": dict(PARAMS), **dlg})
+
     fw = L.load_framework(ctx.path.parent / "013-z00-zero-assumption-framework" / "framework.yaml")
     led = z11_ledger(fw["version"], {"statement_lo_mkm": stmt_lo, "statement_hi_mkm": stmt_hi,
                                      "au_statement_hi_mkm": au_hi, "w_kms": w, "omega_arcsec_per_yr": om,
                                      "kappa_floor_arcsec": kappa["floor_arcsec"]}, certain)
+    led["entries"] += v2_entries(shape, dlg)
     ctx.save("ledger", led)
     ledgers = L.load_ledgers(ctx.path.parent)
     ledgers[ctx.path.name] = led  # an explore run writes elsewhere: check the ledger it just built
@@ -286,6 +565,8 @@ def main(ctx):
                "kappa_arcsec": [round(kappa["lo_arcsec"], 4), round(kappa["hi_arcsec"], 4)],
                "rho_hi": round(rho_hi, 5), "s_max": round(d["s_max"], 5),
                "semi_minor_inside": comparison["semi_minor_inside"], "au_inside": comparison["au_inside_au_interval"],
+               "orbit_shape_certain": shape["certain"], "q": [shape["statement_q_lo"], shape["statement_q_hi"]],
+               "dialogue_verdicts": {"d1": dlg["d1_verdict"], "d2": "beyond_frontier", "d3": "beyond_frontier"},
                "ledger_ok": not errors, "errors": errors}
     ctx.save("summary", summary)
     return summary

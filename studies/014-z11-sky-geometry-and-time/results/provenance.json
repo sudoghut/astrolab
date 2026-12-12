@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T12:36:58+00:00",
+  "generated_at": "2026-12-12T13:29:40+00:00",
   "inputs": [
     {
       "source": "http",
@@ -9,6 +9,33 @@
       "bytes": 23033,
       "cache_key": "45f64ac7db0473f18b9d5b9b",
       "label": "JPL Horizons: Sun ecliptic longitude"
+    },
+    {
+      "source": "http",
+      "request": "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?ds=hmi.Ic_720s[2020.01.01_00:00:00_TAI/366d@1d]&op=rs_list&key=T_REC,RSUN_OBS,CDELT1,DSUN_OBS,QUALITY",
+      "retrieved_at": "2026-12-12T13:29:03+00:00",
+      "sha256": "031d55cbcd4905f9bf70d8bc5e71162c7ae6f6af71751cdb15d8839b1e2108da",
+      "bytes": 29862,
+      "cache_key": "423aeccbe2aea3473083011e",
+      "label": "JSOC HMI keywords 2020"
+    },
+    {
+      "source": "http",
+      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%271900-01-01%27&STOP_TIME=%271901-01-06%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2720,31%27&RANGE_UNITS=%27KM%27&CSV_FORMAT=%27YES%27",
+      "retrieved_at": "2026-12-12T13:29:22+00:00",
+      "sha256": "2af4cc49cf909a7048094bdcabca54e61588a3612120a4631cac7d3ce7a7dbc8",
+      "bytes": 35140,
+      "cache_key": "530239e9b820ad5c5ae6ed07",
+      "label": "JPL Horizons DE441: Sun distance and longitude 1900"
+    },
+    {
+      "source": "http",
+      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%272020-01-01%27&STOP_TIME=%272021-01-01%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2720,31%27&RANGE_UNITS=%27KM%27&CSV_FORMAT=%27YES%27",
+      "retrieved_at": "2026-12-12T13:29:06+00:00",
+      "sha256": "201e86fe9de19ff66c3aef281a948e0f894d37c2f92baab4f0e0698b6bb4107c",
+      "bytes": 34820,
+      "cache_key": "e1243f66c7444d701c647ec5",
+      "label": "JPL Horizons DE441: Sun distance and longitude 2020"
     }
   ]
 }

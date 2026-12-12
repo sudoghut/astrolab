@@ -222,6 +222,33 @@ Run 2026-12-12, after amendment 2 ([web page](web/index.html); numbers in `resul
 - Consistency fact: in one sidereal year Earth turns 1.0000388 more times relative to the stars than relative to the Sun; the excess is the precession of the equinox (50.3″ per year), to which the IERS sidereal day is referred.
   自洽事实：一个恒星年里，地球相对于恒星比相对于太阳多转 1.0000388 圈；超出的部分是春分点的岁差（每年 50.3″），IERS 的恒星日以春分点为参照。
 
+### 5.1 Dialogue and exploration (amendment 3) · 对话与探索（修订 3）
+
+Run 2026-12-12 after amendment 3 was committed (numbers in `results/exploration.json` and `results/dialogue.json`). One technical change from 4.5, made at the first run: the 1900 Horizons series for D1 runs 5 days past the year, because one full turn of the longitude of date takes a tropical year (365.24 d) and the 365 daily steps fell 0.24° short; this affects only the D1 comparison.
+
+2026-12-12 在修订 3 提交之后运行（数值见 `results/exploration.json` 与 `results/dialogue.json`）。相对 4.5 的一处技术改动，在首次运行时做出：D1 所用的 1900 年 Horizons 序列多取年末之后的 5 天，因为瞬时黄经转满一圈需要一个回归年（365.24 天），365 个每日步长差 0.24° 不到一圈；这只影响 D1 的对照。
+
+| Quantity · 量 | Value · 值 |
+|---|---|
+| valid HMI days in 2020 · 2020 年有效 HMI 日 | 364 |
+| Sun's radius in HMI pixels · 以 HMI 像素计的太阳半径 | 1936.683 px (2020-01-05) and 1872.883 px (2020-07-05); ratio 1.034065 · 比值 |
+| limb-fit scatter σ_R · 边缘拟合离散 | 0.0040 px (2 × 10⁻⁶ of the radius · 半径的 2 × 10⁻⁶) |
+| **Q, largest / smallest Earth–Sun distance over 2020 · 2020 年最大与最小日地距离之比** | **1.03108–1.03706 (statement 1.031–1.0371), certain as a disjunction · （陈述 1.031–1.0371），以析取式确定** |
+| (Q − 1)/(Q + 1), the eccentricity if the orbit is an ellipse · 若轨道为椭圆即偏心率 | 0.0153–0.0182 |
+| DE441: Q over 2020 (comparison) · DE441：2020 年的 Q（对照） | 1.034020, inside · 在区间内 |
+| DE441: longitude-averaged distance over 1900 · DE441：1900 年按黄经平均的距离 | 149.577 million km, inside 148.0–151.5 · 百万千米，在区间内 |
+| HMI radius × DE441 distance over 2020 · HMI 半径 × DE441 距离（2020） | peak-to-peak 4.6 × 10⁻⁵, annual amplitude 1.3 × 10⁻⁵, trend −1.1 × 10⁻⁵ per year, residual rms 3.3 × 10⁻⁶ · 峰峰 4.6 × 10⁻⁵，周年幅度 1.3 × 10⁻⁵，趋势每年 −1.1 × 10⁻⁵，残差均方根 3.3 × 10⁻⁶ |
+| DE441: ρ₂₀₂₀ / Q² · DE441：ρ₂₀₂₀ / Q² | 1.00045 (with the HMI ratio: 1.00036) · （用 HMI 的比值：1.00036） |
+
+- **`z11.orbit_shape` is certain**: over 2020 the largest Earth–Sun distance is 1.031 to 1.0371 times the smallest, or the Sun's limb radius over HMI's image scale changed by more than 10⁻³ during the year. No law of gravitation is used. The interval is dominated by ε (± 2 × 10⁻³); the scatter, the sampling and the SDO offset add 4 × 10⁻⁴ in all. Lean proves `certain_sufficient`.
+  **`z11.orbit_shape` 确定**：2020 年最大日地距离是最小的 1.031 至 1.0371 倍，或者太阳边缘半径与 HMI 像元角尺度之比在一年中的变化超过 10⁻³。没有用任何引力定律。区间主要由 ε 决定（± 2 × 10⁻³）；离散、抽样与 SDO 的偏离合计只增加 4 × 10⁻⁴。Lean 证明了 `certain_sufficient`。
+- **D1 (DE440/DE441): extended.** Both DE441 values lie inside our intervals: the longitude-averaged distance of 1900 (149.577 million km, which equals the semi-minor axis implied by the IAU unit and e = 0.0167, as Kepler's laws would make it) and the distance ratio of 2020. Using DE441's distances as a ruler, the product of HMI's radius and the distance stays constant to 4.6 × 10⁻⁵ peak to peak over 2020, twenty times below ε: according to DE441, the alternative excluded by `z11.orbit_shape` did not occur. That product is a measurement of the Sun's limb radius over HMI's image scale; its annual term (1.3 × 10⁻⁵) and trend (−1.1 × 10⁻⁵ per year) are what remains of instrument and Sun once the orbit is divided out. ρ₂₀₂₀ exceeds Q² by 4.5 × 10⁻⁴, where Kepler's second law alone would make them equal; since both come from DE441, this measures what else is in its motion of the geocentre (above all the Moon), not a test of the law.
+  **D1（DE440/DE441）：扩展。** 两个 DE441 值都在我们的区间之内：1900 年按黄经平均的距离（149.577 百万千米，正好等于由 IAU 天文单位与 e = 0.0167 得到的半短轴，开普勒定律会使两者相等），以及 2020 年的距离比。以 DE441 的距离为尺子，HMI 半径与距离的乘积在 2020 年中保持不变，峰峰变化 4.6 × 10⁻⁵，比 ε 小二十倍：按 DE441，`z11.orbit_shape` 排除的那一支没有发生。这个乘积是对"太阳边缘半径与 HMI 像元角尺度之比"的测量；它的周年项（1.3 × 10⁻⁵）与趋势（每年 −1.1 × 10⁻⁵）是除去轨道之后仪器与太阳留下的部分。ρ₂₀₂₀ 比 Q² 大 4.5 × 10⁻⁴，而只有开普勒第二定律时两者应当相等；由于两者都来自 DE441，这反映的是它对地心运动的其他描述（首先是月球），不是对定律的检验。
+- **D2 (Gaia, acceleration): beyond the frontier.** Over Doolittle's 22 years the secular aberration changes by 0.11 mas, one forty-fifth of the threshold of 5 mas; over 120 years the barycentre's velocity changes by 0.88 m/s, against a threshold of 10 m/s. Both are negligible for "around 1900". Their glide is aberration on the timescale of the Galactic year; reading it as acceleration needs the premise that distant sources have no collective motion, and Gaia's pipeline.
+  **D2（Gaia，加速度）：在边界之外。** 在 Doolittle 的 22 年里，长期光行差变化 0.11 mas，是 5 mas 阈值的四十五分之一；120 年里质心速度变化 0.88 m/s，阈值为 10 m/s。两者对"1900 年前后"都可以忽略。他们测到的滑移，是时间尺度为银河年的光行差；把它读成加速度，需要遥远的源没有集体运动这一前提，以及 Gaia 的管线。
+- **D3 (Gaia-CRF3): beyond the frontier.** Our excluded rotation of the star frame (1″ per year) is 12 500 times the largest spin of Gaia's bright-star frame relative to the quasars (80 µas per year); `z11.star_frame` would hold with that margin if the no-rotation premise and Gaia's bright-star calibration were admitted.
+  **D3（Gaia-CRF3）：在边界之外。** 我们排除的恒星参考架转动（每年 1″）是 Gaia 亮星参考架相对类星体最大自旋（每年 80 µas）的 12 500 倍；若接受不转动的前提与 Gaia 对亮星的定标，`z11.star_frame` 就以这一余量成立。
+
 ## 6. Referee notes · 审稿意见
 
 Independent referee, 2026-12-12 (a subagent that saw sections 1–4, the code, the Lean modules and the results, not sections 5–8 or the log). It re-derived the identity, the bound on s and the Kepler case, recomputed the interval, and found no physical effect near the margin (the comparison value lies 0.7 % above the lower end in the version it reviewed). Points and what was done:
@@ -258,6 +285,11 @@ Independent referee, 2026-12-12 (a subagent that saw sections 1–4, the code, t
 - Can a modern astrometric data set (VLBI, Gaia epoch astrometry) give κ with independently bounded systematics, without the ephemeris velocity it is usually reduced with? That would push the measurement frontier of `z11.distance_precision`.
   现代天体测量数据（VLBI、Gaia 单历元天体测量）能否给出系统误差有独立界定的 κ，而不依赖通常用来归算它的历表速度？这会推进 `z11.distance_precision` 的测量边界。
 
+- (Amendment 3) Can ε be bounded without an ephemeris? The disjunct of `z11.orbit_shape` names the stability of the Sun's limb radius over HMI's image scale; DE441 shows 4.6 × 10⁻⁵, but that uses gravity. A gravity-free bound would need an independent calibration of HMI's image scale (for example star fields or planetary transits) and a bound on the Sun's radius changes; with ε = 10⁻⁴ the interval of Q would shrink about threefold, and SDO's offset from the geocentre (4.2 × 10⁻⁴ at each end) would then dominate; SDO's tracked position could remove that too.
+  （修订 3）不用历表能否界定 ε？`z11.orbit_shape` 的析取支说的是太阳边缘半径与 HMI 像元角尺度之比的稳定性；DE441 显示为 4.6 × 10⁻⁵，但那用到了引力。不用引力的界需要独立地标定 HMI 的像元角尺度（例如星场或行星凌日）并界定太阳半径的变化；若 ε = 10⁻⁴，Q 的区间约缩小三倍，此时 SDO 偏离地心的余量（每端 4.2 × 10⁻⁴）将成为主导；SDO 的跟踪位置也可以去掉这一项。
+- (Amendment 3) The shape in 1900: the semi-major axis around 1900 would need the distance ratio around 1900; heliometer measurements of the Sun's diameter from that epoch, if their systematics can be bounded, would give it without a uniformity premise and could move `z11.au` off the inference frontier.
+  （修订 3）1900 年的形状：1900 年前后的半长轴需要那时的距离比；那个时代用量日仪（heliometer）测的太阳直径，如果系统误差可以界定，就能不借助均匀性前提给出它，并可能把 `z11.au` 移出推理边界。
+
 ## 8. Exploring via chat · 对话探索
 
 How a coding agent answers "what if" questions about this study without touching `results/` (rules: AGENTS.md section 2). Every run reads the one Horizons file from the cache (about 23 KB); no knob fetches new data except the Horizons dates.
@@ -272,6 +304,9 @@ How a coding agent answers "what if" questions about this study without touching
 | `year_floor_d` | floor on the sidereal year · 恒星年的下限 | 0–0.1 | cache · 缓存 |
 | `rho_floor` | floor on ρ · ρ 的下限 | 0–1 | cache · 缓存 |
 | `horizons_start`, `horizons_stop` | year of the daily-motion series · 每日移动序列的年份 | any year 1900–2100, one year long · 1900–2100 间任一年 | new query, about 23 KB · 新查询，约 23 KB |
+| `shape_eps` | tolerance of the Sun's radius over HMI's image scale (disjunct of `z11.orbit_shape`) · 太阳半径与 HMI 像元角尺度之比的容差（`z11.orbit_shape` 的析取支） | 10⁻⁵–10⁻² | cache · 缓存 |
+| `shape_k`, `sdo_offset_km` | scatter multiple; SDO's offset from the geocentre · 离散的倍数；SDO 到地心的偏离 | 1–10; 0–50 000 | cache · 缓存 |
+| `shape_year` | year of the HMI series (2010-05 onward) · HMI 序列的年份（2010 年 5 月以后） | 2011–2025 | new queries: JSOC about 30 KB and Horizons about 35 KB · 新查询：JSOC 约 30 KB，Horizons 约 35 KB |
 
 - Rerun with an override: `python -m astrolab explore 014-z11-sky-geometry-and-time --tag <topic> --set w_kms=0.5` (outputs in `explore/<date>-<topic>/`, not committed; under a second).
   带覆盖值重跑：`python -m astrolab explore 014-z11-sky-geometry-and-time --tag <主题> --set w_kms=0.5`（输出在 `explore/<日期>-<主题>/`，不入库；不到一秒）。
@@ -279,6 +314,8 @@ How a coding agent answers "what if" questions about this study without touching
   `run.py` 没有覆盖的分析：在 `explore/<名>.py` 写带 `def main(ctx)` 的脚本，用 `--script explore/<名>.py` 运行。`run.py` 中的 `kappa_interval`、`distance_bounds`、`daily_motion_ratio` 可以按路径导入。
 - Results files and keys: `results/sun_distance.json` — `kappa` (interval, floor and its source), `year`, `rho` (daily motion), `distance` (`lo_km`, `hi_km`, `from_thresholds`, statement bounds, `certain`), `thresholds` (Lean), `comparison`, `facts`; `results/ledger.json` — the five ledger entries; `results/summary.json`.
   结果文件与键：`results/sun_distance.json`——`kappa`（区间、下限及其来源）、`year`、`rho`（每日移动）、`distance`（`lo_km`、`hi_km`、`from_thresholds`、陈述的界、`certain`）、`thresholds`（Lean）、`comparison`、`facts`；`results/ledger.json`——五个账本条目；`results/summary.json`。
+- Amendment 3 results: `results/exploration.json` — `shape` (Q interval and its floors, the DE441 comparison), `daily` (the daily radii in pixels); `results/dialogue.json` — D1 (`d1_*`, including `d1_product_stability`), D2 and D3 checks. Example questions: "Is the orbit's shape the same in 2015?" (`--set shape_year=2015`); "How narrow is Q if the Sun's radius over HMI's scale is steady to 10⁻⁴?" (`--set shape_eps=1e-4`).
+  修订 3 的结果：`results/exploration.json`——`shape`（Q 区间及其下限、DE441 对照）、`daily`（每日像素半径）；`results/dialogue.json`——D1（`d1_*`，含 `d1_product_stability`）、D2 与 D3 的核查。示例问题："2015 年轨道的形状一样吗？"（`--set shape_year=2015`）；"如果太阳半径与 HMI 尺度之比稳定到 10⁻⁴，Q 有多窄？"（`--set shape_eps=1e-4`）。
 - Example questions: "How wide would the interval be with k = 3?" (`--set k=3`); "How tolerant of the pattern can we be before the interval loses the 1 % level?" (`--set w_kms=...`); "Is ρ different in 1950?" (`--set horizons_start=1950-01-01 horizons_stop=1951-01-01`); "What if only the Pulkovo programmes are used?" (a script that recomputes the κ interval with another floor set). The web page's "What if?" panel recomputes the interval in the browser for k, the κ floor, w and the ρ floor.
   示例问题："k = 3 时区间多宽？"（`--set k=3`）；"样式容差放到多大，区间就超出 1 % 的水平？"（`--set w_kms=...`）；"1950 年的 ρ 有没有不同？"（`--set horizons_start=1950-01-01 horizons_stop=1951-01-01`）；"只用普尔科沃的观测项目会怎样？"（写一个用别的下限集合重算 κ 区间的脚本）。网页的"如果……？"面板在浏览器中按 k、κ 下限、w 与 ρ 下限重算区间。
 - Findings that change what we know go into `log.md` and the wiki page on a branch.

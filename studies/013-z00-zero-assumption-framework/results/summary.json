@@ -14,10 +14,10 @@
  "x1_lower_myr": 4528.66,
  "x1_certain": true,
  "counts": {
-  "certain": 2,
+  "certain": 3,
   "frontier": 5,
   "in_resolution": 0,
-  "dialogue_verdict": 0
+  "dialogue_verdict": 3
  },
  "studies": [
   "013-z00-zero-assumption-framework",

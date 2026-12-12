@@ -5,10 +5,10 @@
   "014-z11-sky-geometry-and-time"
  ],
  "counts": {
-  "certain": 2,
+  "certain": 3,
   "frontier": 5,
   "in_resolution": 0,
-  "dialogue_verdict": 0
+  "dialogue_verdict": 3
  },
  "entries": [
   {
@@ -234,6 +234,130 @@
      "what": "annual aberration constant of the classical programmes, 20.525 arcsec (probable error 0.0043) with the floor of their mutual disagreement; at 5 sigma plus the floor it contains the amplitude an error-free classical reduction would return",
      "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限；取 5σ 加下限时，它包含无误差的经典归算会给出的幅度",
      "source": "Doolittle 1912 AJ 27 115; Boehme & Fricke 1965 IAU Symp 21 269 Table IX; Chandler 1903 AJ 23 1"
+    }
+   ]
+  },
+  {
+   "study": "014-z11-sky-geometry-and-time",
+   "track": "main",
+   "class": "O",
+   "id": "z11.orbit_shape",
+   "kind": "certain",
+   "statement": "Over 2020, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's centre lies between 1.031 and 1.0371, or the ratio of the Sun's limb radius to the image scale of SDO/HMI changed during 2020 by more than 0.001 of itself.",
+   "statement_zh": "在 2020 年，地心与日心之间最大与最小距离之比介于 1.031 与 1.0371 之间；或者太阳边缘半径与 SDO/HMI 像元角尺度之比在 2020 年中的变化超过其自身的 0.001。",
+   "frontier": null,
+   "needs": null,
+   "needs_zh": null,
+   "verdict": null,
+   "lean": "ledger/OrbitShape.lean",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "the Sun's radius in SDO/HMI pixels from the limb fit of one image a day over 2020 (RSUN_OBS / CDELT1 = R_SUN), 364 valid days; scatter and daily sampling floors computed from the data",
+     "what_zh": "2020 年每天一幅 SDO/HMI 图像边缘拟合得到的以像素计的太阳半径（RSUN_OBS / CDELT1 = R_SUN），有效 364 天；离散与每日抽样的下限由数据算出",
+     "source": "JSOC hmi.Ic_720s keywords; JSOC Keywords for metadata (2013)"
+    },
+    {
+     "class": "O",
+     "what": "SDO is at most 42 200 km from the geocentre (inclined geosynchronous orbit)",
+     "what_zh": "SDO 离地心至多 42 200 km（倾斜地球同步轨道）",
+     "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3"
+    },
+    {
+     "class": "M",
+     "what": "a sphere of fixed size seen from distance d has angular radius arcsin(a/d); the ratio of distances is the inverse ratio of the radii in pixels when a / (image scale) is constant to within eps; conservative interval arithmetic",
+     "what_zh": "大小固定的球从距离 d 处看，角半径为 arcsin(a/d)；当 a 与像元角尺度之比在 eps 以内不变时，距离之比等于像素半径之比的倒数；保守的区间算术"
+    }
+   ]
+  },
+  {
+   "study": "014-z11-sky-geometry-and-time",
+   "track": "main",
+   "class": "H",
+   "id": "z11.dlg_de440",
+   "kind": "dialogue_verdict",
+   "statement": "DE441's longitude-averaged Earth-Sun distance over 1900, 149.577 million km, lies inside our certain interval; its ratio of largest to smallest distance over 2020, 1.03402, lies inside the interval measured without gravity. Modes: exposing the premises of our own input rho (a gravitational fit, used as pipeline-trusted O), comparison, redoing with data. Its precision rests on the law of gravitation.",
+   "statement_zh": "DE441 给出的 1900 年按黄经平均的日地距离 149.577 百万千米，在我们的确定区间之内；它给出的 2020 年最大与最小距离之比 1.03402，在不用引力测得的区间之内。对话方式：揭示我们自己的输入 ρ 的前提（引力拟合，作为信任管线的 O 使用）、对照、借数据重做。它的精度依赖引力定律。",
+   "frontier": null,
+   "needs": null,
+   "needs_zh": null,
+   "verdict": "extended",
+   "lean": null,
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z11.sun_distance"
+    },
+    {
+     "class": "DER",
+     "ref": "z11.orbit_shape"
+    },
+    {
+     "class": "H",
+     "what": "the law of gravitation and relativistic N-body dynamics fitted to ranging, VLBI and optical data",
+     "what_zh": "引力定律与相对论 N 体动力学，拟合测距、VLBI 与光学数据"
+    }
+   ]
+  },
+  {
+   "study": "014-z11-sky-geometry-and-time",
+   "track": "main",
+   "class": "H",
+   "id": "z11.dlg_gaia_acceleration",
+   "kind": "dialogue_verdict",
+   "statement": "Aberration (K02) on the timescale of the Galactic year. Over the 22-year primary programme the secular aberration changes by 0.111 mas (threshold 5.0); over 120 years the barycentre's velocity changes by 0.88 m/s (threshold 10): negligible for this unit. Beyond the frontier: reading the glide as acceleration needs the premise that distant sources have no collective motion, and Gaia's pipeline.",
+   "statement_zh": "时间尺度为银河年的光行差（K02）。在 22 年的主值观测项目中，长期光行差变化 0.111 mas（阈值 5.0）；120 年里质心速度变化 0.88 m/s（阈值 10）：对本单元可以忽略。在边界之外：把滑移读成加速度，需要遥远的源没有集体运动这一前提，以及 Gaia 的管线。",
+   "frontier": null,
+   "needs": null,
+   "needs_zh": null,
+   "verdict": "beyond_frontier",
+   "lean": null,
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z11.sun_distance"
+    },
+    {
+     "class": "H",
+     "what": "objects at cosmological distances show, on average, no collective proper motion or rotation",
+     "what_zh": "宇宙学距离上的天体平均而言没有集体自行或转动"
+    },
+    {
+     "class": "O",
+     "what": "Gaia EDR3 astrometry (pipeline trust; Earth's barycentric velocity from the INPOP10e ephemeris)",
+     "what_zh": "Gaia EDR3 天体测量（信任管线；地球的质心速度取自 INPOP10e 历表）",
+     "source": "Gaia Collaboration, Lindegren et al. 2021"
+    }
+   ]
+  },
+  {
+   "study": "014-z11-sky-geometry-and-time",
+   "track": "main",
+   "class": "H",
+   "id": "z11.dlg_gaia_crf3",
+   "kind": "dialogue_verdict",
+   "statement": "Our excluded alternative is a star-frame rotation faster than 1 arcsec per year; the bright-star frame of Gaia is fixed to the quasars to 80 microarcsec per year, a margin of 12500. Beyond the frontier: z11.star_frame would hold with this margin if the no-rotation premise and Gaia's bright-star calibration were admitted; neither is M, O or L here.",
+   "statement_zh": "我们排除的那一支是恒星参考架每年转动快于 1 角秒；Gaia 的亮星参考架相对类星体固定到每年 80 微角秒以内，余量为 12500 倍。在边界之外：若接受不转动的前提与 Gaia 对亮星的定标，z11.star_frame 就以这一余量成立；但两者在这里都不是 M、O 或 L。",
+   "frontier": null,
+   "needs": null,
+   "needs_zh": null,
+   "verdict": "beyond_frontier",
+   "lean": null,
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z11.star_frame"
+    },
+    {
+     "class": "H",
+     "what": "objects at cosmological distances show, on average, no collective proper motion or rotation",
+     "what_zh": "宇宙学距离上的天体平均而言没有集体自行或转动"
+    },
+    {
+     "class": "O",
+     "what": "Gaia EDR3 astrometry (pipeline trust; Earth's barycentric velocity from the INPOP10e ephemeris)",
+     "what_zh": "Gaia EDR3 天体测量（信任管线；地球的质心速度取自 INPOP10e 历表）",
+     "source": "Gaia Collaboration, Lindegren et al. 2021"
     }
    ]
   }

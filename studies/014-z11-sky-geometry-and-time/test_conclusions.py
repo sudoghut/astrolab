@@ -102,7 +102,10 @@ def test_ledger_verdicts():
     kinds = {e["id"]: (e["kind"], e.get("frontier")) for e in led["entries"]}
     assert kinds == {"z11.sun_distance": ("certain", None), "z11.velocity_template": ("frontier", "inference"),
                      "z11.star_frame": ("frontier", "inference"), "z11.au": ("frontier", "inference"),
-                     "z11.distance_precision": ("frontier", "measurement")}
+                     "z11.distance_precision": ("frontier", "measurement"),
+                     # amendment 3
+                     "z11.orbit_shape": ("certain", None), "z11.dlg_de440": ("dialogue_verdict", None),
+                     "z11.dlg_gaia_acceleration": ("dialogue_verdict", None), "z11.dlg_gaia_crf3": ("dialogue_verdict", None)}
 
 
 def test_comparison_inside():
@@ -168,3 +171,99 @@ def test_identity_non_kepler_orbits(amp):
     w, K = _check(lambda t: 2 * np.pi * t + amp * np.sin(2 * np.pi * t) + 0.02 * np.sin(6 * np.pi * t + 1),
                   lambda lam: 1 + 0.02 * np.cos(2 * lam) + 0.01 * np.sin(lam))
     assert w > 1e-4 * K  # a non-Kepler orbit departs from the template, and the bound still holds
+
+
+# ---- amendment 3 (framework v2): exploration and dialogue (README 2.4-2.5, 4.5-4.6) ----
+PINNED_V2 = {"shape_eps": 1e-3, "sdo_offset_km": 42200.0, "sdo_min_sun_km": 1.0e8, "shape_k": 5,
+             "shape_year": 2020, "min_valid_days": 300}
+
+
+def test_v2_preregistered_values():
+    mod = run_module()
+    r = load("exploration")
+    for key, val in PINNED_V2.items():
+        assert mod.PARAMS[key] == val, key
+        assert r["params"][key] == val, key
+
+
+def test_orbit_shape_recomputed_from_daily_values():
+    """README 4.6 step 4, independently of run.shape_interval."""
+    r = load("exploration")
+    s = r["shape"]
+    days = sorted(r["daily"], key=lambda x: x["t_rec"])
+    R = [x["R_px"] for x in days]
+    assert len(R) == s["n_valid_days"] >= PINNED_V2["min_valid_days"]
+    rmax, rmin = max(R), min(R)
+    assert math.isclose(rmax / rmin, s["ratio_measured"], rel_tol=1e-6)  # daily values saved rounded to 1e-5 px
+    eps, dsdo = PINNED_V2["shape_eps"], PINNED_V2["sdo_offset_km"] / PINNED_V2["sdo_min_sun_km"]
+    a = 5 * s["sigma_px"] + s["samp_max"] * rmax
+    b = 5 * s["sigma_px"] + s["samp_min"] * rmin
+    lo = (rmax - a) / (rmin + b) * (1 - eps) / (1 + eps) * (1 - dsdo) / (1 + dsdo) * (1 - 1e-5)
+    hi = (rmax + a) / (rmin - b) * (1 + eps) / (1 - eps) * (1 + dsdo) / (1 - dsdo) * (1 + 1e-5)
+    assert math.isclose(lo, s["q_lo"], rel_tol=1e-6) and math.isclose(hi, s["q_hi"], rel_tol=1e-6)
+    assert s["statement_q_lo"] <= s["q_lo"] and s["q_hi"] <= s["statement_q_hi"]  # rounded outward
+    assert s["extremes_covered"] and s["q_lo"] > 1
+    # the extremes fall near the start of January and of July, as a sanity check (not an input)
+    assert s["day_of_R_max"].startswith("2020.01") and s["day_of_R_min"].startswith("2020.07")
+
+
+def test_orbit_shape_geometry_on_simulated_orbit():
+    """README 4.6 step 6: an orbit of known distance ratio, seen from a point offset by up to 42 200 km
+    that circles daily, sampled once a day with limb-fit noise; the interval contains the true ratio."""
+    mod = run_module()
+    rng = np.random.default_rng(1)
+    a_sun, scale = 696000.0, 0.504 / 206264.806  # km; rad per pixel
+    for e in (0.0, 0.0167, 0.05):
+        t = np.arange(366.0)
+        M = 2 * np.pi * (t - 3) / 365.25
+        E = M.copy()
+        for _ in range(30):
+            E = M + e * np.sin(E)
+        r = 1.496e8 * (1 - e * np.cos(E))
+        sat = 42200.0 * np.cos(2 * np.pi * t * 1.0027 + 0.3)  # projection of SDO's offset on the Sun line
+        d = r + sat
+        R = np.arcsin(a_sun / d) / scale + rng.normal(0, 0.004, t.size)
+        days = [{"day": int(i), "t_rec": f"day{i:03d}", "R_px": float(x), "dsun_m": float(y * 1000)}
+                for i, (x, y) in enumerate(zip(R, d))]
+        s = mod.shape_interval(days, 1e-3, 42200.0, 1.0e8, 5)
+        true_q = r.max() / r.min()
+        assert s["q_lo"] <= true_q <= s["q_hi"], (e, s["q_lo"], true_q, s["q_hi"])
+
+
+def test_orbit_shape_entry_and_comparison():
+    s = load("exploration")["shape"]
+    led = {e["id"]: e for e in load("ledger")["entries"]}
+    assert s["comparison_inside"] and s["certain"]
+    assert led["z11.orbit_shape"]["kind"] == "certain"
+    assert str(s["statement_q_lo"]) in led["z11.orbit_shape"]["statement"]
+    assert led["z11.orbit_shape"]["lean"] == "ledger/OrbitShape.lean"
+    assert all(i["class"] in ("M", "O") for i in led["z11.orbit_shape"]["inputs"])
+
+
+def test_dialogue_verdicts_follow_the_rules():
+    d = load("dialogue")
+    led = {e["id"]: e for e in load("ledger")["entries"]}
+    # D1: extended iff both DE441 values inside our intervals (README 2.4)
+    r = load("sun_distance")["distance"]
+    assert d["d1_rbar_inside"] == (r["statement_lo_mkm"] <= d["d1_rbar_1900_mkm"] <= r["statement_hi_mkm"])
+    assert led["z11.dlg_de440"]["verdict"] == ("extended" if d["d1_rbar_inside"] and d["d1_q_inside"] else "refuted")
+    # D2: the computed checks against their pre-registered thresholds
+    k = load("sun_distance")["kappa"]
+    assert math.isclose(d["d2_dkappa_mas"], 5.05 * 22 / 1000)
+    assert math.isclose(d["d2_dkappa_threshold_mas"], 0.1 * k["floor_arcsec"] * 1000)
+    assert math.isclose(d["d2_dv_ms"], 2.32e-10 * 120 * 365.25 * 86400)
+    assert d["d2_negligible"] == (d["d2_dkappa_mas"] < d["d2_dkappa_threshold_mas"] and d["d2_dv_ms"] < 10.0)
+    assert math.isclose(d["d3_margin"], 1e6 / 80)
+    for eid in ("z11.dlg_gaia_acceleration", "z11.dlg_gaia_crf3"):
+        assert led[eid]["verdict"] == "beyond_frontier"
+    # one-way rule: no non-dialogue entry cites a dialogue entry
+    dialogue_ids = {i for i, e in led.items() if e["kind"] == "dialogue_verdict"}
+    for e in led.values():
+        if e["kind"] != "dialogue_verdict":
+            assert not any(i.get("ref") in dialogue_ids for i in e["inputs"])
+
+
+def test_product_stability_reported():
+    st = load("dialogue")["d1_product_stability"]
+    assert st["below_eps"] == (st["peak_to_peak"] < PINNED_V2["shape_eps"])
+    assert 0 <= st["annual_amplitude"] <= st["peak_to_peak"]
