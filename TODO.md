@@ -6,7 +6,7 @@
 
 ## 进行中（Doing）
 
-- [ ] **T-098** 零预设天文学系列：工作计划与总纲研究 Z00 · 登记 2026-12-12 · 分支 feat/t098-zero-assumption-plan · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)
+- [ ] **T-098** 零预设天文学系列：工作计划与总纲研究 Z00 · 登记 2026-12-12 · 分支 feat/t098-z00-framework · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)
   - 备注：2026-12-12 计划 030 定稿并合并（PR #106）：每个独立研究单独成为一个研究，另设总纲研究 Z00（`013-z00-zero-assumption-framework`），系列定名零预设、代号 `z`；排除法的工作方式先与用户讨论几轮、试做再定；D2–D4 待 Z00 预注册前确认。2026-12-12 加入对话线（计划第 3.4 节）与教学大纲 v0（第 3 节）。下一步按计划第 5 节在新分支上推进（文献核实、排除法讨论、Z00 骨架与预注册、账本规格与代码、Wiki 手册首页）。
 
 ## 下一步（Next）
