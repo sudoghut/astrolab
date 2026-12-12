@@ -60,7 +60,7 @@ inductive Field where
   | obs_rho
   /-- LAW[K02] aberration of light at first order in v over c, from a speed of light that is the same in every direction for a moving observer (BIPM; Herrmann et al. 2009; Tobar et al. 2010) -/
   | law_aberration
-  /-- MATH with the aberration law, the pattern and a steady frame, Earth's velocity relative to the Sun is K times the unit vector 90 degrees west of the Sun minus its yearly mean, up to 0.1 km/s; its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; at kappa 20.443 and 20.607 arcsec, P 365.246 and 365.267 d widened twice by the frame rotation, motion in the ecliptic, and rho 1.10 this gives 148.58 to 150.94 million km, inside 148.5 to 151.0 -/
+  /-- MATH with the aberration law, the pattern and a steady frame, Earth's velocity relative to the Sun is K times the unit vector 90 degrees west of the Sun minus its yearly mean, up to 0.1 km/s; its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; at kappa 20.443 and 20.607 arcsec, P 365.246 and 365.267 d widened twice by the frame rotation, motion in the ecliptic, and rho 1.10 this gives 148.58 to 150.94 million km, inside 148.5 to 151.0; this calculation is done by interval arithmetic in run.py and checked by test_conclusions.py, not derived in Lean -/
   | math_distance
   deriving DecidableEq, Repr
 

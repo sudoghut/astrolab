@@ -51,7 +51,7 @@ inductive Field where
   | hypo_kepler
   /-- OBS JPL Horizons, the Sun from the geocentre over 2024: fastest over slowest daily motion, plus a 0.03 floor NUM[results/sun_distance.json:rho.hi <= 1.10] -/
   | obs_rho
-  /-- MATH under Kepler first and second laws the longitude-averaged distance is the semi-minor axis and s is the eccentricity, so the semi-major axis lies between 148.5 and 151.0 / sqrt(1 - s_max s_max) with s_max = (1.10 - 1) / pi, which is below 151.1 million km -/
+  /-- MATH under Kepler first and second laws the longitude-averaged distance is the semi-minor axis and s is the eccentricity, so the semi-major axis lies between 148.5 and 151.0 / sqrt(1 - s_max s_max) with s_max = (1.10 - 1) / pi, which is below 151.1 million km; computed in run.py and checked by test_conclusions.py, not derived in Lean -/
   | math_au
   deriving DecidableEq, Repr
 
