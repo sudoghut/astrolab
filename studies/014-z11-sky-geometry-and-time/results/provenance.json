@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-12T10:04:38+00:00",
+  "generated_at": "2026-12-12T10:20:23+00:00",
   "inputs": [
     {
       "source": "http",
-      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%272024-01-01%27&STOP_TIME=%272025-01-01%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27",
-      "retrieved_at": "2026-12-12T09:39:00+00:00",
-      "sha256": "4fe2e62668a434b5510a6d0afdcdc820f203ec14e6471b0edcccae43428fcf71",
-      "bytes": 23082,
-      "cache_key": "01d1d6a9d16427ee439be0fd",
+      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%271900-01-01%27&STOP_TIME=%271901-01-01%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27",
+      "retrieved_at": "2026-12-12T10:15:48+00:00",
+      "sha256": "4cb83ead30538fd90ecad2c3557b51f781a66943abe5aab98e9294a25e39543e",
+      "bytes": 23033,
+      "cache_key": "45f64ac7db0473f18b9d5b9b",
       "label": "JPL Horizons: Sun ecliptic longitude"
     }
   ]

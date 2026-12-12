@@ -86,8 +86,8 @@
    "class": "L",
    "id": "z11.sun_distance",
    "kind": "certain",
-   "statement": "Averaged over the Sun's longitude, the Earth-Sun distance lies between 148.5 and 151.0 million km, or Earth's velocity relative to the Sun departs at some time of the year by more than 0.1 km/s from every classical aberration pattern whose amplitude lies in the measured interval, or the star frame rotates relative to inertial space by more than 1.0 arcsec per year.",
-   "statement_zh": "按太阳黄经平均的日地距离介于 148.5 与 151.0 百万千米之间；或者在一年中的某个时刻，地球相对于太阳的速度偏离每一个幅度在测得区间内的经典光行差样式都超过 0.1 km/s；或者恒星参考架相对于惯性空间每年转动超过 1.0 角秒。",
+   "statement": "Around 1900 (the epoch of the aberration programmes), averaged over the Sun's longitude, the Earth-Sun distance lies between 148.0 and 151.5 million km, or Earth's motion departs from the classical aberration pattern by more than 0.1 km/s (no amplitude K fits Earth's velocity relative to the Sun to within 0.1 km/s all year and is returned to within 0.1 km/s by the classical reduction), or the star frame rotates relative to inertial space by more than 1.0 arcsec per year.",
+   "statement_zh": "在 1900 年前后（光行差观测项目的时代），按太阳黄经平均的日地距离介于 148.0 与 151.5 百万千米之间；或者地球的运动偏离经典光行差样式超过 0.1 km/s（不存在一个幅度 K，使地球相对于太阳的速度全年在 0.1 km/s 以内符合样式、且经典归算返回的幅度与 K 相差不超过 0.1 km/s）；或者恒星参考架相对于惯性空间每年转动超过 1.0 角秒。",
    "frontier": null,
    "needs": null,
    "needs_zh": null,
@@ -96,8 +96,8 @@
    "inputs": [
     {
      "class": "O",
-     "what": "annual aberration constant of the classical programmes, 20.525 arcsec (probable error 0.0043) with the floor of their mutual disagreement",
-     "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限",
+     "what": "annual aberration constant of the classical programmes, 20.525 arcsec (probable error 0.0043) with the floor of their mutual disagreement; at 5 sigma plus the floor it contains the amplitude an error-free classical reduction would return",
+     "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限；取 5σ 加下限时，它包含无误差的经典归算会给出的幅度",
      "source": "Doolittle 1912 AJ 27 115; Boehme & Fricke 1965 IAU Symp 21 269 Table IX; Chandler 1903 AJ 23 1"
     },
     {
@@ -110,7 +110,13 @@
      "class": "O",
      "what": "ratio of the Sun's fastest to slowest daily motion among the stars over one year (pipeline trust in the ephemeris; plus a 0.03 floor)",
      "what_zh": "一年中太阳在恒星间每日移动最快与最慢之比（信任历表管线；加 0.03 的下限）",
-     "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 2024"
+     "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 1900"
+    },
+    {
+     "class": "O",
+     "what": "the Sun's ecliptic latitude stays below 1 arcsec over the year (motion in the ecliptic)",
+     "what_zh": "一年中太阳的黄纬始终小于 1 角秒（运动在黄道面内）",
+     "source": "JPL Horizons API, same series"
     },
     {
      "class": "L",
@@ -132,8 +138,8 @@
    "class": "H",
    "id": "z11.velocity_template",
    "kind": "frontier",
-   "statement": "For some amplitude in the measured aberration interval, Earth's velocity relative to the Sun follows the classical aberration pattern to within 0.1 km/s at every time of the year.",
-   "statement_zh": "存在一个在测得的光行差区间内的幅度，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内遵循经典光行差样式。",
+   "statement": "For some amplitude K, Earth's velocity relative to the Sun follows the classical aberration pattern to within 0.1 km/s at every time of the year, and the classical reduction of error-free star positions returns K to within 0.1 km/s.",
+   "statement_zh": "存在一个幅度 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内遵循经典光行差样式，并且对无误差的恒星位置做经典归算，返回的幅度与 K 相差不超过 0.1 km/s。",
    "frontier": "inference",
    "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
    "needs_zh": "Z12：引力定律（样式精确成立就是开普勒第一、第二定律）界定偏离，包括太阳的反射运动；或在每个相位上对样式形状的现代检验",
@@ -142,8 +148,8 @@
    "inputs": [
     {
      "class": "H",
-     "what": "for some K with K/c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s",
-     "what_zh": "存在一个 K，K/c 在测得的光行差区间内，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)"
+     "what": "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K",
+     "what_zh": "存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，并且对一年中无误差的恒星位置做经典归算，得到的幅度与 K 相差不超过 0.1 km/s"
     }
    ]
   },
@@ -174,8 +180,8 @@
    "class": "H",
    "id": "z11.au",
    "kind": "frontier",
-   "statement": "The astronomical unit, the semi-major axis of Earth's orbit, lies between 148.5 and 151.1 million km.",
-   "statement_zh": "天文单位（地球轨道的半长轴）介于 148.5 与 151.1 百万千米之间。",
+   "statement": "Around 1900 the astronomical unit, the semi-major axis of Earth's orbit, lies between 148.0 and 151.6 million km.",
+   "statement_zh": "在 1900 年前后，天文单位（地球轨道的半长轴）介于 148.0 与 151.6 百万千米之间。",
    "frontier": "inference",
    "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler's first and second laws); the template; a steady frame",
    "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒第一、第二定律）；样式；参考架不转",
@@ -188,8 +194,8 @@
     },
     {
      "class": "H",
-     "what": "for some K with K/c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s",
-     "what_zh": "存在一个 K，K/c 在测得的光行差区间内，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)"
+     "what": "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K",
+     "what_zh": "存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，并且对一年中无误差的恒星位置做经典归算，得到的幅度与 K 相差不超过 0.1 km/s"
     },
     {
      "class": "H",
@@ -200,7 +206,7 @@
      "class": "O",
      "what": "ratio of the Sun's fastest to slowest daily motion among the stars over one year (pipeline trust in the ephemeris; plus a 0.03 floor)",
      "what_zh": "一年中太阳在恒星间每日移动最快与最慢之比（信任历表管线；加 0.03 的下限）",
-     "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 2024"
+     "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 1900"
     },
     {
      "class": "H",
@@ -215,8 +221,8 @@
    "class": "O",
    "id": "z11.distance_precision",
    "kind": "frontier",
-   "statement": "Target beyond the measurement frontier: an interval for the Earth-Sun distance from aberration alone narrower than 148.5-151.0 million km.",
-   "statement_zh": "测量边界之外的目标：只用光行差，把日地距离定在比 148.5–151.0 百万千米更窄的区间内。",
+   "statement": "Target beyond the measurement frontier: an interval for the Earth-Sun distance from aberration alone narrower than 148.0-151.5 million km.",
+   "statement_zh": "测量边界之外的目标：只用光行差，把日地距离定在比 148.0–151.5 百万千米更窄的区间内。",
    "frontier": "measurement",
    "needs": "aberration determinations whose systematics are bounded independently: the classical programmes disagree by up to 0.050 arcsec, far beyond their stated errors",
    "needs_zh": "系统误差有独立界定的光行差测定：经典观测项目之间相差多达 0.050 角秒，远大于它们自报的误差",
@@ -225,8 +231,8 @@
    "inputs": [
     {
      "class": "O",
-     "what": "annual aberration constant of the classical programmes, 20.525 arcsec (probable error 0.0043) with the floor of their mutual disagreement",
-     "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限",
+     "what": "annual aberration constant of the classical programmes, 20.525 arcsec (probable error 0.0043) with the floor of their mutual disagreement; at 5 sigma plus the floor it contains the amplitude an error-free classical reduction would return",
+     "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限；取 5σ 加下限时，它包含无误差的经典归算会给出的幅度",
      "source": "Doolittle 1912 AJ 27 115; Boehme & Fricke 1965 IAU Symp 21 269 Table IX; Chandler 1903 AJ 23 1"
     }
    ]
@@ -250,7 +256,7 @@
    "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
    "needs_zh": "Z12：引力定律（样式精确成立就是开普勒第一、第二定律）界定偏离，包括太阳的反射运动；或在每个相位上对样式形状的现代检验",
    "assumptions": [
-    "for some K with K/c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s"
+    "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K"
    ]
   },
   {
@@ -268,7 +274,7 @@
    "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler's first and second laws); the template; a steady frame",
    "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒第一、第二定律）；样式；参考架不转",
    "assumptions": [
-    "for some K with K/c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s",
+    "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K",
     "the star frame rotates by less than 1.0 arcsec per year relative to inertial space",
     "Kepler's first and second laws for Earth's orbit: an ellipse with the Sun at a focus, swept at a constant areal rate (then the longitude-averaged distance is the semi-minor axis and s is the eccentricity)"
    ]
