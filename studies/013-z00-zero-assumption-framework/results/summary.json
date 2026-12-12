@@ -14,12 +14,13 @@
  "x1_lower_myr": 4528.66,
  "x1_certain": true,
  "counts": {
-  "certain": 1,
-  "frontier": 1,
+  "certain": 2,
+  "frontier": 5,
   "in_resolution": 0,
   "dialogue_verdict": 0
  },
  "studies": [
-  "013-z00-zero-assumption-framework"
+  "013-z00-zero-assumption-framework",
+  "014-z11-sky-geometry-and-time"
  ]
 }

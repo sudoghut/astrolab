@@ -14,7 +14,7 @@ HERE = Path(__file__).parent
 RESULTS = HERE / "results"
 
 # Pre-registered values (README sections 2-4, framework v1); a change here is an amendment.
-PINNED = {"k": 5, "w_kms": 0.1, "omega_arcsec_per_yr": 1.0, "year_floor_d": 0.001, "rho_floor": 0.03}
+PINNED = {"k": 5, "w_kms": 0.1, "omega_arcsec_per_yr": 1.0, "year_floor_d": 0.01, "rho_floor": 0.03}
 KAPPA_PRIMARY = (20.525, 0.0043)
 KAPPA_FLOOR_SET = [20.489, 20.475, 20.479, 20.511, 20.528, 20.5120, 20.511, 20.4859, 20.521]
 
@@ -38,6 +38,8 @@ def test_preregistered_values():
     for key, val in PINNED.items():
         assert r["params"][key] == val, key
     mod = run_module()
+    for key, val in PINNED.items():
+        assert mod.PARAMS[key] == val, key  # run.py itself, not only the saved results
     assert mod.KAPPA_PRIMARY == KAPPA_PRIMARY
     assert sorted(mod.KAPPA_FLOOR_SET.values()) == sorted(KAPPA_FLOOR_SET)
     import yaml
@@ -59,6 +61,15 @@ def test_distance_recomputed_and_statement_contains_it():
     d = mod.distance_bounds(r["kappa"]["lo_arcsec"], r["kappa"]["hi_arcsec"], r["year"]["lo_d"], r["year"]["hi_d"],
                             r["rho"]["ratio"] + PINNED["rho_floor"], PINNED["w_kms"], PINNED["omega_arcsec_per_yr"])
     x = r["distance"]
+    # independent of run.distance_bounds: README 4.2 written out from the saved inputs
+    arcsec, day = math.pi / 648000, 86400.0
+    ff = PINNED["omega_arcsec_per_yr"] * arcsec / (2 * math.pi)
+    s_max = (r["rho"]["ratio"] + PINNED["rho_floor"] - 1) / math.pi
+    k_lo, k_hi = r["kappa"]["lo_arcsec"] * arcsec * 299792.458, r["kappa"]["hi_arcsec"] * arcsec * 299792.458
+    lo = r["year"]["lo_d"] * day * (1 - 2 * ff) / (2 * math.pi) * (k_lo * (1 - s_max ** 2) - PINNED["w_kms"])
+    hi = r["year"]["hi_d"] * day * (1 + 2 * ff) / (2 * math.pi) * (k_hi + PINNED["w_kms"])
+    assert math.isclose(lo, x["lo_km"], rel_tol=1e-12) and math.isclose(hi, x["hi_km"], rel_tol=1e-12)
+    assert math.isclose(r["year"]["lo_d"], 365.256363004 - PINNED["year_floor_d"], abs_tol=1e-12)
     assert math.isclose(d["lo_km"], x["lo_km"], rel_tol=1e-12) and math.isclose(d["hi_km"], x["hi_km"], rel_tol=1e-12)
     # the Lean thresholds are outward roundings, and the statement contains the threshold interval
     th = x["from_thresholds"]
@@ -72,7 +83,7 @@ def test_distance_recomputed_and_statement_contains_it():
 def test_thresholds_match_lean():
     r = load("sun_distance")
     th = r["thresholds"]
-    assert th == {"kappa_lo_mas": 20443, "kappa_hi_mas": 20607, "year_lo_md": 365255, "year_hi_md": 365258,
+    assert th == {"kappa_lo_mas": 20443, "kappa_hi_mas": 20607, "year_lo_md": 365246, "year_hi_md": 365267,
                   "rho_hi_c": 110}
     lean = (HERE / "ledger" / "SunDistance.lean").read_text(encoding="utf-8")
     lo, hi = r["distance"]["statement_lo_mkm"], r["distance"]["statement_hi_mkm"]

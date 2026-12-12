@@ -52,15 +52,15 @@ inductive Field where
   | obs_kappa_lo
   /-- OBS the same constant of aberration, upper end NUM[results/sun_distance.json:kappa.hi_arcsec <= 20.607] -/
   | obs_kappa_hi
-  /-- OBS IERS sidereal year 365.256363 d with a 0.001 d floor, lower end NUM[results/sun_distance.json:year.lo_d >= 365.255] -/
+  /-- OBS IERS sidereal year 365.256363 d mean value with a 0.01 d floor, lower end NUM[results/sun_distance.json:year.lo_d >= 365.246] -/
   | obs_year_lo
-  /-- OBS the same sidereal year, upper end NUM[results/sun_distance.json:year.hi_d <= 365.258] -/
+  /-- OBS the same sidereal year, upper end NUM[results/sun_distance.json:year.hi_d <= 365.267] -/
   | obs_year_hi
   /-- OBS JPL Horizons, the Sun from the geocentre over 2024: fastest over slowest daily motion in ecliptic longitude, plus a 0.03 floor NUM[results/sun_distance.json:rho.hi <= 1.10] -/
   | obs_rho
   /-- LAW[K02] aberration of light at first order in v over c, from a speed of light that is the same in every direction for a moving observer (BIPM; Herrmann et al. 2009; Tobar et al. 2010) -/
   | law_aberration
-  /-- MATH with the aberration law, the pattern and a steady frame, Earth's velocity relative to the Sun is K times the unit vector 90 degrees west of the Sun minus its yearly mean, up to 0.1 km/s; its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; at kappa 20.443 and 20.607 arcsec, P 365.255 and 365.258 d widened twice by the frame rotation, motion in the ecliptic, and rho 1.10 this gives 148.58 to 150.94 million km, inside 148.5 to 151.0 -/
+  /-- MATH with the aberration law, the pattern and a steady frame, Earth's velocity relative to the Sun is K times the unit vector 90 degrees west of the Sun minus its yearly mean, up to 0.1 km/s; its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; at kappa 20.443 and 20.607 arcsec, P 365.246 and 365.267 d widened twice by the frame rotation, motion in the ecliptic, and rho 1.10 this gives 148.58 to 150.94 million km, inside 148.5 to 151.0 -/
   | math_distance
   deriving DecidableEq, Repr
 
@@ -76,12 +76,12 @@ def cls : Field → Cls
 def prem : Field → Vocab → Prop
   | .obs_kappa_lo, v => v.kappa_lo_mas ≥ 20443
   | .obs_kappa_hi, v => v.kappa_hi_mas ≤ 20607
-  | .obs_year_lo, v => v.year_lo_md ≥ 365255
-  | .obs_year_hi, v => v.year_hi_md ≤ 365258
+  | .obs_year_lo, v => v.year_lo_md ≥ 365246
+  | .obs_year_hi, v => v.year_hi_md ≤ 365267
   | .obs_rho, v => v.rho_hi_c ≤ 110
   | .law_aberration, v => v.AberrationLaw
   | .math_distance, v => v.AberrationLaw → v.TemplateHolds → v.FrameSteady → v.kappa_lo_mas ≥ 20443 → v.kappa_hi_mas ≤ 20607 →
-      v.year_lo_md ≥ 365255 → v.year_hi_md ≤ 365258 → v.rho_hi_c ≤ 110 → v.DistBetween
+      v.year_lo_md ≥ 365246 → v.year_hi_md ≤ 365267 → v.rho_hi_c ≤ 110 → v.DistBetween
 
 /-- The longitude-averaged Earth-Sun distance lies between 148.5 and 151.0 million km, or the pattern fails by more than 0.1 km/s, or the star frame rotates by more than 1 arcsec per year. -/
 def Conclusion (v : Vocab) : Prop := v.DistBetween ∨ ¬ v.TemplateHolds ∨ ¬ v.FrameSteady
@@ -104,45 +104,45 @@ theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
   simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, True, True, True, False⟩
 
 theorem consistent : ∃ v, Premises v :=
-  ⟨⟨20443, 20607, 365255, 365258, 110, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
+  ⟨⟨20443, 20607, 365246, 365267, 110, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
 
 theorem alone_insufficient : ∀ g, ¬ ∀ v, prem g v → Conclusion v := by
   intro g h
   cases g
   · simpa [Conclusion] using h ⟨20443, 0, 0, 0, 0, True, True, True, False⟩ (by simp [prem])
   · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 365255, 0, 0, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨0, 0, 365246, 0, 0, True, True, True, False⟩ (by simp [prem])
   · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, True, True, True, False⟩ (by simp [prem])
   · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, True, True, True, False⟩ (by simp [prem])
   · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, True, True, True, False⟩ (by simp [prem])
   · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, True, True, True, False⟩ (by simp [prem])
 
 theorem obs_kappa_lo_needed : ¬ ∀ v, Without .obs_kappa_lo v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨0, 20607, 365255, 365258, 110, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨0, 20607, 365246, 365267, 110, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem obs_kappa_hi_needed : ¬ ∀ v, Without .obs_kappa_hi v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 30000, 365255, 365258, 110, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨20443, 30000, 365246, 365267, 110, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem obs_year_lo_needed : ¬ ∀ v, Without .obs_year_lo v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 0, 365258, 110, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨20443, 20607, 0, 365267, 110, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem obs_year_hi_needed : ¬ ∀ v, Without .obs_year_hi v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365255, 400000, 110, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨20443, 20607, 365246, 400000, 110, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem obs_rho_needed : ¬ ∀ v, Without .obs_rho v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365255, 365258, 200, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 200, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem law_aberration_needed : ¬ ∀ v, Without .law_aberration v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365255, 365258, 110, False, True, True, False⟩
+  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 110, False, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_distance_needed : ¬ ∀ v, Without .math_distance v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365255, 365258, 110, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 110, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 /-- Inside the frontier: no EXTRAP or HYPO premise is used. -/

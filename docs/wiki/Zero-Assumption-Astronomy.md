@@ -54,7 +54,7 @@ The series is organised like a textbook: six parts, 22 units, each building only
 
 | Part · 部 | Units · 单元 |
 |---|---|
-| 1 The sky and the Solar System · 天空与太阳系 | Z11 sky geometry and time · 天空的几何与时间; Z12 scale and gravity of the Solar System · 太阳系的尺度与引力; Z13 the scale of time · 时间的刻度; Z14 the Sun · 太阳 |
+| 1 The sky and the Solar System · 天空与太阳系 | [Z11 sky geometry and time · 天空的几何与时间](Study-014-z11-sky-geometry-and-time) (done · 完成); Z12 scale and gravity of the Solar System · 太阳系的尺度与引力; Z13 the scale of time · 时间的刻度; Z14 the Sun · 太阳 |
 | 2 Stars · 恒星 | Z21 geometric distances · 几何距离球; Z22 local census and the HR diagram · 近邻普查与赫罗图; Z23 composition and motion · 成分与运动; Z24 masses and sizes · 质量与大小; Z25 energy, lifetimes and ends · 能源、寿命与终点; Z26 exoplanets · 系外行星 |
 | 3 The Milky Way · 银河系 | Z31 shape and our place · 形状与我们的位置; Z32 motion and mass · 运动与质量; Z33 history · 历史 |
 | 4 Galaxies · 星系 | Z41 beyond parallax · 越出视差; Z42 redshift and expansion · 红移与膨胀; Z43 masses of galaxies · 星系的质量 |
@@ -79,3 +79,5 @@ Ask a coding agent questions such as "how strict could k be before the first exa
   2026-12-12：发布总纲 v1（Z00）：类别、判据、大纲、带 Lean 检查的账本；示例 X1（确定，析取式）与 X2（推理边界之外）。
 - 2026-12-12: first run: framework and ledger checks pass; X1's conservative lower end is 4528.7 Myr. Before the run, review turned X1 into a three-way disjunction and replaced a linear error term by a full interval propagation; the 10 Myr floor is justified by the measured range of uranium isotope ratios in CAIs and by gravimetric calibration.
   2026-12-12：首次运行：总纲与账本检查通过；X1 的保守下限为 4528.7 Myr。运行之前，审查把 X1 改为三支的析取式，并把线性误差项换成完整的区间传播；10 Myr 的下限以 CAI 中实测的铀同位素比范围与重量法校准为依据。
+- 2026-12-12: Z11 done ([Study-014](Study-014-z11-sky-geometry-and-time)): the longitude-averaged Earth–Sun distance is certain at 148.5–151.0 million km, as a three-way disjunction (or the aberration pattern fails by more than 0.1 km/s, or the star frame rotates by more than 1″ a year); the AU stays on the inference frontier until Z12. The framework goal for Z11 was narrowed accordingly; knowledge blocks K01 and K02 verified.
+  2026-12-12：Z11 完成（[Study-014](Study-014-z11-sky-geometry-and-time)）：按黄经平均的日地距离确定在 148.5–151.0 百万千米，是三支析取式（或者光行差样式偏离超过 0.1 km/s，或者恒星参考架每年转动超过 1″）；天文单位在 Z12 之前留在推理边界上。总纲中 Z11 的目标相应收窄；知识块 K01 与 K02 已核实。

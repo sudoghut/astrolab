@@ -17,7 +17,7 @@ PARAMS = {
     "k": 5,                      # multiple of sigma in the conservative interval (framework v1, C2)
     "w_kms": 0.1,                # size of the excluded alternative: departure from the classical aberration pattern
     "omega_arcsec_per_yr": 1.0,  # size of the excluded alternative: rotation of the star frame
-    "year_floor_d": 0.001,       # delta_sys of the sidereal year, days
+    "year_floor_d": 0.01,        # delta_sys of the sidereal year, days (gate-1 round 3: year-to-year return)
     "rho_floor": 0.03,           # delta_sys added to the measured ratio of the Sun's fastest to slowest daily motion
     "horizons_start": "2024-01-01",
     "horizons_stop": "2025-01-01",
@@ -93,7 +93,8 @@ def distance_bounds(kappa_lo, kappa_hi, year_lo_d, year_hi_d, rho_hi, w_kms, ome
     """Conservative ends of the longitude-averaged Earth-Sun distance (README 4.1-4.2), km.
 
     r_bar = (P / 2 pi) [K (1 - s^2) + w_bar], K = kappa c, s <= (rho - 1) / pi, |w_bar| <= w; a frame
-    rotation below omega changes P by the factor 1 +/- omega P / 2 pi (P about one year).
+    rotation below omega enters twice (in P and in the measured longitudes), so P is widened by the
+    factor 1 -/+ 2 omega P / 2 pi (P about one year).
     Monotone: smallest at (P_lo, K_lo, s_max, -w), largest at (P_hi, K_hi, s = 0, +w).
     """
     if not (rho_hi >= 1 and rho_hi < 1 + math.pi):
@@ -129,7 +130,7 @@ def z11_ledger(fw_version, d, certain):
                                        "(probable error 0.0043) with the floor of their mutual disagreement",
                 "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限",
                 "source": "Doolittle 1912 AJ 27 115; Boehme & Fricke 1965 IAU Symp 21 269 Table IX; Chandler 1903 AJ 23 1"}
-    year_in = {"class": "O", "what": "sidereal year 365.256363 d (floor 0.001 d)", "what_zh": "恒星年 365.256363 日（下限 0.001 日）",
+    year_in = {"class": "O", "what": "sidereal year 365.256363 d (IERS mean value, pipeline trust; floor 0.01 d)", "what_zh": "恒星年 365.256363 日（IERS 平均值，信任管线；下限 0.01 日）",
                "source": "IERS Earth-orientation constants"}
     rho_in = {"class": "O", "what": "ratio of the Sun's fastest to slowest daily motion among the stars over one year "
                                      "(pipeline trust in the ephemeris; plus a 0.03 floor)",
