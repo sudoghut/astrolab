@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T10:30:00+00:00",
+ "generated_at": "2026-12-12T10:35:08+00:00",
  "levels": [
   "L0",
   "L1",
@@ -2113,7 +2113,7 @@
    "title": "Zero-assumption Z11 · Sky geometry and time",
    "title_zh": "零预设 Z11 · 天空的几何与时间",
    "level": "L4",
-   "status": "active",
+   "status": "concluded",
    "question": "From the positions of stars, clocks and the laboratory-tested speed of light alone, without the IAU constants derived from the astronomical unit, how far is the Earth from the Sun, and which assumptions does the answer still stand on?",
    "question_zh": "只用恒星的位置、时钟和实验室检验过的光速，不用由天文单位导出的 IAU 常数，地球离太阳多远？这个答案还依赖哪些假设？",
    "claims": [],

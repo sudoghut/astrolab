@@ -8,7 +8,9 @@ constant of annual aberration, at 5 sigma plus the floor, contains the amplitude
 reduction of error-free star positions would return; under the pattern the true amplitude K of the
 varying part of Earth's velocity relative to the Sun lies within 0.1 km/s of it. The kinematic
 identity r_bar = (P / 2 pi) (K (1 - s s) + w_bar) turns K into a distance, with s bounded by the
-ratio rho of the Sun's fastest to slowest daily motion: s at most (rho - 1) / pi. Taken exactly
+ratio rho of the Sun's fastest to slowest daily motion: s at most (rho - 1) / pi. A rotation of the
+star frame enters the period and the measured rate, so P is widened to P (1 - f) / (1 + rho f) and
+P (1 + f) / (1 - rho f) with f = omega P / 2 pi. Taken exactly
 the pattern would be Kepler's first two laws, so it is a disjunct, not an observation. The numbers
 are computed in run.py (interval arithmetic, conservative ends); Lean checks the structure.
 -/

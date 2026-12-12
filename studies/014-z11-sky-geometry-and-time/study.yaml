@@ -2,7 +2,7 @@ title: "Zero-assumption Z11 · Sky geometry and time"
 title_zh: "零预设 Z11 · 天空的几何与时间"
 id: "014-z11-sky-geometry-and-time"
 level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
-status: active                # planned | active | reproduced | concluded | paused | abandoned
+status: concluded             # planned | active | reproduced | concluded | paused | abandoned
 created: 2026-12-12
 question: "From the positions of stars, clocks and the laboratory-tested speed of light alone, without the IAU constants derived from the astronomical unit, how far is the Earth from the Sun, and which assumptions does the answer still stand on?"
 question_zh: "只用恒星的位置、时钟和实验室检验过的光速，不用由天文单位导出的 IAU 常数，地球离太阳多远？这个答案还依赖哪些假设？"
