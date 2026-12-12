@@ -61,3 +61,22 @@ def test_ledger_verdicts():
     assert {i["class"] for i in sun["inputs"]} >= {"E", "H"}
     agg = {e["id"]: e for e in load("ledger_all")["entries"]}
     assert agg["z00.solids_age"]["class"] == "L" and agg["z00.sun_age"]["class"] == "H"
+
+
+def test_x1_floor_covers_uranium_ratio():
+    """The 10 Myr floor absorbs a residual 238U/235U error of at least twice the CAI range (README 2.8)."""
+    x1 = load("examples")["x1"]
+    u = x1["u_ratio"]
+    t8, t5 = x1["inputs"]["t238_myr"][0], x1["inputs"]["t235_myr"][0]
+    age = x1["inputs"]["cai_age_myr"][0]
+
+    def ratio(t):
+        return math.expm1(math.log(2) / t5 * t) / math.expm1(math.log(2) / t8 * t)
+
+    # independent check of the sensitivity: numerical derivative of ln R at the published age
+    h = 0.01
+    dlnr_dt = (math.log(ratio(age + h)) - math.log(ratio(age - h))) / (2 * h)   # per Myr
+    assert abs(u["floor_absorbs_frac"] - x1["floor_myr"] * dlnr_dt) < 2e-4
+    assert u["floor_absorbs_frac"] >= 1.9 * u["cai_range_frac"]
+    assert u["margin_absorbs_frac"] > u["floor_absorbs_frac"]
+

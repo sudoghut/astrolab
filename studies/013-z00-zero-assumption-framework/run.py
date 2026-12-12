@@ -59,6 +59,20 @@ def x1_bound(k, floor_myr):
             "lower_before_floor_myr": corners[worst], "lower_myr": corners[worst] - floor_myr}
 
 
+CAI_U_RANGE = (137.409, 137.885)   # 238U/235U range in Allende CAIs, Brennecka et al. 2010, Science 327, 449
+
+
+def u_ratio_error_absorbed(shift_myr):
+    """Relative 238U/235U error that moves the Pb-Pb age at the published value by shift_myr.
+
+    The measured 207Pb*/206Pb* equals pbpb_ratio(t) / U, so a relative error e in U reads as an age
+    whose pbpb_ratio is (1 - e) times the true one; solve for e by bisection.
+    """
+    r0 = pbpb_ratio(CAI_AGE_MYR, T238_MYR, T235_MYR)
+    target = pbpb_ratio(CAI_AGE_MYR - shift_myr, T238_MYR, T235_MYR)
+    return 1.0 - target / r0
+
+
 def z00_ledger(fw, x1):
     k04 = "K04"
     solids = {
@@ -113,6 +127,13 @@ def main(ctx):
     x1.update(k=k, floor_myr=floor, threshold_myr=threshold, certain=x1["lower_myr"] >= threshold,
               inputs={"cai_age_myr": [CAI_AGE_MYR, CAI_AGE_SIG], "t238_myr": [T238_MYR, T238_SIG],
                       "t235_myr": [T235_MYR, T235_SIG]})
+    lo, hi = CAI_U_RANGE
+    x1["u_ratio"] = {"cai_range": list(CAI_U_RANGE), "cai_range_frac": (hi - lo) / lo,
+                     "floor_absorbs_frac": u_ratio_error_absorbed(floor),
+                     "margin_absorbs_frac": u_ratio_error_absorbed(floor + x1["lower_myr"] - threshold)}
+    ctx.log(f"X1: the floor absorbs a 238U/235U error of {100 * x1['u_ratio']['floor_absorbs_frac']:.2f} %, "
+            f"floor plus margin {100 * x1['u_ratio']['margin_absorbs_frac']:.2f} %; CAI range "
+            f"{100 * x1['u_ratio']['cai_range_frac']:.2f} %")
     ctx.log(f"X1: lower end {x1['lower_myr']:.2f} Myr (worst corner {x1['worst_corner']}), "
             f"certain={x1['certain']}")
 
