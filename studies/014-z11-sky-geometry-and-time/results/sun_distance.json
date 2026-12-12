@@ -6,7 +6,13 @@
   "year_floor_d": 0.01,
   "rho_floor": 0.03,
   "horizons_start": "1900-01-01",
-  "horizons_stop": "1901-01-01"
+  "horizons_stop": "1901-01-01",
+  "shape_eps": 0.001,
+  "sdo_offset_km": 42200.0,
+  "sdo_min_sun_km": 100000000.0,
+  "shape_k": 5,
+  "shape_year": 2020,
+  "min_valid_days": 300
  },
  "kappa": {
   "primary_arcsec": 20.525,

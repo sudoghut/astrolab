@@ -17,4 +17,4 @@ track: main                   # framework | main | dialogue
 footprint:
   scale: {min_pc: 4.766e-6, max_pc: 4.931e-6, note: "the Earth–Sun distance (0.983 to 1.017 AU over the year); the stars serve only as a reference frame and their distances do not enter"}
   sky: {mode: all-sky}
-  data: ["classical determinations of the constant of aberration (Doolittle 1912; Böhme & Fricke 1965 compilation)", "sidereal year and day (IERS constants)", "JPL Horizons: the Sun's ecliptic longitude over one year (daily motion range)", "SI exact speed of light; laboratory tests of its constancy and isotropy"]
+  data: ["classical determinations of the constant of aberration (Doolittle 1912; Böhme & Fricke 1965 compilation)", "sidereal year and day (IERS constants)", "JPL Horizons: the Sun's ecliptic longitude over one year (daily motion range)", "SI exact speed of light; laboratory tests of its constancy and isotropy", "SDO/HMI hmi.Ic_720s keywords via JSOC (solar limb radius, one image a day in 2020; exploration)", "JPL Horizons DE441 Earth-Sun distance and longitude 1900 and 2020 (dialogue D1)", "Gaia EDR3 acceleration and Gaia-CRF3 spin (paper values; dialogue D2, D3)"]

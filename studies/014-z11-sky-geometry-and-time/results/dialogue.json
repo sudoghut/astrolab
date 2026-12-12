@@ -1,0 +1,40 @@
+{
+ "params": {
+  "k": 5,
+  "w_kms": 0.1,
+  "omega_arcsec_per_yr": 1.0,
+  "year_floor_d": 0.01,
+  "rho_floor": 0.03,
+  "horizons_start": "1900-01-01",
+  "horizons_stop": "1901-01-01",
+  "shape_eps": 0.001,
+  "sdo_offset_km": 42200.0,
+  "sdo_min_sun_km": 100000000.0,
+  "shape_k": 5,
+  "shape_year": 2020,
+  "min_valid_days": 300
+ },
+ "d1_rbar_1900_mkm": 149.57679835315304,
+ "d1_rbar_inside": true,
+ "d1_q_2020": 1.0340200620473703,
+ "d1_q_inside": true,
+ "d1_rho_yr": 1.0696775960412106,
+ "d1_rho_over_q2": 1.0004490352155049,
+ "d1_rho_over_qmeas2": 1.0003615388293086,
+ "d1_product_stability": {
+  "peak_to_peak": 4.591914007945341e-05,
+  "rms": 1.129940689479525e-05,
+  "annual_amplitude": 1.3423884578122934e-05,
+  "trend_per_year": -1.1002316750418436e-05,
+  "resid_rms": 3.2825526702764035e-06,
+  "below_eps": true
+ },
+ "d2_dkappa_mas": 0.11109999999999999,
+ "d2_dkappa_threshold_mas": 4.999999999999717,
+ "d2_dv_ms": 0.878563584,
+ "d2_dv_threshold_ms": 10.000000000000002,
+ "d3_margin": 12500.0,
+ "d3_crf3_spin_uas_per_yr": 0.8,
+ "d2_negligible": true,
+ "d1_verdict": "extended"
+}
