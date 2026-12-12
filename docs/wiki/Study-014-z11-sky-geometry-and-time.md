@@ -40,9 +40,9 @@ If Earth went round the Sun on a circle at constant speed v in one year P, the c
 
 `r̄_λ = (P / 2π) · K (1 − s²)`
 
-where K is the pattern's amplitude (within 0.1 km/s of the classical amplitude κc, which the measured interval of κ bounds) and s measures how lopsided the Sun's yearly motion is. s is bounded by the unevenness of the Sun's daily motion: s ≤ (ρ − 1)/π, where ρ is the ratio of the fastest to the slowest daily motion (1.070 in 1900). So the uneven pace you see in January and July limits the correction to about 0.1 %.
+where K is the pattern's amplitude (within 0.1 km/s of the classical amplitude κc, which the measured interval of κ bounds) and s measures how lopsided the Sun's yearly motion is. s is bounded by the unevenness of the Sun's daily motion: s ≤ (ρ − 1)/π, where ρ is the ratio of the fastest to the slowest daily motion (1.070 in 1900). So the uneven pace you see in January and July limits the correction to about 0.1 %. One more small correction: if the star frame itself turned, by up to Ω = 1″ a year, both the year and the Sun's measured angular rate would be off; the calculation widens the year to P(1 − f)/(1 + ρf) and P(1 + f)/(1 − ρf), with f = ΩP/2π, about 8 × 10⁻⁷.
 
-其中 K 是样式的幅度（与经典幅度 κc 相差不超过 0.1 km/s，而经典幅度由测得的 κ 区间界定），s 衡量太阳一年中的运动有多偏。s 受太阳每日移动的不均匀程度限制：s ≤ (ρ − 1)/π，ρ 是每日移动最快与最慢之比（1900 年为 1.070）。所以你在一月和七月看到的步子不均，把修正限制在约 0.1 % 以内。
+其中 K 是样式的幅度（与经典幅度 κc 相差不超过 0.1 km/s，而经典幅度由测得的 κ 区间界定），s 衡量太阳一年中的运动有多偏。s 受太阳每日移动的不均匀程度限制：s ≤ (ρ − 1)/π，ρ 是每日移动最快与最慢之比（1900 年为 1.070）。所以你在一月和七月看到的步子不均，把修正限制在约 0.1 % 以内。还有一个小修正：如果恒星参考架自己在转（每年至多 Ω = 1″），年的长度与测得的太阳角速度都会有偏差；计算把年放宽为 P(1 − f)/(1 + ρf) 与 P(1 + f)/(1 − ρf)，f = ΩP/2π，约 8 × 10⁻⁷。
 
 ### Why "certain" is a disjunction · 为什么"确定"是一个析取式
 
@@ -95,8 +95,8 @@ Ask a coding agent (entry points in section 8 of the [README](https://github.com
 
 ### Results · 结果
 
-- κ interval 20.4431–20.6069″; K = κc ± 0.1 km/s = 29.61–30.05 km/s; ρ_hi = 1.1000 (1900), s_max = 0.0318; the Sun's largest ecliptic latitude 0.79″ (motion in the ecliptic).
-  κ 区间 20.4431–20.6069″；K = κc ± 0.1 km/s = 29.61–30.05 km/s；ρ_hi = 1.1000（1900 年），s_max = 0.0318；太阳最大黄纬 0.79″（运动在黄道面内）。
+- κ interval 20.4431–20.6069″; K between κ_lo·c − 0.1 and κ_hi·c + 0.1 km/s, that is 29.61–30.05 km/s; ρ_hi = 1.1000 (1900), s_max = 0.0318; the Sun's largest ecliptic latitude 0.79″ (motion in the ecliptic).
+  κ 区间 20.4431–20.6069″；K 介于 κ_lo·c − 0.1 与 κ_hi·c + 0.1 km/s 之间，即 29.61–30.05 km/s；ρ_hi = 1.1000（1900 年），s_max = 0.0318；太阳最大黄纬 0.79″（运动在黄道面内）。
 - **Around 1900, the longitude-averaged Earth–Sun distance is 148.08–151.44 million km, stated as 148.0–151.5: certain (as the disjunction above).** The width, about ±1.1 %, comes from the disagreement between classical programmes and from the pattern's tolerance, not from their stated errors.
   **1900 年前后，按黄经平均的日地距离为 148.08–151.44 百万千米，陈述取 148.0–151.5：确定（按上面的析取式）。** 约 ±1.1 % 的宽度来自经典观测项目之间的差异与样式的容差，而不是它们自报的误差。
 - Comparison, not input: the semi-minor axis implied by the IAU astronomical unit (149.577 million km) is inside; so is the AU itself (149.598) in the frontier interval, and the IAU 1976 κ (20.49552″) in the κ interval.

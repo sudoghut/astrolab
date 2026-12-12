@@ -145,7 +145,7 @@ Run 2026-12-12, after amendment 2 ([web page](web/index.html); numbers in `resul
 | Quantity · 量 | Value · 值 |
 |---|---|
 | κ interval (5σ + floor) · κ 区间（5σ + 下限） | 20.4431–20.6069″ (σ = 0.0064″, floor 0.050″ from Spencer Jones's radial-velocity value · 下限 0.050″ 来自 Spencer Jones 的视向速度值) |
-| K, the varying part of Earth's speed relative to the Sun (κc ± w) · 地球相对于太阳的速度变化部分的大小 | 29.61–30.05 km/s |
+| K, the varying part of Earth's speed relative to the Sun (from κ_lo c − w to κ_hi c + w) · 地球相对于太阳的速度变化部分的大小（κ_lo c − w 至 κ_hi c + w） | 29.61–30.05 km/s |
 | Sun's daily motion (Horizons, 1900) · 太阳每日移动 | 0.95313–1.01985 °/d, ρ = 1.0700, ρ_hi = 1.1000, s_max = 0.0318 |
 | sidereal year · 恒星年 | 365.256 363 ± 0.01 d; with the frame widening 365.2457–365.2670 d · 含参考架放宽后 365.2457–365.2670 d |
 | Sun's largest ecliptic latitude (planarity) · 太阳的最大黄纬（平面性） | 0.79″ (< 1″) |
