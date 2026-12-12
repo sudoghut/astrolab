@@ -113,7 +113,7 @@ This method is provisional (`provisional-v1`). It is applied and settled with th
 | Kind · 类型 | Meaning · 含义 | Required · 要求 |
 |---|---|---|
 | `certain` | satisfies C1–C4 · 满足 C1–C4 | class M/O/L; a Lean module with `certain_sufficient` · 类别为 M/O/L；Lean 模块证明 `certain_sufficient` |
-| `frontier` | needed but not certain: a measurement frontier, or an `E`/`H` input not yet resolved · 需要但不确定：测量边界，或尚未消解的 `E`/`H` 输入 | frontier type; `needs` (what would resolve it); a Lean module, if any, with `certain_insufficient` · 边界类型；`needs`（消解所需）；若有 Lean 模块则证明 `certain_insufficient` |
+| `frontier` | needed but not certain: a measurement frontier, or an `E`/`H` input not yet resolved · 需要但不确定：测量边界，或尚未消解的 `E`/`H` 输入 | frontier type; `needs` (what would resolve it); a Lean module, if any, with `certain_insufficient` (every module proves exactly one of `certain_sufficient` / `certain_insufficient`) · 边界类型；`needs`（消解所需）；若有 Lean 模块则证明 `certain_insufficient`（每个模块恰好证明 `certain_sufficient` / `certain_insufficient` 之一） |
 | `in_resolution` | an assumption being worked on by one of the routes · 正在用某条途径处理的假设 | `resolution.route` |
 | `dialogue_verdict` | a dialogue study's verdict on a published claim · 对话研究对已发表结论的判定 | `verdict` and the claim · `verdict` 与被对话的结论 |
 
@@ -144,10 +144,10 @@ Dialogue studies (`zdNN`) confront results of the last five years, inside and ou
   **F1** 总纲 v1 结构有效：类别与 k 如上；每个知识块恰在一个单元进入；没有单元引入超过两个知识块；前置关系构成有向无环图（DAG）（`ledger.framework_errors` 为空）。
 - **F2** the series ledgers are valid (`ledger.ledger_errors` is empty), including Z00's own examples.
   **F2** 系列账本有效（`ledger.ledger_errors` 为空），包括 Z00 自己的示例。
-- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago, or the uranium decay rates were not constant over that time, or the U–Pb system of the dated inclusions was not closed*. The disjunction is forced by C1: the U-238 and U-235 decay constants are measured in the laboratory over decades (`L` there), so their constancy over billions of years is an extrapolation (`E`); and reading a Pb–Pb ratio as an age assumes the inclusions stayed closed to uranium and lead with initial lead correctly removed (a model, `H`). Z13 is to resolve both. Under the laboratory decay constants, the lower bound is computed by monotone interval arithmetic through the Pb–Pb age equation, R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U: the measured ratio is taken at the age 4567.30 − 5·0.16 Myr, each half-life at its ±5σ ends (4.4683 ± 5·0.0024 Gyr, 0.70381 ± 5·0.00048 Gyr), the worst of the four corners is kept, and δ_sys = 10 Myr is subtracted for what is not propagated (uranium isotope ratio, the kind of Connelly's ±0.16). Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
-  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者所测包体的 U–Pb 体系并不封闭*。析取式是 C1 迫使的：U-238 与 U-235 的衰变常数在实验室中测量了几十年（在那里是 `L`），它们在数十亿年间不变是外推（`E`）；把 Pb–Pb 比值读成年龄，又假定包体对铀和铅保持封闭、初始铅扣除正确（模型，`H`）。两者都留给 Z13 消解。在实验室衰变常数下，下限用单调区间算术通过 Pb–Pb 年龄方程 R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U 计算：测得的比值取在年龄 4567.30 − 5·0.16 Myr 处，两个半衰期各取 ±5σ 的端点（4.4683 ± 5·0.0024 Gyr、0.70381 ± 5·0.00048 Gyr），保留四个角中最坏的一个，再减去 δ_系统 = 10 Myr，涵盖没有传播的部分（铀同位素比、Connelly ±0.16 的误差类型）。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
-- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus two extrapolations and a model: the decay rates were constant, the inclusions stayed closed, and the Sun formed no later than the oldest solids; Lean must prove `certain_insufficient`.
-  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上两条外推与一个模型：衰变率恒定、包体保持封闭，以及太阳不晚于最老的固体形成；Lean 必须证明 `certain_insufficient`。
+- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago, or the uranium decay rates were not constant over that time, or the U–Pb system of the dated inclusions was not closed*. The disjunction is forced by C1: the U-238 and U-235 decay constants are measured in the laboratory over decades (`L` there), so their constancy over billions of years is an extrapolation (`E`); and reading a Pb–Pb ratio as an age assumes the inclusions stayed closed to uranium and lead with initial lead correctly removed (a model, `H`). Z13 is to resolve both. Under the laboratory decay constants, the lower bound is computed by monotone interval arithmetic through the Pb–Pb age equation, R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U: the measured ratio is taken at the age 4567.30 − 5·0.16 Myr, each half-life at its ±5σ ends (4.4683 ± 5·0.0024 Gyr, 0.70381 ± 5·0.00048 Gyr), the worst of the four corners is kept, and δ_sys = 10 Myr is subtracted for what is not propagated. The measured ²³⁸U/²³⁵U of the dated inclusions already enters Connelly's ±0.16 (added in quadrature; Desch et al., arXiv:2212.00390 [S]); the floor covers a residual error in that ratio of up to 0.69 %, twice the full range found among Allende CAIs (137.409–137.885, about 0.35 %; Brennecka et al. 2010, Science 327, 449 [V, abstract]). The margin of the bound above 4500 Myr (about 29 Myr) would need a ratio error of about 2 %. Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
+  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者所测包体的 U–Pb 体系并不封闭*。析取式是 C1 迫使的：U-238 与 U-235 的衰变常数在实验室中测量了几十年（在那里是 `L`），它们在数十亿年间不变是外推（`E`）；把 Pb–Pb 比值读成年龄，又假定包体对铀和铅保持封闭、初始铅扣除正确（模型，`H`）。两者都留给 Z13 消解。在实验室衰变常数下，下限用单调区间算术通过 Pb–Pb 年龄方程 R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U 计算：测得的比值取在年龄 4567.30 − 5·0.16 Myr 处，两个半衰期各取 ±5σ 的端点（4.4683 ± 5·0.0024 Gyr、0.70381 ± 5·0.00048 Gyr），保留四个角中最坏的一个，再减去 δ_系统 = 10 Myr，涵盖没有传播的部分。所测包体的 ²³⁸U/²³⁵U 已经计入 Connelly 的 ±0.16（平方和合成；Desch 等，arXiv:2212.00390 [S]）；下限涵盖该比值最多 0.69 % 的残余误差，是 Allende CAI 中发现的全部变化范围（137.409–137.885，约 0.35 %；Brennecka 等 2010，Science 327, 449 [V，摘要]）的两倍。下限高出 4500 Myr 的余量（约 29 Myr）需要约 2 % 的比值误差才会被抵消。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
+- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus two extrapolations (`E`: the decay rates were constant; the Sun formed no later than the oldest solids) and a model (`H`: the inclusions stayed closed); Lean must prove `certain_insufficient`.
+  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上两条外推（`E`：衰变率恒定；太阳不晚于最老的固体形成）与一个模型（`H`：包体保持封闭）；Lean 必须证明 `certain_insufficient`。
 
 X1 and X2 illustrate the format; they anticipate unit Z13, which will redo them with its own pre-registration.
 
@@ -167,6 +167,7 @@ Z00 不取数据。输入是已核实的常数（压缩数据产品），2026-12
 | CAI age 4567.30 ± 0.16 Myr · CAI 年龄 | Connelly et al. 2012, Science 338, 651 | one value · 一个值 | < 1 kB |
 | U-238 half-life (4.4683 ± 0.0024) × 10⁹ yr · U-238 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |
 | U-235 half-life (0.70381 ± 0.00048) × 10⁹ yr · U-235 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |
+| ²³⁸U/²³⁵U range in Allende CAIs, 137.409–137.885 (justifies X1's floor) · Allende CAI 的 ²³⁸U/²³⁵U 范围（X1 下限的依据） | Brennecka et al. 2010, Science 327, 449 | two values · 两个值 | < 1 kB |
 | series ledgers · 系列账本 | `studies/*-z*/results/ledger.json` (local · 本地) | all · 全部 | < 100 kB |
 
 ## 4. Method · 方法
@@ -197,7 +198,7 @@ Units go from near to far and from simple to complex; codes are `Z` + part + uni
 | Z43 | Masses of galaxies · 星系的质量 | K11 | Z32, Z42 |
 | Z51 | The cosmic microwave background · 宇宙微波背景 | K12 | Z42 |
 | Z52 | Age and expansion history · 宇宙的年龄与膨胀史 | — | Z13, Z33, Z42, Z43, Z51 |
-| Z53 | Origin of the light elements · 轻元素的起源 | K13 | Z14, Z43, Z51 |
+| Z53 | Origin of the light elements · 轻元素的起源 | K13, K14 | Z14, Z43, Z51 |
 | Z54 | The first galaxies · 最早的星系 | — | Z42, Z52 |
 | Z61 | Compact objects · 致密天体 | — | Z24, Z25, Z43 |
 | Z62 | Gravitational waves · 引力波 | — | Z61 |
@@ -227,6 +228,7 @@ A block enters at the first unit that needs it, with its laboratory evidence and
 | K11 | general relativity, weak field · 广义相对论（弱场） | L at Solar-System scales (galaxy scales and strong field E · 星系尺度与强场为 E) | Z43 | Bertotti, Iess & Tortora 2003, Nature 425, 374 [V] |
 | K12 | thermodynamics, thermal radiation · 热力学与热辐射 | L | Z51 | laboratory · 实验室 [U] |
 | K13 | nuclear reaction rates · 核反应速率 | L | Z53 | accelerator measurements · 加速器测量 [U] |
+| K14 | weak interactions: neutron decay, neutron–proton conversion · 弱相互作用：中子衰变、中子—质子转换 | L | Z53 | laboratory neutron lifetime · 实验室中子寿命 [U] |
 
 ### 4.3 Pacing · 推进节奏
 
