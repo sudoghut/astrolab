@@ -140,6 +140,7 @@ def build_and_audit(module: Path) -> str:
         return r.stdout + r.stderr
 
 
+# Session-wide cache keyed by resolved path: a test that rewrites a module in place must pop its entry.
 _AUDITS: dict[Path, str] = {}
 
 
@@ -348,7 +349,10 @@ def der_problems(module: Path, all_ledgers: dict[str, dict]) -> list[str]:
             continue
         folder, e = cited
         if not e.get("lean"):
-            out.append(f"{module.name}: premise {p.name} cites {m['arg']}, which has no Lean module to compare with")
+            # a measurement-frontier or in-resolution entry has no module; citing it can never yield
+            # certainty (ledger.py: certain entries cite only certain ones), so there is nothing to compare
+            if e.get("kind") == "certain":
+                out.append(f"{module.name}: premise {p.name} cites certain entry {m['arg']}, which has no Lean module")
             continue
         theirs = H.parse_report(audit_text(STUDIES / folder / e["lean"])).conclusion.get("body", "")
         if " ".join(p.body.split()) != " ".join(theirs.split()):
