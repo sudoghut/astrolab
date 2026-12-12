@@ -155,8 +155,8 @@ units:
      frontier: "constancy of decay rates over billions of years (E, to resolve); 'the Sun is as old as the meteorites' is E", frontier_zh: "衰变率在数十亿年间不变（E，待消解）；\"太阳与陨石同龄\"是 E",
      frontier_exit: "", frontier_exit_zh: ""}
   - {code: Z14, part: 1, title: The Sun, title_zh: 太阳, blocks: [K05, K06], prereq: [Z12, Z13], status: planned,
-     goal: "luminosity, radius and surface temperature; attempt the energy budget by elimination: chemical energy is excluded by the luminosity times a certain age; excluding gravitational contraction needs a lower bound on the Sun's own age, which X2 shows needs E; naming nuclear energy is a separate step",
-     goal_zh: "光度、半径、表面温度；用排除法尝试能量账：化学能由光度乘以一个确定的年龄排除；排除引力收缩需要太阳自身年龄的下限，X2 表明这需要 E；指出核能是另一步",
+     goal: "luminosity, radius and surface temperature; attempt the energy budget by elimination: excluding chemical energy needs a certain lower bound on how long the Sun has shone (a short one; candidate terrestrial records to be examined at Z14); excluding gravitational contraction needs a lower bound on the Sun's own age, which X2 shows needs E; naming nuclear energy is a separate step",
+     goal_zh: "光度、半径、表面温度；用排除法尝试能量账：排除化学能需要太阳发光时长的确定下限（较短即可；候选的地球记录在 Z14 中检查）；排除引力收缩需要太阳自身年龄的下限，X2 表明这需要 E；指出核能是另一步",
      frontier: "the Sun's age (E, see X2); the solar interior (H); neutrino detection needs weak-interaction physics, not yet a block", frontier_zh: "太阳的年龄（E，见 X2）；太阳内部结构（H）；中微子探测需要弱相互作用物理，尚不是知识块",
      frontier_exit: "the solar abundance problem [U]", frontier_exit_zh: "太阳丰度问题 [U]"}
   # Part 2
@@ -228,15 +228,15 @@ units:
      goal_zh: "黑体谱、各向同性、温度随红移升高",
      frontier: "physics of earlier epochs", frontier_zh: "更早时期的物理",
      frontier_exit: "", frontier_exit_zh: ""}
-  - {code: Z52, part: 5, title: Age and expansion history, title_zh: 宇宙的年龄与膨胀史, blocks: [], prereq: [Z13, Z33, Z42, Z51], status: planned,
+  - {code: Z52, part: 5, title: Age and expansion history, title_zh: 宇宙的年龄与膨胀史, blocks: [], prereq: [Z13, Z33, Z42, Z43, Z51], status: planned,
      goal: "age lower bounds from the oldest objects against the expansion age; standard rulers",
      goal_zh: "最老天体给出的年龄下限与膨胀年龄对照；标准尺",
-     frontier: "dark energy (H)", frontier_zh: "暗能量（H）",
+     frontier: "general relativity at cosmological scales (E); dark energy (H)", frontier_zh: "宇宙学尺度上的广义相对论（E）；暗能量（H）",
      frontier_exit: "M1 DESI evolving dark energy, M3 S8 tension", frontier_exit_zh: "M1 DESI 演化暗能量、M3 S8 张力"}
-  - {code: Z53, part: 5, title: Origin of the light elements, title_zh: 轻元素的起源, blocks: [K13], prereq: [Z14, Z51], status: planned,
+  - {code: Z53, part: 5, title: Origin of the light elements, title_zh: 轻元素的起源, blocks: [K13], prereq: [Z14, Z43, Z51], status: planned,
      goal: "primordial nucleosynthesis and observed abundances",
      goal_zh: "原初核合成与观测丰度",
-     frontier: "physics of earlier epochs", frontier_zh: "更早时期的物理",
+     frontier: "physics of earlier epochs; general relativity at cosmological scales (E); weak-interaction rates (neutron-proton freeze-out) are not yet a block", frontier_zh: "更早时期的物理；宇宙学尺度上的广义相对论（E）；弱相互作用速率（中子—质子冻结）尚不是知识块",
      frontier_exit: "the lithium problem [U]", frontier_exit_zh: "锂问题 [U]"}
   - {code: Z54, part: 5, title: The first galaxies, title_zh: 最早的星系, blocks: [], prereq: [Z42, Z52], status: planned,
      goal: "numbers and brightness of high-redshift objects",
@@ -262,7 +262,7 @@ dialogue_pool:
   - {target: "M6 Milky Way outer rotation curve (study 009)", needs: [Z21, Z32], marker: V}
   - {target: "M2 Hubble tension (study 003)", needs: [Z21, Z41, Z42], marker: V}
   - {target: "M5 thick disc early formation (study 010)", needs: [Z25, Z33], marker: V}
-  - {target: "M1 DESI evolving dark energy; M3 S8 tension (studies 002, 008)", needs: [Z42, Z52], marker: V}
+  - {target: "M1 DESI evolving dark energy; M3 S8 tension (studies 002, 008)", needs: [Z42, Z43, Z52], marker: V}
   - {target: "JWST 'little red dots' as overmassive black holes", needs: [Z54, Z61], marker: U}
   - {target: "Event Horizon Telescope image of Sgr A*", needs: [Z43, Z61], marker: U}
   - {target: "interstellar object 3I/ATLAS", needs: [Z12], marker: U}
