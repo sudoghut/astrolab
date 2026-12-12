@@ -19,8 +19,8 @@ PARAMS = {
     "omega_arcsec_per_yr": 1.0,  # size of the excluded alternative: rotation of the star frame
     "year_floor_d": 0.01,        # delta_sys of the sidereal year, days (gate-1 round 3: year-to-year return)
     "rho_floor": 0.03,           # delta_sys added to the measured ratio of the Sun's fastest to slowest daily motion
-    "horizons_start": "2024-01-01",
-    "horizons_stop": "2025-01-01",
+    "horizons_start": "1900-01-01",  # inside the epoch of the primary kappa (1889-1911; referee point 2)
+    "horizons_stop": "1901-01-01",
 }
 
 # Verified inputs (README section 3, log.md 2026-12-12).
@@ -92,18 +92,21 @@ def daily_motion_ratio(lons):
 def distance_bounds(kappa_lo, kappa_hi, year_lo_d, year_hi_d, rho_hi, w_kms, omega_arcsec_per_yr):
     """Conservative ends of the longitude-averaged Earth-Sun distance (README 4.1-4.2), km.
 
-    r_bar = (P / 2 pi) [K (1 - s^2) + w_bar], K = kappa c, s <= (rho - 1) / pi, |w_bar| <= w; a frame
-    rotation below omega enters twice (in P and in the measured longitudes), so P is widened by the
-    factor 1 -/+ 2 omega P / 2 pi (P about one year).
-    Monotone: smallest at (P_lo, K_lo, s_max, -w), largest at (P_hi, K_hi, s = 0, +w).
+    r_bar = (P / 2 pi) [K (1 - s^2) + w_bar], s <= (rho - 1) / pi, |w_bar| <= w. kappa c bounds the
+    amplitude an error-free classical reduction would return, and the template puts the true K within w
+    of it: K in [kappa_lo c - w, kappa_hi c + w]. A frame rotation below omega enters in P (factor
+    1 -/+ f, f = omega P / 2 pi) and in the measured longitude rate, a term at most omega P r_bar_t with
+    r_bar_t <= rho r_bar_lambda; so P becomes P (1 - f) / (1 + rho f) and P (1 + f) / (1 - rho f).
+    Monotone: smallest at (P_lo, K_lo - w, s_max, -w), largest at (P_hi, K_hi + w, s = 0, +w).
     """
     if not (rho_hi >= 1 and rho_hi < 1 + math.pi):
         raise ValueError(f"rho_hi = {rho_hi} gives no bound on s")
     s_max = (rho_hi - 1) / math.pi
-    k_lo, k_hi = kappa_lo * ARCSEC * C_KMS, kappa_hi * ARCSEC * C_KMS
+    k_lo, k_hi = kappa_lo * ARCSEC * C_KMS - w_kms, kappa_hi * ARCSEC * C_KMS + w_kms
     frame_frac = omega_arcsec_per_yr * ARCSEC / (2 * math.pi)
-    # the rotation enters twice, in P and in the measured longitudes (README 4.1 step 3)
-    p_lo, p_hi = year_lo_d * DAY_S * (1 - 2 * frame_frac), year_hi_d * DAY_S * (1 + 2 * frame_frac)
+    # the rotation enters in P and in the measured longitude rate (README 4.1 step 3)
+    p_lo = year_lo_d * DAY_S * (1 - frame_frac) / (1 + rho_hi * frame_frac)
+    p_hi = year_hi_d * DAY_S * (1 + frame_frac) / (1 - rho_hi * frame_frac)
     lo = p_lo / (2 * math.pi) * (k_lo * (1 - s_max ** 2) - w_kms)
     hi = p_hi / (2 * math.pi) * (k_hi + w_kms)
     return {"K_lo_kms": k_lo, "K_hi_kms": k_hi, "s_max": s_max, "frame_frac": frame_frac,
@@ -111,9 +114,9 @@ def distance_bounds(kappa_lo, kappa_hi, year_lo_d, year_hi_d, rho_hi, w_kms, ome
             "au_hi_km": hi / math.sqrt(1 - s_max ** 2)}
 
 
-def thresholds(kappa, year, rho_hi):
+def thresholds(kappa, year, rho_hi, lat_arcsec):
     """Lean thresholds, each input rounded outward (README 4.2)."""
-    return {"kappa_lo_mas": math.floor(kappa["lo_arcsec"] * 1000), "kappa_hi_mas": math.ceil(kappa["hi_arcsec"] * 1000),
+    return {"lat_max_mas": math.ceil(lat_arcsec * 1000),"kappa_lo_mas": math.floor(kappa["lo_arcsec"] * 1000), "kappa_hi_mas": math.ceil(kappa["hi_arcsec"] * 1000),
             "year_lo_md": math.floor(year["lo_d"] * 1000), "year_hi_md": math.ceil(year["hi_d"] * 1000),
             "rho_hi_c": math.ceil(rho_hi * 100)}
 
@@ -127,32 +130,40 @@ def z11_ledger(fw_version, d, certain):
            "what_zh": "光行差：光到达以速度 v 运动的观测者时，方向朝 v 偏转 v⊥/c（一阶）；对运动的观测者，c 在各个方向上都相同",
            "source": "BIPM SI (c exact); Herrmann et al. 2009 PRD 80 105011; Tobar et al. 2010 PRD 81 022003"}
     kappa_in = {"class": "O", "what": "annual aberration constant of the classical programmes, 20.525 arcsec "
-                                       "(probable error 0.0043) with the floor of their mutual disagreement",
-                "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限",
+                                       "(probable error 0.0043) with the floor of their mutual disagreement; at 5 sigma "
+                                       "plus the floor it contains the amplitude an error-free classical reduction would return",
+                "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限；取 5σ 加下限时，它包含无误差的经典归算会给出的幅度",
                 "source": "Doolittle 1912 AJ 27 115; Boehme & Fricke 1965 IAU Symp 21 269 Table IX; Chandler 1903 AJ 23 1"}
     year_in = {"class": "O", "what": "sidereal year 365.256363 d (IERS mean value, pipeline trust; floor 0.01 d)", "what_zh": "恒星年 365.256363 日（IERS 平均值，信任管线；下限 0.01 日）",
                "source": "IERS Earth-orientation constants"}
     rho_in = {"class": "O", "what": "ratio of the Sun's fastest to slowest daily motion among the stars over one year "
                                      "(pipeline trust in the ephemeris; plus a 0.03 floor)",
               "what_zh": "一年中太阳在恒星间每日移动最快与最慢之比（信任历表管线；加 0.03 的下限）",
-              "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 2024"}
+              "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 1900"}
+    plane_in = {"class": "O", "what": "the Sun's ecliptic latitude stays below 1 arcsec over the year (motion in the ecliptic)",
+                "what_zh": "一年中太阳的黄纬始终小于 1 角秒（运动在黄道面内）",
+                "source": "JPL Horizons API, same series"}
     math_in = {"class": "M", "what": "kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a "
                                      "steady frame, the bound s <= (rho - 1)/pi; monotone interval arithmetic",
                "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；单调区间算术"}
-    template_h = {"class": "H", "what": f"for some K with K/c in the measured aberration interval, at every time of the year "
-                                        f"Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within {w} km/s",
-                  "what_zh": f"存在一个 K，K/c 在测得的光行差区间内，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内等于样式 K(t̂ − ⟨t̂⟩)"}
+    template_h = {"class": "H", "what": f"for some K, at every time of the year Earth's velocity relative to the Sun equals the "
+                                        f"pattern K(t_hat - <t_hat>) to within {w} km/s, and a classical reduction of error-free "
+                                        f"star positions over the year would return an amplitude within {w} km/s of K",
+                  "what_zh": f"存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，"
+                             f"并且对一年中无误差的恒星位置做经典归算，得到的幅度与 K 相差不超过 {w} km/s"}
     frame_h = {"class": "H", "what": f"the star frame rotates by less than {om} arcsec per year relative to inertial space",
                "what_zh": f"恒星参考架相对于惯性空间每年转动不到 {om} 角秒"}
     distance = {
         "id": "z11.sun_distance", "kind": "certain" if certain else "frontier",
-        "statement": f"Averaged over the Sun's longitude, the Earth-Sun distance lies between {lo_m} and {hi_m} million km, "
-                     f"or Earth's velocity relative to the Sun departs at some time of the year by more than {w} km/s from every "
-                     f"classical aberration pattern whose amplitude lies in the measured interval, or the star frame rotates relative to inertial space "
-                     f"by more than {om} arcsec per year.",
-        "statement_zh": f"按太阳黄经平均的日地距离介于 {lo_m} 与 {hi_m} 百万千米之间；或者在一年中的某个时刻，地球相对于太阳的速度"
-                        f"偏离每一个幅度在测得区间内的经典光行差样式都超过 {w} km/s；或者恒星参考架相对于惯性空间每年转动超过 {om} 角秒。",
-        "inputs": [kappa_in, year_in, rho_in, k02, math_in],
+        "statement": f"Around 1900 (the epoch of the aberration programmes), averaged over the Sun's longitude, the Earth-Sun "
+                     f"distance lies between {lo_m} and {hi_m} million km, or Earth's motion departs from the classical "
+                     f"aberration pattern by more than {w} km/s (no amplitude K fits Earth's velocity relative to the Sun to "
+                     f"within {w} km/s all year and is returned to within {w} km/s by the classical reduction), or the star "
+                     f"frame rotates relative to inertial space by more than {om} arcsec per year.",
+        "statement_zh": f"在 1900 年前后（光行差观测项目的时代），按太阳黄经平均的日地距离介于 {lo_m} 与 {hi_m} 百万千米之间；"
+                        f"或者地球的运动偏离经典光行差样式超过 {w} km/s（不存在一个幅度 K，使地球相对于太阳的速度全年在 {w} km/s "
+                        f"以内符合样式、且经典归算返回的幅度与 K 相差不超过 {w} km/s）；或者恒星参考架相对于惯性空间每年转动超过 {om} 角秒。",
+        "inputs": [kappa_in, year_in, rho_in, plane_in, k02, math_in],
         "lean": "ledger/SunDistance.lean",
     }
     if not certain:
@@ -161,9 +172,11 @@ def z11_ledger(fw_version, d, certain):
         distance.pop("lean")
     template = {
         "id": "z11.velocity_template", "kind": "frontier", "frontier": "inference",
-        "statement": f"For some amplitude in the measured aberration interval, Earth's velocity relative to the Sun follows "
-                     f"the classical aberration pattern to within {w} km/s at every time of the year.",
-        "statement_zh": f"存在一个在测得的光行差区间内的幅度，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内遵循经典光行差样式。",
+        "statement": f"For some amplitude K, Earth's velocity relative to the Sun follows the classical aberration pattern "
+                     f"to within {w} km/s at every time of the year, and the classical reduction of error-free star positions "
+                     f"returns K to within {w} km/s.",
+        "statement_zh": f"存在一个幅度 K，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内遵循经典光行差样式，"
+                        f"并且对无误差的恒星位置做经典归算，返回的幅度与 K 相差不超过 {w} km/s。",
         "inputs": [template_h],
         "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, "
                  "including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
@@ -180,8 +193,8 @@ def z11_ledger(fw_version, d, certain):
     }
     au = {
         "id": "z11.au", "kind": "frontier", "frontier": "inference",
-        "statement": f"The astronomical unit, the semi-major axis of Earth's orbit, lies between {lo_m} and {au_hi_m} million km.",
-        "statement_zh": f"天文单位（地球轨道的半长轴）介于 {lo_m} 与 {au_hi_m} 百万千米之间。",
+        "statement": f"Around 1900 the astronomical unit, the semi-major axis of Earth's orbit, lies between {lo_m} and {au_hi_m} million km.",
+        "statement_zh": f"在 1900 年前后，天文单位（地球轨道的半长轴）介于 {lo_m} 与 {au_hi_m} 百万千米之间。",
         "inputs": [{"class": "DER", "ref": "z11.sun_distance"}, template_h, frame_h, rho_in,
                    {"class": "H", "what": "Kepler's first and second laws for Earth's orbit: an ellipse with the Sun at a focus, "
                                           "swept at a constant areal rate (then the longitude-averaged distance is the "
@@ -227,7 +240,7 @@ def main(ctx):
             f"{motion['n_days']} days, ratio {motion['ratio']:.5f}, with floor {rho_hi:.5f}")
 
     d = distance_bounds(kappa["lo_arcsec"], kappa["hi_arcsec"], year["lo_d"], year["hi_d"], rho_hi, w, om)
-    th = thresholds(kappa, year, rho_hi)
+    th = thresholds(kappa, year, rho_hi, motion["max_abs_lat_arcsec"])
     d_th = distance_bounds(th["kappa_lo_mas"] / 1000, th["kappa_hi_mas"] / 1000, th["year_lo_md"] / 1000,
                            th["year_hi_md"] / 1000, th["rho_hi_c"] / 100, w, om)
     stmt_lo = math.floor(d_th["lo_km"] / 1e5) / 10      # million km, rounded outward to 0.1

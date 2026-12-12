@@ -63,11 +63,15 @@ def test_distance_recomputed_and_statement_contains_it():
     x = r["distance"]
     # independent of run.distance_bounds: README 4.2 written out from the saved inputs
     arcsec, day = math.pi / 648000, 86400.0
+    w = PINNED["w_kms"]
     ff = PINNED["omega_arcsec_per_yr"] * arcsec / (2 * math.pi)
-    s_max = (r["rho"]["ratio"] + PINNED["rho_floor"] - 1) / math.pi
-    k_lo, k_hi = r["kappa"]["lo_arcsec"] * arcsec * 299792.458, r["kappa"]["hi_arcsec"] * arcsec * 299792.458
-    lo = r["year"]["lo_d"] * day * (1 - 2 * ff) / (2 * math.pi) * (k_lo * (1 - s_max ** 2) - PINNED["w_kms"])
-    hi = r["year"]["hi_d"] * day * (1 + 2 * ff) / (2 * math.pi) * (k_hi + PINNED["w_kms"])
+    rho_hi = r["rho"]["ratio"] + PINNED["rho_floor"]
+    s_max = (rho_hi - 1) / math.pi
+    # the true amplitude lies within w of the classical one (README 4.1 step 2)
+    k_lo, k_hi = r["kappa"]["lo_arcsec"] * arcsec * 299792.458 - w, r["kappa"]["hi_arcsec"] * arcsec * 299792.458 + w
+    # frame rotation: in P and in the measured rate, the latter at most rho times (README 4.1 step 3)
+    lo = r["year"]["lo_d"] * day * (1 - ff) / (1 + rho_hi * ff) / (2 * math.pi) * (k_lo * (1 - s_max ** 2) - w)
+    hi = r["year"]["hi_d"] * day * (1 + ff) / (1 - rho_hi * ff) / (2 * math.pi) * (k_hi + w)
     assert math.isclose(lo, x["lo_km"], rel_tol=1e-12) and math.isclose(hi, x["hi_km"], rel_tol=1e-12)
     assert math.isclose(r["year"]["lo_d"], 365.256363004 - PINNED["year_floor_d"], abs_tol=1e-12)
     assert math.isclose(d["lo_km"], x["lo_km"], rel_tol=1e-12) and math.isclose(d["hi_km"], x["hi_km"], rel_tol=1e-12)
@@ -84,7 +88,8 @@ def test_thresholds_match_lean():
     r = load("sun_distance")
     th = r["thresholds"]
     assert th == {"kappa_lo_mas": 20443, "kappa_hi_mas": 20607, "year_lo_md": 365246, "year_hi_md": 365267,
-                  "rho_hi_c": 110}
+                  "rho_hi_c": 111, "lat_max_mas": th["lat_max_mas"]}
+    assert th["lat_max_mas"] < 1000  # the Lean premise obs_plane
     lean = (HERE / "ledger" / "SunDistance.lean").read_text(encoding="utf-8")
     lo, hi = r["distance"]["statement_lo_mkm"], r["distance"]["statement_hi_mkm"]
     assert f"between {lo} and {hi} million km" in lean
@@ -104,6 +109,7 @@ def test_comparison_inside():
     """README 2.1: a certain interval that excluded the IAU-implied semi-minor axis would be demoted."""
     c = load("sun_distance")["comparison"]
     assert c["semi_minor_inside"] and c["au_inside_au_interval"]
+    assert c["kappa_iau1976_inside"]  # the comparison at the level of kappa itself (referee point 3)
 
 
 def test_extra_turn_per_year():
@@ -130,7 +136,8 @@ def _check(lam_of_t, r_of_lam):
     tmean = that.mean(0)
     basis = that - tmean
     K = float((vel * basis).sum() / (basis * basis).sum())  # least-squares template amplitude
-    w = float(np.abs(((vel - K * basis) * that).sum(1)).max())
+    # the template bounds the whole velocity residual, not only its component along t_hat (gate 2)
+    w = float(np.linalg.norm(vel - K * basis, axis=1).max())
     lam_u = np.unwrap(lam)
     dlam = np.gradient(lam_u, dt)
     r_bar = float((r * dlam).sum() * dt / (2 * np.pi))

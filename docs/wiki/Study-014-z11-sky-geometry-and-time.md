@@ -60,8 +60,8 @@ Ask a coding agent (entry points in section 8 of the [README](https://github.com
    k 取 3 而不是 5 时，区间窄多少？主要宽度是否仍来自观测项目之间的差异？
 2. How large may the pattern tolerance w be before the interval is wider than 2 %?
    样式容差 w 放到多大，区间就宽于 2 %？
-3. Is ρ different in 1950 than in 2024? Why should it barely change?
-   1950 年的 ρ 与 2024 年不同吗？为什么它几乎不该变？
+3. Is ρ different in 2024 than in 1900? Why should it barely change?
+   2024 年的 ρ 与 1900 年不同吗？为什么它几乎不该变？
 4. Using only the Kulikov value with its stated error, does the interval contain the modern AU? What does that teach about stated errors?
    只用 Kulikov 的值及其自报误差，区间是否包含现代天文单位？这说明自报误差有什么问题？
 
@@ -74,17 +74,17 @@ Ask a coding agent (entry points in section 8 of the [README](https://github.com
 | constant of aberration κ (Doolittle 1912, 22 series 1889–1911) · 光行差常数 κ | `O` | 20.525″, p.e. 0.0043″ (σ = 0.0064″) |
 | floor on κ: largest difference among nine classical determinations · κ 的下限：九个经典测定值的最大差 | `O` | 0.050″ (Spencer Jones, radial velocities · 视向速度) |
 | sidereal year (IERS) · 恒星年 | `O` (pipeline trust · 信任管线) | 365.256 363 d (IERS mean), floor 0.01 d |
-| ratio ρ of the Sun's fastest to slowest daily motion (JPL Horizons, 2024) · 太阳每日移动最快与最慢之比 | `O` (pipeline trust · 信任管线) | 1.0694, floor 0.03 |
+| ratio ρ of the Sun's fastest to slowest daily motion (JPL Horizons, 1900) · 太阳每日移动最快与最慢之比 | `O` (pipeline trust · 信任管线) | 1.0700, floor 0.03 |
 | speed of light · 光速 | `L` (K02) | 299 792 458 m/s |
 
 ### Ledger · 账本
 
 | Entry · 条目 | Kind · 种类 | Statement · 陈述 |
 |---|---|---|
-| `z11.sun_distance` | **certain · 确定** | longitude-averaged Earth–Sun distance in 148.5–151.0 million km, or the pattern fails by > 0.1 km/s, or the star frame rotates by > 1″/yr · 按黄经平均的日地距离在 148.5–151.0 百万千米之间，或者样式偏离超过 0.1 km/s，或者恒星参考架每年转动超过 1″ |
-| `z11.velocity_template` | frontier, inference · 推理边界 | the aberration pattern holds to 0.1 km/s all year · 光行差样式全年在 0.1 km/s 内成立 |
+| `z11.sun_distance` | **certain · 确定** | around 1900, longitude-averaged Earth–Sun distance in 148.0–151.5 million km, or the pattern fails by > 0.1 km/s, or the star frame rotates by > 1″/yr · 1900 年前后，按黄经平均的日地距离在 148.0–151.5 百万千米之间，或者样式偏离超过 0.1 km/s，或者恒星参考架每年转动超过 1″ |
+| `z11.velocity_template` | frontier, inference · 推理边界 | for some K, the aberration pattern holds to 0.1 km/s all year and the classical reduction returns K to 0.1 km/s · 存在一个 K，光行差样式全年在 0.1 km/s 内成立，且经典归算在 0.1 km/s 内返回 K |
 | `z11.star_frame` | frontier, inference · 推理边界 | the star frame rotates by < 1″/yr · 恒星参考架每年转动不到 1″ |
-| `z11.au` | frontier, inference · 推理边界 | AU (semi-major axis) in 148.5–151.1 million km; needs the pattern, the frame and Kepler's first and second laws · 天文单位在 148.5–151.1 百万千米之间；需要样式、参考架与开普勒第一、第二定律 |
+| `z11.au` | frontier, inference · 推理边界 | AU (semi-major axis) in 148.0–151.6 million km; needs the pattern, the frame and Kepler's first and second laws · 天文单位在 148.0–151.6 百万千米之间；需要样式、参考架与开普勒第一、第二定律 |
 | `z11.distance_precision` | frontier, measurement · 测量边界 | a narrower interval from aberration alone; blocked by the programmes' disagreement · 只用光行差得到更窄的区间；被观测项目之间的差异挡住 |
 
 ### Lean · Lean 拆解
@@ -95,10 +95,10 @@ Ask a coding agent (entry points in section 8 of the [README](https://github.com
 
 ### Results · 结果
 
-- κ interval 20.4431–20.6069″; K = 29.71–29.95 km/s; ρ_hi = 1.0994, s_max = 0.0316; the Sun's largest ecliptic latitude 0.81″ (motion in the ecliptic).
-  κ 区间 20.4431–20.6069″；K = 29.71–29.95 km/s；ρ_hi = 1.0994，s_max = 0.0316；太阳最大黄纬 0.81″（运动在黄道面内）。
-- **Longitude-averaged Earth–Sun distance 148.58–150.94 million km, stated as 148.5–151.0: certain (as the disjunction above).** The width, about ±0.8 %, comes almost entirely from the disagreement between classical programmes, not from their stated errors.
-  **按黄经平均的日地距离 148.58–150.94 百万千米，陈述取 148.5–151.0：确定（按上面的析取式）。** 约 ±0.8 % 的宽度几乎全部来自经典观测项目之间的差异，而不是它们自报的误差。
+- κ interval 20.4431–20.6069″; K = κc ± 0.1 km/s = 29.61–30.05 km/s; ρ_hi = 1.1000 (1900), s_max = 0.0318; the Sun's largest ecliptic latitude 0.79″ (motion in the ecliptic).
+  κ 区间 20.4431–20.6069″；K = κc ± 0.1 km/s = 29.61–30.05 km/s；ρ_hi = 1.1000（1900 年），s_max = 0.0318；太阳最大黄纬 0.79″（运动在黄道面内）。
+- **Around 1900, the longitude-averaged Earth–Sun distance is 148.08–151.44 million km, stated as 148.0–151.5: certain (as the disjunction above).** The width, about ±1.1 %, comes from the disagreement between classical programmes and from the pattern's tolerance, not from their stated errors.
+  **1900 年前后，按黄经平均的日地距离为 148.08–151.44 百万千米，陈述取 148.0–151.5：确定（按上面的析取式）。** 约 ±1.1 % 的宽度来自经典观测项目之间的差异与样式的容差，而不是它们自报的误差。
 - Comparison, not input: the semi-minor axis implied by the IAU astronomical unit (149.577 million km) is inside; so is the AU itself (149.598) in the frontier interval, and the IAU 1976 κ (20.49552″) in the κ interval.
   对照、不是输入：由 IAU 天文单位推出的半短轴（149.577 百万千米）在区间内；天文单位本身（149.598）在边界区间内，IAU 1976 的 κ（20.49552″）在 κ 区间内。
 - A lesson: the Kulikov value alone, at five times its stated error, misses the modern κ. Five sigma of a stated error does not protect against systematics; the spread between programmes does.
@@ -106,9 +106,9 @@ Ask a coding agent (entry points in section 8 of the [README](https://github.com
 
 ### How the frontier got where it is · 边界是怎么来的
 
-The first draft treated the aberration pattern as observed. Review found that the exact pattern hides Kepler's laws, that κ is measured relative to the stars and weighted by when the programmes observed, and that ρ comes from a dynamical ephemeris. The pattern became a disjunct with a stated tolerance and an amplitude tied to the measured κ; the rotation of the star frame became a second disjunct, entering the year twice; the ephemeris is used as a pipeline for observed positions, with a floor about ten times its listed effects. That classification is a framework question put to the user. The interval widened slightly; the verdict did not change.
+The first draft treated the aberration pattern as observed. Review found that the exact pattern hides Kepler's laws, that κ is measured relative to the stars and weighted by when the programmes observed, and that ρ comes from a dynamical ephemeris. The pattern became a disjunct with a stated tolerance and an amplitude tied to the measured κ; the rotation of the star frame became a second disjunct, entering the year twice; the ephemeris is used as a pipeline for observed positions, with a floor about ten times its listed effects. That classification is a framework question put to the user. After the first run, the independent referee found a deeper problem: with the amplitude tied to the measured κ inside the pattern, an error in κ would only switch which disjunct held, so the measurement could never make the certain entry wrong. The pattern is now shape-only, κ enters as an observation that bounds the amplitude a classical reduction returns, and the true amplitude lies within the tolerance of it. The referee also noticed that the inputs came from different epochs; the daily motion is now taken from 1900 and the statement carries that epoch. The second review (Codex) added the frame rotation's effect on the measured rate. The interval widened from 148.5–151.0 to 148.0–151.5 million km; the verdict did not change.
 
-初稿把光行差样式当作观测。审查发现：精确的样式隐含开普勒定律；κ 是相对于恒星测得的，并按观测时间加权；ρ 来自动力学历表。于是样式成为带容差、幅度与测得的 κ 绑定的一支；恒星参考架的转动成为另一支，并两次进入年的长度；历表作为表示观测位置的管线使用，下限约为所列效应的十倍。这一归类是交给用户的总纲问题。区间略有变宽；判定没有变。
+初稿把光行差样式当作观测。审查发现：精确的样式隐含开普勒定律；κ 是相对于恒星测得的，并按观测时间加权；ρ 来自动力学历表。于是样式成为带容差、幅度与测得的 κ 绑定的一支；恒星参考架的转动成为另一支，并两次进入年的长度；历表作为表示观测位置的管线使用，下限约为所列效应的十倍。这一归类是交给用户的总纲问题。首次运行之后，独立审稿人发现一个更深的问题：样式中的幅度与测得的 κ 绑在一起，κ 有误差只会改变哪一支成立，于是测量永远不会使确定条目出错。现在样式只讲形状，κ 作为观测界定经典归算返回的幅度，真实幅度在其容差以内。审稿人还注意到输入来自不同的时代；现在每日移动取 1900 年，陈述带上这个时代。第二道审查（Codex）补上了参考架转动对测得角速度的影响。区间由 148.5–151.0 变宽为 148.0–151.5 百万千米；判定没有变。
 
 ## Part 3 · Beyond the frontier · 第三部分 · 边界之外与前沿出口
 
@@ -127,5 +127,7 @@ Elimination was not used in this unit; the disjunction is forced by the certaint
 
 - 2026-12-12: pre-registration; two rounds of review turned the aberration pattern and the star frame into disjuncts and classified ρ as pipeline-trusted `O`.
   2026-12-12：预注册；两轮审查把光行差样式与恒星参考架改为析取支，并把 ρ 归为信任管线的 `O`。
-- 2026-12-12: first run: the longitude-averaged Earth–Sun distance is certain at 148.5–151.0 million km (as a three-way disjunction); the AU stays on the inference frontier.
-  2026-12-12：首次运行：按黄经平均的日地距离确定在 148.5–151.0 百万千米（三支析取式）；天文单位留在推理边界上。
+- 2026-12-12: first run: 148.5–151.0 million km, certain as a three-way disjunction.
+  2026-12-12：首次运行：148.5–151.0 百万千米，以三支析取式确定。
+- 2026-12-12: independent referee and second review: the pattern no longer contains the measured κ, the epochs are aligned (1900), the frame rotation's rate term is bounded; the certain interval is 148.0–151.5 million km around 1900; the AU (148.0–151.6) stays on the inference frontier. Referee notes are in README section 6.
+  2026-12-12：独立审稿与第二道审查：样式不再包含测得的 κ，时代对齐（1900 年），参考架转动的角速度项得到界定；确定区间为 1900 年前后 148.0–151.5 百万千米；天文单位（148.0–151.6）留在推理边界上。审稿意见见 README 第 6 节。
