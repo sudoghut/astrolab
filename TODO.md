@@ -6,8 +6,6 @@
 
 ## 进行中（Doing）
 
-- [ ] **T-100** 零预设 Z11：天空的几何与时间（第一个主线单元） · 登记 2026-12-12 · 分支 feat/t100-z11-sky-geometry-and-time · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)
-  - 计划：按总纲 v1 与 `new-study` 技能建研究（`astrolab new z11-...`，中英合写 README）；开工前核实 K01、K02 的 [U] 证据（实验室对光速恒定与各向同性的检验）；预注册目标：恒星的相对位置与周日、周年运动，由恒星位置自己测得的光行差加光速推出天文单位（不用 IAU 导出常数）；写出 `ledger/` 与 `results/ledger.json`；双闸；与用户讨论排除法是否在本单元首次用到。
 
 ## 下一步（Next）
 
