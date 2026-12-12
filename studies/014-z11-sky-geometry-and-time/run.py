@@ -62,6 +62,9 @@ HORIZONS_DIST = ("https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=
                  "&START_TIME=%27{start}%27&STOP_TIME=%27{stop}%27&STEP_SIZE=%271%20d%27"
                  "&QUANTITIES=%2720,31%27&RANGE_UNITS=%27KM%27&CSV_FORMAT=%27YES%27")
 NUMERIC_FLOOR = 1e-5                        # README 4.6 step 1 (arcsin vs angle, keyword rounding)
+ABERRATION_FLOOR = 1.1e-5                   # README 4.6 step 4, amendment 4: SDO's orbital speed (3.07 km/s) / c
+# Note: JSOC's https endpoint fails the TLS handshake from this machine, so HMI_KEYS uses http; the reply's
+# sha256 is in provenance.json.
 # Dialogue claims (README 2.4; verified, log.md 2026-12-12)
 GLIDE_UAS_PER_YR = 5.05                     # Klioner et al. 2021, A&A 649, A9
 ACCEL_M_S2 = 2.32e-10                       # same
@@ -150,7 +153,8 @@ def hmi_radii(text):
     out = []
     for t, r, c, d, q in zip(kw["T_REC"], kw["RSUN_OBS"], kw["CDELT1"], kw["DSUN_OBS"], kw["QUALITY"]):
         try:
-            r, c, d, qv = float(r), float(c), float(d), int(q, 16)
+            r, c, d = float(r), float(c), float(d)
+            qv = int(q, 16) if isinstance(q, str) else int(q)
         except (TypeError, ValueError):
             continue
         if qv != 0 or not (r > 0 and c > 0 and d > 0) or not all(map(math.isfinite, (r, c, d))):
@@ -166,8 +170,12 @@ def _day_index(t_rec):
     return (d - datetime.date(d.year, 1, 1)).days
 
 
-def shape_interval(days, eps, sdo_offset_km, sdo_min_sun_km, k):
-    """Conservative interval of Q = largest / smallest Earth-Sun distance (README 4.6)."""
+def shape_interval(days, eps, sdo_offset_km, sdo_min_sun_km, k, n_year_days=366):
+    """Conservative interval of Q = largest / smallest Earth-Sun distance (README 4.6).
+
+    sigma is the rms second difference over consecutive days / sqrt(6); it includes the orbit's own curvature
+    and so overestimates the random day-to-day scatter (amendment 4). Slow, correlated errors of the limb fit are
+    not covered by any floor: they fall under the eps condition of the statement."""
     days = sorted(days, key=lambda x: x["day"])
     R = [x["R_px"] for x in days]
     idx = {x["day"]: i for i, x in enumerate(days)}
@@ -176,32 +184,34 @@ def shape_interval(days, eps, sdo_offset_km, sdo_min_sun_km, k):
     # scatter of the limb fit from second differences over consecutive days
     sd = [R[i + 1] - 2 * R[i] + R[i - 1] for i in range(1, len(R) - 1)
           if days[i + 1]["day"] - days[i]["day"] == 1 and days[i]["day"] - days[i - 1]["day"] == 1]
-    sigma = math.sqrt(sum(v * v for v in sd) / len(sd) / 6.0)
+    sigma = math.sqrt(sum(v * v for v in sd) / len(sd) / 6.0) if sd else float("inf")
 
     def samp(i):
         nb = [j for j in (i - 1, i + 1) if 0 <= j < len(R) and abs(days[j]["day"] - days[i]["day"]) == 1]
         return max(abs(R[j] - R[i]) / R[i] for j in nb) if nb else float("inf")
 
-    def full_neighbourhood(i):
+    def missing_near(i):
         d0 = days[i]["day"]
-        return all((d0 + j) in idx for j in range(-5, 6) if 0 <= d0 + j <= days[-1]["day"])
+        return sum(1 for j in range(-5, 6) if 0 <= d0 + j < n_year_days and (d0 + j) not in idx)
 
     a = k * sigma + samp(i_max) * R[i_max]
     b = k * sigma + samp(i_min) * R[i_min]
     delta_sdo = sdo_offset_km / sdo_min_sun_km
     ratio = R[i_max] / R[i_min]
-    q_lo = (R[i_max] - a) / (R[i_min] + b) * (1 - eps) / (1 + eps) * (1 - delta_sdo) / (1 + delta_sdo) * (1 - NUMERIC_FLOOR)
-    q_hi = (R[i_max] + a) / (R[i_min] - b) * (1 + eps) / (1 - eps) * (1 + delta_sdo) / (1 - delta_sdo) * (1 + NUMERIC_FLOOR)
+    fl = NUMERIC_FLOOR + ABERRATION_FLOOR
+    q_lo = (R[i_max] - a) / (R[i_min] + b) * (1 - eps) / (1 + eps) * (1 - delta_sdo) / (1 + delta_sdo) * (1 - fl)
+    q_hi = (R[i_max] + a) / (R[i_min] - b) * (1 + eps) / (1 - eps) * (1 + delta_sdo) / (1 - delta_sdo) * (1 + fl)
+    cover_missing = missing_near(i_max) + missing_near(i_min)
     return {"n_valid_days": len(R), "R_max_px": R[i_max], "R_min_px": R[i_min],
             "day_of_R_max": days[i_max]["t_rec"], "day_of_R_min": days[i_min]["t_rec"],
             "ratio_measured": ratio, "sigma_px": sigma, "samp_max": samp(i_max), "samp_min": samp(i_min),
-            "delta_sdo": delta_sdo, "eps": eps, "numeric_floor": NUMERIC_FLOOR,
-            "extremes_covered": full_neighbourhood(i_max) and full_neighbourhood(i_min),
+            "delta_sdo": delta_sdo, "eps": eps, "numeric_floor": NUMERIC_FLOOR, "aberration_floor": ABERRATION_FLOOR,
+            "cover_missing": cover_missing, "extremes_covered": cover_missing == 0,
             "q_lo": q_lo, "q_hi": q_hi,
             "ecc_lo": (q_lo - 1) / (q_lo + 1), "ecc_hi": (q_hi - 1) / (q_hi + 1)}
 
 
-def product_stability(days):
+def product_stability(days, eps):
     """Dialogue D1 (an H input): R_px times DE441's Sun-SDO distance over the year, relative to its mean;
     peak-to-peak and a least-squares fit of mean + trend + annual sinusoid."""
     import numpy as np
@@ -214,7 +224,7 @@ def product_stability(days):
     resid = rel - A @ coef
     return {"peak_to_peak": float(rel.max() - rel.min()), "rms": float(rel.std()),
             "annual_amplitude": float(math.hypot(coef[2], coef[3])), "trend_per_year": float(coef[1] * 365.25),
-            "resid_rms": float(resid.std()), "below_eps": bool(rel.max() - rel.min() < PARAMS["shape_eps"])}
+            "resid_rms": float(resid.std()), "below_eps": bool(rel.max() - rel.min() < eps)}
 
 
 def horizons_dist_lon(text):
@@ -371,7 +381,9 @@ def v2_entries(shape, dlg):
               "source": "JSOC hmi.Ic_720s keywords; JSOC Keywords for metadata (2013)"}
     sdo_in = {"class": "O", "what": "SDO is at most 42 200 km from the geocentre (inclined geosynchronous orbit)",
               "what_zh": "SDO 离地心至多 42 200 km（倾斜地球同步轨道）",
-              "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3"}
+              "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3; scaled by a Sun distance of at least "
+                        "1e8 km: z11.sun_distance (148 million km around 1900) over Q exceeds 1.4e8 km, so this needs only "
+                        "that the orbit did not shrink by a third since 1900 (amendment 4, disclosed)"}
     geo_in = {"class": "M", "what": "a sphere of fixed size seen from distance d has angular radius arcsin(a/d); "
                                     "the ratio of distances is the inverse ratio of the radii in pixels when a / (image scale) "
                                     "is constant to within eps; conservative interval arithmetic",
@@ -381,10 +393,12 @@ def v2_entries(shape, dlg):
     orbit = {
         "id": "z11.orbit_shape", "kind": "certain" if shape["certain"] else "frontier",
         "statement": f"Over {yr}, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's "
-                     f"centre lies between {q_lo} and {q_hi}, or the ratio of the Sun's limb radius to the image scale of "
-                     f"SDO/HMI changed during {yr} by more than {eps:g} of itself.",
-        "statement_zh": f"在 {yr} 年，地心与日心之间最大与最小距离之比介于 {q_lo} 与 {q_hi} 之间；或者太阳边缘半径与 "
-                        f"SDO/HMI 像元角尺度之比在 {yr} 年中的变化超过其自身的 {eps:g}。",
+                     f"centre lies between {q_lo} and {q_hi}, or HMI's fitted limb radius, relative to the Sun's true angular "
+                     f"radius over the image scale (the Sun's size, the instrument's scale and slow errors of the limb fit "
+                     f"together), changed during {yr} by more than {eps:g} of itself.",
+        "statement_zh": f"在 {yr} 年，地心与日心之间最大与最小距离之比介于 {q_lo} 与 {q_hi} 之间；或者 HMI 拟合的边缘半径"
+                        f"相对于太阳真实角半径与像元角尺度之比（太阳的大小、仪器的尺度与边缘拟合的缓慢误差合在一起）"
+                        f"在 {yr} 年中的变化超过其自身的 {eps:g}。",
         "inputs": [hmi_in, sdo_in, geo_in],
         "lean": "ledger/OrbitShape.lean",
     }
@@ -508,7 +522,9 @@ def main(ctx):
     hmi_text = Path(ctx.http(HMI_KEYS.format(year=yr, days=ndays), label=f"JSOC HMI keywords {yr}", max_bytes=300_000,
                              suffix=".json")).read_text(encoding="utf-8", errors="replace")
     days = hmi_radii(hmi_text)
-    shape = shape_interval(days, PARAMS["shape_eps"], PARAMS["sdo_offset_km"], PARAMS["sdo_min_sun_km"], PARAMS["shape_k"])
+    n_year_days = 366 if (yr % 4 == 0 and (yr % 100 != 0 or yr % 400 == 0)) else 365
+    shape = shape_interval(days, PARAMS["shape_eps"], PARAMS["sdo_offset_km"], PARAMS["sdo_min_sun_km"], PARAMS["shape_k"],
+                           n_year_days)
     shape.update(year=yr, q_lo_t=math.floor(shape["q_lo"] * 1e4), q_hi_t=math.ceil(shape["q_hi"] * 1e4))
     shape.update(statement_q_lo=shape["q_lo_t"] / 1e4, statement_q_hi=shape["q_hi_t"] / 1e4)
     shape_measured = (shape["n_valid_days"] >= PARAMS["min_valid_days"] and shape["extremes_covered"]
@@ -531,7 +547,7 @@ def main(ctx):
     shape["comparison_q_de441"] = q_de
     shape["comparison_inside"] = shape["statement_q_lo"] <= q_de <= shape["statement_q_hi"]
     shape["certain"] = shape_measured and shape["comparison_inside"]
-    stab = product_stability(days)
+    stab = product_stability(days, PARAMS["shape_eps"])
     dlg = {"d1_rbar_1900_mkm": rbar1900 / 1e6, "d1_rbar_inside": stmt_lo * 1e6 <= rbar1900 <= stmt_hi * 1e6,
            "d1_q_2020": q_de, "d1_q_inside": shape["comparison_inside"],
            "d1_rho_yr": rho_yr, "d1_rho_over_q2": rho_yr / q_de ** 2, "d1_rho_over_qmeas2": rho_yr / shape["ratio_measured"] ** 2,

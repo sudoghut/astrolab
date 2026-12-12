@@ -196,11 +196,28 @@ def test_orbit_shape_recomputed_from_daily_values():
     rmax, rmin = max(R), min(R)
     assert math.isclose(rmax / rmin, s["ratio_measured"], rel_tol=1e-6)  # daily values saved rounded to 1e-5 px
     eps, dsdo = PINNED_V2["shape_eps"], PINNED_V2["sdo_offset_km"] / PINNED_V2["sdo_min_sun_km"]
-    a = 5 * s["sigma_px"] + s["samp_max"] * rmax
-    b = 5 * s["sigma_px"] + s["samp_min"] * rmin
-    lo = (rmax - a) / (rmin + b) * (1 - eps) / (1 + eps) * (1 - dsdo) / (1 + dsdo) * (1 - 1e-5)
-    hi = (rmax + a) / (rmin - b) * (1 + eps) / (1 - eps) * (1 + dsdo) / (1 - dsdo) * (1 + 1e-5)
-    assert math.isclose(lo, s["q_lo"], rel_tol=1e-6) and math.isclose(hi, s["q_hi"], rel_tol=1e-6)
+    import datetime
+    doy = [(datetime.date(int(x["t_rec"][0:4]), int(x["t_rec"][5:7]), int(x["t_rec"][8:10]))
+            - datetime.date(2020, 1, 1)).days for x in days]
+    # sigma: rms second difference over consecutive days / sqrt(6), recomputed here
+    sd = [R[i + 1] - 2 * R[i] + R[i - 1] for i in range(1, len(R) - 1)
+          if doy[i + 1] - doy[i] == 1 and doy[i] - doy[i - 1] == 1]
+    sigma = math.sqrt(sum(v * v for v in sd) / len(sd) / 6)
+    assert math.isclose(sigma, s["sigma_px"], rel_tol=1e-2)  # daily values rounded to 1e-5 px
+
+    def samp(i):
+        return max(abs(R[j] - R[i]) / R[i] for j in (i - 1, i + 1) if 0 <= j < len(R) and abs(doy[j] - doy[i]) == 1)
+    imax, imin = R.index(rmax), R.index(rmin)
+    assert math.isclose(samp(imax), s["samp_max"], rel_tol=1e-3) and math.isclose(samp(imin), s["samp_min"], rel_tol=1e-3)
+    have = set(doy)
+    missing = sum(1 for i in (imax, imin) for j in range(-5, 6) if 0 <= doy[i] + j < 366 and doy[i] + j not in have)
+    assert missing == s["cover_missing"] == 0
+    a = 5 * sigma + samp(imax) * rmax
+    b = 5 * sigma + samp(imin) * rmin
+    fl = 1e-5 + 1.1e-5  # numeric floor + aberration of the apparent size by SDO's motion (amendment 4)
+    lo = (rmax - a) / (rmin + b) * (1 - eps) / (1 + eps) * (1 - dsdo) / (1 + dsdo) * (1 - fl)
+    hi = (rmax + a) / (rmin - b) * (1 + eps) / (1 - eps) * (1 + dsdo) / (1 - dsdo) * (1 + fl)
+    assert math.isclose(lo, s["q_lo"], rel_tol=2e-6) and math.isclose(hi, s["q_hi"], rel_tol=2e-6)
     assert s["statement_q_lo"] <= s["q_lo"] and s["q_hi"] <= s["statement_q_hi"]  # rounded outward
     assert s["extremes_covered"] and s["q_lo"] > 1
     # the extremes fall near the start of January and of July, as a sanity check (not an input)
@@ -209,7 +226,8 @@ def test_orbit_shape_recomputed_from_daily_values():
 
 def test_orbit_shape_geometry_on_simulated_orbit():
     """README 4.6 step 6: an orbit of known distance ratio, seen from a point offset by up to 42 200 km
-    that circles daily, sampled once a day with limb-fit noise; the interval contains the true ratio."""
+    that circles daily, sampled once a day with limb-fit noise; the interval contains the true ratio, also with
+    eps = 0, so that the scatter, sampling and SDO floors are tested without the eps cushion."""
     mod = run_module()
     rng = np.random.default_rng(1)
     a_sun, scale = 696000.0, 0.504 / 206264.806  # km; rad per pixel
@@ -225,9 +243,14 @@ def test_orbit_shape_geometry_on_simulated_orbit():
         R = np.arcsin(a_sun / d) / scale + rng.normal(0, 0.004, t.size)
         days = [{"day": int(i), "t_rec": f"day{i:03d}", "R_px": float(x), "dsun_m": float(y * 1000)}
                 for i, (x, y) in enumerate(zip(R, d))]
-        s = mod.shape_interval(days, 1e-3, 42200.0, 1.0e8, 5)
         true_q = r.max() / r.min()
-        assert s["q_lo"] <= true_q <= s["q_hi"], (e, s["q_lo"], true_q, s["q_hi"])
+        for eps in (1e-3, 0.0):
+            s = mod.shape_interval(days, eps, 42200.0, 1.0e8, 5)
+            assert s["q_lo"] <= true_q <= s["q_hi"], (e, eps, s["q_lo"], true_q, s["q_hi"])
+        # without the SDO floor and eps the interval must miss for an eccentric orbit: the floor is doing work
+        if e > 0:
+            bare = mod.shape_interval(days, 0.0, 0.0, 1.0e8, 5)
+            assert not (bare["q_lo"] <= true_q <= bare["q_hi"]) or bare["q_hi"] - bare["q_lo"] < 2e-4
 
 
 def test_orbit_shape_entry_and_comparison():

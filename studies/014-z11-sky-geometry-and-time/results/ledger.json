@@ -136,8 +136,8 @@
   {
    "id": "z11.orbit_shape",
    "kind": "certain",
-   "statement": "Over 2020, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's centre lies between 1.031 and 1.0371, or the ratio of the Sun's limb radius to the image scale of SDO/HMI changed during 2020 by more than 0.001 of itself.",
-   "statement_zh": "在 2020 年，地心与日心之间最大与最小距离之比介于 1.031 与 1.0371 之间；或者太阳边缘半径与 SDO/HMI 像元角尺度之比在 2020 年中的变化超过其自身的 0.001。",
+   "statement": "Over 2020, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's centre lies between 1.031 and 1.0371, or HMI's fitted limb radius, relative to the Sun's true angular radius over the image scale (the Sun's size, the instrument's scale and slow errors of the limb fit together), changed during 2020 by more than 0.001 of itself.",
+   "statement_zh": "在 2020 年，地心与日心之间最大与最小距离之比介于 1.031 与 1.0371 之间；或者 HMI 拟合的边缘半径相对于太阳真实角半径与像元角尺度之比（太阳的大小、仪器的尺度与边缘拟合的缓慢误差合在一起）在 2020 年中的变化超过其自身的 0.001。",
    "inputs": [
     {
      "class": "O",
@@ -149,7 +149,7 @@
      "class": "O",
      "what": "SDO is at most 42 200 km from the geocentre (inclined geosynchronous orbit)",
      "what_zh": "SDO 离地心至多 42 200 km（倾斜地球同步轨道）",
-     "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3"
+     "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3; scaled by a Sun distance of at least 1e8 km: z11.sun_distance (148 million km around 1900) over Q exceeds 1.4e8 km, so this needs only that the orbit did not shrink by a third since 1900 (amendment 4, disclosed)"
     },
     {
      "class": "M",

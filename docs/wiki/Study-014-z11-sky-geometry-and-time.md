@@ -4,9 +4,9 @@
 >
 > 中英合写：每段英文之后紧跟对应的中文，以英文为准。属于[零预设天文学](Zero-Assumption-Astronomy)手册第 1 部第 1 章。
 
-Study files: [README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) (pre-registration, results, referee notes), [run.py](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/run.py), [interactive page](https://sudoghut.github.io/astrolab/studies/014-z11-sky-geometry-and-time/web/), [log](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md). How the series works: [the handbook's front page](Zero-Assumption-Astronomy).
+Study files: [README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md), [run.py](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/run.py), [interactive page](https://sudoghut.github.io/astrolab/studies/014-z11-sky-geometry-and-time/web/), [log](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md). How the series works: [the handbook's front page](Zero-Assumption-Astronomy).
 
-研究文件：[README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md)（预注册、结果、审稿意见）、[run.py](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/run.py)、[交互网页](https://sudoghut.github.io/astrolab/studies/014-z11-sky-geometry-and-time/web/)、[日志](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md)。本系列的做法见[手册首页](Zero-Assumption-Astronomy)。
+研究文件：[README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md)、[run.py](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/run.py)、[交互网页](https://sudoghut.github.io/astrolab/studies/014-z11-sky-geometry-and-time/web/)、[日志](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md)。本系列的做法见[手册首页](Zero-Assumption-Astronomy)。
 
 **Contents · 目录**
 
@@ -31,13 +31,13 @@ Everyone knows the answer is "about 150 million kilometres". This chapter asks a
 
 人人都知道答案是"大约一亿五千万千米"。本章问一个更难的问题：你自己怎样才能得到这个数？又能有多大把握？你没法把卷尺拉到太阳。用本章的工具，你也还不能向它发射无线电信号再接收回波。从地球上两个地点做三角测量，需要几千千米的基线去测几角秒的角度，而太阳上又没有一个清晰的点可以瞄准。在历史的大部分时间里，太阳距离的不确定程度是两倍甚至更多。
 
-The route taken here is indirect and, at first sight, surprising. It uses three things only: clocks, angles on the sky, and the speed of light measured in the laboratory. The key is a tiny effect: every star in the sky moves around a small loop once a year, about 20 arcseconds across in radius, because the Earth is moving and light takes time to arrive. The size of that loop tells us how fast the Earth moves. How fast it moves, and how long it takes to go round once, tell us how big its path is.
+The route taken here is indirect and, at first sight, surprising. It uses three things only: clocks, angles on the sky, and the speed of light measured in the laboratory. The key is a tiny effect: every star in the sky moves around a small loop once a year, with a radius of about 20 arcseconds, because the Earth is moving and light takes time to arrive. The size of that loop tells us how fast the Earth moves. How fast it moves, and how long it takes to go round once, tell us how big its path is.
 
 这里走的路是间接的，乍看还有些出人意料。它只用三样东西：时钟、天空中的角度，以及在实验室里测得的光速。关键是一个微小的效应：天上每一颗恒星每年都沿一个小圈走一周，圈的半径约 20 角秒，原因是地球在运动，而光需要时间才能到达。这个小圈的大小告诉我们地球走得多快。走得多快，加上走一圈要多久，就告诉我们它的路径有多大。
 
-By the end of the chapter we will have proved that around the year 1900 the Earth–Sun distance, averaged in a sense made precise in section 7, lay between 148.0 and 151.5 million km. We will also see exactly what that statement still leans on, which is the more interesting part. Then we will put our result next to three pieces of current research, and finally use one of them to ask a new question: can the shape of the Earth's orbit be measured without any law of gravitation? It can.
+By the end of the chapter we will have proved that around the year 1900 the Earth–Sun distance, averaged in a sense made precise in section 7, lay between 148.0 and 151.5 million km, unless one of two named conditions failed (section 7.5 states them). We will also see exactly what that statement still leans on, which is the more interesting part. Then we will put our result next to three pieces of current research, and finally use one of them to ask a new question: can the shape of the Earth's orbit be measured without any law of gravitation? It can.
 
-到本章结尾，我们将证明：在 1900 年前后，日地距离（按第 7 节所说的方式取平均）介于 1.480 亿与 1.515 亿千米之间。我们还会确切地看到这个结论仍然依赖什么，这一部分更有意思。然后我们把结果放在三项当前的研究旁边，最后借其中一项提出一个新问题：不用任何引力定律，能不能测出地球轨道的形状？能。
+到本章结尾，我们将证明：在 1900 年前后，日地距离（按第 7 节所说的方式取平均）介于 1.480 亿与 1.515 亿千米之间，除非两个点名的条件之一不成立（第 7.5 节写出它们）。我们还会确切地看到这个结论仍然依赖什么，这一部分更有意思。然后我们把结果放在三项当前的研究旁边，最后借其中一项提出一个新问题：不用任何引力定律，能不能测出地球轨道的形状？能。
 
 ## 2. What we start from · 我们从什么出发
 
@@ -93,9 +93,9 @@ The Sun does not move at an even pace. Around the start of January it covers abo
 
 ### 3.3 Every star traces a small loop · 每颗恒星画出一个小圈
 
-The third motion is too small for the eye. In the 1720s James Bradley set out to measure the **parallax** of a star: the small shift in a nearby star's direction as the Earth goes round the Sun, which would reveal the star's distance. He found a shift, but the wrong one. Every star he watched moved by about 20″ over the year, and the shift reached its extremes three months away from where parallax would put them. He announced in 1729 that this was not parallax but an effect of the Earth's motion on the light itself. It is called **annual aberration**, and its size, about 20.5″, is the **constant of aberration**, written κ ("kappa").
+The third motion is too small for the eye. In the 1720s James Bradley set out to measure the **parallax** of a star: the small shift in a nearby star's direction as the Earth goes round the Sun, which would reveal the star's distance. He found a shift, but the wrong one. Every star he watched moved by about 20″ to either side of its mean position over the year, and the shift reached its extremes three months away from where parallax would put them. He announced in 1729 that this was not parallax but an effect of the Earth's motion on the light itself. It is called **annual aberration**, and its size, about 20.5″, is the **constant of aberration**, written κ ("kappa").
 
-第三种运动小到肉眼看不见。18 世纪 20 年代，詹姆斯·布拉德雷（James Bradley）想测一颗恒星的**视差（parallax）**：地球绕太阳运动时，近处恒星方向的微小移动，它会揭示恒星的距离。他找到了移动，却不是预期的那种。他观察的每颗恒星一年中都移动约 20″，而且移动的极值出现的时间，比视差应有的极值相差三个月。他在 1729 年宣布，这不是视差，而是地球的运动作用在光本身上的效应。它叫**周年光行差（annual aberration）**，其大小约 20.5″，称为**光行差常数（constant of aberration）**，记作 κ。
+第三种运动小到肉眼看不见。18 世纪 20 年代，詹姆斯·布拉德雷（James Bradley）想测一颗恒星的**视差（parallax）**：地球绕太阳运动时，近处恒星方向的微小移动，它会揭示恒星的距离。他找到了移动，却不是预期的那种。他观察的每颗恒星一年中都在其平均位置两侧各移动约 20″，而且移动的极值出现的时间，比视差应有的极值相差三个月。他在 1729 年宣布，这不是视差，而是地球的运动作用在光本身上的效应。它叫**周年光行差（annual aberration）**，其大小约 20.5″，称为**光行差常数（constant of aberration）**，记作 κ。
 
 Two features told Bradley it was not parallax, and they will matter to us. First, all stars show the same size of loop, whatever their brightness or presumed distance; parallax would be larger for nearer stars. Second, the timing: the shift follows the Earth's direction of motion, not its position. The next section shows why.
 
@@ -121,9 +121,9 @@ So the apparent direction is the true direction tilted toward **v**. How much? S
 
 `δ = (v / c) sin θ` (in radians) · （以弧度计）
 
-The neglected terms are of order (v/c)², about 10⁻⁸ radians or 0.002″, far below anything that matters here. A careful reader will object that adding velocities like this is pre-relativistic. It is, but special relativity gives the same first-order result; what the derivation really needs is that the light reaches the observer at the same speed c from every direction, whichever way the observer moves. That is exactly what the experiments of section 2 test.
+The neglected terms are of order (v/c)², about 10⁻⁸ radians or 0.002″, far below anything that matters here. A careful reader will object that adding velocities like this is pre-relativistic, and indeed it gets the light's speed wrong: |c **n** + **v**| is not c. The correct treatment is special relativity, whose foundation is that light reaches every observer at the same speed c from every direction, whichever way the observer moves; that is exactly what the experiments of section 2 test. Relativity gives the exact formula cos θ′ = (cos θ + v/c) / (1 + (v/c) cos θ), where θ′ is the apparent angle. To first order in v/c the right side is cos θ + (v/c) sin²θ, and writing θ′ = θ − δ, cos θ′ ≈ cos θ + δ sin θ, so δ = (v/c) sin θ: the same result. The simple picture is wrong about the speed but right about the direction, to the precision we need.
 
-忽略的项是 (v/c)² 量级，约 10⁻⁸ 弧度即 0.002″，远小于这里任何要紧的量。细心的读者会反驳：这样相加速度是相对论之前的做法。确实如此，但狭义相对论给出相同的一阶结果；推导真正需要的，是不论观测者朝哪个方向运动，光都以同样的速度 c 从各个方向到达。这正是第 2 节的实验所检验的。
+忽略的项是 (v/c)² 量级，约 10⁻⁸ 弧度即 0.002″，远小于这里任何要紧的量。细心的读者会反驳：这样相加速度是相对论之前的做法，而且它把光速算错了：|c **n** + **v**| 并不等于 c。正确的处理是狭义相对论，它的基础是不论观测者朝哪个方向运动，光都以同样的速度 c 从各个方向到达每个观测者；这正是第 2 节的实验所检验的。相对论给出精确公式 cos θ′ = (cos θ + v/c) / (1 + (v/c) cos θ)，θ′ 是视方向的夹角。取 v/c 的一阶，右边是 cos θ + (v/c) sin²θ；记 θ′ = θ − δ，cos θ′ ≈ cos θ + δ sin θ，所以 δ = (v/c) sin θ：结果相同。简单的图像在速度上错了，在方向上却对，对我们需要的精度而言已经足够。
 
 ### 4.3 Why a loop, and why the same for every star · 为什么是小圈，为什么对每颗星都一样
 
@@ -138,9 +138,9 @@ The Earth's velocity changes direction through the year, turning once around in 
 - A star on the ecliptic moves back and forth on a short **line**.
   位于黄道上的恒星在一条短**线段**上来回移动。
 
-The size of the effect, v/c, is the same for all stars: the star's distance does not appear anywhere in the derivation. That is Bradley's first clue. And the push points toward the Earth's direction of motion, which (for a nearly circular path) is 90° away from the direction to the Sun, a quarter of a year out of step with the Earth's position, which is what parallax follows. That is his second clue. The direction the Earth is heading toward is called the **apex**; it lies on the ecliptic 90° west of the Sun.
+The size of the effect, v/c, is the same for all stars: the star's distance does not appear anywhere in the derivation. That is Bradley's first clue. And the push points toward the Earth's direction of motion, which (for a nearly circular path) is 90° away from the direction to the Sun, a quarter of a year out of step with the Earth's position, which is what parallax follows. That is his second clue. The direction the Earth is heading toward is called the **apex**; it lies on the ecliptic 90° west of the Sun (west meaning toward smaller λ).
 
-效应的大小 v/c 对所有恒星都一样：推导中根本没有出现恒星的距离。这是布拉德雷的第一条线索。而推动指向地球的运动方向，对于近乎圆形的路径，它与太阳方向相差 90°，与地球的位置相差四分之一年，而视差跟随的正是位置。这是他的第二条线索。地球正前往的方向叫**向点（apex）**；它在黄道上太阳以西 90° 处。
+效应的大小 v/c 对所有恒星都一样：推导中根本没有出现恒星的距离。这是布拉德雷的第一条线索。而推动指向地球的运动方向，对于近乎圆形的路径，它与太阳方向相差 90°，与地球的位置相差四分之一年，而视差跟随的正是位置。这是他的第二条线索。地球正前往的方向叫**向点（apex）**；它在黄道上太阳以西 90° 处（以西指 λ 减小的方向）。
 
 ### 4.4 A first number · 第一个数
 
@@ -182,9 +182,9 @@ How can we see systematic errors? By comparing programmes that used different in
 | Struve 1840–42, re-reduced by Vashchilina 1950 · Vashchilina 重新归算 | 20.4859 |
 | Chandler 1903, mean of 43 determinations · 43 个测定的平均 | 20.521 |
 
-They spread from 20.475″ to 20.528″, a range eight times Doolittle's σ. Each programme's own error was much smaller than that: Kulikov quoted ±0.0021″, yet his value and Morgan's differ by 0.033″. So the programmes' own errors cannot be the whole story.
+Most are zenith-telescope or similar angle measurements; the Paris **astrolabe** times the moments when stars cross a fixed altitude. One is different in kind: Spencer Jones measured the **Doppler shift** of starlight, the small change of wavelength when a source and observer approach or recede; it changes over the year as the Earth moves toward and then away from a star, and its amplitude gives the Earth's speed, hence κ, without measuring any angle. They spread from 20.475″ to 20.528″, a range eight times Doolittle's σ. Each programme's own error was much smaller than that: Kulikov quoted ±0.0021″, yet his value and Morgan's differ by 0.033″. So the programmes' own errors cannot be the whole story.
 
-它们从 20.475″ 散布到 20.528″，范围是 Doolittle 的 σ 的八倍。每个项目自报的误差都比这小得多：Kulikov 给出 ±0.0021″，可他的值与 Morgan 的相差 0.033″。所以项目自报的误差说明不了全部情况。
+大多数是天顶仪或类似的角度测量；巴黎的**等高仪（astrolabe）**记录恒星经过固定高度的时刻。有一项性质不同：Spencer Jones 测的是星光的**多普勒频移（Doppler shift）**，即光源与观测者相互接近或远离时波长的微小变化；地球一年中先朝一颗星运动再远离它，频移随之变化，其幅度给出地球的速度，从而给出 κ，完全不用测角度。它们从 20.475″ 散布到 20.528″，范围是 Doolittle 的 σ 的八倍。每个项目自报的误差都比这小得多：Kulikov 给出 ±0.0021″，可他的值与 Morgan 的相差 0.033″。所以项目自报的误差说明不了全部情况。
 
 ### 5.3 A safe interval · 一个稳妥的区间
 
@@ -194,9 +194,9 @@ We therefore build the interval in two parts. Five standard deviations cover the
 
 `κ = 20.525 ± (5 × 0.0064 + 0.050) = 20.443 to 20.607″` · `κ = 20.525 ± (5 × 0.0064 + 0.050) = 20.443 至 20.607″`
 
-Is the floor really needed? Try without it. Kulikov's value alone, at five times his own stated error, gives 20.496 to 20.528″. The modern value that follows from today's astronomical unit is 20.4955″: just outside. Five times a stated error did not protect against systematic error; comparing independent programmes did. This lesson returns in every later chapter.
+Is the floor really needed? Try without it. Kulikov's value alone, at five times his own stated error (a probable error, so five times 1.4826 × 0.0021″ = 0.016″), gives 20.496 to 20.528″. The modern value follows from today's astronomical unit a = 149 597 870.7 km and eccentricity e = 0.0167 through κ = 2πa / (c P √(1 − e²)) (section 7 explains where this comes from): 20.4955″, just outside. Five times a stated error did not protect against systematic error; comparing independent programmes did. This lesson returns in every later chapter.
 
-下限真的需要吗？去掉它试试。单用 Kulikov 的值，取其自报误差的五倍，得到 20.496 至 20.528″。由今天的天文单位推出的现代值是 20.4955″：恰好在外面。自报误差的五倍没有防住系统误差；比较相互独立的项目才防住了。这一课在以后的每一章都会再出现。
+下限真的需要吗？去掉它试试。单用 Kulikov 的值，取其自报误差的五倍（那是概然误差，所以是 5 × 1.4826 × 0.0021″ = 0.016″），得到 20.496 至 20.528″。由今天的天文单位 a = 149 597 870.7 km 与偏心率 e = 0.0167，按 κ = 2πa / (c P √(1 − e²))（第 7 节说明这个式子的来由）推出现代值 20.4955″：恰好在外面。自报误差的五倍没有防住系统误差；比较相互独立的项目才防住了。这一课在以后的每一章都会再出现。
 
 ## 6. From the loop to Earth's speed · 从小圈到地球的速度
 
@@ -218,9 +218,9 @@ where K is the size of the pattern and ⟨t̂⟩ is the average of **t̂** over 
 
 其中 K 是样式的大小，⟨t̂⟩ 是 **t̂** 在一年中的平均（减去它，是因为在闭合轨道上，相对于太阳的速度一年平均为零）。观测项目测得的 κ，就是 K 除以 c。
 
-Could we simply take the pattern as true? There is a catch. If the Earth's velocity really traces such a pattern exactly, the velocity vector, drawn from a fixed point, moves on a circle. The curve traced by a velocity vector is called the **hodograph**, and Hamilton showed in the 1840s that for a planet under inverse-square gravity the hodograph is a circle. The converse also holds: a closed orbit whose hodograph is a circle is an ellipse with the Sun at a focus, swept out at a constant rate of area. Those are Kepler's first and second laws. So assuming the pattern exactly would smuggle in two laws of planetary motion that this chapter has not established.
+Could we simply take the pattern as true? There is a catch. If the Earth's velocity really traces such a pattern exactly, the velocity vector, drawn from a fixed point, moves on a circle. The curve traced by a velocity vector is called the **hodograph**, and Hamilton showed in the 1840s that for a planet attracted by the Sun with a force that falls off as the square of the distance (the law of gravitation, which this chapter has not established) the hodograph is a circle. The pattern also implies the orbit's shape, in two steps. First, **t̂** is perpendicular to the Sun's direction and turns with it, so as it turns it changes only along the Sun line; hence the Earth's acceleration K d**t̂**/dt points along the Sun line, and a motion whose acceleration always points along the line to a fixed point sweeps out area at a constant rate (the sideways push that would change that rate is zero). Second, with constant r²λ̇ = h, the apex component r λ̇ = h / r of the pattern reads h / r = K(1 − ⟨t̂⟩ · t̂), which is the equation of an ellipse with the Sun at a focus. Those are Kepler's first and second laws. So assuming the pattern exactly would smuggle in two laws of planetary motion that this chapter has not established.
 
-能不能直接把样式当成真的？有一个陷阱。如果地球的速度确实精确地遵循这样的样式，那么从一个固定点画出的速度矢量就在一个圆上移动。速度矢量画出的曲线叫**速端曲线（hodograph）**，哈密顿（Hamilton）在 19 世纪 40 年代证明：在平方反比引力下运动的行星，速端曲线是一个圆。反过来也成立：速端曲线为圆的闭合轨道，是太阳位于一个焦点的椭圆，且以恒定的速率扫过面积。这就是开普勒第一、第二定律。所以精确地假定样式，就等于偷偷带进了本章尚未确立的两条行星运动定律。
+能不能直接把样式当成真的？有一个陷阱。如果地球的速度确实精确地遵循这样的样式，那么从一个固定点画出的速度矢量就在一个圆上移动。速度矢量画出的曲线叫**速端曲线（hodograph）**，哈密顿（Hamilton）在 19 世纪 40 年代证明：受太阳吸引、引力随距离平方减弱（即引力定律，本章尚未确立）的行星，速端曲线是一个圆。样式也蕴含轨道的形状，分两步。第一，**t̂** 与太阳方向垂直并随之转动，所以它转动时只沿日地连线变化；因此地球的加速度 K d**t̂**/dt 沿日地连线，而加速度始终指向一个固定点连线方向的运动，扫过面积的速率不变（能改变这一速率的侧向推动为零）。第二，记不变的 r²λ̇ = h，样式指向向点的分量 r λ̇ = h / r 写成 h / r = K(1 − ⟨t̂⟩ · t̂)，这正是太阳位于一个焦点的椭圆方程。这就是开普勒第一、第二定律。所以精确地假定样式，就等于偷偷带进了本章尚未确立的两条行星运动定律。
 
 Nor did the programmes test the shape at every phase of the year: they fitted the size of the pattern, weighted by when they happened to observe. So we do something more honest. We allow the true velocity to depart from the pattern by up to **w = 0.1 km/s** at any time (a third of a percent of 30 km/s), and we allow the classical fit to differ from the true K by up to w as well. Then, if the measured κ is right within its interval, K lies between κ_lo c − w and κ_hi c + w: **29.61 to 30.05 km/s**. And if the pattern fails by more than w, we will not pretend otherwise: our final statement will say so as one of its alternatives (section 7.5).
 
@@ -236,9 +236,9 @@ Suppose the Earth went round the Sun on a circle of radius r at constant speed v
 
 `r = v P / 2π`
 
-With v = 29.78 km/s and P = 365.256 × 86 400 s = 31 558 150 s, r = 29.78 × 31 558 150 / 6.2832 ≈ 149.6 million km. That is already the right answer to within a fraction of a percent. But we have not shown that the path is a circle; we know from section 3.2 that the Sun's pace is uneven, so it is not. The rest of this section shows what the same idea gives with no assumption about the shape of the path.
+With v = 29.78 km/s (the modern value; section 4.4 gave 29.8) and P = 365.256 × 86 400 s = 31 558 150 s, r = 29.78 × 31 558 150 / 6.2832 ≈ 149.6 million km. That is already the right answer to within a fraction of a percent. But we have not shown that the path is a circle; we know from section 3.2 that the Sun's pace is uneven, so it is not. The rest of this section shows what the same idea gives with no assumption about the shape of the path.
 
-取 v = 29.78 km/s、P = 365.256 × 86 400 s = 31 558 150 s，r = 29.78 × 31 558 150 / 6.2832 ≈ 1.496 亿千米。这已经在百分之一以内对了。但我们并没有证明路径是圆；从第 3.2 节知道太阳走得不均匀，所以它不是圆。本节余下的部分说明：对路径的形状不作任何假设，同样的想法给出什么。
+取 v = 29.78 km/s（现代值；第 4.4 节得到 29.8）、P = 365.256 × 86 400 s = 31 558 150 s，r = 29.78 × 31 558 150 / 6.2832 ≈ 1.496 亿千米。这已经只差百分之零点几了。但我们并没有证明路径是圆；从第 3.2 节知道太阳走得不均匀，所以它不是圆。本节余下的部分说明：对路径的形状不作任何假设，同样的想法给出什么。
 
 ### 7.2 Setting up · 准备
 
@@ -284,9 +284,9 @@ The bound comes from keeping only the part of the circle where the cosine is pos
 
 `s ≤ 2 (f_max − f_min) / (2π f_min) = (ρ − 1) / π`
 
-With ρ = 1.070, s ≤ 0.022 and s² ≤ 0.0005: the uneven pace of the Sun changes the answer by at most 0.05 %. (The calculation uses ρ = 1.10, adding an allowance of 0.03 for the processing of the daily positions; then s² ≤ 0.001.) This is the payoff of watching the Sun's daily motion in section 3.2.
+With ρ = 1.070, s ≤ 0.022 and s² ≤ 0.0005: the uneven pace of the Sun changes the answer by at most 0.05 %. (The calculation uses ρ = 1.10, adding an allowance of 0.03 for errors in the daily positions; that is thirty times the 0.001 by which the Moon's monthly pull on the Earth (section 10.5) changes ρ. Then s² ≈ 0.001.) This is the payoff of watching the Sun's daily motion in section 3.2.
 
-取 ρ = 1.070，s ≤ 0.022，s² ≤ 0.0005：太阳走得不均匀，对答案的影响至多 0.05 %。（计算中用 ρ = 1.10，为每日位置的处理加了 0.03 的余量；这时 s² ≤ 0.001。）这就是第 3.2 节观察太阳每日移动的回报。
+取 ρ = 1.070，s ≤ 0.022，s² ≤ 0.0005：太阳走得不均匀，对答案的影响至多 0.05 %。（计算中用 ρ = 1.10，为每日位置的误差加了 0.03 的余量；这是月球每月对地球的牵引（第 10.5 节）改变 ρ 的 0.001 的三十倍。这时 s² ≈ 0.001。）这就是第 3.2 节观察太阳每日移动的回报。
 
 ### 7.5 The result · 结果
 
@@ -294,9 +294,9 @@ Two small matters remain. First, the motion must lie in one plane for section 7.
 
 还剩两件小事。第一，第 7.2 节要求运动在一个平面内；1900 年太阳的黄纬从未超过 0.8″，所以成立。第二，如果恒星参考架本身缓慢转动，每年至多 Ω = 1″，年的长度与测得的太阳角速度都会偏差百万分之一量级；我们相应地放宽 P。我们还给 P 留出 0.01 天的余量，因为某一具体年份太阳回到同一颗恒星的时间，可能与平均值相差千分之几天。
 
-Now put the least favourable values into the identity: the smallest K, the largest s, the shortest P and w̄ = −w for the lower end; the largest of each for the upper end. The result:
+Now put the least favourable values into the identity: the smallest K, the largest s, the shortest P and w̄ = −w for the lower end; the largest K, s = 0, the longest P and w̄ = +w for the upper end (s enters as 1 − s², so a larger s only lowers the result). The result:
 
-现在把最不利的值代入恒等式：下端取最小的 K、最大的 s、最短的 P 与 w̄ = −w；上端各取最大值。结果：
+现在把最不利的值代入恒等式：下端取最小的 K、最大的 s、最短的 P 与 w̄ = −w；上端取最大的 K、s = 0、最长的 P 与 w̄ = +w（s 以 1 − s² 的形式进入，s 越大结果只会越小）。结果：
 
 > **Around 1900, the Earth–Sun distance averaged over the Sun's longitude lay between 148.0 and 151.5 million km — or the Earth's motion departed from the aberration pattern by more than 0.1 km/s, or the star frame rotated by more than 1″ a year.**
 >
@@ -306,15 +306,15 @@ This "or" statement is certain in the sense of this series: every input is an ob
 
 这个带"或者"的陈述按本系列的意义是确定的：每个输入都是观测、实验室定律或数学，并取在稳妥的一端。它是一个**析取式（disjunction）**：形如"A 或 B 或 C"的陈述。它并不声称样式成立或参考架不转；它声称如果它们成立，距离就在区间之内。本系列正是用这样的析取式，老老实实地交代自己还没有确立什么。仅作对照（没有用到）：由今天的天文单位与轨道偏心率推出的这一平均值是 1.4958 亿千米，在区间之内。
 
-Why "averaged over longitude"? Because that is what the identity gives. If the orbit is an ellipse (which we have not shown), this average equals the ellipse's **semi-minor axis** b. To see it, write the ellipse as r = p / (1 + e cos λ); then ∮ dλ / (1 + e cos λ) = 2π / √(1 − e²), so r̄_λ = p / √(1 − e²) = a √(1 − e²) = b, where a is the semi-major axis. The astronomical unit is (essentially) a. Getting from b to a needs the shape, which is why the astronomical unit itself stays outside what this chapter can make certain: between 148.0 and 151.6 million km, *if* the orbit obeys Kepler's first two laws.
+Why "averaged over longitude"? Because that is what the identity gives. If the orbit is an ellipse (which we have not shown), this average equals the ellipse's **semi-minor axis** b. To see it, write the ellipse as r = p / (1 + e cos(λ − λ₀)), where λ₀ is the longitude of the nearest point (the shift does not change an integral over a full turn); then ∮ dλ / (1 + e cos λ) = 2π / √(1 − e²), so r̄_λ = p / √(1 − e²) = a √(1 − e²) = b, where a is the semi-major axis. The astronomical unit is (essentially) a. Getting from b to a needs the shape, which is why the astronomical unit itself stays outside what this chapter can make certain. *If* the orbit obeys Kepler's first two laws, the length s of section 7.4 equals the eccentricity e, so e ≤ 0.032 and a = b / √(1 − e²) ≤ 151.44 / 0.9995 = 151.52 million km, rounded outward: the astronomical unit lies between 148.0 and 151.6 million km.
 
-为什么是"按黄经平均"？因为恒等式给出的就是它。如果轨道是椭圆（我们并没有证明），这个平均就等于椭圆的**半短轴** b。验证：把椭圆写成 r = p / (1 + e cos λ)；则 ∮ dλ / (1 + e cos λ) = 2π / √(1 − e²)，所以 r̄_λ = p / √(1 − e²) = a √(1 − e²) = b，a 是半长轴。天文单位（基本上）就是 a。从 b 到 a 需要知道形状，所以天文单位本身留在本章能确定的范围之外：*如果*轨道遵守开普勒第一、第二定律，它介于 1.480 亿与 1.516 亿千米之间。
+为什么是"按黄经平均"？因为恒等式给出的就是它。如果轨道是椭圆（我们并没有证明），这个平均就等于椭圆的**半短轴** b。验证：把椭圆写成 r = p / (1 + e cos(λ − λ₀))，λ₀ 是最近点的黄经（整圈积分不受这一平移影响）；则 ∮ dλ / (1 + e cos λ) = 2π / √(1 − e²)，所以 r̄_λ = p / √(1 − e²) = a √(1 − e²) = b，a 是半长轴。天文单位（基本上）就是 a。从 b 到 a 需要知道形状，所以天文单位本身留在本章能确定的范围之外。*如果*轨道遵守开普勒第一、第二定律，第 7.4 节的长度 s 就等于偏心率 e，所以 e ≤ 0.032，a = b / √(1 − e²) ≤ 151.44 / 0.9995 = 1.5152 亿千米，向外取整：天文单位介于 1.480 亿与 1.516 亿千米之间。
 
 ### 7.6 Where the width comes from · 宽度从哪里来
 
-The interval is about ±1.1 % wide. The largest share, about ±0.7 %, is the tolerance w we allowed on the pattern: it enters twice, once in K and once as w̄, and 0.2 km/s is 0.7 % of 30 km/s. Next comes κ, ±0.4 %, of which the floor (the disagreement between programmes) is 0.24 % and the five standard deviations 0.16 %. The uneven pace adds at most 0.1 % at the lower end; the year and the frame much less. So doing better needs two things: a test of the pattern's shape, which needs gravity (chapter Z12), and aberration measurements whose systematic errors are bounded independently. The second is a **measurement frontier**: we know what is missing, and it is precision, not a principle.
+The interval is about ±1.1 % wide. The largest share, about ±0.7 %, is the tolerance w we allowed on the pattern: it enters twice, once in K and once as w̄, and 0.2 km/s is 0.7 % of 30 km/s. Next comes κ, ±0.4 %, of which the floor (the disagreement between programmes) is 0.24 % and the five standard deviations 0.16 %. The uneven pace adds at most 0.1 % at the lower end; the year and the frame much less. So doing better needs two things: a test of the pattern's shape, which needs gravity (the next chapter, Z12), and aberration measurements whose systematic errors are bounded independently. The second is a **measurement frontier**: we know what is missing, and it is precision, not a principle.
 
-区间的宽度约为 ±1.1 %。最大的一份约 ±0.7 %，是我们给样式留的容差 w：它进入两次，一次在 K 中，一次作为 w̄，而 0.2 km/s 是 30 km/s 的 0.7 %。其次是 κ，±0.4 %，其中下限（观测项目之间的分歧）占 0.24 %，五个标准差占 0.16 %。太阳走得不均匀在下端至多贡献 0.1 %；年与参考架的影响更小。所以要做得更好需要两样东西：对样式形状的检验，这需要引力（Z12 章）；以及系统误差能独立界定的光行差测量。后者是一个**测量边界（measurement frontier）**：我们知道缺的是什么，缺的是精度，而不是原理。
+区间的宽度约为 ±1.1 %。最大的一份约 ±0.7 %，是我们给样式留的容差 w：它进入两次，一次在 K 中，一次作为 w̄，而 0.2 km/s 是 30 km/s 的 0.7 %。其次是 κ，±0.4 %，其中下限（观测项目之间的分歧）占 0.24 %，五个标准差占 0.16 %。太阳走得不均匀在下端至多贡献 0.1 %；年与参考架的影响更小。所以要做得更好需要两样东西：对样式形状的检验，这需要引力（下一章 Z12）；以及系统误差能独立界定的光行差测量。后者是一个**测量边界（measurement frontier）**：我们知道缺的是什么，缺的是精度，而不是原理。
 
 ## 8. What we now know, and what we do not · 我们现在知道什么，还不知道什么
 
@@ -326,8 +326,8 @@ The interval is about ±1.1 % wide. The largest share, about ±0.7 %, is the tol
 
 **尚未确立的，以及各自需要什么：**
 
-- *That the Earth's velocity follows the pattern to 0.1 km/s.* Exactly, the pattern is Kepler's first two laws; excluding departures needs the law of gravitation (chapter Z12) or a direct test of the pattern's shape.
-  *地球的速度在 0.1 km/s 以内遵循样式。* 精确成立时，样式就是开普勒第一、第二定律；排除偏离需要引力定律（Z12 章），或者对样式形状的直接检验。
+- *That the Earth's velocity follows the pattern to 0.1 km/s.* Exactly, the pattern is Kepler's first two laws; excluding departures needs the law of gravitation (the next chapter, Z12) or a direct test of the pattern's shape.
+  *地球的速度在 0.1 km/s 以内遵循样式。* 精确成立时，样式就是开普勒第一、第二定律；排除偏离需要引力定律（下一章 Z12），或者对样式形状的直接检验。
 - *That the star frame does not rotate by more than 1″ a year.* This needs either a frame tied to very distant objects or a comparison with gyroscopes. Section 9.3 shows how modern astronomy does it, and what it assumes.
   *恒星参考架每年转动不超过 1″。* 这需要一个系在极远天体上的参考架，或者与陀螺仪比较。第 9.3 节说明现代天文学怎样做到，以及它假定了什么。
 - *The astronomical unit (the semi-major axis).* Needs the orbit's shape (Kepler's first two laws). Section 10 measures part of that shape without gravity, for 2020.
@@ -337,13 +337,13 @@ The interval is about ±1.1 % wide. The largest share, about ±0.7 %, is the tol
 
 ## 9. Dialogue with research of the last five years · 与近五年研究的对话
 
-Our theorem now meets current research. We chose three papers that touch exactly the places where this chapter's reasoning meets observations: the ephemeris behind our ρ, the aberration of the whole Solar System, and the reference frame of the sky. Each was checked against its full text. For each we first say what the paper does, then how we talk with it, and what the dialogue concludes. A dialogue can confirm, but it can also expose a premise, approach the same quantity by another road, or raise a question in either direction. Nothing certain in this chapter depends on these dialogues; they are where it meets the research frontier.
+Our theorem now meets current research. We chose three papers that touch exactly the places where this chapter's reasoning meets observations: the ephemeris behind our ρ, the aberration of the whole Solar System, and the reference frame of the sky. For each we first say what the paper does, then how we talk with it, and what the dialogue concludes. A dialogue can confirm, but it can also expose a premise, approach the same quantity by another road, or raise a question in either direction. Nothing certain in this chapter depends on these dialogues; they are where it meets the research frontier.
 
-我们的定理现在与当前研究相遇。我们选了三篇论文，它们恰好触及本章推理与观测相遇的地方：我们的 ρ 背后的历表、整个太阳系的光行差，以及天空的参考架。每篇都对照全文核实过。对每一篇，我们先说明论文做了什么，再说明我们怎样与它对话，以及对话得出什么。对话可以是印证，也可以是揭示前提、从另一条路到达同一个量，或者双向地提出问题。本章确定的结论都不依赖这些对话；它们是本章与研究前沿相遇的地方。
+我们的定理现在与当前研究相遇。我们选了三篇论文，它们恰好触及本章推理与观测相遇的地方：我们的 ρ 背后的历表、整个太阳系的光行差，以及天空的参考架。对每一篇，我们先说明论文做了什么，再说明我们怎样与它对话，以及对话得出什么。对话可以是印证，也可以是揭示前提、从另一条路到达同一个量，或者双向地提出问题。本章确定的结论都不依赖这些对话；它们是本章与研究前沿相遇的地方。
 
-The verdict of each dialogue is one of four, fixed before the comparison was made: **proved** (their claim follows from what we have made certain), **refuted** (it contradicts it), **extended** (neither, but we have reached part of it by our own route, or resolved a premise it rests on), or **beyond the frontier** (it rests on premises we have not established, which we name).
+The verdict of each dialogue is one of four, and the rule for choosing it was decided before the comparison was made, so that the outcome could not steer the verdict: **proved** (their claim follows from what we have made certain), **refuted** (it contradicts it), **extended** (neither, but we have reached part of it by our own route, or resolved a premise it rests on), or **beyond the frontier** (it rests on premises we have not established, which we name).
 
-每次对话的判定是四种之一，在比较之前就定好：**证明**（他们的结论由我们已经确定的东西推出）、**证伪**（与之矛盾）、**扩展**（两者都不是，但我们用自己的路线到达了其中一部分，或消解了它依赖的一条前提），或**在边界之外**（它依赖我们尚未确立的前提，我们把前提点名写出）。
+每次对话的判定是四种之一，选择的规则在比较之前就定好，使结果无法左右判定：**证明**（他们的结论由我们已经确定的东西推出）、**证伪**（与之矛盾）、**扩展**（两者都不是，但我们用自己的路线到达了其中一部分，或消解了它依赖的一条前提），或**在边界之外**（它依赖我们尚未确立的前提，我们把前提点名写出）。
 
 ### 9.1 How modern astronomy knows the Earth's orbit · 现代天文学怎样知道地球的轨道
 
@@ -351,13 +351,13 @@ The verdict of each dialogue is one of four, fixed before the comparison was mad
 
 **论文。** Park、Folkner、Williams 与 Boggs（2021），《JPL 行星与月球历表 DE440 和 DE441》，《天文学杂志》161, 105。**历表（ephemeris）**是太阳、月球与行星在每一时刻位置的表。DE440 是当今世界上用得最多的一份。它的做法是：在广义相对论下计算行星、月球与 343 颗小行星的运动，调整它们的初始位置与质量，直到算出的运动与测量相符；测量包括对环绕水星、金星、火星、木星与土星运行的航天器的无线电测距（无线电信号往返的时间，乘以 c 给出精确到米的距离）、以类星体为参照的这些航天器的干涉测量位置、对月面反射器的激光测距，以及光学观测。内行星轨道与类星体参考架的对准精度约为万分之二角秒（0.2 毫角秒）。DE441 是拟合同一组数据、时间跨度更长的配套版本。
 
-**How we talk with it.** *Exposing a premise of our own.* Our ρ, the ratio of the Sun's fastest to slowest daily motion, came from the Horizons service, which serves DE441. So one of our inputs is the output of a gravitational fit. We used it as a trusted processing of observed positions, and we can check how much that matters: any ρ up to 1.3 would still give an interval that contains the modern value, and DE441's ρ is 1.07. The dependence is real but harmless; a gravity-free source of ρ is listed as an open question. *Comparison.* From DE441's daily distances and longitudes for 1900 we computed its longitude-averaged distance in exactly the sense of section 7: 149.577 million km, inside our 148.0–151.5. It equals the semi-minor axis implied by today's astronomical unit and eccentricity, as section 7.5 says it should for an ellipse. *A question.* DE441 knows the shape of the orbit because it assumes gravity. Could the shape be measured without it? That question became our exploration (section 10), where DE441 serves once more as the comparison.
+**How we talk with it.** *Exposing a premise of our own.* Our ρ, the ratio of the Sun's fastest to slowest daily motion, came from the Horizons service, which serves DE441. So one of our inputs is the output of a gravitational fit. We used it as a trusted processing of observed positions, and we can check how much that matters. The certain interval needs only that the true ρ is below the 1.10 we used; DE441 says 1.07, and even a ρ of 1.3 would lower the bottom of the interval by less than 1 %. The dependence is real but small; a gravity-free source of ρ is listed as an open question. *Comparison.* From DE441's daily distances and longitudes for 1900 we computed its longitude-averaged distance in exactly the sense of section 7: 149.577 million km, inside our 148.0–151.5. It equals the semi-minor axis implied by today's astronomical unit and eccentricity, as section 7.5 says it should for an ellipse. *A question.* DE441 knows the shape of the orbit because it assumes gravity. Could the shape be measured without it? That question became our exploration (section 10), where DE441 serves once more as the comparison.
 
-**我们怎样与它对话。** *揭示我们自己的一条前提。* 我们的 ρ（太阳每日移动最快与最慢之比）取自 Horizons 服务，而它提供的是 DE441。所以我们的一个输入是一次引力拟合的输出。我们把它当作对观测位置的一种可信处理来用，并且可以检查这有多大影响：任何不超过 1.3 的 ρ 给出的区间都仍然包含现代值，而 DE441 的 ρ 是 1.07。依赖是真实的，但无害；不用引力的 ρ 来源列为开放问题。*对照。* 由 DE441 在 1900 年的每日距离与黄经，我们严格按第 7 节的意义算出它按黄经平均的距离：1.49577 亿千米，在我们的 1.480–1.515 之内。它等于由今天的天文单位与偏心率推出的半短轴，正如第 7.5 节所说的椭圆应有的那样。*一个问题。* DE441 知道轨道的形状，因为它假定了引力。不用引力能不能测出形状？这个问题成为我们的探索（第 10 节），DE441 在那里再次作为对照。
+**我们怎样与它对话。** *揭示我们自己的一条前提。* 我们的 ρ（太阳每日移动最快与最慢之比）取自 Horizons 服务，而它提供的是 DE441。所以我们的一个输入是一次引力拟合的输出。我们把它当作对观测位置的一种可信处理来用，并且可以检查这有多大影响。确定的区间只要求真实的 ρ 小于我们所用的 1.10；DE441 给出 1.07，即使 ρ 是 1.3，区间的下端也只降低不到 1 %。依赖是真实的，但很小；不用引力的 ρ 来源列为开放问题。*对照。* 由 DE441 在 1900 年的每日距离与黄经，我们严格按第 7 节的意义算出它按黄经平均的距离：1.49577 亿千米，在我们的 1.480–1.515 之内。它等于由今天的天文单位与偏心率推出的半短轴，正如第 7.5 节所说的椭圆应有的那样。*一个问题。* DE441 知道轨道的形状，因为它假定了引力。不用引力能不能测出形状？这个问题成为我们的探索（第 10 节），DE441 在那里再次作为对照。
 
-**Verdict: extended.** Both of DE441's numbers we compared fall inside our intervals, and we reach them, at our precision, without the law of gravitation. DE441's own precision, millions of times better, rests on gravity and stays beyond this chapter's frontier.
+**Verdict: extended.** Both of DE441's numbers we compared fall inside our intervals, and we reach them, at our precision, without the law of gravitation (apart from our ρ, whose small role we have just measured). DE441's own precision, millions of times better, rests on gravity and stays beyond this chapter's frontier. The verdict is modest: our intervals are so much wider than DE441's errors that agreement was expected, and the 2020 comparison doubles as a check of our own exploration (section 10).
 
-**判定：扩展。** 我们比较的两个 DE441 数值都落在我们的区间之内，而我们在自己的精度上不用引力定律就到达了它们。DE441 自身高出几百万倍的精度依赖引力，留在本章的边界之外。
+**判定：扩展。** 我们比较的两个 DE441 数值都落在我们的区间之内，而我们在自己的精度上不用引力定律就到达了它们（除了我们的 ρ，它的作用很小，刚才已经量过）。DE441 自身高出几百万倍的精度依赖引力，留在本章的边界之外。这个判定分量不重：我们的区间比 DE441 的误差宽得多，相符在意料之中；而且 2020 年的对照同时也是对我们自己探索的检查（第 10 节）。
 
 ### 9.2 Aberration on the scale of the Galaxy · 银河尺度上的光行差
 
@@ -365,9 +365,9 @@ The verdict of each dialogue is one of four, fixed before the comparison was mad
 
 **论文。** Gaia 合作组，Klioner 等（2021），《Gaia 早期第三次数据发布：由 Gaia 天体测量得到的太阳系加速度》，《天文学与天体物理》649, A9。Gaia 航天器测量了十亿以上天体的位置。其中约有 160 万个**类星体（quasar）**：核心极亮的遥远星系，远到它们自身在天空中的运动应当无法察觉。然而在 Gaia 的数据中，它们的位置一起漂移，汇聚向天空中的一点，每年约 5.05 微角秒（百万分之一角秒）。作者把这解释为又一种光行差：太阳系绕银河系中心运动，它的速度方向在缓慢改变，每个遥远源的光行差也随之改变。由这一漂移，他们推出太阳系的加速度为 (2.32 ± 0.16) × 10⁻¹⁰ m/s²，指向接近银心，与银河系引力的预期很好地相符。
 
-**How we talk with it.** *A complementary method.* This is the law of section 4, applied to a velocity that changes over 200 million years instead of one year. Section 6.1 said that the Sun's own velocity shifts every star by a constant amount that cannot be seen; the paper recounts that astronomers already noted this in the nineteenth century, and shows that what *can* be seen is the slow change of that shift. *Exposing premises.* Reading the drift as an acceleration requires that the quasars, on average, have no motion of their own across the sky: an assumption about the distant Universe, not an observation. Gaia's processing also takes the Earth's velocity from a planetary ephemeris (INPOP10e). *A question to us.* Our result says "around 1900". Does the slowly changing velocity of the Solar System matter? We computed it: over Doolittle's 22 years the drift changes the aberration by 0.11 thousandths of an arcsecond, forty-five times below a tenth of our floor on κ; over 120 years the Solar System's velocity changes by 0.88 m/s, against a tolerance of 100 m/s. It does not matter.
+**How we talk with it.** *A complementary method.* This is the law of section 4, applied to a velocity that turns once in about 200 million years instead of once a year. Section 6.1 said that the Sun's own velocity shifts every star by a constant amount that cannot be seen; the paper recounts that astronomers already noted this in the nineteenth century, and shows that what *can* be seen is the slow change of that shift. *Exposing premises.* Reading the drift as an acceleration requires that the quasars, on average, have no motion of their own across the sky: an assumption about the distant Universe, not an observation. Gaia's processing also takes the Earth's velocity from a planetary ephemeris (INPOP10e). *A question to us.* Our result says "around 1900". Does the slowly changing velocity of the Solar System matter? We computed it: over Doolittle's 22 years the drift changes the aberration by 0.11 thousandths of an arcsecond, forty-five times below a tenth of our floor on κ; over 120 years the Solar System's velocity changes by 0.88 m/s, against a tolerance of 100 m/s. It does not matter. (Strictly, a slowly changing aberration is absorbed into the stars' catalogued motions and does not alter the yearly loop at all; the 0.11 is an upper bound.)
 
-**我们怎样与它对话。** *方法互补。* 这是第 4 节的定律，只是用在一个两亿年才变化一圈、而不是一年变化一圈的速度上。第 6.1 节说，太阳自身的速度把每颗恒星移动一个看不出来的固定量；论文回顾说，十九世纪的天文学家就已经注意到这一点，并表明*能*看出来的，是这一移动的缓慢变化。*揭示前提。* 把漂移读成加速度，要求类星体平均而言没有自身在天空中的运动：这是关于遥远宇宙的一条假设，不是观测。Gaia 的处理还从一份行星历表（INPOP10e）中取地球的速度。*向我们提出的问题。* 我们的结果说"1900 年前后"。太阳系速度的缓慢变化有影响吗？我们算了：在 Doolittle 的 22 年里，漂移使光行差变化 0.11 毫角秒，比 κ 下限的十分之一还小四十五倍；120 年里太阳系速度变化 0.88 m/s，而容差是 100 m/s。没有影响。
+**我们怎样与它对话。** *方法互补。* 这是第 4 节的定律，只是用在一个两亿年才变化一圈、而不是一年变化一圈的速度上。第 6.1 节说，太阳自身的速度把每颗恒星移动一个看不出来的固定量；论文回顾说，十九世纪的天文学家就已经注意到这一点，并表明*能*看出来的，是这一移动的缓慢变化。*揭示前提。* 把漂移读成加速度，要求类星体平均而言没有自身在天空中的运动：这是关于遥远宇宙的一条假设，不是观测。Gaia 的处理还从一份行星历表（INPOP10e）中取地球的速度。*向我们提出的问题。* 我们的结果说"1900 年前后"。太阳系速度的缓慢变化有影响吗？我们算了：在 Doolittle 的 22 年里，漂移使光行差变化 0.11 毫角秒，比 κ 下限的十分之一还小四十五倍；120 年里太阳系速度变化 0.88 m/s，而容差是 100 m/s。没有影响。（严格说，缓慢变化的光行差会并入星表中恒星的自行，根本不改变周年小圈；0.11 是一个上界。）
 
 **Verdict: beyond the frontier.** Their measurement is, in our terms, almost all mathematics, observation and the law of aberration; what separates it from certainty is one premise about the quasars and the trust placed in Gaia's processing.
 
@@ -375,13 +375,13 @@ The verdict of each dialogue is one of four, fixed before the comparison was mad
 
 ### 9.3 What "the stars do not rotate" means · "恒星不转"是什么意思
 
-**The paper.** Gaia Collaboration, Klioner et al. (2022), *Gaia Early Data Release 3: The celestial reference frame (Gaia-CRF3)*, Astronomy & Astrophysics 667, A148. A catalogue of positions can be turned as a whole, slowly and steadily, without changing any observation: the measurements fix the stars relative to each other, not relative to absolute space. Gaia fixes this freedom with its 1.6 million quasars, requiring that on average they do not rotate. After this, the remaining rotation is below a millionth of an arcsecond per year for the quasars; the bright stars, which Gaia measures in a different mode, turned out to rotate relative to the faint ones by up to 80 millionths of an arcsecond per year until corrected (Cantat-Gaudin and Brandt 2021). The paper is explicit that the no-rotation of distant objects is an assumption: in Newton's terms it means no rotation relative to absolute space, and Gaia's observations cannot prove or disprove the deeper principle behind it.
+**The paper.** Gaia Collaboration, Klioner et al. (2022), *Gaia Early Data Release 3: The celestial reference frame (Gaia-CRF3)*, Astronomy & Astrophysics 667, A148. A catalogue of positions can be turned as a whole, slowly and steadily, without changing any observation: the measurements fix the stars relative to each other, not relative to absolute space. Gaia fixes this freedom with its 1.6 million quasars, requiring that on average they do not rotate. After this, the remaining rotation is below a millionth of an arcsecond per year for the quasars; the bright stars, which Gaia measures in a different mode, turned out to rotate relative to the faint ones by up to 80 millionths of an arcsecond per year until corrected. That was found by Cantat-Gaudin and Brandt (2021), who compared the motions of bright and faint stars in the same regions of the sky, and of bright stars with their positions measured by the Hipparcos satellite 25 years earlier. The paper is explicit that the no-rotation of distant objects is an assumption: in Newton's terms it means no rotation relative to absolute space, and Gaia's observations cannot prove or disprove the deeper principle behind it.
 
-**论文。** Gaia 合作组，Klioner 等（2022），《Gaia 早期第三次数据发布：天球参考架（Gaia-CRF3）》，《天文学与天体物理》667, A148。一份位置星表可以整体缓慢而均匀地转动，而不改变任何观测：测量确定的是恒星彼此之间的位置，而不是相对于绝对空间的位置。Gaia 用它的 160 万个类星体固定这一自由度，要求它们平均而言不转动。这样处理之后，类星体剩余的转动低于每年百万分之一角秒；Gaia 用另一种模式测量的亮星，在改正之前相对暗星转动最多每年 80 微角秒（Cantat-Gaudin 与 Brandt 2021）。论文明确说明，遥远天体不转动是一条假设：按牛顿的说法，它指相对于绝对空间不转动，而 Gaia 的观测既不能证明也不能否定其背后更深的原理。
+**论文。** Gaia 合作组，Klioner 等（2022），《Gaia 早期第三次数据发布：天球参考架（Gaia-CRF3）》，《天文学与天体物理》667, A148。一份位置星表可以整体缓慢而均匀地转动，而不改变任何观测：测量确定的是恒星彼此之间的位置，而不是相对于绝对空间的位置。Gaia 用它的 160 万个类星体固定这一自由度，要求它们平均而言不转动。这样处理之后，类星体剩余的转动低于每年百万分之一角秒；Gaia 用另一种模式测量的亮星，在改正之前相对暗星转动最多每年 80 微角秒。这是 Cantat-Gaudin 与 Brandt（2021）发现的：他们比较了同一天区中亮星与暗星的运动，以及亮星与 25 年前依巴谷（Hipparcos）卫星测得的位置。论文明确说明，遥远天体不转动是一条假设：按牛顿的说法，它指相对于绝对空间不转动，而 Gaia 的观测既不能证明也不能否定其背后更深的原理。
 
-**How we talk with it.** *Comparison.* Our final statement keeps open the alternative that the star frame rotates faster than 1″ a year. The stars of the classical programmes are bright stars; Gaia's bright-star frame is tied to the quasars to 80 millionths of an arcsecond per year, 12 500 times tighter. *Exposing premises.* That tie rests on the same premise as section 9.2, the quasars as a whole being at rest, plus Gaia's calibration of bright stars. So the most precise modern answer to "does the star frame rotate?" is itself built on an assumption, stated openly.
+**How we talk with it.** *Comparison.* Our final statement keeps open the alternative that the star frame rotates faster than 1″ a year. The stars of the classical programmes are bright stars; even before that correction, Gaia's bright-star frame was tied to the quasars to 80 millionths of an arcsecond per year; we use this uncorrected figure because it is the larger, safer one, and it is still 12 500 times tighter than 1″ a year. *Exposing premises.* That tie rests on the same premise as section 9.2, the quasars as a whole being at rest, plus Gaia's calibration of bright stars. So the most precise modern answer to "does the star frame rotate?" is itself built on an assumption, stated openly. One more caution: Gaia's frame is today's; the programmes around 1900 used the star catalogues of their own time, whose rotation would have to be bounded on its own terms.
 
-**我们怎样与它对话。** *对照。* 我们最后的陈述保留了恒星参考架每年转动快于 1″ 这一选项。经典观测项目用的是亮星；Gaia 的亮星参考架与类星体的联系精确到每年 80 微角秒，紧 12 500 倍。*揭示前提。* 这一联系依赖与第 9.2 节相同的前提，即类星体整体静止，再加上 Gaia 对亮星的定标。所以对"恒星参考架转不转"最精确的现代回答，本身也建立在一条公开说明的假设之上。
+**我们怎样与它对话。** *对照。* 我们最后的陈述保留了恒星参考架每年转动快于 1″ 这一选项。经典观测项目用的是亮星；即使在那次改正之前，Gaia 的亮星参考架与类星体的联系也精确到每年 80 微角秒；我们用这个未改正的数，因为它更大、更稳妥，而它仍比每年 1″ 紧 12 500 倍。*揭示前提。* 这一联系依赖与第 9.2 节相同的前提，即类星体整体静止，再加上 Gaia 对亮星的定标。所以对"恒星参考架转不转"最精确的现代回答，本身也建立在一条公开说明的假设之上。还要提醒一点：Gaia 的参考架是今天的；1900 年前后的观测项目用的是当时的星表，其转动要另行界定。
 
 **Verdict: beyond the frontier.** If we admitted that premise and Gaia's calibration, one alternative of our disjunction would be excluded with a huge margin. We do not admit them here; the result shows exactly what admitting them would buy.
 
@@ -391,9 +391,9 @@ The verdict of each dialogue is one of four, fixed before the comparison was mad
 
 ### 10.1 The question · 问题
 
-Section 9.1 left a question. DE441 knows the shape of the Earth's orbit because it fits the law of gravitation; we could not say anything certain about the shape. Is there a way to see the shape with geometry alone? There is a simple one: the Sun's apparent size. A ball of fixed size looks smaller when it is farther away. If we can measure the Sun's apparent radius precisely through the year, the ratio of its largest to its smallest value is the ratio of the largest to the smallest distance. We wrote down the question, the data, the method and the criteria before fetching the data.
+Section 9.1 left a question. DE441 knows the shape of the Earth's orbit because it fits the law of gravitation; we could not say anything certain about the shape. Is there a way to see the shape with geometry alone? There is a simple one: the Sun's apparent size. A ball of fixed size looks smaller when it is farther away. If we can measure the Sun's apparent radius precisely through the year, the ratio of its largest to its smallest value is the ratio of the largest to the smallest distance. We fixed the method and the criteria before looking at the data, so that the data could not steer them.
 
-第 9.1 节留下了一个问题。DE441 知道地球轨道的形状，是因为它拟合了引力定律；而我们对形状说不出任何确定的东西。有没有办法只用几何看见形状？有一个简单的办法：太阳的视大小。大小不变的球，离得越远看起来越小。如果能在一年中精确地测出太阳的视半径，它最大值与最小值之比，就是最大与最小距离之比。我们在取数之前就写下了问题、数据、方法与判据。
+第 9.1 节留下了一个问题。DE441 知道地球轨道的形状，是因为它拟合了引力定律；而我们对形状说不出任何确定的东西。有没有办法只用几何看见形状？有一个简单的办法：太阳的视大小。大小不变的球，离得越远看起来越小。如果能在一年中精确地测出太阳的视半径，它最大值与最小值之比，就是最大与最小距离之比。我们在看数据之前就定下方法与判据，使数据无法左右它们。
 
 ### 10.2 The geometry · 几何
 
@@ -413,29 +413,29 @@ The Helioseismic and Magnetic Imager (HMI) on NASA's Solar Dynamics Observatory 
 
 NASA 太阳动力学天文台（SDO, Solar Dynamics Observatory）上的日震与磁成像仪（HMI, Helioseismic and Magnetic Imager）自 2010 年起每 45 秒用一台 4096 × 4096 的相机给太阳拍一张照片，每个像素约半角秒。它的处理流程在每幅图像中拟合太阳的边缘并记录结果。我们没有下载任何图像：向斯坦福的数据中心查询，得到 2020 年每天一幅图像的像素半径（总共约 30 千字节）。有两天没有有效记录；剩下 364 天。
 
-The Sun's radius was largest on 5 January, **1936.68 pixels**, and smallest on 5 July, **1872.88 pixels**: a ratio of **1.03407**. The day-to-day scatter of the fitted radius is only 0.004 pixels, two parts in a million.
+The Sun's radius was largest on 5 January, **1936.68 pixels**, and smallest on 5 July, **1872.88 pixels**: a ratio of **1.03407**. Call the true ratio of the Earth's largest to smallest distance from the Sun over the year **Q**; the measured ratio of radii estimates it. The day-to-day scatter of the fitted radius is only 0.004 pixels, two parts in a million.
 
-太阳半径在 1 月 5 日最大，**1936.68 像素**；在 7 月 5 日最小，**1872.88 像素**：比值 **1.03407**。拟合半径的逐日离散只有 0.004 像素，百万分之二。
+太阳半径在 1 月 5 日最大，**1936.68 像素**；在 7 月 5 日最小，**1872.88 像素**：比值 **1.03407**。把一年中地球离太阳最大与最小距离的真实比值记作 **Q**；测得的半径比是它的估计。拟合半径的逐日离散只有 0.004 像素，百万分之二。
 
 ### 10.4 The safe interval · 稳妥的区间
 
-Four allowances widen the measured ratio. The scatter of the fit, taken at five times its size. The chance that the true extreme fell between two daily images (measured from how much the radius changed from one day to the next around each extreme: under one part in 10⁵). SDO's position: it orbits the Earth at up to 42 200 km from the Earth's centre, so its distance to the Sun can differ from the Earth's by up to 4 parts in 10⁴. And the largest allowance, the one we cannot measure without an independent calibration: that the Sun's size divided by the camera's pixel scale stays constant to ε = 10⁻³ over the year. As in section 7.5, that last condition becomes an alternative in the statement rather than a hidden assumption:
+Five allowances widen the measured ratio. The day-to-day scatter, taken at five times its size (it is measured from how unevenly the radius changes from day to day, which also picks up the orbit's own curvature, so it errs on the safe side). The chance that the true extreme fell between two daily images (measured from how much the radius changed from one day to the next around each extreme: under one part in 10⁵). SDO's position: it orbits the Earth at up to 42 200 km from the Earth's centre, so its distance to the Sun can differ from the Earth's by up to 42 200 km; dividing by a generous lower bound of 100 million km on the Sun's distance gives an allowance of 4.2 parts in 10⁴ for each of the two distances. SDO's own speed, about 3 km/s, which through aberration (section 4) changes the Sun's apparent size by up to one part in 10⁵. And the largest allowance, the one we cannot measure without an independent calibration: that the radius HMI's processing fits to the Sun's edge, compared with the Sun's true size over the camera's pixel scale, stays constant to ε = 10⁻³ over the year. This one condition covers three things at once: the Sun's size, the camera's scale, and any slow drift in how the edge is fitted, which day-to-day scatter cannot reveal. As in section 7.5, that last condition becomes an alternative in the statement rather than a hidden assumption:
 
-四项余量加宽测得的比值。拟合的离散，取其五倍。真正的极值落在相邻两幅每日图像之间的可能（由每个极值前后半径逐日变化的大小测得：不到 10⁵ 分之一）。SDO 的位置：它绕地球运行，离地心至多 42 200 km，所以它到太阳的距离与地球的距离至多相差万分之四。以及最大的一项，也是不借助独立定标就无法测量的一项：太阳的大小除以相机的像元角尺度，在一年中稳定到 ε = 10⁻³ 以内。和第 7.5 节一样，最后这个条件在陈述中成为一个选项，而不是一个隐藏的假设：
+五项余量加宽测得的比值。逐日离散，取其五倍（它由半径逐日变化的不均匀程度测得，其中也包含轨道本身的弯曲，所以偏于稳妥）。真正的极值落在相邻两幅每日图像之间的可能（由每个极值前后半径逐日变化的大小测得：不到 10⁵ 分之一）。SDO 的位置：它绕地球运行，离地心至多 42 200 km，所以它到太阳的距离与地球的距离至多相差 42 200 km；除以太阳距离的一个宽裕下限 1 亿千米，两个距离各有万分之 4.2 的余量。SDO 自身约 3 km/s 的速度，它通过光行差（第 4 节）使太阳的视大小改变至多 10⁵ 分之一。以及最大的一项，也是不借助独立定标就无法测量的一项：HMI 的处理流程对太阳边缘拟合出的半径，与“太阳的真实大小除以相机像元角尺度”相比，在一年中稳定到 ε = 10⁻³ 以内。这一个条件同时覆盖三件事：太阳的大小、相机的尺度，以及边缘拟合方式的任何缓慢漂移，后者是逐日离散看不出来的。和第 7.5 节一样，最后这个条件在陈述中成为一个选项，而不是一个隐藏的假设：
 
-> **Over 2020, the Earth's largest distance from the Sun was between 1.031 and 1.0371 times its smallest — or the Sun's size relative to HMI's pixel scale changed by more than one part in a thousand during the year.**
+> **Over 2020, the Earth's largest distance from the Sun was between 1.031 and 1.0371 times its smallest — or HMI's fitted size of the Sun, relative to its true size over the pixel scale, changed by more than one part in a thousand during the year.**
 >
-> **在 2020 年，地球离太阳的最大距离是最小距离的 1.031 至 1.0371 倍——或者太阳的大小相对于 HMI 像元尺度在一年中的变化超过千分之一。**
+> **在 2020 年，地球离太阳的最大距离是最小距离的 1.031 至 1.0371 倍——或者 HMI 拟合出的太阳大小，相对于其真实大小与像元尺度之比，在一年中的变化超过千分之一。**
 
-No law of gravitation was used: only geometry, the camera and the Sun. This is certain in the sense of this series. If the orbit is an ellipse, (Q − 1)/(Q + 1) is its eccentricity, between 0.0153 and 0.0182.
+No law of gravitation was used: only geometry, the camera and the Sun. This is certain in the sense of this series. (The two ends are rounded outward, which is why they have different numbers of digits.) If the orbit is an ellipse, its largest and smallest distances are a(1 + e) and a(1 − e), so Q = (1 + e)/(1 − e) and e = (Q − 1)/(Q + 1): between 0.0153 and 0.0182.
 
-没有用任何引力定律：只用了几何、相机和太阳。按本系列的意义，它是确定的。如果轨道是椭圆，(Q − 1)/(Q + 1) 就是它的偏心率，介于 0.0153 与 0.0182 之间。
+没有用任何引力定律：只用了几何、相机和太阳。按本系列的意义，它是确定的。（两端都向外取整，所以位数不同。）如果轨道是椭圆，最大与最小距离是 a(1 + e) 与 a(1 − e)，所以 Q = (1 + e)/(1 − e)，e = (Q − 1)/(Q + 1)：介于 0.0153 与 0.0182 之间。
 
 ### 10.5 Back to the dialogue · 回到对话
 
-DE441's ratio for 2020 is 1.03402, inside our interval. Now turn the comparison around. If we accept DE441's distances for a moment, as a ruler, we can test the very condition our statement left open: multiply each day's HMI radius by DE441's distance of SDO from the Sun. For a Sun of constant size and a camera of constant scale this product is constant. Over 2020 it varied by **4.6 parts in 10⁵** from highest to lowest, twenty times less than the ε we allowed; a smooth yearly term of 1.3 parts in 10⁵ and a drift of about 1 part in 10⁵ per year remain once the orbit is divided out. So, according to the gravitational ephemeris, the alternative our statement kept open did not happen, and HMI plus the Sun are stable at a level that a future gravity-free calibration could exploit: with ε = 10⁻⁴ our interval would shrink about threefold, after which SDO's offset from the Earth's centre would dominate.
+DE441's ratio for 2020 is 1.03402, inside our interval. Now turn the comparison around. If we accept DE441's distances for a moment, as a ruler, we can test the very condition our statement left open: multiply each day's HMI radius by DE441's distance of SDO from the Sun. For a Sun of constant size and a camera of constant scale this product is constant. Over 2020 it varied by **4.6 parts in 10⁵** from highest to lowest, twenty times less than the ε we allowed; what variation there is consists of a smooth yearly term of 1.3 parts in 10⁵, which may come from a small correction the processing applies to the fitted radius using the spacecraft's velocity, and a drift of about 1 part in 10⁵ per year, perhaps from refocusing of the camera. So, according to the gravitational ephemeris, the alternative our statement kept open did not happen, and HMI plus the Sun are stable at a level that a future gravity-free calibration could exploit: with ε = 10⁻⁴ our interval would shrink about 2.6 times, after which SDO's offset from the Earth's centre would dominate.
 
-DE441 给出的 2020 年比值是 1.03402，在我们的区间之内。现在把比较反过来。如果暂时接受 DE441 的距离作为尺子，就可以检验我们的陈述留下的那个条件：把每天的 HMI 半径乘以 DE441 给出的 SDO 到太阳的距离。对于大小不变的太阳和尺度不变的相机，这个乘积不变。2020 年中它从最高到最低变化了 **10⁵ 分之 4.6**，比我们允许的 ε 小二十倍；除去轨道之后，还剩一个 10⁵ 分之 1.3 的平滑周年项，以及每年约 10⁵ 分之一的漂移。所以按引力历表，我们的陈述留下的那个选项没有发生；HMI 加上太阳的稳定程度，是将来一次不用引力的定标可以利用的：若 ε = 10⁻⁴，我们的区间约缩小三倍，之后 SDO 偏离地心的余量将成为主导。
+DE441 给出的 2020 年比值是 1.03402，在我们的区间之内。现在把比较反过来。如果暂时接受 DE441 的距离作为尺子，就可以检验我们的陈述留下的那个条件：把每天的 HMI 半径乘以 DE441 给出的 SDO 到太阳的距离。对于大小不变的太阳和尺度不变的相机，这个乘积不变。2020 年中它从最高到最低变化了 **10⁵ 分之 4.6**，比我们允许的 ε 小二十倍；仅有的变化是一个 10⁵ 分之 1.3 的平滑周年项，可能来自处理流程用航天器速度对拟合半径所做的小改正，以及每年约 10⁵ 分之一的漂移，也许来自相机的重新调焦。所以按引力历表，我们的陈述留下的那个选项没有发生；HMI 加上太阳的稳定程度，是将来一次不用引力的定标可以利用的：若 ε = 10⁻⁴，我们的区间约缩小 2.6 倍，之后 SDO 偏离地心的余量将成为主导。
 
 One more comparison, offered with a warning. Kepler's second law (a planet sweeps equal areas in equal times) means r² × (angular rate) stays constant, so the ratio ρ of the fastest to slowest angular rate would equal Q². DE441's ρ for 2020 exceeds its own Q² by 4.5 parts in 10⁴, mostly because the Earth's centre swings around the centre of mass of the Earth and Moon each month, which changes the Sun's daily motion by up to 1.5″ out of about 3550″. Since both numbers come from the same gravitational fit, the agreement only shows that DE441 is self-consistent; it is not a test of Kepler's law. A real test would need a gravity-free ρ.
 
@@ -449,17 +449,17 @@ It did not go beyond what astronomy knows about the Earth's orbit: DE441 knows i
 
 ## 11. Where this leads, and exercises · 通往哪里，以及练习
 
-**Next chapters.** Z12 brings in gravity, measured from the planets' motions; with it the pattern of section 6 and Kepler's laws can be tested instead of left open, and the astronomical unit can follow. Z13 takes up time and decay (the age of the oldest solids).
+**Next chapters.** The next chapter (Z12) brings in gravity, measured from the planets' motions; with it the pattern of section 6 and Kepler's laws can be tested instead of left open, and the astronomical unit can follow. The one after (Z13) takes up time and decay (the age of the oldest solids).
 
-**下一章。** Z12 引入由行星运动测得的引力；有了它，第 6 节的样式与开普勒定律就可以检验而不是留作选项，天文单位也随之可得。Z13 讨论时间与衰变（最古老固体的年龄）。
+**下一章。** 下一章（Z12）引入由行星运动测得的引力；有了它，第 6 节的样式与开普勒定律就可以检验而不是留作选项，天文单位也随之可得。再下一章（Z13）讨论时间与衰变（最古老固体的年龄）。
 
 **Open questions** (each could become a study): a gravity-free source of ρ, for example the Sun's position measured directly over a year; an independent calibration of HMI's pixel scale (star fields, planetary transits) to bound ε without an ephemeris; heliometer diameters of the Sun around 1900, for the shape at that epoch; a modern measurement of κ whose systematic errors are bounded independently, from radio interferometry or Gaia's own observations.
 
 **开放问题**（每一个都可以成为一项研究）：不用引力的 ρ 来源，例如一年中直接测量太阳的位置；HMI 像元尺度的独立定标（星场、行星凌日），以便不用历表界定 ε；1900 年前后量日仪测得的太阳直径，用于那个时代的形状；系统误差能独立界定的现代 κ 测量，来自射电干涉或 Gaia 自身的观测。
 
-**Exercises.** Ask a coding agent; the entry points are in section 8 of the [README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md).
+**Exercises.** Exercises 4 and 5 need the data; the study's code (linked at the top) can rerun the calculation for another year or another ε, and the [interactive page](https://sudoghut.github.io/astrolab/studies/014-z11-sky-geometry-and-time/web/) lets you vary the allowances of section 5.
 
-**练习。** 可以向编程智能体提问；入口见 [README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 第 8 节。
+**练习。** 练习 4 与 5 需要数据；研究的代码（链接在开头）可以对另一年或另一个 ε 重算，[交互网页](https://sudoghut.github.io/astrolab/studies/014-z11-sky-geometry-and-time/web/)可以调整第 5 节的余量。
 
 1. Redo the circle estimate of section 7.1 with κ = 20.443″ and 20.607″. How does the width compare with the full interval? What adds the rest?
    用 κ = 20.443″ 与 20.607″ 重做第 7.1 节的圆的估算。宽度与完整区间相比如何？其余的宽度从哪里来？
@@ -467,10 +467,10 @@ It did not go beyond what astronomy knows about the Earth's orbit: DE441 knows i
    只用 Kulikov 的值及其自报误差，现代的 κ 在区间内吗？这为什么说明需要下限？
 3. Show that for a circle traversed at constant speed, s = 0. For what kind of motion would s reach (ρ − 1)/π?
    证明匀速走圆时 s = 0。什么样的运动会使 s 达到 (ρ − 1)/π？
-4. Is the orbit's shape the same in 2015 as in 2020? (`--set shape_year=2015`.) What would you expect, and why?
-   2015 年轨道的形状与 2020 年一样吗？（`--set shape_year=2015`。）你预期如何，为什么？
-5. If the Sun's size relative to HMI's pixel scale were stable to 10⁻⁴, how narrow would Q be? (`--set shape_eps=1e-4`.)
-   如果太阳的大小相对 HMI 像元尺度稳定到 10⁻⁴，Q 有多窄？（`--set shape_eps=1e-4`。）
+4. Is the orbit's shape the same in 2015 as in 2020? What would you expect, and why?
+   2015 年轨道的形状与 2020 年一样吗？你预期如何，为什么？
+5. If HMI's fitted size of the Sun were stable to 10⁻⁴, how narrow would Q be?
+   如果 HMI 拟合出的太阳大小稳定到 10⁻⁴，Q 有多窄？
 6. How many years of drift at 5 millionths of an arcsecond per year (section 9.2) would it take before the floor on κ is affected?
    以每年 5 微角秒的漂移（第 9.2 节），要多少年才会影响 κ 的下限？
 
@@ -492,9 +492,9 @@ Every result of the series is recorded as an entry in a ledger, with the kind of
 | `z11.dlg_gaia_acceleration` | dialogue: beyond the frontier · 对话：在边界之外 | 9.2 | — |
 | `z11.dlg_gaia_crf3` | dialogue: beyond the frontier · 对话：在边界之外 | 9.3 | — |
 
-Inputs and their kinds: κ and its floor (O; Doolittle 1912; Böhme & Fricke 1965; Chandler 1903), the sidereal year (O; IERS), ρ and the Sun's latitude (O, trusted processing of DE441 through Horizons), the speed of light (L, K02), HMI radii (O; JSOC), SDO's orbit (O; Pesnell et al. 2012). Dialogue entries are never cited by certain or frontier entries. Data downloaded in all: about 0.12 MB. The study's README records the pre-registration, the amendments, the referee's notes and the review history.
+Inputs and their kinds: κ and its floor (O; Doolittle 1912; Böhme & Fricke 1965; Chandler 1903), the sidereal year (O; IERS), ρ and the Sun's latitude (O, trusted processing of DE441 through Horizons), the speed of light (L, K02), HMI radii (O; JSOC), SDO's orbit (O; Pesnell et al. 2012). Dialogue entries are never cited by certain or frontier entries. Data downloaded in all: about 0.12 MB. The study's README records how the study was planned and checked.
 
-输入及其类别：κ 及其下限（O；Doolittle 1912；Böhme 与 Fricke 1965；Chandler 1903），恒星年（O；IERS），ρ 与太阳黄纬（O，经 Horizons 对 DE441 的可信处理），光速（L，K02），HMI 半径（O；JSOC），SDO 的轨道（O；Pesnell 等 2012）。对话条目从不被确定条目或边界条目引用。下载的数据总计约 0.12 MB。研究的 README 记录了预注册、修订、审稿意见与审查经过。
+输入及其类别：κ 及其下限（O；Doolittle 1912；Böhme 与 Fricke 1965；Chandler 1903），恒星年（O；IERS），ρ 与太阳黄纬（O，经 Horizons 对 DE441 的可信处理），光速（L，K02），HMI 半径（O；JSOC），SDO 的轨道（O；Pesnell 等 2012）。对话条目从不被确定条目或边界条目引用。下载的数据总计约 0.12 MB。研究的 README 记录了研究是怎样计划与检查的。
 
 ## Progress · 研究进展
 
@@ -502,7 +502,7 @@ Changes of result only; how each came about is in the [log](https://github.com/s
 
 只记结果的变化；每项变化的来由见[日志](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md)。
 
-- 2026-12-12: the longitude-averaged Earth–Sun distance around 1900 is certain at 148.0–151.5 million km, as a three-way disjunction; the astronomical unit (148.0–151.6) stays on the inference frontier.
-  2026-12-12：1900 年前后按黄经平均的日地距离以三支析取式确定在 1.480–1.515 亿千米；天文单位（1.480–1.516 亿千米）留在推理边界上。
-- 2026-12-12: chapter rewritten as a textbook chapter under framework v2, with a dialogue with three papers (DE440/DE441: extended; Gaia acceleration and Gaia-CRF3: beyond the frontier) and an exploration: the ratio of the Earth's largest to smallest distance from the Sun over 2020 is certain at 1.031–1.0371 without any law of gravitation.
-  2026-12-12：按总纲 v2 改写为教材的一章，加入与三篇论文的对话（DE440/DE441：扩展；Gaia 加速度与 Gaia-CRF3：在边界之外）与一项探索：不用任何引力定律，2020 年地球离太阳最大与最小距离之比确定在 1.031–1.0371。
+- 2026-12-12: the longitude-averaged Earth–Sun distance around 1900 is certain at 148.0–151.5 million km, as a three-way disjunction; the astronomical unit (148.0–151.6) remains conditional on Kepler's first two laws.
+  2026-12-12：1900 年前后按黄经平均的日地距离以三支析取式确定在 1.480–1.515 亿千米；天文单位（1.480–1.516 亿千米）仍以开普勒第一、第二定律为条件。
+- 2026-12-12: added a dialogue with three papers (DE440/DE441: extended; Gaia acceleration and Gaia-CRF3: beyond the frontier) and an exploration: the ratio of the Earth's largest to smallest distance from the Sun over 2020 is certain at 1.031–1.0371 without any law of gravitation.
+  2026-12-12：加入与三篇论文的对话（DE440/DE441：扩展；Gaia 加速度与 Gaia-CRF3：在边界之外）与一项探索：不用任何引力定律，2020 年地球离太阳最大与最小距离之比确定在 1.031–1.0371。
