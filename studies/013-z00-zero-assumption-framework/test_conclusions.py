@@ -29,10 +29,24 @@ def test_f2_ledgers_valid():
     assert s["f2_ok"], s["errors"]
 
 
+# Pre-registered inputs (README section 3, log.md 2026-12-12), pinned here so that a typo in run.py
+# cannot be copied into the check.
+PINNED = {"cai_age_myr": [4567.30, 0.16], "t238_myr": [4468.3, 2.4], "t235_myr": [703.81, 0.48]}
+
+
+def test_x1_uses_preregistered_values():
+    import yaml
+    fw = yaml.safe_load((HERE / "framework.yaml").read_text(encoding="utf-8"))
+    x1 = load("examples")["x1"]
+    assert x1["k"] == fw["criterion"]["k"] == 5
+    assert x1["floor_myr"] == 10 and x1["threshold_myr"] == 4500
+    assert x1["inputs"] == PINNED
+
+
 def test_x1_certain_at_conservative_end():
     """Recompute X1 independently from the stored inputs (four corners of the Pb-Pb equation)."""
     x1 = load("examples")["x1"]
-    (age, sig), (t8, s8), (t5, s5) = (x1["inputs"][k] for k in ("cai_age_myr", "t238_myr", "t235_myr"))
+    (age, sig), (t8, s8), (t5, s5) = (PINNED[k] for k in ("cai_age_myr", "t238_myr", "t235_myr"))
     k, floor = x1["k"], x1["floor_myr"]
 
     def ratio(t, a, b):
@@ -67,8 +81,7 @@ def test_x1_floor_covers_uranium_ratio():
     """The 10 Myr floor absorbs a residual 238U/235U error of at least twice the CAI range (README 2.8)."""
     x1 = load("examples")["x1"]
     u = x1["u_ratio"]
-    t8, t5 = x1["inputs"]["t238_myr"][0], x1["inputs"]["t235_myr"][0]
-    age = x1["inputs"]["cai_age_myr"][0]
+    t8, t5, age = PINNED["t238_myr"][0], PINNED["t235_myr"][0], PINNED["cai_age_myr"][0]
 
     def ratio(t):
         return math.expm1(math.log(2) / t5 * t) / math.expm1(math.log(2) / t8 * t)

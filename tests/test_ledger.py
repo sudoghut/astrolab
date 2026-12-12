@@ -119,6 +119,31 @@ def test_frontier_needs_chinese(fw):
     assert any("needs_zh" in x for x in L.ledger_errors({"014-z11-sky": led([e])}, fw))
 
 
+def test_framework_track_only_z00(fw):
+    errs = L.ledger_errors({"014-z11-sky": led([entry("z11.a")], track="framework")}, fw)
+    assert any("track framework" in e for e in errs)
+
+
+def test_lean_path_form(fw):
+    errs = L.ledger_errors({"014-z11-sky": led([entry("z11.a", lean="proofs/x.lean")])}, fw)
+    assert any("lean must look like" in e for e in errs)
+
+
+def test_measurement_frontier_rules(fw):
+    ledgers = {"014-z11-sky": led([entry("z11.a", "frontier", frontier="measurement", lean="ledger/A.lean",
+                                         inputs=[{"class": "H", "what": "model"}])])}
+    errs = L.ledger_errors(ledgers, fw)
+    assert any("carry no Lean module" in e for e in errs)
+    assert any("measurement frontier with an E/H input" in e for e in errs)
+
+
+def test_aggregate_assumptions_follow_der(fw):
+    ledgers = {"014-z11-sky": led([entry("z11.a", "frontier", inputs=[{"class": "E", "what": "isotropy"}]),
+                                   entry("z11.b", "frontier", inputs=[{"class": "DER", "ref": "z11.a"}])])}
+    rows = {r["id"]: r for r in L.aggregate(ledgers, fw)["frontier"]}
+    assert rows["z11.b"]["assumptions"] == ["isotropy"]
+
+
 def test_aggregate_frontier(fw):
     ledgers = {"014-z11-sky": led([entry("z11.a", "frontier", inputs=[{"class": "H", "what": "dark matter"}])])}
     agg = L.aggregate(ledgers, fw)

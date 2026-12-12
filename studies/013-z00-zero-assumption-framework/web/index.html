@@ -108,8 +108,8 @@ Promise.all([get('summary'), get('framework'), get('ledger_all'), get('examples'
   // knowledge blocks
   document.getElementById('blocks').innerHTML =
     `<tr><th>${L('Block', '知识块')}</th><th>${L('Law', '定律')}</th><th>${L('Class', '类别')}</th><th>${L('Enters at', '进入单元')}</th><th>${L('Evidence and tested domain', '证据与适用域')}</th></tr>` +
-    fw.knowledge_blocks.map(b => `<tr><td>${b.id}</td><td>${L(esc(b.name), esc(b.name_zh))}</td>` +
-      `<td>${b.classes.map(c => `<span class="tag cls-${c}">${c}</span>`).join('')}</td><td>${b.unit}</td>` +
+    fw.knowledge_blocks.map(b => `<tr><td>${esc(b.id)}</td><td>${L(esc(b.name), esc(b.name_zh))}</td>` +
+      `<td>${b.classes.map(c => `<span class="tag cls-${esc(c)}">${esc(c)}</span>`).join('')}</td><td>${esc(b.unit)}</td>` +
       `<td>${L(esc(b.evidence), esc(b.evidence_zh || b.evidence))} <span class="muted">[${b.marker}]</span></td></tr>`).join('');
 
   // ledger
@@ -118,8 +118,8 @@ Promise.all([get('summary'), get('framework'), get('ledger_all'), get('examples'
     `<tr><th>${L('Entry', '条目')}</th><th>${L('Statement', '陈述')}</th><th>${L('Kind', '类型')}</th><th>${L('Class', '类别')}</th><th>${L('Inputs', '输入')}</th></tr>` +
     led.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td><td>${L(esc(e.statement), esc(e.statement_zh))}` +
       (e.needs ? `<br><span class="muted">${L('Needs', '需要')}: ${L(esc(e.needs), esc(e.needs_zh || e.needs))}</span>` : '') + '</td>' +
-      `<td>${L(...(kindName[e.kind] || [e.kind, e.kind]))}${e.frontier ? ` (${L(esc(e.frontier), {measurement: '测量边界', inference: '推理边界'}[e.frontier] || esc(e.frontier))})` : ''}</td>` +
-      `<td><span class="tag cls-${e.class}">${e.class}</span></td>` +
+      `<td>${L(...(kindName[e.kind] || [esc(e.kind), esc(e.kind)]))}${e.frontier ? ` (${L(esc(e.frontier), {measurement: '测量边界', inference: '推理边界'}[e.frontier] || esc(e.frontier))})` : ''}</td>` +
+      `<td><span class="tag cls-${esc(e.class)}">${esc(e.class)}</span></td>` +
       `<td>${e.inputs.map(i => `<span class="tag cls-${i.class === 'DER' ? '' : i.class}">${i.class}</span> ${i.ref ? esc(i.ref) : L(esc(i.what), esc(i.what_zh || i.what))}`).join('<br>')}</td></tr>`).join('');
 
   // X1

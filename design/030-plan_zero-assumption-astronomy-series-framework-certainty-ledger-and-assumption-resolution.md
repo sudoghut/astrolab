@@ -381,13 +381,13 @@ Z00 不取观测数据。
 
 | 字段 | 内容 |
 |---|---|
-| `track` | `framework`（只有 Z00）、`main`（`zNN`）或 `dialogue`（`zdNN`，且只有它们） |
+| `track` | `framework`（当且仅当 Z00）、`main`（`zNN`）或 `dialogue`（`zdNN`，且只有它们） |
 | `framework_version` | 遵循的总纲版本；与当前版本不同时报错（重跑，或写明为什么停在旧版本） |
 | `entries[]` | 条目列表 |
 
-条目字段：`id`（`z11.name` 形式，前缀为本研究代号，全系列唯一）；`kind`（`certain`、`frontier`、`in_resolution`、`dialogue_verdict`，最后一种当且仅当对话研究）；`statement` 与 `statement_zh`（后者含中文）；`inputs[]`，每项有 `class`（`M`/`O`/`L`/`E`/`H`/`DER`）、`what`（`DER` 以外必填）、`source`（`O`、`L` 必填）、`block`（`L` 必填，须为总纲中含 `L` 类的知识块，并在本单元的前置闭包（prerequisite closure）中进入；Z00 豁免）、`ref`（`DER` 必填，指向已存在的条目）；`lean`（`ledger/<Name>.lean`，`certain` 必填）；`frontier`（`measurement`/`inference`）与 `needs`（`frontier` 必填）；`resolution.route`（`derive`/`measure`/`eliminate`，`in_resolution` 必填；排除法另记 `resolution.method_version`）；`verdict` 与 `claim`（对话判定必填）；`class`（可选，若写则必须等于沿链计算的类别）。
+条目字段：`id`（`z11.name` 形式，前缀为本研究代号，全系列唯一）；`kind`（`certain`、`frontier`、`in_resolution`、`dialogue_verdict`，最后一种当且仅当对话研究）；`statement` 与 `statement_zh`（后者含中文）；`inputs[]`，每项有 `class`（`M`/`O`/`L`/`E`/`H`/`DER`）、`what`（`DER` 以外必填）、`source`（`O`、`L` 必填）、`block`（`L` 必填，须为总纲中含 `L` 类的知识块，并在本单元的前置闭包（prerequisite closure）中进入；Z00 豁免）、`ref`（`DER` 必填，指向已存在的条目）；`lean`（形如 `ledger/<驼峰名>.lean`，`certain` 必填，测量边界条目不得有：只有 `M`/`O`/`L` 前提时 `certain_insufficient` 不可能成立，测量边界是数值上的）；`frontier`（`measurement`/`inference`）与 `needs`（`frontier` 必填）；`resolution.route`（`derive`/`measure`/`eliminate`，`in_resolution` 必填；排除法另记 `resolution.method_version`）；`verdict` 与 `claim`（对话判定必填）；`class`（可选，若写则必须等于沿链计算的类别）。
 
-跨条目的检查：`DER` 解析到被引条目的类别，检测循环与悬空引用；条目的类别是链上最弱的类别；`certain` 的类别必须是 `M`/`O`/`L`，且只能引用 `certain` 条目；推理边界（`inference`）的链上必须有 `E`/`H`；主线不得引用对话条目（单向规则）。
+跨条目的检查：`DER` 解析到被引条目的类别，检测循环与悬空引用；条目的类别是链上最弱的类别；`certain` 的类别必须是 `M`/`O`/`L`，且只能引用 `certain` 条目；推理边界（`inference`）的链上必须有 `E`/`H`，测量边界（`measurement`）的链上不得有；汇总的边界地图沿 `DER` 链收集全部 `E`/`H` 输入；主线不得引用对话条目（单向规则）。
 
 ### 10.2 Lean 模块（`studies/<id>/ledger/`）
 
@@ -401,11 +401,11 @@ Z00 不取观测数据。
 
 ### 10.3 模块与条目一致
 
-`tests/test_lean_ledger.py` 在 Dropbox 之外构建每个模块（`lake build --wfail`），用不导入该模块的 `tests/lean_audit/LedgerAudit.lean` 审计固定块、陈述与公理，再核对：`certain_sufficient` 当且仅当条目为 `certain`；Lean 前提的类别集合（`M` 除外）等于条目输入的类别集合（`M` 除外）；`DER[...]` 的集合等于条目 `DER` 输入的 `ref` 集合；`LAW[...]` 的知识块集合等于条目 `L` 输入的 `block` 集合。工具链未安装时测试跳过而不是下载。
+`tests/test_lean_ledger.py` 在 Dropbox 之外构建每个模块（`lake build --wfail`），用不导入该模块的 `tests/lean_audit/LedgerAudit.lean` 审计固定块、陈述与公理，再核对：`certain_sufficient` 当且仅当条目为 `certain`；Lean 前提的类别集合（`M` 除外）等于条目输入的类别集合（`M` 除外）；`DER[...]` 的集合等于条目 `DER` 输入的 `ref` 集合；`LAW[...]` 的知识块集合等于条目 `L` 输入的 `block` 集合；每个 `DER[<编号>]` 前提的内容逐字等于被引条目所指模块的 `Conclusion`（用被引模块的字段名），确定性（或其缺失）因此原样传递。工具链未安装时这些测试跳过而不是下载；条目与模块一一对应（路径存在、不重复、每个模块都有条目）不需要 Lean，始终检查。
 
 ### 10.4 机器检查不管的事
 
-前提的编码是否忠实于出处、`L` 是否真的用在检验过的适用域内、排除法的划分是否漏格、系统误差下限是否有依据：这些由双闸审查与独立审稿负责（Z00 README 第 2.5、6 节）。
+前提的编码是否忠实于出处、`L` 是否真的用在检验过的适用域内、标为 `MATH` 的前提是否真是数学（误标会让物理前提的类别从链上消失）、排除法的划分是否漏格、系统误差下限是否有依据（下限的依据写在单元 README 中，不作为账本输入）：这些由双闸审查与独立审稿负责（Z00 README 第 2.5、6 节）。类别只按集合核对，不核对每类前提的个数。
 
 ## 11. 执行记录
 
@@ -425,3 +425,4 @@ Z00 不取观测数据。
 - 2026-12-12：环节 1 第 2 闸第 4 轮：严重 1 项（共同校准偏差），以 IRMM-3636 双稀释剂的重量法定值（0.016 %，Richter 等 2008）界定，已写入。进入第 5 轮。
 - 2026-12-12：环节 1 第 2 闸第 5 轮：严重 0 项（次要 1 项：校准的溯源，留给 Z13 核对）。**环节 1 通过双闸**（第 1 闸 3 轮、第 2 闸 5 轮；Codex 均用代理模式）。
 - 2026-12-12：写入第 10 节账本格式规格（执行记录改为第 11 节）。
+- 2026-12-12：环节 2（账本代码与 Z00 实现）第 1 闸第 1 轮：严重 2 项（确定条目的 Lean 模块不存在时不会被发现；`DER` 前提的内容没有与被引条目的结论对照），次要 7 项。修改：不需要 Lean 的路径一致性测试；`DER` 前提须逐字等于被引模块的结论（跨研究，审计结果缓存）；`k`、下限与输入在结论测试中固定为预注册值；测量边界不得有 E/H 输入、不得有 Lean 模块；`framework` 轨道只属于 Z00；边界地图沿 `DER` 链收集预设；网页转义；规格第 10 节同步。

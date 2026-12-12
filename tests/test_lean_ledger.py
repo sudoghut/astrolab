@@ -140,6 +140,17 @@ def build_and_audit(module: Path) -> str:
         return r.stdout + r.stderr
 
 
+_AUDITS: dict[Path, str] = {}
+
+
+def audit_text(module: Path) -> str:
+    """build_and_audit, once per module per test session (DER checks read other modules' audits)."""
+    key = module.resolve()
+    if key not in _AUDITS:
+        _AUDITS[key] = build_and_audit(module)
+    return _AUDITS[key]
+
+
 # ---------------------------------------------------------------- 4. report checks
 
 def verdict_of(text: str) -> list[str]:
@@ -264,7 +275,7 @@ def check_module(module: Path, study_dir: Path | None, meta: dict, entry: dict |
     problems += [f"{module.name}: {x}" for x in scan_module(module.read_text(encoding="utf-8"))]
     if problems:
         return problems
-    text = build_and_audit(module)
+    text = audit_text(module)
     problems, notes, _ = check_report(text, study_dir, meta, entry, fw)
     for n in notes:
         print(f"[{module.name}] note: {n}")
@@ -284,11 +295,66 @@ def _meta(d: Path) -> dict:
     return yaml.safe_load((d / "study.yaml").read_text(encoding="utf-8")) or {}
 
 
-def _entries(d: Path) -> dict[str, dict]:
+def _ledger_entries(d: Path) -> list[dict]:
     f = d / "results" / "ledger.json"
     if not f.exists():
-        return {}
-    return {e.get("lean"): e for e in json.loads(f.read_text(encoding="utf-8")).get("entries") or [] if e.get("lean")}
+        return []
+    return json.loads(f.read_text(encoding="utf-8")).get("entries") or []
+
+
+def _entries(d: Path) -> dict[str, dict]:
+    return {e.get("lean"): e for e in _ledger_entries(d) if e.get("lean")}
+
+
+def _series_dirs():
+    return [d for d in sorted(STUDIES.iterdir()) if d.is_dir() and L.series_code(d.name)
+            and ((d / "ledger").is_dir() or (d / "results" / "ledger.json").exists())]
+
+
+def path_problems(study_dir: Path) -> list[str]:
+    """Ledger entries and Lean modules point at each other one to one (no Lean needed)."""
+    problems = []
+    seen: dict[str, str] = {}
+    for e in _ledger_entries(study_dir):
+        path = e.get("lean")
+        if not path:
+            continue
+        if path in seen:
+            problems.append(f"{e.get('id')} and {seen[path]} share {path}: one module per entry")
+        seen[path] = e.get("id")
+        if not (study_dir / path).is_file():
+            problems.append(f"{e.get('id')}: results/ledger.json cites {path}, which does not exist")
+    folder = study_dir / "ledger"
+    if folder.is_dir():
+        for mod in modules(folder):
+            if f"ledger/{mod.name}" not in seen:
+                problems.append(f"{mod.name}: no entry in results/ledger.json with lean: ledger/{mod.name}")
+    return problems
+
+
+def der_problems(module: Path, all_ledgers: dict[str, dict]) -> list[str]:
+    """Each DER[id] premise states exactly the Conclusion of the module behind the cited entry, so
+    certainty (or its absence) carries over unchanged (plan 030 section 10.3)."""
+    rep = H.parse_report(audit_text(module))
+    by_id = {e.get("id"): (folder, e) for folder, led in all_ledgers.items() for e in led.get("entries") or []}
+    out = []
+    for p in rep.premises:
+        m = DOC_RE.match(p.doc)
+        if not m or m["tag"] != "DER" or not m["arg"]:
+            continue
+        cited = by_id.get(m["arg"])
+        if cited is None:
+            out.append(f"{module.name}: premise {p.name} cites unknown entry {m['arg']}")
+            continue
+        folder, e = cited
+        if not e.get("lean"):
+            out.append(f"{module.name}: premise {p.name} cites {m['arg']}, which has no Lean module to compare with")
+            continue
+        theirs = H.parse_report(audit_text(STUDIES / folder / e["lean"])).conclusion.get("body", "")
+        if " ".join(p.body.split()) != " ".join(theirs.split()):
+            out.append(f"{module.name}: premise {p.name} states {p.body!r} but {m['arg']} concludes {theirs!r} "
+                       "(use the cited module's field names and its exact conclusion)")
+    return out
 
 
 @pytest.fixture(scope="module")
@@ -323,20 +389,23 @@ def test_series_ledger_scan(study_dir):
     assert scan_folder(study_dir / "ledger") == []
 
 
+@pytest.mark.parametrize("study_dir", _series_dirs(), ids=lambda d: d.name)
+def test_series_ledger_paths(study_dir):
+    assert path_problems(study_dir) == []
+
+
 @pytest.mark.parametrize("study_dir", _series_with_ledger(), ids=lambda d: d.name)
 def test_series_ledger_modules(study_dir, lean, fw):
     meta = _meta(study_dir)
     entries = _entries(study_dir)
+    all_ledgers = L.load_ledgers()
     problems = []
     for mod in modules(study_dir / "ledger"):
         entry = entries.get(f"ledger/{mod.name}")
         if entry is None:
-            problems.append(f"{mod.name}: no entry in results/ledger.json with lean: ledger/{mod.name}")
-            continue
+            continue  # reported by test_series_ledger_paths
         problems += check_module(mod, study_dir, meta, entry, fw)
-    for path in entries:
-        if not (study_dir / path).exists():
-            problems.append(f"results/ledger.json cites {path}, which does not exist")
+        problems += der_problems(mod, all_ledgers)
     assert problems == [], "\n".join(problems)
 
 
@@ -404,3 +473,37 @@ def test_link_rejects_disagreement():
     out = link_problems(entry, facts)
     assert any("Lean proves certain_sufficient" in p for p in out)
     assert any("premise classes" in p for p in out)
+
+
+def test_path_problems_catch_missing_duplicate_and_orphan(tmp_path):
+    d = tmp_path / "014-z11-sky"
+    (d / "ledger").mkdir(parents=True)
+    (d / "results").mkdir()
+    (d / "ledger" / "Orphan.lean").write_text("-- no entry", encoding="utf-8")
+    (d / "ledger" / "Shared.lean").write_text("-- shared", encoding="utf-8")
+    entries = [{"id": "z11.a", "lean": "ledger/Missing.lean"},
+               {"id": "z11.b", "lean": "ledger/Shared.lean"}, {"id": "z11.c", "lean": "ledger/Shared.lean"}]
+    (d / "results" / "ledger.json").write_text(json.dumps({"entries": entries}), encoding="utf-8")
+    out = "\n".join(path_problems(d))
+    assert "Missing.lean, which does not exist" in out and "share ledger/Shared.lean" in out
+    assert "Orphan.lean: no entry" in out
+
+
+def test_der_premise_must_match_cited_conclusion(tmp_path, monkeypatch):
+    """A DER premise that drops a branch of the cited conclusion is rejected (fake audits, no Lean)."""
+    cited = tmp_path / "studies" / "014-z11-a" / "ledger" / "A.lean"
+    citing = tmp_path / "studies" / "015-z12-b" / "ledger" / "B.lean"
+    for p in (cited, citing):
+        p.parent.mkdir(parents=True)
+        p.write_text("-- fake", encoding="utf-8")
+    monkeypatch.setattr(sys.modules[__name__], "STUDIES", tmp_path / "studies")
+    _AUDITS[cited.resolve()] = "CONCLUSION | head=or | body=Or v.P (Not v.Q) | doc=P or not Q\nAUDIT_OK\n"
+    premise = ("PREMISE der_a | prov=der | head=atom | literal=true | proj=true | num=none | forbidden=[] | "
+               "body={} | doc=DER[z11.a] P\n")
+    ledgers = {"014-z11-a": {"entries": [{"id": "z11.a", "lean": "ledger/A.lean"}]}}
+    _AUDITS[citing.resolve()] = premise.format("v.P") + "AUDIT_OK\n"
+    assert any("concludes" in p for p in der_problems(citing, ledgers))
+    _AUDITS[citing.resolve()] = premise.format("Or v.P (Not v.Q)") + "AUDIT_OK\n"
+    assert der_problems(citing, ledgers) == []
+    for p in (cited, citing):
+        _AUDITS.pop(p.resolve())
