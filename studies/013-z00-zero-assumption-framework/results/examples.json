@@ -1,0 +1,43 @@
+{
+ "x1": {
+  "ratio_at_lower_age": 86.1316962881534,
+  "ratio_age_lower_myr": 4566.5,
+  "decay_shift_myr": 27.840061786888327,
+  "corner_ages_myr": {
+   "t238-_t235-": 4549.46434419588,
+   "t238-_t235+": 4594.451789103134,
+   "t238+_t235-": 4538.659938213112,
+   "t238+_t235+": 4583.537233828118
+  },
+  "worst_corner": "t238+_t235-",
+  "lower_before_floor_myr": 4538.659938213112,
+  "lower_myr": 4528.659938213112,
+  "k": 5,
+  "floor_myr": 10.0,
+  "threshold_myr": 4500,
+  "certain": true,
+  "inputs": {
+   "cai_age_myr": [
+    4567.3,
+    0.16
+   ],
+   "t238_myr": [
+    4468.3,
+    2.4
+   ],
+   "t235_myr": [
+    703.81,
+    0.48
+   ]
+  }
+ },
+ "x2": {
+  "id": "z00.sun_age",
+  "frontier": "inference",
+  "extra_premises": [
+   "E: decay rates constant",
+   "H: closed U-Pb system",
+   "E: Sun no later than the oldest solids"
+  ]
+ }
+}

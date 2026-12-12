@@ -1,0 +1,16 @@
+{
+ "study": "013-z00-zero-assumption-framework",
+ "finished_at": "2026-12-12T08:17:57+00:00",
+ "seconds": 0.07,
+ "outputs": [
+  "ledger.json",
+  "framework.json",
+  "examples.json",
+  "ledger_all.json",
+  "summary.json"
+ ],
+ "bytes_charged": 0,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}
