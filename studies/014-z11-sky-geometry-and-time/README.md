@@ -8,6 +8,10 @@
 >
 > 零预设系列的第一个主线单元。遵循**总纲 v1**（[Z00](../013-z00-zero-assumption-framework/README.md)，2026-12-12）；准入类别、确定性判据 C1–C4（k = 5）与账本格式都以 Z00 为准，这里不重复。第 1–4 节是预注册（pre-registration）（2026-12-12）。工作计划：[design/030](../../design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)。手册：[Wiki 页面 Study-014-z11-sky-geometry-and-time](https://github.com/sudoghut/astrolab/wiki/Study-014-z11-sky-geometry-and-time)。
 
+> **Framework v2 (2026-12-12).** Z00 moved to framework v2 (three-layer units: derivation, dialogue, exploration; T-103). This study was rerun under v2 with no change to any result; only `framework_version` in the results changed. The unit's pre-registration above stays as written under v1. Its rewrite to the v2 standard (the chapter as a textbook, a dialogue layer and an exploration layer, each pre-registered as a dated addition) is T-104.
+>
+> **总纲 v2（2026-12-12）。** Z00 升级为总纲 v2（单元三层：推导、对话、探索；T-103）。本研究在 v2 下重跑，结果没有任何变化，只有结果中的 `framework_version` 改变。上面按 v1 写成的预注册保持原样。按 v2 标准重写本单元（章节写成教材，增加对话层与探索层，各自以带日期的补充预注册）是 T-104。
+
 ## 1. Question · 问题
 
 From the positions of stars, clocks and the laboratory-tested speed of light alone, without the IAU constants derived from the astronomical unit, how far is the Earth from the Sun, and which assumptions does the answer still stand on?

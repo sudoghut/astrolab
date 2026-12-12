@@ -1,5 +1,5 @@
 {
- "framework_version": "v1",
+ "framework_version": "v2",
  "studies": [
   "013-z00-zero-assumption-framework",
   "014-z11-sky-geometry-and-time"
