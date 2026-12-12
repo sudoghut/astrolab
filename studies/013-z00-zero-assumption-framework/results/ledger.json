@@ -11,17 +11,20 @@
     {
      "class": "O",
      "what": "Pb isotope ratios of CAIs, expressed as the Pb-Pb age 4567.30 +/- 0.16 Myr",
+     "what_zh": "CAI 的铅同位素比，表示为 Pb-Pb 年龄 4567.30 ± 0.16 Myr",
      "source": "Connelly et al. 2012, Science 338, 651"
     },
     {
      "class": "L",
      "block": "K04",
      "what": "U-238 and U-235 half-lives measured in the laboratory",
+     "what_zh": "实验室测得的 U-238 与 U-235 半衰期",
      "source": "Jaffey et al. 1971, Phys. Rev. C 4, 1889"
     },
     {
      "class": "M",
-     "what": "Pb-Pb age equation; monotone interval arithmetic at k sigma"
+     "what": "Pb-Pb age equation; monotone interval arithmetic at k sigma",
+     "what_zh": "Pb-Pb 年龄方程；k 倍 σ 的单调区间算术"
     }
    ],
    "lean": "ledger/SolidsAge.lean"
@@ -39,18 +42,22 @@
     },
     {
      "class": "E",
-     "what": "uranium decay rates constant over 4.5 Gyr (laboratory half-lives outside their tested domain)"
+     "what": "uranium decay rates constant over 4.5 Gyr (laboratory half-lives outside their tested domain)",
+     "what_zh": "铀衰变率在 4.5 Gyr 间恒定（实验室半衰期用到检验过的适用域之外）"
     },
     {
      "class": "H",
-     "what": "closed U-Pb system of the dated inclusions, initial lead removed by the isochron model"
+     "what": "closed U-Pb system of the dated inclusions, initial lead removed by the isochron model",
+     "what_zh": "所测包体的 U-Pb 体系封闭，初始铅由等时线模型扣除"
     },
     {
      "class": "E",
-     "what": "the Sun formed no later than the oldest solids"
+     "what": "the Sun formed no later than the oldest solids",
+     "what_zh": "太阳不晚于最老的固体形成"
     }
    ],
    "needs": "Z13: constancy of decay rates (independent clocks with different decay modes) and closed-system behaviour (isochron linearity, concordance); a link between the Sun's age and the meteorites' that does not assume they formed together",
+   "needs_zh": "Z13：衰变率的恒定（不同衰变方式的独立时钟）与封闭体系（等时线的线性、谐和性）；不预设二者同时形成的、把太阳年龄与陨石年龄联系起来的依据",
    "lean": "ledger/SunAge.lean"
   }
  ]

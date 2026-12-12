@@ -288,6 +288,8 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
                     errs.append(f"{where}: frontier entries need frontier: {FRONTIERS}")
                 if not (isinstance(e.get("needs"), str) and e["needs"].strip()):
                     errs.append(f"{where}: frontier entries need 'needs' (what would resolve it)")
+                if not re.search(r"[一-鿿]", e.get("needs_zh") or ""):
+                    errs.append(f"{where}: frontier entries need needs_zh (in Chinese)")
             if kind == "in_resolution":
                 r = e.get("resolution") or {}
                 if r.get("route") not in ROUTES:
@@ -330,11 +332,12 @@ def aggregate(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> dict[st
     for folder, e in _entries(ledgers):
         row = {"study": folder, "track": ledgers[folder].get("track"), "class": cls.get(e.get("id")),
                **{k: e.get(k) for k in ("id", "kind", "statement", "statement_zh", "frontier", "needs",
-                                         "verdict", "lean")}}
+                                         "needs_zh", "verdict", "lean")}}
         row["inputs"] = e.get("inputs") or []
         entries.append(row)
         if e.get("kind") in ("frontier", "in_resolution"):
             frontier.append({"id": e.get("id"), "frontier": e.get("frontier"), "needs": e.get("needs"),
+                             "needs_zh": e.get("needs_zh"),
                              "assumptions": [i.get("what") for i in row["inputs"] if i.get("class") in ("E", "H")]})
     counts = {k: sum(1 for r in entries if r["kind"] == k) for k in KINDS}
     return {"framework_version": fw.get("version"), "studies": sorted(ledgers), "counts": counts,

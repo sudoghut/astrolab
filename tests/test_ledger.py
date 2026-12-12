@@ -17,7 +17,7 @@ def entry(eid, kind="certain", inputs=None, **kw):
     if kind == "certain":
         e["lean"] = "ledger/X.lean"
     if kind == "frontier":
-        e.update(frontier="inference", needs="data")
+        e.update(frontier="inference", needs="data", needs_zh="数据")
     e.update(kw)
     return e
 
@@ -111,6 +111,12 @@ def test_framework_cycle_and_block_limit(fw):
     errs = L.framework_errors(bad)
     assert any("prerequisite cycle" in e for e in errs)
     assert any("introduces 3 blocks" in e for e in errs)
+
+
+def test_frontier_needs_chinese(fw):
+    e = entry("z11.a", "frontier", inputs=[{"class": "E", "what": "x"}])
+    e.pop("needs_zh")
+    assert any("needs_zh" in x for x in L.ledger_errors({"014-z11-sky": led([e])}, fw))
 
 
 def test_aggregate_frontier(fw):
