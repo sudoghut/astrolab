@@ -61,11 +61,27 @@ The series is organised like a textbook: six parts, 22 units, each building only
 | 5 The universe · 宇宙 | Z51 the cosmic microwave background · 宇宙微波背景; Z52 age and expansion history · 年龄与膨胀史; Z53 light elements · 轻元素; Z54 the first galaxies · 最早的星系 |
 | 6 Compact objects and new windows · 极端天体与新窗口 | Z61 compact objects · 致密天体; Z62 gravitational waves · 引力波 |
 
-## Dialogue with current research · 与当前研究的对话
+## How each chapter is built · 每一章怎样写成
 
-Alongside the main line, dialogue studies (`zdNN`) confront results of the last five years, inside this repository and in the top journals, with the certain ledger. Each gets one verdict: proved, refuted, extended, or beyond the frontier (with the assumptions that separate it from what is certain). Dialogue may cite the main line, never the reverse.
+Since framework v2 (2026-12-12), every unit of the series is both a chapter of a textbook and a piece of research, in three layers that grow out of each other.
 
-在主线之外，对话研究（`zdNN`）把近五年的研究结果（本仓库内与顶级期刊上的）与确定账本对照。每项得到一个判定：证明、证伪、扩展，或在边界之外（并写明它与确定结论之间隔着哪些预设）。对话可以引用主线，反过来不行。
+自总纲 v2（2026-12-12）起，本系列的每个单元既是一章教材，也是一项研究，分三层，后一层从前一层长出来。
+
+**1. Derivation.** The chapter starts from what earlier chapters established and brings in new observations and laboratory laws. Each theorem is built step by step: the question, what is already known, the new input and its evidence, the full derivation (high-school mathematics and physics suffice), a worked example with real data, the observations that support it, and what is now established and what is still missing. Later chapters build on earlier theorems instead of repeating them.
+
+**1. 推导。** 每一章从前面各章已经建立的结论出发，引入新的观测与实验室定律。每个定理一步一步建立：问题、已知什么、新输入及其证据、完整推导（中学数理即可读懂）、用真实数据的数字例子、支持它的观测，以及现在确立了什么、还缺什么。后面的章节在前面的定理上继续建造，不重复推导。
+
+**2. Dialogue.** Where a theorem meets observations, the chapter talks with research of the last five years, not only studies in this repository. Each paper is introduced (its question, data, method, result and the premises it rests on, in the language the chapter has built), and the chapter says how it talks with it: comparing our conservative interval with its precise value; taking its reasoning apart with our admission classes to see which untested premises carry it; reaching the same quantity by another road; asking what its result means for our frontier and ours for it; or redoing it with its public data. Each dialogue ends with a verdict: proved, refuted, extended, or beyond the frontier. Dialogue may draw on anything in the ledger, but nothing else ever rests on a dialogue: no certain result, no frontier and no assumption being resolved may cite one. This is the one-way rule, checked entry by entry.
+
+**2. 对话。** 在定理与观测相遇的地方，章节与近五年的研究对话，不限于本仓库的研究。每篇论文都要介绍（它的问题、数据、方法、结果和所依赖的前提，用本章已经建立的语言讲），并说明怎样与它对话：把我们的保守区间与它的精确值对照；用我们的准入类别拆开它的推理，看是哪些未经检验的前提在支撑它；从另一条路到达同一个量；问它的结果对我们的边界意味着什么，我们的结果对它又意味着什么；或者用它公开的数据重做。每次对话以一个判定结束：证明、证伪、扩展，或在边界之外。对话可以用账本中的任何条目，但其他条目都不建立在对话之上：确定的结论、边界、正在消解的预设都不得引用对话。这就是单向规则，逐条检查。
+
+**3. Exploration.** From a tension, a gap or an untested premise that the dialogue exposes, the chapter asks at least one new question that tries to go past the current frontier. The question and its criterion are written down before it is run, and the answer is reported as found, including when nothing is found. Seen from zero assumptions, what others take for granted is exactly what has to be checked.
+
+**3. 探索。** 从对话暴露出的张力、缺口或未经检验的前提，章节提出至少一个尝试越过当前边界的新问题。问题与判据在运行之前写下，答案如实报告，包括什么也没发现的时候。从零预设的角度看，别人视为理所当然的东西，正是需要检验的东西。
+
+Dialogues too large for one chapter (a full reproduction of a paper, or much data) become separate dialogue studies (`zdNN`). Before a chapter is published, besides the code reviews, a reader with only high-school mathematics and physics reads it for gaps in derivation, definition and transition, and every paper it talks with is checked against its primary source.
+
+一章容纳不下的对话（完整复现一篇论文，或者数据较多）单独立为对话研究（`zdNN`）。每章发布之前，除代码审查外，还要请一位只有中学数理基础的读者通读，找出推导、定义与过渡上的缺口；与之对话的每篇论文都要对照原始出处核实。
 
 ## Exploring via chat · 对话探索
 
@@ -81,3 +97,5 @@ Ask a coding agent questions such as "how strict could k be before the first exa
   2026-12-12：首次运行：总纲与账本检查通过；X1 的保守下限为 4528.7 Myr。运行之前，审查把 X1 改为三支的析取式，并把线性误差项换成完整的区间传播；10 Myr 的下限以 CAI 中实测的铀同位素比范围与重量法校准为依据。
 - 2026-12-12: Z11 done ([Study-014](Study-014-z11-sky-geometry-and-time)): the longitude-averaged Earth–Sun distance is certain at 148.0–151.5 million km around 1900, as a three-way disjunction (or the aberration pattern fails by more than 0.1 km/s, or the star frame rotates by more than 1″ a year); the AU stays on the inference frontier until Z12. The framework goal for Z11 was narrowed accordingly; knowledge blocks K01 and K02 verified.
   2026-12-12：Z11 完成（[Study-014](Study-014-z11-sky-geometry-and-time)）：按黄经平均的日地距离1900 年前后确定在 148.0–151.5 百万千米，是三支析取式（或者光行差样式偏离超过 0.1 km/s，或者恒星参考架每年转动超过 1″）；天文单位在 Z12 之前留在推理边界上。总纲中 Z11 的目标相应收窄；知识块 K01 与 K02 已核实。
+- 2026-12-12: framework v2: every unit becomes a textbook chapter and a piece of research in three layers (derivation, dialogue with research of the last five years, exploration past the frontier); the one-way rule now applies per entry; chapters follow a textbook standard with a reader review and a literature check. The Z11 chapter will be rewritten to this standard (T-104).
+  2026-12-12：总纲 v2：每个单元成为一章教材和一项研究，分三层（推导、与近五年研究的对话、越过边界的探索）；单向规则改为按条目执行；各章遵守教材标准，增加读者审查与文献核实。Z11 一章将按此标准重写（T-104）。

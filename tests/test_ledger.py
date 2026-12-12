@@ -22,8 +22,18 @@ def entry(eid, kind="certain", inputs=None, **kw):
     return e
 
 
-def led(entries, track="main", version="v1"):
-    return {"track": track, "framework_version": version, "entries": entries}
+def _current_version():
+    import yaml
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "studies/013-z00-zero-assumption-framework/framework.yaml"
+    return yaml.safe_load(p.read_text(encoding="utf-8"))["version"]
+
+
+CURRENT = _current_version()
+
+
+def led(entries, track="main", version=None):
+    return {"track": track, "framework_version": version or CURRENT, "entries": entries}
 
 
 def test_repo_framework_valid(fw):
@@ -80,6 +90,57 @@ def test_one_way_rule(fw):
                "014-z11-sky": led([entry("z11.a", "frontier", inputs=[{"class": "DER", "ref": "zd01.v"}],
                                          frontier="measurement")])}
     assert any("one-way rule" in e for e in L.ledger_errors(ledgers, fw))
+
+
+def test_main_unit_may_hold_dialogue_layer(fw):
+    # framework v2: a main unit's own dialogue entries are allowed and may cite its certain entries
+    ledgers = {"014-z11-sky": led([entry("z11.a"),
+                                   entry("z11.talk", "dialogue_verdict", verdict="extended", claim="paper",
+                                         inputs=[{"class": "DER", "ref": "z11.a"}])])}
+    assert L.ledger_errors(ledgers, fw) == []
+
+
+def test_one_way_rule_inside_a_unit(fw):
+    # framework v2: the rule is per entry, so a frontier entry may not cite its own unit's dialogue entry
+    ledgers = {"014-z11-sky": led([entry("z11.talk", "dialogue_verdict", verdict="extended", claim="paper"),
+                                   entry("z11.b", "frontier", inputs=[{"class": "DER", "ref": "z11.talk"}],
+                                         frontier="measurement")])}
+    assert any("one-way rule" in e for e in L.ledger_errors(ledgers, fw))
+
+
+def test_z00_holds_no_dialogue_verdict(fw):
+    ledgers = {"013-z00-frame": led([entry("z00.talk", "dialogue_verdict", verdict="extended", claim="paper")],
+                                    track="framework")}
+    assert any("Z00 holds no dialogue_verdict" in e for e in L.ledger_errors(ledgers, fw))
+
+
+def test_one_way_rule_across_main_studies(fw):
+    ledgers = {"014-z11-sky": led([entry("z11.talk", "dialogue_verdict", verdict="extended", claim="paper")]),
+               "015-z12-grav": led([entry("z12.a", "in_resolution", inputs=[{"class": "DER", "ref": "z11.talk"}],
+                                          resolution={"route": "measure"})])}
+    assert any("one-way rule" in e for e in L.ledger_errors(ledgers, fw))
+
+
+def test_dialogue_may_cite_dialogue(fw):
+    ledgers = {"020-zd01-desi": led([entry("zd01.v", "dialogue_verdict", verdict="extended", claim="paper")],
+                                    track="dialogue"),
+               "014-z11-sky": led([entry("z11.talk", "dialogue_verdict", verdict="extended", claim="paper",
+                                         inputs=[{"class": "DER", "ref": "zd01.v"}])])}
+    assert not any("one-way rule" in e for e in L.ledger_errors(ledgers, fw))
+
+
+def test_dialogue_verdict_exempt_from_block_closure(fw):
+    # K08 enters at Z23; a Z12 dialogue entry may still class a paper's use of it as L
+    ledgers = {"015-z12-grav": led([entry("z12.talk", "dialogue_verdict", verdict="extended", claim="paper",
+                                          inputs=[{"class": "L", "block": "K08", "what": "lines",
+                                                   "source": "lab"}])])}
+    assert not any("prerequisites" in e for e in L.ledger_errors(ledgers, fw))
+
+
+def test_dialogue_study_holds_only_verdicts(fw):
+    ledgers = {"020-zd01-desi": led([entry("zd01.a", "frontier", inputs=[{"class": "E", "what": "x"}])],
+                                    track="dialogue")}
+    assert any("every entry of a dialogue study" in e for e in L.ledger_errors(ledgers, fw))
 
 
 def test_block_outside_prerequisite_closure(fw):

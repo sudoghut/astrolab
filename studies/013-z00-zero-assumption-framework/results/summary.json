@@ -1,5 +1,5 @@
 {
- "framework_version": "v1",
+ "framework_version": "v2",
  "params": {
   "k": 5,
   "x1_floor_myr": 10.0,

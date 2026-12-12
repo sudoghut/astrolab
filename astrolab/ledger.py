@@ -8,8 +8,9 @@ Two kinds of files are checked here, both small JSON/YAML documents:
 
 Every ledger entry records its inputs with their admission class. The class of an entry is the
 weakest class among its inputs (``M < O < L < E < H``); a ``DER`` input inherits the class of the
-entry it cites. An entry may be ``certain`` only if its class is M, O or L. Dialogue studies (zdNN)
-may cite main-line entries, never the other way round.
+entry it cites. An entry may be ``certain`` only if its class is M, O or L. One-way rule (framework
+v2, per entry): a ``dialogue_verdict`` entry (in a unit's dialogue layer or a zdNN study) may cite
+any entry; no other entry may cite a dialogue entry.
 
 Functions return lists of problems (empty = valid); nothing here fetches data.
 """
@@ -257,9 +258,12 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
             kind = e.get("kind")
             if kind not in KINDS:
                 errs.append(f"{where}: kind must be one of {KINDS}")
-            if (kind == "dialogue_verdict") != (track == "dialogue"):
-                errs.append(f"{where}: dialogue_verdict entries belong to dialogue studies only (and every "
-                            "dialogue entry is a verdict)")
+            # Framework v2: main-line units hold their own dialogue layer, so dialogue_verdict entries may
+            # sit in main studies; dialogue studies hold nothing else, and Z00 holds none.
+            if track == "dialogue" and kind != "dialogue_verdict":
+                errs.append(f"{where}: every entry of a dialogue study is a dialogue_verdict")
+            if track == "framework" and kind == "dialogue_verdict":
+                errs.append(f"{where}: Z00 holds no dialogue_verdict entries")
             inputs = e.get("inputs") or []
             if not inputs:
                 errs.append(f"{where}: no inputs")
@@ -279,7 +283,8 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
                         errs.append(f"{where}: L input must cite a knowledge block of the framework, got {b!r}")
                     elif "L" not in (blocks[b].get("classes") or []):
                         errs.append(f"{where}: block {b} is not an L block")
-                    elif code and code.startswith("z") and not code.startswith("zd") and code != "z00":
+                    elif (code and code.startswith("z") and not code.startswith("zd") and code != "z00"
+                          and kind != "dialogue_verdict"):
                         unit = "Z" + code[1:]
                         if blocks[b].get("unit") not in prerequisite_closure(fw, unit):
                             errs.append(f"{where}: block {b} enters at {blocks[b].get('unit')}, which is not "
@@ -324,13 +329,16 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
                         "inference frontier)")
         if e.get("class") is not None and e.get("class") != cls[eid]:
             errs.append(f"{folder}: {eid}: recorded class {e.get('class')} but the chain gives {cls[eid]}")
-        led_track = ledgers[folder].get("track")
         for inp in e.get("inputs") or []:
             if inp.get("class") != "DER" or inp.get("ref") not in all_entries:
                 continue
             ref_folder, ref = all_entries[inp["ref"]]
-            if led_track != "dialogue" and ledgers[ref_folder].get("track") == "dialogue":
-                errs.append(f"{folder}: {eid}: the main line may not cite dialogue entry {inp['ref']} (one-way rule)")
+            # One-way rule (framework v2, entry level): only dialogue entries may cite dialogue entries,
+            # wherever they sit; certain, frontier and in_resolution entries never rest on a dialogue.
+            if kind != "dialogue_verdict" and (ref.get("kind") == "dialogue_verdict"
+                                               or ledgers[ref_folder].get("track") == "dialogue"):
+                errs.append(f"{folder}: {eid}: a {kind} entry may not cite dialogue entry {inp['ref']} "
+                            "(one-way rule)")
             if kind == "certain" and ref.get("kind") != "certain":
                 errs.append(f"{folder}: {eid}: certain entry cites {inp['ref']}, which is not certain")
     return sorted(set(errs))

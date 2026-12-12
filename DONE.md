@@ -12,6 +12,8 @@
 
 ## 2026-12
 
+- [x] **T-103** 零预设总纲 v2：每个单元三层（推导、对话、探索）与教材标准 · 完成 2026-12-12 · PR #113 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — 计划 030 新增第 3.6 节，Z00 修订 1 升级为总纲 v2；账本的单向规则改为按条目执行，主线单元可以有对话判定条目；Z00 与 Z11 在 v2 下重跑，数值不变；双闸通过
+
 - [-] **T-102** Z11 手册文章去掉审查经过 · 放弃 2026-12-12 — 只在已关闭的 PR #112 上开过；用户与 Claude 讨论后决定改总纲的教材标准并整章重写 Z11，由 T-103、T-104 取代
 - [x] **T-101** 合并到 main 后由 CI 自动发布网站与 Wiki · 完成 2026-12-12 · PR #111 · 计划 [025](design/025-plan_github-pages-static-site-for-atlas-and-study-pages.md) — `pages.yml` 在推送到 `main` 时运行，新增 `wiki.yml` 在 `docs/wiki/` 变化时把 `*.md` 同步到 Wiki（只增改不删，用仓库自带的 `GITHUB_TOKEN`，`contents: write`）；AGENTS.md、README、技能与计划 025 改为"合并即发布"；Codex 审查疑 `GITHUB_TOKEN` 不能写 Wiki，按文档同仓库 Wiki 可以，合并后以实际运行核对
 - [x] **T-100** 零预设 Z11：天空的几何与时间（第一个主线单元） · 完成 2026-12-12 · PR #110 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — 由经典光行差常数（5σ 加观测项目之间的离散）、恒星年、1900 年太阳每日移动之比与光速，1900 年前后按黄经平均的日地距离确定在 148.0–151.5 百万千米（三支析取式：或者地球运动偏离光行差样式超过 0.1 km/s，或者恒星参考架每年转动超过 1″），Lean 证明 `certain_sufficient`；天文单位（148.0–151.6）需要开普勒第一、第二定律，留在推理边界（Z12）；独立审稿后样式改为只讲形状、κ 作为 `O` 承担真假（修订 2）；第 1 闸 4 轮、第 2 闸 5 轮（Codex 只读沙箱）；排除法未用到；历表作为信任管线的 `O` 待用户确认

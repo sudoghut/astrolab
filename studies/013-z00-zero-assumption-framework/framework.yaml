@@ -1,7 +1,7 @@
 # Zero-assumption framework, machine-readable copy of README sections 2 and 4 (the README is
 # authoritative; astrolab/ledger.py checks this file, run.py publishes it as results/framework.json).
 # Edit only together with the README, as a dated amendment with a new version.
-version: "v1"
+version: "v2"
 date: "2026-12-12"
 
 classes:

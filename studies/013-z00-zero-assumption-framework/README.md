@@ -8,6 +8,10 @@
 >
 > 第 1–4 节是整个零预设系列的预注册（pre-registration）（总纲 v1，2026-12-12）。以后的改动写成带日期的修订并升级总纲版本；每个系列研究注明它遵循的总纲版本。工作计划：[design/030](../../design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)。手册：[Wiki 页面 Zero-Assumption-Astronomy](https://github.com/sudoghut/astrolab/wiki/Zero-Assumption-Astronomy)。
 
+> **Amendment 1 → framework v2 (2026-12-12, T-103; user decision).** Every main-line unit is both a textbook chapter and a piece of research, in three layers: (1) derivation, written as a tutorial that builds each theorem step by step from what earlier units established; (2) dialogue with research of the last five years where the theorems meet observations, inside the unit; (3) exploration, a pre-registered new question raised by the dialogue that tries to go past the current frontier. The one-way rule now applies per entry. Handbook chapters follow a textbook standard, and two review gates are added (reader and literature). Changes: 2.6 (the `dialogue_verdict` row), 2.7, 2.9 (new), 4.3 and 5 below; full text in plan 030 section 3.6. Sections 2.1–2.5 and 2.8 are unchanged; F1–F2 are now checked against v2. A study's `framework_version` records the rules its ledger is checked under; it does not by itself mean the study meets the v2 chapter standard.
+
+> **修订 1 → 总纲 v2（2026-12-12，T-103；用户决定）。** 每个主线单元既是一章教材也是一项研究，分三层：（1）推导层，写成教程，从前面单元已经建立的结论出发，一步一步建立每个定理；（2）对话层，在定理与观测相遇的地方，在单元内部与近五年的研究对话；（3）探索层，由对话引出、事先预注册的新问题，尝试越过当前研究的边界。单向规则改为按条目执行。手册各章遵守教材标准，审查增加两道闸（读者闸与文献闸）。改动见下文 2.6（`dialogue_verdict` 一行）、2.7、2.9（新增）、4.3 与 5；全文见计划 030 第 3.6 节。第 2.1–2.5 与 2.8 节不变；F1–F2 现在对照 v2 检查。研究的 `framework_version` 记录其账本按哪一版规则检查，本身并不表示该研究已达到 v2 的章节标准。
+
 ## 1. Question · 问题
 
 Starting from direct observations, laboratory-tested laws and mathematics only, what can be established about space, celestial bodies, energy and time, where does that certainty end, and how far can the frontier be pushed by resolving the assumptions that stand at it?
@@ -115,7 +119,7 @@ This method is provisional (`provisional-v1`). It is applied and settled with th
 | `certain` | satisfies C1–C4 · 满足 C1–C4 | class M/O/L; a Lean module with `certain_sufficient` · 类别为 M/O/L；Lean 模块证明 `certain_sufficient` |
 | `frontier` | needed but not certain: a measurement frontier, or an `E`/`H` input not yet resolved · 需要但不确定：测量边界，或尚未消解的 `E`/`H` 输入 | frontier type; `needs` (what would resolve it); a Lean module, if any, with `certain_insufficient` (every module proves exactly one of `certain_sufficient` / `certain_insufficient`) · 边界类型；`needs`（消解所需）；若有 Lean 模块则证明 `certain_insufficient`（每个模块恰好证明 `certain_sufficient` / `certain_insufficient` 之一） |
 | `in_resolution` | an assumption being worked on by one of the routes · 正在用某条途径处理的假设 | `resolution.route` |
-| `dialogue_verdict` | a dialogue study's verdict on a published claim · 对话研究对已发表结论的判定 | `verdict` and the claim · `verdict` 与被对话的结论 |
+| `dialogue_verdict` | a verdict on a published claim, in a unit's dialogue layer or a dialogue study (v2) · 对已发表结论的判定，在单元的对话层或对话研究中（v2） | `verdict` and the claim · `verdict` 与被对话的结论 |
 
 A Lean module and its ledger entry must agree: `certain_sufficient` exactly when the entry is `certain`; the classes of the Lean premises match the entry's inputs.
 
@@ -134,9 +138,13 @@ Dialogue studies (`zdNN`) confront results of the last five years, inside and ou
 | extended · 扩展 | neither, but an assumption it rests on is resolved or a quantity narrowed · 两者都不是，但消解了它依赖的一条假设，或压缩了某个量 |
 | beyond the frontier · 在边界之外 | recorded with the assumptions that separate it from the certain ledger · 记录它与确定账本之间隔着的假设 |
 
-**One-way rule**: dialogue entries may cite main-line entries; main-line entries never cite dialogue entries (checked by `astrolab/ledger.py`). Suggestions for the main line go to the TODO backlog.
+**One-way rule** (v1 wording; superseded by the per-entry rule of amendment 1 below): dialogue entries may cite main-line entries; main-line entries never cite dialogue entries (checked by `astrolab/ledger.py`). Suggestions for the main line go to the TODO backlog.
 
-**单向规则**：对话条目可以引用主线条目，主线条目从不引用对话条目（`astrolab/ledger.py` 检查）。对主线的建议登记到待办池。
+**单向规则**（v1 的写法；已由下面修订 1 的按条目规则取代）：对话条目可以引用主线条目，主线条目从不引用对话条目（`astrolab/ledger.py` 检查）。对主线的建议登记到待办池。
+
+**Amendment 1 (v2).** Dialogue first grows inside each main unit (2.9); separate `zdNN` studies remain for dialogues too large for one unit (a full reproduction of a paper, or much data). The verdicts above apply to both. The one-way rule is per entry: a `certain`, `frontier` or `in_resolution` entry never cites a `dialogue_verdict` entry or any entry of a dialogue study, wherever it sits; a `dialogue_verdict` entry may cite anything. A main study may therefore hold its own `dialogue_verdict` entries; a dialogue study holds only those; Z00 holds none. Like dialogue studies, `dialogue_verdict` entries are exempt from the knowledge-block prerequisite check: a law the paper uses may be classed `L` by its tested domain, since no non-dialogue entry can cite the verdict.
+
+**修订 1（v2）。** 对话首先长在每个主线单元内部（2.9）；一个单元容纳不下的对话（完整复现一篇论文，或较多数据）仍单独立为 `zdNN` 研究。上面的判定对两者都适用。单向规则按条目执行：`certain`、`frontier`、`in_resolution` 条目从不引用 `dialogue_verdict` 条目或对话研究中的任何条目，不论它们在哪里；`dialogue_verdict` 条目可以引用任何条目。因此主线研究可以有自己的 `dialogue_verdict` 条目；对话研究只有这类条目；Z00 没有。与对话研究一样，`dialogue_verdict` 条目不受知识块前置闭包检查的限制：论文用到的定律可以按其检验过的适用域标为 `L`，因为非对话条目不能引用对话判定。
 
 ### 2.8 What Z00's own run decides · Z00 自身运行的判定
 
@@ -152,6 +160,27 @@ Dialogue studies (`zdNN`) confront results of the last five years, inside and ou
 X1 and X2 illustrate the format; they anticipate unit Z13, which will redo them with its own pre-registration.
 
 X1、X2 用来示范格式；它们预告了单元 Z13，Z13 会用自己的预注册重做。
+
+### 2.9 Three-layer units (framework v2) · 单元的三层结构（总纲 v2）
+
+Added by amendment 1. Each main unit:
+
+由修订 1 新增。每个主线单元：
+
+1. **Derivation (tutorial).** From established results (earlier units' `DER` entries and handbook chapters) and the unit's new observations and knowledge blocks, each theorem is built in the order: question; what is already known; new input and its evidence; the full derivation (high-school mathematics and physics suffice; long steps go to an appendix, never omitted); a worked example with real data; observational support; what is now established and what is still missing. Knowledge accumulates: later units cite earlier theorems instead of re-deriving them.
+   **推导层（教程）。** 从已经建立的结果（前面单元的 `DER` 条目与手册章节）以及本单元新的观测与知识块出发，每个定理按这个顺序建立：问题；已知什么；新输入及其证据；完整推导（中学数理即可读懂；长的步骤放附录，不省略）；用真实数据的数字例子；观测印证；现在确立了什么、还缺什么。知识逐单元积累：后面的单元引用前面的定理，不重复推导。
+2. **Dialogue.** Where theorems meet observations, the unit talks with research of the last five years (from 2021; not limited to this repository; at least two papers suggested), each verified to [V] first. For each paper the chapter introduces it (question, data, method, result, premises, in the language the unit has built), states the mode of dialogue (comparison; exposing premises with the admission checklist; complementary method; posing questions in both directions; redoing with its public data under `AGENTS.md` rule 1) and the verdict (2.7), with criteria in README section 2. Entries are `dialogue_verdict` in the unit's own ledger.
+   **对话层。** 在定理与观测相遇的地方，单元与近五年（2021 年起；不限于本仓库；建议至少两篇）的研究对话，每篇先核实到 [V]。每篇论文，章节都要介绍它（问题、数据、方法、结果、前提，用本单元已经建立的语言讲），写明对话的方式（对照；用准入清单揭示前提；方法互补；双向提出问题；在 `AGENTS.md` 第一条约束下用它公开的数据重做）与判定（2.7），判据写在 README 第 2 节。条目是本单元账本中的 `dialogue_verdict`。
+3. **Exploration.** From a tension, gap or untested premise exposed by the dialogue, at least one new question that tries to go past the current frontier, pre-registered (question, criterion, data with size estimate) as a dated addition to README sections 2–4 before the exploration runs, under the data rules, reported as found (including nothing found). Results are ordinary ledger entries: certain if `M`/`O`/`L` carry it, otherwise a frontier entry stating what is missing.
+   **探索层。** 从对话暴露出的张力、缺口或无人检验过的前提，提出至少一个尝试越过当前边界的新问题；在探索运行之前，把问题、判据、数据与大小估计作为带日期的补充写进 README 第 2–4 节；遵守数据约束；如实报告（包括没有发现）。结果是普通的账本条目：`M`/`O`/`L` 足以支撑的为确定条目，否则为写明缺什么的边界条目。
+
+**Textbook standard** for every handbook chapter: each result is derived in the chapter, or points to the chapter that derived it, or cites its source; every concept and symbol is defined at first use, and internal labels (entry ids, class codes) appear only in the appendix; every section says where it comes from and where it goes; every quantitative result has a worked example; review history stays in `log.md` and the README, not in the chapter; measurement ideas (random versus systematic error, why intervals are conservative) are taught as content.
+
+**教材标准**（手册每一章）：每个结果或者在本章推导，或者指向推导它的章节，或者注明出处；每个概念与符号在第一次使用时定义，内部记号（条目编号、类别代码）只出现在附录；每节说明从哪里来、到哪里去；每个定量结果有数字例子；审查经过留在 `log.md` 与 README，不进章节；测量方面的道理（随机误差与系统误差、区间为什么保守）作为内容来讲。
+
+**Two more review gates** before merging: a **reader gate** (a subagent reading as a high-school-level reader, looping until no serious gaps in derivation, definition or transition remain) and a **literature gate** (every dialogue paper's identity, quoted conclusion and key numbers at [V], recorded in `log.md`).
+
+合并前**增加两道审查闸**：**读者闸**（子智能体以只有中学数理基础的读者身份通读，循环到推导、定义、过渡没有严重缺口）与**文献闸**（每篇对话论文的身份、引用的结论原文与关键数字均为 [V]，记录在 `log.md`）。
 
 ## 3. Data (with size estimate) · 数据（附大小估计）
 
@@ -238,6 +267,8 @@ A block enters at the first unit that needs it, with its laboratory evidence and
   **教材式推进**：前置完成后按大纲顺序做单元；相互独立的单元可以并行。每一部结束时在手册中写一篇部的小结。
 - **Toward the frontier**, never blocking the main line: a "frontier exit" section in every unit; assumption resolution (2.4); dialogue studies opened from the dialogue pool after each part; the frontier map on Z00's page.
   **向前沿拓展**，不阻塞主线：每个单元有"前沿出口"一节；消解假设（2.4）；每一部完成后从对话候选池开放对话研究；Z00 网页上的前沿地图。
+- **Amendment 1 (v2)**: the frontier grows inside each unit: its dialogue and exploration layers (2.9) end in the "frontier exit"; `zdNN` studies only for dialogues too large for a unit.
+  **修订 1（v2）**：边界在每个单元内部拓展：单元的对话层与探索层（2.9）通向"前沿出口"；只有单元容纳不下的对话才立为 `zdNN` 研究。
 - **Work in progress**: at most one main unit and one dialogue study at a time (suggested; the user may change it).
   **在制品上限**：同一时间最多一个主线单元与一个对话研究（建议；用户可以调整）。
 - **Revisions**: the syllabus and blocks are revised here with a new framework version; completed units keep their pre-registrations.
@@ -262,14 +293,14 @@ A block enters at the first unit that needs it, with its laboratory evidence and
 
 ## 5. Results · 结果
 
-First run 2026-12-12, framework v1 (`results/summary.json`).
+First run 2026-12-12, framework v1 (`results/summary.json`). Rerun the same day under framework v2 (amendment 1), now with Z11's ledger included: F1 and F2 pass, X1 and X2 unchanged.
 
-首次运行 2026-12-12，总纲 v1（`results/summary.json`）。
+首次运行 2026-12-12，总纲 v1（`results/summary.json`）。同日在总纲 v2（修订 1）下重跑，已含 Z11 的账本：F1、F2 通过，X1、X2 不变。
 
 - **F1 passed**: the framework is structurally valid: 6 parts, 22 units, 14 knowledge blocks, prerequisites a DAG, no unit introducing more than two blocks (`summary.f1_ok`).
   **F1 通过**：总纲结构有效：6 部、22 个单元、14 个知识块，前置关系是有向无环图，没有单元引入超过两个知识块（`summary.f1_ok`）。
-- **F2 passed**: the only series ledger so far is Z00's own; it is valid (`summary.f2_ok`).
-  **F2 通过**：目前唯一的系列账本是 Z00 自己的，有效（`summary.f2_ok`）。
+- **F2 passed**: at the first run the only series ledger was Z00's own; it is valid (`summary.f2_ok`). Since Z11, F2 covers both ledgers.
+  **F2 通过**：首次运行时唯一的系列账本是 Z00 自己的，有效（`summary.f2_ok`）。Z11 之后 F2 涵盖两个账本。
 - **X1 certain**: the conservative lower end of the Pb–Pb age under the laboratory decay constants is 4528.66 Myr (worst corner: U-238 half-life high, U-235 low, 4538.66 Myr, minus the 10 Myr floor), so *the oldest solids formed at least 4500 Myr ago, or the uranium decay rates were not constant, or the U–Pb system was not closed* is certain (`examples.x1.lower_myr`, `ledger.json` `z00.solids_age`; Lean `ledger/SolidsAge.lean` proves `certain_sufficient`). The floor absorbs a 0.69 % error in ²³⁸U/²³⁵U, the floor plus the margin 2.63 % (`examples.x1.u_ratio`). How strict k can be before X1 stops being certain is an exploration question (section 8).
   **X1 确定**：在实验室衰变常数下，Pb–Pb 年龄的保守下限为 4528.66 Myr（最坏的角是 U-238 半衰期取高、U-235 取低，4538.66 Myr，再减去 10 Myr 的下限），所以*最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率并不恒定，或者 U–Pb 体系并不封闭*是确定的（`examples.x1.lower_myr`、`ledger.json` 的 `z00.solids_age`；Lean 模块 `ledger/SolidsAge.lean` 证明了 `certain_sufficient`）。下限能吸收 ²³⁸U/²³⁵U 0.69 % 的误差，下限加余量能吸收 2.63 %（`examples.x1.u_ratio`）。k 能取到多严是对话探索的问题（第 8 节）。
 - **X2 beyond the inference frontier**: *the Sun is at least 4500 Myr old* needs two extrapolations (decay-rate constancy; the Sun no later than the oldest solids) and a model (a closed U–Pb system); its class is `H` and Lean `ledger/SunAge.lean` proves `certain_insufficient` (`ledger.json` `z00.sun_age`). What would resolve it is recorded in `needs` and assigned to Z13.

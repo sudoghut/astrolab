@@ -1,5 +1,5 @@
 {
- "framework_version": "v1",
+ "framework_version": "v2",
  "params": {
   "k": 5,
   "w_kms": 0.1,
