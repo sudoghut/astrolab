@@ -77,7 +77,7 @@ Ask a coding agent questions such as "how strict could k be before the first exa
 
 - 2026-12-12: framework v1 published (Z00): classes, criterion, syllabus, ledger with Lean checks; worked examples X1 (certain, a disjunction) and X2 (beyond the inference frontier).
   2026-12-12：发布总纲 v1（Z00）：类别、判据、大纲、带 Lean 检查的账本；示例 X1（确定，析取式）与 X2（推理边界之外）。
-- 2026-12-12: first run: framework and ledger checks pass; X1's conservative lower end is 4528.7 Myr. Before the run, review turned X1 into a three-way disjunction and replaced a linear error term by a full interval propagation; the 10 Myr floor is justified by the measured range of uranium isotope ratios in CAIs and by gravimetric calibration.
-  2026-12-12：首次运行：总纲与账本检查通过；X1 的保守下限为 4528.7 Myr。运行之前，审查把 X1 改为三支的析取式，并把线性误差项换成完整的区间传播；10 Myr 的下限以 CAI 中实测的铀同位素比范围与重量法校准为依据。
+- 2026-12-12: first run: framework and ledger checks pass; X1's conservative lower end is 4528.7 Myr. X1 is a three-way disjunction, with the decay constants propagated as a full interval; the 10 Myr floor rests on the measured range of uranium isotope ratios in CAIs and on gravimetric calibration.
+  2026-12-12：首次运行：总纲与账本检查通过；X1 的保守下限为 4528.7 Myr。X1 是三支的析取式，衰变常数按完整的区间传播；10 Myr 的下限以 CAI 中实测的铀同位素比范围与重量法校准为依据。
 - 2026-12-12: Z11 done ([Study-014](Study-014-z11-sky-geometry-and-time)): the longitude-averaged Earth–Sun distance is certain at 148.0–151.5 million km around 1900, as a three-way disjunction (or the aberration pattern fails by more than 0.1 km/s, or the star frame rotates by more than 1″ a year); the AU stays on the inference frontier until Z12. The framework goal for Z11 was narrowed accordingly; knowledge blocks K01 and K02 verified.
   2026-12-12：Z11 完成（[Study-014](Study-014-z11-sky-geometry-and-time)）：按黄经平均的日地距离1900 年前后确定在 148.0–151.5 百万千米，是三支析取式（或者光行差样式偏离超过 0.1 km/s，或者恒星参考架每年转动超过 1″）；天文单位在 Z12 之前留在推理边界上。总纲中 Z11 的目标相应收窄；知识块 K01 与 K02 已核实。

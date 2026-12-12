@@ -50,6 +50,16 @@ The classical programmes fitted only the pattern's amplitude, relative to the st
 
 经典观测项目只拟合了样式相对于恒星的幅度；没有人在一年的每个相位上把它的形状检验到 0.1 km/s。样式如果精确成立，就等价于开普勒第一、第二定律（太阳位于焦点的椭圆，相等时间扫过相等面积），这是哈密顿速端曲线定理（Hamilton's hodograph theorem）的逆命题。那是动力学，本单元还没有。所以确定的陈述把出路留着：*距离在区间内，或者样式偏离超过 0.1 km/s，或者恒星参考架每年转动超过 1″*。堵上这些出路是后面单元的工作。
 
+### How reliable is the measured wobble? · 测得的摆动有多可靠
+
+Between 1840 and 1961 about ten observing programmes measured the size κ of the yearly loop, with zenith telescopes, transit instruments and astrolabes. Each quotes an error of a few thousandths of an arcsecond, yet they disagree with one another by up to 0.05″, ten times more. A quoted error describes only the random scatter of a programme's own measurements. Each instrument also has systematic errors: refraction in the air changes with the seasons, the Earth's axis wobbles slightly, the instrument expands and contracts with temperature. Many of these repeat every year, just as aberration does, so averaging more nights does not remove them.
+
+1840 年到 1961 年间，大约十个观测项目用天顶仪、中星仪与等高仪测量了年度小圈的大小 κ。每个项目给出的误差只有千分之几角秒，彼此之间却相差多达 0.05″，大十倍。给出的误差只描述该项目自己测量的随机离散。每台仪器还有系统误差：空气折射随季节变化，地轴有微小的摆动，仪器随温度伸缩。其中许多每年重复一次，和光行差一样，所以多观测几个夜晚也消不掉。
+
+So the conservative interval for κ is not built from any one programme's quoted error but from the spread between programmes that used different instruments. The difference matters: one programme alone, taken at five times its quoted error, excludes the value accepted today; the spread between programmes contains it.
+
+所以 κ 的保守区间不是用某一个项目给出的误差，而是用使用不同仪器的项目之间的离散来定。这个区别是实在的：单独一个项目，即使取其给出误差的五倍，也会把今天公认的值排除在外；项目之间的离散则能包含它。
+
 ### Exercises · 练习
 
 Ask a coding agent (entry points in section 8 of the [README](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md)):
@@ -101,14 +111,17 @@ Ask a coding agent (entry points in section 8 of the [README](https://github.com
   **1900 年前后，按黄经平均的日地距离为 148.08–151.44 百万千米，陈述取 148.0–151.5：确定（按上面的析取式）。** 约 ±1.1 % 的宽度来自经典观测项目之间的差异与样式的容差，而不是它们自报的误差。
 - Comparison, not input: the semi-minor axis implied by the IAU astronomical unit (149.577 million km) is inside; so is the AU itself (149.598) in the frontier interval, and the IAU 1976 κ (20.49552″) in the κ interval.
   对照、不是输入：由 IAU 天文单位推出的半短轴（149.577 百万千米）在区间内；天文单位本身（149.598）在边界区间内，IAU 1976 的 κ（20.49552″）在 κ 区间内。
-- A lesson: the Kulikov value alone, at five times its stated error, misses the modern κ. Five sigma of a stated error does not protect against systematics; the spread between programmes does.
-  一课：单用 Kulikov 的值、取其自报误差的五倍，会漏掉现代的 κ。自报误差的五倍 σ 防不住系统误差；观测项目之间的离散才能。
 
-### How the frontier got where it is · 边界是怎么来的
+### Why the frontier is where it is · 边界为什么在这里
 
-The first draft treated the aberration pattern as observed. Review found that the exact pattern hides Kepler's laws, that κ is measured relative to the stars and weighted by when the programmes observed, and that ρ comes from a dynamical ephemeris. The pattern became a disjunct with a stated tolerance and an amplitude tied to the measured κ; the rotation of the star frame became a second disjunct, entering the year twice; the ephemeris is used as a pipeline for observed positions, with a floor about ten times its listed effects. That classification is a framework question put to the user. After the first run, the independent referee found a deeper problem: with the amplitude tied to the measured κ inside the pattern, an error in κ would only switch which disjunct held, so the measurement could never make the certain entry wrong. The pattern is now shape-only, κ enters as an observation that bounds the amplitude a classical reduction returns, and the true amplitude lies within the tolerance of it. The referee also noticed that the inputs came from different epochs; the daily motion is now taken from 1900 and the statement carries that epoch. The second review (Codex) added the frame rotation's effect on the measured rate. The interval widened from 148.5–151.0 to 148.0–151.5 million km; the verdict did not change.
-
-初稿把光行差样式当作观测。审查发现：精确的样式隐含开普勒定律；κ 是相对于恒星测得的，并按观测时间加权；ρ 来自动力学历表。于是样式成为带容差、幅度与测得的 κ 绑定的一支；恒星参考架的转动成为另一支，并两次进入年的长度；历表作为表示观测位置的管线使用，下限约为所列效应的十倍。这一归类是交给用户的总纲问题。首次运行之后，独立审稿人发现一个更深的问题：样式中的幅度与测得的 κ 绑在一起，κ 有误差只会改变哪一支成立，于是测量永远不会使确定条目出错。现在样式只讲形状，κ 作为观测界定经典归算返回的幅度，真实幅度在其容差以内。审稿人还注意到输入来自不同的时代；现在每日移动取 1900 年，陈述带上这个时代。第二道审查（Codex）补上了参考架转动对测得角速度的影响。区间由 148.5–151.0 变宽为 148.0–151.5 百万千米；判定没有变。
+- **The pattern is an alternative, not an input.** The aberration programmes measured one number, the size of the yearly loop; they did not check the shape of Earth's velocity at every time of year to 0.1 km/s. If the shape held exactly, it would amount to Kepler's first two laws, which are dynamics and belong to Z12. So the certain statement keeps "or the pattern fails by more than 0.1 km/s" as an open alternative.
+  **样式是备选的一支，不是输入。** 光行差观测项目测的是一个数，即年度小圈的大小；它们并没有在一年中的每个时刻把地球速度的形状检验到 0.1 km/s。形状若精确成立，就相当于开普勒第一、第二定律，那是动力学，属于 Z12。所以确定的陈述保留"或者样式偏离超过 0.1 km/s"这一备选。
+- **The measurement keeps its own error.** The alternative concerns only the shape of the motion. The measured κ, with its interval, is an observation in its own right: if every programme had been wrong by more than that interval, the statement would be false. A certain statement must be able to fail in this way; otherwise it would say nothing about the measurement.
+  **测量保留自己的误差。** 备选的一支只涉及运动的形状。测得的 κ 及其区间本身是一项观测：如果所有项目的误差都超出这个区间，陈述就是错的。确定的陈述必须能以这种方式出错，否则它对测量什么也没说。
+- **One epoch.** The aberration measurements, the Sun's daily motion and the year all refer to the orbit around 1900, so the statement says "around 1900" and does not assume the orbit stayed the same.
+  **同一个时代。** 光行差测量、太阳的每日移动与年的长度都指 1900 年前后的轨道，所以陈述写明"1900 年前后"，不假定轨道一直不变。
+- **The daily motion.** The ratio of the Sun's fastest to slowest daily motion is read from an ephemeris, a computed table of observed positions. The conclusion barely depends on it: any value up to 1.3 gives the same result (the table gives 1.07). A table of direct meridian observations of the Sun would remove even this dependence.
+  **每日移动。** 太阳每日移动最快与最慢之比读自历表，即由观测位置算出的表。结论几乎不依赖它：直到 1.3 的任何值都给出同样的结果（历表给出 1.07）。用太阳的直接子午观测表可以连这一点依赖也去掉。
 
 ## Part 3 · Beyond the frontier · 第三部分 · 边界之外与前沿出口
 
@@ -125,9 +138,5 @@ Elimination was not used in this unit; the disjunction is forced by the certaint
 
 ## Progress · 研究进展
 
-- 2026-12-12: pre-registration; two rounds of review turned the aberration pattern and the star frame into disjuncts and classified ρ as pipeline-trusted `O`.
-  2026-12-12：预注册；两轮审查把光行差样式与恒星参考架改为析取支，并把 ρ 归为信任管线的 `O`。
-- 2026-12-12: first run: 148.5–151.0 million km, certain as a three-way disjunction.
-  2026-12-12：首次运行：148.5–151.0 百万千米，以三支析取式确定。
-- 2026-12-12: independent referee and second review: the pattern no longer contains the measured κ, the epochs are aligned (1900), the frame rotation's rate term is bounded; the certain interval is 148.0–151.5 million km around 1900; the AU (148.0–151.6) stays on the inference frontier. Referee notes are in README section 6.
-  2026-12-12：独立审稿与第二道审查：样式不再包含测得的 κ，时代对齐（1900 年），参考架转动的角速度项得到界定；确定区间为 1900 年前后 148.0–151.5 百万千米；天文单位（148.0–151.6）留在推理边界上。审稿意见见 README 第 6 节。
+- 2026-12-12: unit completed (study 014): around 1900 the longitude-averaged Earth–Sun distance is certain at 148.0–151.5 million km, as a three-way disjunction; the AU (148.0–151.6) stays on the inference frontier. The record of the reviews and amendments is in the study's [log](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md) and README section 6.
+  2026-12-12：单元完成（研究 014）：1900 年前后按黄经平均的日地距离确定在 148.0–151.5 百万千米，是三支析取式；天文单位（148.0–151.6）留在推理边界上。审查与修订的记录见研究的[日志](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md)与 README 第 6 节。
