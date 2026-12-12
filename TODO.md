@@ -6,6 +6,9 @@
 
 ## 进行中（Doing）
 
+- [ ] **T-098** 从零建构的天文学：工作计划与第 0 章地基（研究 013） · 登记 2026-12-12 · 分支 feat/t098-ground-up-astronomy-plan · 计划 [030](design/030-plan_ground-up-astronomy-certainty-ledger-and-frontier-from-direct-observations.md)
+  - 备注：2026-12-12 计划草案已写，等待用户对第 8 节（D1–D5）的决定；之后按计划第 5 节推进（文献核实、账本 Lean 格式与测试、研究骨架、Wiki 首页）。
+
 ## 下一步（Next）
 
 按优先级排序，最重要的在最上面。
