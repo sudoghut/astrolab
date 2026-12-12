@@ -152,7 +152,7 @@ units:
   - {code: Z13, part: 1, title: The scale of time, title_zh: 时间的刻度, blocks: [K04], prereq: [Z11], status: planned,
      goal: "radiometric ages of meteorites and terrestrial rocks; a lower bound on the age of the Solar System",
      goal_zh: "陨石与地球岩石的放射性年龄；太阳系年龄的下限",
-     frontier: "constancy of decay rates over billions of years (E, to resolve); 'the Sun is as old as the meteorites' is E", frontier_zh: "衰变率在数十亿年间不变（E，待消解）；\"太阳与陨石同龄\"是 E",
+     frontier: "constancy of decay rates over billions of years (E, to resolve); closed-system behaviour of the dated samples and initial-lead correction (H, to resolve, e.g. by isochron linearity and concordance); 'the Sun is as old as the meteorites' is E", frontier_zh: "衰变率在数十亿年间不变（E，待消解）；所测样品的封闭体系与初始铅扣除（H，待消解，例如用等时线的线性与谐和性）；\"太阳与陨石同龄\"是 E",
      frontier_exit: "", frontier_exit_zh: ""}
   - {code: Z14, part: 1, title: The Sun, title_zh: 太阳, blocks: [K05, K06], prereq: [Z12, Z13], status: planned,
      goal: "luminosity, radius and surface temperature; attempt the energy budget by elimination: excluding chemical energy needs a certain lower bound on how long the Sun has shone (a short one; candidate terrestrial records to be examined at Z14); excluding gravitational contraction needs a lower bound on the Sun's own age, which X2 shows needs E; naming nuclear energy is a separate step",
