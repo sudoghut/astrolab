@@ -1,0 +1,43 @@
+# Sync the wiki pages from docs/wiki/ on main to the GitHub wiki (T-101, design/025-*).
+# docs/wiki/ is the source; the wiki repository is never edited directly. The *.md files are copied
+# over a clone of the wiki: pages are added or updated, never deleted, and nothing is committed when
+# nothing changed. Runs when docs/wiki/ changes on main, and can also be run by hand.
+name: wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/wiki/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy docs/wiki/*.md into the wiki repository and push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" ../wiki
+          cp docs/wiki/*.md ../wiki/
+          cd ../wiki
+          git add -- '*.md'
+          if git diff --cached --quiet; then
+            echo "wiki already up to date"
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Sync docs/wiki from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push --quiet origin HEAD

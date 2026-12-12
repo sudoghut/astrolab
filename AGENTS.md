@@ -115,7 +115,7 @@ LRU 指最近最少使用（Least Recently Used）的清理策略。
     - 只在 Dropbox 之外构建：测试会把 `argument/` 复制到临时目录执行 `lake build --wfail`。不要在项目目录里运行 `lake build` 或用编辑器打开 Lean 文件（都会在 Dropbox 中生成 `.lake/`）。与模板完全相同的 `argument/`（非论文研究未删除的示例）不检查；但 `study.yaml` 的 `papers:` 非空时，`argument/` 必须存在且不同于模板。
   - **预注册与实现**（待办条目在动手前已登记；按第二条的复杂度标准决定是否写 design 计划，分环节审查的论文研究通常要写，至少在条目下写 `计划：`）：研究的预注册（问题、判据、数据、方法）写在研究 `README.md` 第 1–4 节，由 Wiki 第三部分导出，然后实现 `run.py` 与网页。`run.py` 把可调参数集中在文件开头的 `PARAMS` 字典里，并随结果一起保存；`main()` 在调用时读取 `PARAMS` 并把取值作为参数传给辅助模块，不在导入时据此计算模块级常量，辅助模块也不自行 `import run`（否则探索时的覆盖不生效）。`README.md` 第 8 节写明对话探索（exploring via chat）的入口，方便用户通过与编程智能体对话来探索研究。
   - **对话探索不改动正式结果**：用 `python -m astrolab explore <id> --tag <主题> [--set 键=值 ...] [--script explore/<名>.py]` 运行：它在内存中覆盖 `PARAMS`（或运行 `explore/` 下带 `main(ctx)` 的脚本），取数仍走受守卫的通道与研究预算，输出（含来源记录）写到 `studies/<id>/explore/<日期>-<主题>/`，不碰 `results/`（主题只能用小写字母、数字和连字符，脚本必须在 `explore/` 下，命令会拒绝越出 `explore/` 的路径）。同一天同一主题再次运行会覆盖原目录。探索输出不入库、每个文件不超过 1 MB，用完即删；探索脚本直接放在 `explore/` 下，可以入库（`explore/` 的子目录一律视为输出，不入库）。只运行探索不需要分支；把发现写进 `log.md`、Wiki 或脚本时，照常走分支与 PR。修改正式 `PARAMS` 等同于修改预注册，要写明日期与理由。
-  - **回写并保持同步**：实现后在 Wiki 第三部分补充实际结果（保留原来的可检验性表格，不改写成事后选择的样子）；之后研究的任何新变化（新结果、审稿意见、改变认识的对话探索发现、更正）都在同一个 PR 里更新 Wiki 文章及其"研究进展"一节，首次加入文章的 PR 同时在 `docs/wiki/Home.md` 中英两处登记链接。Wiki 仓库不经过审查，只改 `docs/wiki/` 中的源文件，合并后再推送（步骤见 `paper-study` 技能）。
+  - **回写并保持同步**：实现后在 Wiki 第三部分补充实际结果（保留原来的可检验性表格，不改写成事后选择的样子）；之后研究的任何新变化（新结果、审稿意见、改变认识的对话探索发现、更正）都在同一个 PR 里更新 Wiki 文章及其"研究进展"一节，首次加入文章的 PR 同时在 `docs/wiki/Home.md` 中英两处登记链接。Wiki 仓库不直接编辑，只改 `docs/wiki/` 中的源文件，合并后由 `wiki.yml` 工作流自动推送（见第三条）。
 - **先写假设与判据，再跑分析**：研究的 `README.md` 第 1–4 节必须在写 `run.py` 之前完成，相当于预注册（pre-registration）。
 - **总表保持同步**：根目录 `README.md` 的研究总表（英文"Status"与中文"进展"两处）和 `STATUS.md` 的研究表各有每个研究的一行。新建研究的 PR 在这三处加上它的行；此后研究的任何新结果、判定或状态变化，在同一个 PR 里更新这三处的该行，与研究 README、`log.md`、Wiki 一起改，不留到以后补。
 - **术语括注英文**：设计文献与研究日志用中文书写，任何术语第一次出现时都要在括号中注明英文原文，缩写写出全称。代码与注释用英文。
@@ -152,7 +152,7 @@ python -m astrolab cache [info|prune|clear]
 python -m pytest                          # 核心库测试 + 各研究的结论测试
 ```
 
-在线网站：https://sudoghut.github.io/astrolab/（研究网页在 `studies/<id>/web/`）。它由 `.github/workflows/pages.yml` 从 `main` 构建，只能手动触发（`gh workflow run pages.yml --ref main`），所以改动网页或 `results/` 的 PR 合并后网站不会自动更新：发布属于对外操作，经用户同意后再触发，并在 PR 或日志中记下。
+在线网站：https://sudoghut.github.io/astrolab/（研究网页在 `studies/<id>/web/`）。它由 `.github/workflows/pages.yml` 从 `main` 构建，每次推送到 `main`（即每个 PR 合并后）自动运行；Wiki 由 `.github/workflows/wiki.yml` 在 `docs/wiki/` 于 `main` 上变化时自动同步（把 `*.md` 复制到 Wiki 仓库，只增改不删）。发布的把关在 PR 合并：合并即发布，所以未完成的网页或 Wiki 文章不要合并进 `main`（用户 2026-12-12 决定，T-101）。合并后用 `gh run list --workflow pages.yml` 与 `--workflow wiki.yml` 核对运行成功；失败时查明原因，必要时手动重跑（`gh workflow run pages.yml --ref main`）。
 
 ## 第四条：目录结构
 
@@ -164,7 +164,7 @@ python -m pytest                          # 核心库测试 + 各研究的结论
 | `studies/NNN-slug/` | 每个研究问题一个文件夹，模板在 `studies/_template/` |
 | `design/` | 设计文献：原则、工作计划、决策、复盘 |
 | `TODO.md` / `DONE.md` | 待办清单与完成日志（见第二条） |
-| `docs/wiki/` | Wiki 页面的源文件（含论文研究文章 `Study-NNN-<slug>.md`），合并后推送到 Wiki 仓库 |
+| `docs/wiki/` | Wiki 页面的源文件（含论文研究文章 `Study-NNN-<slug>.md`），合并后由工作流自动同步到 Wiki 仓库 |
 
 单个研究文件夹的内容：
 

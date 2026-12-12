@@ -35,7 +35,7 @@ compute) do and advance real astronomical research using public survey data
 ### Status
 
 The Atlas and every study's web page are online at [sudoghut.github.io/astrolab](https://sudoghut.github.io/astrolab/)
-(published from `main` by a manually triggered workflow; locally: `python -m astrolab serve`).
+(published from `main` by a workflow that runs after every merge; locally: `python -m astrolab serve`).
 Each study's page is at `https://sudoghut.github.io/astrolab/studies/<id>/web/`.
 
 | Study | Result |
@@ -131,7 +131,7 @@ python -m astrolab serve           # Atlas and study pages at http://127.0.0.1:8
 
 ### 进展
 
-Atlas 与每个研究的网页在线发布于 [sudoghut.github.io/astrolab](https://sudoghut.github.io/astrolab/)（由手动触发的工作流从 `main` 发布；本地浏览用 `python -m astrolab serve`）。每个研究的网页在 `https://sudoghut.github.io/astrolab/studies/<id>/web/`。
+Atlas 与每个研究的网页在线发布于 [sudoghut.github.io/astrolab](https://sudoghut.github.io/astrolab/)（每次合并后由工作流从 `main` 自动发布；本地浏览用 `python -m astrolab serve`）。每个研究的网页在 `https://sudoghut.github.io/astrolab/studies/<id>/web/`。
 
 | 研究 | 结果 |
 |---|---|

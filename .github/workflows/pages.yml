@@ -1,10 +1,11 @@
 # GitHub Pages for the Atlas and the study pages (T-037, design/025-*).
-# Manual trigger only: the site is published when a maintainer runs this workflow after enabling
-# Pages (Settings -> Pages -> Source: GitHub Actions). It builds from committed files only and
-# downloads no data.
+# Runs on every push to main, that is after every merged PR (T-101; the review gate is the PR), and
+# can also be run by hand. It builds from committed files only and downloads no data.
 name: pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
