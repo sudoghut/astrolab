@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-title-zh="TODO: 中文标题">
+<html lang="en" data-title-zh="零预设 Z11 · 天空的几何与时间">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,24 +8,201 @@
      use i18n.L(en, zh) for generated HTML and i18n.t(en, zh) + i18n.onLangChange for plain text / charts. -->
 <script src="../../../atlas/web/i18n.js"></script>
 <link rel="stylesheet" href="../../../atlas/web/base.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+  .stat { border: 1px solid #ccc4; border-radius: 6px; padding: .5rem .7rem; }
+  .stat b { display: block; font-size: 1.25rem; }
+  .ok { color: #2a9d55; } .fr { color: #d9822b; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid #ccc4; vertical-align: top; }
+  .tag { display: inline-block; font-size: .75rem; border-radius: 3px; padding: 0 .3rem; border: 1px solid #8886; }
+  .cls-M, .cls-O, .cls-L, .cls-DER { background: #2a9d5522; }
+  .cls-E, .cls-H { background: #d9822b33; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .ctl label { display: block; font-size: .88rem; margin: .35rem 0; }
+  .ctl input[type=range] { width: 220px; vertical-align: middle; }
+  svg text { font-size: 11px; fill: currentColor; }
+  ol.chain li { margin-bottom: .45rem; }
+</style>
 </head>
 <body>
 <main>
-  <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / 014-z11-sky-geometry-and-time</p>
-  <h1><span class="en">Zero-assumption Z11 · Sky geometry and time</span><span class="zh">TODO: 中文标题</span></h1>
-  <p class="muted"><span class="en">Replace this page freely: design whatever this question needs (visualization, interactive analysis, several pages). It does not have to follow the Atlas. Data comes from <code>../results/*.json</code>.</span><span class="zh">可以完全替换本页面：按研究问题的需要来设计（可视化、交互式分析、多个页面），不必遵循 Atlas 的样式。数据来自 <code>../results/*.json</code>。</span></p>
-  <pre id="out"><span class="en">loading…</span><span class="zh">加载中……</span></pre>
+  <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / <a href="../../013-z00-zero-assumption-framework/web/">Z00</a> / 014-z11-sky-geometry-and-time</p>
+  <h1><span class="en">Zero-assumption Z11 · Sky geometry and time</span><span class="zh">零预设 Z11 · 天空的几何与时间</span></h1>
+  <p><span class="en">How far is the Sun, using only the positions of stars, clocks and the laboratory-tested speed of light? Every star traces a yearly loop of about 20.5 arcseconds, the annual aberration: its direction tilts toward Earth's velocity by v/c. The loop's size gives Earth's speed; speed times the year gives the size of the orbit. No gravity, no Kepler law and no IAU constant derived from the astronomical unit is used.</span><span class="zh">只用恒星的位置、时钟和实验室检验过的光速，太阳有多远？每颗恒星每年画出一个约 20.5 角秒的小圈，即周年光行差：它的方向朝地球速度的方向偏转 v/c。小圈的大小给出地球的速度，速度乘以一年给出轨道的大小。没有用到引力、开普勒定律，也没有用到由天文单位导出的 IAU 常数。</span></p>
+
+  <section class="card">
+    <h2><span class="en">Result</span><span class="zh">结果</span></h2>
+    <div class="stats" id="stats"><span class="en">loading…</span><span class="zh">加载中……</span></div>
+    <p class="muted" id="stmt"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">The chain from zero</span><span class="zh">从零开始的推理链</span></h2>
+    <ol class="chain">
+      <li><span class="en"><b>Aberration</b> (law K02, <span class="tag cls-L">L</span>): light reaches a moving observer from a direction tilted toward the velocity by v/c, because light has the same speed in every direction for a moving observer (laboratory tests to 10⁻¹⁷).</span><span class="zh"><b>光行差</b>（定律 K02，<span class="tag cls-L">L</span>）：光到达运动的观测者时，方向朝速度偏转 v/c，因为对运动的观测者，光速在各个方向上都相同（实验室检验到 10⁻¹⁷）。</span></li>
+      <li><span class="en"><b>What was measured</b> (<span class="tag cls-O">O</span>): the classical programmes (1889–1961) fitted the amplitude κ of the yearly loop. So the varying part of Earth's velocity has size K = κc ≈ 29.8 km/s.</span><span class="zh"><b>测到了什么</b>（<span class="tag cls-O">O</span>）：经典观测项目（1889–1961）拟合了年度小圈的幅度 κ。所以地球速度中变化部分的大小是 K = κc ≈ 29.8 km/s。</span></li>
+      <li><span class="en"><b>The pattern</b> (a disjunct, <span class="tag cls-H">H</span> if assumed): Earth's velocity relative to the Sun always points 90° west of the Sun, with size K, up to a yearly-constant shift. Exactly true, it would be Kepler's first two laws, so the conclusion carries "or the pattern fails by more than 0.1 km/s".</span><span class="zh"><b>样式</b>（析取式的一支；若当作前提则是 <span class="tag cls-H">H</span>）：地球相对于太阳的速度总是指向太阳以西 90°，大小为 K，外加一年中不变的偏移。精确成立就是开普勒第一、第二定律，所以结论带上"或者样式偏离超过 0.1 km/s"。</span></li>
+      <li><span class="en"><b>Kinematics</b> (<span class="tag cls-M">M</span>): the velocity component 90° west of the Sun equals distance × the Sun's angular rate. Integrating over a year: r̄ = (P/2π)[K(1 − s²) ± w], with s ≤ (ρ − 1)/π and ρ the ratio of the Sun's fastest to slowest daily motion.</span><span class="zh"><b>运动学</b>（<span class="tag cls-M">M</span>）：太阳以西 90° 方向的速度分量等于距离乘以太阳的角速度。对一年积分：r̄ = (P/2π)[K(1 − s²) ± w]，s ≤ (ρ − 1)/π，ρ 是太阳每日移动最快与最慢之比。</span></li>
+      <li><span class="en"><b>Conservative ends</b>: every input at value ± (5σ + floor); the floor of κ is the largest disagreement between the programmes (0.050″), much larger than their stated errors.</span><span class="zh"><b>保守端</b>：每个输入取 值 ± (5σ + 下限)；κ 的下限是观测项目之间最大的差异（0.050″），远大于它们自报的误差。</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Earth's velocity and a star's yearly loop</span><span class="zh">地球的速度与恒星的年度小圈</span></h2>
+    <div class="row">
+      <svg id="orbit" width="300" height="300" viewBox="-150 -150 300 300" role="img"></svg>
+      <svg id="loop" width="260" height="300" viewBox="-130 -150 260 300" role="img"></svg>
+      <div class="ctl">
+        <label><span class="en">Sun's longitude λ</span><span class="zh">太阳黄经 λ</span>: <b id="lamv"></b>
+          <input type="range" id="lam" min="0" max="359" value="30"></label>
+        <p class="muted"><span class="en">Left: the Sun, Earth and Earth's velocity, which points 90° west of the Sun (the Sun moves east among the stars; the Earth goes round the Sun the same way). Right: a star near the ecliptic pole, displaced toward that velocity by v/c; over a year it traces a circle of radius κ.</span><span class="zh">左：太阳、地球与地球的速度，速度指向太阳以西 90°（太阳在恒星间向东移动；地球绕太阳的方向相同）。右：一颗靠近黄极的恒星，朝该速度偏移 v/c；一年中画出半径为 κ 的圆。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">The aberration programmes</span><span class="zh">光行差观测项目</span></h2>
+    <svg id="kchart" width="100%" height="280" viewBox="0 0 720 280" role="img"></svg>
+    <p class="muted"><span class="en">Dots: determinations (arcsec, probable errors where published). Green band: the conservative interval used. Dashed line: the IAU 1976 value derived from the astronomical unit, shown for comparison only (never an input).</span><span class="zh">圆点：各项测定（角秒，有发表时附概然误差）。绿色带：所用的保守区间。虚线：由天文单位导出的 IAU 1976 值，只作对照（从不作为输入）。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">What if? (exploration, does not change the results)</span><span class="zh">如果……？（探索，不改变结果）</span></h2>
+    <div class="row">
+      <div class="ctl">
+        <label>k (σ) <input type="range" id="k" min="1" max="10" step="1"> <b id="kv"></b></label>
+        <label><span class="en">floor on κ (″)</span><span class="zh">κ 的下限（″）</span> <input type="range" id="fk" min="0" max="0.1" step="0.005"> <b id="fkv"></b></label>
+        <label><span class="en">pattern tolerance w (km/s)</span><span class="zh">样式容差 w（km/s）</span> <input type="range" id="w" min="0" max="1" step="0.01"> <b id="wv"></b></label>
+        <label><span class="en">floor on ρ</span><span class="zh">ρ 的下限</span> <input type="range" id="fr" min="0" max="0.5" step="0.01"> <b id="frv"></b></label>
+      </div>
+      <div id="whatif" style="min-width:260px"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Ledger</span><span class="zh">账本</span></h2>
+    <div id="ledger"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Facts of the sky used or reported</span><span class="zh">使用或报告的天空事实</span></h2>
+    <div id="facts"></div>
+  </section>
+
   <section id="skylinks" class="card" hidden></section>
 </main>
 <script src="../../../atlas/web/skylinks.js"></script>
 <script>
-fetch('../results/summary.json')
-  .then(r => { if (!r.ok) throw new Error(`results/summary.json: HTTP ${r.status}`); return r.json(); })
-  .then(d => { document.getElementById('out').textContent = JSON.stringify(d, null, 2); })
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ARCSEC = Math.PI / 648000, C = 299792.458, DAY = 86400;
+let R = null, LED = null;
+
+function bounds(kappaLo, kappaHi, yLo, yHi, rhoHi, w, om) {
+  const sMax = (rhoHi - 1) / Math.PI, ff = om * ARCSEC / (2 * Math.PI);
+  const pLo = yLo * DAY * (1 - ff), pHi = yHi * DAY * (1 + ff);
+  const kLo = kappaLo * ARCSEC * C, kHi = kappaHi * ARCSEC * C;
+  return {lo: pLo / (2 * Math.PI) * (kLo * (1 - sMax * sMax) - w), hi: pHi / (2 * Math.PI) * (kHi + w), sMax};
+}
+
+function stats() {
+  const d = R.distance, k = R.kappa;
+  document.getElementById('stats').innerHTML = [
+    [i18n.L('Earth–Sun distance (longitude average)', '日地距离（按黄经平均）'), `${d.statement_lo_mkm.toFixed(1)}–${d.statement_hi_mkm.toFixed(1)}`, i18n.L('million km · certain (disjunction)', '百万千米 · 确定（析取式）'), 'ok'],
+    [i18n.L('Astronomical unit (semi-major axis)', '天文单位（半长轴）'), `${d.statement_lo_mkm.toFixed(1)}–${d.au_statement_hi_mkm.toFixed(1)}`, i18n.L('million km · beyond the inference frontier', '百万千米 · 在推理边界之外'), 'fr'],
+    [i18n.L('Constant of aberration κ', '光行差常数 κ'), `${k.lo_arcsec.toFixed(3)}–${k.hi_arcsec.toFixed(3)}″`, i18n.L(`5σ + floor ${k.floor_arcsec.toFixed(3)}″`, `5σ + 下限 ${k.floor_arcsec.toFixed(3)}″`), ''],
+    [i18n.L('IAU semi-minor axis (comparison)', 'IAU 半短轴（对照）'), (R.comparison.semi_minor_km / 1e6).toFixed(3), R.comparison.semi_minor_inside ? i18n.L('inside the interval', '在区间内') : i18n.L('OUTSIDE: demote', '在区间外：降级'), R.comparison.semi_minor_inside ? 'ok' : 'fr'],
+  ].map(([t, v, n, c]) => `<div class="stat"><span>${t}</span><b class="${c}">${esc(v)}</b><span class="muted">${n}</span></div>`).join('');
+  const e = LED.entries.find(x => x.id === 'z11.sun_distance');
+  document.getElementById('stmt').innerHTML = i18n.L(esc(e.statement), esc(e.statement_zh));
+}
+
+function orbit() {
+  const lam = +document.getElementById('lam').value * Math.PI / 180;
+  document.getElementById('lamv').textContent = `${Math.round(lam * 180 / Math.PI)}°`;
+  const r = 100, ex = -r * Math.cos(lam), ey = -r * Math.sin(lam);   // Earth opposite the Sun's direction
+  const tx = Math.sin(lam), ty = -Math.cos(lam);                     // 90 degrees west of the Sun's direction
+  const sy = v => -v;  // svg y down
+  document.getElementById('orbit').innerHTML =
+    `<circle r="${r}" fill="none" stroke="#8886"/><circle r="9" fill="#f2b632"/>
+     <text x="12" y="-10">${i18n.t('Sun', '太阳')}</text>
+     <line x1="${ex}" y1="${sy(ey)}" x2="0" y2="0" stroke="#f2b63299" stroke-dasharray="3 3"/>
+     <circle cx="${ex}" cy="${sy(ey)}" r="6" fill="#3a7bd5"/>
+     <line x1="${ex}" y1="${sy(ey)}" x2="${ex + 45 * tx}" y2="${sy(ey + 45 * ty)}" stroke="#2a9d55" stroke-width="2.5"/>
+     <text x="${ex + 50 * tx}" y="${sy(ey + 50 * ty)}">v</text>
+     <text x="${ex + 8}" y="${sy(ey) + 16}">${i18n.t('Earth', '地球')}</text>`;
+  const L = 100;
+  let path = '';
+  for (let a = 0; a <= 360; a += 5) { const q = a * Math.PI / 180; path += `${a ? 'L' : 'M'}${L * Math.sin(q)},${-L * -Math.cos(q)}`; }
+  document.getElementById('loop').innerHTML =
+    `<path d="${path}" fill="none" stroke="#8886"/><circle r="2" fill="#888"/>
+     <text x="-120" y="-130">${i18n.t('star near the ecliptic pole', '靠近黄极的恒星')}</text>
+     <circle cx="${L * tx}" cy="${sy(L * ty)}" r="5" fill="#d9822b"/>
+     <line x1="0" y1="0" x2="${L * tx}" y2="${sy(L * ty)}" stroke="#d9822b88"/>
+     <text x="-120" y="140">${i18n.t('radius κ ≈ 20.5″ (drawn enlarged)', '半径 κ ≈ 20.5″（放大绘制）')}</text>`;
+}
+
+function kchart() {
+  const k = R.kappa, pts = Object.entries(k.floor_set).concat([[i18n.t('Doolittle 1912 (primary)', 'Doolittle 1912（主值）'), k.primary_arcsec]]);
+  const x0 = 20.42, x1 = 20.62, X = v => 230 + (v - x0) / (x1 - x0) * 470;
+  const rows = pts.length, Y = i => 20 + i * (230 / rows);
+  let s = `<rect x="${X(k.lo_arcsec)}" y="10" width="${X(k.hi_arcsec) - X(k.lo_arcsec)}" height="245" fill="#2a9d5522"/>`;
+  s += `<line x1="${X(20.49552)}" x2="${X(20.49552)}" y1="10" y2="255" stroke="#888" stroke-dasharray="4 3"/>`;
+  for (let v = 20.44; v <= 20.62; v += 0.04) s += `<text x="${X(v) - 14}" y="272">${v.toFixed(2)}</text>`;
+  pts.forEach(([name, v], i) => {
+    s += `<text x="0" y="${Y(i) + 4}">${esc(name.length > 38 ? name.slice(0, 37) + '…' : name)}</text>
+          <circle cx="${X(v)}" cy="${Y(i)}" r="4" fill="${i === rows - 1 ? '#3a7bd5' : '#555'}"><title>${esc(name)}: ${v}″</title></circle>`;
+  });
+  document.getElementById('kchart').innerHTML = s;
+}
+
+function whatif() {
+  const g = id => +document.getElementById(id).value;
+  const k = g('k'), fk = g('fk'), w = g('w'), fr = g('fr');
+  [['kv', k], ['fkv', fk.toFixed(3)], ['wv', w.toFixed(2)], ['frv', fr.toFixed(2)]].forEach(([id, v]) => document.getElementById(id).textContent = v);
+  const half = k * R.kappa.sigma_arcsec + fk, kp = R.kappa.primary_arcsec;
+  const b = bounds(kp - half, kp + half, R.year.lo_d, R.year.hi_d, R.rho.ratio + fr, w, R.omega_arcsec_per_yr);
+  const sm = R.comparison.semi_minor_km, inside = b.lo <= sm && sm <= b.hi;
+  document.getElementById('whatif').innerHTML =
+    `<p>${i18n.L('Distance', '距离')}: <b>${(b.lo / 1e6).toFixed(3)} – ${(b.hi / 1e6).toFixed(3)}</b> ${i18n.L('million km', '百万千米')}</p>
+     <p>${i18n.L('IAU-implied semi-minor axis', 'IAU 对应的半短轴')} ${(sm / 1e6).toFixed(3)}: <b class="${inside ? 'ok' : 'fr'}">${inside ? i18n.L('inside', '在区间内') : i18n.L('outside', '在区间外')}</b></p>
+     <p class="muted">${i18n.L('With k = 5 and no floor on κ the Kulikov value alone (20.5120 ± 0.0021 p.e.) would give a κ interval (20.496–20.528″) that misses the IAU 1976 value 20.4955″: stated errors of the old programmes are too small, which is why the floor exists.', '若 k = 5 且 κ 不加下限，单用 Kulikov 的值（20.5120 ± 0.0021 概然误差）得到的 κ 区间（20.496–20.528″）会漏掉 IAU 1976 的 20.4955″：老观测项目自报的误差太小，这正是设下限的原因。')}</p>`;
+}
+
+function ledger() {
+  const rows = LED.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td>
+    <td>${e.kind === 'certain' ? `<b class="ok">${i18n.L('certain', '确定')}</b>` : `<span class="fr">${esc(e.kind)}${e.frontier ? ' · ' + esc(e.frontier) : ''}</span>`}</td>
+    <td>${i18n.L(esc(e.statement), esc(e.statement_zh))}${e.needs ? `<br><span class="muted">${i18n.L('needs: ' + esc(e.needs), '需要：' + esc(e.needs_zh))}</span>` : ''}</td>
+    <td>${e.inputs.map(x => `<span class="tag cls-${esc(x.class)}" title="${esc(x.what || x.ref || '')}">${esc(x.class)}</span>`).join(' ')}</td>
+    <td>${e.lean ? `<code>${esc(e.lean)}</code>` : ''}</td></tr>`).join('');
+  document.getElementById('ledger').innerHTML = `<table><tr><th>${i18n.L('entry', '条目')}</th><th>${i18n.L('kind', '类型')}</th>
+    <th>${i18n.L('statement', '陈述')}</th><th>${i18n.L('inputs', '输入')}</th><th>Lean</th></tr>${rows}</table>`;
+}
+
+function facts() {
+  const f = R.facts, m = R.rho;
+  document.getElementById('facts').innerHTML = `<table>
+    <tr><td>${i18n.L('Sidereal day (sky turns once)', '恒星日（天空转一圈）')}</td><td>${f.sidereal_day_s.toFixed(4)} s</td></tr>
+    <tr><td>${i18n.L('Sidereal year (Sun returns among the stars)', '恒星年（太阳回到恒星间原处）')}</td><td>${f.sidereal_year_d} d</td></tr>
+    <tr><td>${i18n.L('Turns per year relative to the stars minus relative to the Sun', '每年相对恒星的转数减去相对太阳的转数')}</td><td>${f.extra_turn.toFixed(7)} ${i18n.L('(1 plus the precession of the equinox)', '（1 加上春分点的岁差）')}</td></tr>
+    <tr><td>${i18n.L("Sun's daily motion among the stars", '太阳在恒星间的每日移动')}</td><td>${m.min_deg_per_day.toFixed(4)}–${m.max_deg_per_day.toFixed(4)} °/d, ρ = ${m.ratio.toFixed(4)}</td></tr></table>`;
+}
+
+function render() { if (!R) return; stats(); orbit(); kchart(); whatif(); ledger(); facts(); }
+
+Promise.all(['sun_distance', 'ledger'].map(n => fetch(`../results/${n}.json`).then(r => {
+  if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); })))
+  .then(([d, l]) => {
+    R = d; LED = l;
+    const set = (id, v) => document.getElementById(id).value = v;
+    set('k', d.params.k); set('fk', d.kappa.floor_arcsec); set('w', d.w_kms); set('fr', d.params.rho_floor);
+    ['k', 'fk', 'w', 'fr'].forEach(id => document.getElementById(id).addEventListener('input', whatif));
+    document.getElementById('lam').addEventListener('input', orbit);
+    render();
+    i18n.onLangChange(render);
+  })
   .catch(e => {
-    const msg = String(e).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
-    // Both languages in the DOM, so the message follows later language switches.
-    document.getElementById('out').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + msg;
+    document.getElementById('stats').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + esc(e);
   });
 </script>
 </body>

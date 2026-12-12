@@ -39,7 +39,7 @@ structure Vocab where
   rho_hi_c : Nat
   /-- Light reaches an observer moving at v from a direction displaced toward v by v_perp / c. -/
   AberrationLaw : Prop
-  /-- At every time of the year Earth's velocity relative to the Sun equals the classical aberration pattern to within 0.1 km/s. -/
+  /-- For some amplitude K with K over c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s. -/
   TemplateHolds : Prop
   /-- The star frame rotates by less than 1 arcsec per year relative to inertial space. -/
   FrameSteady : Prop
@@ -60,7 +60,7 @@ inductive Field where
   | obs_rho
   /-- LAW[K02] aberration of light at first order in v over c, from a speed of light that is the same in every direction for a moving observer (BIPM; Herrmann et al. 2009; Tobar et al. 2010) -/
   | law_aberration
-  /-- MATH with the aberration law, the pattern and a steady frame, Earth's velocity relative to the Sun is K times the unit vector 90 degrees ahead of the Sun minus its yearly mean, up to 0.1 km/s; its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; at kappa 20.443 and 20.607 arcsec, P 365.255 and 365.258 d widened by the frame rotation, and rho 1.10 this gives 148.58 to 150.94 million km, inside 148.5 to 151.0 -/
+  /-- MATH with the aberration law, the pattern and a steady frame, Earth's velocity relative to the Sun is K times the unit vector 90 degrees west of the Sun minus its yearly mean, up to 0.1 km/s; its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; at kappa 20.443 and 20.607 arcsec, P 365.255 and 365.258 d widened twice by the frame rotation, motion in the ecliptic, and rho 1.10 this gives 148.58 to 150.94 million km, inside 148.5 to 151.0 -/
   | math_distance
   deriving DecidableEq, Repr
 
