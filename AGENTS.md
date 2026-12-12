@@ -172,7 +172,7 @@ python -m pytest                          # 核心库测试 + 各研究的结论
 |---|---|
 | `study.yaml` | 元数据：层级、状态、关联结论、足迹（footprint，必填：尺度、天区模式与数据，有具体天体时列出目标及其坐标来源，并给每个目标（或用 `target_note` 给全部目标）写中英文一句话概述 `note`/`note_zh`，说明它在研究中的角色与结果，天图悬停时显示；`claims check` 检查） |
 | `README.md` | 问题、假设与判据、数据（附大小估计）、方法、结果、审稿意见、开放问题、对话探索入口（第 8 节） |
-| `README.zh.md` | `README.md` 的中文全文译本（以英文为准），节与表格一一对应，同步修改 |
+| `README.zh.md` | `README.md` 的中文全文译本（以英文为准），节与表格一一对应，同步修改（零预设系列不设，README 中英合写） |
 | `log.md` | 研究日志（research log），按时间倒序追加 |
 | `run.py` | `def main(ctx)`，用 `ctx.tap / ctx.http / ctx.save / ctx.log` |
 | `test_conclusions.py` | 读取 `results/`，断言结论仍然成立 |
@@ -184,7 +184,7 @@ python -m pytest                          # 核心库测试 + 各研究的结论
 
 ## 第五条：研究完成标准
 
-- README 已填写完整，中文 `README.zh.md` 已同步。
+- README 已填写完整，中文 `README.zh.md` 已同步（零预设系列为中英合写的单个 README，见第二条）。
 - `run.py` 可以重跑。
 - 测试通过。
 - 网页可用。

@@ -85,6 +85,9 @@ def resolve(name: str) -> Study:
     return hits[0]
 
 
+SERIES_SLUG_RE = re.compile(r"^zd?\d\d-")
+
+
 def next_number() -> int:
     nums = [s.number for s in discover() if s.number is not None]
     return max(nums, default=-1) + 1
@@ -95,7 +98,11 @@ def new(slug: str, title: str, level: str = "L0") -> Study:
     if level not in LEVELS:
         raise SystemExit(f"level must be one of {LEVELS}")
     dest = config.STUDIES / f"{next_number():03d}-{slug}"
-    shutil.copytree(config.TEMPLATE, dest, ignore=shutil.ignore_patterns(".lake", "__pycache__"))
+    ignore = [".lake", "__pycache__"]
+    if SERIES_SLUG_RE.match(slug):
+        # zero-assumption series (plan 030): one interleaved bilingual README, a ledger/ instead of argument/
+        ignore += ["README.zh.md", "argument"]
+    shutil.copytree(config.TEMPLATE, dest, ignore=shutil.ignore_patterns(*ignore))
     for f in dest.rglob("*"):
         if f.is_file() and f.suffix in {".md", ".yaml", ".py", ".html"}:
             text = f.read_text(encoding="utf-8")

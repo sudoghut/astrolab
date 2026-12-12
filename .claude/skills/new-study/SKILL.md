@@ -28,7 +28,7 @@ use `paper-study`: it adds the wiki article and the Lean argument before the pre
 
 ## 1. Pre-register (README sections 1-4, before any `run.py`)
 
-Write `README.md` in English and keep `README.zh.md` (the Chinese companion, from the template) in step:
+Write `README.md` in English and keep `README.zh.md` (the Chinese companion, from the template) in step (zero-assumption series `zNN`/`zdNN`: no `README.zh.md`; `astrolab new` leaves it out and the one README interleaves English and Chinese paragraphs, AGENTS.md section 2):
 same section numbers and tables, updated in the same PR (AGENTS.md bilingual rule).
 
 - **Question**: one precise question; the same sentence as `study.yaml` `question`.
