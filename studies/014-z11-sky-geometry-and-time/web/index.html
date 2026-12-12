@@ -185,7 +185,7 @@ function whatif() {
 
 function ledger() {
   const rows = LED.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td>
-    <td>${e.kind === 'certain' ? `<b class="ok">${i18n.L('certain', '确定')}</b>` : e.kind === 'dialogue_verdict' ? `<span class="muted">${i18n.L('dialogue', '对话')} · ${esc(e.verdict)}</span>` : `<span class="fr">${esc(e.kind)}${e.frontier ? ' · ' + esc(e.frontier) : ''}</span>`}</td>
+    <td>${e.kind === 'certain' ? `<b class="ok">${i18n.L('certain', '确定')}</b>` : e.kind === 'dialogue_verdict' ? `<span class="muted">${i18n.L('dialogue', '对话')} · ${VERDICT(e.verdict)}</span>` : `<span class="fr">${esc(e.kind)}${e.frontier ? ' · ' + esc(e.frontier) : ''}</span>`}</td>
     <td>${i18n.L(esc(e.statement), esc(e.statement_zh))}${e.needs ? `<br><span class="muted">${i18n.L('needs: ' + esc(e.needs), '需要：' + esc(e.needs_zh))}</span>` : ''}</td>
     <td>${e.inputs.map(x => `<span class="tag cls-${esc(x.class)}" title="${esc(x.what || x.ref || '')}">${esc(x.class)}</span>`).join(' ')}</td>
     <td>${e.lean ? `<code>${esc(e.lean)}</code>` : ''}</td></tr>`).join('');
@@ -224,16 +224,23 @@ function hmichart() {
   ].map(([t, v, n, c]) => `<div class="stat"><span>${t}</span><b class="${c}">${esc(v)}</b><span class="muted">${n}</span></div>`).join('');
 }
 
+const VERDICT = x => ({extended: i18n.L('extended', '扩展'), proved: i18n.L('proved', '证明'), refuted: i18n.L('refuted', '证伪'), beyond_frontier: i18n.L('beyond the frontier', '在边界之外')}[x] || esc(x));
+// Chinese renderings of the ledger's paper summaries (the ledger keeps the English text).
+const CLAIM_ZH = {
+  'z11.dlg_de440': 'Park、Folkner、Williams 与 Boggs 2021，AJ 161, 105（DE440/DE441）：用相对论动力学把行星轨道拟合到航天器测距、VLBI、月球激光测距与光学数据上；内行星轨道与 ICRF3 的指向相差约 0.2 mas。Horizons 提供的是 DE441。',
+  'z11.dlg_gaia_acceleration': 'Gaia 合作组、Klioner 等 2021，A&A 649, A9：类星体样源的自行显示每年 5.05 ± 0.35 微角秒的滑移，即太阳系质心的加速度 (2.32 ± 0.16) × 10⁻¹⁰ m/s²，指向赤经 269.1°、赤纬 −31.6°。',
+  'z11.dlg_gaia_crf3': 'Gaia 合作组、Klioner 等 2022，A&A 667, A148：Gaia-CRF3 用约 160 万个类星体样源固定 Gaia EDR3 的转动状态，假定宇宙学距离上的天体平均而言不转动；残余自旋约每年 0.8 微角秒；亮星（G < 13）相对较暗的星最多每年转 80 微角秒（Cantat-Gaudin 与 Brandt 2021）。',
+};
 function dialogue() {
   const d = DLG, st = d.d1_product_stability, v = id => LED.entries.find(e => e.id === id);
-  const verdict = x => ({extended: i18n.L('extended', '扩展'), proved: i18n.L('proved', '证明'), refuted: i18n.L('refuted', '证伪'), beyond_frontier: i18n.L('beyond the frontier', '在边界之外')}[x] || esc(x));
+  const verdict = VERDICT;
   const card = (id, title, body) => { const e = v(id); return `<div class="card" style="margin:.6em 0"><h3>${title} · <span class="${e.verdict === 'refuted' ? 'fr' : 'ok'}">${verdict(e.verdict)}</span></h3>
-    <p class="muted">${esc(e.claim)}</p><p>${body}</p><p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
+    <p class="muted">${i18n.L(esc(e.claim), CLAIM_ZH[id] || esc(e.claim))}</p><p>${body}</p><p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
   document.getElementById('dialogue').innerHTML =
     card('z11.dlg_de440', 'D1 · DE440/DE441 (Park et al. 2021)', i18n.L(
       `How do modern ephemerides know the orbit? By fitting the law of gravitation to radio ranging and VLBI. Our ρ comes from DE441, so we expose that premise; we compare DE441 with our distance (1900: ${d.d1_rbar_1900_mkm.toFixed(3)} million km) and with our gravity-free shape. Using DE441 as a ruler, HMI's radius times the distance stays constant to ${st.peak_to_peak.toExponential(1)} peak to peak over 2020 (annual term ${st.annual_amplitude.toExponential(1)}).`,
       `现代历表怎么知道轨道？把引力定律拟合到无线电测距与 VLBI 上。我们的 ρ 来自 DE441，所以要揭示这一前提；我们把 DE441 与我们的距离（1900 年：${d.d1_rbar_1900_mkm.toFixed(3)} 百万千米）以及不用引力得到的形状对照。以 DE441 为尺子，HMI 半径乘以距离在 2020 年中峰峰变化 ${st.peak_to_peak.toExponential(1)}（周年项 ${st.annual_amplitude.toExponential(1)}）。`)) +
-    card('z11.dlg_gaia_acceleration', 'D2 · Gaia EDR3: acceleration of the Solar System (Klioner et al. 2021)', i18n.L(
+    card('z11.dlg_gaia_acceleration', 'D2 · Gaia EDR3: ' + i18n.L('acceleration of the Solar System', '太阳系的加速度') + ' (Klioner et al. 2021)', i18n.L(
       'The same law as this chapter, aberration, seen over the Galactic year: as the Sun’s velocity slowly turns, distant quasars appear to glide by 5 µas per year. For us it poses a question: is “around 1900” safe? Over 120 years the velocity changes by under 1 m/s.',
       '与本章相同的定律，光行差，只是在银河年的尺度上看：太阳的速度缓慢转向，遥远的类星体看起来每年滑移 5 µas。它向我们提出问题："1900 年前后"的表述稳妥吗？120 年里速度变化不到 1 m/s。')) +
     card('z11.dlg_gaia_crf3', 'D3 · Gaia-CRF3 (Klioner et al. 2022)', i18n.L(
