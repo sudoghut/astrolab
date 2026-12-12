@@ -2,8 +2,8 @@
 Ledger entry z11.au (Z11 README 2.1).
 
 The astronomical unit, the semi-major axis of Earth's orbit, lies between 148.5 and 151.1 million km.
-From z11.sun_distance this needs the classical aberration pattern, a steady star frame and a Kepler
-ellipse with the Sun at a focus: then the longitude-averaged distance is the semi-minor axis b and
+From z11.sun_distance this needs the classical aberration pattern, a steady star frame and Kepler's
+first and second laws: then the longitude-averaged distance is the semi-minor axis b and
 s is the eccentricity e, so the semi-major axis b over the square root of (1 - e e) lies between
 the distance's lower end and its upper end divided by the square root of (1 - s_max s_max). All
 three are hypotheses until Z12 measures the law of gravitation (and the frame is compared with
@@ -28,13 +28,13 @@ inductive Cls where
 structure Vocab where
   /-- Upper end of the ratio of the Sun's fastest to slowest daily motion among the stars, in hundredths. -/
   rho_hi_c : Nat
-  /-- At every time of the year Earth's velocity relative to the Sun equals the classical aberration pattern to within 0.1 km/s. -/
+  /-- For some amplitude K with K over c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s. -/
   TemplateHolds : Prop
   /-- The star frame rotates by less than 1 arcsec per year relative to inertial space. -/
   FrameSteady : Prop
   /-- Averaged over the Sun's longitude, the Earth-Sun distance lies between 148.5 and 151.0 million km. -/
   DistBetween : Prop
-  /-- Earth's orbit is a Kepler ellipse with the Sun at a focus. -/
+  /-- Earth's orbit obeys Kepler's first and second laws: an ellipse with the Sun at a focus, swept at a constant areal rate. -/
   Kepler : Prop
   /-- The semi-major axis of Earth's orbit lies between 148.5 and 151.1 million km. -/
   AuBetween : Prop
@@ -47,11 +47,11 @@ inductive Field where
   | hypo_template
   /-- HYPO the star frame rotates by less than 1 arcsec per year relative to inertial space, which needs the extragalactic frame -/
   | hypo_frame
-  /-- HYPO Earth's orbit is a Kepler ellipse with the Sun at a focus, which needs the law of gravitation (Z12) -/
+  /-- HYPO Earth's orbit obeys Kepler's first and second laws, an ellipse with the Sun at a focus swept at a constant areal rate, which needs the law of gravitation (Z12) -/
   | hypo_kepler
   /-- OBS JPL Horizons, the Sun from the geocentre over 2024: fastest over slowest daily motion, plus a 0.03 floor NUM[results/sun_distance.json:rho.hi <= 1.10] -/
   | obs_rho
-  /-- MATH on a Kepler ellipse the longitude-averaged distance is the semi-minor axis and s is the eccentricity, so the semi-major axis lies between 148.5 and 151.0 / sqrt(1 - s_max s_max) with s_max = (1.10 - 1) / pi, which is below 151.1 million km -/
+  /-- MATH under Kepler first and second laws the longitude-averaged distance is the semi-minor axis and s is the eccentricity, so the semi-major axis lies between 148.5 and 151.0 / sqrt(1 - s_max s_max) with s_max = (1.10 - 1) / pi, which is below 151.1 million km -/
   | math_au
   deriving DecidableEq, Repr
 

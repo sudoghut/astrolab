@@ -40,8 +40,9 @@ def test_preregistered_values():
     mod = run_module()
     assert mod.KAPPA_PRIMARY == KAPPA_PRIMARY
     assert sorted(mod.KAPPA_FLOOR_SET.values()) == sorted(KAPPA_FLOOR_SET)
-    fw = (HERE.parent / "013-z00-zero-assumption-framework" / "framework.yaml").read_text(encoding="utf-8")
-    assert "k: 5 " in fw  # the framework's k
+    import yaml
+    fw = yaml.safe_load((HERE.parent / "013-z00-zero-assumption-framework" / "framework.yaml").read_text(encoding="utf-8"))
+    assert fw["criterion"]["k"] == PINNED["k"]  # the framework's k
 
 
 def test_kappa_interval_recomputed():
@@ -64,7 +65,8 @@ def test_distance_recomputed_and_statement_contains_it():
     assert th["lo_km"] <= d["lo_km"] and th["hi_km"] >= d["hi_km"]
     assert x["statement_lo_mkm"] * 1e6 <= th["lo_km"] and x["statement_hi_mkm"] * 1e6 >= th["hi_km"]
     assert x["au_statement_hi_mkm"] * 1e6 >= th["au_hi_km"]
-    assert d["monotone"] and x["certain"] == (d["lo_km"] > 0)
+    assert d["monotone"] and r["rho"]["max_abs_lat_arcsec"] < 1.0
+    assert x["certain"] == (d["lo_km"] > 0 and r["comparison"]["semi_minor_inside"])
 
 
 def test_thresholds_match_lean():
@@ -113,7 +115,7 @@ def _orbit(lam_of_t, r_of_lam, n=200000):
 
 def _check(lam_of_t, r_of_lam):
     lam, r, vel, dt = _orbit(lam_of_t, r_of_lam)
-    that = np.stack([np.sin(lam), -np.cos(lam)], 1)       # 90 degrees ahead of the Sun direction -shat
+    that = np.stack([np.sin(lam), -np.cos(lam)], 1)       # 90 degrees west of the Sun direction -shat (direction of motion)
     tmean = that.mean(0)
     basis = that - tmean
     K = float((vel * basis).sum() / (basis * basis).sum())  # least-squares template amplitude

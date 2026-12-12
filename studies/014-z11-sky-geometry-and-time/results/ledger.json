@@ -5,8 +5,8 @@
   {
    "id": "z11.sun_distance",
    "kind": "certain",
-   "statement": "Averaged over the Sun's longitude, the Earth-Sun distance lies between 148.5 and 151.0 million km, or at some time of the year Earth's velocity relative to the Sun departs from the classical aberration pattern by more than 0.1 km/s, or the star frame rotates relative to inertial space by more than 1.0 arcsec per year.",
-   "statement_zh": "按太阳黄经平均的日地距离介于 148.5 与 151.0 百万千米之间；或者在一年中的某个时刻，地球相对于太阳的速度偏离经典光行差样式超过 0.1 km/s；或者恒星参考架相对于惯性空间每年转动超过 1.0 角秒。",
+   "statement": "Averaged over the Sun's longitude, the Earth-Sun distance lies between 148.5 and 151.0 million km, or Earth's velocity relative to the Sun departs at some time of the year by more than 0.1 km/s from every classical aberration pattern whose amplitude lies in the measured interval, or the star frame rotates relative to inertial space by more than 1.0 arcsec per year.",
+   "statement_zh": "按太阳黄经平均的日地距离介于 148.5 与 151.0 百万千米之间；或者在一年中的某个时刻，地球相对于太阳的速度偏离每一个幅度在测得区间内的经典光行差样式都超过 0.1 km/s；或者恒星参考架相对于惯性空间每年转动超过 1.0 角秒。",
    "inputs": [
     {
      "class": "O",
@@ -45,13 +45,13 @@
    "id": "z11.velocity_template",
    "kind": "frontier",
    "frontier": "inference",
-   "statement": "At every time of the year Earth's velocity relative to the Sun follows the classical aberration pattern to within 0.1 km/s.",
-   "statement_zh": "一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内遵循经典光行差样式。",
+   "statement": "For some amplitude in the measured aberration interval, Earth's velocity relative to the Sun follows the classical aberration pattern to within 0.1 km/s at every time of the year.",
+   "statement_zh": "存在一个在测得的光行差区间内的幅度，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内遵循经典光行差样式。",
    "inputs": [
     {
      "class": "H",
-     "what": "at every time of the year Earth's velocity relative to the Sun equals the classical aberration pattern K(t_hat - <t_hat>) to within 0.1 km/s",
-     "what_zh": "一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于经典光行差样式 K(t̂ − ⟨t̂⟩)"
+     "what": "for some K with K/c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s",
+     "what_zh": "存在一个 K，K/c 在测得的光行差区间内，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)"
     }
    ],
    "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
@@ -86,8 +86,8 @@
     },
     {
      "class": "H",
-     "what": "at every time of the year Earth's velocity relative to the Sun equals the classical aberration pattern K(t_hat - <t_hat>) to within 0.1 km/s",
-     "what_zh": "一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于经典光行差样式 K(t̂ − ⟨t̂⟩)"
+     "what": "for some K with K/c in the measured aberration interval, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s",
+     "what_zh": "存在一个 K，K/c 在测得的光行差区间内，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)"
     },
     {
      "class": "H",
@@ -102,20 +102,20 @@
     },
     {
      "class": "H",
-     "what": "Earth's orbit is a Kepler ellipse with the Sun at a focus (then the longitude-averaged distance is the semi-minor axis and s is the eccentricity)",
-     "what_zh": "地球轨道是太阳位于一个焦点的开普勒椭圆（这时按黄经平均的距离就是半短轴，s 就是偏心率）"
+     "what": "Kepler's first and second laws for Earth's orbit: an ellipse with the Sun at a focus, swept at a constant areal rate (then the longitude-averaged distance is the semi-minor axis and s is the eccentricity)",
+     "what_zh": "地球轨道满足开普勒第一、第二定律：太阳位于一个焦点的椭圆，面积速度恒定（这时按黄经平均的距离就是半短轴，s 就是偏心率）"
     }
    ],
-   "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler ellipse); the template; a steady frame",
-   "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒椭圆）；样式；参考架不转",
+   "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler's first and second laws); the template; a steady frame",
+   "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒第一、第二定律）；样式；参考架不转",
    "lean": "ledger/AuSemimajor.lean"
   },
   {
    "id": "z11.distance_precision",
    "kind": "frontier",
    "frontier": "measurement",
-   "statement": "From aberration alone the Earth-Sun distance is known to better than the interval 148.5-151.0 million km.",
-   "statement_zh": "只用光行差，日地距离可以定得比 148.5–151.0 百万千米的区间更准。",
+   "statement": "Target beyond the measurement frontier: an interval for the Earth-Sun distance from aberration alone narrower than 148.5-151.0 million km.",
+   "statement_zh": "测量边界之外的目标：只用光行差，把日地距离定在比 148.5–151.0 百万千米更窄的区间内。",
    "inputs": [
     {
      "class": "O",

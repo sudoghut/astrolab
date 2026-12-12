@@ -66,7 +66,7 @@ def kappa_interval(k):
 def ecliptic_longitudes(text):
     """Observer ecliptic longitudes (deg) between $$SOE and $$EOE of a Horizons CSV text reply."""
     body = text.split("$$SOE", 1)[1].split("$$EOE", 1)[0]
-    lons = []
+    lons, lats = [], []
     for line in body.strip().splitlines():
         cells = [c.strip() for c in line.split(",")]
         nums = []
@@ -75,8 +75,9 @@ def ecliptic_longitudes(text):
                 nums.append(float(c))
             except ValueError:
                 continue
-        lons.append(nums[0])  # quantity 31: ObsEcLon, ObsEcLat; the first number is the longitude
-    return lons
+        lons.append(nums[0])  # quantity 31: ObsEcLon, ObsEcLat
+        lats.append(nums[1])
+    return lons, lats
 
 
 def daily_motion_ratio(lons):
@@ -100,7 +101,8 @@ def distance_bounds(kappa_lo, kappa_hi, year_lo_d, year_hi_d, rho_hi, w_kms, ome
     s_max = (rho_hi - 1) / math.pi
     k_lo, k_hi = kappa_lo * ARCSEC * C_KMS, kappa_hi * ARCSEC * C_KMS
     frame_frac = omega_arcsec_per_yr * ARCSEC / (2 * math.pi)
-    p_lo, p_hi = year_lo_d * DAY_S * (1 - frame_frac), year_hi_d * DAY_S * (1 + frame_frac)
+    # the rotation enters twice, in P and in the measured longitudes (README 4.1 step 3)
+    p_lo, p_hi = year_lo_d * DAY_S * (1 - 2 * frame_frac), year_hi_d * DAY_S * (1 + 2 * frame_frac)
     lo = p_lo / (2 * math.pi) * (k_lo * (1 - s_max ** 2) - w_kms)
     hi = p_hi / (2 * math.pi) * (k_hi + w_kms)
     return {"K_lo_kms": k_lo, "K_hi_kms": k_hi, "s_max": s_max, "frame_frac": frame_frac,
@@ -136,19 +138,19 @@ def z11_ledger(fw_version, d, certain):
     math_in = {"class": "M", "what": "kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a "
                                      "steady frame, the bound s <= (rho - 1)/pi; monotone interval arithmetic",
                "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；单调区间算术"}
-    template_h = {"class": "H", "what": f"at every time of the year Earth's velocity relative to the Sun equals the classical "
-                                        f"aberration pattern K(t_hat - <t_hat>) to within {w} km/s",
-                  "what_zh": f"一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内等于经典光行差样式 K(t̂ − ⟨t̂⟩)"}
+    template_h = {"class": "H", "what": f"for some K with K/c in the measured aberration interval, at every time of the year "
+                                        f"Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within {w} km/s",
+                  "what_zh": f"存在一个 K，K/c 在测得的光行差区间内，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内等于样式 K(t̂ − ⟨t̂⟩)"}
     frame_h = {"class": "H", "what": f"the star frame rotates by less than {om} arcsec per year relative to inertial space",
                "what_zh": f"恒星参考架相对于惯性空间每年转动不到 {om} 角秒"}
     distance = {
         "id": "z11.sun_distance", "kind": "certain" if certain else "frontier",
         "statement": f"Averaged over the Sun's longitude, the Earth-Sun distance lies between {lo_m} and {hi_m} million km, "
-                     f"or at some time of the year Earth's velocity relative to the Sun departs from the classical "
-                     f"aberration pattern by more than {w} km/s, or the star frame rotates relative to inertial space "
+                     f"or Earth's velocity relative to the Sun departs at some time of the year by more than {w} km/s from every "
+                     f"classical aberration pattern whose amplitude lies in the measured interval, or the star frame rotates relative to inertial space "
                      f"by more than {om} arcsec per year.",
         "statement_zh": f"按太阳黄经平均的日地距离介于 {lo_m} 与 {hi_m} 百万千米之间；或者在一年中的某个时刻，地球相对于太阳的速度"
-                        f"偏离经典光行差样式超过 {w} km/s；或者恒星参考架相对于惯性空间每年转动超过 {om} 角秒。",
+                        f"偏离每一个幅度在测得区间内的经典光行差样式都超过 {w} km/s；或者恒星参考架相对于惯性空间每年转动超过 {om} 角秒。",
         "inputs": [kappa_in, year_in, rho_in, k02, math_in],
         "lean": "ledger/SunDistance.lean",
     }
@@ -158,9 +160,9 @@ def z11_ledger(fw_version, d, certain):
         distance.pop("lean")
     template = {
         "id": "z11.velocity_template", "kind": "frontier", "frontier": "inference",
-        "statement": f"At every time of the year Earth's velocity relative to the Sun follows the classical aberration "
-                     f"pattern to within {w} km/s.",
-        "statement_zh": f"一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内遵循经典光行差样式。",
+        "statement": f"For some amplitude in the measured aberration interval, Earth's velocity relative to the Sun follows "
+                     f"the classical aberration pattern to within {w} km/s at every time of the year.",
+        "statement_zh": f"存在一个在测得的光行差区间内的幅度，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内遵循经典光行差样式。",
         "inputs": [template_h],
         "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, "
                  "including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
@@ -180,17 +182,19 @@ def z11_ledger(fw_version, d, certain):
         "statement": f"The astronomical unit, the semi-major axis of Earth's orbit, lies between {lo_m} and {au_hi_m} million km.",
         "statement_zh": f"天文单位（地球轨道的半长轴）介于 {lo_m} 与 {au_hi_m} 百万千米之间。",
         "inputs": [{"class": "DER", "ref": "z11.sun_distance"}, template_h, frame_h, rho_in,
-                   {"class": "H", "what": "Earth's orbit is a Kepler ellipse with the Sun at a focus (then the "
-                                          "longitude-averaged distance is the semi-minor axis and s is the eccentricity)",
-                    "what_zh": "地球轨道是太阳位于一个焦点的开普勒椭圆（这时按黄经平均的距离就是半短轴，s 就是偏心率）"}],
-        "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler ellipse); the template; a steady frame",
-        "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒椭圆）；样式；参考架不转",
+                   {"class": "H", "what": "Kepler's first and second laws for Earth's orbit: an ellipse with the Sun at a focus, "
+                                          "swept at a constant areal rate (then the longitude-averaged distance is the "
+                                          "semi-minor axis and s is the eccentricity)",
+                    "what_zh": "地球轨道满足开普勒第一、第二定律：太阳位于一个焦点的椭圆，面积速度恒定（这时按黄经平均的距离就是半短轴，s 就是偏心率）"}],
+        "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler's first and second laws); the template; a steady frame",
+        "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒第一、第二定律）；样式；参考架不转",
         "lean": "ledger/AuSemimajor.lean",
     }
     precision = {
         "id": "z11.distance_precision", "kind": "frontier", "frontier": "measurement",
-        "statement": f"From aberration alone the Earth-Sun distance is known to better than the interval {lo_m}-{hi_m} million km.",
-        "statement_zh": f"只用光行差，日地距离可以定得比 {lo_m}–{hi_m} 百万千米的区间更准。",
+        "statement": f"Target beyond the measurement frontier: an interval for the Earth-Sun distance from aberration alone "
+                     f"narrower than {lo_m}-{hi_m} million km.",
+        "statement_zh": f"测量边界之外的目标：只用光行差，把日地距离定在比 {lo_m}–{hi_m} 百万千米更窄的区间内。",
         "inputs": [kappa_in],
         "needs": "aberration determinations whose systematics are bounded independently: the classical programmes "
                  f"disagree by up to {d['kappa_floor_arcsec']:.3f} arcsec, far beyond their stated errors",
@@ -213,7 +217,9 @@ def main(ctx):
     url = HORIZONS.format(start=PARAMS["horizons_start"], stop=PARAMS["horizons_stop"])
     text = Path(ctx.http(url, label="JPL Horizons: Sun ecliptic longitude", max_bytes=200_000)).read_text(
         encoding="utf-8", errors="replace")
-    motion = daily_motion_ratio(ecliptic_longitudes(text))
+    lons, lats = ecliptic_longitudes(text)
+    motion = daily_motion_ratio(lons)
+    motion["max_abs_lat_arcsec"] = max(abs(b) for b in lats) * 3600  # planarity (README 4.1 step 3)
     rho_hi = motion["ratio"] + rho_floor
     motion.update(floor=rho_floor, hi=rho_hi)
     ctx.log(f"daily motion {motion['min_deg_per_day']:.5f} .. {motion['max_deg_per_day']:.5f} deg/day over "
@@ -226,11 +232,13 @@ def main(ctx):
     stmt_lo = math.floor(d_th["lo_km"] / 1e5) / 10      # million km, rounded outward to 0.1
     stmt_hi = math.ceil(d_th["hi_km"] / 1e5) / 10
     au_hi = math.ceil(d_th["au_hi_km"] / 1e5) / 10
-    certain = d["lo_km"] > 0 and d["monotone"] and math.isfinite(d["hi_km"])
+    measured = d["lo_km"] > 0 and d["monotone"] and math.isfinite(d["hi_km"]) and motion["max_abs_lat_arcsec"] < 1.0
+    semi_minor = IAU_AU_KM * math.sqrt(1 - ECC_COMPARE ** 2)
+    # README 2.1: a certain interval that excluded the comparison value is demoted
+    certain = measured and stmt_lo * 1e6 <= semi_minor <= stmt_hi * 1e6
     ctx.log(f"distance: {d['lo_km'] / 1e6:.3f} .. {d['hi_km'] / 1e6:.3f} million km; from Lean thresholds "
             f"{d_th['lo_km'] / 1e6:.3f} .. {d_th['hi_km'] / 1e6:.3f}; statement {stmt_lo} .. {stmt_hi}")
 
-    semi_minor = IAU_AU_KM * math.sqrt(1 - ECC_COMPARE ** 2)
     comparison = {"iau_au_km": IAU_AU_KM, "semi_minor_km": semi_minor, "ecc_compare": ECC_COMPARE,
                   "semi_minor_inside": stmt_lo * 1e6 <= semi_minor <= stmt_hi * 1e6,
                   "au_inside_au_interval": stmt_lo * 1e6 <= IAU_AU_KM <= au_hi * 1e6,
