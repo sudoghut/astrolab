@@ -91,9 +91,9 @@ If none succeeds, A stays on the frontier as a ledger entry with what it has bee
 
 ### 2.5 Elimination: provisional working method (v1) · 排除法：暂行工作方法（v1）
 
-This method is provisional (`provisional-v1`). It is applied and settled with the user in the first units that need it (for example Z14, the Sun's energy source); until then, entries obtained by elimination carry `resolution.method_version: provisional-v1` and are reviewed again when the method is settled.
+This method is provisional (`provisional-v1`). It is applied and settled with the user in the first units that need it (for example Z14, the Sun's energy source); until then, an attempt by elimination is recorded as `in_resolution` with `resolution.method_version: provisional-v1`, even when step 5 would give *eliminated*; it becomes `certain` only after the method is settled and the entry is reviewed again.
 
-本方法是暂行的（`provisional-v1`）。在最先用到它的单元（例如 Z14 太阳的能源）中实际应用，并与用户一起定稿；在此之前，用排除法得到的条目标 `resolution.method_version: provisional-v1`，方法定稿时复核。
+本方法是暂行的（`provisional-v1`）。在最先用到它的单元（例如 Z14 太阳的能源）中实际应用，并与用户一起定稿；在此之前，用排除法的尝试记为 `in_resolution`，标 `resolution.method_version: provisional-v1`，即使第 5 步给出*已排除*也是如此；方法定稿并复核该条目之后才能成为 `certain`。
 
 1. **State the target** A as a claim about a quantity or a class of mechanisms. A is the one cell of the partition that is not to be excluded; every other cell is "not A".
    **陈述目标**：把 A 写成关于一个量或一类机制的断言。A 是划分中唯一不被排除的格子；其余每个格子都是"非 A"。
@@ -144,10 +144,10 @@ Dialogue studies (`zdNN`) confront results of the last five years, inside and ou
   **F1** 总纲 v1 结构有效：类别与 k 如上；每个知识块恰在一个单元进入；没有单元引入超过两个知识块；前置关系构成有向无环图（DAG）（`ledger.framework_errors` 为空）。
 - **F2** the series ledgers are valid (`ledger.ledger_errors` is empty), including Z00's own examples.
   **F2** 系列账本有效（`ledger.ledger_errors` 为空），包括 Z00 自己的示例。
-- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago, or the uranium decay rates were not constant over that time*. The disjunction is forced by C1: the U-238 and U-235 decay constants are measured in the laboratory over decades (`L` there), and their constancy over billions of years is an extrapolation (`E`) that Z13 is to resolve. Under the laboratory decay constants, the lower bound is computed by monotone interval arithmetic through the Pb–Pb age equation, R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U: the measured ratio is taken at the age 4567.30 − 5·0.16 Myr, each half-life at its ±5σ ends (4.4683 ± 5·0.0024 Gyr, 0.70381 ± 5·0.00048 Gyr), the worst of the four corners is kept, and δ_sys = 10 Myr is subtracted for what is not propagated (uranium isotope ratio, the kind of Connelly's ±0.16). Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
-  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率在这段时间里并不恒定*。析取式是 C1 迫使的：U-238 与 U-235 的衰变常数在实验室中测量了几十年（在那里是 `L`），它们在数十亿年间不变是外推（`E`），留给 Z13 消解。在实验室衰变常数下，下限用单调区间算术通过 Pb–Pb 年龄方程 R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U 计算：测得的比值取在年龄 4567.30 − 5·0.16 Myr 处，两个半衰期各取 ±5σ 的端点（4.4683 ± 5·0.0024 Gyr、0.70381 ± 5·0.00048 Gyr），保留四个角中最坏的一个，再减去 δ_系统 = 10 Myr，涵盖没有传播的部分（铀同位素比、Connelly ±0.16 的误差类型）。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
-- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus two extrapolations: the decay rates were constant, and the Sun formed no later than the oldest solids; Lean must prove `certain_insufficient`.
-  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上两条外推：衰变率恒定，以及太阳不晚于最老的固体形成；Lean 必须证明 `certain_insufficient`。
+- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago, or the uranium decay rates were not constant over that time, or the U–Pb system of the dated inclusions was not closed*. The disjunction is forced by C1: the U-238 and U-235 decay constants are measured in the laboratory over decades (`L` there), so their constancy over billions of years is an extrapolation (`E`); and reading a Pb–Pb ratio as an age assumes the inclusions stayed closed to uranium and lead with initial lead correctly removed (a model, `H`). Z13 is to resolve both. Under the laboratory decay constants, the lower bound is computed by monotone interval arithmetic through the Pb–Pb age equation, R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U: the measured ratio is taken at the age 4567.30 − 5·0.16 Myr, each half-life at its ±5σ ends (4.4683 ± 5·0.0024 Gyr, 0.70381 ± 5·0.00048 Gyr), the worst of the four corners is kept, and δ_sys = 10 Myr is subtracted for what is not propagated (uranium isotope ratio, the kind of Connelly's ±0.16). Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
+  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者所测包体的 U–Pb 体系并不封闭*。析取式是 C1 迫使的：U-238 与 U-235 的衰变常数在实验室中测量了几十年（在那里是 `L`），它们在数十亿年间不变是外推（`E`）；把 Pb–Pb 比值读成年龄，又假定包体对铀和铅保持封闭、初始铅扣除正确（模型，`H`）。两者都留给 Z13 消解。在实验室衰变常数下，下限用单调区间算术通过 Pb–Pb 年龄方程 R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U 计算：测得的比值取在年龄 4567.30 − 5·0.16 Myr 处，两个半衰期各取 ±5σ 的端点（4.4683 ± 5·0.0024 Gyr、0.70381 ± 5·0.00048 Gyr），保留四个角中最坏的一个，再减去 δ_系统 = 10 Myr，涵盖没有传播的部分（铀同位素比、Connelly ±0.16 的误差类型）。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
+- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus two extrapolations and a model: the decay rates were constant, the inclusions stayed closed, and the Sun formed no later than the oldest solids; Lean must prove `certain_insufficient`.
+  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上两条外推与一个模型：衰变率恒定、包体保持封闭，以及太阳不晚于最老的固体形成；Lean 必须证明 `certain_insufficient`。
 
 X1 and X2 illustrate the format; they anticipate unit Z13, which will redo them with its own pre-registration.
 
@@ -155,9 +155,9 @@ X1、X2 用来示范格式；它们预告了单元 Z13，Z13 会用自己的预�
 
 ## 3. Data (with size estimate) · 数据（附大小估计）
 
-Z00 fetches nothing. Its inputs are verified constants (compressed products), checked against primary sources on 2026-12-12 [V] (details in `log.md`).
+Z00 fetches nothing. Its inputs are verified constants (compressed products), checked against primary sources on 2026-12-12 [V] (details in `log.md`). X1 assumes Connelly et al. 2012 computed their age with the Jaffey decay constants; if a larger λ235 was used, the Jaffey-equivalent age is older and the bound stays conservative (to be checked when Z13 redoes X1).
 
-Z00 不取数据。输入是已核实的常数（压缩数据产品），2026-12-12 对照原始出处核实 [V]（细节见 `log.md`）。
+Z00 不取数据。输入是已核实的常数（压缩数据产品），2026-12-12 对照原始出处核实 [V]（细节见 `log.md`）。X1 假定 Connelly 等 2012 用 Jaffey 衰变常数算出年龄；若他们用了更大的 λ235，换算到 Jaffey 常数的年龄更老，下限仍然保守（Z13 重做 X1 时核对）。
 
 | Input · 输入 | Source · 出处 | Selection · 选择 | Est. rows / size · 预估行数与大小 |
 |---|---|---|---|
@@ -196,8 +196,8 @@ Units go from near to far and from simple to complex; codes are `Z` + part + uni
 | Z42 | Redshift and expansion · 红移与膨胀 | — | Z23, Z41 |
 | Z43 | Masses of galaxies · 星系的质量 | K11 | Z32, Z42 |
 | Z51 | The cosmic microwave background · 宇宙微波背景 | K12 | Z42 |
-| Z52 | Age and expansion history · 宇宙的年龄与膨胀史 | — | Z13, Z33, Z42, Z51 |
-| Z53 | Origin of the light elements · 轻元素的起源 | K13 | Z14, Z51 |
+| Z52 | Age and expansion history · 宇宙的年龄与膨胀史 | — | Z13, Z33, Z42, Z43, Z51 |
+| Z53 | Origin of the light elements · 轻元素的起源 | K13 | Z14, Z43, Z51 |
 | Z54 | The first galaxies · 最早的星系 | — | Z42, Z52 |
 | Z61 | Compact objects · 致密天体 | — | Z24, Z25, Z43 |
 | Z62 | Gravitational waves · 引力波 | — | Z61 |

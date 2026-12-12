@@ -249,6 +249,16 @@ def test_new_study_from_template(tmp_path, monkeypatch):
     assert "{{" not in (s.path / "README.zh.md").read_text(encoding="utf-8")
     assert study.new("second", "Second").id == "001-second"
     assert study.resolve("1").id == "001-second"
+    assert (s.path / "argument").is_dir()
+
+
+def test_new_series_study_skips_companion(tmp_path, monkeypatch):
+    """Zero-assumption series (plan 030): no README.zh.md and no argument/ are copied."""
+    monkeypatch.setattr(config, "STUDIES", tmp_path / "studies")
+    monkeypatch.setattr(config, "TEMPLATE", Path(__file__).parent.parent / "studies" / "_template")
+    s = study.new("z11-sky-geometry", "Zero-assumption Z11", "X")
+    assert (s.path / "README.md").exists()
+    assert not (s.path / "README.zh.md").exists() and not (s.path / "argument").exists()
 
 
 def test_repo_claims_valid():
