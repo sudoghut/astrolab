@@ -1,0 +1,31 @@
+{
+ "framework_version": "v1",
+ "params": {
+  "k": 5,
+  "w_kms": 0.1,
+  "omega_arcsec_per_yr": 1.0,
+  "year_floor_d": 0.001,
+  "rho_floor": 0.03,
+  "horizons_start": "2024-01-01",
+  "horizons_stop": "2025-01-01"
+ },
+ "certain": true,
+ "distance_mkm": [
+  148.5,
+  151.0
+ ],
+ "au_mkm": [
+  148.5,
+  151.1
+ ],
+ "kappa_arcsec": [
+  20.4431,
+  20.6069
+ ],
+ "rho_hi": 1.09935,
+ "s_max": 0.03163,
+ "semi_minor_inside": true,
+ "au_inside": true,
+ "ledger_ok": true,
+ "errors": []
+}

@@ -2,12 +2,21 @@
 
 Run the study first: python -m astrolab run 014-z11-sky-geometry-and-time
 """
+import importlib.util
 import json
+import math
 from pathlib import Path
 
+import numpy as np
 import pytest
 
-RESULTS = Path(__file__).parent / "results"
+HERE = Path(__file__).parent
+RESULTS = HERE / "results"
+
+# Pre-registered values (README sections 2-4, framework v1); a change here is an amendment.
+PINNED = {"k": 5, "w_kms": 0.1, "omega_arcsec_per_yr": 1.0, "year_floor_d": 0.001, "rho_floor": 0.03}
+KAPPA_PRIMARY = (20.525, 0.0043)
+KAPPA_FLOOR_SET = [20.489, 20.475, 20.479, 20.511, 20.528, 20.5120, 20.511, 20.4859, 20.521]
 
 
 def load(name):
@@ -17,5 +26,125 @@ def load(name):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_summary_exists():
-    assert load("summary")
+def run_module():
+    spec = importlib.util.spec_from_file_location("z11_run", HERE / "run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_preregistered_values():
+    r = load("sun_distance")
+    for key, val in PINNED.items():
+        assert r["params"][key] == val, key
+    mod = run_module()
+    assert mod.KAPPA_PRIMARY == KAPPA_PRIMARY
+    assert sorted(mod.KAPPA_FLOOR_SET.values()) == sorted(KAPPA_FLOOR_SET)
+    fw = (HERE.parent / "013-z00-zero-assumption-framework" / "framework.yaml").read_text(encoding="utf-8")
+    assert "k: 5 " in fw  # the framework's k
+
+
+def test_kappa_interval_recomputed():
+    r = load("sun_distance")["kappa"]
+    kp, pe = KAPPA_PRIMARY
+    half = PINNED["k"] * 1.4826 * pe + max(abs(x - kp) for x in KAPPA_FLOOR_SET)
+    assert math.isclose(r["lo_arcsec"], kp - half, abs_tol=1e-9)
+    assert math.isclose(r["hi_arcsec"], kp + half, abs_tol=1e-9)
+
+
+def test_distance_recomputed_and_statement_contains_it():
+    r = load("sun_distance")
+    mod = run_module()
+    d = mod.distance_bounds(r["kappa"]["lo_arcsec"], r["kappa"]["hi_arcsec"], r["year"]["lo_d"], r["year"]["hi_d"],
+                            r["rho"]["ratio"] + PINNED["rho_floor"], PINNED["w_kms"], PINNED["omega_arcsec_per_yr"])
+    x = r["distance"]
+    assert math.isclose(d["lo_km"], x["lo_km"], rel_tol=1e-12) and math.isclose(d["hi_km"], x["hi_km"], rel_tol=1e-12)
+    # the Lean thresholds are outward roundings, and the statement contains the threshold interval
+    th = x["from_thresholds"]
+    assert th["lo_km"] <= d["lo_km"] and th["hi_km"] >= d["hi_km"]
+    assert x["statement_lo_mkm"] * 1e6 <= th["lo_km"] and x["statement_hi_mkm"] * 1e6 >= th["hi_km"]
+    assert x["au_statement_hi_mkm"] * 1e6 >= th["au_hi_km"]
+    assert d["monotone"] and x["certain"] == (d["lo_km"] > 0)
+
+
+def test_thresholds_match_lean():
+    r = load("sun_distance")
+    th = r["thresholds"]
+    assert th == {"kappa_lo_mas": 20443, "kappa_hi_mas": 20607, "year_lo_md": 365255, "year_hi_md": 365258,
+                  "rho_hi_c": 110}
+    lean = (HERE / "ledger" / "SunDistance.lean").read_text(encoding="utf-8")
+    lo, hi = r["distance"]["statement_lo_mkm"], r["distance"]["statement_hi_mkm"]
+    assert f"between {lo} and {hi} million km" in lean
+    au = (HERE / "ledger" / "AuSemimajor.lean").read_text(encoding="utf-8")
+    assert f"between {lo} and {r['distance']['au_statement_hi_mkm']} million km" in au
+
+
+def test_ledger_verdicts():
+    led = load("ledger")
+    kinds = {e["id"]: (e["kind"], e.get("frontier")) for e in led["entries"]}
+    assert kinds == {"z11.sun_distance": ("certain", None), "z11.velocity_template": ("frontier", "inference"),
+                     "z11.star_frame": ("frontier", "inference"), "z11.au": ("frontier", "inference"),
+                     "z11.distance_precision": ("frontier", "measurement")}
+
+
+def test_comparison_inside():
+    """README 2.1: a certain interval that excluded the IAU-implied semi-minor axis would be demoted."""
+    c = load("sun_distance")["comparison"]
+    assert c["semi_minor_inside"] and c["au_inside_au_interval"]
+
+
+def test_extra_turn_per_year():
+    f = load("sun_distance")["facts"]
+    assert abs(f["extra_turn"] - 1) < 1e-4
+
+
+# --- README 4.4: the identity and the bound on simulated closed orbits (no results needed) ---
+
+def _orbit(lam_of_t, r_of_lam, n=200000):
+    """Earth relative to the Sun at -r shat(lam); returns lam, r, the velocity and the time step."""
+    t = np.linspace(0.0, 1.0, n, endpoint=False)
+    dt = 1.0 / n
+    lam = lam_of_t(t)
+    r = r_of_lam(lam)
+    pos = -r[:, None] * np.stack([np.cos(lam), np.sin(lam)], 1)
+    vel = (np.roll(pos, -1, 0) - np.roll(pos, 1, 0)) / (2 * dt)
+    return lam, r, vel, dt
+
+
+def _check(lam_of_t, r_of_lam):
+    lam, r, vel, dt = _orbit(lam_of_t, r_of_lam)
+    that = np.stack([np.sin(lam), -np.cos(lam)], 1)       # 90 degrees ahead of the Sun direction -shat
+    tmean = that.mean(0)
+    basis = that - tmean
+    K = float((vel * basis).sum() / (basis * basis).sum())  # least-squares template amplitude
+    w = float(np.abs(((vel - K * basis) * that).sum(1)).max())
+    lam_u = np.unwrap(lam)
+    dlam = np.gradient(lam_u, dt)
+    r_bar = float((r * dlam).sum() * dt / (2 * np.pi))
+    s = float(np.linalg.norm(tmean))
+    rho = float(dlam.max() / dlam.min())
+    base = K * (1 - s * s) / (2 * np.pi)
+    assert base - w / (2 * np.pi) - 1e-6 <= r_bar <= base + w / (2 * np.pi) + 1e-6
+    assert s <= (rho - 1) / np.pi + 1e-9
+    return w, K
+
+
+def test_identity_kepler_orbit():
+    e = 0.0167
+
+    def lam_of_t(t):
+        M = 2 * np.pi * t
+        E = M.copy()
+        for _ in range(40):
+            E = E - (E - e * np.sin(E) - M) / (1 - e * np.cos(E))
+        return 2 * np.arctan2(np.sqrt(1 + e) * np.sin(E / 2), np.sqrt(1 - e) * np.cos(E / 2))
+
+    w, K = _check(lam_of_t, lambda lam: (1 - e * e) / (1 + e * np.cos(lam)))
+    assert w < 1e-6 * K  # Kepler: the template holds exactly
+
+
+@pytest.mark.parametrize("amp", [0.03, 0.12])
+def test_identity_non_kepler_orbits(amp):
+    w, K = _check(lambda t: 2 * np.pi * t + amp * np.sin(2 * np.pi * t) + 0.02 * np.sin(6 * np.pi * t + 1),
+                  lambda lam: 1 + 0.02 * np.cos(2 * lam) + 0.01 * np.sin(lam))
+    assert w > 1e-4 * K  # a non-Kepler orbit departs from the template, and the bound still holds

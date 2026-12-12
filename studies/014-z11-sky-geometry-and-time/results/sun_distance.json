@@ -1,0 +1,96 @@
+{
+ "params": {
+  "k": 5,
+  "w_kms": 0.1,
+  "omega_arcsec_per_yr": 1.0,
+  "year_floor_d": 0.001,
+  "rho_floor": 0.03,
+  "horizons_start": "2024-01-01",
+  "horizons_stop": "2025-01-01"
+ },
+ "kappa": {
+  "primary_arcsec": 20.525,
+  "sigma_arcsec": 0.006375179999999999,
+  "floor_arcsec": 0.04999999999999716,
+  "floor_from": "Spencer Jones, radial velocities 1906-08",
+  "half_width_arcsec": 0.08187589999999716,
+  "lo_arcsec": 20.443124100000002,
+  "hi_arcsec": 20.606875899999995,
+  "floor_set": {
+   "Spencer Jones, Cookson floating zenith telescope 1911-36": 20.489,
+   "Spencer Jones, radial velocities 1906-08": 20.475,
+   "Morgan, USNO transit 1908-25": 20.479,
+   "Guinot, Paris astrolabe 1956-61": 20.511,
+   "Sevarlic, Belgrade zenith telescope 1949-57": 20.528,
+   "Kulikov, Pulkovo zenith telescope 1915-29": 20.512,
+   "Romanskaja, Pulkovo zenith telescope 1929-41": 20.511,
+   "Struve 1840-42, re-reduced by Vashchilina": 20.4859,
+   "Chandler 1903, mean of 43 determinations": 20.521
+  }
+ },
+ "year": {
+  "value_d": 365.256363004,
+  "floor_d": 0.001,
+  "lo_d": 365.255363004,
+  "hi_d": 365.25736300399996
+ },
+ "rho": {
+  "n_days": 366,
+  "min_deg_per_day": 0.9535154999999804,
+  "max_deg_per_day": 1.0196445999999924,
+  "mean_deg_per_day": 0.9857230021857923,
+  "ratio": 1.069352936580489,
+  "floor": 0.03,
+  "hi": 1.099352936580489
+ },
+ "w_kms": 0.1,
+ "omega_arcsec_per_yr": 1.0,
+ "distance": {
+  "K_lo_kms": 29.712749036770365,
+  "K_hi_kms": 29.9507516098565,
+  "s_max": 0.03162502193496084,
+  "frame_frac": 7.71604938271605e-07,
+  "monotone": true,
+  "lo_km": 148584266.49751383,
+  "hi_km": 150934502.41914794,
+  "au_hi_km": 151010037.0513859,
+  "from_thresholds": {
+   "K_lo_kms": 29.712568665505312,
+   "K_hi_kms": 29.950931981121553,
+   "s_max": 0.031830988618379095,
+   "frame_frac": 7.71604938271605e-07,
+   "monotone": true,
+   "lo_km": 148581263.32843632,
+   "hi_km": 150935671.5874975,
+   "au_hi_km": 151012194.64745796
+  },
+  "statement_lo_mkm": 148.5,
+  "statement_hi_mkm": 151.0,
+  "au_statement_hi_mkm": 151.1,
+  "certain": true
+ },
+ "thresholds": {
+  "kappa_lo_mas": 20443,
+  "kappa_hi_mas": 20607,
+  "year_lo_md": 365255,
+  "year_hi_md": 365258,
+  "rho_hi_c": 110
+ },
+ "comparison": {
+  "iau_au_km": 149597870.7,
+  "semi_minor_km": 149577008.57025895,
+  "ecc_compare": 0.0167,
+  "semi_minor_inside": true,
+  "au_inside_au_interval": true,
+  "kappa_iau1976_arcsec": 20.49552,
+  "kappa_iau1976_inside": true
+ },
+ "facts": {
+  "sidereal_day_s": 86164.09053083288,
+  "sidereal_year_d": 365.256363004,
+  "turns_vs_stars_per_year": 366.25640181570606,
+  "turns_vs_sun_per_year": 365.256363004,
+  "extra_turn": 1.0000388117060766,
+  "note": "the IERS sidereal day is referred to the moving equinox, so the extra turn differs from 1 by the precession of the equinox over a sidereal year"
+ }
+}
