@@ -55,7 +55,7 @@ NNN-<类型>_<核心内容>.md
 | 027 | plan | [M11 Radcliffe 波的振荡（T-020，研究 011，论文研究）](027-plan_m11-radcliffe-wave-oscillation-paper-study.md) | 完成 |
 | 028 | plan | [M12 银河系贫而老的核心（T-021，研究 012，论文研究）](028-plan_m12-poor-old-heart-paper-study.md) | 完成 |
 | 029 | plan | [过大来源记录的摘要格式（T-071）](029-plan_digested-provenance-for-oversized-query-logs.md) | 完成 |
-| 030 | plan | [从零建构的天文学：确定性账本与确定性边界（T-098，研究 013）](030-plan_ground-up-astronomy-certainty-ledger-and-frontier-from-direct-observations.md) | 草案 |
+| 030 | plan | [从零建构的天文学：确定性账本、确定性边界与假设的消解（T-098，研究 013）](030-plan_ground-up-astronomy-certainty-ledger-and-frontier-from-direct-observations.md) | 草案 |
 
 ## 术语约定
 
