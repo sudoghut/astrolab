@@ -6,6 +6,8 @@
 
 ## 进行中（Doing）
 
+- [ ] **T-101** 合并到 main 后由 CI 自动发布网站与 Wiki · 登记 2026-12-12 · 分支 chore/t101-ci-auto-publish · 计划 [025](design/025-plan_github-pages-static-site-for-atlas-and-study-pages.md)
+  - 计划：`pages.yml` 增加 push 到 `main` 的触发（保留手动触发）；新增 `wiki.yml`，`docs/wiki/` 在 `main` 上变化时把 `*.md` 复制到 Wiki 仓库并推送（只增改不删，没有变化不提交）；同步修改 AGENTS.md 第二、三、四条、根 README（中英）、`paper-study` 与 `new-study` 技能、计划 025 的执行记录；合并后核对两条工作流实际运行成功。用户 2026-12-12 决定（选方案 A）。
 
 ## 下一步（Next）
 
