@@ -12,6 +12,7 @@
 
 ## 2026-12
 
+- [x] **T-104** 零预设 Z11 按总纲 v2 重写（试点）：逐步推导的教材、与近五年研究的对话、探索 · 完成 2026-12-12 · PR #114 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — Wiki 一章按教材标准重写（逐步推导，读者闸 3 轮）；对话 DE440/DE441 判定扩展，Gaia 加速度与 Gaia-CRF3 在边界之外（文献闸核实全文）；探索由 SDO/HMI 太阳边缘半径，不用引力确定 2020 年每日取样的地球最远与最近距离之比 1.031–1.0371（析取式，Lean 证明 `certain_sufficient`），DE441 的 1.03402 在区间内；独立审稿后修订 4 写明 ε 析取支覆盖拟合的缓慢误差、加光行差下限与覆盖前提，第 2 闸后陈述改为针对每日取样；推导层数值不变
 - [x] **T-103** 零预设总纲 v2：每个单元三层（推导、对话、探索）与教材标准 · 完成 2026-12-12 · PR #113 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — 计划 030 新增第 3.6 节，Z00 修订 1 升级为总纲 v2；账本的单向规则改为按条目执行，主线单元可以有对话判定条目；Z00 与 Z11 在 v2 下重跑，数值不变；双闸通过
 
 - [-] **T-102** Z11 手册文章去掉审查经过 · 放弃 2026-12-12 — 只在已关闭的 PR #112 上开过；用户与 Claude 讨论后决定改总纲的教材标准并整章重写 Z11，由 T-103、T-104 取代
