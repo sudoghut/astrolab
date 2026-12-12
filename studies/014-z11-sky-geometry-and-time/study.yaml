@@ -1,24 +1,20 @@
 title: "Zero-assumption Z11 · Sky geometry and time"
-title_zh: "TODO: 中文标题"
+title_zh: "零预设 Z11 · 天空的几何与时间"
 id: "014-z11-sky-geometry-and-time"
 level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
 status: planned               # planned | active | reproduced | concluded | paused | abandoned
 created: 2026-12-12
-question: "TODO: one-sentence research question"
-question_zh: "TODO: 一句话研究问题（中文）"
+question: "From the positions of stars, clocks and the laboratory-tested speed of light alone, without the IAU constants derived from the astronomical unit, how far is the Earth from the Sun, and which assumptions does the answer still stand on?"
+question_zh: "只用恒星的位置、时钟和实验室检验过的光速，不用由天文单位导出的 IAU 常数，地球离太阳多远？这个答案还依赖哪些假设？"
 claims: []                    # claim ids in atlas/claims/ this study reproduces or tests
 milestone: null               # roadmap milestone id, e.g. M1
 papers: []                    # paper studies: arXiv ids, e.g. ["2209.06833"]; otherwise leave empty
-wiki: null                    # paper studies: wiki page name without .md, e.g. Study-012-gaia-bh3
+wiki: Study-014-z11-sky-geometry-and-time   # the unit's handbook page (plan 030 section 4.5)
+series: zero-assumption       # plan 030: zero-assumption series (main zNN, dialogue zdNN)
+track: main                   # framework | main | dialogue
 
-# Where this study sits on the Atlas (required: `claims check` fails without it; schema in design plan 011).
-# Uncomment and fill at registration; use sky mode 'none' if the study has no sky footprint.
-# footprint:
-#   scale: {min_pc: 1.0, max_pc: 1000.0, note: "distance range the study probes"}
-#   sky:
-#     mode: all-sky | survey | targets | none    # combine with ' + ', e.g. "survey + targets"
-#     survey: {name: "...", note: "..."}
-#     targets: [{name: "...", ra: 0.0, dec: 0.0}]  # degrees, ICRS; ra/dec may be omitted if
-#                                                  # results/targets.json gives them by name
-#   (write exponents as 4.0e+8: PyYAML reads 4e8 as a string; both are accepted)
-#   data: [...]
+# The annual aberration is measured on stars all over the sky; the distance concluded is 1 AU.
+footprint:
+  scale: {min_pc: 4.766e-6, max_pc: 4.931e-6, note: "the Earth–Sun distance (0.983 to 1.017 AU over the year); the stars serve only as a reference frame and their distances do not enter"}
+  sky: {mode: all-sky}
+  data: ["classical determinations of the constant of aberration (Doolittle 1912; Böhme & Fricke 1965 compilation)", "sidereal year and day (IERS constants)", "JPL Horizons: the Sun's ecliptic longitude over one year (daily motion range)", "SI exact speed of light; laboratory tests of its constancy and isotropy"]
