@@ -1,0 +1,24 @@
+title: "Zero-assumption Z11 · Sky geometry and time"
+title_zh: "TODO: 中文标题"
+id: "014-z11-sky-geometry-and-time"
+level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
+status: planned               # planned | active | reproduced | concluded | paused | abandoned
+created: 2026-12-12
+question: "TODO: one-sentence research question"
+question_zh: "TODO: 一句话研究问题（中文）"
+claims: []                    # claim ids in atlas/claims/ this study reproduces or tests
+milestone: null               # roadmap milestone id, e.g. M1
+papers: []                    # paper studies: arXiv ids, e.g. ["2209.06833"]; otherwise leave empty
+wiki: null                    # paper studies: wiki page name without .md, e.g. Study-012-gaia-bh3
+
+# Where this study sits on the Atlas (required: `claims check` fails without it; schema in design plan 011).
+# Uncomment and fill at registration; use sky mode 'none' if the study has no sky footprint.
+# footprint:
+#   scale: {min_pc: 1.0, max_pc: 1000.0, note: "distance range the study probes"}
+#   sky:
+#     mode: all-sky | survey | targets | none    # combine with ' + ', e.g. "survey + targets"
+#     survey: {name: "...", note: "..."}
+#     targets: [{name: "...", ra: 0.0, dec: 0.0}]  # degrees, ICRS; ra/dec may be omitted if
+#                                                  # results/targets.json gives them by name
+#   (write exponents as 4.0e+8: PyYAML reads 4e8 as a string; both are accepted)
+#   data: [...]
