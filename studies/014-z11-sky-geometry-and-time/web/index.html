@@ -41,8 +41,8 @@
     <h2><span class="en">The chain from zero</span><span class="zh">从零开始的推理链</span></h2>
     <ol class="chain">
       <li><span class="en"><b>Aberration</b> (law K02, <span class="tag cls-L">L</span>): light reaches a moving observer from a direction tilted toward the velocity by v/c, because light has the same speed in every direction for a moving observer (laboratory tests to 10⁻¹⁷).</span><span class="zh"><b>光行差</b>（定律 K02，<span class="tag cls-L">L</span>）：光到达运动的观测者时，方向朝速度偏转 v/c，因为对运动的观测者，光速在各个方向上都相同（实验室检验到 10⁻¹⁷）。</span></li>
-      <li><span class="en"><b>What was measured</b> (<span class="tag cls-O">O</span>): the classical programmes (1889–1961) fitted the amplitude κ of the yearly loop. So the varying part of Earth's velocity has size K = κc ≈ 29.8 km/s.</span><span class="zh"><b>测到了什么</b>（<span class="tag cls-O">O</span>）：经典观测项目（1889–1961）拟合了年度小圈的幅度 κ。所以地球速度中变化部分的大小是 K = κc ≈ 29.8 km/s。</span></li>
-      <li><span class="en"><b>The pattern</b> (a disjunct, <span class="tag cls-H">H</span> if assumed): Earth's velocity relative to the Sun always points 90° west of the Sun, with size K, up to a yearly-constant shift. Exactly true, it would be Kepler's first two laws, so the conclusion carries "or the pattern fails by more than 0.1 km/s".</span><span class="zh"><b>样式</b>（析取式的一支；若当作前提则是 <span class="tag cls-H">H</span>）：地球相对于太阳的速度总是指向太阳以西 90°，大小为 K，外加一年中不变的偏移。精确成立就是开普勒第一、第二定律，所以结论带上"或者样式偏离超过 0.1 km/s"。</span></li>
+      <li><span class="en"><b>What was measured</b> (<span class="tag cls-O">O</span>): the classical programmes (1840–1961) fitted the amplitude κ of the yearly loop. So the varying part of Earth's velocity has size K = κc ≈ 29.8 km/s.</span><span class="zh"><b>测到了什么</b>（<span class="tag cls-O">O</span>）：经典观测项目（1840–1961）拟合了年度小圈的幅度 κ。所以地球速度中变化部分的大小是 K = κc ≈ 29.8 km/s。</span></li>
+      <li><span class="en"><b>The pattern</b> (a disjunct, <span class="tag cls-H">H</span> if assumed): for some K with K/c in the measured interval, Earth's velocity relative to the Sun always points 90° west of the Sun, with size K, up to a yearly-constant shift. Exactly true, it would be Kepler's first two laws, so the conclusion carries "or the pattern fails by more than 0.1 km/s".</span><span class="zh"><b>样式</b>（析取式的一支；若当作前提则是 <span class="tag cls-H">H</span>）：存在一个 K，K/c 在测得的区间内，使地球相对于太阳的速度总是指向太阳以西 90°，大小为 K，外加一年中不变的偏移。精确成立就是开普勒第一、第二定律，所以结论带上"或者样式偏离超过 0.1 km/s"。</span></li>
       <li><span class="en"><b>Kinematics</b> (<span class="tag cls-M">M</span>): the velocity component 90° west of the Sun equals distance × the Sun's angular rate. Integrating over a year: r̄ = (P/2π)[K(1 − s²) ± w], with s ≤ (ρ − 1)/π and ρ the ratio of the Sun's fastest to slowest daily motion.</span><span class="zh"><b>运动学</b>（<span class="tag cls-M">M</span>）：太阳以西 90° 方向的速度分量等于距离乘以太阳的角速度。对一年积分：r̄ = (P/2π)[K(1 − s²) ± w]，s ≤ (ρ − 1)/π，ρ 是太阳每日移动最快与最慢之比。</span></li>
       <li><span class="en"><b>Conservative ends</b>: every input at value ± (5σ + floor); the floor of κ is the largest disagreement between the programmes (0.050″), much larger than their stated errors.</span><span class="zh"><b>保守端</b>：每个输入取 值 ± (5σ + 下限)；κ 的下限是观测项目之间最大的差异（0.050″），远大于它们自报的误差。</span></li>
     </ol>
@@ -100,7 +100,7 @@ let R = null, LED = null;
 
 function bounds(kappaLo, kappaHi, yLo, yHi, rhoHi, w, om) {
   const sMax = (rhoHi - 1) / Math.PI, ff = om * ARCSEC / (2 * Math.PI);
-  const pLo = yLo * DAY * (1 - ff), pHi = yHi * DAY * (1 + ff);
+  const pLo = yLo * DAY * (1 - 2 * ff), pHi = yHi * DAY * (1 + 2 * ff);  // the frame rotation enters twice (README 4.1 step 3)
   const kLo = kappaLo * ARCSEC * C, kHi = kappaHi * ARCSEC * C;
   return {lo: pLo / (2 * Math.PI) * (kLo * (1 - sMax * sMax) - w), hi: pHi / (2 * Math.PI) * (kHi + w), sMax};
 }

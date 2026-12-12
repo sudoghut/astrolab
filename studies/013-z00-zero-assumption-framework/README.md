@@ -217,8 +217,8 @@ A block enters at the first unit that needs it, with its laboratory evidence and
 
 | Block · 知识块 | Knowledge · 内容 | Class · 类别 | Enters at · 进入单元 | Evidence (source, marker) · 证据（出处与标记） |
 |---|---|---|---|---|
-| K01 | geometry and timekeeping · 几何与计时 | M, O | Z11 | mathematics; SI second · 数学；SI 秒 [U] |
-| K02 | finite, constant speed of light · 光速有限且恒定 | L | Z11 | laboratory constancy and isotropy tests (the exact SI value is a definition, not a test) · 实验室对光速恒定与各向同性的检验（SI 精确值是定义，不是检验） [U] |
+| K01 | geometry and timekeeping · 几何与计时 | M, O | Z11 | mathematics; SI second · 数学；SI 秒 [V] |
+| K02 | finite, constant speed of light · 光速有限且恒定 | L | Z11 | laboratory constancy and isotropy tests: Herrmann et al. 2009, Tobar et al. 2010 (the exact SI value is a definition, not a test) · 实验室对光速恒定与各向同性的检验：Herrmann 等 2009、Tobar 等 2010（SI 精确值是定义，不是检验） [V] |
 | K03 | law of gravitation, entered as a measurement · 引力定律（以测量引入） | L | Z12 | Solar-System orbits; CODATA 2022 G; Lee et al. 2020 PRL 124, 101101 (separations down to 52 μm · 间距小至 52 μm) [V] |
 | K04 | radioactive decay and dating · 放射性衰变与定年 | L (over Gyr E · 数十亿年尺度为 E) | Z13 | Jaffey et al. 1971 [V] |
 | K05 | radiation: inverse square, blackbody · 辐射：平方反比与黑体 | L | Z14 | laboratory blackbody measurements (the exact SI constant is not a test) · 实验室黑体测量（SI 精确常数不是检验） [U] |

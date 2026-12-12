@@ -16,6 +16,7 @@ The Atlas and every study's interactive page are online at [sudoghut.github.io/a
 **Zero-assumption series.** A handbook written as the research is done: astronomy rebuilt from observations, laboratory-tested laws and mathematics only, with the frontier of certainty marked.
 
 - [Zero-Assumption Astronomy](Zero-Assumption-Astronomy) (framework Z00, study 013: syllabus, certainty criterion, Lean-checked ledger)
+  - [Z11 · Sky geometry and time](Study-014-z11-sky-geometry-and-time) (study 014: the Earth–Sun distance from aberration, certain as a disjunction)
 
 **Paper studies.** One article per study that starts from one or more papers: a plain-language
 walkthrough of the paper, its argument checked step by step in Lean, and what astrolab can test or explore.
@@ -48,6 +49,7 @@ Atlas 与每个研究的交互网页在线发布于 [sudoghut.github.io/astrolab
 **零预设系列。** 边研究边写成的手册：只用观测、实验室检验过的定律和数学重建天文学，并标出确定性的边界。
 
 - [零预设天文学](Zero-Assumption-Astronomy)（总纲 Z00，研究 013：教学大纲、确定性判据、经 Lean 检查的账本）
+  - [Z11 · 天空的几何与时间](Study-014-z11-sky-geometry-and-time)（研究 014：由光行差得到日地距离，以析取式确定）
 
 **论文研究。** 每个从一篇或几篇论文出发的研究对应一篇文章：用科普方式详解论文，用 Lean 逐步检查论证，并说明 astrolab 能检验或探索哪些环节。
 

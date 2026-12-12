@@ -16,8 +16,8 @@
     },
     {
      "class": "O",
-     "what": "sidereal year 365.256363 d (floor 0.001 d)",
-     "what_zh": "恒星年 365.256363 日（下限 0.001 日）",
+     "what": "sidereal year 365.256363 d (IERS mean value, pipeline trust; floor 0.01 d)",
+     "what_zh": "恒星年 365.256363 日（IERS 平均值，信任管线；下限 0.01 日）",
      "source": "IERS Earth-orientation constants"
     },
     {

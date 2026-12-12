@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T08:32:09+00:00",
+ "generated_at": "2026-12-12T10:08:36+00:00",
  "levels": [
   "L0",
   "L1",
@@ -2102,6 +2102,33 @@
     "sky": {
      "modes": [
       "none"
+     ],
+     "survey": null,
+     "targets": []
+    }
+   }
+  },
+  {
+   "id": "014-z11-sky-geometry-and-time",
+   "title": "Zero-assumption Z11 · Sky geometry and time",
+   "title_zh": "零预设 Z11 · 天空的几何与时间",
+   "level": "L4",
+   "status": "active",
+   "question": "From the positions of stars, clocks and the laboratory-tested speed of light alone, without the IAU constants derived from the astronomical unit, how far is the Earth from the Sun, and which assumptions does the answer still stand on?",
+   "question_zh": "只用恒星的位置、时钟和实验室检验过的光速，不用由天文单位导出的 IAU 常数，地球离太阳多远？这个答案还依赖哪些假设？",
+   "claims": [],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": -5.321845961989562,
+     "log10_max": -5.307064997468863,
+     "note": "the Earth–Sun distance (0.983 to 1.017 AU over the year); the stars serve only as a reference frame and their distances do not enter",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "all-sky"
      ],
      "survey": null,
      "targets": []

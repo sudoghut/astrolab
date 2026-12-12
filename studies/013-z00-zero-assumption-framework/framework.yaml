@@ -37,17 +37,17 @@ knowledge_blocks:
     unit: Z11
     evidence: mathematics; atomic clocks define the second (SI)
     evidence_zh: "数学；原子钟定义秒（SI）"
-    sources: []
-    marker: U
+    sources: ["BIPM, SI Brochure 9th ed. (2019): the second from the caesium-133 hyperfine frequency 9 192 631 770 Hz (verified at Z11, 2026-12-12)", "IERS Earth-orientation constants (sidereal day and year)"]
+    marker: V
   - id: K02
     name: the speed of light is finite and constant
     name_zh: 光速有限且恒定
     classes: [L]
     unit: Z11
-    evidence: laboratory tests of the constancy and isotropy of c (to be cited at Z11); the exact SI value 299 792 458 m/s is a definition, not a test
+    evidence: laboratory tests of the constancy and isotropy of c (cited at Z11); the exact SI value 299 792 458 m/s is a definition, not a test
     evidence_zh: "实验室对光速恒定与各向同性的检验（在 Z11 引用）；SI 精确值 299 792 458 m/s 是定义，不是检验"
-    sources: ["CODATA 2022 (NIST CUU, value of c)", "laboratory isotropy tests [U]"]
-    marker: U
+    sources: ["CODATA 2022 (NIST CUU, value of c)", "Herrmann et al. 2009, PRD 80, 105011, arXiv:1002.1284 (isotropy, Delta c/c ~ 1e-17)", "Tobar et al. 2010, PRD 81, 022003, arXiv:0912.2803 (Kennedy-Thorndike: independence of the laboratory's velocity)"]
+    marker: V
   - id: K03
     name: the law of gravitation, entered as a measurement (first measure the power-law index, then use it)
     name_zh: 引力定律（以测量引入：先测幂律指数，再使用）
@@ -161,7 +161,9 @@ units:
   - {code: Z00, part: 0, title: Framework, title_zh: 总纲, blocks: [], prereq: [], status: active,
      frontier_exit: "", frontier_exit_zh: ""}
   # Part 1
-  - {code: Z11, part: 1, title: Sky geometry and time, title_zh: 天空的几何与时间, blocks: [K01, K02], prereq: [], status: planned,
+  - {code: Z11, part: 1, title: Sky geometry and time, title_zh: 天空的几何与时间, blocks: [K01, K02], prereq: [], status: done,
+     narrowed: "done 2026-12-12 (study 014): certain is the longitude-averaged Earth-Sun distance, as a disjunction with the aberration pattern and the star frame; the AU as a semi-major axis needs Kepler's first and second laws and stays on the inference frontier until Z12",
+     narrowed_zh: "2026-12-12 完成（研究 014）：确定的是按黄经平均的日地距离，并与光行差样式和恒星参考架构成析取式；作为半长轴的天文单位需要开普勒第一、第二定律，在 Z12 之前留在推理边界上",
      goal: "relative positions of stars, diurnal and annual motion, sidereal day and year; aberration measured from stellar positions (not the IAU derived constant, which is computed from the AU) plus the speed of light give Earth's orbital speed and so the astronomical unit",
      goal_zh: "恒星的相对位置、周日与周年运动、恒星日与年；由恒星位置测得的光行差（不用 IAU 的导出常数，它是由天文单位算出的）加光速给出地球公转速度，进而给出天文单位",
      frontier: "trust in the instrument's reference frame", frontier_zh: "对仪器参考架的信任",

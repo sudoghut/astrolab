@@ -4,7 +4,7 @@
   "k": 5,
   "w_kms": 0.1,
   "omega_arcsec_per_yr": 1.0,
-  "year_floor_d": 0.001,
+  "year_floor_d": 0.01,
   "rho_floor": 0.03,
   "horizons_start": "2024-01-01",
   "horizons_stop": "2025-01-01"
