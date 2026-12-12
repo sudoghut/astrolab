@@ -59,8 +59,8 @@ def series_code(study_dir_name: str) -> str | None:
 
 # ---------------------------------------------------------------- framework
 
-def load_framework(path: Path | None = None) -> dict[str, Any]:
-    path = path or config.STUDIES / FRAMEWORK_DIR / "framework.yaml"
+def load_framework(path: Path | str | None = None) -> dict[str, Any]:
+    path = Path(path) if path else config.STUDIES / FRAMEWORK_DIR / "framework.yaml"
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 

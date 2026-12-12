@@ -6,7 +6,7 @@
 
 > Sections 1–4 are the pre-registration of the whole zero-assumption series (framework v1, 2026-12-12). Later changes are dated amendments with a new framework version; every series study states the framework version it follows. Work plan: [design/030](../../design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md). Handbook: [wiki Zero-Assumption-Astronomy](https://github.com/sudoghut/astrolab/wiki/Zero-Assumption-Astronomy).
 >
-> 第 1–4 节是整个零预设系列的预注册（pre-registration）（总纲 v1，2026-12-12）。以后的改动写成带日期的修订并升级总纲版本；每个系列研究注明它遵循的总纲版本。工作计划见 design/030，手册见 Wiki 页面 Zero-Assumption-Astronomy。
+> 第 1–4 节是整个零预设系列的预注册（pre-registration）（总纲 v1，2026-12-12）。以后的改动写成带日期的修订并升级总纲版本；每个系列研究注明它遵循的总纲版本。工作计划：[design/030](../../design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)。手册：[Wiki 页面 Zero-Assumption-Astronomy](https://github.com/sudoghut/astrolab/wiki/Zero-Assumption-Astronomy)。
 
 ## 1. Question · 问题
 
@@ -46,7 +46,7 @@ A conclusion of an earlier study enters as `DER` and inherits that entry's class
 
 A conclusion is **certain** when all four hold:
 
-一条结论**确定（certain）**，当且仅当以下四条同时成立：
+以下四条同时成立时，一条结论**确定（certain）**：
 
 - **C1** only `M`, `O`, `L` and certain `DER` inputs, each `L` inside its tested domain with a source.
   **C1** 只用 `M`、`O`、`L` 与确定的 `DER` 输入，每个 `L` 都在检验过的适用域内并有出处。
@@ -80,8 +80,8 @@ Conditioning on an assumption A ("if A then C") is not the goal; the series trie
 
 1. **Derive** A from `M`, `O`, `L` and certain `DER` entries; A then becomes a certain entry.
    **直接推出**：由 `M`、`O`、`L` 与确定的 `DER` 推出 A，A 成为确定条目。
-2. **Replace A by a measurement**: embed A in a family of possibilities and measure the parameter (gravity ∝ 1/rⁿ: measure n). The result is a certain interval; the weaker remaining premise ("gravity belongs to this family") is written out as an input.
-   **换成一次测量**：把 A 放进一族可能性中，测出参数（引力 ∝ 1/rⁿ：测 n）。结果是一个确定的区间；剩下的较弱前提（"引力属于这一族"）作为输入写出。
+2. **Replace A by a measurement**: embed A in a family of possibilities and measure the parameter (gravity ∝ 1/rⁿ: measure n). The family premise ("gravity belongs to this family") is itself an input with its own class: it is `L` only when a cited test of the functional form covers the domain used; otherwise it is `E` or `H`. The measured interval is certain only if the family premise is; otherwise the entry is a frontier entry ("n ∈ [a, b] if gravity belongs to the family"), and the family premise becomes the next assumption to resolve (routes 1 or 3; a mathematical partition is exhaustive only inside the family).
+   **换成一次测量**：把 A 放进一族可能性中，测出参数（引力 ∝ 1/rⁿ：测 n）。族前提（"引力属于这一族"）本身是一个输入，有自己的类别：只有当引用的、对函数形式的检验覆盖了所用的适用域时它才是 `L`，否则是 `E` 或 `H`。族前提确定时，测得的区间才确定；否则条目是边界条目（"若引力属于这一族，则 n ∈ [a, b]"），族前提成为下一条要消解的假设（途径 1 或 3；数学划分只在族内穷尽）。
 3. **Eliminate the alternatives** (2.5).
    **排除其余可能**（2.5）。
 
@@ -95,16 +95,16 @@ This method is provisional (`provisional-v1`). It is applied and settled with th
 
 本方法是暂行的（`provisional-v1`）。在最先用到它的单元（例如 Z14 太阳的能源）中实际应用，并与用户一起定稿；在此之前，用排除法得到的条目标 `resolution.method_version: provisional-v1`，方法定稿时复核。
 
-1. **State the target** A as a claim about a quantity or a class of mechanisms.
-   **陈述目标**：把 A 写成关于一个量或一类机制的断言。
+1. **State the target** A as a claim about a quantity or a class of mechanisms. A is the one cell of the partition that is not to be excluded; every other cell is "not A".
+   **陈述目标**：把 A 写成关于一个量或一类机制的断言。A 是划分中唯一不被排除的格子；其余每个格子都是"非 A"。
 2. **Partition** the possibilities before the data are seen, in the unit's pre-registration. Prefer a mathematical partition (parameter ranges such as n < 1.9, 1.9 ≤ n ≤ 2.1, n > 2.1), whose exhaustiveness is a theorem. A physical partition (chemical, gravitational, nuclear, ...) must end with a **residual cell**, "anything not listed".
    **划分可能性**：在看到数据之前、在单元的预注册中划分。优先用数学划分（参数区间，例如 n < 1.9、1.9 ≤ n ≤ 2.1、n > 2.1），其穷尽性是定理。按物理类别划分（化学、引力、核……）时必须以一个**残余格子（residual cell）**"未列出的任何可能"结尾。
 3. **Exclude each cell** with certain entries under C2; each exclusion is a Lean step (the cell's consequence contradicts a certain premise).
    **逐格排除**：用 C2 下确定的条目排除每个格子；每次排除是一个 Lean 步骤（该格子的后果与一个确定前提矛盾）。
 4. **Treat the residual cell by a property**: instead of listing what else it could be, derive what any remaining possibility must satisfy (for example "releases at least X J/kg"). That property is a certain conclusion; naming the mechanism that has it is a separate step with its own class.
    **用性质处理残余格子**：不去列举它还可能是什么，而是推出任何剩余的可能都必须满足的性质（例如"每千克至少释放 X 焦耳"）。这个性质是确定结论；指出具有这一性质的机制是另一步，有自己的类别。
-5. **Status**: *eliminated* (every cell, including the residual, excluded or absorbed by the property) counts as certain; *eliminated to a residual* records the certain property and leaves the residual on the frontier; otherwise the attempt is recorded as in resolution.
-   **状态**：*已排除*（包括残余格子在内的每个格子都被排除或被性质吸收）算确定；*排除到残余*记录确定的性质，残余留在边界上；其余情况记为消解中。
+5. **Status**: *eliminated* — every cell other than A, the residual cell included, is excluded by certain entries; only then is A certain. *Eliminated to a residual* — the listed non-A cells are excluded but the residual is only characterised by a property: the property is certain, A is not, and the residual stays on the frontier. Otherwise the attempt is recorded as in resolution.
+   **状态**：*已排除*——A 以外的每个格子（包括残余格子）都被确定条目排除；只有这时 A 才确定。*排除到残余*——列出的非 A 格子都被排除，但残余格子只由一个性质刻画：该性质确定，A 不确定，残余留在边界上。其余情况记为消解中。
 6. **Gatekeeping**: the partition is fixed in the pre-registration; the dual-gate review and the referee are asked specifically "what cell is missing?"; a missing cell found later demotes the entry, with a dated note.
    **把关**：划分在预注册中固定；双闸审查（dual-gate review）与独立审稿（referee）专门回答"漏了哪个格子？"；以后发现漏格时降级该条目并写明日期。
 
@@ -144,10 +144,10 @@ Dialogue studies (`zdNN`) confront results of the last five years, inside and ou
   **F1** 总纲 v1 结构有效：类别与 k 如上；每个知识块恰在一个单元进入；没有单元引入超过两个知识块；前置关系构成有向无环图（DAG）（`ledger.framework_errors` 为空）。
 - **F2** the series ledgers are valid (`ledger.ledger_errors` is empty), including Z00's own examples.
   **F2** 系列账本有效（`ledger.ledger_errors` 为空），包括 Z00 自己的示例。
-- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago*. Lower bound = 4567.30 − 5·(0.16 + σ_λ) − δ_sys Myr, with σ_λ the age shift from the U-238 half-life uncertainty (relative 0.0024/4.4683, applied linearly to the age) and δ_sys = 10 Myr for what that linear treatment leaves out (U-235 decay constant, uranium isotope ratio). Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
-  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前*。下限 = 4567.30 − 5·(0.16 + σ_λ) − δ_系统 Myr；σ_λ 是 U-238 半衰期的不确定度（相对值 0.0024/4.4683，线性作用于年龄）造成的年龄偏移，δ_系统 = 10 Myr 涵盖线性处理没有计入的部分（U-235 衰变常数、铀同位素比）。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
-- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus the extrapolation "the Sun formed no later than the oldest solids"; Lean must prove `certain_insufficient`.
-  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上外推"太阳不晚于最老的固体形成"；Lean 必须证明 `certain_insufficient`。
+- **X1** worked example, expected certain: *the oldest solids of the Solar System formed at least 4500 Myr ago, or the uranium decay rates were not constant over that time*. The disjunction is forced by C1: the U-238 and U-235 decay constants are measured in the laboratory over decades (`L` there), and their constancy over billions of years is an extrapolation (`E`) that Z13 is to resolve. Under the laboratory decay constants, the lower bound is computed by monotone interval arithmetic through the Pb–Pb age equation, R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U: the measured ratio is taken at the age 4567.30 − 5·0.16 Myr, each half-life at its ±5σ ends (4.4683 ± 5·0.0024 Gyr, 0.70381 ± 5·0.00048 Gyr), the worst of the four corners is kept, and δ_sys = 10 Myr is subtracted for what is not propagated (uranium isotope ratio, the kind of Connelly's ±0.16). Certain if the bound is ≥ 4500 Myr; otherwise recorded as a measurement frontier.
+  **X1** 示例，预期为确定：*太阳系最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率在这段时间里并不恒定*。析取式是 C1 迫使的：U-238 与 U-235 的衰变常数在实验室中测量了几十年（在那里是 `L`），它们在数十亿年间不变是外推（`E`），留给 Z13 消解。在实验室衰变常数下，下限用单调区间算术通过 Pb–Pb 年龄方程 R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U 计算：测得的比值取在年龄 4567.30 − 5·0.16 Myr 处，两个半衰期各取 ±5σ 的端点（4.4683 ± 5·0.0024 Gyr、0.70381 ± 5·0.00048 Gyr），保留四个角中最坏的一个，再减去 δ_系统 = 10 Myr，涵盖没有传播的部分（铀同位素比、Connelly ±0.16 的误差类型）。下限 ≥ 4500 Myr 即确定，否则记为测量边界。
+- **X2** worked example, expected beyond the inference frontier: *the Sun is at least 4500 Myr old*. It needs X1 plus two extrapolations: the decay rates were constant, and the Sun formed no later than the oldest solids; Lean must prove `certain_insufficient`.
+  **X2** 示例，预期在推理边界之外：*太阳至少 4500 Myr 老*。它需要 X1 加上两条外推：衰变率恒定，以及太阳不晚于最老的固体形成；Lean 必须证明 `certain_insufficient`。
 
 X1 and X2 illustrate the format; they anticipate unit Z13, which will redo them with its own pre-registration.
 
@@ -166,6 +166,7 @@ Z00 不取数据。输入是已核实的常数（压缩数据产品），2026-12
 | nominal solar values (R, S, L, T_eff, GM) · 太阳名义值 | IAU 2015 Resolution B3, Prša et al. arXiv:1510.07674 | five values · 五个值 | < 1 kB |
 | CAI age 4567.30 ± 0.16 Myr · CAI 年龄 | Connelly et al. 2012, Science 338, 651 | one value · 一个值 | < 1 kB |
 | U-238 half-life (4.4683 ± 0.0024) × 10⁹ yr · U-238 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |
+| U-235 half-life (0.70381 ± 0.00048) × 10⁹ yr · U-235 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |
 | series ledgers · 系列账本 | `studies/*-z*/results/ledger.json` (local · 本地) | all · 全部 | < 100 kB |
 
 ## 4. Method · 方法
@@ -184,21 +185,21 @@ Units go from near to far and from simple to complex; codes are `Z` + part + uni
 | Z14 | The Sun · 太阳 | K05, K06 | Z12, Z13 |
 | Z21 | The sphere of geometric distances · 几何距离球 | — | Z11 |
 | Z22 | Local census and the HR diagram · 近邻普查与赫罗图 | K07 | Z14, Z21 |
-| Z23 | Masses and sizes of stars · 恒星的质量与大小 | — | Z12, Z21 |
-| Z24 | Composition and motion of stars · 恒星的成分与运动 | K08 | Z22 |
-| Z25 | Energy, lifetimes and ends of stars · 恒星的能源、寿命与终点 | K09 | Z14, Z23 |
+| Z23 | Composition and motion of stars · 恒星的成分与运动 | K08 | Z22 |
+| Z24 | Masses and sizes of stars · 恒星的质量与大小 | — | Z21, Z23 |
+| Z25 | Energy, lifetimes and ends of stars · 恒星的能源、寿命与终点 | K09 | Z24 |
 | Z26 | Exoplanets · 系外行星 | — | Z23, Z24 |
 | Z31 | Shape of the Milky Way and our place in it · 银河系的形状与我们的位置 | K10 | Z22, Z25 |
-| Z32 | Motion and mass of the Milky Way · 银河系的运动与质量 | — | Z23, Z31 |
+| Z32 | Motion and mass of the Milky Way · 银河系的运动与质量 | — | Z24, Z31 |
 | Z33 | History of the Milky Way · 银河系的历史 | — | Z25, Z31 |
 | Z41 | Beyond parallax · 越出视差 | — | Z21, Z25, Z31 |
-| Z42 | Redshift and expansion · 红移与膨胀 | — | Z24, Z41 |
+| Z42 | Redshift and expansion · 红移与膨胀 | — | Z23, Z41 |
 | Z43 | Masses of galaxies · 星系的质量 | K11 | Z32, Z42 |
 | Z51 | The cosmic microwave background · 宇宙微波背景 | K12 | Z42 |
 | Z52 | Age and expansion history · 宇宙的年龄与膨胀史 | — | Z13, Z33, Z42, Z51 |
 | Z53 | Origin of the light elements · 轻元素的起源 | K13 | Z14, Z51 |
 | Z54 | The first galaxies · 最早的星系 | — | Z42, Z52 |
-| Z61 | Compact objects · 致密天体 | — | Z23, Z25, Z43 |
+| Z61 | Compact objects · 致密天体 | — | Z24, Z25, Z43 |
 | Z62 | Gravitational waves · 引力波 | — | Z61 |
 
 Parts: 1 the sky and the Solar System, 2 stars, 3 the Milky Way, 4 galaxies, 5 the universe, 6 compact objects and new windows.
@@ -207,23 +208,23 @@ Parts: 1 the sky and the Solar System, 2 stars, 3 the Milky Way, 4 galaxies, 5 t
 
 ### 4.2 Knowledge blocks · 知识块
 
-A block enters at the first unit that needs it, with its laboratory evidence and tested domain; a unit introduces at most two. A series unit may use an `L` block only if it enters at that unit or at one of its prerequisites (checked). Sources marked [U] are verified before the unit that introduces the block.
+A block enters at the first unit that needs it, with its laboratory evidence and tested domain; a unit introduces at most two. A series unit may use an `L` block only if it enters at that unit or at a prerequisite, transitively (checked). Units list the blocks they introduce, not every block they use; whether a unit's goal is reachable from its prerequisite closure is checked by review. Sources marked [U] are verified before the unit that introduces the block.
 
-知识块（knowledge block）在第一次需要它的单元进入，同时讲清实验证据与适用域；一个单元最多引入两个。系列单元只能使用在本单元或其前置单元进入的 `L` 知识块（有检查）。标 [U] 的出处在引入该知识块的单元开工前核实。
+知识块（knowledge block）在第一次需要它的单元进入，同时讲清实验证据与适用域；一个单元最多引入两个。系列单元只能使用在本单元或其前置单元（含间接前置）进入的 `L` 知识块（有检查）。单元只列出它引入的知识块，而不是用到的全部知识块；单元目标能否由其前置闭包达到由审查核对。标 [U] 的出处在引入该知识块的单元开工前核实。
 
 | Block · 知识块 | Knowledge · 内容 | Class · 类别 | Enters at · 进入单元 | Evidence (source, marker) · 证据（出处与标记） |
 |---|---|---|---|---|
 | K01 | geometry and timekeeping · 几何与计时 | M, O | Z11 | mathematics; SI second · 数学；SI 秒 [U] |
-| K02 | finite, constant speed of light · 光速有限且恒定 | L | Z11 | CODATA 2022: c exact · c 为精确值 [V] |
+| K02 | finite, constant speed of light · 光速有限且恒定 | L | Z11 | laboratory constancy and isotropy tests (the exact SI value is a definition, not a test) · 实验室对光速恒定与各向同性的检验（SI 精确值是定义，不是检验） [U] |
 | K03 | law of gravitation, entered as a measurement · 引力定律（以测量引入） | L | Z12 | Solar-System orbits; CODATA 2022 G; Lee et al. 2020 PRL 124, 101101 (separations down to 52 μm · 间距小至 52 μm) [V] |
-| K04 | radioactive decay and dating · 放射性衰变与定年 | L | Z13 | Jaffey et al. 1971 [V] |
-| K05 | radiation: inverse square, blackbody · 辐射：平方反比与黑体 | L | Z14 | CODATA 2022 Stefan–Boltzmann constant [V] |
+| K04 | radioactive decay and dating · 放射性衰变与定年 | L (over Gyr E · 数十亿年尺度为 E) | Z13 | Jaffey et al. 1971 [V] |
+| K05 | radiation: inverse square, blackbody · 辐射：平方反比与黑体 | L | Z14 | laboratory blackbody measurements (the exact SI constant is not a test) · 实验室黑体测量（SI 精确常数不是检验） [U] |
 | K06 | mass–energy and fusion · 质能关系与核聚变 | L | Z14 | Rainville et al. 2005, Nature 438, 1096 [V] |
 | K07 | photometry and colour · 测光与颜色 | O, L | Z22 | instrument calibration · 仪器定标 [U] |
-| K08 | atomic spectra and Doppler effect · 原子光谱与多普勒效应 | L | Z24 | laboratory wavelengths · 实验室波长 [U] |
+| K08 | atomic spectra and Doppler effect · 原子光谱与多普勒效应 | L | Z23 | laboratory wavelengths · 实验室波长 [U] |
 | K09 | degenerate matter · 简并物质 | L | Z25 | laboratory physics · 实验室物理 [U] |
 | K10 | uniformity · 均匀性 | E | Z31 | not a law; tested at every use · 不是定律，每次使用都检验 [U] |
-| K11 | general relativity, weak field · 广义相对论（弱场） | L (strong field E · 强场为 E) | Z43 | Bertotti, Iess & Tortora 2003, Nature 425, 374 [V] |
+| K11 | general relativity, weak field · 广义相对论（弱场） | L at Solar-System scales (galaxy scales and strong field E · 星系尺度与强场为 E) | Z43 | Bertotti, Iess & Tortora 2003, Nature 425, 374 [V] |
 | K12 | thermodynamics, thermal radiation · 热力学与热辐射 | L | Z51 | laboratory · 实验室 [U] |
 | K13 | nuclear reaction rates · 核反应速率 | L | Z53 | accelerator measurements · 加速器测量 [U] |
 
@@ -251,9 +252,9 @@ A block enters at the first unit that needs it, with its laboratory evidence and
 
 ### 4.5 Z00's run · Z00 的运行
 
-`run.py` reads `framework.yaml`, checks F1, computes X1's bound from `PARAMS` (k, δ_sys) and the constants, writes Z00's own `results/ledger.json` (X1, X2), loads every series ledger, checks F2, and writes `results/framework.json` (the framework as published), `results/examples.json` (X1's numbers), `results/ledger_all.json` (the aggregated ledger and frontier) and `results/summary.json`.
+`run.py` reads `framework.yaml`, checks F1, computes X1's bound from `PARAMS` (k, δ_sys, threshold) and the constants, writes Z00's own `results/ledger.json` (X1, X2), loads every series ledger, checks F2, and writes `results/framework.json` (the framework as published), `results/examples.json` (X1's numbers), `results/ledger_all.json` (the aggregated ledger and frontier) and `results/summary.json`.
 
-`run.py` 读取 `framework.yaml`，检查 F1，由 `PARAMS`（k、δ_系统）与常数算出 X1 的下限，写出 Z00 自己的 `results/ledger.json`（X1、X2），载入所有系列账本，检查 F2，并写出 `results/framework.json`（发布的总纲）、`results/examples.json`（X1 的数字）、`results/ledger_all.json`（汇总账本与边界）与 `results/summary.json`。
+`run.py` 读取 `framework.yaml`，检查 F1，由 `PARAMS`（k、δ_系统、阈值）与常数算出 X1 的下限，写出 Z00 自己的 `results/ledger.json`（X1、X2），载入所有系列账本，检查 F2，并写出 `results/framework.json`（发布的总纲）、`results/examples.json`（X1 的数字）、`results/ledger_all.json`（汇总账本与边界）与 `results/summary.json`。
 
 ## 5. Results · 结果
 
@@ -289,11 +290,11 @@ How a coding agent answers "what if" questions about this study without touching
 | `x1_threshold_myr` | the age X1 asserts (Myr) · X1 断言的年龄 | 4000–4567 | no data · 不取数据 |
 
 - Rerun with an override: `python -m astrolab explore 013-z00-zero-assumption-framework --tag <topic> --set k=3` (outputs in `explore/<date>-<topic>/`, not committed; under a second).
-  带覆盖值重跑：如上命令（输出在 `explore/<日期>-<主题>/`，不入库；不到一秒）。
+  带覆盖值重跑：`python -m astrolab explore 013-z00-zero-assumption-framework --tag <主题> --set k=3`（输出在 `explore/<日期>-<主题>/`，不入库；不到一秒）。
 - Analyses `run.py` does not cover: a script `explore/<name>.py` with `def main(ctx)`, run with `python -m astrolab explore 013-z00-zero-assumption-framework --tag <topic> --script explore/<name>.py`.
-  `run.py` 不涵盖的分析：写一个带 `def main(ctx)` 的脚本 `explore/<名>.py`，用 `--script` 运行。
+  `run.py` 不涵盖的分析：写一个带 `def main(ctx)` 的脚本 `explore/<名>.py`，用 `python -m astrolab explore 013-z00-zero-assumption-framework --tag <主题> --script explore/<名>.py` 运行。
 - Results files and keys: `results/examples.json` (`x1.lower_myr`, `x1.certain`), `results/ledger_all.json` (`entries`, `frontier`, `counts`), `results/framework.json` (`units`, `knowledge_blocks`), `results/summary.json` (`f1_ok`, `f2_ok`, `errors`).
-  结果文件与键：同上。
+  结果文件与键：`results/examples.json`（`x1.lower_myr`、`x1.certain`），`results/ledger_all.json`（`entries`、`frontier`、`counts`），`results/framework.json`（`units`、`knowledge_blocks`），`results/summary.json`（`f1_ok`、`f2_ok`、`errors`）。
 - Example questions: "how strict could k be before X1 stops being certain?" (`--set k=...`); "which units can start now?" (`results/framework.json`, prerequisites and status); "what stands on the frontier?" (`results/ledger_all.json` `frontier`).
   示例问题："k 取多大时 X1 不再确定？"（`--set k=...`）；"现在哪些单元可以开工？"（`results/framework.json` 的前置与状态）；"边界上有什么？"（`results/ledger_all.json` 的 `frontier`）。
 - Findings that change what we know go into `log.md` and the handbook on a branch.

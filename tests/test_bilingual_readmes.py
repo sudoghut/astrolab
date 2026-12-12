@@ -1,4 +1,6 @@
 """Study READMEs are bilingual: README.md (English, authoritative) plus README.zh.md (T-029, plan 023).
+Zero-assumption series studies (NNN-zNN-*, NNN-zdNN-*; plan 030) instead interleave English and Chinese
+paragraphs in README.md and have no README.zh.md.
 
 A study listed in PENDING may still lack its Chinese file; the list only shrinks (one translation PR
 removes its study) and the test fails if a listed study already has README.zh.md.
@@ -80,6 +82,72 @@ def test_series_readme_interleaved(folder):
         body = part.split("\n", 1)[1] if "\n" in part else ""
         assert re.search(r"[\u4e00-\u9fff]", body), f"section {title}: no Chinese text"
         assert re.search(r"[A-Za-z]{4}", body), f"section {title}: no English text"
+    problems = interleaving_problems(text)
+    assert not problems, "\n".join(problems[:10])
+
+
+CJK = re.compile(r"[\u4e00-\u9fff]")
+ITEM = re.compile(r"^(?:[-*]|\d+\.) ")
+
+
+def _blocks(text: str) -> list[list[str]]:
+    """Blank-line separated blocks, code fences dropped."""
+    blocks, cur, fence = [], [], False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        if line.strip():
+            cur.append(line)
+        elif cur:
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    return blocks
+
+
+def interleaving_problems(text: str) -> list[str]:
+    """Every English paragraph is followed by a Chinese one; every heading, table row and list item
+    carries both languages (zero-assumption series rule, AGENTS.md section 2)."""
+    problems = []
+    blocks = _blocks(text)
+    for i, block in enumerate(blocks):
+        first = block[0]
+        if first.startswith("#"):
+            if not CJK.search(first):
+                problems.append(f"heading without Chinese: {first}")
+        elif first.startswith("|"):
+            for row in block[2:]:
+                if not CJK.search(row):
+                    problems.append(f"table row without Chinese: {row[:80]}")
+        elif ITEM.match(first):
+            items, cur = [], []
+            for line in block:
+                if ITEM.match(line) and cur:
+                    items.append(cur)
+                    cur = []
+                cur.append(line)
+            items.append(cur)
+            for item in items:
+                joined = " ".join(item)
+                if not CJK.search(joined) or not re.search(r"[A-Za-z]{4}", joined):
+                    problems.append(f"list item not in both languages: {item[0][:80]}")
+        elif not CJK.search(" ".join(block)):
+            nxt = blocks[i + 1] if i + 1 < len(blocks) else None
+            if not nxt or nxt[0].startswith(("#", "|")) or ITEM.match(nxt[0]) or not CJK.search(" ".join(nxt)):
+                problems.append(f"English paragraph not followed by its Chinese: {first[:80]}")
+    return problems
+
+
+def test_interleaving_checker():
+    good = "## 1. Q · 问题\n\nAn English paragraph.\n\n一段中文。\n\n- item one\n  条目一\n"
+    assert interleaving_problems(good) == []
+    assert interleaving_problems("## 1. Q · 问题\n\nAn English paragraph.\n\nAnother one.\n\n中文。\n")
+    assert interleaving_problems("## 1. Q · 问题\n\n- item only English\n")
+    assert interleaving_problems("## 1. Q · 问题\n\n| a | b |\n|---|---|\n| x | y |\n")
 
 
 @pytest.mark.parametrize("folder", [f for f in FOLDERS if not _is_series(f)], ids=lambda p: p.name)
