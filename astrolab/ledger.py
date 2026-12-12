@@ -38,6 +38,7 @@ ID_RE = re.compile(r"^(z\d\d|zd\d\d)\.[a-z][a-z0-9_]*$")
 UNIT_RE = re.compile(r"^Z\d\d$")
 BLOCK_RE = re.compile(r"^K\d\d$")
 SERIES_DIR_RE = re.compile(r"^\d{3}-(z\d\d|zd\d\d)-")
+LEAN_PATH_RE = re.compile(r"^ledger/[A-Z][A-Za-z0-9]*\.lean$")
 
 FRAMEWORK_DIR = "013-z00-zero-assumption-framework"
 
@@ -232,6 +233,8 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
             errs.append(f"{folder}: track must be one of {TRACKS}")
         if code and code.startswith("zd") != (track == "dialogue"):
             errs.append(f"{folder}: zdNN studies (and only they) have track dialogue")
+        if code and (code == "z00") != (track == "framework"):
+            errs.append(f"{folder}: Z00 (and only Z00) has track framework")
         if led.get("framework_version") != fw.get("version"):
             errs.append(f"{folder}: framework_version {led.get('framework_version')!r} is not the current "
                         f"{fw.get('version')!r} (rerun the study or record why it stays on the older version)")
@@ -283,6 +286,11 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
                                         f"{unit} or one of its prerequisites")
             if kind in ("certain",) and not e.get("lean"):
                 errs.append(f"{where}: certain entries need a Lean module (lean: ledger/<Name>.lean)")
+            if e.get("lean") is not None and not (isinstance(e["lean"], str) and LEAN_PATH_RE.match(e["lean"])):
+                errs.append(f"{where}: lean must look like ledger/<CamelCase>.lean, got {e.get('lean')!r}")
+            if kind == "frontier" and e.get("frontier") == "measurement" and e.get("lean"):
+                errs.append(f"{where}: measurement-frontier entries carry no Lean module (with only M/O/L "
+                            "premises certain_insufficient cannot hold; the frontier is numerical)")
             if kind == "frontier":
                 if e.get("frontier") not in FRONTIERS:
                     errs.append(f"{where}: frontier entries need frontier: {FRONTIERS}")
@@ -311,6 +319,9 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
             errs.append(f"{folder}: {eid}: marked certain but its class is {cls[eid]} (an E/H input on the chain)")
         if kind == "frontier" and e.get("frontier") == "inference" and cls[eid] in CERTAIN_CLASSES:
             errs.append(f"{folder}: {eid}: inference frontier without any E/H input on its chain")
+        if kind == "frontier" and e.get("frontier") == "measurement" and cls[eid] not in CERTAIN_CLASSES:
+            errs.append(f"{folder}: {eid}: measurement frontier with an E/H input on its chain (that is an "
+                        "inference frontier)")
         if e.get("class") is not None and e.get("class") != cls[eid]:
             errs.append(f"{folder}: {eid}: recorded class {e.get('class')} but the chain gives {cls[eid]}")
         led_track = ledgers[folder].get("track")
@@ -328,6 +339,21 @@ def ledger_errors(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> lis
 def aggregate(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> dict[str, Any]:
     """The series-wide ledger Z00 publishes: every entry with its computed class, plus the frontier."""
     cls, _ = entry_classes(ledgers)
+    by_id = {e.get("id"): e for _, e in _entries(ledgers)}
+
+    def assumptions(eid: str, seen: set[str]) -> list[str]:
+        """E/H inputs along the whole DER chain, nearest first."""
+        if eid in seen or eid not in by_id:
+            return []
+        seen.add(eid)
+        out = []
+        for i in by_id[eid].get("inputs") or []:
+            if i.get("class") in ("E", "H"):
+                out.append(i.get("what"))
+            elif i.get("class") == "DER":
+                out += [a for a in assumptions(i.get("ref"), seen) if a not in out]
+        return out
+
     entries, frontier = [], []
     for folder, e in _entries(ledgers):
         row = {"study": folder, "track": ledgers[folder].get("track"), "class": cls.get(e.get("id")),
@@ -338,7 +364,7 @@ def aggregate(ledgers: dict[str, dict[str, Any]], fw: dict[str, Any]) -> dict[st
         if e.get("kind") in ("frontier", "in_resolution"):
             frontier.append({"id": e.get("id"), "frontier": e.get("frontier"), "needs": e.get("needs"),
                              "needs_zh": e.get("needs_zh"),
-                             "assumptions": [i.get("what") for i in row["inputs"] if i.get("class") in ("E", "H")]})
+                             "assumptions": assumptions(e.get("id"), set())})
     counts = {k: sum(1 for r in entries if r["kind"] == k) for k in KINDS}
     return {"framework_version": fw.get("version"), "studies": sorted(ledgers), "counts": counts,
             "entries": entries, "frontier": frontier}
