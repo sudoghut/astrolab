@@ -78,7 +78,7 @@ def test_ledger_verdicts():
 
 
 def test_x1_floor_covers_uranium_ratio():
-    """The 10 Myr floor absorbs a residual 238U/235U error of at least twice the CAI range (README 2.8)."""
+    """The 10 Myr floor absorbs a residual 238U/235U error of about twice the CAI range (README 2.8)."""
     x1 = load("examples")["x1"]
     u = x1["u_ratio"]
     t8, t5, age = PINNED["t238_myr"][0], PINNED["t235_myr"][0], PINNED["cai_age_myr"][0]
