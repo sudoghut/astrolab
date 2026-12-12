@@ -1,0 +1,267 @@
+# Zero-assumption framework, machine-readable copy of README sections 2 and 4 (the README is
+# authoritative; astrolab/ledger.py checks this file, run.py publishes it as results/framework.json).
+# Edit only together with the README, as a dated amendment with a new version.
+version: "v1"
+date: "2026-12-12"
+
+classes:
+  - {code: M, name: mathematics, name_zh: 数学, certain: true}
+  - {code: O, name: direct observable, name_zh: 直接观测, certain: true}
+  - {code: L, name: lab-tested law within its tested domain, name_zh: 实验室定律（检验过的适用域内）, certain: true}
+  - {code: E, name: extrapolation, name_zh: 外推, certain: false}
+  - {code: H, name: hypothesised entity or model, name_zh: 假设的实体或模型, certain: false}
+
+criterion:
+  k: 5                      # conservative interval: value ± (k·σ_stat + δ_sys)
+  propagation: interval arithmetic, monotone, worst case for correlated inputs; no Gaussian combination
+  floors: registered per input in the unit's pre-registration (README section 3), with a source
+
+elimination:
+  method_version: provisional-v1
+  note: provisional working method (README 2.5); settled in the first units that need it, with the user
+
+parts:
+  - {n: 1, title: The sky and the Solar System, title_zh: 天空与太阳系}
+  - {n: 2, title: Stars, title_zh: 恒星}
+  - {n: 3, title: The Milky Way, title_zh: 银河系}
+  - {n: 4, title: Galaxies, title_zh: 星系}
+  - {n: 5, title: The universe, title_zh: 宇宙}
+  - {n: 6, title: Compact objects and new windows, title_zh: 极端天体与新窗口}
+
+knowledge_blocks:
+  - id: K01
+    name: geometry and timekeeping (angles, triangulation, clocks)
+    name_zh: 几何与计时（角度、三角测量、时钟）
+    classes: [M, O]
+    unit: Z11
+    evidence: mathematics; atomic clocks define the second (SI)
+    sources: []
+    marker: U
+  - id: K02
+    name: the speed of light is finite and constant
+    name_zh: 光速有限且恒定
+    classes: [L]
+    unit: Z11
+    evidence: laboratory measurements; c = 299 792 458 m/s exact by the SI definition of the metre
+    sources: ["CODATA 2022 (NIST CUU, value of c)"]
+    marker: V
+  - id: K03
+    name: the law of gravitation, entered as a measurement (first measure the power-law index, then use it)
+    name_zh: 引力定律（以测量引入：先测幂律指数，再使用）
+    classes: [L]
+    unit: Z12
+    evidence: orbits of planets and moons in the Solar System; torsion balances measure G; laboratory inverse-square tests at separations down to 52 micrometres (gravitational-strength Yukawa terms excluded above 38.6 micrometres, 95% CL)
+    sources: ["CODATA 2022 (G)", "Lee et al. 2020, PRL 124, 101101, arXiv:2002.11761"]
+    marker: V
+  - id: K04
+    name: radioactive decay and radiometric dating
+    name_zh: 放射性衰变与定年
+    classes: [L]
+    unit: Z13
+    evidence: laboratory half-lives
+    sources: ["Jaffey et al. 1971, Phys. Rev. C 4, 1889 (U-238, U-235 half-lives)"]
+    marker: V
+  - id: K05
+    name: radiation (inverse-square dilution and the blackbody law)
+    name_zh: 辐射：平方反比与黑体
+    classes: [L]
+    unit: Z14
+    evidence: energy conservation plus geometry; laboratory blackbodies; Stefan-Boltzmann constant exact from h, k, c
+    sources: ["CODATA 2022 (Stefan-Boltzmann constant)"]
+    marker: V
+  - id: K06
+    name: mass-energy equivalence and nuclear fusion
+    name_zh: 质能关系与核聚变
+    classes: [L]
+    unit: Z14
+    evidence: mass defects measured in nuclear physics; direct test 1 - Delta(mc^2)/E = (-1.4 +/- 4.4) x 10^-7
+    sources: ["Rainville et al. 2005, Nature 438, 1096"]
+    marker: V
+  - id: K07
+    name: photometry and colour (band fluxes and temperature)
+    name_zh: 测光与颜色（波段流量与温度）
+    classes: [O, L]
+    unit: Z22
+    evidence: instrument calibration; blackbody (K05)
+    sources: []
+    marker: U
+  - id: K08
+    name: atomic spectra and the Doppler effect
+    name_zh: 原子光谱与多普勒效应
+    classes: [L]
+    unit: Z24
+    evidence: laboratory line wavelengths; tests of the relativistic Doppler effect
+    sources: []
+    marker: U
+  - id: K09
+    name: degenerate matter (quantum mechanics)
+    name_zh: 简并物质（量子力学）
+    classes: [L]
+    unit: Z25
+    evidence: laboratory and condensed-matter physics
+    sources: []
+    marker: U
+  - id: K10
+    name: uniformity (objects of the same kind have the same properties elsewhere)
+    name_zh: 均匀性（同类天体在别处性质相同）
+    classes: [E]
+    unit: Z31
+    evidence: not a law; every use is tested where it can be tested
+    sources: []
+    marker: U
+  - id: K11
+    name: general relativity in the weak field
+    name_zh: 广义相对论（弱场）
+    classes: [L, E]
+    unit: Z43
+    evidence: Solar-System tests (light deflection, radar echo delay, Mercury's perihelion); the strong field is E
+    sources: ["Bertotti, Iess & Tortora 2003, Nature 425, 374"]
+    marker: V
+  - id: K12
+    name: thermodynamics and thermal-equilibrium radiation
+    name_zh: 热力学与热平衡辐射
+    classes: [L]
+    unit: Z51
+    evidence: laboratory
+    sources: []
+    marker: U
+  - id: K13
+    name: nuclear reaction rates
+    name_zh: 核反应速率
+    classes: [L]
+    unit: Z53
+    evidence: accelerator measurements
+    sources: []
+    marker: U
+
+units:
+  - {code: Z00, part: 0, title: Framework, title_zh: 总纲, blocks: [], prereq: [], status: active,
+     frontier_exit: "", frontier_exit_zh: ""}
+  # Part 1
+  - {code: Z11, part: 1, title: Sky geometry and time, title_zh: 天空的几何与时间, blocks: [K01, K02], prereq: [], status: planned,
+     goal: "relative positions of stars, diurnal and annual motion, sidereal day and year; aberration plus the speed of light give Earth's orbital speed and so the astronomical unit",
+     goal_zh: "恒星的相对位置、周日与周年运动、恒星日与年；光行差加光速给出地球公转速度，进而给出天文单位",
+     frontier: "trust in the instrument's reference frame", frontier_zh: "对仪器参考架的信任",
+     frontier_exit: "rotation and stability of the extragalactic reference frame [U]", frontier_exit_zh: "河外参考架的自转与稳定性 [U]"}
+  - {code: Z12, part: 1, title: Scale and gravity of the Solar System, title_zh: 太阳系的尺度与引力, blocks: [K03], prereq: [Z11], status: planned,
+     goal: "measure the power-law index of gravity from planetary orbits; GM of the Sun; the Sun's mass (limited by G); planet masses from their moons; light travel times",
+     goal_zh: "用行星轨道测引力的幂律指数；太阳的 GM；太阳质量（受 G 的精度限制）；由卫星测行星质量；光行时间",
+     frontier: "gravity beyond the Solar System", frontier_zh: "太阳系之外的引力",
+     frontier_exit: "hypothesised unseen bodies in the outer Solar System [U]", frontier_exit_zh: "太阳系外围的未知天体假说 [U]"}
+  - {code: Z13, part: 1, title: The scale of time, title_zh: 时间的刻度, blocks: [K04], prereq: [Z11], status: planned,
+     goal: "radiometric ages of meteorites and terrestrial rocks; a lower bound on the age of the Solar System",
+     goal_zh: "陨石与地球岩石的放射性年龄；太阳系年龄的下限",
+     frontier: "'the Sun is as old as the meteorites' is E", frontier_zh: "\"太阳与陨石同龄\"是 E",
+     frontier_exit: "", frontier_exit_zh: ""}
+  - {code: Z14, part: 1, title: The Sun, title_zh: 太阳, blocks: [K05, K06], prereq: [Z12, Z13], status: planned,
+     goal: "luminosity, radius and surface temperature; the energy budget excludes chemical energy and gravitational contraction, leaving nuclear energy; neutrinos",
+     goal_zh: "光度、半径、表面温度；能量账排除化学能与引力收缩，确定为核能；中微子",
+     frontier: "the solar interior (H)", frontier_zh: "太阳内部结构（H）",
+     frontier_exit: "the solar abundance problem [U]", frontier_exit_zh: "太阳丰度问题 [U]"}
+  # Part 2
+  - {code: Z21, part: 2, title: The sphere of geometric distances, title_zh: 几何距离球, blocks: [], prereq: [Z11], status: planned,
+     goal: "purely geometric distances from parallaxes; the radius of the certainty sphere as a function of brightness and direction",
+     goal_zh: "视差给出的纯几何距离；确定性球的半径随亮度与方向的分布",
+     frontier: "measurement frontier; parallax zero point", frontier_zh: "测量边界；视差零点",
+     frontier_exit: "parallax systematics of Gaia DR4", frontier_exit_zh: "Gaia DR4 的视差系统误差"}
+  - {code: Z22, part: 2, title: Local census and the HR diagram, title_zh: 近邻普查与赫罗图, blocks: [K07], prereq: [Z14, Z21], status: planned,
+     goal: "counts of objects inside the certainty sphere; main sequence, white-dwarf sequence and giant branch as observed facts",
+     goal_zh: "确定性球内的天体计数；主序、白矮星序与巨星支作为观测事实",
+     frontier: "completeness of the census", frontier_zh: "普查完备性",
+     frontier_exit: "census of nearby brown dwarfs and dark objects [U]", frontier_exit_zh: "近邻褐矮星与暗天体的普查 [U]"}
+  - {code: Z23, part: 2, title: Masses and sizes of stars, title_zh: 恒星的质量与大小, blocks: [], prereq: [Z12, Z21], status: planned,
+     goal: "dynamical masses of binaries, radii of eclipsing binaries, the mass-luminosity relation; gravity re-measured on binary scales",
+     goal_zh: "双星的动力学质量、食双星的半径、质光关系；在双星尺度上重新测引力定律",
+     frontier: "assumptions of the orbit solutions", frontier_zh: "轨道解的假设",
+     frontier_exit: "M4 Gaia dormant black holes", frontier_exit_zh: "M4 Gaia 休眠黑洞"}
+  - {code: Z24, part: 2, title: Composition and motion of stars, title_zh: 恒星的成分与运动, blocks: [K08], prereq: [Z22], status: planned,
+     goal: "spectral lines show stars are made of the elements found on Earth; radial velocities and 3D motions",
+     goal_zh: "谱线说明恒星由与地球相同的元素组成；视向速度与三维运动",
+     frontier: "quantitative abundances need atmosphere models (H)", frontier_zh: "丰度的定量需要大气模型（H）",
+     frontier_exit: "", frontier_exit_zh: ""}
+  - {code: Z25, part: 2, title: "Energy, lifetimes and ends of stars", title_zh: 恒星的能源、寿命与终点, blocks: [K09], prereq: [Z14, Z23], status: planned,
+     goal: "the energy budget for all stars and lifetimes falling with mass; main-sequence turn-offs of clusters; white-dwarf densities require degenerate matter",
+     goal_zh: "能量账推广到所有恒星，寿命随质量缩短；星团的主序拐点；白矮星的密度要求简并物质",
+     frontier: "stellar interior models (H)", frontier_zh: "恒星内部模型（H）",
+     frontier_exit: "M5 stellar ages and the thick disc", frontier_exit_zh: "M5 恒星年龄与厚盘"}
+  - {code: Z26, part: 2, title: Exoplanets, title_zh: 系外行星, blocks: [], prereq: [Z23, Z24], status: planned,
+     goal: "transits and radial velocities give planet masses and radii",
+     goal_zh: "凌星与视向速度给出行星的质量与半径",
+     frontier: "atmospheric composition (models)", frontier_zh: "大气成分（模型）",
+     frontier_exit: "claimed biosignatures in exoplanet atmospheres [U]", frontier_exit_zh: "系外行星大气的生命迹象主张 [U]"}
+  # Part 3
+  - {code: Z31, part: 3, title: Shape of the Milky Way and our place in it, title_zh: 银河系的形状与我们的位置, blocks: [K10], prereq: [Z22, Z25], status: planned,
+     goal: "star counts and the disc; the first use of uniformity outside the certainty sphere, tested inside it",
+     goal_zh: "恒星计数与盘；走出确定性球时第一次使用均匀性，并在球内检验它",
+     frontier: "inference frontier: uniformity", frontier_zh: "推理边界：均匀性",
+     frontier_exit: "M11 Radcliffe Wave", frontier_exit_zh: "M11 Radcliffe 波"}
+  - {code: Z32, part: 3, title: Motion and mass of the Milky Way, title_zh: 银河系的运动与质量, blocks: [], prereq: [Z23, Z31], status: planned,
+     goal: "rotation and dynamical mass; the disjunction 'unseen mass or gravity departing at low acceleration'",
+     goal_zh: "旋转与动力学质量；\"看不见的质量或低加速度下引力偏离\"的析取式",
+     frontier: "gravity at low acceleration (E)", frontier_zh: "低加速度的引力（E）",
+     frontier_exit: "M6 outer rotation curve, M7 wide binaries", frontier_exit_zh: "M6 外区旋转曲线、M7 宽双星"}
+  - {code: Z33, part: 3, title: History of the Milky Way, title_zh: 银河系的历史, blocks: [], prereq: [Z25, Z31], status: planned,
+     goal: "the oldest stars; metallicity and motion",
+     goal_zh: "最老的恒星；金属丰度与运动的关系",
+     frontier: "the age scale (H)", frontier_zh: "年龄标尺（H）",
+     frontier_exit: "M12 poor old heart, M5", frontier_exit_zh: "M12 贫而老的核心、M5"}
+  # Part 4
+  - {code: Z41, part: 4, title: Beyond parallax, title_zh: 越出视差, blocks: [], prereq: [Z21, Z25, Z31], status: planned,
+     goal: "standard candles: each rung of the distance ladder adds one use of uniformity, tested where it can be",
+     goal_zh: "标准烛光：距离阶梯每一级都多一次均匀性，在能检验的地方检验",
+     frontier: "inference frontier: uniformity", frontier_zh: "推理边界：均匀性",
+     frontier_exit: "M2 Hubble tension", frontier_exit_zh: "M2 哈勃张力"}
+  - {code: Z42, part: 4, title: Redshift and expansion, title_zh: 红移与膨胀, blocks: [], prereq: [Z24, Z41], status: planned,
+     goal: "redshift is an observable; the Hubble relation within the ladder; supernova time dilation excludes tired light",
+     goal_zh: "红移是观测；阶梯范围内的哈勃关系；用超新星光变曲线的时间膨胀排除\"疲劳光\"",
+     frontier: "the dynamics of expansion", frontier_zh: "膨胀的动力学",
+     frontier_exit: "M2", frontier_exit_zh: "M2"}
+  - {code: Z43, part: 4, title: Masses of galaxies, title_zh: 星系的质量, blocks: [K11], prereq: [Z32, Z42], status: planned,
+     goal: "rotation curves, cluster dynamics and gravitational lensing",
+     goal_zh: "旋转曲线、星系团动力学与引力透镜",
+     frontier: "the nature of dark matter (H)", frontier_zh: "暗物质的性质（H）",
+     frontier_exit: "the nature of unseen mass", frontier_exit_zh: "看不见的质量的本质"}
+  # Part 5
+  - {code: Z51, part: 5, title: The cosmic microwave background, title_zh: 宇宙微波背景, blocks: [K12], prereq: [Z42], status: planned,
+     goal: "blackbody spectrum, isotropy, temperature rising with redshift",
+     goal_zh: "黑体谱、各向同性、温度随红移升高",
+     frontier: "physics of earlier epochs", frontier_zh: "更早时期的物理",
+     frontier_exit: "", frontier_exit_zh: ""}
+  - {code: Z52, part: 5, title: Age and expansion history, title_zh: 宇宙的年龄与膨胀史, blocks: [], prereq: [Z13, Z33, Z42, Z51], status: planned,
+     goal: "age lower bounds from the oldest objects against the expansion age; standard rulers",
+     goal_zh: "最老天体给出的年龄下限与膨胀年龄对照；标准尺",
+     frontier: "dark energy (H)", frontier_zh: "暗能量（H）",
+     frontier_exit: "M1 DESI evolving dark energy, M3 S8 tension", frontier_exit_zh: "M1 DESI 演化暗能量、M3 S8 张力"}
+  - {code: Z53, part: 5, title: Origin of the light elements, title_zh: 轻元素的起源, blocks: [K13], prereq: [Z14, Z51], status: planned,
+     goal: "primordial nucleosynthesis and observed abundances",
+     goal_zh: "原初核合成与观测丰度",
+     frontier: "physics of earlier epochs", frontier_zh: "更早时期的物理",
+     frontier_exit: "the lithium problem [U]", frontier_exit_zh: "锂问题 [U]"}
+  - {code: Z54, part: 5, title: The first galaxies, title_zh: 最早的星系, blocks: [], prereq: [Z42, Z52], status: planned,
+     goal: "numbers and brightness of high-redshift objects",
+     goal_zh: "高红移天体的数目与亮度",
+     frontier: "galaxy formation models (H)", frontier_zh: "星系形成模型（H）",
+     frontier_exit: "M8 galaxies at z ~ 14, JWST 'little red dots' [U]", frontier_exit_zh: "M8 z ≈ 14 星系、JWST \"小红点\" [U]"}
+  # Part 6
+  - {code: Z61, part: 6, title: Compact objects, title_zh: 致密天体, blocks: [], prereq: [Z23, Z25, Z43], status: planned,
+     goal: "white dwarfs, neutron stars and black holes; mass limits and 'heavy unseen bodies'",
+     goal_zh: "白矮星、中子星与黑洞；质量上限与\"看不见的重物\"",
+     frontier: "strong-field gravity (E)", frontier_zh: "强场引力（E）",
+     frontier_exit: "M4; Event Horizon Telescope images [U]", frontier_exit_zh: "M4；事件视界望远镜图像 [U]"}
+  - {code: Z62, part: 6, title: Gravitational waves, title_zh: 引力波, blocks: [], prereq: [Z61], status: planned,
+     goal: "a new observing window; simultaneous arrival of gravitational waves and light gives the speed of gravity",
+     goal_zh: "新的观测窗口；引力波与光同时到达给出引力的传播速度",
+     frontier: "source population models (H)", frontier_zh: "波源群体模型（H）",
+     frontier_exit: "M9 nanohertz background, M10 binary black hole masses", frontier_exit_zh: "M9 纳赫兹背景、M10 双黑洞质量谱"}
+
+dialogue_pool:
+  # candidates only; each becomes a zdNN study when its main-line prerequisites are done
+  - {target: "M4 Gaia dormant black holes (study 001)", needs: [Z12, Z21, Z23], marker: V}
+  - {target: "M7 wide-binary gravity test (study 004)", needs: [Z12, Z23, Z32], marker: V}
+  - {target: "M6 Milky Way outer rotation curve (study 009)", needs: [Z21, Z32], marker: V}
+  - {target: "M2 Hubble tension (study 003)", needs: [Z21, Z41, Z42], marker: V}
+  - {target: "M5 thick disc early formation (study 010)", needs: [Z25, Z33], marker: V}
+  - {target: "M1 DESI evolving dark energy; M3 S8 tension (studies 002, 008)", needs: [Z42, Z52], marker: V}
+  - {target: "JWST 'little red dots' as overmassive black holes", needs: [Z54, Z61], marker: U}
+  - {target: "Event Horizon Telescope image of Sgr A*", needs: [Z43, Z61], marker: U}
+  - {target: "interstellar object 3I/ATLAS", needs: [Z12], marker: U}

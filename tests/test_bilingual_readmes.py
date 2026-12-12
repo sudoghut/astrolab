@@ -58,7 +58,31 @@ def test_pending_list_names_real_studies():
     assert PENDING <= ORIGINAL, f"PENDING may only shrink: {sorted(PENDING - ORIGINAL)}"
 
 
-@pytest.mark.parametrize("folder", FOLDERS, ids=lambda p: p.name)
+SERIES_RE = re.compile(r"^\d{3}-zd?\d\d-")   # zero-assumption series (plan 030): interleaved README
+
+
+def _is_series(folder: Path) -> bool:
+    return bool(SERIES_RE.match(folder.name))
+
+
+@pytest.mark.parametrize("folder", [f for f in FOLDERS if _is_series(f)], ids=lambda p: p.name)
+def test_series_readme_interleaved(folder):
+    """Zero-assumption series: English and Chinese interleaved in README.md, no README.zh.md (AGENTS.md section 2)."""
+    text = (folder / "README.md").read_text(encoding="utf-8")
+    assert not (folder / "README.zh.md").exists(), "series studies write both languages in README.md"
+    head = "\n".join(text.splitlines()[:8])
+    assert "以英文为准" in head and "English is authoritative" in head, "state the interleaving rule at the top"
+    parts = re.split(r"^## ", text, flags=re.M)[1:]
+    assert parts, "README.md has no numbered sections"
+    for part in parts:
+        title = part.splitlines()[0]
+        assert re.search(r"[\u4e00-\u9fff]", title), f"section heading without Chinese: {title}"
+        body = part.split("\n", 1)[1] if "\n" in part else ""
+        assert re.search(r"[\u4e00-\u9fff]", body), f"section {title}: no Chinese text"
+        assert re.search(r"[A-Za-z]{4}", body), f"section {title}: no English text"
+
+
+@pytest.mark.parametrize("folder", [f for f in FOLDERS if not _is_series(f)], ids=lambda p: p.name)
 def test_chinese_companion(folder):
     zh = folder / "README.zh.md"
     if folder.name in PENDING:
@@ -86,7 +110,7 @@ def test_online_page_links_point_to_own_study():
     root = Path(__file__).resolve().parents[1] / "studies"
     pat = re.compile(r"https://sudoghut\.github\.io/astrolab/studies/([^/\s)\]]*)/web/")
     for d in sorted(root.glob("[0-9][0-9][0-9]-*")):
-        for name in ("README.md", "README.zh.md"):
+        for name in ("README.md",) if _is_series(d) else ("README.md", "README.zh.md"):
             ids = pat.findall((d / name).read_text(encoding="utf-8"))
             assert ids, f"{d.name}/{name}: no link to the online page"
             assert all(i == d.name for i in ids), f"{d.name}/{name}: {ids}"
