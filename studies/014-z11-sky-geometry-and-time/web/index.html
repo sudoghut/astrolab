@@ -111,7 +111,7 @@ function stats() {
   const d = R.distance, k = R.kappa;
   document.getElementById('stats').innerHTML = [
     [i18n.L('Earth–Sun distance around 1900 (longitude average)', '1900 年前后的日地距离（按黄经平均）'), `${d.statement_lo_mkm.toFixed(1)}–${d.statement_hi_mkm.toFixed(1)}`, i18n.L('million km · certain (disjunction)', '百万千米 · 确定（析取式）'), 'ok'],
-    [i18n.L('Astronomical unit (semi-major axis)', '天文单位（半长轴）'), `${d.statement_lo_mkm.toFixed(1)}–${d.au_statement_hi_mkm.toFixed(1)}`, i18n.L('million km · beyond the inference frontier', '百万千米 · 在推理边界之外'), 'fr'],
+    [i18n.L('Astronomical unit around 1900 (semi-major axis)', '1900 年前后的天文单位（半长轴）'), `${d.statement_lo_mkm.toFixed(1)}–${d.au_statement_hi_mkm.toFixed(1)}`, i18n.L('million km · beyond the inference frontier', '百万千米 · 在推理边界之外'), 'fr'],
     [i18n.L('Constant of aberration κ', '光行差常数 κ'), `${k.lo_arcsec.toFixed(3)}–${k.hi_arcsec.toFixed(3)}″`, i18n.L(`5σ + floor ${k.floor_arcsec.toFixed(3)}″`, `5σ + 下限 ${k.floor_arcsec.toFixed(3)}″`), ''],
     [i18n.L('IAU semi-minor axis (comparison)', 'IAU 半短轴（对照）'), (R.comparison.semi_minor_km / 1e6).toFixed(3), R.comparison.semi_minor_inside ? i18n.L('inside the interval', '在区间内') : i18n.L('OUTSIDE: demote', '在区间外：降级'), R.comparison.semi_minor_inside ? 'ok' : 'fr'],
   ].map(([t, v, n, c]) => `<div class="stat"><span>${t}</span><b class="${c}">${esc(v)}</b><span class="muted">${n}</span></div>`).join('');

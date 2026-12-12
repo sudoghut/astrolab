@@ -127,8 +127,8 @@
     },
     {
      "class": "M",
-     "what": "kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a steady frame, the bound s <= (rho - 1)/pi; monotone interval arithmetic",
-     "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；单调区间算术"
+     "what": "kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a steady frame, the bound s <= (rho - 1)/pi; K within w of the classical amplitude; the frame rotation in P and in the measured rate, bounded with r_bar_t <= rho r_bar_lambda; monotone interval arithmetic",
+     "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；K 在经典幅度的 w 以内；参考架转动进入 P 与测得的角速度，用 r̄_t ≤ ρ r̄_λ 界定；单调区间算术"
     }
    ]
   },
@@ -148,8 +148,8 @@
    "inputs": [
     {
      "class": "H",
-     "what": "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K",
-     "what_zh": "存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，并且对一年中无误差的恒星位置做经典归算，得到的幅度与 K 相差不超过 0.1 km/s"
+     "what": "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K",
+     "what_zh": "存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，并且对 1900 年前后观测时代的无误差恒星位置做经典归算，得到的幅度与 K 相差不超过 0.1 km/s"
     }
    ]
   },
@@ -194,8 +194,8 @@
     },
     {
      "class": "H",
-     "what": "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K",
-     "what_zh": "存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，并且对一年中无误差的恒星位置做经典归算，得到的幅度与 K 相差不超过 0.1 km/s"
+     "what": "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K",
+     "what_zh": "存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 0.1 km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，并且对 1900 年前后观测时代的无误差恒星位置做经典归算，得到的幅度与 K 相差不超过 0.1 km/s"
     },
     {
      "class": "H",
@@ -256,7 +256,7 @@
    "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
    "needs_zh": "Z12：引力定律（样式精确成立就是开普勒第一、第二定律）界定偏离，包括太阳的反射运动；或在每个相位上对样式形状的现代检验",
    "assumptions": [
-    "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K"
+    "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K"
    ]
   },
   {
@@ -274,7 +274,7 @@
    "needs": "Z12: the law of gravitation measured from planetary orbits (Kepler's first and second laws); the template; a steady frame",
    "needs_zh": "Z12：由行星轨道测得的引力定律（开普勒第一、第二定律）；样式；参考架不转",
    "assumptions": [
-    "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the year would return an amplitude within 0.1 km/s of K",
+    "for some K, at every time of the year Earth's velocity relative to the Sun equals the pattern K(t_hat - <t_hat>) to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K",
     "the star frame rotates by less than 1.0 arcsec per year relative to inertial space",
     "Kepler's first and second laws for Earth's orbit: an ellipse with the Sun at a focus, swept at a constant areal rate (then the longitude-averaged distance is the semi-minor axis and s is the eccentricity)"
    ]
