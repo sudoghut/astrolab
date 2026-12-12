@@ -137,9 +137,9 @@ knowledge_blocks:
   - id: K14
     name: weak interactions (neutron decay and neutron-proton conversion)
     name_zh: 弱相互作用（中子衰变与中子—质子转换）
-    classes: [L]
+    classes: [L, E]
     unit: Z53
-    evidence: laboratory neutron lifetime (beam and bottle experiments); conversion rates follow from it through the tested weak-interaction theory
+    evidence: laboratory neutron lifetime (beam and bottle experiments); tested domain is laboratory energies, so neutron-proton conversion rates at early-universe temperatures, computed from it through weak-interaction theory, are E until Z53 checks what laboratory tests cover
     sources: []
     marker: U
 
