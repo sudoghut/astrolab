@@ -13,7 +13,7 @@ wiki: Study-014-z11-sky-geometry-and-time   # the unit's handbook page (plan 030
 series: zero-assumption       # plan 030: zero-assumption series (main zNN, dialogue zdNN)
 track: main                   # framework | main | dialogue
 
-# The annual aberration is measured on stars all over the sky; the distance concluded is 1 AU.
+# The annual aberration is measured on stars all over the sky; the distance concluded is the longitude-averaged Earth-Sun distance.
 footprint:
   scale: {min_pc: 4.766e-6, max_pc: 4.931e-6, note: "the Earth–Sun distance (0.983 to 1.017 AU over the year); the stars serve only as a reference frame and their distances do not enter"}
   sky: {mode: all-sky}
