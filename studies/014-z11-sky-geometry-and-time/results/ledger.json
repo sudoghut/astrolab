@@ -136,8 +136,8 @@
   {
    "id": "z11.orbit_shape",
    "kind": "certain",
-   "statement": "Over 2020, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's centre lies between 1.031 and 1.0371, or HMI's fitted limb radius, relative to the Sun's true angular radius over the image scale (the Sun's size, the instrument's scale and slow errors of the limb fit together), changed during 2020 by more than 0.001 of itself.",
-   "statement_zh": "在 2020 年，地心与日心之间最大与最小距离之比介于 1.031 与 1.0371 之间；或者 HMI 拟合的边缘半径相对于太阳真实角半径与像元角尺度之比（太阳的大小、仪器的尺度与边缘拟合的缓慢误差合在一起）在 2020 年中的变化超过其自身的 0.001。",
+   "statement": "Over 2020, sampled at 00:00 TAI on each day with a valid image, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's centre lies between 1.031 and 1.0371, or HMI's fitted limb radius, relative to the Sun's true angular radius over the image scale (the Sun's size, the instrument's scale and slow errors of the limb fit together), changed during 2020 by more than 0.001 of itself.",
+   "statement_zh": "在 2020 年，按每个有有效图像的日子的 00:00 TAI 取样，地心与日心之间最大与最小距离之比介于 1.031 与 1.0371 之间；或者 HMI 拟合的边缘半径相对于太阳真实角半径与像元角尺度之比（太阳的大小、仪器的尺度与边缘拟合的缓慢误差合在一起）在 2020 年中的变化超过其自身的 0.001。",
    "inputs": [
     {
      "class": "O",

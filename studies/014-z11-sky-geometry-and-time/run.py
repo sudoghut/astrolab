@@ -392,11 +392,11 @@ def v2_entries(shape, dlg):
     q_lo, q_hi = shape["statement_q_lo"], shape["statement_q_hi"]
     orbit = {
         "id": "z11.orbit_shape", "kind": "certain" if shape["certain"] else "frontier",
-        "statement": f"Over {yr}, the ratio of the largest to the smallest distance between the Earth's centre and the Sun's "
-                     f"centre lies between {q_lo} and {q_hi}, or HMI's fitted limb radius, relative to the Sun's true angular "
+        "statement": f"Over {yr}, sampled at 00:00 TAI on each day with a valid image, the ratio of the largest to the "
+                     f"smallest distance between the Earth's centre and the Sun's centre lies between {q_lo} and {q_hi}, or HMI's fitted limb radius, relative to the Sun's true angular "
                      f"radius over the image scale (the Sun's size, the instrument's scale and slow errors of the limb fit "
                      f"together), changed during {yr} by more than {eps:g} of itself.",
-        "statement_zh": f"在 {yr} 年，地心与日心之间最大与最小距离之比介于 {q_lo} 与 {q_hi} 之间；或者 HMI 拟合的边缘半径"
+        "statement_zh": f"在 {yr} 年，按每个有有效图像的日子的 00:00 TAI 取样，地心与日心之间最大与最小距离之比介于 {q_lo} 与 {q_hi} 之间；或者 HMI 拟合的边缘半径"
                         f"相对于太阳真实角半径与像元角尺度之比（太阳的大小、仪器的尺度与边缘拟合的缓慢误差合在一起）"
                         f"在 {yr} 年中的变化超过其自身的 {eps:g}。",
         "inputs": [hmi_in, sdo_in, geo_in],

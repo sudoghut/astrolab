@@ -1,7 +1,8 @@
 /-
 Ledger entry z11.orbit_shape (Z11 README 2.5 and 4.6, amendments 3 and 4).
 
-Over 2020, the ratio of the largest to the smallest distance between the Earth's centre and the
+Over 2020, sampled at 00:00 TAI on each day with a valid image (amendment 4), the ratio of the
+largest to the smallest distance between the Earth's centre and the
 Sun's centre lies between 1.031 and 1.0371, or HMI's fitted limb radius, relative to the Sun's true
 angular radius over the image scale, changed during 2020 by more than 0.001 of itself (amendment 4:
 this covers the Sun's size, the instrument's scale and slow errors of the limb fit together). A sphere of fixed size seen from
@@ -41,7 +42,7 @@ structure Vocab where
   n_gap : Nat
   /-- HMI's fitted limb radius relative to the Sun's true angular radius over the image scale changed during 2020 by at most 0.001 of itself. -/
   ScaleSteady : Prop
-  /-- Over 2020 the ratio of the largest to the smallest Earth-Sun distance lies between 1.031 and 1.0371. -/
+  /-- Over 2020, sampled daily at 00:00 TAI, the ratio of the largest to the smallest Earth-Sun distance lies between 1.031 and 1.0371. -/
   RatioBetween : Prop
 
 /-- The premises of entry z11.orbit_shape. -/
@@ -77,7 +78,7 @@ def prem : Field → Vocab → Prop
   | .math_shape, v => v.ScaleSteady → v.q_lo_t ≥ 10310 → v.q_hi_t ≤ 10371 → v.n_days ≥ 300 →
       v.sdo_km ≤ 42200 → v.n_gap = 0 → v.RatioBetween
 
-/-- Over 2020 the ratio of the largest to the smallest Earth-Sun distance lies between 1.031 and 1.0371, or HMI's fitted limb radius relative to the Sun's true angular radius over the image scale changed by more than 0.001 of itself. -/
+/-- Over 2020, sampled daily at 00:00 TAI, the ratio of the largest to the smallest Earth-Sun distance lies between 1.031 and 1.0371, or HMI's fitted limb radius relative to the Sun's true angular radius over the image scale changed by more than 0.001 of itself. -/
 def Conclusion (v : Vocab) : Prop := v.RatioBetween ∨ ¬ v.ScaleSteady
 
 -- FIXED BLOCK B (identical in every ledger module)
