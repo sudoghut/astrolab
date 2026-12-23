@@ -134,17 +134,25 @@ def pct(p: float) -> str:
     return f"{p * 100:.3f}".rstrip("0").rstrip(".") + "%"
 
 
-def spin(name: str, period_s: float, turns: float) -> str:
+def spin(name: str, period_s: float, turns: float, hold_s: float = 0.0) -> str:
     """Uniform rotation about the element's local origin (place the content around 0,0 and move the
     parent with translate). Negative turns = counter-clockwise on screen. Linear: physical motion
-    that is uniform is never eased."""
-    return (f"@keyframes {name} {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate({turns * 360:g}deg); }} }}\n"
-            f".{name} {{ animation: {name} {period_s:g}s linear infinite; }}\n")
+    that is uniform is never eased. hold_s: pause on the final state at the end of each cycle (only
+    for a cycle that ends on a result, design language section 5)."""
+    end = f"rotate({turns * 360:g}deg)"
+    if hold_s:
+        frames = (f"0% {{ transform: rotate(0deg); }} {pct(period_s / (period_s + hold_s))} {{ transform: {end}; }} "
+                  f"100% {{ transform: {end}; }}")
+    else:
+        frames = f"from {{ transform: rotate(0deg); }} to {{ transform: {end}; }}"
+    return (f"@keyframes {name} {{ {frames} }}\n"
+            f".{name} {{ animation: {name} {period_s + hold_s:g}s linear infinite; }}\n")
 
 
 def steps_visible(name: str, period_s: float, start: float, stop: float, visible_at_rest: bool) -> str:
     """Show an element only for start <= t/period < stop (a readout value). visible_at_rest is its
-    state with motion off, which must be the figure's first frame."""
+    state with motion off (the still frame: the first frame, or the final state of a cycle that
+    ends on a result, design language section 5)."""
     frames = []
     if start > 0:
         frames.append(f"0% {{ opacity: 0; }}")
