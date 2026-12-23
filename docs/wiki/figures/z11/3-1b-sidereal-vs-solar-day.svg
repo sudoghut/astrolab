@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t d">
+<title id="t">Why a sidereal day is shorter than a solar day</title>
+<desc id="d">Top-down animation: the Earth orbits the Sun while spinning. In a sped-up year of four solar days the Earth turns five times relative to the distant stars, so each turn against the stars is shorter than the time from noon to noon.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+.orbit { animation: orbit 20s linear infinite; }
+@keyframes earthspin { from { transform: rotate(0deg); } to { transform: rotate(-1440deg); } }
+.earthspin { animation: earthspin 20s linear infinite; }
+@keyframes cs0 { 0% { opacity: 1; } 20% { opacity: 0; } 100% { opacity: 0; } }
+.cs0 { opacity: 1; animation: cs0 20s step-end infinite; }
+@keyframes cs1 { 0% { opacity: 0; } 20% { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; } }
+.cs1 { opacity: 0; animation: cs1 20s step-end infinite; }
+@keyframes cs2 { 0% { opacity: 0; } 40% { opacity: 1; } 60% { opacity: 0; } 100% { opacity: 0; } }
+.cs2 { opacity: 0; animation: cs2 20s step-end infinite; }
+@keyframes cs3 { 0% { opacity: 0; } 60% { opacity: 1; } 80% { opacity: 0; } 100% { opacity: 0; } }
+.cs3 { opacity: 0; animation: cs3 20s step-end infinite; }
+@keyframes cs4 { 0% { opacity: 0; } 80% { opacity: 1; } 100% { opacity: 1; } }
+.cs4 { opacity: 0; animation: cs4 20s step-end infinite; }
+@keyframes cs5 { 0% { opacity: 0; } 100% { opacity: 1; } 100% { opacity: 1; } }
+.cs5 { opacity: 0; animation: cs5 20s step-end infinite; }
+@keyframes cn0 { 0% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.cn0 { opacity: 1; animation: cn0 20s step-end infinite; }
+@keyframes cn1 { 0% { opacity: 0; } 25% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+.cn1 { opacity: 0; animation: cn1 20s step-end infinite; }
+@keyframes cn2 { 0% { opacity: 0; } 50% { opacity: 1; } 75% { opacity: 0; } 100% { opacity: 0; } }
+.cn2 { opacity: 0; animation: cn2 20s step-end infinite; }
+@keyframes cn3 { 0% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 1; } }
+.cn3 { opacity: 0; animation: cn3 20s step-end infinite; }
+@keyframes cn4 { 0% { opacity: 0; } 100% { opacity: 1; } 100% { opacity: 1; } }
+.cn4 { opacity: 0; animation: cn4 20s step-end infinite; }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
+<rect x="0.5" y="0.5" width="719" height="419" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<circle cx="280" cy="222" r="130" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
+<circle cx="280" cy="222" r="28.6" fill="url(#halo)"/><circle cx="280" cy="222" r="13" fill="#F2B53A"/>
+<text x="280" y="262" class="nt" text-anchor="middle">Sun<tspan class="zh" dx="6">太阳</tspan></text>
+<line x1="96" y1="172" x2="40" y2="172" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="96" y1="222" x2="40" y2="222" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<line x1="96" y1="272" x2="40" y2="272" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="36" y="40" class="nt" text-anchor="start">← a distant star: the same direction</text><text x="36" y="56" class="zh" text-anchor="start">← 远方恒星：从轨道上任何位置看方向都一样</text>
+<circle cx="320.17" cy="98.36" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="320.17" y1="98.36" x2="300.17" y2="98.36" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="174.83" cy="145.59" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="174.83" y1="145.59" x2="154.83" y2="145.59" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="174.83" cy="298.41" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="174.83" y1="298.41" x2="154.83" y2="298.41" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="320.17" cy="345.64" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="320.17" y1="345.64" x2="300.17" y2="345.64" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="280" cy="92" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="280" y1="92" x2="280" y2="112" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="150" cy="222" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="150" y1="222" x2="170" y2="222" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="280" cy="352" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="280" y1="352" x2="280" y2="332" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<g transform="translate(280.0 222.0)"><g class="anim orbit"><g transform="translate(130.0 0)"><g class="anim earthspin"><circle cx="0" cy="0" r="9" fill="#56B4E9"/><line x1="0" y1="0" x2="-26" y2="0" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round"/><circle cx="-26" cy="0" r="3.2" fill="#2FD1A4"/></g></g></g></g>
+<circle cx="479" cy="52" r="7" fill="#56B4E9"/>
+<text x="500" y="57" class="nt" text-anchor="start">Earth<tspan class="zh" dx="6">地球</tspan></text>
+<line x1="468" y1="92" x2="490" y2="92" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round"/><circle cx="468" cy="92" r="3.2" fill="#2FD1A4"/>
+<text x="500" y="96" class="nt" text-anchor="start">an observer&#x27;s meridian</text><text x="500" y="112" class="zh" text-anchor="start">观测者所在的子午方向</text>
+<line x1="468" y1="132" x2="490" y2="132" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<text x="500" y="136" class="nt" text-anchor="start">faces the star again: 1 sidereal day</text><text x="500" y="152" class="zh" text-anchor="start">再次对准恒星：1 个恒星日</text>
+<line x1="468" y1="172" x2="490" y2="172" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+<text x="500" y="176" class="nt" text-anchor="start">faces the Sun again: 1 solar day</text><text x="500" y="192" class="zh" text-anchor="start">再次对准太阳：1 个太阳日</text>
+<text x="468" y="238" class="nt" text-anchor="start">turns against the stars</text><text x="468" y="254" class="zh" text-anchor="start">相对恒星转过的圈数</text>
+<text x="468" y="282" class="num cs0">0</text>
+<text x="468" y="282" class="num cs1">1</text>
+<text x="468" y="282" class="num cs2">2</text>
+<text x="468" y="282" class="num cs3">3</text>
+<text x="468" y="282" class="num cs4">4</text>
+<text x="468" y="282" class="num cs5">5</text>
+<text x="618" y="238" class="nt" text-anchor="start">noons</text><text x="618" y="254" class="zh" text-anchor="start">正午次数</text>
+<text x="618" y="282" class="num cn0">0</text>
+<text x="618" y="282" class="num cn1">1</text>
+<text x="618" y="282" class="num cn2">2</text>
+<text x="618" y="282" class="num cn3">3</text>
+<text x="618" y="282" class="num cn4">4</text>
+<text x="468" y="320" class="nt" text-anchor="start">Sped up: 4 days a year, 5 turns.</text><text x="468" y="336" class="zh" text-anchor="start">加速演示：一年 4 天，转 5 圈。</text>
+<text x="468" y="356" class="nt" text-anchor="start">Real: 365.256 days, 366.256 turns.</text><text x="468" y="372" class="zh" text-anchor="start">真实的一年：365.256 天，366.256 圈。</text>
+</svg>

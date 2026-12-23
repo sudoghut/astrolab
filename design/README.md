@@ -56,6 +56,7 @@ NNN-<类型>_<核心内容>.md
 | 028 | plan | [M12 银河系贫而老的核心（T-021，研究 012，论文研究）](028-plan_m12-poor-old-heart-paper-study.md) | 完成 |
 | 029 | plan | [过大来源记录的摘要格式（T-071）](029-plan_digested-provenance-for-oversized-query-logs.md) | 完成 |
 | 030 | plan | [零预设天文学系列：总纲研究、确定性账本与假设的消解（T-098，研究 013-z00）](030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) | 已完成 |
+| 031 | plan | [Wiki 图示设计语言与动画 SVG 图（T-106）](031-plan_wiki-figure-design-language-and-animated-svg-figures.md) | 进行中 |
 
 ## 术语约定
 

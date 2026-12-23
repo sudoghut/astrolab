@@ -116,6 +116,7 @@ LRU 指最近最少使用（Least Recently Used）的清理策略。
   - **预注册与实现**（待办条目在动手前已登记；按第二条的复杂度标准决定是否写 design 计划，分环节审查的论文研究通常要写，至少在条目下写 `计划：`）：研究的预注册（问题、判据、数据、方法）写在研究 `README.md` 第 1–4 节，由 Wiki 第三部分导出，然后实现 `run.py` 与网页。`run.py` 把可调参数集中在文件开头的 `PARAMS` 字典里，并随结果一起保存；`main()` 在调用时读取 `PARAMS` 并把取值作为参数传给辅助模块，不在导入时据此计算模块级常量，辅助模块也不自行 `import run`（否则探索时的覆盖不生效）。`README.md` 第 8 节写明对话探索（exploring via chat）的入口，方便用户通过与编程智能体对话来探索研究。
   - **对话探索不改动正式结果**：用 `python -m astrolab explore <id> --tag <主题> [--set 键=值 ...] [--script explore/<名>.py]` 运行：它在内存中覆盖 `PARAMS`（或运行 `explore/` 下带 `main(ctx)` 的脚本），取数仍走受守卫的通道与研究预算，输出（含来源记录）写到 `studies/<id>/explore/<日期>-<主题>/`，不碰 `results/`（主题只能用小写字母、数字和连字符，脚本必须在 `explore/` 下，命令会拒绝越出 `explore/` 的路径）。同一天同一主题再次运行会覆盖原目录。探索输出不入库、每个文件不超过 1 MB，用完即删；探索脚本直接放在 `explore/` 下，可以入库（`explore/` 的子目录一律视为输出，不入库）。只运行探索不需要分支；把发现写进 `log.md`、Wiki 或脚本时，照常走分支与 PR。修改正式 `PARAMS` 等同于修改预注册，要写明日期与理由。
   - **回写并保持同步**：实现后在 Wiki 第三部分补充实际结果（保留原来的可检验性表格，不改写成事后选择的样子）；之后研究的任何新变化（新结果、审稿意见、改变认识的对话探索发现、更正）都在同一个 PR 里更新 Wiki 文章及其"研究进展"一节，首次加入文章的 PR 同时在 `docs/wiki/Home.md` 中英两处登记链接。Wiki 仓库不直接编辑，只改 `docs/wiki/` 中的源文件，合并后由 `wiki.yml` 工作流自动推送（见第三条）。
+  - **Wiki 配图**：讲运动、几何或读数的段落要配图，会动的东西用动画。图一律按设计语言 [`design/031-plan_*`](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) 画（夜空底板、角色色、中英标注、CSS 动画且第一帧可独立成图），用 `docs/wiki/figures/` 下的脚本和共享的 `figstyle.py` 生成 SVG，与脚本一起入库，Wiki 中用 `raw.githubusercontent.com` 绝对网址嵌入并附中英图注；流程见技能 `wiki-figures`。
 - **先写假设与判据，再跑分析**：研究的 `README.md` 第 1–4 节必须在写 `run.py` 之前完成，相当于预注册（pre-registration）。
 - **总表保持同步**：根目录 `README.md` 的研究总表（英文"Status"与中文"进展"两处）和 `STATUS.md` 的研究表各有每个研究的一行。新建研究的 PR 在这三处加上它的行；此后研究的任何新结果、判定或状态变化，在同一个 PR 里更新这三处的该行，与研究 README、`log.md`、Wiki 一起改，不留到以后补。
 - **术语括注英文**：设计文献与研究日志用中文书写，任何术语第一次出现时都要在括号中注明英文原文，缩写写出全称。代码与注释用英文。
@@ -133,7 +134,7 @@ LRU 指最近最少使用（Least Recently Used）的清理策略。
   - 天体名称、星表编号、数值、单位、文献引用、代码与命令不翻译。
 - **引用前先核实**：路线图中标为 [S] 或 [U] 的条目，动手前要提升到 [V]，即对照原文核实。
 - **及时抽出技能（skills）**：某个研究动作第二次出现，或者步骤多、容易做错时，就把它写成技能，放在 `.claude/skills/<name>/SKILL.md`。
-  - 已有技能：独立审稿（referee）、服务器端查询（server-side query）、双闸代码审查（dual-gate review）、新建研究（new-study，非论文研究）、文献核实（literature-verification）、出报告（report）、从论文立项（paper-study）、Gaia DR4 发布日运行手册（gaia-dr4-release-day，附查询辅助脚本）。待抽出的技能登记在 `TODO.md`。
+  - 已有技能：独立审稿（referee）、服务器端查询（server-side query）、双闸代码审查（dual-gate review）、新建研究（new-study，非论文研究）、文献核实（literature-verification）、出报告（report）、从论文立项（paper-study）、Gaia DR4 发布日运行手册（gaia-dr4-release-day，附查询辅助脚本）、Wiki 配图（wiki-figures）。待抽出的技能登记在 `TODO.md`。
   - 技能里只写流程与检查清单；具体规则仍以本文件为准，两者不重复。执行流程的小型辅助脚本可以放在技能目录中，取数仍走受守卫的通道，并在 `tests/` 中做不联网的测试。
 
 ## 第三条：运行命令
