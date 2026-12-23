@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 461" width="720" height="461" role="img" aria-labelledby="t d">
+<title id="t">Ten determinations of the constant of aberration and the safe interval</title>
+<desc id="d">Dot chart of kappa from ten programmes between 20.475 and 20.528 arcseconds. Doolittle&#x27;s main value 20.525 with five standard deviations, plus a floor of 0.050 for the largest disagreement, gives the safe interval 20.443 to 20.607. Kulikov&#x27;s value with five times its own error misses today&#x27;s 20.4955.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="460" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<rect x="354.87" y="70.0" width="310.27" height="283" fill="#2FD1A4" fill-opacity="0.10" stroke="#2FD1A4" stroke-width="1.0"/>
+<text x="360.87" y="62" class="lb tab" text-anchor="start">safe interval 稳妥区间 20.443–20.607″</text>
+<line x1="367.89" y1="353" x2="367.89" y2="358" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="367.89" y="373" class="nt tab" text-anchor="middle">20.45″</text>
+<line x1="462.63" y1="353" x2="462.63" y2="358" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="462.63" y="373" class="nt tab" text-anchor="middle">20.50″</text>
+<line x1="557.37" y1="353" x2="557.37" y2="358" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="557.37" y="373" class="nt tab" text-anchor="middle">20.55″</text>
+<line x1="652.11" y1="353" x2="652.11" y2="358" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="652.11" y="373" class="nt tab" text-anchor="middle">20.60″</text>
+<line x1="330" y1="353" x2="690" y2="353" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="330" y1="92" x2="690" y2="92" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="96" class="lb" text-anchor="start">Doolittle 1889–1911 (main value)<tspan class="zh" dx="6">主值</tspan></text>
+<line x1="449.6" y1="92" x2="570.4" y2="92" stroke="#2FD1A4" stroke-width="4" stroke-linecap="round"/>
+<circle cx="510" cy="92" r="5.5" fill="#2FD1A4"/>
+<line x1="330" y1="119" x2="690" y2="119" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="123" class="nt" text-anchor="start">Ševarlić, Belgrade 1949–57<tspan class="zh" dx="6">天顶仪</tspan></text>
+<circle cx="515.68" cy="119" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="146" x2="690" y2="146" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="150" class="nt" text-anchor="start">Chandler 1903, mean of 43<tspan class="zh" dx="6">43 个平均</tspan></text>
+<circle cx="502.42" cy="146" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="173" x2="690" y2="173" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="177" class="nt" text-anchor="start">Kulikov, Pulkovo 1915–29<tspan class="zh" dx="6">普尔科沃</tspan></text>
+<circle cx="485.37" cy="173" r="4" fill="#E6EBF5"/>
+<line x1="455.87" y1="173" x2="514.86" y2="173" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="455.87" y1="168" x2="455.87" y2="178" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="514.86" y1="168" x2="514.86" y2="178" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="330" y1="200" x2="690" y2="200" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="204" class="nt" text-anchor="start">Guinot, Paris astrolabe 1956–61<tspan class="zh" dx="6">等高仪</tspan></text>
+<circle cx="483.47" cy="200" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="227" x2="690" y2="227" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="231" class="nt" text-anchor="start">Romanskaja, Pulkovo 1929–41<tspan class="zh" dx="6">普尔科沃</tspan></text>
+<circle cx="483.47" cy="227" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="254" x2="690" y2="254" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="258" class="nt" text-anchor="start">Spencer Jones, zenith tel. 1911–36<tspan class="zh" dx="6">浮动天顶仪</tspan></text>
+<circle cx="441.79" cy="254" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="281" x2="690" y2="281" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="285" class="nt" text-anchor="start">Struve 1840–42, re-reduced<tspan class="zh" dx="6">重新归算</tspan></text>
+<circle cx="435.92" cy="281" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="308" x2="690" y2="308" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="312" class="nt" text-anchor="start">Morgan, USNO 1908–25<tspan class="zh" dx="6">子午环</tspan></text>
+<circle cx="422.84" cy="308" r="4" fill="#E6EBF5"/>
+<line x1="330" y1="335" x2="690" y2="335" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.5"/>
+<text x="24" y="339" class="nt" text-anchor="start">Spencer Jones, radial velocities 1906–08<tspan class="zh" dx="6">视向速度</tspan></text>
+<circle cx="415.26" cy="335" r="4" fill="#E6EBF5"/>
+<line x1="454.11" y1="78" x2="454.11" y2="353" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="448.11" y="397" class="nt tab" text-anchor="end">today&#x27;s value 20.4955″ (comparison only · 仅作对照)</text>
+<line x1="454.11" y1="379" x2="454.11" y2="385" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="415.26" y1="417" x2="510" y2="417" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="415.26" y1="412" x2="415.26" y2="422" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="510" y1="412" x2="510" y2="422" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="520" y="422" class="lb tab" text-anchor="start">floor 下限 0.050″</text>
+<line x1="24" y1="411" x2="46" y2="411" stroke="#2FD1A4" stroke-width="4" stroke-linecap="round"/>
+<text x="54" y="415" class="nt" text-anchor="start">Doolittle ± 5σ<tspan class="zh" dx="6">5 倍标准差</tspan></text>
+<line x1="24" y1="433" x2="46" y2="433" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="54" y="437" class="nt" text-anchor="start">Kulikov ± 5 × own error: misses today&#x27;s value<tspan class="zh" dx="6">只用自报误差：漏掉今天的值</tspan></text>
+</svg>

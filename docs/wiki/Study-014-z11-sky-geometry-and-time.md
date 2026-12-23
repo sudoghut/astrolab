@@ -35,6 +35,11 @@ The route taken here is indirect and, at first sight, surprising. It uses three 
 
 这里走的路是间接的，乍看还有些出人意料。它只用三样东西：时钟、天空中的角度，以及在实验室里测得的光速。关键是一个微小的效应：天上每一颗恒星每年都沿一个小圈走一周，圈的半径约 20 角秒，原因是地球在运动，而光需要时间才能到达。这个小圈的大小告诉我们地球走得多快。走得多快，加上走一圈要多久，就告诉我们它的路径有多大。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/1-route-to-the-sun.svg" width="720" alt="The chapter's route from clocks, angles and the speed of light to the Sun's distance"></p>
+
+**Figure 1.** The route of this chapter. Two observations and one laboratory law are the only inputs; mathematics turns the size of every star's yearly loop into the Earth's speed, and the speed and the year into the distance.<br>
+**图 1** 本章的路线。输入只有两项观测和一条实验室定律；数学把每颗星一年小圈的大小变成地球的速度，再把速度和一年的长度变成距离。
+
 By the end of the chapter we will have proved that around the year 1900 the Earth–Sun distance, averaged in a sense made precise in section 7, lay between 148.0 and 151.5 million km, unless one of two named conditions failed (section 7.5 states them). We will also see exactly what that statement still leans on, which is the more interesting part. Then we will put our result next to three pieces of current research, and finally use one of them to ask a new question: can the shape of the Earth's orbit be measured without any law of gravitation? It can.
 
 到本章结尾，我们将证明：在 1900 年前后，日地距离（按第 7 节所说的方式取平均）介于 1.480 亿与 1.515 亿千米之间，除非两个点名的条件之一不成立（第 7.5 节写出它们）。我们还会确切地看到这个结论仍然依赖什么，这一部分更有意思。然后我们把结果放在三项当前的研究旁边，最后借其中一项提出一个新问题：不用任何引力定律，能不能测出地球轨道的形状？能。
@@ -64,6 +69,11 @@ Two pieces of knowledge enter in this chapter:
   **角度与时间。** 角度用度（°）、角分（′，一度的 1/60）、角秒（″，一度的 1/3600）计，或者用弧度：一整圈是 2π 弧度，所以一弧度是 206 265″。对于小角度，以弧度计的角度等于一段短弧的长度除以它的距离。秒由原子钟定义：铯-133 振荡 9 192 631 770 次。
 - **The speed of light.** Light travels at c = 299 792 458 m/s. Since 1983 this is exact by definition (it defines the metre), but what matters here is what experiments show: c is the same in every direction to about one part in 10¹⁷ (Herrmann et al. 2009, arXiv:1002.1284), and it does not depend on how the laboratory is moving (Tobar et al. 2010, arXiv:0912.2803). The Earth moves at about 30 km/s while these experiments run, so they test exactly the situation we need.
   **光速。** 光以 c = 299 792 458 m/s 传播。自 1983 年起这是按定义精确的（它定义了米），但这里重要的是实验表明了什么：c 在各个方向上都相同，精确到约 10¹⁷ 分之一（Herrmann 等 2009，arXiv:1002.1284），并且与实验室怎样运动无关（Tobar 等 2010，arXiv:0912.2803）。做这些实验时地球正以约 30 km/s 的速度运动，所以它们检验的正是我们需要的情形。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/2-angles-and-radians.svg" width="720" alt="An angle in radians is arc length divided by distance"></p>
+
+**Figure 2.** An angle in radians is the arc it spans divided by the distance. The loop of section 3.3, 20.5″, is about a ten-thousandth of a radian.<br>
+**图 2** 以弧度计的角度等于它所张的弧长除以距离。第 3.3 节的小圈 20.5″ 约为万分之一弧度。
 
 ## 3. Three motions in the sky · 天空中的三种运动
 
@@ -139,6 +149,11 @@ Stand still in rain falling straight down and you hold your umbrella upright. St
 
 站在竖直落下的雨中，你把伞竖直撑着。一跑起来，雨好像从前方斜着打过来，于是你把伞向前倾。雨本身没有变；是你的运动改变了它*相对于你*到来的方向。星光也是这样。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/4-1-running-through-rain.svg" width="720" alt="Rain seen by someone standing still and by someone running"></p>
+
+**Figure 4.1.** The same rain, seen standing and running. For the runner it arrives slanting from ahead: its velocity minus the runner's.<br>
+**图 4.1** 同样的雨，站着看和跑着看。对奔跑的人，雨斜着从前方来：雨的速度减去人的速度。
+
 ### 4.2 The derivation · 推导
 
 Let a star lie in the direction of the unit vector **n** (a unit vector is an arrow of length 1 that only gives a direction). Its light travels toward us, so in the frame where the Sun is at rest, the light's velocity is −c **n**. Now let the observer move with velocity **v**. Relative to the observer, the light's velocity is the light's velocity minus the observer's: −c **n** − **v**. The observer sees the star in the direction opposite to that, that is along c **n** + **v**.
@@ -150,6 +165,11 @@ So the apparent direction is the true direction tilted toward **v**. How much? S
 所以视方向是真方向朝 **v** 倾斜。倾斜多少？把 **v** 分成沿 **n** 的部分和垂直于它的部分 v⊥ = v sin θ，θ 是恒星方向与运动方向的夹角。沿 **n** 的部分只改变 c **n** + **v** 的长度，不改变方向。垂直部分把它转过一个角度 δ，tan δ = v⊥ / (c + v cos θ)。由于 v/c 约为 10⁻⁴，取一阶
 
 `δ = (v / c) sin θ` (in radians) · （以弧度计）
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/4-2-aberration-vectors.svg" width="720" alt="The apparent direction of a star seen by a moving observer"></p>
+
+**Figure 4.2.** The derivation as a picture: the star is seen along c n + v, tilted toward the observer's velocity by δ ≈ (v/c) sin θ. Only the part of v perpendicular to n, v⊥, turns the direction. v/c is exaggerated about 4500 times.<br>
+**图 4.2** 推导的图示：星看起来在 c n + v 方向，向观测者速度偏转 δ ≈ (v/c) sin θ。只有 v 垂直于 n 的部分 v⊥ 改变方向。v/c 放大了约 4500 倍。
 
 The neglected terms are of order (v/c)², about 10⁻⁸ radians or 0.002″, far below anything that matters here. A careful reader will object that adding velocities like this is pre-relativistic, and indeed it gets the light's speed wrong: |c **n** + **v**| is not c. The correct treatment is special relativity, whose foundation is that light reaches every observer at the same speed c from every direction, whichever way the observer moves; that is exactly what the experiments of section 2 test. Relativity gives the exact formula cos θ′ = (cos θ + v/c) / (1 + (v/c) cos θ), where θ′ is the apparent angle. To first order in v/c the right side is cos θ + (v/c) sin²θ, and writing θ′ = θ − δ, cos θ′ ≈ cos θ + δ sin θ, so δ = (v/c) sin θ: the same result. The simple picture is wrong about the speed but right about the direction, to the precision we need.
 
@@ -228,6 +248,11 @@ Is the floor really needed? Try without it. Kulikov's value alone, at five times
 
 下限真的需要吗？去掉它试试。单用 Kulikov 的值，取其自报误差的五倍（那是概然误差，所以是 5 × 1.4826 × 0.0021″ = 0.016″），得到 20.496 至 20.528″。今天的值可以由两个我们尚未挣得的数算出，这里引用它们只为评判老的测量：**天文单位** a = 149 597 870.7 km（地球轨道的大小，严格说是它所画椭圆长轴的一半）与**偏心率** e = 0.0167（椭圆偏离圆的程度；0 就是圆）。按 κ = 2πa / (c P √(1 − e²))（第 7.3–7.5 节给出依据：对椭圆，7.3 的恒等式成为 b = (P/2π) K (1 − e²)，而 b = a√(1 − e²)，所以 K = 2πa / (P √(1 − e²))，κ = K/c），得到 20.4955″：恰好在外面。自报误差的五倍没有防住系统误差；比较相互独立的项目才防住了。这一课在以后的每一章都会再出现。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/5-3-kappa-determinations.svg" width="720" alt="Ten determinations of the constant of aberration and the safe interval"></p>
+
+**Figure 5.3.** The ten values of κ. Doolittle's five standard deviations (green bar) alone would be far too narrow for the spread; adding the floor gives the safe interval (green band). Kulikov's value with five times its own stated error (dashed) misses today's value, which the safe interval contains.<br>
+**图 5.3** κ 的十个测定值。单看 Doolittle 的 5 倍标准差（绿条）远远盖不住各项目之间的分散；加上下限才得到稳妥区间（绿色带）。Kulikov 的值加上 5 倍自报误差（虚线）漏掉了今天的值，而稳妥区间包含它。
+
 ## 6. From the loop to Earth's speed · 从小圈到地球的速度
 
 ### 6.1 Speed relative to what? · 相对于什么的速度？
@@ -256,6 +281,11 @@ Nor did the programmes test the shape at every phase of the year: they fitted th
 
 观测项目也没有在一年的每个相位上检验样式的形状：它们拟合的是样式的大小，并按恰好观测的时间加权。所以我们做得更老实一些。我们允许真实速度在任何时刻偏离样式至多 **w = 0.1 km/s**（30 km/s 的三百分之一），也允许经典拟合与真实 K 相差至多 w。于是，只要测得的 κ 在其区间内正确，K 就介于 κ_lo c − w 与 κ_hi c + w 之间：**29.61 至 30.05 km/s**。而如果样式偏离超过 w，我们不假装没有：最后的陈述会把这种情况列为它的一个选项（第 7.5 节）。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/6-2-hodograph.svg" width="720" alt="The Earth's velocity on its orbit and the hodograph"></p>
+
+**Figure 6.2.** Left: the Earth's velocity through 1900 (driven by the Sun's daily longitudes). Right: the same arrow drawn from one fixed point; its tip traces the hodograph. The classical pattern is the circle; we only require the tip to stay inside a band of ±w, here drawn 30 times wider than it is.<br>
+**图 6.2** 左：1900 年地球的速度（由太阳的逐日黄经驱动）。右：把同一支箭头画在一个固定起点上，箭头尖画出速度图（hodograph）。经典样式是那个圆；我们只要求箭头尖留在 ±w 的带内，图中带宽放大了 30 倍。
+
 ## 7. From speed to distance · 从速度到距离
 
 ### 7.1 If the path were a circle · 如果路径是圆
@@ -281,6 +311,11 @@ Seen from the Earth, the Sun is in the direction **û**, at ecliptic longitude �
 The first term points along the Sun line (the Earth approaching or receding); the second points toward the apex. So **the component of the Earth's velocity toward the apex is exactly r λ̇**: distance times the Sun's angular rate. This is pure geometry; nothing about forces has entered.
 
 第一项沿日地连线（地球靠近或远离）；第二项指向向点。所以**地球速度指向向点的分量恰好是 r λ̇**：距离乘以太阳的角速度。这完全是几何；没有涉及任何力。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/7-2-velocity-components.svg" width="720" alt="The Earth's velocity split along the Sun line and toward the apex"></p>
+
+**Figure 7.2.** On any path in a plane (here a strongly exaggerated example), the velocity splits into a part along the Sun line and a part toward the apex. The second is always r λ̇: distance times the Sun's angular rate. No law of motion is used; the example path is only for illustration.<br>
+**图 7.2** 在平面内的任意路径上（这里是一个大幅夸张的例子），速度分成沿日地连线的部分和朝向向点的部分。后者总是 r λ̇：距离乘以太阳的角速度。没有用到任何运动定律；示例路径只用于说明。
 
 ### 7.3 The identity · 恒等式
 
@@ -345,6 +380,11 @@ Why "averaged over longitude"? Because that is what the identity gives. If the o
 The interval is about ±1.1 % wide. The largest share, about ±0.7 %, is the tolerance w we allowed on the pattern: it enters twice, once in K and once as w̄, and 0.2 km/s is 0.7 % of 30 km/s. Next comes κ, ±0.4 %, of which the floor (the disagreement between programmes) is 0.24 % and the five standard deviations 0.16 %. The uneven pace adds at most 0.1 % at the lower end; the year and the frame much less. So doing better needs two things: a test of the pattern's shape, which needs gravity (the next chapter, Z12), and aberration measurements whose systematic errors are bounded independently. The second is a **measurement frontier**: we know what is missing, and it is precision, not a principle.
 
 区间的宽度约为 ±1.1 %。最大的一份约 ±0.7 %，是我们给样式留的容差 w：它进入两次，一次在 K 中，一次作为 w̄，而 0.2 km/s 是 30 km/s 的 0.7 %。其次是 κ，±0.4 %，其中下限（观测项目之间的分歧）占 0.24 %，五个标准差占 0.16 %。太阳走得不均匀在下端至多贡献 0.1 %；年与参考架的影响更小。所以要做得更好需要两样东西：对样式形状的检验，这需要引力（下一章 Z12）；以及系统误差能独立界定的光行差测量。后者是一个**测量边界（measurement frontier）**：我们知道缺的是什么，缺的是精度，而不是原理。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/7-5-result-and-width.svg" width="720" alt="The Earth-Sun distance interval and where its width comes from"></p>
+
+**Figure 7.5.** Top: the certain interval for the longitude-averaged distance around 1900, with today's implied value inside (comparison only), and the wider interval for the astronomical unit if Kepler's first two laws hold. Bottom: how much each input moves the two ends.<br>
+**图 7.5** 上：约 1900 年经度平均日地距离的确定区间，今天推算的值在区间内（仅作对照）；以及在开普勒前两定律成立时天文单位的稍宽区间。下：每项输入把两端各推动多少。
 
 ## 8. What we now know, and what we do not · 我们现在知道什么，还不知道什么
 
@@ -437,6 +477,11 @@ The approximation is good to better than one part in 10⁵ for the Sun, whose ra
 
 对太阳来说，这个近似好于 10⁵ 分之一，因为它的半径只有四分之一度。a 与 p 都不必知道，只要它们的比值 a / p 一年中不变。若它每天都保持在某一固定值的 ε 倍以内，距离比就精确到约 ±2ε（两天各贡献一个 ε）。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/10-2-apparent-size.svg" width="720" alt="The Sun's apparent size at its nearest and farthest"></p>
+
+**Figure 10.2.** The same Sun looks larger when nearer, so the ratio of distances is the inverse ratio of the radii measured in pixels. The difference is exaggerated; the real ratio is 1.034.<br>
+**图 10.2** 同一个太阳离得近时看起来更大，所以距离之比等于以像素计的半径之比的倒数。差别做了放大；实际比值约 1.034。
+
 ### 10.3 The data · 数据
 
 The Helioseismic and Magnetic Imager (HMI) on NASA's Solar Dynamics Observatory (SDO) has photographed the Sun every 45 seconds since 2010 on a 4096 × 4096 camera, each pixel about half an arcsecond. Its processing fits the edge of the Sun in every image and records the result. We did not download any image: a query to the data centre at Stanford returned, for one image a day through 2020, the radius in pixels (about 30 kilobytes in all). Two days had no valid record; 364 days remained.
@@ -446,6 +491,11 @@ NASA 太阳动力学天文台（SDO, Solar Dynamics Observatory）上的日震�
 The Sun's radius was largest on 5 January, **1936.68 pixels**, and smallest on 5 July, **1872.88 pixels**: a ratio of **1.03407**. Call the true ratio of the Earth's largest to smallest distance from the Sun over the year **Q**; the measured ratio of radii estimates it. The day-to-day scatter of the fitted radius is only 0.004 pixels, two parts in a million.
 
 太阳半径在 1 月 5 日最大，**1936.68 像素**；在 7 月 5 日最小，**1872.88 像素**：比值 **1.03407**。把一年中地球离太阳最大与最小距离的真实比值记作 **Q**；测得的半径比是它的估计。拟合半径的逐日离散只有 0.004 像素，百万分之二。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/10-3-hmi-radius-2020.svg" width="720" alt="The Sun's radius in SDO/HMI images through 2020 and the interval for Q"></p>
+
+**Figure 10.3.** Top: the Sun's radius in HMI pixels, one image a day through 2020. Bottom: the certain interval for Q that section 10.4 builds from it, with DE441's value inside (comparison only).<br>
+**图 10.3** 上：2020 年每天一幅 HMI 图像中太阳的半径（像素）。下：第 10.4 节由它得到的 Q 的确定区间，DE441 的值在区间内（仅作对照）。
 
 ### 10.4 The safe interval · 稳妥的区间
 

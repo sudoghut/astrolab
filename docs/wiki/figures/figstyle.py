@@ -71,7 +71,7 @@ def doc(height: int, body: str, *, title: str, desc: str, css: str = "", defs: s
 def arrow_defs() -> str:
     """One arrowhead per role colour: a filled triangle 9 long, 7 wide, tip on the line's end."""
     out = []
-    for name, col in (("sun", SUN), ("earth", EARTH), ("accent", ACCENT), ("alt", ALT), ("ink", INK_2)):
+    for name, col in (("sun", SUN), ("earth", EARTH), ("accent", ACCENT), ("alt", ALT), ("ink", INK_2), ("white", INK)):
         out.append(f'<marker id="ah-{name}" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" '
                    f'markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">'
                    f'<path d="M0,0 L9,3.5 L0,7 z" fill="{col}"/></marker>')
@@ -165,7 +165,7 @@ def steps_visible(name: str, period_s: float, start: float, stop: float, visible
     ends on a result, design language section 5)."""
     frames = []
     if start > 0:
-        frames.append(f"0% {{ opacity: 0; }}")
+        frames.append("0% { opacity: 0; }")
     frames.append(f"{pct(start)} {{ opacity: 1; }}")
     if stop < 1:
         frames.append(f"{pct(stop)} {{ opacity: 0; }}")
@@ -186,3 +186,45 @@ def polar(cx, cy, r, ang_deg):
     """Screen point at math angle ang (counter-clockwise from +x, y up)."""
     a = math.radians(ang_deg)
     return cx + r * math.cos(a), cy - r * math.sin(a)
+
+
+def moving_arrow(name: str, period_s: float, frames, col: str, w: float = W_LINE, head: bool = True,
+                 dash: str | None = None, hold_s: float = 0.0) -> tuple[str, str]:
+    """A vector whose foot, direction and length change over time (data-driven, linear between samples).
+    frames = [(fraction of the motion, x, y, math angle deg, length px)]. Returns (css, svg). The shaft is
+    a unit line scaled along x with a non-scaling stroke; the head is a separate triangle moved to the tip,
+    so neither the stroke nor the head is distorted."""
+    span = period_s / (period_s + hold_s)
+    unwrapped, prev = [], None
+    for p_, x, y, a, L in frames:
+        if prev is not None:
+            while a - prev > 180:
+                a -= 360
+            while a - prev < -180:
+                a += 360
+        prev = a
+        unwrapped.append((p_ * span, x, y, a, L))
+    if hold_s:
+        unwrapped.append((1.0,) + unwrapped[-1][1:])
+    hl = 9.0 if head else 0.0
+    shaft = " ".join(f"{pct(p_)} {{ transform: translate({f(x)}px, {f(y)}px) rotate({f(-a)}deg) scale({f(max(L - hl, 0.01))}, 1); }}"
+                     for p_, x, y, a, L in unwrapped)
+    css = (f"@keyframes {name}s {{ {shaft} }}\n.{name}s {{ animation: {name}s {period_s + hold_s:g}s linear infinite; }}\n")
+    _, x0, y0, a0, L0 = unwrapped[0]
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    svg = (f'<g class="anim {name}s" style="transform: translate({f(x0)}px, {f(y0)}px) rotate({f(-a0)}deg) scale({f(max(L0 - hl, 0.01))}, 1)">'
+           f'<line x1="0" y1="0" x2="1" y2="0" stroke="{col}" stroke-width="{w}" vector-effect="non-scaling-stroke"{d}/></g>')
+    if head:
+        tip = " ".join(f"{pct(p_)} {{ transform: translate({f(x)}px, {f(y)}px) rotate({f(-a)}deg) translate({f(L)}px, 0px); }}"
+                       for p_, x, y, a, L in unwrapped)
+        css += f"@keyframes {name}h {{ {tip} }}\n.{name}h {{ animation: {name}h {period_s + hold_s:g}s linear infinite; }}\n"
+        svg += (f'<g class="anim {name}h" style="transform: translate({f(x0)}px, {f(y0)}px) rotate({f(-a0)}deg) translate({f(L0)}px, 0px)">'
+                f'<path d="M-9,-3.5 L0,0 L-9,3.5 z" fill="{col}"/></g>')
+    return css, svg
+
+
+def arrow_static(x, y, ang_deg, length, col, w=W_LINE, dash=None) -> str:
+    """A fixed vector from (x, y) at math angle ang, the same shape as moving_arrow."""
+    x2, y2 = polar(x, y, length, ang_deg)
+    name = {SUN: "sun", EARTH: "earth", ACCENT: "accent", ALT: "alt", INK: "white"}.get(col, "ink")
+    return line(x, y, x2, y2, col, w=w, dash=dash, head=name)

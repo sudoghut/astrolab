@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" role="img" aria-labelledby="t d">
+<title id="t">The Sun&#x27;s apparent size at its nearest and farthest</title>
+<desc id="d">Diagram: a camera sees the same Sun at two distances; at the nearer distance the Sun spans a larger angle theta and a larger radius in pixels, so the ratio of distances is the inverse ratio of radii. The difference is exaggerated.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
+<rect x="0.5" y="0.5" width="719" height="409" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<line x1="52" y1="96" x2="297.38" y2="62.32" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="52" y1="96" x2="297.38" y2="129.68" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="302" cy="96" r="74.8" fill="url(#halo)"/><circle cx="302" cy="96" r="34" fill="#F2B53A"/>
+<path d="M111.44 104.16 A60 60 0 0 0 111.44 87.84" fill="none" stroke="#2FD1A4" stroke-width="2.5"/>
+<text x="120" y="101" class="lb" text-anchor="start">θ</text>
+<rect x="22.0" y="85.0" width="22" height="22" rx="3" fill="#41557C"/>
+<path d="M44.0 90.0 L52.0 87.0 L52.0 105.0 L44.0 102.0 Z" fill="#41557C"/>
+<line x1="52" y1="152" x2="302" y2="152" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="177" y="168" class="nt" text-anchor="middle">d</text>
+<text x="352" y="92" class="nt" text-anchor="start">early January: nearest</text><text x="352" y="108" class="zh" text-anchor="start">一月初：最近</text>
+<text x="352" y="126" class="nt" text-anchor="start">radius on camera: R₁ pixels</text>
+<line x1="52" y1="226" x2="408.79" y2="192.15" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="52" y1="226" x2="408.79" y2="259.85" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="412" cy="226" r="74.8" fill="url(#halo)"/><circle cx="412" cy="226" r="34" fill="#F2B53A"/>
+<path d="M111.73 231.67 A60 60 0 0 0 111.73 220.33" fill="none" stroke="#2FD1A4" stroke-width="2.5"/>
+<text x="120" y="231" class="lb" text-anchor="start">θ</text>
+<rect x="22.0" y="215.0" width="22" height="22" rx="3" fill="#41557C"/>
+<path d="M44.0 220.0 L52.0 217.0 L52.0 235.0 L44.0 232.0 Z" fill="#41557C"/>
+<line x1="52" y1="282" x2="412" y2="282" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="232" y="298" class="nt" text-anchor="middle">d</text>
+<text x="462" y="222" class="nt" text-anchor="start">early July: farthest</text><text x="462" y="238" class="zh" text-anchor="start">七月初：最远</text>
+<text x="462" y="256" class="nt" text-anchor="start">radius on camera: R₂ pixels</text>
+<text x="24" y="30" class="lb" text-anchor="start">Same Sun, same camera, two distances · 同一个太阳、同一台相机、两个距离</text>
+<line x1="24" y1="318" x2="696" y2="318" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/>
+<text x="24" y="352" class="num" text-anchor="start">d₁ / d₂ ≈ R₂ / R₁</text>
+<text x="250" y="342" class="lb tab" text-anchor="start">sin θ = a / d;  R = θ / p</text>
+<text x="250" y="362" class="nt" text-anchor="start">a: Sun&#x27;s radius 太阳半径; p: one pixel&#x27;s angle 一个像素对应的角度</text>
+<text x="24" y="392" class="nt" text-anchor="start">Exaggerated: the real ratio is 1.034 · 放大示意：实际比值约 1.034</text>
+</svg>
