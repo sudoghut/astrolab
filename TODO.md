@@ -6,9 +6,6 @@
 
 ## 进行中（Doing）
 
-- [ ] **T-106** Wiki 图示设计语言与研究 014 第 3 节配图 · 登记 2026-12-23 · 分支 docs/z11-sec3-figures · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md)
-  - 备注：2026-12-23 设计语言、`figstyle.py`、技能 `wiki-figures` 与第 3 节样稿 6 张已完成，草稿 PR #116，等用户审阅样稿；其他节与其他零预设文章的配图另行登记。
-
 ## 下一步（Next）
 
 按优先级排序，最重要的在最上面。
