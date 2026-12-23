@@ -12,7 +12,7 @@
 
 ## 2026-12
 
-- [x] **T-107** Wiki 图 3.1b 的计数器从不显示终值 5 和 4 · 完成 2026-12-23 · PR #PRNUM · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 第 5 次对准恒星与第 4 次正午都落在周期结束、动画清零的同一刻，读者只看到 4 和 3；改为周期末尾停 2 秒显示 5 和 4，静态帧也显示终值；设计语言第 5 节补上以结论收尾的周期可以停留，审查清单补上「终值可见」
+- [x] **T-107** Wiki 图 3.1b 的计数器从不显示终值 5 和 4 · 完成 2026-12-23 · PR #117 · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 第 5 次对准恒星与第 4 次正午都落在周期结束、动画清零的同一刻，读者只看到 4 和 3；改为周期末尾停 2 秒显示 5 和 4，静态帧也显示终值；设计语言第 5 节补上以结论收尾的周期可以停留，审查清单补上「终值可见」
 - [x] **T-106** Wiki 图示设计语言与研究 014 第 3 节配图 · 完成 2026-12-23 · PR #116 · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 定下 Wiki 图示设计语言（夜空底板、冈部–伊藤角色色、中英标注、CSS 动画且第一帧可独立成图、文件与嵌入约定、审查清单），共享模块 `figstyle.py`、技能 `wiki-figures` 与 AGENTS.md 规则；Z11 第 3 节配 6 张图（5 张动画），3.2 由研究自己的 1900 年 Horizons 逐日黄经驱动；用户审阅样稿后合并
 - [x] **T-105** Wiki 中文粗体违反 CommonMark 定界符规则，在 GitHub 上显示星号 · 完成 2026-12-23 · PR #115 — 括注或引号紧贴在收尾 `**` 内侧、后面又紧跟汉字时不构成粗体；按计划 005 的先例把它们移到粗体外，Z11 四处（天球与恒星日、恒星年、系统误差、历表），研究 008、012 各一处；用 GitHub 渲染接口核对 `docs/wiki/` 全部文件不再残留星号
 - [x] **T-104** 零预设 Z11 按总纲 v2 重写（试点）：逐步推导的教材、与近五年研究的对话、探索 · 完成 2026-12-12 · PR #114 · 计划 [030](design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) — Wiki 一章按教材标准重写（逐步推导，读者闸 3 轮）；对话 DE440/DE441 判定扩展，Gaia 加速度与 Gaia-CRF3 在边界之外（文献闸核实全文）；探索由 SDO/HMI 太阳边缘半径，不用引力确定 2020 年每日取样的地球最远与最近距离之比 1.031–1.0371（析取式，Lean 证明 `certain_sufficient`），DE441 的 1.03402 在区间内；独立审稿后修订 4 写明 ε 析取支覆盖拟合的缓慢误差、加光行差下限与覆盖前提，第 2 闸后陈述改为针对每日取样；推导层数值不变
