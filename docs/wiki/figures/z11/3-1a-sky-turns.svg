@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d">
+<title id="t">The northern sky turning about the celestial pole</title>
+<desc id="d">Animated view facing north from latitude 42 degrees: the stars, with the Big Dipper and Cassiopeia, turn counter-clockwise about the north celestial pole once per sidereal day; stars within the dashed circle never set.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes sky { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+.sky { animation: sky 24s linear infinite; }
+@keyframes upright { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.upright { animation: upright 24s linear infinite; }
+@keyframes hand { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hand { animation: hand 24s linear infinite; }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="439" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<clipPath id="field"><circle cx="270.0" cy="212.0" r="186"/></clipPath>
+<g clip-path="url(#field)"><g transform="translate(270.0 212.0)"><g class="anim sky"><circle cx="0" cy="0" r="127.2" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/><circle cx="0" cy="0" r="84.75" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="1.38,-84.74 0.82,-100.86 25.35,-105.94 31.97,-93.6 1.38,-84.74" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="31.97,-93.6 48.73,-89.74 61.82,-85.13 81.49,-90.89" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="-1.77,1.34 10.13,1.43 23.84,-1.46 34.64,-11.92 40.16,-25.41 49.47,-22.89 41.99,-7.87 34.64,-11.92" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="-27.51,88.37 -42.62,90.88 -42.82,76.7 -53.04,71.81 -54.48,57.2" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="35.21,74.31 22.63,53.75 -6.34,36.56 3.21,71.33 20.3,93.22 35.21,74.31" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="22.63,53.75 3.21,71.33" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="112.03,28.23 112.11,14.97 96.69,23 112.03,28.23" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="112.03,28.23 56.12,36.63 72.82,2.78 84.42,-13.37 85.19,-37.53 55.38,-53.3 24.05,-55.66 8.46,-61.43" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="76.28,110.37 94.82,115.22 92.65,140.25" fill="none" stroke="#41557C" stroke-width="1.0"/><polyline points="94.82,115.22 101.21,88.75" fill="none" stroke="#41557C" stroke-width="1.0"/><circle cx="1.38" cy="-84.74" r="1.95" fill="#E9EEF8"/><circle cx="0.82" cy="-100.86" r="1.74" fill="#E9EEF8"/><circle cx="25.35" cy="-105.94" r="1.74" fill="#E9EEF8"/><circle cx="31.97" cy="-93.6" r="1.41" fill="#E9EEF8"/><circle cx="48.73" cy="-89.74" r="1.95" fill="#E9EEF8"/><circle cx="61.82" cy="-85.13" r="1.81" fill="#E9EEF8"/><circle cx="81.49" cy="-90.89" r="1.92" fill="#E9EEF8"/><circle cx="-53.4" cy="-69.74" r="1.38" fill="#E9EEF8"/><circle cx="-63.31" cy="-108.8" r="1.48" fill="#E9EEF8"/><circle cx="-23.81" cy="-143.54" r="1.48" fill="#E9EEF8"/><circle cx="5.75" cy="-136.38" r="1.52" fill="#E9EEF8"/><circle cx="13.75" cy="-170.18" r="1.34" fill="#E9EEF8"/><circle cx="-1.77" cy="1.34" r="1.88" fill="#E9EEF8"/><circle cx="10.13" cy="1.43" r="1.02" fill="#E9EEF8"/><circle cx="23.84" cy="-1.46" r="1.09" fill="#E9EEF8"/><circle cx="34.64" cy="-11.92" r="1.05" fill="#E9EEF8"/><circle cx="41.99" cy="-7.87" r="0.8" fill="#E9EEF8"/><circle cx="40.16" cy="-25.41" r="1.84" fill="#E9EEF8"/><circle cx="49.47" cy="-22.89" r="1.52" fill="#E9EEF8"/><circle cx="-27.51" cy="88.37" r="1.77" fill="#E9EEF8"/><circle cx="-42.62" cy="90.88" r="1.81" fill="#E9EEF8"/><circle cx="-42.82" cy="76.7" r="1.74" fill="#E9EEF8"/><circle cx="-53.04" cy="71.81" r="1.63" fill="#E9EEF8"/><circle cx="-54.48" cy="57.2" r="1.38" fill="#E9EEF8"/><circle cx="35.21" cy="74.31" r="1.7" fill="#E9EEF8"/><circle cx="22.63" cy="53.75" r="1.45" fill="#E9EEF8"/><circle cx="-6.34" cy="36.56" r="1.45" fill="#E9EEF8"/><circle cx="3.21" cy="71.33" r="1.34" fill="#E9EEF8"/><circle cx="20.3" cy="93.22" r="1.38" fill="#E9EEF8"/><circle cx="55.38" cy="-53.3" r="1.27" fill="#E9EEF8"/><circle cx="112.03" cy="28.23" r="1.81" fill="#E9EEF8"/><circle cx="112.11" cy="14.97" r="1.59" fill="#E9EEF8"/><circle cx="84.42" cy="-13.37" r="1.63" fill="#E9EEF8"/><circle cx="72.82" cy="2.78" r="1.45" fill="#E9EEF8"/><circle cx="56.12" cy="36.63" r="1.48" fill="#E9EEF8"/><circle cx="96.69" cy="23" r="1.23" fill="#E9EEF8"/><circle cx="85.19" cy="-37.53" r="1.41" fill="#E9EEF8"/><circle cx="8.46" cy="-61.43" r="1.23" fill="#E9EEF8"/><circle cx="24.05" cy="-55.66" r="1.2" fill="#E9EEF8"/><circle cx="43.96" cy="39.64" r="1.23" fill="#E9EEF8"/><circle cx="-131.65" cy="-9.6" r="2.56" fill="#E9EEF8"/><circle cx="-130.62" cy="-34.71" r="1.92" fill="#E9EEF8"/><circle cx="-110.07" cy="48.84" r="1.95" fill="#E9EEF8"/><circle cx="-129.95" cy="68.98" r="1.84" fill="#E9EEF8"/><circle cx="140.11" cy="63.09" r="2.6" fill="#E9EEF8"/><circle cx="76.28" cy="110.37" r="2.13" fill="#E9EEF8"/><circle cx="94.82" cy="115.22" r="1.81" fill="#E9EEF8"/><circle cx="92.65" cy="140.25" r="1.7" fill="#E9EEF8"/><circle cx="101.21" cy="88.75" r="1.56" fill="#E9EEF8"/><circle cx="-136.14" cy="-108.89" r="2.02" fill="#E9EEF8"/><circle cx="-87.49" cy="137.7" r="1.84" fill="#E9EEF8"/><circle cx="-102.83" cy="99.39" r="1.84" fill="#E9EEF8"/><circle cx="75.19" cy="-135.59" r="1.56" fill="#E9EEF8"/><g transform="translate(31.97 -93.6)"><g class="anim upright"><text x="0" y="-16" class="nt" text-anchor="start">Big Dipper<tspan class="zh" dx="6">北斗七星</tspan></text></g></g><g transform="translate(40.16 -25.41)"><g class="anim upright"><text x="10" y="18" class="nt" text-anchor="start">Little Dipper<tspan class="zh" dx="6">小北斗</tspan></text></g></g><g transform="translate(-42.82 76.7)"><g class="anim upright"><text x="0" y="-14" class="nt" text-anchor="start">Cassiopeia<tspan class="zh" dx="6">仙后座</tspan></text></g></g><g transform="translate(-131.65 -9.6)"><g class="anim upright"><text x="10" y="4" class="nt" text-anchor="start">Capella<tspan class="zh" dx="6">五车二</tspan></text></g></g></g></g></g>
+<circle cx="270" cy="212" r="186" fill="none" stroke="#2B3A58" stroke-width="1.0"/>
+<path d="M1 339.2 H719 V425 Q719 439 705 439 H15 Q1 439 1 425 Z" fill="#060A13"/>
+<line x1="1" y1="339.2" x2="719" y2="339.2" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="270" y="361.2" class="lb" text-anchor="middle">N · 北</text>
+<text x="36" y="329.2" class="nt" text-anchor="start">horizon<tspan class="zh" dx="6">地平线</tspan></text>
+<line x1="261" y1="212" x2="279" y2="212" stroke="#2FD1A4" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="270" y1="203" x2="270" y2="221" stroke="#2FD1A4" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="282" y1="212" x2="496" y2="212" stroke="#2FD1A4" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.7"/>
+<text x="504" y="208" class="nt" text-anchor="start">north celestial pole: fixed</text><text x="504" y="224" class="zh" text-anchor="start">北天极：不动（北极星就在旁边）</text>
+<line x1="36" y1="379.2" x2="60" y2="379.2" stroke="#41557C" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="68" y="383.2" class="nt" text-anchor="start">stars inside never set<tspan class="zh" dx="6">圈内的星永不落下（拱极星）</tspan></text>
+<line x1="36" y1="405.2" x2="60" y2="405.2" stroke="#41557C" stroke-width="1.5" stroke-linecap="round"/>
+<text x="68" y="409.2" class="nt" text-anchor="start">one star&#x27;s daily circle (Dubhe)<tspan class="zh" dx="6">一颗星每天画的圆（天枢）</tspan></text>
+<circle cx="604" cy="84" r="40" fill="none" stroke="#41557C" stroke-width="1.0"/>
+<line x1="604" y1="52" x2="604" y2="44" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="604" y="35" class="nt" text-anchor="middle">0h</text>
+<line x1="613.32" y1="49.23" x2="614.35" y2="45.36" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="622" y1="52.82" x2="624" y2="49.36" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="629.46" y1="58.54" x2="632.28" y2="55.72" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="635.18" y1="66" x2="638.64" y2="64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="638.77" y1="74.68" x2="642.64" y2="73.65" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="636" y1="84" x2="644" y2="84" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="657" y="88" class="nt" text-anchor="middle">6h</text>
+<line x1="638.77" y1="93.32" x2="642.64" y2="94.35" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="635.18" y1="102" x2="638.64" y2="104" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="629.46" y1="109.46" x2="632.28" y2="112.28" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="622" y1="115.18" x2="624" y2="118.64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="613.32" y1="118.77" x2="614.35" y2="122.64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="604" y1="116" x2="604" y2="124" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="604" y="141" class="nt" text-anchor="middle">12h</text>
+<line x1="594.68" y1="118.77" x2="593.65" y2="122.64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="586" y1="115.18" x2="584" y2="118.64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="578.54" y1="109.46" x2="575.72" y2="112.28" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="572.82" y1="102" x2="569.36" y2="104" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="569.23" y1="93.32" x2="565.36" y2="94.35" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="572" y1="84" x2="564" y2="84" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="551" y="88" class="nt" text-anchor="middle">18h</text>
+<line x1="569.23" y1="74.68" x2="565.36" y2="73.65" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="572.82" y1="66" x2="569.36" y2="64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="578.54" y1="58.54" x2="575.72" y2="55.72" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="586" y1="52.82" x2="584" y2="49.36" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="594.68" y1="49.23" x2="593.65" y2="45.36" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<g transform="translate(604 84)"><g class="anim hand"><line x1="0" y1="0" x2="0" y2="-28" stroke="#E6EBF5" stroke-width="2.5" stroke-linecap="round"/></g></g>
+<circle cx="604" cy="84" r="3" fill="#E6EBF5"/>
+<text x="604" y="158" class="nt" text-anchor="middle">sidereal hours elapsed</text><text x="604" y="174" class="zh" text-anchor="middle">已过的恒星时</text>
+<text x="504" y="262" class="lb" text-anchor="start">One full turn = 1 sidereal day</text><text x="504" y="280" class="zh" text-anchor="start">转一整圈 = 1 个恒星日</text>
+<text x="504" y="304" class="nt tab" text-anchor="start">23 h 56 m 4 s · here 24 s</text>
+<text x="504" y="322" class="nt" text-anchor="start">此处用 24 秒演示一圈</text>
+</svg>

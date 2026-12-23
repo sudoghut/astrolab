@@ -77,9 +77,19 @@ The stars keep fixed patterns relative to each other and the whole pattern turns
 
 恒星之间保持固定的图案，整个图案绕北极星附近的一点转动。把它描述成一个**天球**（celestial sphere）很方便：一个包围着我们的假想球面，每颗恒星在上面有固定的位置，就像一座城市在地球仪上有固定的位置。天球每个**恒星日**（sidereal day）转一圈：86 164.09 秒，比日常一天的 24 小时短约 3 分 56 秒。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1a-sky-turns.svg" width="720" alt="The northern sky turning about the north celestial pole"></p>
+
+**Figure 3.1a.** Facing north from latitude 42°: the whole pattern of stars turns counter-clockwise about the north celestial pole, once per sidereal day (here sped up to 24 s). Stars inside the dashed circle never set. Star positions are approximate.<br>
+**图 3.1a** 从北纬 42° 面向北方：整个星空图案绕北天极逆时针转动，每个恒星日一圈（此处加速为 24 秒）。虚线圈内的星永不落下。恒星位置为近似值。
+
 Why two kinds of day? The ordinary (**solar**) day is measured from noon to noon, by the Sun. If the Sun stayed among the same stars, the two days would be equal. They differ because the Sun drifts among the stars, as the next section shows. In one year the Sun drifts once around the sky, so the sky turns once more relative to the stars than relative to the Sun. Check with the numbers: in one year of 365.256 days of 86 400 s there are 365.256 × 86 400 / 86 164.09 = 366.256 sidereal days, exactly one more.
 
 为什么有两种日？日常的（**太阳**）日是从正午到正午，以太阳为准。如果太阳一直停在同一些恒星之间，两种日就一样长。它们不同，是因为太阳在恒星之间漂移，下一节会讲。一年里太阳在天上漂移一整圈，所以天空相对恒星比相对太阳多转一圈。用数字核对：一年 365.256 个 86 400 秒的日里，有 365.256 × 86 400 / 86 164.09 = 366.256 个恒星日，正好多一个。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1b-sidereal-vs-solar-day.svg" width="720" alt="Why a sidereal day is shorter than a solar day"></p>
+
+**Figure 3.1b.** Seen from above, the Earth spins while it goes round the Sun. Watch the green marker: it faces the distant star again (grey) a little before it faces the Sun again (gold). In this sped-up year of 4 solar days the Earth turns 5 times against the stars; in the real year, 365.256 solar days hold 366.256 sidereal days.<br>
+**图 3.1b** 从上方看，地球一边自转一边绕太阳公转。看绿色标记：它重新对准远方恒星（灰色）总比重新对准太阳（金色）早一点。在这个加速演示的、只有 4 个太阳日的一年里，地球相对恒星转了 5 圈；真实的一年里，365.256 个太阳日包含 366.256 个恒星日。
 
 ### 3.2 The Sun drifts among the stars · 太阳在恒星之间漂移
 
@@ -87,9 +97,19 @@ Note which stars rise just before the Sun, night after night, and you find the S
 
 一夜接一夜地记下哪些恒星恰在太阳之前升起，就会发现太阳相对它们每天向东挪约一度。它在恒星之间的路径是天球上的一个大圆，叫**黄道（ecliptic）**。黄道上的位置用**黄经（ecliptic longitude）** λ 表示，从一个固定的起点量起，以度计；太阳的 λ 在一个**恒星年**（sidereal year）里增加 360°，恒星年就是太阳回到同一颗恒星旁所需的时间：365.256 363 天（国际地球自转与参考系服务，IERS）。
 
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2a-sun-drifts-along-ecliptic.svg" width="720" alt="The Sun drifting eastward along the ecliptic in 1900"></p>
+
+**Figure 3.2a.** The band of sky around the ecliptic, with the Sun's daily positions for 1900 (JPL Horizons) driving the animation: it passes Aldebaran in June, Regulus in August, Spica in October, about one degree a day.<br>
+**图 3.2a** 黄道附近的一条天带，动画由 1900 年太阳的逐日位置（JPL Horizons）驱动：太阳六月经过毕宿五，八月经过轩辕十四，十月经过角宿一，每天约一度。
+
 The Sun does not move at an even pace. Around the start of January it covers about 1.020° a day; around the start of July only about 0.953°. Call the ratio of its fastest to slowest daily motion **ρ** ("rho"); in 1900 it was 1.070. (Our daily positions come from a modern ephemeris, the JPL Horizons service; section 9.1 discusses what that implies.) The Sun also stays on the ecliptic: its distance from it never exceeded 0.8″ in 1900. Remember ρ; it will limit how wrong a simple calculation can be.
 
 太阳走得并不均匀。一月初它每天走约 1.020°；七月初只有约 0.953°。把它每日移动最快与最慢之比记作 **ρ**；1900 年它是 1.070。（我们的每日位置取自一份现代历表，即 JPL 的 Horizons 服务；第 9.1 节讨论这意味着什么。）太阳也始终在黄道上：1900 年它离黄道从未超过 0.8″。记住 ρ；它将限制一个简单计算可能错多少。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2b-sun-daily-motion-1900.svg" width="720" alt="The Sun's daily motion along the ecliptic through 1900"></p>
+
+**Figure 3.2b.** How far the Sun moved each day of 1900: fastest in early January, slowest in early July. The ratio of the two is ρ.<br>
+**图 3.2b** 1900 年太阳每天移动的度数：一月初最快，七月初最慢。两者之比就是 ρ。
 
 ### 3.3 Every star traces a small loop · 每颗恒星画出一个小圈
 
@@ -100,6 +120,16 @@ The third motion is too small for the eye. In the 1720s James Bradley set out to
 Two features told Bradley it was not parallax, and they will matter to us. First, all stars show the same size of loop, whatever their brightness or presumed distance; parallax would be larger for nearer stars. Second, the timing: the shift follows the Earth's direction of motion, not its position. The next section shows why.
 
 有两个特征让布拉德雷断定它不是视差，这两点对我们也很重要。第一，所有恒星的小圈大小相同，不论亮暗、不论估计的远近；视差则对近的恒星更大。第二，时间：移动跟随的是地球运动的方向，而不是地球的位置。下一节说明原因。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3a-parallax-vs-aberration.svg" width="720" alt="Parallax versus aberration for a star near the ecliptic pole"></p>
+
+**Figure 3.3a.** For a star near the ecliptic pole, both effects would trace a circle in a year. Parallax (dashed) would follow where the Earth is; aberration, which is what Bradley saw, follows where the Earth is going. The two dots stay a quarter of a circle, three months, apart. Sizes are not to scale.<br>
+**图 3.3a** 对黄极附近的一颗星，两种效应一年里都画一个圆。视差（虚线）跟随地球的位置；光行差，即布拉德雷实际看到的，跟随地球运动的方向。两个点始终相差四分之一圈，即三个月。大小未按比例。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3b-aberration-loop-shapes.svg" width="720" alt="Shape of the aberration loop at different ecliptic latitudes"></p>
+
+**Figure 3.3b.** The aberration loop has the same long axis, κ ≈ 20.5″, for every star, near or far. Only its shape changes with the star's ecliptic latitude β: a circle at the pole, a flatter ellipse lower down, almost a line near the ecliptic.<br>
+**图 3.3b** 光行差小圈的长轴对每颗星都一样，κ ≈ 20.5″，不论远近。只有形状随恒星的黄纬 β 变化：在黄极是圆，纬度越低越扁，靠近黄道几乎成一条线。
 
 ## 4. Light seen from a moving Earth · 从运动的地球上看光
 
