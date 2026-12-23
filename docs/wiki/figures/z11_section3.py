@@ -136,6 +136,8 @@ def fig_sky_turns() -> str:
 def fig_two_days() -> str:
     """3.1b: why a sidereal day is shorter than a solar day (sped-up year of 4 solar days)."""
     T, n_solar = 20.0, 4                     # one sped-up year: 4 solar days = 5 turns against the stars
+    hold = 2.0                               # the year ends on its result: hold the final counts
+    frac = T / (T + hold)                    # fraction of the cycle that is motion
     cx, cy, R = 280.0, 222.0, 130.0
     body = [S.circle(cx, cy, R, stroke=S.GUIDE_2, w=S.W_GUIDE, dash=S.DASH_GUIDE), S.sun(cx, cy)]
     body.append(S.inline(cx, cy + 40, "Sun", "太阳", anchor="middle", cls="nt"))
@@ -157,7 +159,7 @@ def fig_two_days() -> str:
         body.append(ghost(k / (n_solar + 1), "star"))
     for k in range(1, n_solar):
         body.append(ghost(k / n_solar, "sun"))
-    css = S.spin("orbit", T, -1) + S.spin("earthspin", T, -n_solar)
+    css = S.spin("orbit", T, -1, hold) + S.spin("earthspin", T, -n_solar, hold)
     earth_g = (S.earth(0, 0, 9) + S.line(0, 0, -26, 0, S.ACCENT, w=S.W_EMPH)
                + S.circle(-26, 0, 3.2, fill=S.ACCENT))
     body.append(f'<g transform="translate({cx} {cy})"><g class="anim orbit"><g transform="translate({R} 0)">'
@@ -175,10 +177,12 @@ def fig_two_days() -> str:
 
     def counter(x, y, n_events, label_en, label_zh, cls_prefix):
         out = [S.bilabel(x, y, label_en, label_zh, cls="nt")]
+        # value k shows from the k-th event to the next; the final value through the hold, and is
+        # also the still frame (with motion off the figure shows the year's result)
         for k in range(n_events + 1):
             name = f"{cls_prefix}{k}"
-            css_k = S.steps_visible(name, T, k / n_events if k else 0.0,
-                                    (k + 1) / n_events if k < n_events else 1.0, k == 0)
+            css_k = S.steps_visible(name, T + hold, frac * k / n_events,
+                                    frac * (k + 1) / n_events if k < n_events else 1.0, k == n_events)
             out.append((css_k, f'<text x="{x}" y="{y + 44}" class="num {name}">{k}</text>'))
         return out
 
