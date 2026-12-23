@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" role="img" aria-labelledby="t d">
+<title id="t">The chapter&#x27;s route from clocks, angles and the speed of light to the Sun&#x27;s distance</title>
+<desc id="d">Flow diagram: the size of every star&#x27;s yearly loop (observed) and the laboratory speed of light give the Earth&#x27;s speed of about 30 km/s; that speed and the length of the year give the Earth-Sun distance, 148.0 to 151.5 million km.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="351" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<rect x="24" y="28" width="206" height="86" rx="10" fill="#111A2C" stroke="#41557C" stroke-width="1.5"/><text x="38" y="48" class="nt" text-anchor="start">OBSERVATION · 观测 · §3.3, §5</text><text x="38" y="70" class="lb" text-anchor="start">Star loops<tspan class="zh" dx="6">恒星小圈</tspan></text><text x="38" y="94" class="nt tab" text-anchor="start">κ ≈ 20.5″ (telescope 望远镜)</text>
+<rect x="24" y="140" width="206" height="86" rx="10" fill="#111A2C" stroke="#41557C" stroke-width="1.5"/><text x="38" y="160" class="nt" text-anchor="start">LAB LAW · 实验室定律 · §2</text><text x="38" y="182" class="lb" text-anchor="start">Speed of light<tspan class="zh" dx="6">光速</tspan></text><text x="38" y="206" class="nt tab" text-anchor="start">c = 299 792 km/s</text>
+<rect x="24" y="252" width="206" height="86" rx="10" fill="#111A2C" stroke="#41557C" stroke-width="1.5"/><text x="38" y="272" class="nt" text-anchor="start">OBSERVATION · 观测 · §3</text><text x="38" y="294" class="lb" text-anchor="start">The year<tspan class="zh" dx="6">恒星年</tspan></text><text x="38" y="318" class="nt tab" text-anchor="start">P = 365.256 d; ρ = 1.070</text>
+<rect x="262" y="84" width="206" height="86" rx="10" fill="#111A2C" stroke="#41557C" stroke-width="1.5"/><text x="276" y="104" class="nt" text-anchor="start">MATHEMATICS · 数学 · §4, §6</text><text x="276" y="126" class="lb" text-anchor="start">Earth&#x27;s speed<tspan class="zh" dx="6">地球速度</tspan></text><text x="276" y="150" class="nt tab" text-anchor="start">v = κ · c ≈ 30 km/s</text>
+<rect x="492" y="168" width="206" height="86" rx="10" fill="#111A2C" stroke="#2FD1A4" stroke-width="2.5"/><text x="506" y="188" class="nt" text-anchor="start">RESULT · 结果 · §7</text><text x="506" y="210" class="lb" text-anchor="start">Earth–Sun distance<tspan class="zh" dx="6">日地距离</tspan></text><text x="506" y="234" class="nt tab" text-anchor="start">148.0–151.5 million km 百万千米</text>
+<path d="M230 71 C246.0 71 246.0 117 260 117" fill="none" stroke="#93A1BC" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+<path d="M230 183 C246.0 183 246.0 137 260 137" fill="none" stroke="#93A1BC" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+<path d="M468 127 C480.0 127 480.0 199 490 199" fill="none" stroke="#93A1BC" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+<path d="M230 295 C361.0 295 361.0 221 490 221" fill="none" stroke="#93A1BC" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+<text x="492" y="290" class="lb tab" text-anchor="start">r̄ = (P / 2π) · K (1 − s²)</text>
+<text x="492" y="310" class="nt tab" text-anchor="start">for a circle: r = v P / 2π</text>
+<text x="492" y="326" class="nt" text-anchor="start">圆轨道时：r = v P / 2π</text>
+</svg>

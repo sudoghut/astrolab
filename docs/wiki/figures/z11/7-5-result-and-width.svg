@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 552" width="720" height="552" role="img" aria-labelledby="t d">
+<title id="t">The Earth-Sun distance interval and where its width comes from</title>
+<desc id="d">Number line: the certain longitude-averaged distance around 1900, 148.0 to 151.5 million km, with today&#x27;s implied value 149.58 inside. Bar chart: the tolerance on the pattern contributes about 0.67 percent each way, kappa about 0.40, the Sun&#x27;s uneven pace 0.10 at the lower end, the year and frame almost nothing.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="551" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<line x1="60" y1="92" x2="680" y2="92" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="116.36" y1="92" x2="116.36" y2="97" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="116.36" y="112" class="nt tab" text-anchor="middle">148</text>
+<line x1="257.27" y1="92" x2="257.27" y2="97" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="257.27" y="112" class="nt tab" text-anchor="middle">149</text>
+<line x1="398.18" y1="92" x2="398.18" y2="97" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="398.18" y="112" class="nt tab" text-anchor="middle">150</text>
+<line x1="539.09" y1="92" x2="539.09" y2="97" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="539.09" y="112" class="nt tab" text-anchor="middle">151</text>
+<line x1="680" y1="92" x2="680" y2="97" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<text x="680" y="112" class="nt tab" text-anchor="middle">152</text>
+<text x="680" y="130" class="nt" text-anchor="end">million km · 百万千米</text>
+<rect x="116.36" y="78.0" width="493.18" height="14" rx="3" fill="#2FD1A4" fill-opacity="0.85"/>
+<text x="116.36" y="52" class="lb tab" text-anchor="start">certain: 148.0–151.5 (longitude-averaged distance, about 1900)</text>
+<text x="116.36" y="70" class="zh" text-anchor="start">确定：经度平均的日地距离，约 1900 年</text>
+<line x1="374.79" y1="72" x2="374.79" y2="98" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="338.58" y1="118" x2="338.58" y2="136" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="332.58" y="150" class="nt tab" text-anchor="middle">today&#x27;s a and e imply 149.58 (comparison only · 仅作对照)</text>
+<line x1="116.36" y1="168" x2="623.64" y2="168" stroke="#41557C" stroke-width="4" stroke-linecap="round"/>
+<text x="116.36" y="186" class="nt tab" text-anchor="start">astronomical unit, if Kepler&#x27;s first two laws hold: 148.0–151.6</text>
+<text x="116.36" y="202" class="nt" text-anchor="start">天文单位（若开普勒前两定律成立）</text>
+<text x="24" y="234" class="lb" text-anchor="start">Where the width comes from</text><text x="24" y="252" class="zh" text-anchor="start">宽度从哪里来</text>
+<text x="464" y="256" class="nt" text-anchor="end">lower 下端</text>
+<text x="476" y="256" class="nt" text-anchor="start">upper 上端</text>
+<rect x="382.84" y="278.0" width="87.16" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<rect x="470.0" y="278.0" width="87.16" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<text x="374.84" y="290" class="nt tab" text-anchor="end">−0.67 %</text>
+<text x="565.16" y="290" class="nt tab" text-anchor="start">+0.67 %</text>
+<text x="24" y="285" class="nt" text-anchor="start">tolerance on the pattern, w (enters twice)</text>
+<text x="24" y="301" class="nt" text-anchor="start">样式容差 w（出现两次）</text>
+<rect x="438.33" y="314.0" width="31.67" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<rect x="470.0" y="314.0" width="31.67" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<text x="430.33" y="326" class="nt tab" text-anchor="end">−0.24 %</text>
+<text x="509.67" y="326" class="nt tab" text-anchor="start">+0.24 %</text>
+<text x="24" y="321" class="nt" text-anchor="start">κ: floor from disagreement</text>
+<text x="24" y="337" class="nt" text-anchor="start">κ：项目间分歧下限</text>
+<rect x="449.81" y="350.0" width="20.19" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<rect x="470.0" y="350.0" width="20.19" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<text x="441.81" y="362" class="nt tab" text-anchor="end">−0.16 %</text>
+<text x="498.19" y="362" class="nt tab" text-anchor="start">+0.16 %</text>
+<text x="24" y="357" class="nt" text-anchor="start">κ: five standard deviations</text>
+<text x="24" y="373" class="nt" text-anchor="start">κ：5 倍标准差</text>
+<rect x="456.83" y="386.0" width="13.17" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<text x="448.83" y="398" class="nt tab" text-anchor="end">−0.10 %</text>
+<text x="478" y="398" class="nt tab" text-anchor="start">0</text>
+<text x="24" y="393" class="nt" text-anchor="start">uneven pace of the Sun, s²</text>
+<text x="24" y="409" class="nt" text-anchor="start">太阳不均匀，s²</text>
+<rect x="469.63" y="422.0" width="0.37" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<rect x="470.0" y="422.0" width="0.37" height="16" fill="#2FD1A4" fill-opacity="0.75"/>
+<text x="461.63" y="434" class="nt tab" text-anchor="end">−0.003 %</text>
+<text x="478.37" y="434" class="nt tab" text-anchor="start">+0.003 %</text>
+<text x="24" y="429" class="nt" text-anchor="start">year and frame</text>
+<text x="24" y="445" class="nt" text-anchor="start">年长与参考架</text>
+<line x1="470" y1="270" x2="470" y2="448" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="462" y="472" class="lb tab" text-anchor="end">total −1.17 %</text>
+<text x="478" y="472" class="lb tab" text-anchor="start">+1.07 %  总计</text>
+<text x="24" y="500" class="nt tab" text-anchor="start">Centre line: κ = 20.525″, s = 0, w̄ = 0 give 149.83 million km (white tick above).</text>
+<text x="24" y="516" class="nt" text-anchor="start">Each bar: that input at its least favourable end.</text>
+<text x="24" y="532" class="nt tab" text-anchor="start">中线：κ = 20.525″、s = 0、w̄ = 0 时为 149.83 百万千米（上图白色刻度）；每根条是该输入取最不利一端的影响。</text>
+</svg>
