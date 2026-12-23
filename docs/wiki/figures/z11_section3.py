@@ -353,8 +353,10 @@ def fig_parallax_vs_aberration() -> str:
     """3.3a: a star near the ecliptic pole; what parallax would do versus what aberration does."""
     T = 16.0
     body, css = [], ""
-    # panel 1: orbit seen from the north ecliptic pole; lambda = 0 (vernal equinox direction) to the right
-    cx, cy, R = 148.0, 214.0, 96.0
+    # left, top: the orbit seen from the star's side (from the north ecliptic pole); lambda = 0 to the right
+    cx, cy, R = 150.0, 196.0, 80.0
+    body.append(S.bilabel(24, 42, "Top view, from the star's side", "俯视：从恒星那一侧往下看",
+                          cls="lb", gap=18))
     body.append(S.circle(cx, cy, R, stroke=S.GUIDE_2, w=S.W_GUIDE, dash=S.DASH_GUIDE))
     body.append(S.sun(cx, cy, 10))
     for m, lam_sun in ((0, 280.0), (3, 11.0), (6, 100.0), (9, 188.0)):  # approx. Sun longitude on the 1st
@@ -363,40 +365,65 @@ def fig_parallax_vs_aberration() -> str:
     start = 280.0 - 180.0  # Earth's heliocentric longitude on 1 January
     css += S.spin("orb", T, -1)
     earth_g = (S.line(-R + 12, 0, -2, 0, S.ALT, w=S.W_LINE, dash=S.DASH_ALT)  # position: Sun -> Earth
-               + S.line(0, 0, 0, -42, S.ACCENT, w=S.W_EMPH, head="accent")   # velocity: ccw tangent
+               + S.line(0, 0, 0, -38, S.ACCENT, w=S.W_EMPH, head="accent")   # velocity: ccw tangent
                + S.earth(0, 0, 7))
     body.append(f'<g transform="translate({cx} {cy})"><g transform="rotate({-start})"><g class="anim orb">'
                 f'<g transform="translate({R} 0)">{earth_g}</g></g></g></g>')
-    body.append(S.bilabel(24, 42, "Earth's orbit, seen from above", "从上方看地球轨道", cls="lb", gap=18))
-    body.append(S.line(24, 372, 46, 372, S.ALT, w=S.W_LINE, dash=S.DASH_ALT))
-    body.append(S.inline(54, 376, "where Earth is", "地球的位置", cls="nt"))
-    body.append(S.line(24, 396, 46, 396, S.ACCENT, w=S.W_EMPH, head="accent"))
-    body.append(S.inline(54, 400, "where Earth is going", "地球运动的方向", cls="nt"))
+    # left, bottom: side view, so the reader sees where the star is and where the top view looks from
+    sy, oy = 372.0, 452.0
+    body.append(S.line(24, 322, 276, 322, S.GUIDE, w=S.W_GUIDE))
+    body.append(S.inline(24, 344, "Side view", "侧视", cls="lb"))
+    body.append(f'<ellipse cx="{cx}" cy="{oy}" rx="{R}" ry="9" fill="none" stroke="{S.GUIDE_2}" '
+                f'stroke-width="{S.W_GUIDE}" stroke-dasharray="{S.DASH_GUIDE}"/>')
+    body.append(S.circle(cx, oy, 6, fill=S.SUN))
+    for ex in (cx - R, cx + R):
+        body.append(S.line(ex, oy - 6, cx, sy + 10, S.INK_2, w=S.W_GUIDE, dash=S.DASH_GUIDE))
+        body.append(S.earth(ex, oy, 5))
+    body.append(S.star_icon(cx, sy, 9))
+    body.append(S.inline(cx + 16, sy + 5, "the star", "那颗星", cls="lb"))
+    body.append(S.text(24, oy + 32, "orbit edge-on · 轨道侧面", "nt"))
+    body.append(S.text(24, oy + 52, "The star is near the ecliptic pole, much", "nt"))
+    body.append(S.text(24, oy + 68, "farther away than drawn (not to scale).", "nt"))
+    body.append(S.text(24, oy + 84, "星在黄极附近，实际远得多（未按比例）。", "nt"))
 
     def loop_panel(px, py, title_en, title_zh, offset_deg, col, dash, note_en, note_zh, cls):
         r = 62
-        out = [S.bilabel(px - 90, 42, title_en, title_zh, cls="lb", gap=18),
+        out = [S.bilabel(px - 92, 42, title_en, title_zh, cls="lb", gap=18),
                S.circle(px, py, r, stroke=col, w=S.W_LINE, dash=dash),
-               S.line(px - 5, py, px + 5, py, S.INK_2, w=S.W_GUIDE), S.line(px, py - 5, px, py + 5, S.INK_2, w=S.W_GUIDE),
-               S.bilabel(px - 90, py + r + 44, note_en, note_zh, cls="nt")]
+               S.bilabel(px - 92, py + r + 40, note_en, note_zh, cls="nt")]
         nonlocal css
         css += S.spin(cls, T, -1)
         out.append(f'<g transform="translate({px} {py})"><g transform="rotate({-(start + offset_deg)})"><g class="anim {cls}">'
-                   f'{S.line(0, 0, r - 7, 0, col, w=S.W_GUIDE, extra=" stroke-opacity=\"0.6\"")}'
+                   f'{S.line(10, 0, r - 7, 0, col, w=S.W_GUIDE, extra=" stroke-opacity=\"0.6\"")}'
                    f'{S.circle(r, 0, 6, fill=col)}</g></g></g>')
+        out.append(S.star_icon(px, py, 8))
         return out
 
-    body += loop_panel(400, 200, "If it were parallax", "假如是视差", 180, S.ALT, S.DASH_ALT,
+    body += loop_panel(410, 196, "If it were parallax", "假如是视差", 180, S.ALT, S.DASH_ALT,
                        "shift: away from where Earth is", "与地球位置方向相反", "plx")
-    body += loop_panel(610, 200, "Aberration (observed)", "光行差（实际观测）", 90, S.ACCENT, None,
+    body += loop_panel(612, 196, "Aberration (observed)", "光行差（实际观测）", 90, S.ACCENT, None,
                        "shift: where Earth is going", "跟随地球运动的方向", "abr")
-    body.append(S.text(505, 404, "Same star, same year: the two dots are 90° (3 months) apart.", "nt", "middle"))
-    body.append(S.text(505, 422, "同一颗星、同一年：两个点相差 90°，即三个月。", "nt", "middle"))
-    return S.doc(440, "\n".join(body), css=css, defs=S.SUN_DEFS,
+    body.append(S.line(318, 322, 700, 322, S.GUIDE, w=S.W_GUIDE))
+    body.append(S.star_icon(328, 341, 7))
+    body.append(S.inline(342, 346, "the star's average position", "星的平均位置", cls="nt"))
+    body.append(S.circle(328, 363, 5, fill=S.INK_2))
+    body.append(S.inline(342, 367, "where the star appears", "它看上去的位置", cls="nt"))
+    body.append(S.text(318, 394, "Loops use the top view's orientation;", "nt"))
+    body.append(S.text(318, 410, "looking up from Earth they are mirror-reversed.", "nt"))
+    body.append(S.text(318, 426, "两个圈按俯视图的方向画；从地球仰望时左右相反。", "nt"))
+    body.append(S.line(318, 450, 340, 450, S.ALT, w=S.W_LINE, dash=S.DASH_ALT))
+    body.append(S.inline(348, 454, "where Earth is", "地球的位置", cls="nt"))
+    body.append(S.line(318, 472, 340, 472, S.ACCENT, w=S.W_EMPH, head="accent"))
+    body.append(S.inline(348, 476, "where Earth is going", "地球运动的方向", cls="nt"))
+    body.append(S.text(318, 516, "Same star, same year: the dots stay 90° apart.", "lb"))
+    body.append(S.text(318, 534, "同一颗星、同一年：两个点始终相差 90°，即三个月。", "zh"))
+    return S.doc(556, "\n".join(body), css=css, defs=S.SUN_DEFS,
                  title="Parallax versus aberration for a star near the ecliptic pole",
-                 desc=("Animation in three panels: the Earth goes round the Sun; a star's yearly shift under "
-                       "parallax would follow the Earth's position, while the observed aberration follows "
-                       "the Earth's direction of motion, a quarter of a year ahead."))
+                 desc=("Animation: a top view of the Earth's orbit, looking down from the side of a star near the "
+                       "ecliptic pole, and a side view showing that star far above the orbit. Two loops show "
+                       "the star's yearly shift around its average position: parallax would follow the Earth's "
+                       "position, while the observed aberration follows the Earth's direction of motion, a "
+                       "quarter of a year ahead."))
 
 
 def fig_loop_shapes() -> str:

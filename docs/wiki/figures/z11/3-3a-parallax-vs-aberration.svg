@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 556" width="720" height="556" role="img" aria-labelledby="t d">
 <title id="t">Parallax versus aberration for a star near the ecliptic pole</title>
-<desc id="d">Animation in three panels: the Earth goes round the Sun; a star&#x27;s yearly shift under parallax would follow the Earth&#x27;s position, while the observed aberration follows the Earth&#x27;s direction of motion, a quarter of a year ahead.</desc>
+<desc id="d">Animation: a top view of the Earth&#x27;s orbit, looking down from the side of a star near the ecliptic pole, and a side view showing that star far above the orbit. Two loops show the star&#x27;s yearly shift around its average position: parallax would follow the Earth&#x27;s position, while the observed aberration follows the Earth&#x27;s direction of motion, a quarter of a year ahead.</desc>
 <style>
 text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
 .lb { font-size: 14px; font-weight: 600; }
@@ -18,31 +18,51 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 .abr { animation: abr 16s linear infinite; }
 </style>
 <defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
-<rect x="0.5" y="0.5" width="719" height="439" rx="14" fill="#0B1220" stroke="#1C2840"/>
-<circle cx="148" cy="214" r="96" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
-<circle cx="148" cy="214" r="22" fill="url(#halo)"/><circle cx="148" cy="214" r="10" fill="#F2B53A"/>
-<text x="128.2" y="105.73" class="nt" text-anchor="middle">Jan 1月</text>
-<text x="36.09" y="239.75" class="nt" text-anchor="middle">Apr 4月</text>
-<text x="167.8" y="330.27" class="nt" text-anchor="middle">Jul 7月</text>
-<text x="260.89" y="202.13" class="nt" text-anchor="middle">Oct 10月</text>
-<g transform="translate(148.0 214.0)"><g transform="rotate(-100.0)"><g class="anim orb"><g transform="translate(96.0 0)"><line x1="-84" y1="0" x2="-2" y2="0" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/><line x1="0" y1="0" x2="0" y2="-42" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/><circle cx="0" cy="0" r="7" fill="#56B4E9"/></g></g></g></g>
-<text x="24" y="42" class="lb" text-anchor="start">Earth&#x27;s orbit, seen from above</text><text x="24" y="60" class="zh" text-anchor="start">从上方看地球轨道</text>
-<line x1="24" y1="372" x2="46" y2="372" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
-<text x="54" y="376" class="nt" text-anchor="start">where Earth is<tspan class="zh" dx="6">地球的位置</tspan></text>
-<line x1="24" y1="396" x2="46" y2="396" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<text x="54" y="400" class="nt" text-anchor="start">where Earth is going<tspan class="zh" dx="6">地球运动的方向</tspan></text>
-<text x="310" y="42" class="lb" text-anchor="start">If it were parallax</text><text x="310" y="60" class="zh" text-anchor="start">假如是视差</text>
-<circle cx="400" cy="200" r="62" fill="none" stroke="#D68BB8" stroke-width="1.5" stroke-dasharray="6 4"/>
-<line x1="395" y1="200" x2="405" y2="200" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
-<line x1="400" y1="195" x2="400" y2="205" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
-<text x="310" y="306" class="nt" text-anchor="start">shift: away from where Earth is</text><text x="310" y="322" class="zh" text-anchor="start">与地球位置方向相反</text>
-<g transform="translate(400 200)"><g transform="rotate(-280.0)"><g class="anim plx"><line x1="0" y1="0" x2="55" y2="0" stroke="#D68BB8" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.6"/><circle cx="62" cy="0" r="6" fill="#D68BB8"/></g></g></g>
+<rect x="0.5" y="0.5" width="719" height="555" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="42" class="lb" text-anchor="start">Top view, from the star&#x27;s side</text><text x="24" y="60" class="zh" text-anchor="start">俯视：从恒星那一侧往下看</text>
+<circle cx="150" cy="196" r="80" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
+<circle cx="150" cy="196" r="22" fill="url(#halo)"/><circle cx="150" cy="196" r="10" fill="#F2B53A"/>
+<text x="132.98" y="103.49" class="nt" text-anchor="middle">Jan 1月</text>
+<text x="53.8" y="218.7" class="nt" text-anchor="middle">Apr 4月</text>
+<text x="167.02" y="296.51" class="nt" text-anchor="middle">Jul 7月</text>
+<text x="247.05" y="186.36" class="nt" text-anchor="middle">Oct 10月</text>
+<g transform="translate(150.0 196.0)"><g transform="rotate(-100.0)"><g class="anim orb"><g transform="translate(80.0 0)"><line x1="-68" y1="0" x2="-2" y2="0" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/><line x1="0" y1="0" x2="0" y2="-38" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/><circle cx="0" cy="0" r="7" fill="#56B4E9"/></g></g></g></g>
+<line x1="24" y1="322" x2="276" y2="322" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/>
+<text x="24" y="344" class="lb" text-anchor="start">Side view<tspan class="zh" dx="6">侧视</tspan></text>
+<ellipse cx="150.0" cy="452.0" rx="80.0" ry="9" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
+<circle cx="150" cy="452" r="6" fill="#F2B53A"/>
+<line x1="70" y1="446" x2="150" y2="382" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="70" cy="452" r="5" fill="#56B4E9"/>
+<line x1="230" y1="446" x2="150" y2="382" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="230" cy="452" r="5" fill="#56B4E9"/>
+<polygon points="150,363 147.62,368.72 141.44,369.22 146.15,373.25 144.71,379.28 150,376.05 155.29,379.28 153.85,373.25 158.56,369.22 152.38,368.72" fill="#E9EEF8"/>
+<text x="166" y="377" class="lb" text-anchor="start">the star<tspan class="zh" dx="6">那颗星</tspan></text>
+<text x="24" y="484" class="nt" text-anchor="start">orbit edge-on · 轨道侧面</text>
+<text x="24" y="504" class="nt" text-anchor="start">The star is near the ecliptic pole, much</text>
+<text x="24" y="520" class="nt" text-anchor="start">farther away than drawn (not to scale).</text>
+<text x="24" y="536" class="nt" text-anchor="start">星在黄极附近，实际远得多（未按比例）。</text>
+<text x="318" y="42" class="lb" text-anchor="start">If it were parallax</text><text x="318" y="60" class="zh" text-anchor="start">假如是视差</text>
+<circle cx="410" cy="196" r="62" fill="none" stroke="#D68BB8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="318" y="298" class="nt" text-anchor="start">shift: away from where Earth is</text><text x="318" y="314" class="zh" text-anchor="start">与地球位置方向相反</text>
+<g transform="translate(410 196)"><g transform="rotate(-280.0)"><g class="anim plx"><line x1="10" y1="0" x2="55" y2="0" stroke="#D68BB8" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.6"/><circle cx="62" cy="0" r="6" fill="#D68BB8"/></g></g></g>
+<polygon points="410,188 407.88,193.09 402.39,193.53 406.58,197.11 405.3,202.47 410,199.6 414.7,202.47 413.42,197.11 417.61,193.53 412.12,193.09" fill="#E9EEF8"/>
 <text x="520" y="42" class="lb" text-anchor="start">Aberration (observed)</text><text x="520" y="60" class="zh" text-anchor="start">光行差（实际观测）</text>
-<circle cx="610" cy="200" r="62" fill="none" stroke="#2FD1A4" stroke-width="1.5"/>
-<line x1="605" y1="200" x2="615" y2="200" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
-<line x1="610" y1="195" x2="610" y2="205" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
-<text x="520" y="306" class="nt" text-anchor="start">shift: where Earth is going</text><text x="520" y="322" class="zh" text-anchor="start">跟随地球运动的方向</text>
-<g transform="translate(610 200)"><g transform="rotate(-190.0)"><g class="anim abr"><line x1="0" y1="0" x2="55" y2="0" stroke="#2FD1A4" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.6"/><circle cx="62" cy="0" r="6" fill="#2FD1A4"/></g></g></g>
-<text x="505" y="404" class="nt" text-anchor="middle">Same star, same year: the two dots are 90° (3 months) apart.</text>
-<text x="505" y="422" class="nt" text-anchor="middle">同一颗星、同一年：两个点相差 90°，即三个月。</text>
+<circle cx="612" cy="196" r="62" fill="none" stroke="#2FD1A4" stroke-width="1.5"/>
+<text x="520" y="298" class="nt" text-anchor="start">shift: where Earth is going</text><text x="520" y="314" class="zh" text-anchor="start">跟随地球运动的方向</text>
+<g transform="translate(612 196)"><g transform="rotate(-190.0)"><g class="anim abr"><line x1="10" y1="0" x2="55" y2="0" stroke="#2FD1A4" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.6"/><circle cx="62" cy="0" r="6" fill="#2FD1A4"/></g></g></g>
+<polygon points="612,188 609.88,193.09 604.39,193.53 608.58,197.11 607.3,202.47 612,199.6 616.7,202.47 615.42,197.11 619.61,193.53 614.12,193.09" fill="#E9EEF8"/>
+<line x1="318" y1="322" x2="700" y2="322" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/>
+<polygon points="328,334 326.15,338.45 321.34,338.84 325,341.97 323.89,346.66 328,344.15 332.11,346.66 331,341.97 334.66,338.84 329.85,338.45" fill="#E9EEF8"/>
+<text x="342" y="346" class="nt" text-anchor="start">the star&#x27;s average position<tspan class="zh" dx="6">星的平均位置</tspan></text>
+<circle cx="328" cy="363" r="5" fill="#93A1BC"/>
+<text x="342" y="367" class="nt" text-anchor="start">where the star appears<tspan class="zh" dx="6">它看上去的位置</tspan></text>
+<text x="318" y="394" class="nt" text-anchor="start">Loops use the top view&#x27;s orientation;</text>
+<text x="318" y="410" class="nt" text-anchor="start">looking up from Earth they are mirror-reversed.</text>
+<text x="318" y="426" class="nt" text-anchor="start">两个圈按俯视图的方向画；从地球仰望时左右相反。</text>
+<line x1="318" y1="450" x2="340" y2="450" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="348" y="454" class="nt" text-anchor="start">where Earth is<tspan class="zh" dx="6">地球的位置</tspan></text>
+<line x1="318" y1="472" x2="340" y2="472" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="348" y="476" class="nt" text-anchor="start">where Earth is going<tspan class="zh" dx="6">地球运动的方向</tspan></text>
+<text x="318" y="516" class="lb" text-anchor="start">Same star, same year: the dots stay 90° apart.</text>
+<text x="318" y="534" class="zh" text-anchor="start">同一颗星、同一年：两个点始终相差 90°，即三个月。</text>
 </svg>

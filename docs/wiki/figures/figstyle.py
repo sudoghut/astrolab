@@ -128,6 +128,16 @@ def star(cx, cy, mag, col=STAR) -> str:
     return circle(cx, cy, star_r(mag), fill=col)
 
 
+def star_icon(cx, cy, r=8, col=STAR) -> str:
+    """A named, single star the figure is about (five-pointed), as opposed to a dot in a star field."""
+    pts = []
+    for k in range(10):
+        rr = r if k % 2 == 0 else r * 0.45
+        a = math.radians(90 + 36 * k)
+        pts.append(f"{f(cx + rr * math.cos(a))},{f(cy - rr * math.sin(a))}")
+    return f'<polygon points="{" ".join(pts)}" fill="{col}"/>'
+
+
 # --- Motion helpers (section 5) --------------------------------------------------------------------
 
 def pct(p: float) -> str:

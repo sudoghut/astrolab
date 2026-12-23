@@ -123,8 +123,8 @@ Two features told Bradley it was not parallax, and they will matter to us. First
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3a-parallax-vs-aberration.svg" width="720" alt="Parallax versus aberration for a star near the ecliptic pole"></p>
 
-**Figure 3.3a.** For a star near the ecliptic pole, both effects would trace a circle in a year. Parallax (dashed) would follow where the Earth is; aberration, which is what Bradley saw, follows where the Earth is going. The two dots stay a quarter of a circle, three months, apart. Sizes are not to scale.<br>
-**图 3.3a** 对黄极附近的一颗星，两种效应一年里都画一个圆。视差（虚线）跟随地球的位置；光行差，即布拉德雷实际看到的，跟随地球运动的方向。两个点始终相差四分之一圈，即三个月。大小未按比例。
+**Figure 3.3a.** Left: the Earth's orbit seen from above, from the side of a star near the ecliptic pole, with a side view showing where that star is. Right: the star's yearly shift around its average position (★); both effects would trace a circle in a year. Parallax (dashed) would follow where the Earth is; aberration, which is what Bradley saw, follows where the Earth is going. The two dots stay a quarter of a circle, three months, apart. Sizes are not to scale.<br>
+**图 3.3a** 左：从黄极附近那颗星的一侧往下看地球轨道，下方的侧视图标出这颗星在哪里。右：这颗星一年中围绕其平均位置（★）的移动；两种效应一年里都画一个圆。视差（虚线）跟随地球的位置；光行差，即布拉德雷实际看到的，跟随地球运动的方向。两个点始终相差四分之一圈，即三个月。大小未按比例。
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3b-aberration-loop-shapes.svg" width="720" alt="Shape of the aberration loop at different ecliptic latitudes"></p>
 
