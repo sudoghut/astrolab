@@ -12,7 +12,7 @@
 
 ## 2026-12
 
-- [x] **T-109** 研究 014 Wiki 其余各节按设计语言配图 · 完成 2026-12-23 · PR #PRNUM · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 第 1、2、4.1、4.2、5.3、6.2、7.2、7.5、10.2、10.3 节各一张（3 张动画、3 张数据图），附中英图注；数据取自研究已入库的 `results/` 与 1900 年 Horizons 黄经，7.5 的各项宽度与结果区间互相核对；新增 `figstyle.moving_arrow`
+- [x] **T-109** 研究 014 Wiki 其余各节按设计语言配图 · 完成 2026-12-23 · PR #119 · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 第 1、2、4.1、4.2、5.3、6.2、7.2、7.5、10.2、10.3 节各一张（3 张动画、3 张数据图），附中英图注；数据取自研究已入库的 `results/` 与 1900 年 Horizons 黄经，7.5 的各项宽度与结果区间互相核对；新增 `figstyle.moving_arrow`
 - [x] **T-108** Wiki 图 3.3a 没标视角也没画出那颗星 · 完成 2026-12-23 · PR #118 · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 左图改为「俯视：从恒星那一侧往下看」并加侧视小图标出黄极附近的那颗星，右边两个圈以五角星标出恒星的平均位置并说明方向关系（按俯视图方向画，从地球仰望时左右相反），图注同步；设计语言第 4 节与审查清单补上「每个视图说明从哪里看，被观测的对象画出来」
 - [x] **T-107** Wiki 图 3.1b 的计数器从不显示终值 5 和 4 · 完成 2026-12-23 · PR #117 · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 第 5 次对准恒星与第 4 次正午都落在周期结束、动画清零的同一刻，读者只看到 4 和 3；改为周期末尾停 2 秒显示 5 和 4，静态帧也显示终值；设计语言第 5 节补上以结论收尾的周期可以停留，审查清单补上「终值可见」
 - [x] **T-106** Wiki 图示设计语言与研究 014 第 3 节配图 · 完成 2026-12-23 · PR #116 · 计划 [031](design/031-plan_wiki-figure-design-language-and-animated-svg-figures.md) — 定下 Wiki 图示设计语言（夜空底板、冈部–伊藤角色色、中英标注、CSS 动画且第一帧可独立成图、文件与嵌入约定、审查清单），共享模块 `figstyle.py`、技能 `wiki-figures` 与 AGENTS.md 规则；Z11 第 3 节配 6 张图（5 张动画），3.2 由研究自己的 1900 年 Horizons 逐日黄经驱动；用户审阅样稿后合并
