@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:41:44+00:00",
+  "generated_at": "2026-12-24T13:06:21+00:00",
   "inputs": [
     {
       "source": "http",
@@ -2495,6 +2495,33 @@
       "cache_key": "a9c93adfe08dd4030fd4b968",
       "note": "S2 LASCO C3 frame; user consent 2026-12-24",
       "label": "LASCO C3 2021_01_31__11_54_07_557__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://archive.org/download/reductionofobser00buscrich/reductionofobser00buscrich_djvu.xml",
+      "retrieved_at": "2026-12-24T12:33:40+00:00",
+      "sha256": "2002c13fd2f9fb87f7daf68b6691738fa0a041569f21f2ac0cc8fdb8bffa5517",
+      "bytes": 5142709,
+      "cache_key": "08a58f835e90a95015464832",
+      "label": "Busch 1838 scan OCR (uc)"
+    },
+    {
+      "source": "http",
+      "request": "https://archive.org/download/reductionobserv00buscgoog/reductionobserv00buscgoog_djvu.xml",
+      "retrieved_at": "2026-12-24T12:33:54+00:00",
+      "sha256": "7a0f340b00d352192d463f179f71c67102dd27b37c26b86b2ef7e0b9b2ad0fe6",
+      "bytes": 7304804,
+      "cache_key": "72668fdd1b9b05cf7a38eb34",
+      "label": "Busch 1838 scan OCR (ox)"
+    },
+    {
+      "source": "http",
+      "request": "https://distantreader.org/stacks/trust/uc2/uc2_ark+=13960=t7dr2r44m.txt",
+      "retrieved_at": "2026-12-24T12:33:57+00:00",
+      "sha256": "7c4e149dbb4f625882e571adf3df3617146683e9a45d000fb2ab276319b652b0",
+      "bytes": 346094,
+      "cache_key": "825b6f571c357cddc32c08b7",
+      "label": "Busch 1838 OCR text (HathiTrust scan)"
     }
   ]
 }

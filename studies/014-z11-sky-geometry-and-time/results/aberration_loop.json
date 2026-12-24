@@ -1,0 +1,700 @@
+{
+ "stopped": false,
+ "phi_deg": 51.779444444444444,
+ "lambda0_deg": 202.7211508242059,
+ "convention": "astronomical",
+ "convention_chi2": {
+  "astronomical": 879.9743442046077,
+  "civil": 880.6651237337372
+ },
+ "stars": [
+  "tau Per",
+  "alpha Per",
+  "gamma Per",
+  "35 Cam",
+  "eta UMa",
+  "beta Dra",
+  "gamma Dra"
+ ],
+ "star_ids": [
+  2,
+  3,
+  4,
+  10,
+  17,
+  18,
+  21
+ ],
+ "left_for_drops": [],
+ "drops": {
+  "tau Per": [
+   0.0,
+   0,
+   51
+  ],
+  "alpha Per": [
+   0.0,
+   0,
+   64
+  ],
+  "gamma Per": [
+   0.0196078431372549,
+   1,
+   51
+  ],
+  "35 Cam": [
+   0.0,
+   0,
+   40
+  ],
+  "eta UMa": [
+   0.013422818791946308,
+   2,
+   149
+  ],
+  "beta Dra": [
+   0.0,
+   0,
+   240
+  ],
+  "gamma Dra": [
+   0.010309278350515464,
+   3,
+   291
+  ]
+ },
+ "side": {
+  "lambda Cas": {
+   "s2": 1,
+   "how": {
+    "exact": 38,
+    "loose": 1
+   },
+   "k": {
+    "0": 39
+   }
+  },
+  "alpha Cas": {
+   "s2": 1,
+   "how": {
+    "exact": 96,
+    "loose": 4
+   },
+   "k": {
+    "0": 100
+   }
+  },
+  "tau Per": {
+   "s2": 1,
+   "how": {
+    "image": 1,
+    "exact": 50
+   },
+   "k": {
+    "0": 51
+   }
+  },
+  "alpha Per": {
+   "s2": 1,
+   "how": {
+    "exact": 63,
+    "loose": 1
+   },
+   "k": {
+    "0": 64
+   }
+  },
+  "gamma Per": {
+   "s2": -1,
+   "how": {
+    "image": 2,
+    "exact": 48
+   },
+   "k": {
+    "0": 50
+   }
+  },
+  "delta Per": {
+   "s2": -1,
+   "how": {
+    "image": 1,
+    "exact": 33,
+    "loose": 1
+   },
+   "k": {
+    "0": 35
+   }
+  },
+  "9 Aur": {
+   "s2": 1,
+   "how": {
+    "exact": 21
+   },
+   "k": {
+    "0": 21
+   }
+  },
+  "alpha Aur": {
+   "s2": 1,
+   "how": {
+    "exact": 201
+   },
+   "k": {
+    "0": 201
+   }
+  },
+  "18 Cam": {
+   "s2": -1,
+   "how": {
+    "exact": 30,
+    "loose": 1
+   },
+   "k": {
+    "0": 31
+   }
+  },
+  "delta Aur": {
+   "s2": 1,
+   "how": {
+    "exact": 33
+   },
+   "k": {
+    "0": 33
+   }
+  },
+  "35 Cam": {
+   "s2": 1,
+   "how": {
+    "exact": 40
+   },
+   "k": {
+    "0": 40
+   }
+  },
+  "46 Aur": {
+   "s2": 1,
+   "how": {
+    "exact": 19,
+    "loose": 1
+   },
+   "k": {
+    "0": 20
+   }
+  },
+  "beta UMa": {
+   "s2": -1,
+   "how": {
+    "exact": 41,
+    "loose": 1
+   },
+   "k": {
+    "0": 42
+   }
+  },
+  "psi UMa": {
+   "s2": 1,
+   "how": {
+    "exact": 21
+   },
+   "k": {
+    "0": 21
+   }
+  },
+  "gamma UMa": {
+   "s2": 1,
+   "how": {
+    "image": 1,
+    "exact": 59
+   },
+   "k": {
+    "0": 60
+   }
+  },
+  "epsilon UMa": {
+   "s2": 1,
+   "how": {
+    "exact": 117,
+    "image": 1
+   },
+   "k": {
+    "0": 118
+   }
+  },
+  "zeta UMa": {
+   "s2": 1,
+   "how": {
+    "image": 1,
+    "exact": 124
+   },
+   "k": {
+    "0": 110,
+    "1": 15
+   }
+  },
+  "eta UMa": {
+   "s2": 1,
+   "how": {
+    "exact": 144,
+    "image": 2,
+    "loose": 1
+   },
+   "k": {
+    "0": 147
+   }
+  },
+  "beta Dra": {
+   "s2": -1,
+   "how": {
+    "loose": 3,
+    "exact": 237
+   },
+   "k": {
+    "0": 240
+   }
+  },
+  "iota Her": {
+   "s2": -1,
+   "how": {
+    "image": 1,
+    "exact": 62
+   },
+   "k": {
+    "0": 63
+   }
+  },
+  "xi Dra": {
+   "s2": -1,
+   "how": {
+    "image": 2,
+    "exact": 53
+   },
+   "k": {
+    "0": 55
+   }
+  },
+  "gamma Dra": {
+   "s2": 1,
+   "how": {
+    "exact": 281,
+    "loose": 7
+   },
+   "k": {
+    "0": 288
+   }
+  },
+  "beta Cas": {
+   "s2": -1,
+   "how": {
+    "exact": 94,
+    "loose": 3
+   },
+   "k": {
+    "0": 97
+   }
+  },
+  "Kew gamma Dra": {
+   "s2": -1,
+   "how": {
+    "exact": 63
+   },
+   "k": {
+    "0": 63
+   }
+  }
+ },
+ "identifiability": {
+  "worst_sigma_kappa": 0.26076538365208723,
+  "worst_corr_kappa_I": 0.9309091302041784,
+  "median_sigma_kappa": 0.17480468398786952,
+  "median_corr_kappa_I": 0.8390567036465939,
+  "n_grid": 864,
+  "keep_I": false
+ },
+ "with_I": false,
+ "n": 880,
+ "clipped": 0,
+ "clipped_fraction": 0.0,
+ "chi2_nu": 1.0731394441519606,
+ "rms_by_period": [
+  0.6991069336917761,
+  0.8076674674459914,
+  0.8246259175258464,
+  0.8204211964367695
+ ],
+ "kappa": 20.053000577799864,
+ "sigma_kappa": 0.05743830541058064,
+ "P_Y": 365.2777676519071,
+ "sigma_P_Y": 0.051468705851678925,
+ "T_N_days": 5915.644539093019,
+ "pole_ra_deg": 273.0627898675504,
+ "pole_dec_deg": 66.93245123485809,
+ "obliquity_deg": 23.067548765141915,
+ "halves": {
+  "1727-1737": {
+   "n": 730,
+   "kappa": 20.09526766761347,
+   "sigma": 0.05752742269705724,
+   "stopped": false,
+   "held_kappa": 20.08820876920554,
+   "held_sigma": 0.049859451398908225
+  },
+  "1738-1747": {
+   "n": 150,
+   "kappa": 24.833742984834974,
+   "sigma": 5.066480986279997,
+   "stopped": false,
+   "held_kappa": 21.060534012365135,
+   "held_sigma": 1.159407918309531
+  }
+ },
+ "floor": {
+  "a_halves": 4.7384753172215035,
+  "b_s_ext": 0.0,
+  "c_ra": 5.4178070030275194e-08,
+  "d_nutation": 0.06,
+  "delta": 4.798475371399573,
+  "ra_shift_kappa": {
+   "+0.5": 20.053000601852762,
+   "-0.5": 20.053000631977934
+  },
+  "ra_alternating_reported": 0.021316267294107405
+ },
+ "per_star": [
+  {
+   "star": 2,
+   "name": "tau Per",
+   "n": 51,
+   "kappa": 20.446943491935723,
+   "sigma": 0.4830120474546109,
+   "chi2_nu": 1.4401116195597248,
+   "limit": 7.213535608672627,
+   "pass": true
+  },
+  {
+   "star": 3,
+   "name": "alpha Per",
+   "n": 64,
+   "kappa": 20.191272670295955,
+   "sigma": 0.20428844834498436,
+   "chi2_nu": 1.127881046867419,
+   "limit": 5.819917613124495,
+   "pass": true
+  },
+  {
+   "star": 4,
+   "name": "gamma Per",
+   "n": 50,
+   "kappa": 19.847040985377557,
+   "sigma": 0.28873232901025153,
+   "chi2_nu": 1.1856288053938189,
+   "limit": 6.2421370164508305,
+   "pass": true
+  },
+  {
+   "star": 10,
+   "name": "35 Cam",
+   "n": 40,
+   "kappa": 19.196632067239545,
+   "sigma": 0.6304719229711233,
+   "chi2_nu": 1.0631358999392506,
+   "limit": 7.95083498625519,
+   "pass": true
+  },
+  {
+   "star": 17,
+   "name": "eta UMa",
+   "n": 147,
+   "kappa": 20.199004763212024,
+   "sigma": 0.12383271328791322,
+   "chi2_nu": 1.1228822093363717,
+   "limit": 5.417638937839139,
+   "pass": true
+  },
+  {
+   "star": 18,
+   "name": "beta Dra",
+   "n": 240,
+   "kappa": 20.025373449067665,
+   "sigma": 0.08145250515278607,
+   "chi2_nu": 1.0968612595773097,
+   "limit": 5.2057378971635035,
+   "pass": true
+  },
+  {
+   "star": 21,
+   "name": "gamma Dra",
+   "n": 288,
+   "kappa": 20.01545320951301,
+   "sigma": 0.07286086677092389,
+   "chi2_nu": 0.9090245764146512,
+   "limit": 5.162779705254192,
+   "pass": true
+  }
+ ],
+ "weighted_mean_kappa_s": 20.050005783742726,
+ "common_law_pass": true,
+ "common_law_worst_ratio": 0.10770799696393463,
+ "kappa_lo": 14.95236634566804,
+ "kappa_hi": 25.16380614372859,
+ "kew": {
+  "kappa": 20.191174209414438,
+  "sigma": 0.20785170097509315,
+  "n": 63,
+  "clipped": 0,
+  "clipped_fraction": 0.0,
+  "rms": 0.5003272952495659,
+  "first": "1726-01-01",
+  "last": "1727-09-15"
+ },
+ "kew_in_interval": true,
+ "P_Y_in_S2_interval": true,
+ "calendar": {
+  "n_early": 192,
+  "diff": 0.0644872901762118,
+  "sigma": 0.05956342173821518,
+  "old_style_chi2": 9670.850277534466,
+  "new_style_chi2": 879.9743442046077
+ },
+ "simulation": {
+  "kappa_true": 20.0,
+  "kappa": 19.99680984239851,
+  "sigma": 0.05383637025916952,
+  "within_5sigma": true,
+  "P_Y": 365.2436035980778,
+  "P_true": 365.2777676519071
+ },
+ "s2_year_sensitivity": {
+  "dkappa_by_dP": {
+   "+1": -0.004658111414528321,
+   "-1": 0.003226626820502787
+  },
+  "max_abs": 0.004658111414528321
+ },
+ "transcription": {
+  "n_rows": 2004,
+  "n_uc": 2032,
+  "n_ox": 1957,
+  "sources": {
+   "both": 1915,
+   "uc": 80,
+   "ox": 9
+  },
+  "errata_applied": {
+   "19 1740-02-02 sec": 1,
+   "19 1728-07-09 div": 1,
+   "32 1728-12-27 div": 1,
+   "49 1729-01-01 sec": 1,
+   "51 1734-07-16 sec": 1,
+   "51 1736-08-11 date": 1,
+   "51 1737-09-23 date": 1
+  },
+  "image_checks_used": 27,
+  "left_out": [
+   {
+    "star": 1,
+    "date": "1728-04-29",
+    "div_printed": "5/.6",
+    "sec_printed": "55.97",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 4,
+    "date": "1729-12-14",
+    "div_printed": "134.5",
+    "sec_printed": "130.00",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 7,
+    "date": "1728-04-01",
+    "div_printed": "144.7",
+    "sec_printed": "142.80",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 9,
+    "date": "1728-09-29",
+    "div_printed": "17-5",
+    "sec_printed": "17.38",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 17,
+    "date": "1728-04-27",
+    "div_printed": "164.8",
+    "sec_printed": "162.90",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 17,
+    "date": "1738-06-29",
+    "div_printed": "324.5",
+    "sec_printed": "320.80",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 19,
+    "date": "1728-03-29",
+    "div_printed": "66.3",
+    "sec_printed": "65.06",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 21,
+    "date": "1728-02-21",
+    "div_printed": "109.0",
+    "sec_printed": "107-70",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 21,
+    "date": "1730-10-01",
+    "div_printed": "68.6",
+    "sec_printed": "67.93",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 21,
+    "date": "1735-09-20",
+    "div_printed": "61.0",
+    "sec_printed": "60.42",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 22,
+    "date": "1728-12-15",
+    "div_printed": "82.3",
+    "sec_printed": "82.38",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 22,
+    "date": "1730-12-22",
+    "div_printed": "127.3",
+    "sec_printed": "127.89",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   },
+   {
+    "star": 23,
+    "date": "1727-03-02",
+    "div_printed": "22.62",
+    "sec_printed": "21.85",
+    "reason": "printed division and seconds disagree, no correction by Busch"
+   }
+  ],
+  "qa_flags": 0,
+  "side_checks": 12
+ },
+ "counts_vs_busch": {
+  "lambda Cas": {
+   "ours_incl_left_out": 39,
+   "busch_m": 39
+  },
+  "alpha Cas": {
+   "ours_incl_left_out": 101,
+   "busch_m": 101
+  },
+  "tau Per": {
+   "ours_incl_left_out": 51,
+   "busch_m": 51
+  },
+  "alpha Per": {
+   "ours_incl_left_out": 64,
+   "busch_m": 64
+  },
+  "gamma Per": {
+   "ours_incl_left_out": 51,
+   "busch_m": 51
+  },
+  "delta Per": {
+   "ours_incl_left_out": 35,
+   "busch_m": 35
+  },
+  "9 Aur": {
+   "ours_incl_left_out": 21,
+   "busch_m": 21
+  },
+  "alpha Aur": {
+   "ours_incl_left_out": 202,
+   "busch_m": 202
+  },
+  "18 Cam": {
+   "ours_incl_left_out": 31,
+   "busch_m": 30
+  },
+  "delta Aur": {
+   "ours_incl_left_out": 34,
+   "busch_m": 34
+  },
+  "35 Cam": {
+   "ours_incl_left_out": 40,
+   "busch_m": 39
+  },
+  "46 Aur": {
+   "ours_incl_left_out": 20,
+   "busch_m": 20
+  },
+  "beta UMa": {
+   "ours_incl_left_out": 42,
+   "busch_m": 41
+  },
+  "psi UMa": {
+   "ours_incl_left_out": 21,
+   "busch_m": 21
+  },
+  "gamma UMa": {
+   "ours_incl_left_out": 60,
+   "busch_m": 60
+  },
+  "epsilon UMa": {
+   "ours_incl_left_out": 118,
+   "busch_m": 118
+  },
+  "zeta UMa": {
+   "ours_incl_left_out": 125,
+   "busch_m": 125
+  },
+  "eta UMa": {
+   "ours_incl_left_out": 149,
+   "busch_m": 148
+  },
+  "beta Dra": {
+   "ours_incl_left_out": 240,
+   "busch_m": 240
+  },
+  "iota Her": {
+   "ours_incl_left_out": 64,
+   "busch_m": 64
+  },
+  "xi Dra": {
+   "ours_incl_left_out": 55,
+   "busch_m": 55
+  },
+  "gamma Dra": {
+   "ours_incl_left_out": 291,
+   "busch_m": 291
+  },
+  "beta Cas": {
+   "ours_incl_left_out": 99,
+   "busch_m": 99
+  },
+  "Kew gamma Dra": {
+   "ours_incl_left_out": 64,
+   "busch_m": 64
+  }
+ },
+ "comparison": {
+  "busch_kew": 20.2527,
+  "busch_combined": 20.1411,
+  "note": "known when the pre-registration was written; comparisons, not inputs",
+  "iau_1976_kappa": 20.49552,
+  "busch_kew_inside": true,
+  "busch_combined_inside": true,
+  "iau_inside": true
+ },
+ "statement": {
+  "kappa_lo": 14.95,
+  "kappa_hi": 25.17
+ },
+ "certain": true
+}

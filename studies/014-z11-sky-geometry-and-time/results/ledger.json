@@ -271,6 +271,32 @@
     }
    ],
    "lean": "ledger/SunMotion.lean"
+  },
+  {
+   "id": "z11.aberration_loop",
+   "kind": "certain",
+   "statement": "In Bradley's zenith-sector readings at Wanstead, 1727-1747 (880 readings of 7 stars within 3 deg of the zenith), every star's position, after its slow terms are removed, moves through a yearly cycle fitted by one common law kappa e.u(t), with u(t) turning once per 365.28 days in one plane fitted from the stars, and kappa lies between 14.95 and 25.17 arcsec; or the Wanstead sector's scale (1 division = 0.98886 arcsec) is wrong by more than 1e-3 of itself, or the sector had a yearly change common to all stars larger than 0.2 arcsec.",
+   "statement_zh": "在布拉德雷 1727–1747 年于 Wanstead 的天顶扇形仪读数中（天顶 3° 以内 7 颗星的 880 次读数），每颗星的位置去掉缓慢项之后都做一年一周的运动，由同一条规律 κ ê·u(t) 拟合：u(t) 每 365.28 天在一个由这些星拟合出的平面内转一圈；κ 在 14.95 与 25.17 角秒之间；或者 Wanstead 扇形仪的尺度（1 格 = 0.98886 角秒）误差超过自身的 10⁻³，或者扇形仪有一个对所有星共同、大于 0.2 角秒的周年变化。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Busch 1838, Table V: day of observation and division of the micrometer, as printed, transcribed from two scans (Internet Archive, UC and Oxford copies) with a third OCR text, Busch's printed corrections and rows checked on the page images; the side of the arc dot and the 5' dot steps read from the signs of Busch's last two columns",
+     "what_zh": "Busch 1838 表 V：观测日期与测微器格数（照印出的），由两份扫描（Internet Archive 的加州本与牛津本）及第三份 OCR 文本转录，用上 Busch 印出的勘误与对页面图像的核对；星在弧上点的哪一侧与 5′ 点的换点取自 Busch 最后两列的符号",
+     "source": "archive.org reductionofobser00buscrich, reductionobserv00buscgoog; distantreader.org uc2 ark 13960/t7dr2r44m"
+    },
+    {
+     "class": "O",
+     "what": "the sector's scale, 1 division = 0.98886 arcsec (Bradley's calibration, 1747, Busch p. 3); star declinations from Busch's table headings, right ascensions for 1730 from his p. 6",
+     "what_zh": "扇形仪的尺度 1 格 = 0.98886 角秒（布拉德雷 1747 年的标定，Busch 第 3 页）；恒星赤纬取自 Busch 的表头，1730 年赤经取自其第 6 页",
+     "source": "Busch 1838, Reduction of the observations made by Bradley at Kew and Wansted, pp. 3, 6 (same scans)"
+    },
+    {
+     "class": "M",
+     "what": "least squares with variable projection (plane's pole, period, long period), weights per period, interval value +- (5 sigma + floor); S2's year places each culmination within its day and starts the period search only (the period is fitted freely; a change of S2's year by one day moves kappa by 0.005 arcsec)",
+     "what_zh": "变量投影的最小二乘（平面的极、周期、长周期）、按时期加权、区间 = 值 ±（5σ + 下限）；S2 的年只用来把每次中天放进当天的正确时刻、并作为周期搜索的起点（周期自由拟合；S2 的年改变一天，κ 变化 0.005 角秒）"
+    }
+   ],
+   "lean": "ledger/AberrationLoop.lean"
   }
  ]
 }
