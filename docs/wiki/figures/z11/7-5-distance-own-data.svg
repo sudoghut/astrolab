@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" role="img" aria-labelledby="t d">
+<title id="t">The Earth-Sun distance from our own data, and where its width comes from</title>
+<desc id="d">The certain interval for the longitude-averaged Earth-Sun distance in the 1730s from Bradley&#x27;s kappa and LASCO&#x27;s year and rho, the first version&#x27;s narrower interval from literature values, the single number kappa alone gives, today&#x27;s value as a comparison, and bars showing how far each input moves each end.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="639" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">The Earth-Sun distance from our own data: Bradley&#x27;s κ, LASCO&#x27;s year</text><text x="24" y="46" class="zh" text-anchor="start">由我们自己的数据得到的日地距离：布拉德雷的 κ，LASCO 的年</text>
+<line x1="250" y1="78" x2="250" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="250" y="264" class="nt" text-anchor="middle">100</text>
+<line x1="298.89" y1="78" x2="298.89" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="298.89" y="264" class="nt" text-anchor="middle">110</text>
+<line x1="347.78" y1="78" x2="347.78" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="347.78" y="264" class="nt" text-anchor="middle">120</text>
+<line x1="396.67" y1="78" x2="396.67" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="396.67" y="264" class="nt" text-anchor="middle">130</text>
+<line x1="445.56" y1="78" x2="445.56" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="445.56" y="264" class="nt" text-anchor="middle">140</text>
+<line x1="494.44" y1="78" x2="494.44" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="494.44" y="264" class="nt" text-anchor="middle">150</text>
+<line x1="543.33" y1="78" x2="543.33" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="543.33" y="264" class="nt" text-anchor="middle">160</text>
+<line x1="592.22" y1="78" x2="592.22" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="592.22" y="264" class="nt" text-anchor="middle">170</text>
+<line x1="641.11" y1="78" x2="641.11" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="641.11" y="264" class="nt" text-anchor="middle">180</text>
+<line x1="690" y1="78" x2="690" y2="248" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="690" y="264" class="nt" text-anchor="middle">190</text>
+<text x="690" y="280" class="nt" text-anchor="end">million km · 百万千米</text>
+<text x="24" y="104" class="lb" text-anchor="start">S6, 1730s: certain</text><text x="24" y="120" class="zh" text-anchor="start">S6，18 世纪 30 年代：确定</text>
+<text x="24" y="160" class="lb" text-anchor="start">first version, 1900</text><text x="24" y="176" class="zh" text-anchor="start">第一版，1900 年：文献值</text>
+<text x="24" y="216" class="lb" text-anchor="start">κ alone, one number</text><text x="24" y="232" class="zh" text-anchor="start">只用 κ 的一个数</text>
+<rect x="286.18" y="91" width="379.87" height="18" rx="3" fill="#2FD1A4" fill-opacity="0.28" stroke="#2FD1A4" stroke-width="1.5"/>
+<line x1="666.04" y1="100" x2="668.49" y2="100" stroke="#2FD1A4" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="286.18" y="86" class="nt" text-anchor="middle">107.4</text><text x="666.04" y="86" class="nt" text-anchor="middle">185.1</text>
+<rect x="484.67" y="149" width="17.11" height="14" rx="2" fill="#93A1BC" fill-opacity="0.35" stroke="#93A1BC" stroke-width="1"/>
+<text x="476.67" y="160" class="nt" text-anchor="end">148.0-151.5</text>
+<circle cx="476.94" cy="212" r="4.5" fill="#2FD1A4"/>
+<text x="466.94" y="216" class="nt" text-anchor="end">≈ 146.4 (κ = 20.05″)</text>
+<line x1="492.38" y1="118" x2="492.38" y2="238" stroke="#E6EBF5" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="498.38" y="186" class="nt" text-anchor="start">today: 149.58</text><text x="498.38" y="200" class="nt" text-anchor="start">comparison · 对照</text>
+<text x="24" y="328" class="lb" text-anchor="start">Where the width comes from: how far each input moves each end</text><text x="24" y="344" class="zh" text-anchor="start">宽度从哪里来：每项输入把两端各推多远</text>
+<text x="24" y="376" class="nt" text-anchor="start">κ: floor (halves, nutation)</text><text x="24" y="390" class="zh" text-anchor="start">κ：下限（前后两半、章动）</text>
+<rect x="291.66" y="369" width="148.34" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<rect x="440" y="369" width="150" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<text x="690" y="380" class="nt" text-anchor="end">−34.79 / +35.18</text>
+<text x="24" y="410" class="nt" text-anchor="start">κ: 5σ and the scale</text><text x="24" y="424" class="zh" text-anchor="start">κ：5σ 与尺度</text>
+<rect x="430.51" y="403" width="9.49" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<rect x="440" y="403" width="9.59" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<text x="690" y="414" class="nt" text-anchor="end">−2.23 / +2.25</text>
+<text x="24" y="444" class="nt" text-anchor="start">pattern tolerance w</text><text x="24" y="458" class="zh" text-anchor="start">样式容差 w</text>
+<rect x="435.73" y="437" width="4.27" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<rect x="440" y="437" width="4.29" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<text x="690" y="448" class="nt" text-anchor="end">−1.00 / +1.01</text>
+<text x="24" y="478" class="nt" text-anchor="start">year P (with the epoch)</text><text x="24" y="492" class="zh" text-anchor="start">年 P（含时代）</text>
+<rect x="439.24" y="471" width="0.76" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<rect x="440" y="471" width="1.3" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<text x="690" y="482" class="nt" text-anchor="end">−0.18 / +0.31</text>
+<text x="24" y="512" class="nt" text-anchor="start">uneven pace ρ (with the epoch)</text><text x="24" y="526" class="zh" text-anchor="start">不均匀 ρ（含时代）</text>
+<rect x="437.69" y="505" width="2.31" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<rect x="440" y="505" width="0" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<text x="690" y="516" class="nt" text-anchor="end">−0.54 / +0.00</text>
+<text x="24" y="546" class="nt" text-anchor="start">frame rotation</text><text x="24" y="560" class="zh" text-anchor="start">参考架转动</text>
+<rect x="440" y="539" width="0" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<rect x="440" y="539" width="0" height="14" fill="#2FD1A4" fill-opacity="0.6"/>
+<text x="690" y="550" class="nt" text-anchor="end">−0.00 / +0.00</text>
+<line x1="440" y1="358" x2="440" y2="570" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/>
+<text x="434" y="584" class="nt" text-anchor="end">lower end</text><text x="446" y="584" class="nt" text-anchor="start">upper end</text>
+<text x="24" y="606" class="nt" text-anchor="start">Dashed: the semi-major axis if Kepler&#x27;s first two laws hold (up to 185.6). The epoch adds 0.05 d to P and 0.1 to ρ.</text>
+<text x="24" y="624" class="zh" text-anchor="start">虚线：若开普勒前两定律成立，半长轴（至多 185.6）。时代条件给 P 加 0.05 d、给 ρ 加 0.1。</text>
+</svg>

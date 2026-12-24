@@ -117,8 +117,8 @@ Each step below is written as observation → derivation → result (plan 032 se
 - **S4–S5** (derivation, `M` with K02). The step of 4.1 (aberration: the displacement is v⊥/c toward the velocity) explains S3's law: u(t) is the direction of the varying part of Earth's velocity relative to the star frame, and κc its amplitude K. No new entry: the chain of 4.1–4.2 is reused with S3's κ in place of the 1900 programmes' κ.
   **S4–S5**（推导，`M` 加 K02）。4.1 的那一步（光行差：方向朝速度偏转 v⊥/c）解释 S3 的规律：u(t) 是地球相对恒星参考架的速度中变化部分的方向，κc 是它的幅度 K。不新增条目：沿用 4.1–4.2 的推理链，把 1900 年观测项目的 κ 换成 S3 的 κ。
 
-- **S6 `z11.sun_distance`** (target: `certain`, replaces the first version's entry; the old result stays in the record). In the 1730s, averaged over the Sun's longitude, the Earth–Sun distance lies between `D_lo` and `D_hi`, computed by 4.2 with S3's κ interval, S2's P interval and S2's ρ_hi; **or** the first two disjuncts of 2.1 (the template to w; the star frame's rotation to Ω) **or** a third: between the 1730s and 2020 the sidereal year changed by more than `δ_P,epoch = 0.05 d` or ρ by more than `δ_ρ,epoch = 0.1`. These sizes are fixed here. They are not floors; they name what the unit cannot test with data from one epoch, and S3's freely fitted period (reported) is a partial test of the first.
-  **S6 `z11.sun_distance`**（目标：`certain`，取代第一版的同名条目；旧结果保留在记录中）。18 世纪 30 年代，按太阳黄经平均的日地距离在 `D_lo` 与 `D_hi` 之间，由 4.2 以 S3 的 κ 区间、S2 的 P 区间与 S2 的 ρ_hi 算出；**或者** 2.1 的前两个析取支（样式在 w 以内；恒星参考架的转动在 Ω 以内），**或者**第三支：从 18 世纪 30 年代到 2020 年，恒星年的变化超过 `δ_P,epoch = 0.05 d`，或 ρ 的变化超过 `δ_ρ,epoch = 0.1`。这两个大小在这里固定。它们不是下限，而是点名本单元用一个时代的数据不能检验的事；S3 自由拟合的周期（报告）是对前者的部分检验。
+- **S6 `z11.sun_distance`** (target: `certain`, replaces the first version's entry; the old result stays in the record). In the 1730s, averaged over the Sun's longitude, the Earth–Sun distance lies between `D_lo` and `D_hi`, computed by 4.2 with S3's κ interval, S2's P interval and S2's ρ_hi; **or** the first two disjuncts of 2.1 (the template to w; the star frame's rotation to Ω) **or** a third: between the 1730s and 2020 the sidereal year changed by more than `δ_P,epoch = 0.05 d` or ρ by more than `δ_ρ,epoch = 0.1`. These sizes are fixed here. They are not floors; they name what the unit cannot test with data from one epoch, and S3's freely fitted period (reported) is a partial test of the first. *Amendment 5e (4.7) adds the alternatives S6 inherits from S2 and S3, as its `DER` premises require; the statement as run is in 5.5.*
+  **S6 `z11.sun_distance`**（目标：`certain`，取代第一版的同名条目；旧结果保留在记录中）。18 世纪 30 年代，按太阳黄经平均的日地距离在 `D_lo` 与 `D_hi` 之间，由 4.2 以 S3 的 κ 区间、S2 的 P 区间与 S2 的 ρ_hi 算出；**或者** 2.1 的前两个析取支（样式在 w 以内；恒星参考架的转动在 Ω 以内），**或者**第三支：从 18 世纪 30 年代到 2020 年，恒星年的变化超过 `δ_P,epoch = 0.05 d`，或 ρ 的变化超过 `δ_ρ,epoch = 0.1`。这两个大小在这里固定。它们不是下限，而是点名本单元用一个时代的数据不能检验的事；S3 自由拟合的周期（报告）是对前者的部分检验。*修订 5e（4.7）按 `DER` 前提的要求，加上 S6 从 S2 与 S3 继承的析取支；实际运行的陈述见 5.5。*
 
 - **Unchanged.** The frontier entries of 2.1 (`z11.velocity_template`, `z11.star_frame`, `z11.au`, `z11.distance_precision`), the dialogue layer (2.4, now also comparing S1–S3 with the IERS constants, Horizons and the ten determinations of κ of the first version) and the exploration (2.5; S8 of plan 032, whose data audit is added to section 3.1).
   **不变的部分。** 2.1 的边界条目（`z11.velocity_template`、`z11.star_frame`、`z11.au`、`z11.distance_precision`）；对话层（2.4，现在还把 S1–S3 与 IERS 常数、Horizons 以及第一版的十个 κ 测定值对照）；探索层（2.5，即计划 032 的 S8，其数据审计补在第 3.1 节）。
@@ -374,6 +374,20 @@ Revised before any data were fetched, after an independent referee read sections
 
 **S6，距离。** 4.2 不变，κ 取自 S3，P 取自 S2 并按 δ_P,epoch 加宽，ρ_hi 取 S2 的值加 δ_ρ,epoch。
 
+**Amendment 5e, S6 as built (2026-12-24, after S2 and S3 were known; log.md).** None of these changes a number of the rule above; each says how a piece of 4.2 is carried by our own entries.
+- *Inherited alternatives.* A `DER` premise states the cited entry's whole conclusion (plan 030, 10.3), so S6's statement also carries the alternatives of S2 and S3 (the sector's scale and steadiness; the LASCO C3 geometry and pointing). 2.6 listed only the alternatives S6 adds. The same holds for `z11.au`, which now cites `z11.sun_motion` for ρ instead of an `O` value from Horizons.
+- *One plane.* 4.1 step 3 needs the motion in one plane; the first version's input was the Sun's latitude from Horizons (below 1″). In S6 it is S2's great circle: b_max = 0.04° plus the half-year wobble of 255″, together below 0.2°. Motion out of the plane by that angle changes the distance at second order, by less than 1e-5. This enters the `MATH` premise; there is no separate `OBS` premise.
+- *Thresholds.* S2's and S3's statements are already rounded outward, so they are used as the thresholds. The distance is rounded outward to 0.1 million km.
+- *The first version.* It is still computed and saved in `results/sun_distance.json` as a comparison, with its literature κ, IERS year and Horizons ρ. It is no longer a ledger entry, and `SunDistance.lean` now holds S6. Dialogue D1 compares DE441 with S6's interval.
+- *The width.* `results/distance_s6.json` reports how far each input moves each end. κ's floor (a) moves the ends by ±35 million km; everything else together moves them by less than ±4.
+
+**修订 5e，S6 的实际做法（2026-12-24，S2 与 S3 的结果已知之后；log.md）。** 下面没有一条改变上面规则中的数字；每一条说明 4.2 的某一部分怎样由我们自己的条目承担。
+- *继承的析取支。* `DER` 前提要写出被引用条目的整个结论（计划 030，10.3），所以 S6 的陈述也带上 S2 与 S3 的析取支（扇形仪的尺度与稳定；LASCO C3 的成像几何与指向）。2.6 只列出 S6 新加的析取支。`z11.au` 同样如此，它的 ρ 现在引用 `z11.sun_motion`，不再是取自 Horizons 的 `O` 值。
+- *一个平面。* 4.1 第 3 步要求运动在一个平面内；第一版的输入是 Horizons 给的太阳黄纬（小于 1″）。在 S6 中改由 S2 的大圆承担：b_max = 0.04° 加上 255″ 的半年摆动，合起来小于 0.2°。偏离平面这么大的角度，对距离的影响是二阶的，小于 10⁻⁵。这一点写进 `MATH` 前提，不单设 `OBS` 前提。
+- *阈值。* S2 与 S3 的陈述已经向外取整，所以直接作为阈值。距离向外取整到 0.1 百万千米。
+- *第一版。* 它仍然计算，并保存在 `results/sun_distance.json` 中作为对照，带着它的文献 κ、IERS 的年与 Horizons 的 ρ。它不再是账本条目，`SunDistance.lean` 现在写的是 S6。对话 D1 拿 DE441 与 S6 的区间比较。
+- *宽度。* `results/distance_s6.json` 报告每项输入把两端各推多远。κ 的下限 (a) 使两端移动 ±3 500 万千米；其余全部加起来不到 ±400 万千米。
+
 **Ledger and Lean for amendment 5.** As in 4.3, Lean checks the structure and the classes of each certain entry, not the arithmetic; numbers enter through `NUM` bindings to `results/`. New modules in `ledger/`:
 - `SkyRotation.lean` (S1): premises T_lo, T_hi as `OBS` with `NUM` bindings; (as run, amendments 5a and 5b; the plan as pre-registered named the largest residual, the accepted turn counts and a 0.02° mount condition) the rigidity pass (rms of the one rigid rotation ≤ 0.30 pixel) and the number of later nights as `OBS` with `NUM` bindings; the clock, horizon and star-steadiness conditions as atoms; conclusion "T★ in range, or clock off by more than 2 s, or the horizon misjudges the camera's turning by more than 5σ_m, or the stars move by more than 40″"; proves `certain_sufficient`.
 - `SunMotion.lean` (S2): P_lo, P_hi, ρ_hi and b_max < 0.1° as `OBS`/`NUM` (as run, amendment 5c: b_max after the half-year term, bound 0.04°); image geometry and pointing as atoms; conclusion with its two disjuncts; `certain_sufficient`.
@@ -525,6 +539,23 @@ Run 2026-12-24 under amendment 5d (`results/aberration_loop.json`, `results/brad
   **在修订 5d 下，`z11.aberration_loop` 确定**：同一个 κ、同一个平面与同一个年的一条规律拟合每一颗星，最大距离为其界限的 0.11。κ 本身测到 0.06″。区间宽得多（半宽 5.1″，其中 5σ 只占 0.29″），因为预注册的下限 (a) 比较前后两半，而后一半（150 个读数、星少）自己定不住 κ。是否修改这条规则留给用户（修订 5d）；这里按原文执行。Lean 模块 `ledger/AberrationLoop.lean`：未构建（本机没有 `lake`）；源码扫描、路径与账本检查通过。
 - Bradley's stars give the length of the year independently of S2: 365.28 ± 0.05 days from the 1730s, against 365.335 days (interval 364.78–365.89) from SOHO in 2020.
   布拉德雷的星独立于 S2 给出年的长度：18 世纪 30 年代的 365.28 ± 0.05 天，对照 2020 年 SOHO 的 365.335 天（区间 364.78–365.89）。
+
+### 5.5 S6: the distance from our own data (amendment 5) · S6：由我们自己的数据得到的距离（修订 5）
+
+Run 2026-12-24 under amendment 5e (`results/distance_s6.json`; ledger entry `z11.sun_distance`, `ledger/SunDistance.lean`). · 2026-12-24 运行，修订 5e 之下。
+
+| Quantity · 量 | Value · 值 |
+|---|---|
+| κ (S3) · 光行差常数 | 14.95–25.17″ |
+| year (S2, widened by 0.05 d for the epoch) · 年（S2，按时代加宽 0.05 d） | 364.78–365.89 d → 364.73–365.94 d |
+| ρ_hi (S2, plus 0.1 for the epoch) · ρ_hi（S2，按时代加 0.1） | 1.122 → 1.222; s_max = 0.0707 |
+| out of the plane · 偏离平面 | b_max 0.04° + wobble 255″ = 0.111° < 0.2°; effect 1.9 × 10⁻⁶ · 影响 1.9 × 10⁻⁶ |
+| **longitude-averaged distance, 1730s · 18 世纪 30 年代按黄经平均的距离** | **107.43–185.09 million km; statement 107.4–185.1** · **陈述 1.074–1.851 亿千米** |
+| AU if Kepler I and II (frontier) · 若开普勒 I、II 成立的天文单位（边界） | 107.4–185.6 million km · 1.074–1.856 亿千米 |
+| width · 宽度 | κ floor −34.8 / +35.2; κ 5σ and scale −2.2 / +2.3; w ±1.0; P −0.18 / +0.31; ρ −0.54 / 0; frame < 0.01 (million km) · κ 下限、5σ 与尺度、w、P、ρ、参考架（百万千米） |
+| S3's own period against the widened year · S3 自己的周期与加宽的年 | 365.278 ± 0.051 d, inside · 在区间内 |
+| comparison (not inputs) · 对照（不是输入） | today's a√(1−e²) 149.58 million km: inside; DE441's 1900 average 149.577: inside (D1 extended); the first version's 148.0–151.5 (literature κ, 1900): inside · 都在区间内 |
+| verdict · 判定 | `z11.sun_distance` certain (DER S2, S3; L K02; M) · 确定 |
 
 ## 6. Referee notes · 审稿意见
 

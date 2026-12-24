@@ -12,7 +12,9 @@
   "sdo_min_sun_km": 100000000.0,
   "shape_k": 5,
   "shape_year": 2020,
-  "min_valid_days": 300
+  "min_valid_days": 300,
+  "epoch_dP_d": 0.05,
+  "epoch_drho": 0.1
  },
  "shape": {
   "n_valid_days": 364,

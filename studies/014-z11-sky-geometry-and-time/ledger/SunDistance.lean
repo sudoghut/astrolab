@@ -1,18 +1,18 @@
 /-
-Ledger entry z11.sun_distance (Z11 README 2.1 and 4).
+Ledger entry z11.sun_distance (Z11 README 2.6 and 4.7, amendment 5 step S6; replaces the first version's
+entry, whose inputs were the literature's constant of aberration, the IERS year and an ephemeris).
 
-Around 1900, averaged over the Sun's longitude, the Earth-Sun distance lies between 148.0 and 151.5
-million km, or Earth's motion departs from the classical aberration pattern by more than 0.1 km/s,
-or the star frame rotates relative to inertial space by more than 1 arcsec per year. The measured
-constant of annual aberration, at 5 sigma plus the floor, contains the amplitude that a classical
-reduction of error-free star positions would return; under the pattern the true amplitude K of the
-varying part of Earth's velocity relative to the Sun lies within 0.1 km/s of it. The kinematic
-identity r_bar = (P / 2 pi) (K (1 - s s) + w_bar) turns K into a distance, with s bounded by the
-ratio rho of the Sun's fastest to slowest daily motion: s at most (rho - 1) / pi. A rotation of the
-star frame enters the period and the measured rate, so P is widened to P (1 - f) / (1 + rho f) and
-P (1 + f) / (1 - rho f) with f = omega P / 2 pi. Taken exactly
-the pattern would be Kepler's first two laws, so it is a disjunct, not an observation. The numbers
-are computed in run.py (interval arithmetic, conservative ends); Lean checks the structure.
+In the 1730s, averaged over the Sun's longitude, the Earth-Sun distance lies between 107.4 and 185.1
+million km; or Earth's motion departs from the aberration pattern by more than 0.1 km/s, or the star
+frame rotates relative to inertial space by more than 1 arcsec per year, or between the 1730s and 2020
+the sidereal year changed by more than 0.05 d or the ratio of the Sun's fastest to slowest motion by
+more than 0.1; or one of the alternatives named by the two entries it rests on holds (the Wanstead
+sector's scale wrong by more than 1e-3, a yearly change of the sector common to all stars larger than
+0.2 arcsec, the LASCO C3 geometry changed by more than 1e-3, the occulter wandered by more than 1 arcmin).
+kappa comes from z11.aberration_loop (Bradley's readings), the year and rho from z11.sun_motion (LASCO
+C3, 2020); the identity r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi turns
+them into a distance. The numbers are computed in run.py (interval arithmetic, conservative ends) and
+checked by test_conclusions.py; Lean checks the structure and the classes.
 -/
 
 namespace Ledger
@@ -30,70 +30,58 @@ inductive Cls where
 
 /-- The atoms of entry z11.sun_distance. -/
 structure Vocab where
-  /-- Lower end of the constant of annual aberration, in milliarcseconds (primary value minus 5 sigma minus the floor). -/
-  kappa_lo_mas : Nat
-  /-- Upper end of the constant of annual aberration, in milliarcseconds. -/
-  kappa_hi_mas : Nat
-  /-- Lower end of the sidereal year, in thousandths of a day of 86400 s. -/
-  year_lo_md : Nat
-  /-- Upper end of the sidereal year, in thousandths of a day of 86400 s. -/
-  year_hi_md : Nat
-  /-- Upper end of the ratio of the Sun's fastest to slowest daily motion among the stars, in hundredths. -/
-  rho_hi_c : Nat
-  /-- Largest absolute ecliptic latitude of the Sun over the year, in milliarcseconds. -/
-  lat_max_mas : Nat
+  /-- The common law fits every star and kappa lies between 14.95 and 25.17 arcsec. -/
+  LoopAsStated : Prop
+  /-- The Wanstead sector's scale, 1 division = 0.98886 arcsec, is right to 1e-3 of itself. -/
+  ScaleGood : Prop
+  /-- The sector had no yearly change common to all stars larger than 0.2 arcsec. -/
+  InstrumentSteady : Prop
+  /-- The Sun's path, year and ratio of motions are as stated. -/
+  MotionAsStated : Prop
+  /-- The image geometry (scale and distortion) stayed within 1e-3 of itself during 2020. -/
+  GeometrySteady : Prop
+  /-- Between frames of the same roll state the occulter stayed within 1 arcmin of the Sun's centre. -/
+  PointingGood : Prop
   /-- Light reaches an observer moving at v from a direction displaced toward v by v_perp / c. -/
   AberrationLaw : Prop
-  /-- For some amplitude K, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s, and a classical reduction of error-free star positions over the observing epoch around 1900 would return an amplitude within 0.1 km/s of K. -/
+  /-- For some amplitude K, at every time of the year Earth's velocity relative to the Sun equals the pattern K times the unit vector 90 degrees west of the Sun minus its yearly mean, to within 0.1 km/s, and the fit of S3 to error-free readings would return an amplitude within 0.1 km/s of K. -/
   TemplateHolds : Prop
   /-- The star frame rotates by less than 1 arcsec per year relative to inertial space. -/
   FrameSteady : Prop
-  /-- Around 1900, averaged over the Sun's longitude, the Earth-Sun distance lies between 148.0 and 151.5 million km. -/
+  /-- Between the 1730s and 2020 the sidereal year changed by at most 0.05 d and the ratio of the Sun's fastest to slowest motion by at most 0.1. -/
+  EpochSteady : Prop
+  /-- In the 1730s, averaged over the Sun's longitude, the Earth-Sun distance lies between 107.4 and 185.1 million km. -/
   DistBetween : Prop
 
 /-- The premises of entry z11.sun_distance. -/
 inductive Field where
-  /-- OBS Doolittle 1912 and the classical programmes (Boehme and Fricke 1965): 20.525 arcsec, probable error 0.0043, at 5 sigma plus the 0.050 arcsec floor of their disagreement; this interval contains the amplitude an error-free classical reduction would return; lower end NUM[results/sun_distance.json:kappa.lo_arcsec >= 20.443] -/
-  | obs_kappa_lo
-  /-- OBS the same constant of aberration, upper end NUM[results/sun_distance.json:kappa.hi_arcsec <= 20.607] -/
-  | obs_kappa_hi
-  /-- OBS IERS sidereal year 365.256363 d mean value with a 0.01 d floor, lower end NUM[results/sun_distance.json:year.lo_d >= 365.246] -/
-  | obs_year_lo
-  /-- OBS the same sidereal year, upper end NUM[results/sun_distance.json:year.hi_d <= 365.267] -/
-  | obs_year_hi
-  /-- OBS JPL Horizons, the Sun from the geocentre over 1900: fastest over slowest daily motion in ecliptic longitude, plus a 0.03 floor NUM[results/sun_distance.json:rho.hi <= 1.11] -/
-  | obs_rho
-  /-- OBS JPL Horizons, the same series: the Sun stays within 1 arcsec of the ecliptic NUM[results/sun_distance.json:rho.max_abs_lat_arcsec < 1.0] -/
-  | obs_plane
+  /-- DER[z11.aberration_loop] the common law fits every star and kappa lies between 14.95 and 25.17 arcsec, or the sector's scale is wrong by more than 1e-3 of itself, or the sector had a yearly change common to all stars larger than 0.2 arcsec -/
+  | der_loop
+  /-- DER[z11.sun_motion] the Sun's path, year (between 364.78 and 365.89 days) and ratio of motions (below 1.122) are as stated, or the image geometry changed by more than 1e-3 of itself, or the occulter wandered by more than 1 arcmin within a roll state -/
+  | der_motion
   /-- LAW[K02] aberration of light at first order in v over c, from a speed of light that is the same in every direction for a moving observer (BIPM; Herrmann et al. 2009; Tobar et al. 2010) -/
   | law_aberration
-  /-- MATH with the aberration law, the pattern and a steady frame, the amplitude K lies within 0.1 km/s of the classical amplitude, which lies between 20.443 and 20.607 arcsec times c; Earth's velocity relative to the Sun is K times the unit vector 90 degrees west of the Sun minus its yearly mean, up to 0.1 km/s; with motion in the ecliptic its component along that vector is r times the Sun's angular rate; integrating over one year gives r_bar = (P / 2 pi) (K (1 - s s) + w_bar) with s at most (rho - 1) / pi; with P 365.246 and 365.267 d widened for the frame rotation (in P and in the measured rate) and rho 1.11 this gives 148.04 to 151.45 million km, inside 148.0 to 151.5; this calculation is done by interval arithmetic in run.py and checked by test_conclusions.py, not derived in Lean -/
+  /-- MATH with the aberration law, the pattern, a steady frame and a steady epoch, K lies within 0.1 km/s of kappa c with kappa between 14.95 and 25.17 arcsec; with motion in one plane (S2's great circle; a departure below 0.2 deg, b_max plus the half-year wobble, changes the distance by less than 1e-5) the identity r_bar = (P / 2 pi) (K (1 - s s) + w_bar), s at most (rho - 1) / pi, with P between 364.78 - 0.05 and 365.89 + 0.05 days widened for the frame rotation and rho below 1.122 + 0.1, gives 107.4 to 185.1 million km; computed by interval arithmetic in run.py and checked by test_conclusions.py, not derived in Lean -/
   | math_distance
   deriving DecidableEq, Repr
 
 def cls : Field → Cls
-  | .obs_kappa_lo => .obs
-  | .obs_kappa_hi => .obs
-  | .obs_year_lo => .obs
-  | .obs_year_hi => .obs
-  | .obs_rho => .obs
-  | .obs_plane => .obs
+  | .der_loop => .der
+  | .der_motion => .der
   | .law_aberration => .law
   | .math_distance => .math
 
 def prem : Field → Vocab → Prop
-  | .obs_kappa_lo, v => v.kappa_lo_mas ≥ 20443
-  | .obs_kappa_hi, v => v.kappa_hi_mas ≤ 20607
-  | .obs_year_lo, v => v.year_lo_md ≥ 365246
-  | .obs_year_hi, v => v.year_hi_md ≤ 365267
-  | .obs_rho, v => v.rho_hi_c ≤ 111
-  | .obs_plane, v => v.lat_max_mas < 1000
+  | .der_loop, v => v.LoopAsStated ∨ ¬ v.ScaleGood ∨ ¬ v.InstrumentSteady
+  | .der_motion, v => v.MotionAsStated ∨ ¬ v.GeometrySteady ∨ ¬ v.PointingGood
   | .law_aberration, v => v.AberrationLaw
-  | .math_distance, v => v.AberrationLaw → v.TemplateHolds → v.FrameSteady → v.kappa_lo_mas ≥ 20443 → v.kappa_hi_mas ≤ 20607 →
-      v.year_lo_md ≥ 365246 → v.year_hi_md ≤ 365267 → v.rho_hi_c ≤ 111 → v.lat_max_mas < 1000 → v.DistBetween
+  | .math_distance, v => v.AberrationLaw → v.TemplateHolds → v.FrameSteady → v.EpochSteady →
+      v.LoopAsStated → v.MotionAsStated → v.DistBetween
 
-/-- Around 1900 the longitude-averaged Earth-Sun distance lies between 148.0 and 151.5 million km, or the pattern fails by more than 0.1 km/s, or the star frame rotates by more than 1 arcsec per year. -/
-def Conclusion (v : Vocab) : Prop := v.DistBetween ∨ ¬ v.TemplateHolds ∨ ¬ v.FrameSteady
+/-- In the 1730s the longitude-averaged Earth-Sun distance lies between 107.4 and 185.1 million km, or the pattern fails by more than 0.1 km/s, or the star frame rotates by more than 1 arcsec per year, or the year or rho changed between the 1730s and 2020, or the sector's scale or steadiness fails, or the LASCO C3 geometry or pointing fails. -/
+def Conclusion (v : Vocab) : Prop :=
+  v.DistBetween ∨ ¬ v.TemplateHolds ∨ ¬ v.FrameSteady ∨ ¬ v.EpochSteady ∨ ¬ v.ScaleGood ∨
+    ¬ v.InstrumentSteady ∨ ¬ v.GeometrySteady ∨ ¬ v.PointingGood
 
 -- FIXED BLOCK B (identical in every ledger module)
 def Premises (v : Vocab) : Prop := ∀ f, prem f v
@@ -104,70 +92,52 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 theorem final : ∀ v, Premises v → Conclusion v :=
   fun v p => (Classical.em v.TemplateHolds).elim
     (fun ht => (Classical.em v.FrameSteady).elim
-      (fun hf => Or.inl (p .math_distance (p .law_aberration) ht hf (p .obs_kappa_lo) (p .obs_kappa_hi)
-        (p .obs_year_lo) (p .obs_year_hi) (p .obs_rho) (p .obs_plane)))
-      (fun hf => Or.inr (Or.inr hf)))
+      (fun hf => (Classical.em v.EpochSteady).elim
+        (fun he => (p .der_loop).elim
+          (fun hl => (p .der_motion).elim
+            (fun hm => Or.inl (p .math_distance (p .law_aberration) ht hf he hl hm))
+            (fun h => h.elim
+              (fun hg => Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hg)))))))
+              (fun hp => Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hp))))))))))
+          (fun h => h.elim
+            (fun hs => Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hs)))))
+            (fun hi => Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hi))))))))
+        (fun he => Or.inr (Or.inr (Or.inr (Or.inl he)))))
+      (fun hf => Or.inr (Or.inr (Or.inl hf))))
     (fun ht => Or.inr (Or.inl ht))
 
 theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨True, True, True, True, True, True, True, True, True, True, False⟩
 
 theorem consistent : ∃ v, Premises v :=
-  ⟨⟨20443, 20607, 365246, 365267, 111, 789, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
+  ⟨⟨True, True, True, True, True, True, True, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
 
 theorem alone_insufficient : ∀ g, ¬ ∀ v, prem g v → Conclusion v := by
   intro g h
   cases g
-  · simpa [Conclusion] using h ⟨20443, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 365246, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨0, 0, 0, 0, 0, 789, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨True, True, True, True, True, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨True, True, True, True, True, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨True, True, True, True, True, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨True, True, True, True, True, True, False, True, True, True, False⟩ (by simp [prem])
 
-theorem obs_kappa_lo_needed : ¬ ∀ v, Without .obs_kappa_lo v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨0, 20607, 365246, 365267, 111, 789, True, True, True, False⟩
+theorem der_loop_needed : ¬ ∀ v, Without .der_loop v → Conclusion v := fun h => by
+  simpa [Conclusion] using h ⟨False, True, True, True, True, True, True, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
-theorem obs_kappa_hi_needed : ¬ ∀ v, Without .obs_kappa_hi v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 30000, 365246, 365267, 111, 789, True, True, True, False⟩
-    (by intro f hf; cases f <;> simp_all [prem])
-
-theorem obs_year_lo_needed : ¬ ∀ v, Without .obs_year_lo v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 0, 365267, 111, 789, True, True, True, False⟩
-    (by intro f hf; cases f <;> simp_all [prem])
-
-theorem obs_year_hi_needed : ¬ ∀ v, Without .obs_year_hi v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365246, 400000, 111, 789, True, True, True, False⟩
-    (by intro f hf; cases f <;> simp_all [prem])
-
-theorem obs_rho_needed : ¬ ∀ v, Without .obs_rho v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 200, 789, True, True, True, False⟩
-    (by intro f hf; cases f <;> simp_all [prem])
-
-theorem obs_plane_needed : ¬ ∀ v, Without .obs_plane v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 111, 5000, True, True, True, False⟩
+theorem der_motion_needed : ¬ ∀ v, Without .der_motion v → Conclusion v := fun h => by
+  simpa [Conclusion] using h ⟨True, True, True, False, True, True, True, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem law_aberration_needed : ¬ ∀ v, Without .law_aberration v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 111, 789, False, True, True, False⟩
+  simpa [Conclusion] using h ⟨True, True, True, True, True, True, False, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_distance_needed : ¬ ∀ v, Without .math_distance v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨20443, 20607, 365246, 365267, 111, 789, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨True, True, True, True, True, True, True, True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 /-- Inside the frontier: no EXTRAP or HYPO premise is used. -/
 theorem certain_sufficient : ∀ v, Certain v → Conclusion v :=
-  fun v p => (Classical.em v.TemplateHolds).elim
-    (fun ht => (Classical.em v.FrameSteady).elim
-      (fun hf => Or.inl (p .math_distance (by decide) (by decide) (p .law_aberration (by decide) (by decide)) ht hf
-        (p .obs_kappa_lo (by decide) (by decide)) (p .obs_kappa_hi (by decide) (by decide))
-        (p .obs_year_lo (by decide) (by decide)) (p .obs_year_hi (by decide) (by decide))
-        (p .obs_rho (by decide) (by decide)) (p .obs_plane (by decide) (by decide))))
-      (fun hf => Or.inr (Or.inr hf)))
-    (fun ht => Or.inr (Or.inl ht))
+  fun v p => final v (fun f => p f (by cases f <;> decide) (by cases f <;> decide))
 
 end Ledger

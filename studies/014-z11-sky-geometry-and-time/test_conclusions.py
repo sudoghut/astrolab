@@ -84,17 +84,15 @@ def test_distance_recomputed_and_statement_contains_it():
     assert x["certain"] == (d["lo_km"] > 0 and r["comparison"]["semi_minor_inside"])
 
 
-def test_thresholds_match_lean():
+def test_first_version_thresholds():
+    """The first version (literature kappa, IERS year, ephemeris rho) is kept as a comparison (README 2.6 S6);
+    its Lean module was rewritten for S6, so only its thresholds are checked here."""
     r = load("sun_distance")
     th = r["thresholds"]
     assert th == {"kappa_lo_mas": 20443, "kappa_hi_mas": 20607, "year_lo_md": 365246, "year_hi_md": 365267,
                   "rho_hi_c": 111, "lat_max_mas": th["lat_max_mas"]}
-    assert th["lat_max_mas"] < 1000  # the Lean premise obs_plane
-    lean = (HERE / "ledger" / "SunDistance.lean").read_text(encoding="utf-8")
-    lo, hi = r["distance"]["statement_lo_mkm"], r["distance"]["statement_hi_mkm"]
-    assert f"between {lo} and {hi} million km" in lean
-    au = (HERE / "ledger" / "AuSemimajor.lean").read_text(encoding="utf-8")
-    assert f"between {lo} and {r['distance']['au_statement_hi_mkm']} million km" in au
+    assert th["lat_max_mas"] < 1000
+    assert (r["distance"]["statement_lo_mkm"], r["distance"]["statement_hi_mkm"]) == (148.0, 151.5)
 
 
 def test_ledger_verdicts():
@@ -273,7 +271,7 @@ def test_dialogue_verdicts_follow_the_rules():
     d = load("dialogue")
     led = {e["id"]: e for e in load("ledger")["entries"]}
     # D1: extended iff both DE441 values inside our intervals (README 2.4)
-    r = load("sun_distance")["distance"]
+    r = load("distance_s6")  # D1 compares DE441 with the rebuilt z11.sun_distance (S6)
     assert d["d1_rbar_inside"] == (r["statement_lo_mkm"] <= d["d1_rbar_1900_mkm"] <= r["statement_hi_mkm"])
     assert led["z11.dlg_de440"]["verdict"] == ("extended" if d["d1_rbar_inside"] and d["d1_q_inside"] else "refuted")
     # D2: the computed checks against their pre-registered thresholds
@@ -872,3 +870,116 @@ def test_s3_fit_recovers_a_simulated_loop():
     res = mod.fit_procedure(D, 365.0, False)
     assert abs(res["kappa"] - math.hypot(15.0, 12.0)) < 5 * res["sigma_kappa"]
     assert abs(res["P_Y"] - P) < 5 * res["sigma_P_Y"]
+
+
+# ---- amendment 5, S6: the distance from our own S2 and S3 (README 2.6, 4.7) ----
+
+PINNED_S6 = {"epoch_dP_d": 0.05, "epoch_drho": 0.1}
+
+
+def test_s6_preregistered_values():
+    mod = run_module()
+    for key, val in PINNED_S6.items():
+        assert mod.PARAMS[key] == val, key
+    r = load("distance_s6")["inputs"]
+    assert (r["epoch_dP_d"], r["epoch_drho"]) == (PINNED_S6["epoch_dP_d"], PINNED_S6["epoch_drho"])
+    assert (r["w_kms"], r["omega_arcsec_per_yr"]) == (PINNED["w_kms"], PINNED["omega_arcsec_per_yr"])
+
+
+def test_s6_inputs_are_the_s2_and_s3_statements():
+    r = load("distance_s6")["inputs"]
+    s2, s3 = load("sun_motion")["statement"], load("aberration_loop")["statement"]
+    assert (r["kappa_lo"], r["kappa_hi"]) == (s3["kappa_lo"], s3["kappa_hi"])
+    assert (r["P_lo_d"], r["P_hi_d"], r["rho_hi_s2"]) == (s2["P_lo_d"], s2["P_hi_d"], s2["rho_hi"])
+    assert math.isclose(r["year_lo_d"], s2["P_lo_d"] - PINNED_S6["epoch_dP_d"], abs_tol=1e-9)
+    assert math.isclose(r["year_hi_d"], s2["P_hi_d"] + PINNED_S6["epoch_dP_d"], abs_tol=1e-9)
+    assert math.isclose(r["rho_hi"], s2["rho_hi"] + PINNED_S6["epoch_drho"], abs_tol=1e-9)
+    assert r["b_max_deg"] < 0.1  # motion in one plane, to second order
+
+
+def test_s6_distance_recomputed():
+    """README 4.2 written out again, independent of run.distance_bounds."""
+    r = load("distance_s6")
+    x = r["inputs"]
+    arcsec, day, c = math.pi / 648000, 86400.0, 299792.458
+    w = x["w_kms"]
+    ff = x["omega_arcsec_per_yr"] * arcsec / (2 * math.pi)
+    s_max = (x["rho_hi"] - 1) / math.pi
+    k_lo, k_hi = x["kappa_lo"] * arcsec * c - w, x["kappa_hi"] * arcsec * c + w
+    lo = x["year_lo_d"] * day * (1 - ff) / (1 + x["rho_hi"] * ff) / (2 * math.pi) * (k_lo * (1 - s_max ** 2) - w)
+    hi = x["year_hi_d"] * day * (1 + ff) / (1 - x["rho_hi"] * ff) / (2 * math.pi) * (k_hi + w)
+    d = r["distance"]
+    assert math.isclose(lo, d["lo_km"], rel_tol=1e-12) and math.isclose(hi, d["hi_km"], rel_tol=1e-12)
+    assert d["monotone"] and r["measured"]
+    assert r["statement_lo_mkm"] * 1e6 <= lo and r["statement_hi_mkm"] * 1e6 >= hi
+    assert r["statement_lo_mkm"] * 1e6 > lo - 1e5 and r["statement_hi_mkm"] * 1e6 < hi + 1e5   # rounded to 0.1
+    assert r["au_statement_hi_mkm"] * 1e6 >= hi / math.sqrt(1 - s_max ** 2)
+    # the out-of-plane tilt S2 allows changes the identity at second order only
+    assert r["plane_tilt_deg"] < 0.2 and r["plane_tilt_effect"] < 1e-5
+
+
+def test_s6_width_is_mostly_kappa():
+    w = load("distance_s6")["width_contributions"]
+    tot_lo = sum(-v["lo_km"] for v in w.values())
+    assert -w["kappa"]["lo_km"] > 0.9 * tot_lo
+
+
+def test_s6_certain_entry_and_comparison():
+    r = load("distance_s6")
+    s2, s3 = load("sun_motion"), load("aberration_loop")
+    c = r["comparison"]
+    assert c["semi_minor_inside"] == (r["statement_lo_mkm"] * 1e6 <= c["semi_minor_km"] <= r["statement_hi_mkm"] * 1e6)
+    assert r["certain"] == (r["measured"] and s2["certain"] and s3["certain"] and c["semi_minor_inside"])
+    led = {e["id"]: e for e in load("ledger")["entries"]}
+    e = led["z11.sun_distance"]
+    assert e["kind"] == ("certain" if r["certain"] else "frontier")
+    assert {(i["class"], i.get("ref")) for i in e["inputs"] if i["class"] == "DER"} == {
+        ("DER", "z11.aberration_loop"), ("DER", "z11.sun_motion")}
+    assert {i["class"] for i in e["inputs"]} == {"DER", "L", "M"}      # no literature value any more
+    lo, hi = r["statement_lo_mkm"], r["statement_hi_mkm"]
+    assert f"between {lo} and {hi} million km" in e["statement"]
+    assert "1730s" in e["statement"] and "0.05 d" in e["statement"]
+    au = led["z11.au"]
+    assert f"between {lo} and {r['au_statement_hi_mkm']} million km" in au["statement"]
+    assert "z11.sun_motion" in {i.get("ref") for i in au["inputs"]}
+
+
+def _lean_conclusion(text):
+    import re
+    m = re.search(r"def Conclusion \(v : Vocab\) : Prop :=\s*(.*?)\n\n", text, flags=re.S)
+    return " ".join(m.group(1).split())
+
+
+def _lean_prem(text, field):
+    import re
+    m = re.search(r"\| \." + field + r", v => (.*?)\n  \|", text, flags=re.S)
+    return " ".join(m.group(1).split())
+
+
+def test_s6_lean_matches_results_and_cited_conclusions():
+    """Text-level checks that also run without lake: numbers in the docs, DER premises equal to the cited
+    modules' conclusions (tests/test_lean_ledger.py makes the same check from Lean's own output when lake is present)."""
+    r = load("distance_s6")
+    led = HERE / "ledger"
+    sd, au = (led / "SunDistance.lean").read_text(encoding="utf-8"), (led / "AuSemimajor.lean").read_text(encoding="utf-8")
+    loop, motion = (led / "AberrationLoop.lean").read_text(encoding="utf-8"), (led / "SunMotion.lean").read_text(encoding="utf-8")
+    lo, hi, auhi = r["statement_lo_mkm"], r["statement_hi_mkm"], r["au_statement_hi_mkm"]
+    assert f"between {lo} and {hi} million km" in sd and f"between {lo} and {auhi} million km" in au
+    x = r["inputs"]
+    assert f"between {x['kappa_lo']} and {x['kappa_hi']} arcsec" in sd
+    assert f"between {x['P_lo_d']} and {x['P_hi_d']} days" in sd and f"below {x['rho_hi_s2']}" in sd
+    assert _lean_prem(sd, "der_loop") == _lean_conclusion(loop)
+    assert _lean_prem(sd, "der_motion") == _lean_conclusion(motion)
+    assert _lean_prem(au, "der_distance") == _lean_conclusion(sd)
+    assert _lean_prem(au, "der_motion") == _lean_conclusion(motion)
+    for name in ("final", "final_nontrivial", "consistent", "alone_insufficient", "certain_sufficient"):
+        assert f"theorem {name} " in sd
+    assert "theorem certain_insufficient " in au
+
+
+def test_s6_epoch_partly_tested_by_s3_period():
+    """README 2.6 S6: S3's freely fitted period is a partial test of the epoch condition on the year."""
+    r = load("distance_s6")
+    s3 = load("aberration_loop")
+    assert r["P_Y_s3_d"] == s3["P_Y"]
+    assert r["P_Y_s3_in_epoch_interval"] == (r["inputs"]["year_lo_d"] <= s3["P_Y"] <= r["inputs"]["year_hi_d"])

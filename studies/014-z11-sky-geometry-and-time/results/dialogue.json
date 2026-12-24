@@ -12,7 +12,9 @@
   "sdo_min_sun_km": 100000000.0,
   "shape_k": 5,
   "shape_year": 2020,
-  "min_valid_days": 300
+  "min_valid_days": 300,
+  "epoch_dP_d": 0.05,
+  "epoch_drho": 0.1
  },
  "d1_rbar_1900_mkm": 149.57679835315304,
  "d1_rbar_inside": true,
@@ -36,5 +38,6 @@
  "d3_margin": 12500.0,
  "d3_crf3_spin_uas_per_yr": 0.8,
  "d2_negligible": true,
- "d1_verdict": "extended"
+ "d1_verdict": "extended",
+ "d1_compared_with": "z11.sun_distance as rebuilt by S6"
 }
