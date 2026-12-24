@@ -1,7 +1,7 @@
 {
  "study": "014-z11-sky-geometry-and-time",
- "finished_at": "2026-12-24T13:06:21+00:00",
- "seconds": 1417.97,
+ "finished_at": "2026-12-24T13:57:53+00:00",
+ "seconds": 1434.17,
  "outputs": [
   "sun_distance.json",
   "exploration.json",
@@ -10,6 +10,8 @@
   "sun_motion.json",
   "aberration_loop.json",
   "bradley_table.json",
+  "distance_s6.json",
+  "dialogue.json",
   "ledger.json",
   "summary.json"
  ],

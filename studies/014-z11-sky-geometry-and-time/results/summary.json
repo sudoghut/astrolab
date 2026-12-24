@@ -13,25 +13,44 @@
   "sdo_min_sun_km": 100000000.0,
   "shape_k": 5,
   "shape_year": 2020,
-  "min_valid_days": 300
+  "min_valid_days": 300,
+  "epoch_dP_d": 0.05,
+  "epoch_drho": 0.1
  },
  "certain": true,
  "distance_mkm": [
-  148.0,
-  151.5
+  107.4,
+  185.1
  ],
  "au_mkm": [
-  148.0,
-  151.6
+  107.4,
+  185.6
  ],
+ "epoch": "1730s (Bradley) with S2's year and rho (2020)",
  "kappa_arcsec": [
-  20.4431,
-  20.6069
+  14.95,
+  25.17
  ],
- "rho_hi": 1.1,
- "s_max": 0.03183,
+ "rho_hi": 1.222,
+ "s_max": 0.07066,
  "semi_minor_inside": true,
  "au_inside": true,
+ "first_version": {
+  "distance_mkm": [
+   148.0,
+   151.5
+  ],
+  "au_mkm": [
+   148.0,
+   151.6
+  ],
+  "certain_then": true,
+  "kappa_arcsec": [
+   20.4431,
+   20.6069
+  ],
+  "note": "literature kappa, IERS year and an ephemeris rho; kept as a comparison (README 2.6 S6)"
+ },
  "orbit_shape_certain": true,
  "q": [
   1.031,

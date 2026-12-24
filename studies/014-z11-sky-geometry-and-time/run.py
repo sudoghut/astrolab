@@ -32,6 +32,9 @@ PARAMS = {
     "shape_k": 5,                # multiple of the limb-fit scatter added at each extreme
     "shape_year": 2020,
     "min_valid_days": 300,
+    # amendment 5, S6 (README 2.6): what one epoch's data cannot test, named in the statement, not floors
+    "epoch_dP_d": 0.05,          # the sidereal year may differ between the 1730s and 2020 by at most this
+    "epoch_drho": 0.1,           # the ratio of the Sun's fastest to slowest motion, likewise
 }
 
 # Verified inputs (README section 3, log.md 2026-12-12).
@@ -273,63 +276,107 @@ def thresholds(kappa, year, rho_hi, lat_arcsec):
             "rho_hi_c": math.ceil(rho_hi * 100)}
 
 
+def s6_distance(s2, s3, w_kms, omega, dP, drho):
+    """Amendment 5 S6 (README 2.6, 4.7): 4.2 unchanged, with kappa from S3's statement, P from S2's statement
+    widened by dP and rho_hi from S2's statement plus drho (the epoch disjunct). The statements are already
+    rounded outward, so they are the thresholds."""
+    st2, st3 = s2["statement"], s3["statement"]
+    year_lo, year_hi = round(st2["P_lo_d"] - dP, 6), round(st2["P_hi_d"] + dP, 6)
+    rho_hi = round(st2["rho_hi"] + drho, 6)
+    d = distance_bounds(st3["kappa_lo"], st3["kappa_hi"], year_lo, year_hi, rho_hi, w_kms, omega)
+    lo, hi = math.floor(d["lo_km"] / 1e5) / 10, math.ceil(d["hi_km"] / 1e5) / 10
+    au_hi = math.ceil(d["au_hi_km"] / 1e5) / 10
+    # how much each input moves each end (README 4.2 order: kappa, w, P, rho, frame), from the same function
+    base = (st3["kappa_lo"], st3["kappa_hi"], year_lo, year_hi, rho_hi, w_kms, omega)
+    mid_k = 0.5 * (st3["kappa_lo"] + st3["kappa_hi"])
+    mid_p = 0.5 * (year_lo + year_hi)
+    variants = {"kappa": (mid_k, mid_k, year_lo, year_hi, rho_hi, w_kms, omega),
+                "w": base[:5] + (0.0, omega),
+                "P": (st3["kappa_lo"], st3["kappa_hi"], mid_p, mid_p, rho_hi, w_kms, omega),
+                "rho": base[:4] + (1.0,) + base[5:],
+                "frame": base[:6] + (0.0,)}
+    width = {}
+    for key, args in variants.items():
+        v = distance_bounds(*args)
+        width[key] = {"lo_km": d["lo_km"] - v["lo_km"], "hi_km": d["hi_km"] - v["hi_km"]}
+    return {"inputs": {"kappa_lo": st3["kappa_lo"], "kappa_hi": st3["kappa_hi"], "P_lo_d": st2["P_lo_d"],
+                       "P_hi_d": st2["P_hi_d"], "rho_hi_s2": st2["rho_hi"], "b_max_deg": st2["b_max_deg"],
+                       "epoch_dP_d": dP, "epoch_drho": drho, "year_lo_d": year_lo, "year_hi_d": year_hi,
+                       "rho_hi": rho_hi, "w_kms": w_kms, "omega_arcsec_per_yr": omega},
+            "distance": d, "statement_lo_mkm": lo, "statement_hi_mkm": hi, "au_statement_hi_mkm": au_hi,
+            "width_contributions": width,
+            # out of the plane: S2's b_max plus its half-year wobble (README 4.1 step 3 needs one plane)
+            "plane_tilt_deg": st2["b_max_deg"] + s2["great_circle"]["half_year"]["A_arcsec"] / 3600,
+            "plane_tilt_effect": 1 - math.cos(math.radians(st2["b_max_deg"]
+                                                          + s2["great_circle"]["half_year"]["A_arcsec"] / 3600)),
+            "P_Y_s3_d": s3["P_Y"], "sigma_P_Y_s3_d": s3["sigma_P_Y"],
+            "P_Y_s3_in_epoch_interval": year_lo <= s3["P_Y"] <= year_hi,
+            "measured": bool(d["lo_km"] > 0 and d["monotone"] and math.isfinite(d["hi_km"])
+                             and st2["b_max_deg"] < 0.1)}
+
+
 def z11_ledger(fw_version, d, certain):
+    """The five entries of README 2.1, with z11.sun_distance as rebuilt by amendment 5 S6 (README 2.6)."""
     lo_m, hi_m, au_hi_m = d["statement_lo_mkm"], d["statement_hi_mkm"], d["au_statement_hi_mkm"]
-    w, om = d["w_kms"], d["omega_arcsec_per_yr"]
+    w, om, dP, drho = d["w_kms"], d["omega_arcsec_per_yr"], d["epoch_dP_d"], d["epoch_drho"]
     k02 = {"class": "L", "block": "K02",
            "what": "aberration: light reaches an observer moving at v from a direction displaced toward v by "
                    "v_perp/c (first order), c the same in every direction for a moving observer",
            "what_zh": "光行差：光到达以速度 v 运动的观测者时，方向朝 v 偏转 v⊥/c（一阶）；对运动的观测者，c 在各个方向上都相同",
            "source": "BIPM SI (c exact); Herrmann et al. 2009 PRD 80 105011; Tobar et al. 2010 PRD 81 022003"}
-    kappa_in = {"class": "O", "what": "annual aberration constant of the classical programmes, 20.525 arcsec "
-                                       "(probable error 0.0043) with the floor of their mutual disagreement; at 5 sigma "
-                                       "plus the floor it contains the amplitude an error-free classical reduction would return",
-                "what_zh": "经典观测项目的周年光行差常数 20.525 角秒（概然误差 0.0043），加上它们相互差异给出的下限；取 5σ 加下限时，它包含无误差的经典归算会给出的幅度",
-                "source": "Doolittle 1912 AJ 27 115; Boehme & Fricke 1965 IAU Symp 21 269 Table IX; Chandler 1903 AJ 23 1"}
-    year_in = {"class": "O", "what": "sidereal year 365.256363 d (IERS mean value, pipeline trust; floor 0.01 d)", "what_zh": "恒星年 365.256363 日（IERS 平均值，信任管线；下限 0.01 日）",
-               "source": "IERS Earth-orientation constants"}
-    rho_in = {"class": "O", "what": "ratio of the Sun's fastest to slowest daily motion among the stars over one year "
-                                     "(pipeline trust in the ephemeris; plus a 0.03 floor)",
-              "what_zh": "一年中太阳在恒星间每日移动最快与最慢之比（信任历表管线；加 0.03 的下限）",
-              "source": "JPL Horizons API, Sun from the geocentre, observer ecliptic longitude, 1900"}
-    plane_in = {"class": "O", "what": "the Sun's ecliptic latitude stays below 1 arcsec over the year (motion in the ecliptic)",
-                "what_zh": "一年中太阳的黄纬始终小于 1 角秒（运动在黄道面内）",
-                "source": "JPL Horizons API, same series"}
-    math_in = {"class": "M", "what": "kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a "
-                                     "steady frame, the bound s <= (rho - 1)/pi; K within w of the classical amplitude; the frame rotation "
-                                     "in P and in the measured rate, bounded with r_bar_t <= rho r_bar_lambda; monotone interval arithmetic",
-               "what_zh": "在样式成立、参考架不转时的运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；K 在经典幅度的 w 以内；参考架转动进入 P 与测得的角速度，用 r̄_t ≤ ρ r̄_λ 界定；单调区间算术"}
+    loop_in = {"class": "DER", "ref": "z11.aberration_loop"}
+    motion_in = {"class": "DER", "ref": "z11.sun_motion"}
+    math_in = {"class": "M", "what": f"kinematic identity r_bar = (P/2 pi)[K(1 - s^2) + w_bar] under the template and a "
+                                     f"steady frame, with motion in one plane (S2's great circle; a departure below 0.2 deg, "
+                                     f"b_max plus the half-year wobble, changes the distance by less than 1e-5); the bound s <= (rho - 1)/pi; K within w of "
+                                     f"kappa c; P widened by {dP} d and rho_hi raised by {drho} for the epoch; the frame "
+                                     f"rotation in P and in the measured rate, bounded with r_bar_t <= rho r_bar_lambda; "
+                                     f"monotone interval arithmetic",
+               "what_zh": f"在样式成立、参考架不转、运动在一个平面内（S2 的大圆；偏离小于 0.2°，即 b_max 加半年摆动，对距离的影响小于 10⁻⁵）时的"
+                          f"运动学恒等式 r̄ = (P/2π)[K(1 − s²) + w̄]，界 s ≤ (ρ − 1)/π；K 在 κc 的 w 以内；为时代把 P 加宽 "
+                          f"{dP} d、ρ_hi 加上 {drho}；参考架转动进入 P 与测得的角速度，用 r̄_t ≤ ρ r̄_λ 界定；单调区间算术"}
     template_h = {"class": "H", "what": f"for some K, at every time of the year Earth's velocity relative to the Sun equals the "
-                                        f"pattern K(t_hat - <t_hat>) to within {w} km/s, and a classical reduction of error-free "
-                                        f"star positions over the observing epoch around 1900 would return an amplitude within {w} km/s of K",
+                                        f"pattern K(t_hat - <t_hat>) to within {w} km/s, and the fit of S3 to error-free "
+                                        f"readings would return an amplitude within {w} km/s of K",
                   "what_zh": f"存在一个 K，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内等于样式 K(t̂ − ⟨t̂⟩)，"
-                             f"并且对 1900 年前后观测时代的无误差恒星位置做经典归算，得到的幅度与 K 相差不超过 {w} km/s"}
+                             f"并且 S3 的拟合用于无误差的读数时，得到的幅度与 K 相差不超过 {w} km/s"}
     frame_h = {"class": "H", "what": f"the star frame rotates by less than {om} arcsec per year relative to inertial space",
                "what_zh": f"恒星参考架相对于惯性空间每年转动不到 {om} 角秒"}
+    inherited = ("or the Wanstead sector's scale is wrong by more than 1e-3 of itself, or the sector had a yearly change "
+                 "common to all stars larger than 0.2 arcsec (z11.aberration_loop), or the LASCO C3 image geometry changed "
+                 "during 2020 by more than 1e-3 of itself, or the occulter wandered from the Sun's centre by more than "
+                 "1 arcmin within a roll state (z11.sun_motion)")
+    inherited_zh = ("或者 Wanstead 扇形仪的尺度误差超过自身的 10⁻³，或者扇形仪有一个对所有星共同、大于 0.2 角秒的周年变化"
+                    "（z11.aberration_loop），或者 LASCO C3 的成像几何在 2020 年内变化超过自身的 10⁻³，或者遮光板在同一滚转"
+                    "状态内相对太阳中心漂移超过 1′（z11.sun_motion）")
     distance = {
         "id": "z11.sun_distance", "kind": "certain" if certain else "frontier",
-        "statement": f"Around 1900 (the epoch of the aberration programmes), averaged over the Sun's longitude, the Earth-Sun "
-                     f"distance lies between {lo_m} and {hi_m} million km, or Earth's motion departs from the classical "
-                     f"aberration pattern by more than {w} km/s (no amplitude K fits Earth's velocity relative to the Sun to "
-                     f"within {w} km/s all year and is returned to within {w} km/s by the classical reduction), or the star "
-                     f"frame rotates relative to inertial space by more than {om} arcsec per year.",
-        "statement_zh": f"在 1900 年前后（光行差观测项目的时代），按太阳黄经平均的日地距离介于 {lo_m} 与 {hi_m} 百万千米之间；"
-                        f"或者地球的运动偏离经典光行差样式超过 {w} km/s（不存在一个幅度 K，使地球相对于太阳的速度全年在 {w} km/s "
-                        f"以内符合样式、且经典归算返回的幅度与 K 相差不超过 {w} km/s）；或者恒星参考架相对于惯性空间每年转动超过 {om} 角秒。",
-        "inputs": [kappa_in, year_in, rho_in, plane_in, k02, math_in],
+        "statement": f"In the 1730s (the epoch of Bradley's readings), averaged over the Sun's longitude, the Earth-Sun "
+                     f"distance lies between {lo_m} and {hi_m} million km; or Earth's motion departs from the aberration "
+                     f"pattern by more than {w} km/s (no amplitude K fits Earth's velocity relative to the Sun to within "
+                     f"{w} km/s all year and is returned to within {w} km/s by the fit of S3), or the star frame rotates "
+                     f"relative to inertial space by more than {om} arcsec per year, or between the 1730s and 2020 the "
+                     f"sidereal year changed by more than {dP} d or the ratio of the Sun's fastest to slowest motion by "
+                     f"more than {drho}; {inherited}.",
+        "statement_zh": f"18 世纪 30 年代（布拉德雷读数的时代），按太阳黄经平均的日地距离介于 {lo_m} 与 {hi_m} 百万千米之间；"
+                        f"或者地球的运动偏离光行差样式超过 {w} km/s（不存在一个幅度 K，使地球相对于太阳的速度全年在 {w} km/s "
+                        f"以内符合样式、且 S3 的拟合返回的幅度与 K 相差不超过 {w} km/s）；或者恒星参考架相对于惯性空间每年转动"
+                        f"超过 {om} 角秒；或者从 18 世纪 30 年代到 2020 年，恒星年的变化超过 {dP} d，或太阳最快与最慢移动之比的"
+                        f"变化超过 {drho}；{inherited_zh}。",
+        "inputs": [loop_in, motion_in, k02, math_in],
         "lean": "ledger/SunDistance.lean",
     }
     if not certain:
-        distance.update(frontier="measurement", needs="bounded measured inputs (README 2.1)",
-                        needs_zh="可以界定的测量输入（README 2.1）")
+        distance.update(frontier="measurement", needs="certain S2 and S3 entries and a bounded interval (README 2.6 S6)",
+                        needs_zh="确定的 S2 与 S3 条目，以及有界的区间（README 2.6 S6）")
         distance.pop("lean")
     template = {
         "id": "z11.velocity_template", "kind": "frontier", "frontier": "inference",
-        "statement": f"For some amplitude K, Earth's velocity relative to the Sun follows the classical aberration pattern "
-                     f"to within {w} km/s at every time of the year, and the classical reduction of error-free star positions "
+        "statement": f"For some amplitude K, Earth's velocity relative to the Sun follows the aberration pattern "
+                     f"to within {w} km/s at every time of the year, and the fit of S3 to error-free readings "
                      f"returns K to within {w} km/s.",
-        "statement_zh": f"存在一个幅度 K，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内遵循经典光行差样式，"
-                        f"并且对无误差的恒星位置做经典归算，返回的幅度与 K 相差不超过 {w} km/s。",
+        "statement_zh": f"存在一个幅度 K，使一年中每个时刻，地球相对于太阳的速度都在 {w} km/s 以内遵循光行差样式，"
+                        f"并且 S3 的拟合用于无误差的读数时，返回的幅度与 K 相差不超过 {w} km/s。",
         "inputs": [template_h],
         "needs": "Z12: the law of gravitation (exact, the pattern is Kepler's first two laws) bounding the departures, "
                  "including the Sun's reflex motion; or a modern test of the pattern's shape at every phase",
@@ -346,9 +393,12 @@ def z11_ledger(fw_version, d, certain):
     }
     au = {
         "id": "z11.au", "kind": "frontier", "frontier": "inference",
-        "statement": f"Around 1900 the astronomical unit, the semi-major axis of Earth's orbit, lies between {lo_m} and {au_hi_m} million km.",
-        "statement_zh": f"在 1900 年前后，天文单位（地球轨道的半长轴）介于 {lo_m} 与 {au_hi_m} 百万千米之间。",
-        "inputs": [{"class": "DER", "ref": "z11.sun_distance"}, template_h, frame_h, rho_in,
+        "statement": f"In the 1730s the astronomical unit, the semi-major axis of Earth's orbit, lies between {lo_m} and "
+                     f"{au_hi_m} million km; or between the 1730s and 2020 the sidereal year changed by more than {dP} d "
+                     f"or rho by more than {drho}; {inherited}.",
+        "statement_zh": f"18 世纪 30 年代，天文单位（地球轨道的半长轴）介于 {lo_m} 与 {au_hi_m} 百万千米之间；或者从 18 世纪 "
+                        f"30 年代到 2020 年，恒星年的变化超过 {dP} d 或 ρ 的变化超过 {drho}；{inherited_zh}。",
+        "inputs": [{"class": "DER", "ref": "z11.sun_distance"}, motion_in, template_h, frame_h,
                    {"class": "H", "what": "Kepler's first and second laws for Earth's orbit: an ellipse with the Sun at a focus, "
                                           "swept at a constant areal rate (then the longitude-averaged distance is the "
                                           "semi-minor axis and s is the eccentricity)",
@@ -359,13 +409,17 @@ def z11_ledger(fw_version, d, certain):
     }
     precision = {
         "id": "z11.distance_precision", "kind": "frontier", "frontier": "measurement",
-        "statement": f"Target beyond the measurement frontier: an interval for the Earth-Sun distance from aberration alone "
-                     f"narrower than {lo_m}-{hi_m} million km.",
-        "statement_zh": f"测量边界之外的目标：只用光行差，把日地距离定在比 {lo_m}–{hi_m} 百万千米更窄的区间内。",
-        "inputs": [kappa_in],
-        "needs": "aberration determinations whose systematics are bounded independently: the classical programmes "
-                 f"disagree by up to {d['kappa_floor_arcsec']:.3f} arcsec, far beyond their stated errors",
-        "needs_zh": f"系统误差有独立界定的光行差测定：经典观测项目之间相差多达 {d['kappa_floor_arcsec']:.3f} 角秒，远大于它们自报的误差",
+        "statement": f"Target beyond the measurement frontier: an interval for the Earth-Sun distance from our own "
+                     f"aberration readings narrower than {lo_m}-{hi_m} million km.",
+        "statement_zh": f"测量边界之外的目标：只用我们自己复算的光行差读数，把日地距离定在比 {lo_m}–{hi_m} 百万千米更窄的区间内。",
+        "inputs": [loop_in],
+        "needs": f"aberration readings whose systematics are bounded by the data themselves: in Bradley's readings the "
+                 f"two halves differ by {d['floor_a_arcsec']:.2f} arcsec (floor (a)), most of it the later half's own noise "
+                 f"(150 readings, mostly of three stars); a longer or denser series, or a rule for floor (a) that "
+                 f"separates noise from systematics, decided before the data are seen",
+        "needs_zh": f"系统误差能由数据本身界定的光行差读数：布拉德雷的读数中前后两半相差 {d['floor_a_arcsec']:.2f} 角秒（下限 (a)），"
+                    f"其中大部分是后一半自己的噪声（150 个读数，主要来自三颗星）；需要更长或更密的序列，或者在看数据之前"
+                    f"定下能把噪声与系统误差分开的下限 (a) 规则",
     }
     return {"track": "main", "framework_version": fw_version,
             "entries": [distance, template, frame, au, precision]}
@@ -383,8 +437,9 @@ def v2_entries(shape, dlg):
     sdo_in = {"class": "O", "what": "SDO is at most 42 200 km from the geocentre (inclined geosynchronous orbit)",
               "what_zh": "SDO 离地心至多 42 200 km（倾斜地球同步轨道）",
               "source": "Pesnell, Thompson & Chamberlin 2012, Solar Physics 275, 3; scaled by a Sun distance of at least "
-                        "1e8 km: z11.sun_distance (148 million km around 1900) over Q exceeds 1.4e8 km, so this needs only "
-                        "that the orbit did not shrink by a third since 1900 (amendment 4, disclosed)"}
+                        "1e8 km: z11.sun_distance (at least 107.4 million km in the 1730s; amendment 5 S6) over Q exceeds "
+                        "1.03e8 km, so this needs that the orbit did not shrink by more than 3% between the 1730s and 2020 "
+                        "(amendment 4, disclosed; the first version's 148 million km around 1900 gave 1.4e8 km)"}
     geo_in = {"class": "M", "what": "a sphere of fixed size seen from distance d has angular radius arcsin(a/d); "
                                     "the ratio of distances is the inverse ratio of the radii in pixels when a / (image scale) "
                                     "is constant to within eps; conservative interval arithmetic",
@@ -778,10 +833,33 @@ def main(ctx):
     ctx.save("aberration_loop", s3)
     ctx.save("bradley_table", table)
 
+    # ---- amendment 5, S6: the distance from our own S2 and S3 (README 2.6, 4.7) ----
+    if s3["stopped"]:
+        raise RuntimeError("S3 stopped (more than 2% clipped): S6 has no kappa interval; see results/aberration_loop.json")
+    s6 = s6_distance(s2, s3, w, om, PARAMS["epoch_dP_d"], PARAMS["epoch_drho"])
+    lo6, hi6, au6 = s6["statement_lo_mkm"], s6["statement_hi_mkm"], s6["au_statement_hi_mkm"]
+    s6["comparison"] = {"iau_au_km": IAU_AU_KM, "semi_minor_km": semi_minor, "ecc_compare": ECC_COMPARE,
+                        "semi_minor_inside": lo6 * 1e6 <= semi_minor <= hi6 * 1e6,
+                        "au_inside_au_interval": lo6 * 1e6 <= IAU_AU_KM <= au6 * 1e6,
+                        "de441_rbar_1900_mkm": rbar1900 / 1e6,
+                        "first_version_mkm": [stmt_lo, stmt_hi],
+                        "note": "made after the computation; none of these values is an input"}
+    # README 2.1 rule kept: a certain interval that excluded the comparison value is demoted
+    s6["certain"] = (s6["measured"] and s2["certain"] and s3["certain"] and s6["comparison"]["semi_minor_inside"])
+    ctx.log(f"S6: distance {s6['distance']['lo_km'] / 1e6:.3f} .. {s6['distance']['hi_km'] / 1e6:.3f} million km; "
+            f"statement {lo6} .. {hi6}; AU up to {au6}; certain {s6['certain']}")
+    ctx.save("distance_s6", s6)
+    # dialogue D1 now compares DE441 with S6's interval (the first version's stays in sun_distance.json)
+    dlg["d1_rbar_inside"] = lo6 * 1e6 <= rbar1900 <= hi6 * 1e6
+    dlg["d1_compared_with"] = "z11.sun_distance as rebuilt by S6"
+    dlg["d1_verdict"] = "extended" if (dlg["d1_rbar_inside"] and dlg["d1_q_inside"]) else "refuted"
+    ctx.save("dialogue", {"params": dict(PARAMS), **dlg})
+
     fw = L.load_framework(ctx.path.parent / "013-z00-zero-assumption-framework" / "framework.yaml")
-    led = z11_ledger(fw["version"], {"statement_lo_mkm": stmt_lo, "statement_hi_mkm": stmt_hi,
-                                     "au_statement_hi_mkm": au_hi, "w_kms": w, "omega_arcsec_per_yr": om,
-                                     "kappa_floor_arcsec": kappa["floor_arcsec"]}, certain)
+    led = z11_ledger(fw["version"], {"statement_lo_mkm": lo6, "statement_hi_mkm": hi6, "au_statement_hi_mkm": au6,
+                                     "w_kms": w, "omega_arcsec_per_yr": om, "epoch_dP_d": PARAMS["epoch_dP_d"],
+                                     "epoch_drho": PARAMS["epoch_drho"], "floor_a_arcsec": s3["floor"]["a_halves"]},
+                     s6["certain"])
     led["entries"] += v2_entries(shape, dlg)
     led["entries"].append(sky_rotation_entry(s1))
     led["entries"].append(sun_motion_entry(s2))
@@ -792,11 +870,15 @@ def main(ctx):
     errors = L.ledger_errors(ledgers, fw)
     ctx.log(f"ledger: {len(errors)} problems over {len(ledgers)} series ledgers")
 
-    summary = {"framework_version": fw["version"], "params": dict(PARAMS), "certain": certain,
-               "distance_mkm": [stmt_lo, stmt_hi], "au_mkm": [stmt_lo, au_hi],
-               "kappa_arcsec": [round(kappa["lo_arcsec"], 4), round(kappa["hi_arcsec"], 4)],
-               "rho_hi": round(rho_hi, 5), "s_max": round(d["s_max"], 5),
-               "semi_minor_inside": comparison["semi_minor_inside"], "au_inside": comparison["au_inside_au_interval"],
+    summary = {"framework_version": fw["version"], "params": dict(PARAMS), "certain": s6["certain"],
+               "distance_mkm": [lo6, hi6], "au_mkm": [lo6, au6], "epoch": "1730s (Bradley) with S2's year and rho (2020)",
+               "kappa_arcsec": [s3["statement"]["kappa_lo"], s3["statement"]["kappa_hi"]],
+               "rho_hi": s6["inputs"]["rho_hi"], "s_max": round(s6["distance"]["s_max"], 5),
+               "semi_minor_inside": s6["comparison"]["semi_minor_inside"],
+               "au_inside": s6["comparison"]["au_inside_au_interval"],
+               "first_version": {"distance_mkm": [stmt_lo, stmt_hi], "au_mkm": [stmt_lo, au_hi], "certain_then": certain,
+                                 "kappa_arcsec": [round(kappa["lo_arcsec"], 4), round(kappa["hi_arcsec"], 4)],
+                                 "note": "literature kappa, IERS year and an ephemeris rho; kept as a comparison (README 2.6 S6)"},
                "orbit_shape_certain": shape["certain"], "q": [shape["statement_q_lo"], shape["statement_q_hi"]],
                "dialogue_verdicts": {"d1": dlg["d1_verdict"], "d2": "beyond_frontier", "d3": "beyond_frontier"},
                "sky_rotation_s": [s1["statement_lo_s"], s1["statement_hi_s"]], "sky_rotation_certain": s1["certain"],

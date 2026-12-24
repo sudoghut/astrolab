@@ -1,0 +1,72 @@
+{
+ "inputs": {
+  "kappa_lo": 14.95,
+  "kappa_hi": 25.17,
+  "P_lo_d": 364.78,
+  "P_hi_d": 365.89,
+  "rho_hi_s2": 1.122,
+  "b_max_deg": 0.04,
+  "epoch_dP_d": 0.05,
+  "epoch_drho": 0.1,
+  "year_lo_d": 364.73,
+  "year_hi_d": 365.94,
+  "rho_hi": 1.222,
+  "w_kms": 0.1,
+  "omega_arcsec_per_yr": 1.0
+ },
+ "distance": {
+  "K_lo_kms": 21.628851027212463,
+  "K_hi_kms": 36.682955207688146,
+  "s_max": 0.07066479473280153,
+  "frame_frac": 7.71604938271605e-07,
+  "monotone": true,
+  "lo_km": 107433879.06901279,
+  "hi_km": 185093479.9774225,
+  "au_hi_km": 185557351.3320616
+ },
+ "statement_lo_mkm": 107.4,
+ "statement_hi_mkm": 185.1,
+ "au_statement_hi_mkm": 185.6,
+ "width_contributions": {
+  "kappa": {
+   "lo_km": -37063548.61704764,
+   "hi_km": 37373259.15206453
+  },
+  "w": {
+   "lo_km": -1000573.3428975344,
+   "hi_km": 1006408.9681339264
+  },
+  "P": {
+   "lo_km": -178207.1582725644,
+   "hi_km": 306010.6995308697
+  },
+  "rho": {
+   "lo_km": -541700.3270968944,
+   "hi_km": 31.705852031707764
+  },
+  "frame": {
+   "lo_km": -184.19619096815586,
+   "hi_km": 317.3436690866947
+  }
+ },
+ "plane_tilt_deg": 0.11071686248521168,
+ "plane_tilt_effect": 1.8670336470183457e-06,
+ "P_Y_s3_d": 365.2777676519071,
+ "sigma_P_Y_s3_d": 0.051468705851678925,
+ "P_Y_s3_in_epoch_interval": true,
+ "measured": true,
+ "comparison": {
+  "iau_au_km": 149597870.7,
+  "semi_minor_km": 149577008.57025895,
+  "ecc_compare": 0.0167,
+  "semi_minor_inside": true,
+  "au_inside_au_interval": true,
+  "de441_rbar_1900_mkm": 149.57679835315304,
+  "first_version_mkm": [
+   148.0,
+   151.5
+  ],
+  "note": "made after the computation; none of these values is an input"
+ },
+ "certain": true
+}
