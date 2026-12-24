@@ -76,6 +76,34 @@ def rnd(x, n=6):
     return float(f"{x:.{n}g}")
 
 
+def _dec(x):
+    from decimal import Decimal
+    return Decimal(repr(float(x)))
+
+
+def lo_s(x, nd=None, sig=None, sci=False):
+    """A statement's lower end, rounded down (never above the computed end); nd decimals or sig figures."""
+    return _round_s(x, nd, sig, sci, "ROUND_FLOOR")
+
+
+def hi_s(x, nd=None, sig=None, sci=False):
+    """A statement's upper end, rounded up."""
+    return _round_s(x, nd, sig, sci, "ROUND_CEILING")
+
+
+def _round_s(x, nd, sig, sci, mode):
+    import decimal
+    if not math.isfinite(x):
+        return str(x)
+    d = _dec(x)
+    if sig is not None:
+        e = d.adjusted()
+        q = d.quantize(decimal.Decimal(1).scaleb(e - sig + 1), rounding=getattr(decimal, mode))
+        return format(q, f".{sig - 1}e") if sci else format(q.normalize(), "f")
+    q = d.quantize(decimal.Decimal(1).scaleb(-nd), rounding=getattr(decimal, mode))
+    return format(q, "f")
+
+
 # ------------------------------------------------------------------------------------------------ entries
 def entries(r):
     """The ledger of README 2.1-2.4 from the results r."""
@@ -354,7 +382,7 @@ def main(ctx):
                       shift={kk: float(rv["theta"][vix[kk]] - th[ix[kk]]) for kk in keys},
                       shift_sigma={kk: float((rv["theta"][vix[kk]] - th[ix[kk]]) / sd[ix[kk]]) for kk in keys})
         if v == "V6":
-            var[v]["heavy_mu"] = {b: float(rv["theta"][vix[f"mu.{b}"]]) for b in O.HEAVY}
+            var[v]["heavy_mu"] = {b: float(rv["theta"][vix[f"mu.{b}"]]) for b in O.HEAVY if f"mu.{b}" in vix}
         if v == "V3":
             var[v]["phase"] = {n: float(rv["theta"][vix[n]]) for n in rv["names"] if n.startswith(("phase.", "defl"))}
     all_var_ok = all(var[v]["passes"] for v in var)
@@ -423,8 +451,9 @@ def main(ctx):
     T_lo, T_hi = tau["lo"] * aE["lo"] * DAY_S, tau["hi"] * aE["hi"] * DAY_S
     AU_lo, AU_hi = C_KMS * T_lo, C_KMS * T_hi
     eE = eo_iv["e_E"]
-    b_lo = AU_lo * math.sqrt(1 - max(eE["hi"], 0) ** 2) / 1e6
-    b_hi = AU_hi * math.sqrt(1 - max(eE["lo"], 0) ** 2) / 1e6
+    clamp = lambda e: min(max(e, 0.0), 1.0)                      # an unbounded interval stays unbounded below
+    b_lo = AU_lo * math.sqrt(1 - clamp(eE["hi"]) ** 2) / 1e6
+    b_hi = AU_hi * math.sqrt(1 - clamp(eE["lo"]) ** 2) / 1e6
     z11_inside = Z11_DIST_MKM[0] <= b_lo and b_hi <= Z11_DIST_MKM[1]
     ctx.log(f"S4: T {T_lo:.3f} .. {T_hi:.3f} s; AU {AU_lo:.0f} .. {AU_hi:.0f} km; semi-minor {b_lo:.2f}..{b_hi:.2f} Mkm "
             f"inside z11 {z11_inside}")
@@ -479,11 +508,11 @@ def main(ctx):
         e["stated"] = bool(a_["lo"] > 0 and e.get("overlap", True))
         if e["stated"]:
             e["kg"] = [a_["lo"] * M_lo, a_["hi"] * M_hi]
-            txt = f"(a) {rnd(a_['lo'], 5)}-{rnd(a_['hi'], 5)}"
+            txt = f"(a) {lo_s(a_['lo'], sig=5, sci=True)} to {hi_s(a_['hi'], sig=5, sci=True)}"
             if rb and "lo" in rb and not rb["empty"]:
-                txt += f", (b) {rnd(rb['lo'], 6)}-{rnd(rb['hi'], 6)}"
+                txt += f", (b) {lo_s(rb['lo'], sig=6, sci=True)} to {hi_s(rb['hi'], sig=6, sci=True)}"
                 e["kg_b"] = [rb["lo"] * M_lo, rb["hi"] * M_hi]
-            txt += f", {e['kg'][0]:.4g}-{e['kg'][1]:.4g} kg"
+            txt += f"; {lo_s(e['kg'][0], sig=4, sci=True)} to {hi_s(e['kg'][1], sig=4, sci=True)} kg"
             name = "Earth+Moon" if b == "EMB" else b
             mtext[name] = txt
             mtext_zh[{"Mercury": "水星", "Venus": "金星", "EMB": "地球+月球", "Mars": "火星", "Jupiter": "木星",
@@ -503,22 +532,22 @@ def main(ctx):
     dialogue = dict(
         d1_verdict="proved" if d1_ok else "refuted", d1_inside=d1_in,
         d1_text=(f"The IAU astronomical unit (149 597 870.7 km) lies {'inside' if d1_in['AU'] else 'outside'} our "
-                 f"{rnd(AU_lo, 9)}-{rnd(AU_hi, 9)} km; DE440's GM of the Sun lies {'inside' if d1_in['GM'] else 'outside'} our "
-                 f"{rnd(GM_lo, 7)}-{rnd(GM_hi, 7)} km^3 s^-2; of the IAU 2009 mass ratios of the planets we state, "
+                 f"{lo_s(AU_lo, 0)}-{hi_s(AU_hi, 0)} km; DE440's GM of the Sun lies {'inside' if d1_in['GM'] else 'outside'} our "
+                 f"{lo_s(GM_lo, sig=7, sci=True)}-{hi_s(GM_hi, sig=7, sci=True)} km^3 s^-2; of the IAU 2009 mass ratios of the planets we state, "
                  + ("all lie inside our route (a) intervals." if not [x for x in outside if x not in ('AU', 'GM')]
                     else "these lie outside: " + ", ".join(x for x in outside if x not in ('AU', 'GM')) + ".")
                  + " Their precision rests on relativistic dynamics and spacecraft ranging."),
-        d1_text_zh=(f"IAU 的天文单位（149 597 870.7 km）{'在' if d1_in['AU'] else '不在'}我们的 {rnd(AU_lo, 9)}–{rnd(AU_hi, 9)} km 之内；"
-                    f"DE440 的太阳 GM {'在' if d1_in['GM'] else '不在'}我们的 {rnd(GM_lo, 7)}–{rnd(GM_hi, 7)} km³ s⁻² 之内；"
+        d1_text_zh=(f"IAU 的天文单位（149 597 870.7 km）{'在' if d1_in['AU'] else '不在'}我们的 {lo_s(AU_lo, 0)}–{hi_s(AU_hi, 0)} km 之内；"
+                    f"DE440 的太阳 GM {'在' if d1_in['GM'] else '不在'}我们的 {lo_s(GM_lo, sig=7, sci=True)}–{hi_s(GM_hi, sig=7, sci=True)} km³ s⁻² 之内；"
                     f"在我们给出的行星质量比中，IAU 2009 的值"
                     + ("全部落在路线 (a) 的区间内。" if not [x for x in outside if x not in ('AU', 'GM')]
                        else "以下几个落在区间外：" + "、".join(x for x in outside if x not in ('AU', 'GM')) + "。")
                     + "它们的精度依赖相对论动力学与航天器测距。"),
-        d2_text=(f"Our dynamical bound on the rotation of the W1J00/W2J00 star frame, {rnd(omega_max, 3)} arcsec per year, "
-                 f"is {rnd(omega_max * 1000 / HIPPARCOS_SPIN_MAS, 3)} times the Hipparcos tie to the quasars (0.25 mas per "
+        d2_text=(f"Our dynamical bound on the rotation of the W1J00/W2J00 star frame, {hi_s(omega_max, sig=3)} arcsec per year, "
+                 f"is {omega_max * 1000 / HIPPARCOS_SPIN_MAS:.0f} times the Hipparcos tie to the quasars (0.25 mas per "
                  f"year); the two routes reach the same frame property, ours from the planets' motions alone."),
-        d2_text_zh=(f"我们由动力学得到的 W1J00/W2J00 恒星参考架转动上限为每年 {rnd(omega_max, 3)} 角秒，是依巴谷与类星体连接精度"
-                    f"（每年 0.25 mas）的 {rnd(omega_max * 1000 / HIPPARCOS_SPIN_MAS, 3)} 倍；两条路线到达同一个参考架性质，"
+        d2_text_zh=(f"我们由动力学得到的 W1J00/W2J00 恒星参考架转动上限为每年 {hi_s(omega_max, sig=3)} 角秒，是依巴谷与类星体连接精度"
+                    f"（每年 0.25 mas）的 {omega_max * 1000 / HIPPARCOS_SPIN_MAS:.0f} 倍；两条路线到达同一个参考架性质，"
                     f"我们的只用行星的运动。"),
         d3_verdict="beyond_frontier" if q_width > GR_Q_SHIFT else "extended",
         d3_text=(f"Our q interval is {q_width:.2e} wide, "
@@ -538,15 +567,14 @@ def main(ctx):
              f"{q['delta']:.2e}；更窄需要"
              + ("时间相关误差更小的数据（雷达测距、更长的弧段）" if stat_q >= q["delta"] else f"更好地处理 {q['delta_variant']} 所界定的因素"))
 
-    def r6(x, n=7):
-        return rnd(x, n)
     statement = dict(
-        q_lo=f"{q['lo']:.8f}", q_hi=f"{q['hi']:.8f}", rms_by_body={b: round(v, 2) for b, v in rms.items()},
-        omega_max_arcsec_yr=r6(omega_max, 3),
-        D_max_km=r6(eo_iv["D_max_U"]["hi"] * AU_hi, 3), eps_area=r6(eo_iv["eps_area"]["hi"], 3),
-        aE_lo=f"{aE['lo']:.8f}", aE_hi=f"{aE['hi']:.8f}", eE_lo=f"{eE['lo']:.6f}", eE_hi=f"{eE['hi']:.6f}",
-        T_lo_s=f"{T_lo:.3f}", T_hi_s=f"{T_hi:.3f}", AU_lo_km=f"{AU_lo:.0f}", AU_hi_km=f"{AU_hi:.0f}",
-        GM_lo=f"{GM_lo:.6e}", GM_hi=f"{GM_hi:.6e}", M_lo_kg=f"{M_lo:.5e}", M_hi_kg=f"{M_hi:.5e}",
+        q_lo=lo_s(q["lo"], 8), q_hi=hi_s(q["hi"], 8), rms_by_body={b: round(v, 2) for b, v in rms.items()},
+        omega_max_arcsec_yr=hi_s(omega_max, sig=3),
+        D_max_km=hi_s(eo_iv["D_max_U"]["hi"] * AU_hi, sig=3), eps_area=hi_s(eo_iv["eps_area"]["hi"], sig=3),
+        aE_lo=lo_s(aE["lo"], 8), aE_hi=hi_s(aE["hi"], 8), eE_lo=lo_s(eE["lo"], 6), eE_hi=hi_s(eE["hi"], 6),
+        T_lo_s=lo_s(T_lo, 3), T_hi_s=hi_s(T_hi, 3), AU_lo_km=lo_s(AU_lo, 0), AU_hi_km=hi_s(AU_hi, 0),
+        GM_lo=lo_s(GM_lo, sig=7, sci=True), GM_hi=hi_s(GM_hi, sig=7, sci=True),
+        M_lo_kg=lo_s(M_lo, sig=6, sci=True), M_hi_kg=hi_s(M_hi, sig=6, sci=True),
         mass_ratio_text=mtext, mass_ratio_text_zh=mtext_zh)
     r = dict(certain=bool(certain), why_not_certain="; ".join(why), statement=statement,
              z11_comparison=dict(semi_minor_mkm=[b_lo, b_hi], z11=Z11_DIST_MKM, inside=bool(z11_inside)),

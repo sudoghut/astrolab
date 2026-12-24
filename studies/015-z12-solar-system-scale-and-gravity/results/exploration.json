@@ -1,0 +1,361 @@
+{
+ "x1_minor_planets": {
+  "B7.Amphitrite.ra": {
+   "sigma_arcsec": 0.34008696884951506,
+   "n": 248,
+   "clipped_fraction": 0.0
+  },
+  "B7.Amphitrite.de": {
+   "sigma_arcsec": 0.2937393064083431,
+   "n": 241,
+   "clipped_fraction": 0.0
+  },
+  "B7.Ceres.ra": {
+   "sigma_arcsec": 0.6659018590646824,
+   "n": 322,
+   "clipped_fraction": 0.0
+  },
+  "B7.Ceres.de": {
+   "sigma_arcsec": 0.31178319749073335,
+   "n": 317,
+   "clipped_fraction": 0.0
+  },
+  "B7.Eunomia.ra": {
+   "sigma_arcsec": 0.7504687219846314,
+   "n": 291,
+   "clipped_fraction": 0.0
+  },
+  "B7.Eunomia.de": {
+   "sigma_arcsec": 0.317370732047745,
+   "n": 287,
+   "clipped_fraction": 0.0
+  },
+  "B7.Flora.ra": {
+   "sigma_arcsec": 0.9072180340326302,
+   "n": 233,
+   "clipped_fraction": 0.0
+  },
+  "B7.Flora.de": {
+   "sigma_arcsec": 0.34350810717938846,
+   "n": 233,
+   "clipped_fraction": 0.0
+  },
+  "B7.Hebe.ra": {
+   "sigma_arcsec": 0.7473516981348702,
+   "n": 273,
+   "clipped_fraction": 0.0
+  },
+  "B7.Hebe.de": {
+   "sigma_arcsec": 0.2960107845205434,
+   "n": 272,
+   "clipped_fraction": 0.0
+  },
+  "B7.Hygiea.ra": {
+   "sigma_arcsec": 0.44605778651577493,
+   "n": 279,
+   "clipped_fraction": 0.0
+  },
+  "B7.Hygiea.de": {
+   "sigma_arcsec": 0.30150969125920624,
+   "n": 279,
+   "clipped_fraction": 0.0
+  },
+  "B7.Iris.ra": {
+   "sigma_arcsec": 0.6364445448750848,
+   "n": 320,
+   "clipped_fraction": 0.0
+  },
+  "B7.Iris.de": {
+   "sigma_arcsec": 0.2805423563955898,
+   "n": 317,
+   "clipped_fraction": 0.0
+  },
+  "B7.Juno.ra": {
+   "sigma_arcsec": 0.5875351442595662,
+   "n": 330,
+   "clipped_fraction": 0.0
+  },
+  "B7.Juno.de": {
+   "sigma_arcsec": 0.29821699076410474,
+   "n": 330,
+   "clipped_fraction": 0.0
+  },
+  "B7.Melpomene.ra": {
+   "sigma_arcsec": 0.6764838675540545,
+   "n": 241,
+   "clipped_fraction": 0.0
+  },
+  "B7.Melpomene.de": {
+   "sigma_arcsec": 0.29516564087848096,
+   "n": 242,
+   "clipped_fraction": 0.0
+  },
+  "B7.Metis.ra": {
+   "sigma_arcsec": 0.7951404550430973,
+   "n": 186,
+   "clipped_fraction": 0.0
+  },
+  "B7.Metis.de": {
+   "sigma_arcsec": 0.33820888658692017,
+   "n": 188,
+   "clipped_fraction": 0.0
+  },
+  "B7.Nemausa.ra": {
+   "sigma_arcsec": 0.6203488069265939,
+   "n": 65,
+   "clipped_fraction": 0.0
+  },
+  "B7.Nemausa.de": {
+   "sigma_arcsec": 0.47491562678963556,
+   "n": 67,
+   "clipped_fraction": 0.0
+  },
+  "B7.Pallas.ra": {
+   "sigma_arcsec": 0.7828214081954878,
+   "n": 358,
+   "clipped_fraction": 0.0
+  },
+  "B7.Pallas.de": {
+   "sigma_arcsec": 0.3984800568111364,
+   "n": 356,
+   "clipped_fraction": 0.0
+  },
+  "B7.Vesta.ra": {
+   "sigma_arcsec": 0.43084775924780677,
+   "n": 379,
+   "clipped_fraction": 0.0
+  },
+  "B7.Vesta.de": {
+   "sigma_arcsec": 0.3288894599005326,
+   "n": 370,
+   "clipped_fraction": 0.0
+  },
+  "W1.Ceres.ra": {
+   "sigma_arcsec": 0.7425264716196159,
+   "n": 225,
+   "clipped_fraction": 0.0
+  },
+  "W1.Ceres.de": {
+   "sigma_arcsec": 0.3641278586070279,
+   "n": 211,
+   "clipped_fraction": 0.0
+  },
+  "W1.Eunomia.ra": {
+   "sigma_arcsec": 1.3775433972874749,
+   "n": 89,
+   "clipped_fraction": 0.0
+  },
+  "W1.Eunomia.de": {
+   "sigma_arcsec": 0.5912793636687201,
+   "n": 88,
+   "clipped_fraction": 0.0
+  },
+  "W1.Flora.ra": {
+   "sigma_arcsec": 1.1300609164433688,
+   "n": 72,
+   "clipped_fraction": 0.0
+  },
+  "W1.Flora.de": {
+   "sigma_arcsec": 0.33624712345559327,
+   "n": 72,
+   "clipped_fraction": 0.01388888888888884
+  },
+  "W1.Hebe.ra": {
+   "sigma_arcsec": 1.376480458670706,
+   "n": 110,
+   "clipped_fraction": 0.0
+  },
+  "W1.Hebe.de": {
+   "sigma_arcsec": 0.48868505440087806,
+   "n": 101,
+   "clipped_fraction": 0.01980198019801982
+  },
+  "W1.Iris.ra": {
+   "sigma_arcsec": 1.6449065957346913,
+   "n": 141,
+   "clipped_fraction": 0.0
+  },
+  "W1.Iris.de": {
+   "sigma_arcsec": 0.6159345113873225,
+   "n": 136,
+   "clipped_fraction": 0.0
+  },
+  "W1.Juno.ra": {
+   "sigma_arcsec": 1.0919663801085595,
+   "n": 102,
+   "clipped_fraction": 0.0
+  },
+  "W1.Juno.de": {
+   "sigma_arcsec": 0.5541191402747527,
+   "n": 91,
+   "clipped_fraction": 0.0
+  },
+  "W1.Metis.ra": {
+   "sigma_arcsec": 8.375423849601617,
+   "n": 62,
+   "clipped_fraction": 0.0
+  },
+  "W1.Metis.de": {
+   "sigma_arcsec": 3.251448308837093,
+   "n": 51,
+   "clipped_fraction": 0.0
+  },
+  "W1.Pallas.ra": {
+   "sigma_arcsec": 1.0587823593319607,
+   "n": 173,
+   "clipped_fraction": 0.0
+  },
+  "W1.Pallas.de": {
+   "sigma_arcsec": 1.2709015995969368,
+   "n": 162,
+   "clipped_fraction": 0.0
+  },
+  "W1.Vesta.ra": {
+   "sigma_arcsec": 0.5222872021932294,
+   "n": 201,
+   "clipped_fraction": 0.00497512437810943
+  },
+  "W1.Vesta.de": {
+   "sigma_arcsec": 0.28701739103258156,
+   "n": 191,
+   "clipped_fraction": 0.0
+  },
+  "W6.Ceres.ra": {
+   "sigma_arcsec": 0.5247394809245141,
+   "n": 459,
+   "clipped_fraction": 0.0
+  },
+  "W6.Ceres.de": {
+   "sigma_arcsec": 0.30936271803377857,
+   "n": 455,
+   "clipped_fraction": 0.0
+  },
+  "W6.Eunomia.ra": {
+   "sigma_arcsec": 0.5711046033132287,
+   "n": 245,
+   "clipped_fraction": 0.0
+  },
+  "W6.Eunomia.de": {
+   "sigma_arcsec": 0.3557164834393106,
+   "n": 253,
+   "clipped_fraction": 0.0
+  },
+  "W6.Flora.ra": {
+   "sigma_arcsec": 0.8090527503269405,
+   "n": 236,
+   "clipped_fraction": 0.0
+  },
+  "W6.Flora.de": {
+   "sigma_arcsec": 0.34558272765802417,
+   "n": 252,
+   "clipped_fraction": 0.0
+  },
+  "W6.Hebe.ra": {
+   "sigma_arcsec": 0.8649227875013624,
+   "n": 275,
+   "clipped_fraction": 0.0
+  },
+  "W6.Hebe.de": {
+   "sigma_arcsec": 0.3628076274828611,
+   "n": 275,
+   "clipped_fraction": 0.0
+  },
+  "W6.Iris.ra": {
+   "sigma_arcsec": 0.7214670596781074,
+   "n": 262,
+   "clipped_fraction": 0.0
+  },
+  "W6.Iris.de": {
+   "sigma_arcsec": 0.31681424786736806,
+   "n": 259,
+   "clipped_fraction": 0.0
+  },
+  "W6.Juno.ra": {
+   "sigma_arcsec": 0.4284020717485788,
+   "n": 292,
+   "clipped_fraction": 0.003424657534246589
+  },
+  "W6.Juno.de": {
+   "sigma_arcsec": 0.33607021266459247,
+   "n": 303,
+   "clipped_fraction": 0.0
+  },
+  "W6.Metis.ra": {
+   "sigma_arcsec": 0.7706322507615136,
+   "n": 208,
+   "clipped_fraction": 0.0
+  },
+  "W6.Metis.de": {
+   "sigma_arcsec": 0.2973210768136722,
+   "n": 205,
+   "clipped_fraction": 0.0
+  },
+  "W6.Pallas.ra": {
+   "sigma_arcsec": 0.7712492638694907,
+   "n": 373,
+   "clipped_fraction": 0.0
+  },
+  "W6.Pallas.de": {
+   "sigma_arcsec": 0.41172606068928513,
+   "n": 372,
+   "clipped_fraction": 0.0
+  },
+  "W6.Vesta.ra": {
+   "sigma_arcsec": 0.44578724594562086,
+   "n": 475,
+   "clipped_fraction": 0.0
+  },
+  "W6.Vesta.de": {
+   "sigma_arcsec": 0.283930651312741,
+   "n": 495,
+   "clipped_fraction": 0.0
+  }
+ },
+ "x2_orbit_ratio": {
+  "ratio_lo": 1.0339910128787486,
+  "ratio_hi": 1.0339939337202413,
+  "z11": [
+   1.031,
+   1.0371
+  ],
+  "overlap": true
+ },
+ "planets_sigma": {
+  "B7.Jupiter.ra": 0.2677934840341009,
+  "B7.Jupiter.de": 0.5593136249590002,
+  "B7.Mars.ra": 0.4184569340377767,
+  "B7.Mars.de": 0.36941959399697105,
+  "B7.Neptune.ra": 0.20393990815231178,
+  "B7.Neptune.de": 0.24365327815242785,
+  "B7.Saturn.ra": 0.26596642473547655,
+  "B7.Saturn.de": 0.5596548957809787,
+  "B7.Uranus.ra": 0.1959122785502993,
+  "B7.Uranus.de": 0.20231726416679524,
+  "W1.Jupiter.ra": 0.37588491059592977,
+  "W1.Jupiter.de": 0.3196318207051089,
+  "W1.Mars.ra": 0.45660512692757865,
+  "W1.Mars.de": 0.43771958595253235,
+  "W1.Mercury.ra": 0.6150358304920761,
+  "W1.Mercury.de": 0.8226512020879103,
+  "W1.Neptune.ra": 0.34128890320130356,
+  "W1.Neptune.de": 0.424543189421927,
+  "W1.Saturn.ra": 0.34811789027741824,
+  "W1.Saturn.de": 0.28401489820593984,
+  "W1.Sun.ra": 0.6373791603880387,
+  "W1.Sun.de": 0.6843676868818933,
+  "W1.Uranus.ra": 0.308294898784877,
+  "W1.Uranus.de": 0.3848946177688827,
+  "W1.Venus.ra": 0.808517630549007,
+  "W1.Venus.de": 0.8762309233287731,
+  "W6.Jupiter.ra": 0.27674530706277484,
+  "W6.Jupiter.de": 0.28559143990751196,
+  "W6.Mars.ra": 0.3898853246178729,
+  "W6.Mars.de": 0.3219086692761292,
+  "W6.Neptune.ra": 0.25881445680467086,
+  "W6.Neptune.de": 0.33607557139594774,
+  "W6.Saturn.ra": 0.3351047974438544,
+  "W6.Saturn.de": 0.3478473838095087,
+  "W6.Uranus.ra": 0.24635159474880422,
+  "W6.Uranus.de": 0.3500147971307614
+ }
+}

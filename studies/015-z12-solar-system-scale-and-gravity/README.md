@@ -238,9 +238,63 @@ Written after a development run and before the official run; the pre-registered 
 
 ## 5. Results · 结果
 
-To be filled after the run.
+Official run 2026-12-25 with amendment 1 ([web page](web/index.html); numbers in `results/orbits.json`, `results/exploration.json`, `results/dialogue.json`; ledger in `results/ledger.json`). Both configurations were fitted from the same data in the same run.
 
-运行之后填写。
+2026-12-25 正式运行，含修订 1（[网页](web/index.html)；数值见 `results/orbits.json`、`results/exploration.json`、`results/dialogue.json`；账本见 `results/ledger.json`）。两种配置在同一次运行中、用同样的数据拟合。
+
+- **The pre-registered configuration converges but stops at gate (b)**: the Black Birch seven-inch set of Mars right ascensions has σ_g = 2.62″, above the 1.5″ limit; every other set passes. As fixed in 4.9, it yields no entries. Its values, for the record: q = 1.99999979, τ = 0.0054683.
+  **预注册配置收敛，但停在检验 (b)**：Black Birch 七英寸火星赤经集合 σ_g = 2.62″，超过 1.5″ 的上限；其他集合全部通过。按 4.9 的规定，它不给出任何条目。作为记录，它的值为：q = 1.99999979，τ = 0.0054683。
+- **The amended configuration passes every gate**: 8251 observations, 15 804 coordinates, 102 free parameters; χ² = 18 176; 0.03% of coordinates clipped (limit 2%); largest set σ_g 0.88″, W1J00 Venus declinations (limit 1.5″); inflation F = 1.476. Epoch offsets: dt(W6) = +0.00045 ± 0.00006 d (+39 s), dt(B7) = −0.00140 ± 0.00008 d (−121 s). Uniqueness: three further starts (q₀ = 2.002, 1.998, 2.002) reach χ² within 1 × 10⁻⁶ of the primary and every parameter within 0.12σ. Moon terms: sidereal and draconic months found uniquely (27.3172 d and 27.2116 d); the anomalistic month is not unique and, as pre-registered, is not used. Known-answer test: largest pull 1.35 (limit 5).
+  **修订配置通过全部检验**：8251 次观测，15 804 个坐标，102 个自由参数；χ² = 18 176；剔除 0.03% 的坐标（上限 2%）；最大的集合 σ_g 为 0.88″，W1J00 金星赤纬（上限 1.5″）；膨胀因子 F = 1.476。历元偏移：dt(W6) = +0.00045 ± 0.00006 天（+39 秒），dt(B7) = −0.00140 ± 0.00008 天（−121 秒）。唯一性：另外三个起点（q₀ = 2.002、1.998、2.002）到达的 χ² 与主解相差不到 1 × 10⁻⁶，每个参数相差不到 0.12σ。月球项：恒星月与交点月唯一地找到（27.3172 天与 27.2116 天）；近点月不唯一，按预注册不用。已知答案检验：最大偏差 1.35（上限 5）。
+- **All eight variants converge and pass the gates.** The largest shifts: V5 (no single-limb observations) moves τ by 4.1σ; V6 (Ceres, Pallas and Vesta as massive bodies) moves the mass ratios of Mars by +7.2σ, of the Earth–Moon pair by −5.6σ and the frame rotation about z by +5.6σ; V4 (offsets for the Sun only) moves q by 1.4σ. These shifts set δ and so most of the widths below.
+  **八个变体全部收敛并通过检验。** 最大的移动：V5（去掉单边缘观测）使 τ 移动 4.1σ；V6（谷神星、智神星、灶神星作为有质量的天体）使火星质量比移动 +7.2σ、地月质量比移动 −5.6σ、绕 z 轴的参考架转动移动 +5.6σ；V4（只给太阳偏移）使 q 移动 1.4σ。这些移动决定了 δ，从而决定了下表大部分区间的宽度。
+
+| Quantity · 量 | Value · 值 |
+|---|---|
+| **q, the power of the distance in the pull (5σ + δ) · 引力中距离的幂次 q（5σ + δ）** | **1.99999896–2.00000104** (q = 1.9999999992, σ = 1.6 × 10⁻⁷, δ = 2.2 × 10⁻⁷ from V4) |
+| rms residual by body · 各天体的残差均方根 | Sun 0.71″, Mercury 0.76″, Venus 0.88″, Mars 0.41″, Jupiter 0.34″, Saturn 0.36″, Uranus 0.31″, Neptune 0.31″ · 太阳、水星、金星、火星、木星、土星、天王星、海王星 |
+| **rotation of the star frame · 恒星参考架的转动** | **below 0.49″ per year about any axis · 绕任何轴每年小于 0.49″** (largest about z: −0.168 ± 0.031″/yr, δ from V6 · 绕 z 轴最大） |
+| **Earth's orbit (EMB), 1977–1996 · 地球轨道（地月质心）** | **within 7820 km of one ellipse with the Sun at a focus; areal rate constant to 2.51 × 10⁻⁵; a_E = 1.00001299–1.00001383 U; e_E = 0.016711–0.016713 · 与一个以太阳为焦点的椭圆相差不超过 7820 km；面积速度恒定到 2.51 × 10⁻⁵** |
+| **light time across a_E · 光走过 a_E 的时间** | **445.186–510.215 s** (τ = 0.005529 d per U, σ = 4.2 × 10⁻⁵, δ = 1.7 × 10⁻⁴ from V5) |
+| **astronomical unit · 天文单位** | **133 463 438–152 958 584 km** |
+| **GM of the Sun · 太阳的 GM** | **9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²** (GM ∝ AU³, so the 7% of the AU becomes 21%) |
+| **mass of the Sun (with CODATA G) · 太阳质量（用 CODATA 的 G）** | **1.41177 × 10³⁰–2.12569 × 10³⁰ kg** |
+| comparison with Z11 · 与 Z11 对照 | the semi-minor axis, 133.44–152.94 million km, lies inside Z11's 107.4–185.1 · 半短轴 133.44–152.94 百万千米，在 Z11 的 107.4–185.1 之内 |
+
+**Planet masses (z12.planet_masses), ratio to the Sun · 行星质量（z12.planet_masses），与太阳之比**
+
+| Planet · 行星 | Route (a): mutual pulls · 路线 (a)：相互的拉力 | Route (b): moons · 路线 (b)：卫星 | Mass · 质量 (kg) |
+|---|---|---|---|
+| Venus · 金星 | 2.3891–2.5235 × 10⁻⁶ | – | 3.373–5.364 × 10²⁴ |
+| Earth + Moon · 地球 + 月球 | 2.9968–3.1796 × 10⁻⁶ | – | 4.231–6.759 × 10²⁴ |
+| Mars · 火星 | 1.2903–3.7016 × 10⁻⁷ | – | 1.822–7.869 × 10²³ |
+| Jupiter · 木星 | 9.5104–9.5660 × 10⁻⁴ | 9.53946–9.55097 × 10⁻⁴ (Callisto ∩ Ganymede · 木卫四 ∩ 木卫三) | 1.343–2.033 × 10²⁷ |
+| Saturn · 土星 | 2.8538–2.8634 × 10⁻⁴ | 2.85561–2.85974 × 10⁻⁴ (Titan ∩ Iapetus · 土卫六 ∩ 土卫八) | 4.029–6.087 × 10²⁶ |
+| Uranus · 天王星 | 3.8509–5.6055 × 10⁻⁵ | 4.21087–4.52607 × 10⁻⁵ (Oberon · 天卫四) | 5.437–11.92 × 10²⁵ |
+| Neptune · 海王星 | 1.9294–6.6687 × 10⁻⁵ | – | 2.724–14.18 × 10²⁵ |
+
+Mercury's route (a) interval contains zero and is not stated. The two routes overlap for Jupiter, Saturn and Uranus. The moons' fits have residuals of 0.19–0.31″ (CMC places within the arc of the fit).
+
+水星的路线 (a) 区间包含零，不作陈述。木星、土星、天王星的两条路线相互重叠。卫星拟合的残差为 0.19–0.31″（拟合弧段内的 CMC 位置）。
+
+- **Ledger.** Eight certain entries, each with a Lean module: `z12.gravity_index`, `z12.star_frame`, `z12.earth_orbit`, `z12.light_time`, `z12.au_km`, `z12.sun_gm`, `z12.sun_mass`, `z12.planet_masses`. `z12.law_beyond` (the same law beyond Neptune and outside the Solar System) is an inference frontier (H); `z12.index_precision` (q narrower than stated) is a measurement frontier. The `NUM` bindings hold against the results; the Lean build was not run on this machine (no Lean toolchain), as for Z11's local runs.
+  **账本。** 八个确定条目，各有一个 Lean 模块：`z12.gravity_index`、`z12.star_frame`、`z12.earth_orbit`、`z12.light_time`、`z12.au_km`、`z12.sun_gm`、`z12.sun_mass`、`z12.planet_masses`。`z12.law_beyond`（同一定律在海王星以外与太阳系之外成立）是推理边界（H）；`z12.index_precision`（q 比所述更窄）是测量边界。`NUM` 绑定对结果成立；本机没有 Lean 工具链，没有运行 Lean 构建，与 Z11 的本地运行相同。
+- **The aberration nuisance τ_ab** came out 0.0057727 ± 0.0000078 d per U, within 0.4σ of the value the IAU astronomical unit implies (0.0057755). This is expected and is not a measurement: USNO put the aberration into the places with an ephemeris velocity (section 3 (ii)). It confirms that the reduction was undone consistently; as pre-registered, its value is not used.
+  **光行差冗余参数 τ_ab** 为 0.0057727 ± 0.0000078 天/U，与 IAU 天文单位对应的值（0.0057755）相差 0.4σ。这在预料之中，不是测量：USNO 用历表速度把光行差放进了位置（第 3 节 (ii)）。它说明归算被一致地撤销了；按预注册，它的值不使用。
+
+### 5.1 Dialogue and exploration · 对话与探索
+
+| Item · 项 | Result · 结果 |
+|---|---|
+| D1 · DE440 and IAU constants · DE440 与 IAU 常数 | **proved · 证明**: the IAU AU (149 597 870.7 km), DE440's GM of the Sun and the IAU 2009 mass ratios of all seven stated planets lie inside our intervals · IAU 天文单位、DE440 的太阳 GM 与 IAU 2009 七颗行星的质量比全部落在我们的区间内 |
+| D2 · Hipparcos frame tie · 依巴谷参考架连接 | **extended · 扩展**: our dynamical bound, 0.49″ per year, is 1959 times the Hipparcos tie (0.25 mas per year) · 我们的动力学上限每年 0.49″，是依巴谷连接精度的 1959 倍 |
+| D3 · relativistic perihelion · 相对论近日点 | **beyond the frontier · 在边界之外**: our q interval is 2.07 × 10⁻⁶ wide, wider than the 1.6 × 10⁻⁷ that would mimic the relativistic advance of Mercury's perihelion · 我们的 q 区间宽 2.07 × 10⁻⁶，比模仿水星近日点相对论进动所需的 1.6 × 10⁻⁷ 更宽 |
+| X1 · thirteen minor planets · 十三颗小行星 | the law with our q and masses fits them with S2 held fixed: σ_g 0.28–0.48″ in declination and 0.34–0.91″ in right ascension for the W2J00 sets; the W1J00 sets reach 8.4″ in right ascension (shorter arcs, start states only) · 固定 S2，用我们的 q 与质量拟合：W2J00 各集合赤纬 σ_g 0.28–0.48″、赤经 0.34–0.91″；W1J00 各集合赤经达 8.4″（弧段较短，只拟合初始状态） |
+| X2 · Z11's gravity-free orbit shape · Z11 不用引力的轨道形状 | largest/smallest distance 1.0339910–1.0339939, inside Z11's 1.031–1.0371 · 最大/最小距离 1.0339910–1.0339939，在 Z11 的 1.031–1.0371 之内 |
+
+Light time to the planets over the arc (comparison, from τ): Mercury 5.2–11.5 min, Venus 2.1–13.7, Mars 3.1–16.1, Jupiter 31.5–44.7, Saturn 65.6–80.8, Uranus 140–158, Neptune 232–241 min.
+
+弧段内到各行星的光行时间（对照，由 τ 算出）：水星 5.2–11.5 分钟，金星 2.1–13.7，火星 3.1–16.1，木星 31.5–44.7，土星 65.6–80.8，天王星 140–158，海王星 232–241 分钟。
 
 ## 6. Referee notes · 审稿意见
 
@@ -250,9 +304,14 @@ To be filled after the independent review.
 
 ## 7. Open questions · 开放问题
 
-To be filled after the run.
-
-运行之后填写。
+- **The light time is the weak link.** τ sits 4.3% below the value the IAU AU implies, about 6σ of its own statistical error, and the variant without single-limb observations (V5) moves it by 4σ. Light time shows only as a lag that grows with distance; the reductions of disk planets to their centres use semi-diameters that also scale with 1/distance. Planetary radar ranging (1960s onwards), not angles, is what fixes the AU to metres; a study built on radar echo delays would replace τ.
+  **光行时间是薄弱的一环。** τ 比 IAU 天文单位对应的值低 4.3%，约为其自身统计误差的 6σ，去掉单边缘观测的变体（V5）使它移动 4σ。光行时间只表现为随距离增大的滞后；把有圆面的行星归算到中心时用的视半径也随 1/距离变化。把天文单位定到米的是行星雷达测距（1960 年代起），不是角度；以雷达回波延迟为基础的研究可以取代 τ。
+- **Minor planets pull on Mars and the Earth.** V6 moves the mass ratios of Mars and of the Earth–Moon pair by 7σ and 6σ, onto the IAU values (3.21 × 10⁻⁷ against 3.227 × 10⁻⁷; 3.0399 × 10⁻⁶ against 3.0404 × 10⁻⁶), while the fitted masses of the three minor planets themselves are not physical (Ceres negative). A fit with many minor planets and their own observations is the next step for the inner masses.
+  **小行星拉动火星与地球。** V6 使火星与地月的质量比分别移动 7σ 与 6σ，落到 IAU 值上（3.21 × 10⁻⁷ 对 3.227 × 10⁻⁷；3.0399 × 10⁻⁶ 对 3.0404 × 10⁻⁶），而三颗小行星自己拟合出的质量不是物理的（谷神星为负）。对内行星质量，下一步是带上许多小行星及其自身观测的拟合。
+- **Epoch offsets of the W2J00 groups.** Amendment 1 freed them; dt(B7) = −121 s is far larger than any clock error of the 1980s–1990s. Whether it is a time-scale or a reduction effect in the catalogue is not known to us.
+  **W2J00 各组的历元偏移。** 修订 1 让它们自由；dt(B7) = −121 秒，远大于 1980–1990 年代任何时钟误差。它是星表中的时间尺度问题还是归算问题，我们不知道。
+- **q is limited by systematics, not by the number of observations**: 5σ is 8.1 × 10⁻⁷ and the largest variant adds 2.2 × 10⁻⁷. Reaching the relativistic 1.6 × 10⁻⁷ needs a model with relativity and data with smaller time-correlated errors (radar, spacecraft), the route of modern ephemerides.
+  **q 受系统误差而不是观测数目的限制**：5σ 为 8.1 × 10⁻⁷，最大的变体再加 2.2 × 10⁻⁷。要达到相对论的 1.6 × 10⁻⁷，需要带相对论的模型，以及时间相关误差更小的数据（雷达、航天器），这是现代历表的路线。
 
 ## 8. Exploring via chat · 对话探索
 

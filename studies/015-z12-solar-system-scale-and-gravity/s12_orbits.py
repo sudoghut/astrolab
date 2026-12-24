@@ -1202,7 +1202,7 @@ def job(kind, arg):
     t1 = _t.time()
     lines = []
     log = lines.append
-    cfg = D["cfg"]
+    cfg = D.get("cfg")
     try:
         if kind == "primary":
             c = D["cfgs"][arg]

@@ -1,0 +1,34 @@
+{
+ "framework_version": "v2",
+ "certain": true,
+ "why_not_certain": "",
+ "q": [
+  "1.99999896",
+  "2.00000104"
+ ],
+ "omega_max_arcsec_yr": "0.49",
+ "T_s": [
+  "445.186",
+  "510.215"
+ ],
+ "AU_km": [
+  "133463438",
+  "152958584"
+ ],
+ "GM": [
+  "9.423684e+10",
+  "1.418589e+11"
+ ],
+ "M_kg": [
+  "1.41177e+30",
+  "2.12569e+30"
+ ],
+ "z11_inside": true,
+ "dialogue": {
+  "d1": "proved",
+  "d3": "beyond_frontier"
+ },
+ "known_answer_flag": false,
+ "ledger_ok": true,
+ "errors": []
+}
