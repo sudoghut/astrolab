@@ -1,0 +1,247 @@
+# Zero-assumption Z12 · Scale and gravity of the Solar System · 零预设 Z12 · 太阳系的尺度与引力
+
+> Bilingual in one file: each English paragraph is followed by its Chinese counterpart; English is authoritative (rule for the zero-assumption series, AGENTS.md section 2). Web page online: [https://sudoghut.github.io/astrolab/studies/015-z12-solar-system-scale-and-gravity/web/](https://sudoghut.github.io/astrolab/studies/015-z12-solar-system-scale-and-gravity/web/)
+>
+> 中英合写：每段英文之后紧跟对应的中文，以英文为准（零预设系列的规则，AGENTS.md 第二条）。
+
+> Second main-line unit of the zero-assumption series. Follows **framework v2** ([Z00](../013-z00-zero-assumption-framework/README.md)); the admission classes, the certainty criterion C1–C4 (k = 5) and the ledger format are Z00's and are not repeated here. Prerequisite: [Z11](../014-z11-sky-geometry-and-time/README.md) (knowledge blocks K01, K02). Sections 1–4 are the pre-registration (2026-12-25), written before any fit to the real observations; the only real data seen beforehand are the format checks listed in `log.md` (record counts per object and the first lines of each file). The method was tried on simulated observations first (section 4.8); those trials used no real positions. Work item: T-114. Handbook: [wiki Study-015-z12-solar-system-scale-and-gravity](https://github.com/sudoghut/astrolab/wiki/Study-015-z12-solar-system-scale-and-gravity).
+>
+> 零预设系列的第二个主线单元。遵循**总纲 v2**（[Z00](../013-z00-zero-assumption-framework/README.md)）；准入类别、确定性判据 C1–C4（k = 5）与账本格式以 Z00 为准，这里不重复。前置单元：[Z11](../014-z11-sky-geometry-and-time/README.md)（知识块 K01、K02）。第 1–4 节是预注册（pre-registration）（2026-12-25），写于对真实观测做任何拟合之前；此前看过的真实数据只有 `log.md` 中列出的格式检查（每个天体的记录数与各文件的前几行）。方法先在模拟观测上试过（第 4.8 节），模拟中没有用任何真实位置。待办编号：T-114。手册：[Wiki 页面 Study-015-z12-solar-system-scale-and-gravity](https://github.com/sudoghut/astrolab/wiki/Study-015-z12-solar-system-scale-and-gravity)。
+
+## 1. Question · 问题
+
+From the measured places of the Sun and the planets among the stars, clocks, and what Z11 earned, without any ephemeris, without the constants of the IAU system and without assuming the law of gravitation: what force moves the planets, how far apart are they in kilometres, how massive are the Sun and the planets, and which assumptions does each answer still stand on?
+
+只用太阳与行星在恒星之间测得的位置、时钟以及 Z11 挣得的东西，不用任何历表（ephemeris），不用 IAU 系统的常数，也不假定引力定律：是什么力推动行星？它们之间以千米计相距多远？太阳和行星有多重？每个答案还依赖哪些假设？
+
+The unit brings in knowledge block K03 (the law of gravitation), **as a measurement**: the power-law index of the force is first measured from the planets' own motions, and only then used. Z11 left four things open that this unit can reach: the astronomical unit as the semi-major axis of Earth's orbit needs the shape of the orbit (Kepler's first and second laws, `z11.au`); the star frame might rotate (`z11.star_frame`); the Earth-Sun distance in kilometres from aberration is wide (107–185 million km, `z11.sun_distance`); and the pulsar route stopped because a gravity-free model of Earth's motion could not follow the arrival times (`z11.roemer_chord`, T-113).
+
+本单元引入知识块 K03（引力定律），**以测量的方式**：先由行星自身的运动测出力的幂律指数（power-law index），然后才使用它。Z11 留下了四件本单元能够触及的事：作为地球轨道半长轴（semi-major axis）的天文单位需要轨道的形状（开普勒第一、第二定律，`z11.au`）；恒星参考架可能在转动（`z11.star_frame`）；由光行差得到的日地距离以千米计很宽（1.07–1.85 亿千米，`z11.sun_distance`）；脉冲星路线停下来，是因为不用引力的地球运动模型跟不上到达时间（`z11.roemer_chord`，T-113）。
+
+## 2. Hypothesis and decision criteria · 假设与判据
+
+### 2.1 The chain of steps · 推导链
+
+Each step is written as observation → derivation → result (plan 032 section 1); each result is a ledger entry, and later steps cite it only by its id. An interval is the measured value ± (5σ + δ_sys), with σ and δ_sys defined in section 4.5; a statement is certain only if it holds at the least favourable end.
+
+每一步都按"观测 → 推导 → 结论"写（计划 032 第 1 节）；每个结论是一个账本条目，后面的步骤只通过编号引用它。区间是测量值 ±（5σ + δ_sys），σ 与 δ_sys 的定义见第 4.5 节；陈述只有在最不利的一端仍成立时才算确定。
+
+- **S1 · The wanderers among the stars (data).** The United States Naval Observatory transit circles measured the places of the Sun and the planets night after night, 1977–1996, against the same reference stars (catalogues W1J00 and W2J00). We undo the rotation that took the reference stars to the equator and equinox of the date, so that every place is a direction in the frame of the reference stars (the *star frame*), and attach to each a time in terrestrial time. No ledger entry; the audit of what the catalogues' reductions put into the places is section 3.
+  **S1 · 恒星之间的漫游者（数据）。** 美国海军天文台（United States Naval Observatory）的子午环（transit circle）在 1977–1996 年间一夜又一夜地对照同一批参考星，测量太阳与行星的位置（星表 W1J00 与 W2J00）。我们撤销把参考星转到当日赤道与春分点（equator and equinox of the date）的那次旋转，使每个位置都成为参考星参考架（*恒星参考架*）中的一个方向，并给每个位置配上地球时（terrestrial time）。本步没有账本条目；星表的归算往位置里放进了什么，审计见第 3 节。
+
+- **S2 `z12.gravity_index`** (target: `certain`, measurement). Over 1977–1996, the places of the Sun and the seven planets are fitted by motions in which every body attracts every other with an acceleration proportional to a constant of the attracting body and to the distance to the power −q (the family of section 4.2); within this family q lies between `q_lo` and `q_hi`. The statement also gives the residual rms of every group of observations, so that "fitted" is a measured fact, not a claim. Certain if the fit passes the gates of section 4.4.
+  **S2 `z12.gravity_index`**（目标：`certain`，测量）。1977–1996 年间，太阳与七颗行星的位置可以用这样一族运动来拟合：每个天体都吸引其他每个天体，加速度正比于吸引者的一个常数，并正比于距离的 −q 次方（第 4.2 节的模型族）；在这一族中 q 介于 `q_lo` 与 `q_hi` 之间。陈述同时给出每组观测的残差均方根（rms），使"拟合得上"成为测得的事实，而不是一个说法。拟合通过第 4.4 节的各项检验时条目确定。
+
+- **S2 `z12.star_frame`** (target: `certain`, measurement). Over 1977–1996, the star frame of these places turns, relative to the frame in which the fitted motions need no rotation, by less than `Ω_max` arcsec per year about any axis. This is Z11's frontier exit for `z11.star_frame` ("a dynamical comparison"), for the frame of these catalogues and this epoch; Z11's entry itself (about the frames of the 1730s and 1900) is not changed. Certain under the same gates.
+  **S2 `z12.star_frame`**（目标：`certain`，测量）。1977–1996 年间，这些位置的恒星参考架相对于"拟合出的运动不需要任何转动"的那个参考架，绕任何轴每年转动小于 `Ω_max` 角秒。这就是 Z11 为 `z11.star_frame` 写下的出口（"动力学比较"），只针对这些星表的参考架与这个时代；Z11 自己的条目（关于 18 世纪 30 年代与 1900 年前后的参考架）不改动。检验同上，通过时确定。
+
+- **S3 `z12.earth_orbit`** (target: `certain`, derivation from S2). The fitted path of the Earth-Moon barycentre over 1977–1996 stays within `D_max` km of one fixed ellipse with the Sun at a focus, its rate of sweeping area about the Sun stays constant to within `ε_area`, and its semi-major axis a_E (in the unit U of section 4.2) and eccentricity e_E lie in stated intervals. Kepler's first two laws for Earth's orbit are thereby measured, to a stated tolerance, for this epoch; Z11's `z11.au` needed them as `H`.
+  **S3 `z12.earth_orbit`**（目标：`certain`，由 S2 推出）。1977–1996 年间拟合出的地月质心（Earth-Moon barycentre）路径与一个太阳位于焦点的固定椭圆之差不超过 `D_max` 千米，绕太阳扫过面积的速率在 `ε_area` 以内保持不变，半长轴 a_E（以第 4.2 节的单位 U 计）与偏心率 e_E 落在给定区间内。这样开普勒第一、第二定律对地球轨道就在给定的容差内、对这个时代被测出来了；Z11 的 `z11.au` 需要它们作为 `H`。
+
+- **S4 `z12.light_time`** (target: `certain`, measurement). The places show the delay of light from each planet: a planet is seen where it was when the light left it. Fitting that delay as one constant (the time light takes per unit of distance) gives the time light takes to cross Earth's semi-major axis, between `T_lo` and `T_hi` seconds. This is Rømer's method applied to every planet at once.
+  **S4 `z12.light_time`**（目标：`certain`，测量）。这些位置显示出来自每颗行星的光的延迟：看到的行星位于光离开它时它所在的地方。把这个延迟当作一个常数（光走过单位距离所需的时间）来拟合，就得到光走过地球轨道半长轴所需的时间，介于 `T_lo` 与 `T_hi` 秒之间。这就是罗默（Rømer）的方法，一次用到所有行星上。
+
+- **S4 `z12.au_km`** (target: `certain`, derivation). With the speed of light (K02, the SI value), the astronomical unit, Earth's semi-major axis over 1977–1996, lies between `AU_lo` and `AU_hi` km.
+  **S4 `z12.au_km`**（目标：`certain`，推导）。用光速（K02，SI 值），1977–1996 年地球轨道的半长轴即天文单位介于 `AU_lo` 与 `AU_hi` 千米之间。
+
+- **S5 `z12.sun_gm`** (target: `certain`, derivation). The Sun's gravitational parameter, defined as its acceleration at Earth's semi-major axis times the square of that distance, lies between `GM_lo` and `GM_hi` km³ s⁻². **`z12.sun_mass`** (target: `certain`): with the constant of gravitation G measured in laboratories (K03, CODATA 2022, cited and not recomputed, section 3), the Sun's mass lies between `M_lo` and `M_hi` kg.
+  **S5 `z12.sun_gm`**（目标：`certain`，推导）。太阳的引力参数（gravitational parameter）定义为它在地球轨道半长轴处产生的加速度乘以该距离的平方，介于 `GM_lo` 与 `GM_hi` km³ s⁻² 之间。**`z12.sun_mass`**（目标：`certain`）：用实验室测得的引力常数 G（K03，CODATA 2022，引用、未复算，见第 3 节），太阳质量介于 `M_lo` 与 `M_hi` 千克之间。
+
+- **S6 `z12.planet_masses`** (target: `certain`). Two independent routes to the planets' constants: (a) from the planets' pulls on one another in the S2 fit, the ratio of each planet's constant to the Sun's; (b) from the orbits of moons around Jupiter (Callisto, Ganymede), Saturn (Titan, Iapetus) and Uranus (Oberon), measured by the Carlsberg Meridian Circle (CMC), the same ratio for those three planets. For a planet with both, the two intervals must overlap; the entry states route (a) for every planet whose lower end is above zero, and route (b) where it exists, and gives masses in kg with G.
+  **S6 `z12.planet_masses`**（目标：`certain`）。得到行星常数的两条独立路线：(a) 由 S2 拟合中行星之间的相互牵引，得到每颗行星的常数与太阳常数之比；(b) 由卡尔斯伯格子午环（Carlsberg Meridian Circle, CMC）测得的木星卫星（木卫四 Callisto、木卫三 Ganymede）、土星卫星（土卫六 Titan、土卫八 Iapetus）与天王星卫星（天卫四 Oberon）的轨道，得到这三颗行星的同一个比值。两条路线都有的行星，两个区间必须重叠；条目对下端大于零的每颗行星写出路线 (a)，有路线 (b) 时一并写出，并用 G 给出以千克计的质量。
+
+- **`z12.law_beyond`** (frontier, inference). The target beyond it: the same law, with q in the S2 interval, governs bodies beyond Neptune's distance and outside the Solar System. `H` here; it needs orbits measured at those distances (the frontier of the framework's Z12: "gravity beyond the Solar System").
+  **`z12.law_beyond`**（边界，推理）。边界之外的目标：同样的定律（q 在 S2 的区间内）也支配海王星距离以外以及太阳系以外的天体。它在这里是 `H`；需要在那些距离上测得的轨道（总纲 Z12 的边界："太阳系之外的引力"）。
+
+- **`z12.index_precision`** (frontier, measurement). The target beyond it: an interval for q narrower than S2's. What limits it is named from the run: the statistical part or the largest variant of section 4.5.
+  **`z12.index_precision`**（边界，测量）。边界之外的目标：比 S2 更窄的 q 区间。限制它的是什么由运行给出：统计部分，或第 4.5 节中影响最大的变体。
+
+Comparison with Z11 (pre-registered): Z11's certain longitude-averaged distance for the 1730s, 107.4–185.1 million km, must contain the semi-minor axis implied by `z12.au_km` and e_E (a√(1−e²), at both ends of our interval). If it does not, both are reported and the cause is investigated before anything else; `z12.au_km` is then demoted to a measurement frontier until the cause is known.
+
+与 Z11 的对照（预注册）：Z11 确定的 18 世纪 30 年代按黄经平均的距离 1.074–1.851 亿千米，必须包含由 `z12.au_km` 与 e_E 推出的半短轴（a√(1−e²)，取我们区间的两端）。若不包含，两者都报告，并先查明原因；在原因查明之前，`z12.au_km` 降级为测量边界。
+
+### 2.2 Elimination · 排除法
+
+Not used. The family of forces is not chosen by eliminating alternatives: its index is measured, and how well the family fits is reported.
+
+不使用。力的模型族不是靠排除其他可能选出来的：它的指数是测出来的，模型族拟合得多好也如实报告。
+
+### 2.3 Narrowing of the framework goal · 对总纲目标的收窄
+
+The framework's Z12 goal lists "light travel times". This unit measures one: the light time across Earth's semi-major axis (S4). The light times to the other planets follow from it and their distances in U and are reported, not entered. The framework's goal "planet masses from their moons" is route (b) of S6; route (a), from mutual pulls, is added because the same fit yields it.
+
+总纲 Z12 的目标列出"光行时间"。本单元测其中一个：光走过地球轨道半长轴的时间（S4）。到其他行星的光行时间由它与这些行星以 U 计的距离得出，只报告，不入账本。总纲目标"由卫星测行星质量"就是 S6 的路线 (b)；路线 (a)（由相互牵引得到）是同一个拟合顺带给出的，所以一并加上。
+
+### 2.4 Dialogue layer · 对话层
+
+After the run, and not as input, three comparisons are made and recorded as dialogue verdicts (framework v2):
+
+运行之后（不作为输入）做三项对照，记为对话判定（dialogue verdict）（总纲 v2）：
+
+- **D1 `z12.dlg_de440`**: the astronomical unit of the IAU (149 597 870.7 km, a defined number since 2012), the Sun's GM of the JPL ephemeris DE440 (132 712 440 041.279 km³ s⁻²), and the planetary mass ratios of the IAU 2009 system, against our intervals. Verdict `proved` if every one lies inside, `refuted` (and investigated) if any lies outside.
+  **D1 `z12.dlg_de440`**：IAU 的天文单位（149 597 870.7 km，2012 年起是定义值）、JPL 历表 DE440 的太阳 GM（132 712 440 041.279 km³ s⁻²）与 IAU 2009 系统的行星质量比，对照我们的区间。全部在区间内判 `proved`；任何一个在区间外判 `refuted`（并查明原因）。
+- **D2 `z12.dlg_frame_spin`**: the Hipparcos catalogue's frame was tied to the extragalactic frame to ±0.25 mas per year (Kovalevsky et al. 1997); our dynamical bound on the star frame's rotation is compared with it. Verdict `extended` (two independent routes to the same frame property).
+  **D2 `z12.dlg_frame_spin`**：依巴谷（Hipparcos）星表的参考架与河外参考架的连接精度为每年 ±0.25 mas（Kovalevsky 等 1997）；把我们由动力学得到的恒星参考架转动上限与它比较。判 `extended`（同一参考架性质的两条独立路线）。
+- **D3 `z12.dlg_perihelion`**: general relativity (K11, not earned until Z43) advances Mercury's perihelion by about 43″ per century, which a power-law force would mimic with q − 2 ≈ 1.6 × 10⁻⁷. Verdict `beyond_frontier` if our q interval is wider than that, otherwise `extended`.
+  **D3 `z12.dlg_perihelion`**：广义相对论（K11，要到 Z43 才挣得）使水星近日点每世纪前进约 43″，幂律力要用 q − 2 ≈ 1.6 × 10⁻⁷ 才能模仿。如果我们的 q 区间比这更宽，判 `beyond_frontier`，否则判 `extended`。
+
+### 2.5 Exploration layer · 探索层
+
+Reported only, no ledger entries:
+
+只报告，不入账本：
+
+- **X1 · The asteroids obey the same law.** The thirteen minor planets in W1J00/W2J00 (Ceres, Pallas, Vesta and ten others), as massless bodies in the field of the S2 fit with every S2 parameter held, each fitted for its own initial position and velocity only; their residual rms is compared with that of the planets.
+  **X1 · 小行星服从同一定律。** W1J00/W2J00 中的十三颗小行星（谷神星 Ceres、智神星 Pallas、灶神星 Vesta 等），作为无质量天体放进 S2 拟合出的引力场中，S2 的参数全部固定，每颗只拟合自己的初始位置与速度；把它们的残差均方根与行星的比较。
+- **X2 · Earth's orbit against Z11's Sun-size measurement.** The ratio of the largest to the smallest Earth-Sun distance over a year from our orbit, against Z11's `z11.orbit_shape` (1.031–1.0371, from the Sun's apparent size in 2020).
+  **X2 · 地球轨道对照 Z11 的太阳视大小测量。** 由我们的轨道得到一年中最大与最小日地距离之比，对照 Z11 的 `z11.orbit_shape`（1.031–1.0371，由 2020 年太阳的视大小得到）。
+
+## 3. Data (with size estimate) · 数据（附大小估计）
+
+All data are fetched through `ctx.http` and cached; together about 13 MB, well below the study budget of 200 MB.
+
+所有数据都经 `ctx.http` 取得并缓存；合计约 13 MB，远低于每个研究 200 MB 的预算。
+
+| Input · 输入 | Source · 来源 | Size · 大小 | Raw or processed; models used in processing; earned? · 原始还是处理产品；处理中用到的模型；是否已挣得 |
+|---|---|---|---|
+| W1J00 solar-system places (Sun, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune; 1977-09 to 1982-08) · W1J00 太阳系天体位置 | CDS I/334 `w1j00sol.dat` (Rafferty, Holdenried & Urban 2016) | 4383 rows, 307 kB | Processed: transit-circle readings reduced to apparent places of date, made consistent with Hipparcos. (i) The rotation to the equator and equinox of date (IAU 1976 precession, IAU 1980 nutation) was applied to the reference stars; we undo it, so it cancels (variant V1 bounds the case that USNO used IAU 2006/2000A). (ii) Annual aberration and light deflection of the reference stars were computed by USNO with an ephemeris Earth velocity; they reach the planets' places through the calibration, so we fit the aberration as a nuisance parameter (τ_ab) whose value is never used; deflection is bounded by variant V3. (iii) Diurnal parallax and aberration were removed with the planet's ephemeris distance and Earth's radius (geocentric places): at most about 25″ for Mars at its closest, a function of 1/Δ that does not mimic the light-time signal; not modelled, bounded through V3 and V5. (iv) Limb and centre-of-light measurements were reduced to the centre with semi-diameters and phases computed from an ephemeris: variant V5 drops the single-limb observations, V3 adds free phase terms. Light-time, orbital motion and the planets' positions themselves are observed, not computed. None of these processing models is earned; none is about the force law, the light time or the masses, and each is either undone, fitted freely, or bounded by a variant. · 处理产品：子午环读数归算为当日视位置，并与依巴谷一致。(i) 转到当日赤道与春分点的旋转（IAU 1976 岁差、IAU 1980 章动）施加在参考星上，我们把它撤销，因此相互抵消（变体 V1 界定 USNO 若用了 IAU 2006/2000A 的情形）。(ii) 参考星的周年光行差与光线偏折由 USNO 用历表的地球速度算出，通过定标进入行星位置，所以我们把光行差作为冗余参数（nuisance parameter）τ_ab 自由拟合，其值从不使用；偏折由变体 V3 界定。(iii) 周日视差与周日光行差用行星的历表距离与地球半径扣除（地心位置）：火星最近时至多约 25″，是 1/Δ 的函数，与光行时间的信号形状不同；不建模，由 V3、V5 界定。(iv) 测边缘与测光心的观测用历表算出的视半径与位相归算到中心：变体 V5 去掉单边缘观测，V3 加上自由的位相项。光行时间、轨道运动以及行星位置本身是观测到的，不是算出来的。这些处理模型都没有挣得；它们都与力的规律、光行时间或质量无关，而且每一个要么被撤销，要么被自由拟合，要么由变体界定。 |
+| W2J00 solar-system places (Mars, Jupiter, Saturn, Uranus, Neptune; 1985-04 to 1996-02; Washington six-inch and Black Birch seven-inch) · W2J00 太阳系天体位置 | CDS I/334 `w2j00sol.dat` | 11 566 rows (5048 planets), 740 kB | As W1J00. · 同 W1J00。 |
+| CMC solar-system places (Callisto, Ganymede, Titan, Iapetus, Oberon; S6b) · CMC 太阳系天体位置 | CDS I/256 `planet.dat.gz` (Carlsberg Meridian Catalogues 1–11) | 25 848 rows (moons 1436), 0.6 MB gzip | As W1J00 ("apparent geocentric, 1976 IAU reference system"); times in TT. The moon's place minus the planet's is formed against our own planet model from S2, not an ephemeris. · 同 W1J00（"当日视地心位置，IAU 1976 参考系统"）；时间为地球时。卫星位置减去行星位置时，行星用的是我们 S2 自己的模型，不是历表。 |
+| UT1 − UTC, daily · 每日 UT1 − UTC | IERS EOP 20 C04 `eopc04.1962-now` | 23 710 rows, 5.2 MB | Earth rotation measured against stars and, from the 1980s, quasars (VLBI); K01 timekeeping, pipeline trust. Used only to turn UT1 into TT; variant V2 drops it. · 相对恒星、20 世纪 80 年代起相对类星体（甚长基线干涉 VLBI）测得的地球自转；K01 计时，信任管线。只用来把 UT1 换成 TT；变体 V2 不用它。 |
+| Leap seconds · 闰秒 | IERS `Leap_Second.dat` | 2 kB | Clock bookkeeping (K01). · 时钟记录（K01）。 |
+| Start values of the orbits · 轨道的初值 | Approximate J2000 mean elements (Standish, "Keplerian elements for approximate positions of the major planets", JPL SSD), typed into `s12_orbits.py` | 8 × 6 numbers | **Search start only** (AGENTS.md section 2): the start is perturbed by about 1000 times the final uncertainty and the result must not change (section 4.3). Masses, light time, aberration and frame rotation start at zero; q starts at 2. · **只作搜索起点**（AGENTS.md 第二条）：起点被扰动约为最终不确定度的 1000 倍，结果必须不变（第 4.3 节）。质量、光行时间、光行差与参考架转动从零开始；q 从 2 开始。 |
+| Constant of gravitation G · 引力常数 G | CODATA 2022: 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻² | 1 number | **Cited, not recomputed**: torsion-balance raw data are not public in a form we can reduce; K03 (L). Only S5's mass and S6's masses in kg use it. · **引用、未复算**：扭秤（torsion balance）的原始数据没有以我们能归算的形式公开；K03（L）。只有 S5 的质量与 S6 以千克计的质量用到它。 |
+| Speed of light · 光速 | SI defining constant, 299 792 458 m/s; K02 as earned in Z11 | 1 number | Definition. · 定义值。 |
+| Comparison values (dialogue only) · 对照值（只用于对话层） | IAU 2012 B2 (AU); Park et al. 2021, AJ 161, 105 (DE440 GM☉); IAU 2009 system (Luzum et al. 2011, CeMDA 110, 293); Kovalevsky et al. 1997, A&A 323, 620 | — | Never inputs. · 从不作为输入。 |
+
+Format checks before this pre-registration (log.md): record counts per object in all three catalogues, the byte layout of the first lines, and the first lines of the C04 file. No position was fitted or plotted.
+
+本预注册之前的格式检查（log.md）：三个星表中每个天体的记录数、前几行的字节格式，以及 C04 文件的前几行。没有拟合或画出任何位置。
+
+## 4. Method · 方法
+
+### 4.1 The chain from Z11 · 从 Z11 出发的推理链
+
+Z11 gave angles and clocks (K01), the finite and isotropic speed of light (K02), the star frame as a working reference (`z11.star_frame`, `H` there), and the sidereal year. This unit needs no number from Z11: the unit of length U is fixed by a convention (4.2), the kilometre scale comes from the light time (S4), and Z11's distance is used only as the comparison of 2.1.
+
+Z11 给出了角度与时钟（K01）、有限且各向同性的光速（K02）、作为工作参照的恒星参考架（`z11.star_frame`，在那里是 `H`）以及恒星年。本单元不需要 Z11 的任何数字：长度单位 U 由一个约定确定（4.2），千米尺度来自光行时间（S4），Z11 的距离只用于第 2.1 节的对照。
+
+### 4.2 The family of motions and the observation model · 运动的模型族与观测模型
+
+Bodies: the Sun and eight bodies, Mercury, Venus, the Earth-Moon barycentre (EMB), Mars, Jupiter, Saturn, Uranus and Neptune, with positions r_i relative to the Sun. Each body has a constant μ_i ≥ 0 (written as the ratio μ_i/μ☉), and the acceleration of body i is
+
+天体：太阳与八个天体——水星、金星、地月质心（EMB）、火星、木星、土星、天王星、海王星，位置 r_i 相对于太阳。每个天体有一个常数 μ_i ≥ 0（写成比值 μ_i/μ☉），天体 i 的加速度为
+
+  r̈_i = −(μ☉ + μ_i) r_i |r_i|^−(q+1) + Σ_{j≠i} μ_j [ (r_j − r_i) |r_j − r_i|^−(q+1) − r_j |r_j|^−(q+1) ],
+
+the heliocentric form of pairwise attractions μ_j d^−q (the last term is the Sun's own acceleration toward body j). One q for all pairs. Angles alone cannot fix a length, so the unit U is defined by the convention μ☉ = (2π/365.25)² U³ d⁻² (if q were exactly 2, a circular orbit of radius 1 U around the Sun alone would take 365.25 days); every reported length is a ratio to U, and kilometres come only from S4. Time is TT in days from t₀ = JD 2 446 800.5 (1987 January 23).
+
+这是成对吸引 μ_j d^−q 的日心形式（最后一项是太阳自身被天体 j 吸引的加速度）。所有成对作用用同一个 q。只用角度定不了长度，所以长度单位 U 由约定 μ☉ = (2π/365.25)² U³ d⁻² 定义（若 q 恰为 2，只绕太阳的半径 1 U 的圆轨道周期为 365.25 天）；报告的每个长度都是与 U 的比，千米只来自 S4。时间为 TT，从 t₀ = JD 2 446 800.5（1987 年 1 月 23 日）起以天计。
+
+Integration: fixed-step eighth-order Runge–Kutta (the coefficients of Dormand–Prince 8(5,3)), step 1 day, forward and backward from t₀; positions between steps by quintic Hermite interpolation. On a two-body orbit of Mercury this reproduces Kepler's solution to 3 × 10⁻¹⁰ over 3400 days (section 4.8).
+
+积分：定步长八阶龙格–库塔（Runge–Kutta）法（Dormand–Prince 8(5,3) 的系数），步长 1 天，从 t₀ 向前、向后积分；步与步之间用五次埃尔米特（Hermite）插值。对水星的二体轨道，在 3400 天内与开普勒解相差 3 × 10⁻¹⁰（第 4.8 节）。
+
+The observer is the geocentre G(t) = EMB(t) + δ(t). The geocentre's offset from the barycentre, δ, is the Moon's pull, modelled with free amplitudes and frequencies found from the data (4.3): three-dimensional cosine and sine vectors at four frequencies, ω_s (the month), ω_d (a second month for the tilt of the Moon's path), ω_s + ω_a and ω_s − ω_a (the ellipse of the Moon's path); 24 amplitudes and 3 frequencies.
+
+观测者在地心 G(t) = EMB(t) + δ(t)。地心相对于质心的偏移 δ 是月球的牵引，用自由的幅度与由数据找出的频率建模（4.3）：在四个频率上的三维余弦、正弦向量——ω_s（一个月）、ω_d（第二个"月"，对应月球路径的倾斜）、ω_s + ω_a 与 ω_s − ω_a（月球路径的椭圆）；共 24 个幅度与 3 个频率。
+
+A place at time t is the direction from G(t) to the body at the retarded time t − τ |r_b(t − τ…) − G(t)| (three iterations; τ, in days per U, is the light-time constant of S4; for the Sun r = 0). It is then displaced by the aberration nuisance term τ_ab (V_G − (u·V_G) u), with V_G the geocentre's velocity, and turned by the star frame's rotation ω (t − t₀), a free three-vector. Residuals are (α_obs − α) cos δ and δ_obs − δ in arcsec, minus a free constant offset per body, group and coordinate for the bodies with disks (Sun, Mercury, Venus, Mars, Jupiter, Saturn); Uranus and Neptune have none and anchor the frame. Groups: W1J00 (six-inch, Washington), W2J00 six-inch (Washington), W2J00 seven-inch (Black Birch). An observation that gives only one coordinate contributes only that one.
+
+时刻 t 的位置是从 G(t) 指向天体在推迟时刻 t − τ |r_b(t − τ…) − G(t)| 的方向（迭代三次；τ 以天/U 计，是 S4 的光行时间常数；太阳 r = 0）。然后加上光行差冗余项 τ_ab (V_G − (u·V_G) u)（V_G 为地心速度），再按恒星参考架的转动 ω (t − t₀) 旋转，ω 是一个自由的三维向量。残差为 (α_obs − α) cos δ 与 δ_obs − δ，以角秒计，再减去有圆面的天体（太阳、水星、金星、火星、木星、土星）每个天体、每组、每个坐标一个自由常数偏移；天王星与海王星没有偏移，作为参考架的锚。分组：W1J00（华盛顿六英寸）、W2J00 六英寸（华盛顿）、W2J00 七英寸（Black Birch）。只给出一个坐标的观测只贡献那一个。
+
+Free parameters: 48 initial positions and velocities at t₀, q, 8 mass ratios, τ, τ_ab, ω (3), the Moon (27), and the offsets (24). The light-time constant τ and the aberration term τ_ab are separate parameters on purpose: the aberration in the places is put in by the reductions (section 3) and its value is never used; the light time is observed.
+
+自由参数：t₀ 时刻的 48 个位置与速度、q、8 个质量比、τ、τ_ab、ω（3 个）、月球项（27 个）以及偏移（24 个）。光行时间常数 τ 与光行差项 τ_ab 有意分成两个参数：位置中的光行差是归算放进去的（第 3 节），它的值从不使用；光行时间是观测到的。
+
+### 4.3 Fitting, start and uniqueness · 拟合、起点与唯一性
+
+1. **Fit**: Levenberg–Marquardt on the weighted residuals; the Jacobian by forward differences, all parameters at once in one batched integration. Converged when χ² changes by less than 10⁻⁴ of itself; at most 40 iterations.
+   **拟合**：对加权残差做列文伯格–马夸特（Levenberg–Marquardt）迭代；雅可比矩阵（Jacobian）用前向差分，所有参数在一次成批积分中同时计算。χ² 的相对变化小于 10⁻⁴ 即收敛；最多 40 次迭代。
+2. **Start**: the approximate elements of section 3 (search start only), μ_i = 0, τ = τ_ab = 0, ω = 0, q = 2, offsets 0, Moon amplitudes 0. First fit without the Moon terms.
+   **起点**：第 3 节的近似根数（只作搜索起点），μ_i = 0，τ = τ_ab = 0，ω = 0，q = 2，偏移为 0，月球幅度为 0。第一次拟合不带月球项。
+3. **The Moon from the data**: with the orbits held, the frequency ω_s is searched over periods 5–60 days on a grid of step 0.1/span in frequency, refitting the six amplitudes at each grid point by linear least squares; the minimum is taken if the next-lowest local minimum is higher by Δχ² ≥ 100 (else the run stops, frontier). Then ω_d with its six amplitudes, over periods 0.9–1.1 times 2π/ω_s, and then ω_a (the two terms ω_s ± ω_a together) over the same window; a term whose minimum is not unique by the same rule is left out and reported. Then everything is refined together.
+   **由数据找月球**：固定轨道，在周期 5–60 天范围内、按频率步长 0.1/时间跨度的网格搜索 ω_s，每个网格点用线性最小二乘重新拟合六个幅度；若次低的局部极小比最小值高 Δχ² ≥ 100，就取这个最小值（否则运行停止，记为边界）。然后在 2π/ω_s 的 0.9–1.1 倍周期范围内搜索 ω_d 及其六个幅度，再在同一范围内搜索 ω_a（ω_s ± ω_a 两项一起）；按同一规则不唯一的项不放进模型，并如实报告。然后所有参数一起细化。
+4. **Uniqueness of the solution**: three more starts, with every initial position and velocity multiplied by (1 + 3 × 10⁻⁴ g), g standard normal (seeds 1, 2, 3; about 60″ in direction, a thousand times the expected final uncertainty) and q started at 2 ± 0.002 (+, −, +), each fitted through steps 1–3. Pass: at least two of the three reach a χ² within 0.1% of the primary's and agree with it in q, τ and every mass ratio to within 0.2σ, and none reaches a χ² lower by more than 0.1%. Otherwise the run stops (frontier).
+   **解的唯一性**：另取三个起点，把每个初始位置与速度乘以 (1 + 3 × 10⁻⁴ g)，g 为标准正态（种子 1、2、3；方向上约 60″，是预期最终不确定度的一千倍），q 从 2 ± 0.002（+、−、+）开始，每个都走一遍第 1–3 步。通过条件：三个中至少两个的 χ² 与主拟合相差不超过 0.1%，并且 q、τ 与每个质量比与主拟合相差不超过 0.2σ；没有一个的 χ² 比主拟合低 0.1% 以上。否则运行停止（边界）。
+
+### 4.4 Weights, clipping and stop rules · 权重、剔除与停止规则
+
+Each group-body-coordinate set g has its own σ_g = 1.4826 × median absolute residual. Residuals beyond 5σ_g are clipped; weights and clipping are re-estimated and the fit repeated until the clipped set does not change (at most five rounds). The run **stops** (all S2–S6 entries become measurement frontiers, with diagnostics reported) if: (a) more than 2% of all coordinates are clipped, or more than 5% in any set with at least 20 coordinates; (b) any such set has σ_g > 1.5″; (c) the fit does not converge; (d) the Moon search or uniqueness of 4.3 fails.
+
+每个"组—天体—坐标"集合 g 有自己的 σ_g = 1.4826 × 残差绝对值的中位数。超过 5σ_g 的残差剔除；重新估计权重与剔除并重新拟合，直到被剔除的集合不再变化（最多五轮）。出现以下情况时运行**停止**（S2–S6 的所有条目都成为测量边界，并报告诊断）：(a) 被剔除的坐标超过全部的 2%，或在任何至少有 20 个坐标的集合中超过 5%；(b) 任何这样的集合 σ_g > 1.5″；(c) 拟合不收敛；(d) 4.3 的月球搜索或唯一性检验不通过。
+
+### 4.5 Intervals: σ, variants and floors · 区间：σ、变体与下限
+
+σ of a parameter is its standard error from the weighted fit's covariance, multiplied by an inflation factor F for errors correlated in time: for each set g, residuals are averaged in 10-day bins, χ²_bin = Σ_b n_b m_b² / (σ_g² N_bins); F = max over sets with at least 10 bins of √max(1, χ²_bin). The interval of every quantity x is x ± (5σ_x + δ_x), where δ_x is the largest |x_V − x| over the variants below, each a complete refit started from the primary solution:
+
+参数的 σ 是加权拟合协方差给出的标准误差，再乘以一个针对时间相关误差的放大因子 F：对每个集合 g，把残差按 10 天分箱平均，χ²_bin = Σ_b n_b m_b² / (σ_g² N_bins)；F 取所有至少有 10 个箱的集合中 √max(1, χ²_bin) 的最大值。每个量 x 的区间为 x ±（5σ_x + δ_x），δ_x 是下列各变体中 |x_V − x| 的最大值，每个变体都是从主解出发的完整重拟合：
+
+| Variant · 变体 | What it changes · 改动 | Bounds · 界定什么 |
+|---|---|---|
+| V0 | step 0.5 day · 步长 0.5 天 | numerical integration · 数值积分 |
+| V1 | undo IAU 2006/2000A instead of IAU 1976/1980 · 撤销 IAU 2006/2000A 而不是 IAU 1976/1980 | which precession-nutation USNO used · USNO 用了哪种岁差章动 |
+| V2 | UT1 as the time argument (no ΔT) · 以 UT1 为时间（不加 ΔT） | the time scale · 时间尺度 |
+| V3 | free phase term per disk planet (displacement toward the Sun's direction, ∝ (1 − cos i)/Δ) and one common term ∝ cot(E/2) along the direction from the Sun · 每颗有圆面的行星一个自由位相项（朝太阳方向的位移，∝ (1 − cos i)/Δ），以及一个共同项 ∝ cot(E/2)，沿背离太阳的方向 | disk reductions, deflection · 圆面归算、偏折 |
+| V4 | no per-body offsets (only the Sun's) · 去掉每个天体的偏移（只保留太阳的） | the offsets themselves · 偏移本身 |
+| V5 | drop single-limb Venus (P, F, N, S) and Saturn ring (R) observations · 去掉金星的单边缘观测（P、F、N、S）与土星光环观测（R） | semi-diameter reductions · 视半径归算 |
+| V6 | add Ceres, Pallas and Vesta as massive bodies with free constants, fitted to their own W1J00/W2J00 places · 把谷神星、智神星、灶神星作为有质量的天体加入，常数自由，并用它们自己的 W1J00/W2J00 位置拟合 | the asteroids' pull · 小行星的牵引 |
+| V7 | clip at 4σ_g instead of 5σ_g · 按 4σ_g 而不是 5σ_g 剔除 | the clipping rule · 剔除规则 |
+
+δ_x and the variant that sets it are reported for every quantity. The variants do not change the stop rules: a variant that fails 4.4 (a)–(c) is reported and its δ is taken as infinite, which makes every interval unbounded and the entries measurement frontiers.
+
+每个量都报告 δ_x 以及决定它的那个变体。变体不改变停止规则：某个变体不满足 4.4 的 (a)–(c) 时如实报告，它的 δ 取无穷大，这使所有区间无界，条目成为测量边界。
+
+### 4.6 From the fit to the entries · 由拟合到条目
+
+- **S2**: q_lo, q_hi from 4.5. Ω_max = the largest over the three axes of max(|ω_lo|, |ω_hi|), in arcsec per year.
+  **S2**：q_lo、q_hi 由 4.5 得出。Ω_max = 三个轴中 max(|ω_lo|, |ω_hi|) 的最大值，以角秒/年计。
+- **S3**: from the fitted EMB path sampled daily over 1977-09 to 1996-02: the ellipse with the Sun at a focus that best fits the path in the least-squares sense (five parameters plus the plane); D_max = the largest distance of the path from it, in U, converted to km with the upper end of AU; ε_area = (max − min)/mean of the areal rate |r × v|; a_E = (r_max + r_min)/2 and e_E = (r_max − r_min)/(r_max + r_min) with r_max, r_min the mean over years of each year's largest and smallest Sun-EMB distance. Intervals: value ± (5σ + δ) with σ by propagating the covariance through these functions (finite differences over the parameters) and δ over the variants.
+  **S3**：在 1977-09 至 1996-02 期间逐日取样拟合出的 EMB 路径：以最小二乘意义最贴合路径、太阳位于焦点的椭圆（五个参数加上轨道平面）；D_max = 路径与它的最大距离，以 U 计，用 AU 的上端换算为千米；ε_area = 面积速率 |r × v| 的（最大 − 最小）/平均；a_E = (r_max + r_min)/2，e_E = (r_max − r_min)/(r_max + r_min)，其中 r_max、r_min 为每年最大与最小日–EMB 距离在各年上的平均。区间：值 ±（5σ + δ），σ 通过这些函数传播协方差（对参数做有限差分），δ 取各变体。
+- **S4**: T = τ a_E × 86 400 s; interval from τ's and a_E's intervals (monotone). AU = c T.
+  **S4**：T = τ a_E × 86 400 s；区间由 τ 与 a_E 的区间得出（单调）。AU = c T。
+- **S5**: GM☉ = μ☉ a_E^(2−q) (AU_km/a_E)³ / 86 400² km³ s⁻², at the least favourable ends of AU, a_E and q. M☉ = GM☉/G with G at CODATA 2022 ± 5σ.
+  **S5**：GM☉ = μ☉ a_E^(2−q) (AU_km/a_E)³ / 86 400² km³ s⁻²，取 AU、a_E 与 q 的最不利端。M☉ = GM☉/G，G 取 CODATA 2022 ± 5σ。
+- **S6 (a)**: μ_i/μ☉ intervals from 4.5. **(b)**: for each moon, observations within the span of the S2 fit, their places undone to the star frame as in S1, minus the planet's place from the S2 solution at the same retarded time (so the planet's light time and the aberration term cancel to first order); the offset fitted by a Kepler ellipse about the planet with free elements, free constant μ_p of the planet, free linear drifts of the pericentre and node, and a free constant offset per coordinate; weights, clipping and stop rules as in 4.4 per moon. μ_p/μ☉ for each moon is value ± (5σ + δ), δ being the largest change when the planet comes from each S2 variant instead of the primary, plus 10⁻⁴ of itself for the moon's own mass and the planet's flattening (Ganymede, the heaviest moon, is 7.8 × 10⁻⁵ of Jupiter; the flattening's effect on the mean motion is (3/2) J₂ (R/a)² ≈ 3 × 10⁻⁵ for Callisto: cited sizes for the floor only, dialogue-level). A planet's route-(b) interval is the intersection of its moons' intervals; if empty, route (b) for that planet is a measurement frontier. Masses in kg = (μ_p/μ☉) M☉ at the least favourable ends.
+  **S6 (a)**：μ_i/μ☉ 的区间由 4.5 得出。**(b)**：对每颗卫星，取 S2 拟合时间范围内的观测，像 S1 一样把位置撤销到恒星参考架，减去 S2 解中行星在同一推迟时刻的位置（这样行星的光行时间与光行差项在一阶上抵消）；偏移用绕行星的开普勒椭圆拟合，根数自由、行星常数 μ_p 自由、近心点与交点的线性漂移自由，每个坐标一个自由常数偏移；权重、剔除与停止规则按 4.4 对每颗卫星分别执行。每颗卫星的 μ_p/μ☉ 为值 ±（5σ + δ），δ 是行星改由各个 S2 变体给出时的最大变化，再加上自身的 10⁻⁴，代表卫星自身质量与行星扁率（木卫三是最重的卫星，为木星的 7.8 × 10⁻⁵；扁率对木卫四平均运动的影响为 (3/2) J₂ (R/a)² ≈ 3 × 10⁻⁵：这些量级只用来定下限，属于对话层）。一颗行星路线 (b) 的区间是它各卫星区间的交集；交集为空时，该行星的路线 (b) 为测量边界。以千克计的质量 = (μ_p/μ☉) M☉，取最不利端。
+- **Cross-check of S6**: for Jupiter, Saturn and Uranus, routes (a) and (b) must overlap; if not, both are reported and that planet's mass becomes a measurement frontier until the cause is known.
+  **S6 的交叉检验**：木星、土星、天王星的路线 (a) 与 (b) 必须重叠；不重叠时两者都报告，在原因查明之前该行星的质量成为测量边界。
+
+### 4.7 Ledger and Lean · 账本与 Lean
+
+Every certain entry has a Lean module in `ledger/` in the form of Z11's (fixed blocks of `_template_ledger`; premises `OBS`/`LAW`/`DER`/`MATH`, numbers bound to `results/` by `NUM[...]`); the arithmetic is done in Python and checked by `test_conclusions.py`. Inputs: `O` for the catalogue places (pipeline trust of the reductions, with the audit of section 3) and for C04; `L` K02 for the light time (one finite speed of light along every path) and the SI value of c; `L` K03 for G; `M` for the fit and integration; `DER` for later steps. `z12.law_beyond` carries an `H` input and is an inference frontier.
+
+每个确定条目在 `ledger/` 中有一个 Lean 模块，形式与 Z11 相同（`_template_ledger` 的固定代码块；前提为 `OBS`/`LAW`/`DER`/`MATH`，数字通过 `NUM[...]` 绑定到 `results/`）；算术在 Python 中完成，由 `test_conclusions.py` 检查。输入：星表位置（信任各项归算，附第 3 节的审计）与 C04 为 `O`；光行时间（每条路径上同一个有限光速）与 c 的 SI 值为 `L` K02；G 为 `L` K03；拟合与积分为 `M`；后面的步骤用 `DER`。`z12.law_beyond` 带一个 `H` 输入，是推理边界。
+
+### 4.8 Checks · 核查
+
+- **Known answer (done before this pre-registration)**: observations simulated at the real times and bodies from approximate elements and standard mass ratios, with Gaussian noise of 0.25″ and a circular Moon term, fitted from a perturbed start (positions and velocities ×(1 + 10⁻⁴ g), masses ×1.05, light time ×1.03): every parameter recovered within 0.6σ; σ(q) = 2.0 × 10⁻⁷, σ(τ)/τ = 0.6%, σ of Jupiter's and Saturn's mass ratios 0.07% and 0.05%; with the frame rotation free, σ(ω) = 6, 27 and 62 mas per year about x, y and z, and σ(q) unchanged. The run repeats this test at the end with the fitted parameters as the truth and the fitted σ_g as noise, and reports the pulls (|pull| > 5 for q, τ or a mass flags the fit).
+  **已知答案（本预注册之前已做）**：在真实的观测时刻与天体上，由近似根数与标准质量比模拟观测，加 0.25″ 高斯噪声与一个圆形的月球项，从扰动过的起点（位置与速度 ×(1 + 10⁻⁴ g)，质量 ×1.05，光行时间 ×1.03）拟合：每个参数都在 0.6σ 以内恢复；σ(q) = 2.0 × 10⁻⁷，σ(τ)/τ = 0.6%，木星与土星质量比的 σ 为 0.07% 与 0.05%；参考架转动自由时，绕 x、y、z 的 σ(ω) 为每年 6、27、62 mas，σ(q) 不变。运行最后以拟合出的参数为真值、拟合出的 σ_g 为噪声重复这项检验并报告拉偏（pull）（q、τ 或某个质量的 |pull| > 5 时标记拟合）。
+- **Residuals plotted**: residuals against time and against the Earth-planet distance for every body (S2, S4), so that the light-time signal and any leftover pattern are visible.
+  **画出残差**：每个天体的残差对时间、对地球与行星距离的图（S2、S4），使光行时间的信号与任何剩余的样式都看得见。
+- **Comparisons**: 2.1 (Z11's distance), 2.4 (dialogue), 2.5 (exploration).
+  **对照**：2.1（Z11 的距离）、2.4（对话层）、2.5（探索层）。
+
+## 5. Results · 结果
+
+To be filled after the run.
+
+运行之后填写。
+
+## 6. Referee notes · 审稿意见
+
+To be filled after the independent review.
+
+独立审稿之后填写。
+
+## 7. Open questions · 开放问题
+
+To be filled after the run.
+
+运行之后填写。
+
+## 8. Exploring via chat · 对话探索
+
+`python -m astrolab explore 015-z12-solar-system-scale-and-gravity --tag <topic> --set KEY=VALUE` overrides `PARAMS` in memory (for example `--set k=3`, `--set step_d=0.5`, `--set pn_model=06`, `--set variants=[]` to skip the variants); outputs go to `explore/<date>-<topic>/` and never touch `results/`.
+
+`python -m astrolab explore 015-z12-solar-system-scale-and-gravity --tag <主题> --set 键=值` 在内存中覆盖 `PARAMS`（例如 `--set k=3`、`--set step_d=0.5`、`--set pn_model=06`、`--set variants=[]` 跳过变体）；输出写到 `explore/<日期>-<主题>/`，不碰 `results/`。
