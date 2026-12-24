@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="t d">
+<title id="t">Kew readings of gamma Draconis, as printed and with their side restored</title>
+<desc id="d">Bradley&#x27;s readings of gamma Draconis at Kew in 1726 and 1727. As printed, the reading is the unsigned distance from the instrument&#x27;s dot and folds back at zero in June 1726; with the side restored it is one smooth yearly swing of about 40 arcseconds.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="469" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="84" y="30" class="lb" text-anchor="start">Kew, gamma Draconis, 1726-1727: the reading folds where the star crosses its dot</text><text x="84" y="46" class="zh" text-anchor="start">Kew，γ Draconis，1726–1727：星越过它的点时，读数折回</text>
+<line x1="84" y1="342.2" x2="690" y2="342.2" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="346.2" class="nt" text-anchor="end">-20″</text>
+<line x1="84" y1="286.6" x2="690" y2="286.6" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="290.6" class="nt" text-anchor="end">-10″</text>
+<line x1="84" y1="231" x2="690" y2="231" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="235" class="nt" text-anchor="end">0</text>
+<line x1="84" y1="175.4" x2="690" y2="175.4" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="179.4" class="nt" text-anchor="end">+10″</text>
+<line x1="84" y1="119.8" x2="690" y2="119.8" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="123.8" class="nt" text-anchor="end">+20″</text>
+<line x1="83.36" y1="370" x2="83.36" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="83.36" y="388" class="nt" text-anchor="middle">1726 Jan</text>
+<line x1="168.58" y1="370" x2="168.58" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="168.58" y="388" class="nt" text-anchor="middle">Apr</text>
+<line x1="254.74" y1="370" x2="254.74" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="254.74" y="388" class="nt" text-anchor="middle">Jul</text>
+<line x1="341.85" y1="370" x2="341.85" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="341.85" y="388" class="nt" text-anchor="middle">Oct</text>
+<line x1="428.97" y1="370" x2="428.97" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="428.97" y="388" class="nt" text-anchor="middle">1727 Jan</text>
+<line x1="514.19" y1="370" x2="514.19" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="514.19" y="388" class="nt" text-anchor="middle">Apr</text>
+<line x1="600.35" y1="370" x2="600.35" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="600.35" y="388" class="nt" text-anchor="middle">Jul</text>
+<line x1="687.46" y1="370" x2="687.46" y2="374" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="687.46" y="388" class="nt" text-anchor="middle">Oct</text>
+<circle cx="84" cy="211.25" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="96.28" cy="178.04" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="134.99" cy="128" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="155.77" cy="114.82" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="169.93" cy="119.34" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="185.04" cy="125.41" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="185.99" cy="128.66" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="192.6" cy="134.79" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="202.04" cy="148.8" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="208.65" cy="160.66" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="229.42" cy="193.87" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="233.2" cy="205.35" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="236.98" cy="215.44" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="237.92" cy="215.06" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="242.64" cy="223.44" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="243.59" cy="227.14" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="244.53" cy="228.02" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="247.36" cy="225.92" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="248.31" cy="229.73" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="249.25" cy="226.86" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="250.2" cy="220.79" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="252.08" cy="219.58" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="254.92" cy="213.24" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="260.58" cy="204.63" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="262.47" cy="199.61" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="264.36" cy="198.89" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="265.3" cy="195.42" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="266.25" cy="198.62" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="268.14" cy="185.1" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="270.97" cy="185.21" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="273.8" cy="181.29" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="274.75" cy="180.58" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="276.64" cy="179.31" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="282.3" cy="172.03" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="299.3" cy="154.59" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="303.08" cy="149.24" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="318.18" cy="138.81" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="321.02" cy="131.97" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="321.96" cy="134.62" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="325.74" cy="135.73" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="328.57" cy="130.87" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="330.46" cy="138.32" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="331.4" cy="136.11" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="332.35" cy="135.06" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="334.24" cy="137.33" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="337.07" cy="134.62" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="338.01" cy="130.1" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="340.85" cy="133.35" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="347.46" cy="138.7" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="348.4" cy="139.75" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="349.35" cy="141.24" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="353.12" cy="142.4" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="368.23" cy="157.63" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="434.33" cy="193.38" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="579.75" cy="198.67" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="589.2" cy="215.72" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="591.09" cy="219.64" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="593.92" cy="221.95" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="628.86" cy="170.37" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="640.19" cy="165.35" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="645.85" cy="154.87" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="660.96" cy="144.88" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="673.24" cy="142.84" r="2.6" fill="#93A1BC" opacity="0.7"/>
+<circle cx="84" cy="211.25" r="3" fill="#2FD1A4"/>
+<circle cx="96.28" cy="178.04" r="3" fill="#2FD1A4"/>
+<circle cx="134.99" cy="128" r="3" fill="#2FD1A4"/>
+<circle cx="155.77" cy="114.82" r="3" fill="#2FD1A4"/>
+<circle cx="169.93" cy="119.34" r="3" fill="#2FD1A4"/>
+<circle cx="185.04" cy="125.41" r="3" fill="#2FD1A4"/>
+<circle cx="185.99" cy="128.66" r="3" fill="#2FD1A4"/>
+<circle cx="192.6" cy="134.79" r="3" fill="#2FD1A4"/>
+<circle cx="202.04" cy="148.8" r="3" fill="#2FD1A4"/>
+<circle cx="208.65" cy="160.66" r="3" fill="#2FD1A4"/>
+<circle cx="229.42" cy="193.87" r="3" fill="#2FD1A4"/>
+<circle cx="233.2" cy="205.35" r="3" fill="#2FD1A4"/>
+<circle cx="236.98" cy="215.44" r="3" fill="#2FD1A4"/>
+<circle cx="237.92" cy="215.05" r="3" fill="#2FD1A4"/>
+<circle cx="242.64" cy="223.44" r="3" fill="#2FD1A4"/>
+<circle cx="243.59" cy="227.14" r="3" fill="#2FD1A4"/>
+<circle cx="244.53" cy="228.02" r="3" fill="#2FD1A4"/>
+<circle cx="247.36" cy="225.92" r="3" fill="#2FD1A4"/>
+<circle cx="248.31" cy="232.27" r="3" fill="#2FD1A4"/>
+<circle cx="249.25" cy="235.14" r="3" fill="#2FD1A4"/>
+<circle cx="250.2" cy="241.21" r="3" fill="#2FD1A4"/>
+<circle cx="252.08" cy="242.42" r="3" fill="#2FD1A4"/>
+<circle cx="254.92" cy="248.76" r="3" fill="#2FD1A4"/>
+<circle cx="260.58" cy="257.37" r="3" fill="#2FD1A4"/>
+<circle cx="262.47" cy="262.39" r="3" fill="#2FD1A4"/>
+<circle cx="264.36" cy="263.11" r="3" fill="#2FD1A4"/>
+<circle cx="265.3" cy="266.58" r="3" fill="#2FD1A4"/>
+<circle cx="266.25" cy="263.38" r="3" fill="#2FD1A4"/>
+<circle cx="268.14" cy="276.9" r="3" fill="#2FD1A4"/>
+<circle cx="270.97" cy="276.79" r="3" fill="#2FD1A4"/>
+<circle cx="273.8" cy="280.71" r="3" fill="#2FD1A4"/>
+<circle cx="274.75" cy="281.42" r="3" fill="#2FD1A4"/>
+<circle cx="276.64" cy="282.69" r="3" fill="#2FD1A4"/>
+<circle cx="282.3" cy="289.97" r="3" fill="#2FD1A4"/>
+<circle cx="299.3" cy="307.41" r="3" fill="#2FD1A4"/>
+<circle cx="303.08" cy="312.76" r="3" fill="#2FD1A4"/>
+<circle cx="318.18" cy="323.18" r="3" fill="#2FD1A4"/>
+<circle cx="321.02" cy="330.02" r="3" fill="#2FD1A4"/>
+<circle cx="321.96" cy="327.38" r="3" fill="#2FD1A4"/>
+<circle cx="325.74" cy="326.28" r="3" fill="#2FD1A4"/>
+<circle cx="328.57" cy="331.13" r="3" fill="#2FD1A4"/>
+<circle cx="330.46" cy="323.68" r="3" fill="#2FD1A4"/>
+<circle cx="331.4" cy="325.89" r="3" fill="#2FD1A4"/>
+<circle cx="332.35" cy="326.94" r="3" fill="#2FD1A4"/>
+<circle cx="334.24" cy="324.67" r="3" fill="#2FD1A4"/>
+<circle cx="337.07" cy="327.38" r="3" fill="#2FD1A4"/>
+<circle cx="338.01" cy="331.9" r="3" fill="#2FD1A4"/>
+<circle cx="340.85" cy="328.64" r="3" fill="#2FD1A4"/>
+<circle cx="347.46" cy="323.3" r="3" fill="#2FD1A4"/>
+<circle cx="348.4" cy="322.25" r="3" fill="#2FD1A4"/>
+<circle cx="349.35" cy="320.76" r="3" fill="#2FD1A4"/>
+<circle cx="353.12" cy="319.6" r="3" fill="#2FD1A4"/>
+<circle cx="368.23" cy="304.38" r="3" fill="#2FD1A4"/>
+<circle cx="434.33" cy="193.38" r="3" fill="#2FD1A4"/>
+<circle cx="579.75" cy="198.67" r="3" fill="#2FD1A4"/>
+<circle cx="589.2" cy="215.72" r="3" fill="#2FD1A4"/>
+<circle cx="591.09" cy="219.64" r="3" fill="#2FD1A4"/>
+<circle cx="593.92" cy="221.95" r="3" fill="#2FD1A4"/>
+<circle cx="628.86" cy="291.63" r="3" fill="#2FD1A4"/>
+<circle cx="640.19" cy="296.65" r="3" fill="#2FD1A4"/>
+<circle cx="645.85" cy="307.13" r="3" fill="#2FD1A4"/>
+<circle cx="660.96" cy="317.12" r="3" fill="#2FD1A4"/>
+<circle cx="673.24" cy="319.16" r="3" fill="#2FD1A4"/>
+<circle cx="92" cy="82" r="2.6" fill="#93A1BC"/><text x="102" y="86" class="nt" text-anchor="start">as printed (the distance from the dot, no sign)</text>
+<circle cx="424" cy="82" r="3" fill="#2FD1A4"/><text x="434" y="86" class="nt" text-anchor="start">with the side restored, south +</text>
+<text x="24" y="418" class="nt" text-anchor="start">The side is read from the signs of Busch&#x27;s last two columns; his model&#x27;s values never enter the offsets.</text>
+<text x="24" y="436" class="zh" text-anchor="start">星在点的哪一侧，由 Busch 最后两列的符号读出；他的模型的数值不进入偏移量。</text>
+<text x="24" y="454" class="nt" text-anchor="start">Molyneux&#x27;s instrument, 1 division = 0.992226″; Busch 1838, Table V, pp. 88-89.</text>
+</svg>

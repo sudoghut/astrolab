@@ -56,6 +56,16 @@
   "b_max_deg": 0.04,
   "certain": true
  },
+ "aberration_loop": {
+  "kappa_arcsec": [
+   14.95,
+   25.17
+  ],
+  "kappa": 20.053,
+  "P_Y_d": 365.278,
+  "obliquity_deg": 23.068,
+  "certain": true
+ },
  "ledger_ok": true,
  "errors": []
 }

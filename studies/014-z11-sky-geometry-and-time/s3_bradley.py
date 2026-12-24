@@ -522,6 +522,102 @@ def star_name(s):
     return "Kew gamma Dra" if s == KEW_STAR else STARS_P6[s][0]
 
 
+# ---------------------------------------------------------------- the side of the arc dot (amendment 5d)
+# The printed "Division of Microm." is unsigned: the distance of the star from the dot of the graduated arc at
+# which the sector was set (Busch p. 3: "the star was south of the point ... by the difference of the two
+# readings"). When a star crosses its dot the reading folds back through zero (Kew, 1726 June 19-23), and when
+# precession carries a star past a 5' dot Bradley set the sector at the next one (zeta UMa, 1740). Busch's
+# last two columns keep both facts: "Reduced to 1730" = s1 x seconds + 300" k + s2 x Sum, with s2 fixed per
+# table (his sign for the star) and s1, k per row. Only these signs and dot steps are taken from his arithmetic;
+# the values of his Sum (his model) never enter the fitted offsets (they decide the signs, by a margin of 15"). The southward offset from the table's fixed dot is
+# y = s2 (s1 x division x scale + 300" k), up to one sign common to all stars (Busch p. 3: gamma Dra, s2 = s1 =
+# +1, is south of its dot by the reading, so the common sign is +).
+ARC_DOT = 300.0              # arcsec between dots of the arc (graduated to every 5', Busch p. 3)
+SIDE_TOL = 0.02              # Busch's arithmetic as printed agrees to his rounding
+SIDE_LOOSE = 2.0             # one source column misread or one slip in his addition ...
+SIDE_GAP = 15.0              # ... accepted only if every other (s1, k) misses by more than this
+# Rows whose last two columns neither OCR read consistently, read on the page images (star, date, Sum, Reduced
+# as printed). Four disagree with Busch's own addition by a slip in print, not in the reading: eta UMa
+# 1727-11-07 (1.00"), 1736-09-23 (0.10"), xi Dra 1728-04-17 (1.00"), epsilon UMa 1747-03-10 (20.00").
+S3_SIDE_CHECKS = [
+    (2, "1727-09-22", -33.37, 28.73), (4, "1727-09-27", -31.34, 113.62), (4, "1728-08-07", -25.22, 113.92),
+    (5, "1727-10-24", -19.77, 6.91), (14, "1727-09-26", 47.86, 96.02), (15, "1747-03-10", -334.68, 138.96),
+    (16, "1727-10-05", 45.16, 160.96), (17, "1727-11-07", 33.25, 188.49), (17, "1736-09-23", -108.42, 187.35),
+    (19, "1728-02-27", -22.60, 88.65), (20, "1728-04-17", -24.65, 133.41), (20, "1729-08-24", 11.30, 133.07),
+]
+SIDE_IMAGE_LOOSE = 25.0      # for the image-read rows: the best (s1, k) within this, every other beyond 4 x it
+
+
+def _sum_red(r):
+    out = []
+    for v in (r.get("signed"), (r.get("ox") or {}).get("signed")):
+        if v and len(v) >= 3:
+            out.append((v[-2], v[-1]))
+    return out
+
+
+def _side_fits(sec, pairs, s2):
+    return sorted((abs(s1 * sec + ARC_DOT * k + s2 * sm - red), s1, k)
+                  for sm, red in pairs for s1 in (1, -1) for k in range(-3, 4))
+
+
+def assign_sides(rows, checks=None):
+    """Sets r["s2"], r["s1"], r["k"], r["y_south"] (arcsec) and r["side_how"]; returns per-star counts."""
+    checks = S3_SIDE_CHECKS if checks is None else checks
+    img = {(s, d): (sm, red) for s, d, sm, red in checks}
+    used = set()
+    by = defaultdict(list)
+    for r in rows:
+        if r.get("pair") is not None and r.get("ok_pair", True):
+            by[r["star"]].append(r)
+    stats = {}
+    for s, R in by.items():
+        vote = Counter()
+        for r in R:
+            sec = float(r["pair"][1])
+            if sec < 0.05:
+                continue
+            for s2 in (1, -1):
+                if any(d <= SIDE_TOL for d, _, _ in _side_fits(sec, _sum_red(r), s2)):
+                    vote[s2] += 1
+        s2 = vote.most_common(1)[0][0]
+        how = Counter()
+        pending = []
+        for r in R:
+            sec = float(r["pair"][1])
+            r["s2"], r["s1"], r["k"], r["side_how"] = s2, None, None, None
+            exact = {(a, b) for d, a, b in _side_fits(sec, _sum_red(r), s2) if d <= SIDE_TOL}
+            if len(exact) == 1 or (exact and sec < SIDE_TOL):
+                (r["s1"], r["k"]), r["side_how"] = sorted(exact)[-1], "exact"
+            else:
+                pending.append(r)
+        # a dot step is rare (one star, once): the other rows may use only the steps their star's exact rows show
+        ks = {r["k"] for r in R if r["side_how"] == "exact"}
+        for r in pending:
+            sec = float(r["pair"][1])
+            if (s, r["date"]) in img:
+                used.add((s, r["date"]))
+                f2 = [f for f in _side_fits(sec, [img[(s, r["date"])]], s2) if f[2] in ks]
+                if f2[0][0] <= SIDE_IMAGE_LOOSE and all(d > 4 * f2[0][0] + SIDE_GAP for d, a, b in f2[1:]):
+                    r["s1"], r["k"], r["side_how"] = f2[0][1], f2[0][2], "image"
+            else:
+                fits = [f for f in _side_fits(sec, _sum_red(r), s2) if f[2] in ks]
+                if fits and fits[0][0] <= SIDE_LOOSE and all(d > SIDE_GAP for d, a, b in fits[1:] if (a, b) != fits[0][1:]):
+                    r["s1"], r["k"], r["side_how"] = fits[0][1], fits[0][2], "loose"
+        for r in R:
+            if r["s1"] is not None:
+                r["y_south"] = s2 * (r["s1"] * float(r["pair"][0]) * (SCALE_K if r["site"] == "K" else SCALE_W)
+                                     + ARC_DOT * r["k"])
+            else:
+                r["y_south"] = None
+            how[r["side_how"]] += 1
+        stats[s] = {"s2": s2, "how": dict(how), "k": dict(Counter(r["k"] for r in R))}
+    unused = set(img) - used
+    if unused:
+        raise ValueError(f"side checks not used: {sorted(unused)}")
+    return stats
+
+
 # ---------------------------------------------------------------- the model (README 4.7 S3 steps 2-6)
 
 PERIOD_YEARS = [(1727, 1731), (1732, 1735), (1736, 1740), (1741, 1747)]    # Busch's collimation periods
@@ -580,11 +676,11 @@ class Data:
     def __init__(self, rows, stars, ra_shift_deg=0.0, phi=None):
         self.stars = list(stars)
         self.phi = latitude_from_stars() if phi is None else phi
-        sel = [r for r in rows if r["star"] in self.stars and r["site"] == "W"]
+        sel = [r for r in rows if r["star"] in self.stars and r["site"] == "W" and r.get("y_south") is not None]
         self.rows = sel
         self.s = np.array([self.stars.index(r["star"]) for r in sel])
         self.t = np.array([r["t_obs"] for r in sel])
-        self.y = np.array([float(r["pair"][0]) * SCALE_W for r in sel])     # southward, arcsec
+        self.y = np.array([r["y_south"] for r in sel])                       # southward, arcsec
         self.p = np.array([period_index(r["date"]) for r in sel])
         self.ns = len(self.stars)
         self.e = np.array([north_unit(dms(*STARS_P6[s][1]) + ra_shift_deg, head_dec_deg(s)) for s in self.stars])
@@ -756,7 +852,7 @@ def kappa_and_cov(D, fit, with_I=True, w=None, mask=None):
         J[:, k] = (model(pp) - base) / steps[k]
     Jw = J * np.sqrt(ww)[:, None]
     C = np.linalg.pinv(Jw.T @ Jw)
-    dof = fit["n"] - len(p0)
+    dof = fit["n"] - int(np.linalg.matrix_rank(Jw))   # a half can lack a period: columns then dependent
     chi2nu = fit["chi2"] / dof
     C *= max(1.0, chi2nu)
     A, B = beta[nm["A"]], beta[nm["B"]]
@@ -766,3 +862,364 @@ def kappa_and_cov(D, fit, with_I=True, w=None, mask=None):
     sk = math.sqrt(g @ C @ g)
     sP = math.sqrt(C[2, 2])
     return {"kappa": kap, "sigma_kappa": sk, "chi2_nu": chi2nu, "dof": dof, "P_Y": q[2], "sigma_P_Y": sP, "cov": C}
+
+
+# ---------------------------------------------------------------- the procedure of README 4.7 S3 steps 1-8
+
+MAD_K = 1.4826
+CLIP_SIGMA = 5.0
+CLIP_MAX_FRAC = 0.02
+SIM_SEED = 20261224
+
+
+def select_stars(rows, phi):
+    """Step 1: Wanstead stars within 3 deg of the zenith with at least 40 usable observations."""
+    n = Counter(r["star"] for r in rows if r["site"] == "W" and r.get("y_south") is not None)
+    return [s for s in range(KEW_STAR) if abs(head_dec_deg(s) - phi) <= ZENITH_LIMIT_DEG and n[s] >= MIN_OBS]
+
+
+def dropped_fraction(rows, info, s):
+    """Step 9: rows of star s printed but not usable (misprinted division/seconds, or no side of the dot)."""
+    printed = sum(1 for r in rows if r["star"] == s) + sum(1 for x in info["left_out"] if x["star"] == s)
+    lost = sum(1 for x in info["left_out"] if x["star"] == s) + sum(
+        1 for r in rows if r["star"] == s and r.get("y_south") is None)
+    return lost / printed, lost, printed
+
+
+def _period_weights(D, resid, mask):
+    w = np.ones(len(D.t))
+    for p in range(4):
+        m = mask & (D.p == p)
+        if m.sum() > 2:
+            w[D.p == p] = 1.0 / float(np.mean(resid[m] ** 2))
+    return w
+
+
+def _full_resid(D, fit, with_I):
+    q = fit["q"]
+    X, _ = design(D, q[0], q[1], q[2], q[3], with_I)
+    return D.y - X @ fit["beta"]
+
+
+def fit_procedure(D, P0, with_I=False, start=None):
+    """Step 5: unweighted fit, weights from each period's scatter, refit, the common clipping rule once, weights
+    recomputed from the clipped refit (the one iteration), final fit."""
+    allm = np.ones(len(D.t), bool)
+    st = start_grid(D, P0, with_I) if start is None else start
+    f0 = fit_common(D, st, with_I)
+    w1 = _period_weights(D, _full_resid(D, f0, with_I), allm)
+    f1 = fit_common(D, f0["q"], with_I, w=w1)
+    r1 = _full_resid(D, f1, with_I) * np.sqrt(w1)
+    mad = MAD_K * float(np.median(np.abs(r1 - np.median(r1))))
+    keep = np.abs(r1) <= CLIP_SIGMA * mad
+    frac = 1.0 - keep.mean()
+    if frac > CLIP_MAX_FRAC:
+        return {"stopped": True, "clipped_fraction": frac}
+    w2 = _period_weights(D, _full_resid(D, f1, with_I), keep)
+    f2 = fit_common(D, f1["q"], with_I, w=w2, mask=keep)
+    k = kappa_and_cov(D, f2, with_I, w=w2, mask=keep)
+    return {"stopped": False, "fit": f2, "w": w2, "mask": keep, "clipped": int((~keep).sum()),
+            "clipped_fraction": float(frac), **k}
+
+
+def star_kappas(D, res, with_I=False):
+    """Step 5(b): each star's own kappa_s, with the common parameters (pole, P_Y, T_N, collimation steps,
+    refraction term) held at the common fit; the star's own terms (c, a, b, N, H) are refitted with it."""
+    f, w, m = res["fit"], res["w"], res["mask"]
+    q, beta, nm = f["q"], f["beta"], f["names"]
+    X, _ = design(D, q[0], q[1], q[2], q[3], with_I)
+    kap = res["kappa"]
+    A, B = beta[nm["A"]], beta[nm["B"]]
+    shape = (X[:, nm["A"]] * A + X[:, nm["B"]] * B) / kap           # the common law per unit kappa
+    out = []
+    for k in range(D.ns):
+        own = [nm[f"{x}{k}"] for x in ("c", "a", "b", "nc", "ns", "hc", "hs")] + [nm["A"], nm["B"]]
+        other = [j for j in range(X.shape[1]) if j not in own]
+        sm = m & (D.s == k)
+        y = D.y[sm] - X[sm][:, other] @ beta[other]
+        Z = np.column_stack([shape[sm]] + [X[sm][:, j] for j in own[:-2]])
+        ww = w[sm]
+        sw = np.sqrt(ww)
+        sol, *_ = np.linalg.lstsq(Z * sw[:, None], y * sw, rcond=None)
+        r = y - Z @ sol
+        dof = len(y) - Z.shape[1]
+        chi2nu = float(np.sum(r ** 2 * ww)) / dof
+        C = np.linalg.pinv((Z * sw[:, None]).T @ (Z * sw[:, None])) * max(1.0, chi2nu)
+        out.append({"star": D.stars[k], "name": star_name(D.stars[k]), "n": int(sm.sum()), "kappa": float(sol[0]),
+                    "sigma": float(math.sqrt(C[0, 0])), "chi2_nu": chi2nu})
+    return out
+
+
+def external_scatter(ks):
+    """s_ext^2 = weighted variance of kappa_s minus the weighted mean of their formal variances (>= 0)."""
+    w = np.array([1 / x["sigma"] ** 2 for x in ks])
+    v = np.array([x["kappa"] for x in ks])
+    mean = float(np.sum(w * v) / np.sum(w))
+    var = float(np.sum(w * (v - mean) ** 2) / np.sum(w))
+    formal = float(np.sum(w * np.array([x["sigma"] ** 2 for x in ks])) / np.sum(w))
+    return math.sqrt(max(0.0, var - formal)), mean
+
+
+def obliquity_deg(q):
+    n = pole_vec(q[0], q[1])
+    a = math.degrees(math.acos(max(-1.0, min(1.0, n[2]))))
+    return min(a, 180.0 - a)
+
+
+def kew_kappa(rows, res, phi):
+    """Step 7: gamma Draconis at Kew alone, pole and P_Y held at the Wanstead fit, no instrument and no
+    refraction term (one star cannot separate either from its yearly motion); slow drift a quadratic (the
+    series spans two years: a 10-30 year term cannot be told from the quadratic, so N is not fitted);
+    half-year term free. Named premise: Molyneux's instrument had no yearly change of its own."""
+    R = [r for r in rows if r["star"] == KEW_STAR and r.get("y_south") is not None]
+    t = np.array([r["t_obs"] for r in R])
+    y = np.array([r["y_south"] for r in R])
+    q = res["fit"]["q"]
+    n = pole_vec(q[0], q[1])
+    a, b = plane_basis(n)
+    e = north_unit(dms(*STARS_P6[21][1]), head_dec_deg(KEW_STAR))
+    ea, eb = e @ a, e @ b
+    th = 2 * np.pi * t / q[2]
+    tau = (t - t.mean()) / 3652.5
+    X = np.column_stack([-(np.cos(th) * ea + np.sin(th) * eb), -(np.cos(th) * eb - np.sin(th) * ea),
+                         np.ones_like(t), tau, tau ** 2, np.cos(2 * th), np.sin(2 * th)])
+
+    def solve(mask):
+        sol, *_ = np.linalg.lstsq(X[mask], y[mask], rcond=None)
+        return sol, y[mask] - X[mask] @ sol
+
+    m = np.ones(len(t), bool)
+    sol, r = solve(m)
+    mad = MAD_K * float(np.median(np.abs(r - np.median(r))))
+    keep = np.abs(y - X @ sol) <= CLIP_SIGMA * mad
+    frac = 1.0 - keep.mean()
+    sol, r = solve(keep)
+    dof = int(keep.sum()) - X.shape[1]
+    s2 = float(np.sum(r ** 2)) / dof
+    C = np.linalg.pinv(X[keep].T @ X[keep]) * s2
+    kap = math.hypot(sol[0], sol[1])
+    g = np.array([sol[0] / kap, sol[1] / kap])
+    sk = math.sqrt(g @ C[:2, :2] @ g)
+    return {"kappa": kap, "sigma": sk, "n": int(keep.sum()), "clipped": int((~keep).sum()),
+            "clipped_fraction": float(frac), "rms": math.sqrt(s2), "first": R[0]["date"], "last": R[-1]["date"]}
+
+
+def calendar_check(rows, D, res, with_I=False):
+    """Step 1's calendar check, after the fit: (i) the mean residual of the readings dated 1 January - 24 March
+    against the rest (an Old-Style year count, the year beginning on 25 March, would print them with the year
+    before: the slow terms would leave a step); (ii) the fit repeated with those dates moved one year later,
+    as an Old-Style count would require: chi2 compared."""
+    m = res["mask"]
+    r = _full_resid(D, res["fit"], with_I)
+    early = np.array([(int(x["date"][5:7]) < 3) or (x["date"][5:7] == "03" and float(x["date"][8:]) < 25)
+                      for x in D.rows])
+    w = res["w"]
+    def wmean(sel):
+        return float(np.sum(r[sel] * w[sel]) / np.sum(w[sel])), float(1 / math.sqrt(np.sum(w[sel])))
+    a, sa = wmean(m & early)
+    b, sb = wmean(m & ~early)
+    return {"n_early": int((m & early).sum()), "diff": a - b, "sigma": math.hypot(sa, sb), "early": early}
+
+
+def simulate(D, res, kappa_true=20.0, I_amp=0.2, seed=SIM_SEED, with_I=False):
+    """Step 8: readings at Bradley's dates and stars from the fitted slow terms, collimation steps and refraction
+    term, with a chosen kappa, a common yearly instrument term of the size named in the disjunct (0.2") that the
+    fit does not model, and noise of each period's fitted scatter; fitted by the same code."""
+    rng = np.random.default_rng(seed)
+    f = res["fit"]
+    q, beta, nm = f["q"], f["beta"], f["names"]
+    X, _ = design(D, q[0], q[1], q[2], q[3], with_I)
+    b2 = beta.copy()
+    b2[nm["A"]] *= kappa_true / res["kappa"]
+    b2[nm["B"]] *= kappa_true / res["kappa"]
+    th = 2 * np.pi * D.t / q[2]
+    y = X @ b2 + I_amp * np.cos(th + 1.0) + rng.normal(0.0, 1.0, len(D.t)) / np.sqrt(res["w"])
+    Ds = Data.__new__(Data)
+    Ds.__dict__.update(D.__dict__)
+    Ds.y = y
+    r = fit_procedure(Ds, q[2], with_I, start=list(q))
+    return {"kappa_true": kappa_true, "kappa": r.get("kappa"), "sigma": r.get("sigma_kappa"),
+            "within_5sigma": (not r["stopped"]) and abs(r["kappa"] - kappa_true) <= 5 * r["sigma_kappa"],
+            "P_Y": r.get("P_Y"), "P_true": q[2]}
+
+
+def aberration_loop(rows, info, P_S2, P_S2_interval):
+    """Steps 1-8 on transcribed rows (after `build`). P_S2: S2's sidereal year (the Sun's turn among the stars),
+    used only to place the culminations in the year and as the yearly fit's starting period."""
+    side = assign_sides(rows)
+    phi = latitude_from_stars()
+    lam0 = sun_ra_zero(rows, P_S2)
+    stars = select_stars(rows, phi)
+    drops = {star_name(s): dropped_fraction(rows, info, s) for s in stars}
+    left_for_drops = [s for s in stars if drops[star_name(s)][0] > CLIP_MAX_FRAC]
+    stars = [s for s in stars if s not in left_for_drops]
+
+    culmination_times(rows, P_S2, lam0, "astronomical")
+    D = Data(rows, stars, phi=phi)
+    ident = identifiability(D, P_S2)
+    with_I = ident["keep_I"]
+
+    # the day convention, decided by chi2 under the same weights and clipping (those of the astronomical fit)
+    culmination_times(rows, P_S2, lam0, "astronomical")
+    D = Data(rows, stars, phi=phi)
+    res = fit_procedure(D, P_S2, with_I)
+    if res["stopped"]:
+        return {"stopped": True, "why": "clipping", **res}
+    culmination_times(rows, P_S2, lam0, "civil")
+    Dc = Data(rows, stars, phi=phi)
+    fc = fit_common(Dc, res["fit"]["q"], with_I, w=res["w"], mask=res["mask"])
+    conv_chi2 = {"astronomical": res["fit"]["chi2"], "civil": fc["chi2"]}
+    use = min(conv_chi2, key=conv_chi2.get)
+    culmination_times(rows, P_S2, lam0, use)
+    if use == "civil":
+        D = Data(rows, stars, phi=phi)
+        res = fit_procedure(D, P_S2, with_I)
+        if res["stopped"]:
+            return {"stopped": True, "why": "clipping", **res}
+    q0 = list(res["fit"]["q"])
+
+    # floor (a): the two halves
+    halves = {}
+    for name, keep in (("1727-1737", lambda r: int(r["date"][:4]) <= 1737),
+                       ("1738-1747", lambda r: int(r["date"][:4]) >= 1738)):
+        Dh = Data([r for r in rows if keep(r)], stars, phi=phi)
+        rh = fit_procedure(Dh, P_S2, with_I, start=q0)
+        halves[name] = {"n": len(Dh.t), "kappa": rh.get("kappa"), "sigma": rh.get("sigma_kappa"),
+                        "stopped": rh["stopped"]}
+        if rh["stopped"]:
+            return {"stopped": True, "why": f"clipping in the half {name}", "clipped_fraction": rh["clipped_fraction"]}
+    floor_a = abs(halves["1727-1737"]["kappa"] - halves["1738-1747"]["kappa"])
+    # reported beside it, not in the floor: each half with the pole, P_Y and T_N held at the common fit
+    for name, keep in (("1727-1737", lambda r: int(r["date"][:4]) <= 1737),
+                       ("1738-1747", lambda r: int(r["date"][:4]) >= 1738)):
+        Dh = Data([r for r in rows if keep(r)], stars, phi=phi)
+        X, nm = design(Dh, q0[0], q0[1], q0[2], q0[3], with_I)
+        sol, *_ = np.linalg.lstsq(X, Dh.y, rcond=None)
+        rr = Dh.y - X @ sol
+        C = np.linalg.pinv(X.T @ X) * float(np.sum(rr ** 2)) / (len(rr) - np.linalg.matrix_rank(X))
+        A, B = sol[nm["A"]], sol[nm["B"]]
+        kh = math.hypot(A, B)
+        g = np.zeros(len(sol))
+        g[nm["A"]], g[nm["B"]] = A / kh, B / kh
+        halves[name]["held_kappa"], halves[name]["held_sigma"] = kh, math.sqrt(g @ C @ g)
+    # floor (b): external scatter of the per-star kappas
+    ks = star_kappas(D, res, with_I)
+    s_ext, kmean = external_scatter(ks)
+    # floor (c): right ascensions moved by +-0.5 deg
+    shifts = {}
+    for sgn in (1, -1):
+        Ds = Data(rows, stars, ra_shift_deg=sgn * RA_SHIFT_DEG, phi=phi)
+        shifts[sgn] = fit_procedure(Ds, P_S2, with_I, start=q0)["kappa"]
+    floor_c = max(abs(v - res["kappa"]) for v in shifts.values())
+    # a common shift is a rotation about the celestial pole, which the fitted pole absorbs exactly: the
+    # pre-registered (c) is zero by construction. Reported beside it, not in the floor: shifts of +-0.5 deg
+    # alternating in sign along the stars' order in right ascension.
+    alt_shift = {}
+    for sgn in (1, -1):
+        Ds = Data(rows, stars, phi=phi)
+        Ds.e = np.array([north_unit(dms(*STARS_P6[s][1]) + sgn * (-1) ** i * RA_SHIFT_DEG, head_dec_deg(s))
+                         for i, s in enumerate(stars)])
+        alt_shift[sgn] = fit_common(Ds, q0, with_I, w=res["w"], mask=res["mask"])
+        alt_shift[sgn] = kappa_and_cov(Ds, alt_shift[sgn], with_I, w=res["w"], mask=res["mask"])["kappa"]
+    ra_alternating = max(abs(v - res["kappa"]) for v in alt_shift.values())
+    delta = floor_a + s_ext + floor_c + NUTATION_FLOOR
+
+    kap, sk = res["kappa"], res["sigma_kappa"]
+    for x in ks:
+        x["limit"] = 5 * x["sigma"] + delta
+        x["pass"] = abs(x["kappa"] - kap) <= x["limit"]
+    lo = (kap - (5 * sk + delta)) * (1 - SCALE_EPS)
+    hi = (kap + (5 * sk + delta)) * (1 + SCALE_EPS)
+
+    q = res["fit"]["q"]
+    kew = kew_kappa(rows, res, phi)
+    cal = calendar_check(rows, D, res, with_I)
+    # the Old-Style year count as an alternative: the year began on 25 March, so 1 January - 24 March printed
+    # with a year's number belong one year later than the New-Style reading of the same number
+    alt = []
+    for r in rows:
+        r2 = dict(r)
+        if r2["date"] and r2["site"] == "W" and ((int(r2["date"][5:7]) < 3) or (r2["date"][5:7] == "03" and
+                                                                              float(r2["date"][8:]) < 25)):
+            r2["t_obs"] = r["t_obs"] + 365.25
+        alt.append(r2)
+    Dalt = Data(alt, stars, phi=phi)
+    falt = fit_common(Dalt, q0, with_I, w=res["w"], mask=res["mask"])
+    sim = simulate(D, res, with_I=with_I)
+    # S2's year places each culmination within its day; moved by one day, kappa moves by (same weights and mask):
+    s2_sens = {}
+    for dP in (1.0, -1.0):
+        culmination_times(rows, P_S2 + dP, lam0, use)
+        Dp = Data(rows, stars, phi=phi)
+        fp = fit_common(Dp, q0, with_I, w=res["w"], mask=res["mask"])
+        s2_sens[f"{dP:+.0f}"] = kappa_and_cov(Dp, fp, with_I, w=res["w"], mask=res["mask"])["kappa"] - kap
+    culmination_times(rows, P_S2, lam0, use)
+
+    return {
+        "stopped": False, "phi_deg": phi, "lambda0_deg": lam0, "convention": use,
+        "convention_chi2": conv_chi2,
+        "stars": [star_name(s) for s in stars], "star_ids": stars, "left_for_drops": [star_name(s) for s in left_for_drops],
+        "drops": drops, "side": {star_name(s): v for s, v in side.items()},
+        "identifiability": ident, "with_I": with_I,
+        "n": res["fit"]["n"], "clipped": res["clipped"], "clipped_fraction": res["clipped_fraction"],
+        "chi2_nu": res["chi2_nu"], "rms_by_period": [float(1 / math.sqrt(v)) for v in
+                                                      [res["w"][D.p == p][0] if np.any(D.p == p) else np.nan for p in range(4)]],
+        "kappa": kap, "sigma_kappa": sk, "P_Y": res["P_Y"], "sigma_P_Y": res["sigma_P_Y"], "T_N_days": float(q[3]),
+        "pole_ra_deg": math.degrees(q[0]) % 360, "pole_dec_deg": math.degrees(q[1]), "obliquity_deg": obliquity_deg(q),
+        "halves": halves, "floor": {"a_halves": floor_a, "b_s_ext": s_ext, "c_ra": floor_c, "d_nutation": NUTATION_FLOOR,
+                                    "delta": delta, "ra_shift_kappa": {"+0.5": shifts[1], "-0.5": shifts[-1]},
+                                    "ra_alternating_reported": ra_alternating},
+        "per_star": ks, "weighted_mean_kappa_s": kmean, "common_law_pass": all(x["pass"] for x in ks),
+        "common_law_worst_ratio": max(abs(x["kappa"] - kap) / x["limit"] for x in ks),
+        "kappa_lo": lo, "kappa_hi": hi,
+        "kew": kew, "kew_in_interval": lo <= kew["kappa"] <= hi,
+        "P_Y_in_S2_interval": P_S2_interval[0] <= res["P_Y"] <= P_S2_interval[1],
+        "calendar": {"n_early": cal["n_early"], "diff": cal["diff"], "sigma": cal["sigma"],
+                     "old_style_chi2": falt["chi2"],
+                     "new_style_chi2": res["fit"]["chi2"]},
+        "simulation": sim,
+        "s2_year_sensitivity": {"dkappa_by_dP": s2_sens, "max_abs": max(abs(v) for v in s2_sens.values())},
+        "_D": D, "_res": res,
+    }
+
+
+# ---------------------------------------------------------------- the study run
+
+BUSCH_KEW_KAPPA = 20.2527      # Busch 1838, from Kew (comparison only, README 2.6)
+BUSCH_COMBINED_KAPPA = 20.1411  # Busch 1838, combined (comparison only)
+
+
+def run_s3(ctx, P_S2, P_S2_interval):
+    """S3 `z11.aberration_loop` (README 4.7 S3, amendment 5d): fetch the two scans' OCR and the third text,
+    transcribe Table V, fit."""
+    from pathlib import Path
+    pages = {}
+    for key, ident in IA_COPIES.items():
+        p = ctx.http(ia_url(ident), label=f"Busch 1838 scan OCR ({key})", suffix=".xml", max_bytes=DJVU_MAX_BYTES)
+        pages[key] = djvu_pages(p)
+    dr = Path(ctx.http(DISTANTREADER_URL, label="Busch 1838 OCR text (HathiTrust scan)", suffix=".txt",
+                       max_bytes=TEXT_MAX_BYTES)).read_text(encoding="utf-8", errors="replace")
+    rows, info = build(pages["uc"], pages["ox"], dr)
+    flags = qa(rows)
+    out = aberration_loop(rows, info, P_S2, P_S2_interval)
+    out.pop("_D", None)
+    out.pop("_res", None)
+    out["transcription"] = {"n_rows": len(rows), "n_uc": info["n_uc"], "n_ox": info["n_ox"],
+                            "sources": dict(Counter(r["src"] for r in rows)),
+                            "errata_applied": {" ".join(map(str, k)): v for k, v in info["errata_applied"].items()},
+                            "image_checks_used": sum(1 for v in info["used_checks"].values() if v) if hasattr(info["used_checks"], "values")
+                            else len(info["used_checks"]), "left_out": info["left_out"],
+                            "qa_flags": len(flags), "side_checks": len(S3_SIDE_CHECKS)}
+    out["counts_vs_busch"] = {star_name(s): {"ours_incl_left_out": sum(1 for r in rows if r["star"] == s) +
+                                             sum(1 for x in info["left_out"] if x["star"] == s),
+                                             "busch_m": BUSCH_M[star_name(s)]} for s in range(KEW_STAR + 1)}
+    cols = ["star", "site", "page", "date", "division", "seconds", "s1", "dot_step", "s2", "side_from",
+            "y_south_arcsec", "t_obs_d_from_1737", "source", "votes"]
+    table = {"columns": cols, "rows": [
+        [star_name(r["star"]), r["site"], r["page"], r["date"], r["pair"][0] if r.get("pair") else None,
+         r["pair"][1] if r.get("pair") else None, r.get("s1"), r.get("k"), r.get("s2"), r.get("side_how"),
+         None if r.get("y_south") is None else round(r["y_south"], 3),
+         None if r.get("t_obs") is None else round(r["t_obs"], 4), r["src"], r.get("votes")] for r in rows]}
+    out["comparison"] = {"busch_kew": BUSCH_KEW_KAPPA, "busch_combined": BUSCH_COMBINED_KAPPA,
+                         "note": "known when the pre-registration was written; comparisons, not inputs"}
+    return out, table

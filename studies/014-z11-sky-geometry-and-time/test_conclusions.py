@@ -109,7 +109,9 @@ def test_ledger_verdicts():
                      # amendment 5, S1
                      "z11.sky_rotation": ("certain", None),
                      # amendment 5, S2
-                     "z11.sun_motion": ("certain", None)}
+                     "z11.sun_motion": ("certain", None),
+                     # amendment 5, S3
+                     "z11.aberration_loop": ("certain", None)}
 
 
 def test_comparison_inside():
@@ -684,3 +686,189 @@ def test_s2_entry_comparison_and_one_more_turn():
     T = load("sky_rotation")["fit"]["T_s"]
     assert math.isclose(ck["P_implied_d"], (T / 86400) / (1 - T / 86400), rel_tol=1e-12)
     assert ck["overlaps"]
+
+
+# ---------------------------------------------------------------- amendment 5, S3 (README 4.7 S3, amendment 5d)
+
+def s3_module():
+    spec = importlib.util.spec_from_file_location("z11_s3_bradley", HERE / "s3_bradley.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def s3_rows():
+    """The saved transcription as the row dicts the fit uses."""
+    mod = s3_module()
+    t = load("bradley_table")
+    names = {mod.star_name(s): s for s in range(mod.KEW_STAR + 1)}
+    rows = []
+    for v in t["rows"]:
+        d = dict(zip(t["columns"], v))
+        rows.append({"star": names[d["star"]], "site": d["site"], "date": d["date"], "y_south": d["y_south_arcsec"],
+                     "t_obs": d["t_obs_d_from_1737"], "pair": (d["division"], d["seconds"])})
+    return mod, rows
+
+
+def test_s3_preregistered_values():
+    mod = s3_module()
+    assert mod.SCALE_W == 0.98886 and mod.SCALE_K == 0.992226
+    assert mod.ZENITH_LIMIT_DEG == 3.0 and mod.MIN_OBS == 40
+    assert mod.TN_RANGE_D == (10 * 365.25, 30 * 365.25)
+    assert mod.NUTATION_FLOOR == 0.06 and mod.RA_SHIFT_DEG == 0.5 and mod.SCALE_EPS == 1e-3
+    assert mod.IDENT_SIGMA_LIMIT == 0.2 and mod.IDENT_CORR_LIMIT == 0.9
+    assert mod.CLIP_SIGMA == 5.0 and mod.CLIP_MAX_FRAC == 0.02 and mod.MAD_K == 1.4826
+    assert mod.PERIOD_YEARS == [(1727, 1731), (1732, 1735), (1736, 1740), (1741, 1747)]
+
+
+def test_s3_transcription():
+    r = load("aberration_loop")
+    tr = r["transcription"]
+    mod = s3_module()
+    assert tr["n_rows"] == 2004 and tr["qa_flags"] == 0
+    assert tr["image_checks_used"] == len({(c[0], c[1], c[2]) for c in mod.S3_IMAGE_CHECKS})
+    assert len(tr["errata_applied"]) == len(mod.ERRATA) and all(v == 1 for v in tr["errata_applied"].values())
+    # every star as many rows as Busch's count m, or one more (an observation Bradley marked doubtful)
+    for name, c in r["counts_vs_busch"].items():
+        assert c["busch_m"] <= c["ours_incl_left_out"] <= c["busch_m"] + 1, name
+    assert sum(c["ours_incl_left_out"] > c["busch_m"] for c in r["counts_vs_busch"].values()) == 4
+
+
+def test_s3_star_order_is_table_v_order():
+    """The heading declinations and Busch's p. 6 declinations agree star by star (alpha Per before gamma Per)."""
+    mod = s3_module()
+    for s in range(mod.KEW_STAR):
+        assert abs(mod.head_dec_deg(s) - mod.dms(*mod.STARS_P6[s][2])) < 0.1, mod.star_name(s)
+
+
+def test_s3_sides_and_dot_steps():
+    mod, rows = s3_rows()
+    t = load("bradley_table")
+    r = load("aberration_loop")
+    cols = t["columns"]
+    used = [dict(zip(cols, v)) for v in t["rows"]]
+    for d in used:
+        if d["y_south_arcsec"] is None:
+            continue
+        scale = mod.SCALE_W if d["site"] == "W" else mod.SCALE_K
+        want = d["s2"] * (d["s1"] * float(d["division"]) * scale + mod.ARC_DOT * d["dot_step"])
+        assert abs(want - d["y_south_arcsec"]) < 2e-3
+    assert sum(d["side_from"] == "image" for d in used) == len(mod.S3_SIDE_CHECKS)
+    steps = {d["star"] for d in used if d["dot_step"]}
+    assert steps == {"zeta UMa"}
+    assert r["side"]["gamma Dra"]["s2"] == 1           # Busch p. 3: gamma Dra south of its dot by the reading
+    for name in r["stars"]:
+        assert all(d["y_south_arcsec"] is not None for d in used if d["star"] == name)
+
+
+def test_s3_selection_and_drops():
+    r = load("aberration_loop")
+    mod = s3_module()
+    assert r["stars"] == ["tau Per", "alpha Per", "gamma Per", "35 Cam", "eta UMa", "beta Dra", "gamma Dra"]
+    for s in r["star_ids"]:
+        assert abs(mod.head_dec_deg(s) - r["phi_deg"]) <= 3.0
+    assert all(v[0] <= 0.02 for v in r["drops"].values()) and r["left_for_drops"] == []
+    assert math.isclose(r["phi_deg"], mod.latitude_from_stars(), rel_tol=1e-12)
+
+
+def test_s3_identifiability_from_dates_only():
+    """Step 4 needs only dates, positions and counts: recomputed with the readings replaced by zeros."""
+    mod, rows = s3_rows()
+    r = load("aberration_loop")
+    for x in rows:
+        if x["y_south"] is not None:
+            x["y_south"] = 0.0
+    D = mod.Data(rows, r["star_ids"], phi=r["phi_deg"])
+    idn = mod.identifiability(D, load("sun_motion")["interval"]["P_d"])
+    assert math.isclose(idn["worst_sigma_kappa"], r["identifiability"]["worst_sigma_kappa"], rel_tol=1e-3)
+    assert idn["keep_I"] is False and r["with_I"] is False
+    assert idn["worst_sigma_kappa"] > 0.2 and idn["worst_corr_kappa_I"] > 0.9
+
+
+def test_s3_fit_recomputed_from_table():
+    mod, rows = s3_rows()
+    r = load("aberration_loop")
+    D = mod.Data(rows, r["star_ids"], phi=r["phi_deg"])
+    res = mod.fit_procedure(D, load("sun_motion")["interval"]["P_d"], False)
+    assert not res["stopped"] and res["clipped"] == r["clipped"]
+    assert abs(res["kappa"] - r["kappa"]) < 1e-3 and abs(res["sigma_kappa"] - r["sigma_kappa"]) < 1e-3
+    assert abs(res["P_Y"] - r["P_Y"]) < 0.01
+    assert r["n"] == len(D.t)
+
+
+def test_s3_interval_and_common_law_recomputed():
+    r = load("aberration_loop")
+    f = r["floor"]
+    assert math.isclose(f["delta"], f["a_halves"] + f["b_s_ext"] + f["c_ra"] + f["d_nutation"], rel_tol=1e-12)
+    h = r["halves"]
+    assert math.isclose(f["a_halves"], abs(h["1727-1737"]["kappa"] - h["1738-1747"]["kappa"]), rel_tol=1e-12)
+    k, s = r["kappa"], r["sigma_kappa"]
+    assert math.isclose(r["kappa_lo"], (k - 5 * s - f["delta"]) * (1 - 1e-3), rel_tol=1e-12)
+    assert math.isclose(r["kappa_hi"], (k + 5 * s + f["delta"]) * (1 + 1e-3), rel_tol=1e-12)
+    worst = 0.0
+    for x in r["per_star"]:
+        assert math.isclose(x["limit"], 5 * x["sigma"] + f["delta"], rel_tol=1e-12)
+        assert x["pass"] == (abs(x["kappa"] - k) <= x["limit"])
+        worst = max(worst, abs(x["kappa"] - k) / x["limit"])
+    assert math.isclose(worst, r["common_law_worst_ratio"], rel_tol=1e-12)
+    st = r["statement"]
+    assert st["kappa_lo"] <= r["kappa_lo"] and st["kappa_hi"] >= r["kappa_hi"]
+    assert st["kappa_hi"] - r["kappa_hi"] < 0.01 and r["kappa_lo"] - st["kappa_lo"] < 0.01
+
+
+def test_s3_checks_reported():
+    r = load("aberration_loop")
+    s2 = load("sun_motion")
+    assert r["P_Y_in_S2_interval"] == (s2["interval"]["P_lo_d"] <= r["P_Y"] <= s2["interval"]["P_hi_d"])
+    assert 0 < r["obliquity_deg"] < 90
+    assert r["simulation"]["within_5sigma"]
+    cal = r["calendar"]
+    assert abs(cal["diff"]) < 5 * cal["sigma"]
+    assert cal["old_style_chi2"] > 2 * cal["new_style_chi2"]          # the New-Style year count fits; Old Style does not
+    assert r["convention"] == min(r["convention_chi2"], key=r["convention_chi2"].get)
+    k = r["kew"]
+    assert k["first"] == "1726-01-01" and k["n"] + k["clipped"] == 63
+    assert r["kew_in_interval"] == (r["kappa_lo"] <= k["kappa"] <= r["kappa_hi"])
+
+
+def test_s3_certain_and_entry():
+    r = load("aberration_loop")
+    led = load("ledger")
+    e = next(x for x in led["entries"] if x["id"] == "z11.aberration_loop")
+    # README 4.7 S3: the common law, at most 2% clipped, and the simulated loop recovered within 5 sigma
+    assert r["certain"] == ((not r["stopped"]) and r["common_law_pass"] and r["clipped_fraction"] <= 0.02
+                            and r["simulation"]["within_5sigma"])
+    assert e["kind"] == ("certain" if r["certain"] else "frontier")
+    st = r["statement"]
+    assert f"{st['kappa_lo']}" in e["statement"] and f"{st['kappa_hi']}" in e["statement"]
+    assert ("larger than 0.2 arcsec" in e["statement"]) == (not r["with_I"])
+    assert {i["class"] for i in e["inputs"]} == {"O", "M"}
+    # step 4's decision shapes the statement and the Lean module alike (it is not a NUM premise, amendment 5d)
+    lean = (HERE / "ledger" / "AberrationLoop.lean").read_text(encoding="utf-8")
+    assert ("InstrumentSteady" in lean) == (not r["with_I"])
+    ident = r["identifiability"]
+    assert r["with_I"] == ident["keep_I"]
+    # S2's year only places culminations: the sensitivity the entry quotes is the computed one
+    sens = r["s2_year_sensitivity"]
+    assert sens["max_abs"] == max(abs(v) for v in sens["dkappa_by_dP"].values()) < 0.05
+    assert f"{sens['max_abs']:.3f}" in e["inputs"][-1]["what"]
+    c = r["comparison"]
+    for key, val in (("busch_kew_inside", c["busch_kew"]), ("busch_combined_inside", c["busch_combined"]),
+                     ("iau_inside", c["iau_1976_kappa"])):
+        assert c[key] == (st["kappa_lo"] <= val <= st["kappa_hi"])
+
+
+def test_s3_fit_recovers_a_simulated_loop():
+    """The fitting code on synthetic readings at Bradley's dates: known kappa, pole and period."""
+    mod, rows = s3_rows()
+    r = load("aberration_loop")
+    D = mod.Data(rows, r["star_ids"], phi=r["phi_deg"])
+    rng = np.random.default_rng(11)
+    lon, lat, P, TN = math.radians(270.0), math.radians(66.5), 365.26, 6800.0
+    X, nm = mod.design(D, lon, lat, P, TN, False)
+    beta = rng.normal(0, 2.0, X.shape[1])
+    beta[nm["A"]], beta[nm["B"]] = 15.0, 12.0
+    D.y = X @ beta + rng.normal(0, 0.8, len(D.t))
+    res = mod.fit_procedure(D, 365.0, False)
+    assert abs(res["kappa"] - math.hypot(15.0, 12.0)) < 5 * res["sigma_kappa"]
+    assert abs(res["P_Y"] - P) < 5 * res["sigma_P_Y"]

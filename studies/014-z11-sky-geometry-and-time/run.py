@@ -550,6 +550,81 @@ def sun_motion_entry(s2):
     return entry
 
 
+def _s3_module():
+    spec = importlib.util.spec_from_file_location("z11_s3_bradley", Path(__file__).with_name("s3_bradley.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+
+def _s3_statement(s3):
+    """S3 statement rounded outward, comparisons, and the certain gate (README 4.7 S3: common law, clipping,
+    the simulated loop recovered within 5 sigma)."""
+    s3["statement"] = {"kappa_lo": math.floor(s3["kappa_lo"] * 100) / 100, "kappa_hi": math.ceil(s3["kappa_hi"] * 100) / 100}
+    lo, hi = s3["statement"]["kappa_lo"], s3["statement"]["kappa_hi"]
+    s3["comparison"].update({"iau_1976_kappa": 20.49552,
+                             "busch_kew_inside": lo <= s3["comparison"]["busch_kew"] <= hi,
+                             "busch_combined_inside": lo <= s3["comparison"]["busch_combined"] <= hi,
+                             "iau_inside": lo <= 20.49552 <= hi})
+    s3["certain"] = ((not s3["stopped"]) and s3["common_law_pass"] and s3["clipped_fraction"] <= 0.02
+                     and s3["simulation"]["within_5sigma"])
+
+def aberration_loop_entry(s3):
+    """Amendment 5 S3 (README 2.6, 4.7; amendment 5d): the ledger entry z11.aberration_loop."""
+    if s3["stopped"]:
+        return {"id": "z11.aberration_loop", "kind": "frontier", "frontier": "measurement",
+                "statement": "Target: one yearly law with a common kappa fitted to Bradley's Wanstead readings, 1727-1747.",
+                "statement_zh": "目标：用同一条周年规律与共同的 κ 拟合布拉德雷 1727–1747 年在 Wanstead 的读数。",
+                "inputs": [{"class": "O", "what": "Busch 1838, Table V (transcribed)", "what_zh": "Busch 1838 表 V（转录）",
+                            "source": "archive.org reductionofobser00buscrich, reductionobserv00buscgoog"}],
+                "needs": f"a fit with at most 2% of readings clipped (stopped: {s3.get('why')})",
+                "needs_zh": f"剔除不超过 2% 读数的拟合（已停止：{s3.get('why')}）"}
+    lo, hi = s3["statement"]["kappa_lo"], s3["statement"]["kappa_hi"]
+    n, ns = s3["n"], len(s3["stars"])
+    instr = "" if s3["with_I"] else (", or the sector had a yearly change common to all stars larger than 0.2 arcsec")
+    instr_zh = "" if s3["with_I"] else "，或者扇形仪有一个对所有星共同、大于 0.2 角秒的周年变化"
+    entry = {
+        "id": "z11.aberration_loop", "kind": "certain" if s3["certain"] else "frontier",
+        "statement": f"In Bradley's zenith-sector readings at Wanstead, 1727-1747 ({n} readings of {ns} stars within 3 deg "
+                     f"of the zenith), every star's position, after its slow terms are removed, moves through a yearly "
+                     f"cycle fitted by one common law kappa e.u(t), with u(t) turning once per {s3['P_Y']:.2f} days in one "
+                     f"plane fitted from the stars, and kappa lies between {lo} and {hi} arcsec; or the Wanstead sector's "
+                     f"scale (1 division = 0.98886 arcsec) is wrong by more than 1e-3 of itself{instr}.",
+        "statement_zh": f"在布拉德雷 1727–1747 年于 Wanstead 的天顶扇形仪读数中（天顶 3° 以内 {ns} 颗星的 {n} 次读数），每颗星"
+                        f"的位置去掉缓慢项之后都做一年一周的运动，由同一条规律 κ ê·u(t) 拟合：u(t) 每 {s3['P_Y']:.2f} 天在"
+                        f"一个由这些星拟合出的平面内转一圈；κ 在 {lo} 与 {hi} 角秒之间；或者 Wanstead 扇形仪的尺度"
+                        f"（1 格 = 0.98886 角秒）误差超过自身的 10⁻³{instr_zh}。",
+        "inputs": [
+            {"class": "O", "what": "Busch 1838, Table V: day of observation and division of the micrometer, as printed, "
+                                   "transcribed from two scans (Internet Archive, UC and Oxford copies) with a third OCR "
+                                   "text, Busch's printed corrections and rows checked on the page images; the side of "
+                                   "the arc dot and the 5' dot steps read from the signs of Busch's last two columns",
+             "what_zh": "Busch 1838 表 V：观测日期与测微器格数（照印出的），由两份扫描（Internet Archive 的加州本与牛津本）"
+                        "及第三份 OCR 文本转录，用上 Busch 印出的勘误与对页面图像的核对；星在弧上点的哪一侧与 5′ 点的换点"
+                        "取自 Busch 最后两列的符号",
+             "source": "archive.org reductionofobser00buscrich, reductionobserv00buscgoog; distantreader.org uc2 ark 13960/t7dr2r44m"},
+            {"class": "O", "what": "the sector's scale, 1 division = 0.98886 arcsec (Bradley's calibration, 1747, Busch p. 3); "
+                                   "star declinations from Busch's table headings, right ascensions for 1730 from his p. 6",
+             "what_zh": "扇形仪的尺度 1 格 = 0.98886 角秒（布拉德雷 1747 年的标定，Busch 第 3 页）；恒星赤纬取自 Busch 的表头，"
+                        "1730 年赤经取自其第 6 页",
+             "source": "Busch 1838, Reduction of the observations made by Bradley at Kew and Wansted, pp. 3, 6 (same scans)"},
+            {"class": "M", "what": "least squares with variable projection (plane's pole, period, long period), weights per "
+                                   "period, interval value +- (5 sigma + floor); S2's year places each culmination within "
+                                   "its day and starts the period search only (the period is fitted freely; a change of "
+                                   f"S2's year by one day moves kappa by {s3['s2_year_sensitivity']['max_abs']:.3f} arcsec)",
+             "what_zh": "变量投影的最小二乘（平面的极、周期、长周期）、按时期加权、区间 = 值 ±（5σ + 下限）；S2 的年只用来把每次"
+                        "中天放进当天的正确时刻、并作为周期搜索的起点"
+                        f"（周期自由拟合；S2 的年改变一天，κ 变化 {s3['s2_year_sensitivity']['max_abs']:.3f} 角秒）"}],
+        "lean": "ledger/AberrationLoop.lean",
+    }
+    if not s3["certain"]:
+        entry.update(frontier="measurement", needs="the common-law test of README 4.7 S3",
+                     needs_zh="README 4.7 S3 的同一规律检验")
+        entry.pop("lean")
+    return entry
+
+
 def main(ctx):
     k, w, om = PARAMS["k"], PARAMS["w_kms"], PARAMS["omega_arcsec_per_yr"]
     year_floor, rho_floor = PARAMS["year_floor_d"], PARAMS["rho_floor"]
@@ -689,6 +764,20 @@ def main(ctx):
             f"certain {s2['certain']}")
     ctx.save("sun_motion", s2)
 
+    # ---- amendment 5, S3: the aberration loop from Bradley's readings (README 2.6, 4.7; amendment 5d) ----
+    s3, table = _s3_module().run_s3(ctx, s2["interval"]["P_d"], (s2["interval"]["P_lo_d"], s2["interval"]["P_hi_d"]))
+    if s3["stopped"]:
+        # README 4.7 S3: more than 2% clipped stops the fit; the entry is then a measurement frontier
+        s3.update(certain=False, statement=None)
+        ctx.log(f"S3 stopped ({s3.get('why')}); the entry is a measurement frontier")
+    else:
+        _s3_statement(s3)
+        ctx.log(f"S3 statement: kappa in [{s3['statement']['kappa_lo']}, {s3['statement']['kappa_hi']}] arcsec "
+                f"(kappa {s3['kappa']:.3f} +- {s3['sigma_kappa']:.3f}, floor {s3['floor']['delta']:.3f}); "
+                f"P_Y {s3['P_Y']:.3f} d; obliquity {s3['obliquity_deg']:.3f} deg; certain {s3['certain']}")
+    ctx.save("aberration_loop", s3)
+    ctx.save("bradley_table", table)
+
     fw = L.load_framework(ctx.path.parent / "013-z00-zero-assumption-framework" / "framework.yaml")
     led = z11_ledger(fw["version"], {"statement_lo_mkm": stmt_lo, "statement_hi_mkm": stmt_hi,
                                      "au_statement_hi_mkm": au_hi, "w_kms": w, "omega_arcsec_per_yr": om,
@@ -696,6 +785,7 @@ def main(ctx):
     led["entries"] += v2_entries(shape, dlg)
     led["entries"].append(sky_rotation_entry(s1))
     led["entries"].append(sun_motion_entry(s2))
+    led["entries"].append(aberration_loop_entry(s3))
     ctx.save("ledger", led)
     ledgers = L.load_ledgers(ctx.path.parent)
     ledgers[ctx.path.name] = led  # an explore run writes elsewhere: check the ledger it just built
@@ -712,6 +802,10 @@ def main(ctx):
                "sky_rotation_s": [s1["statement_lo_s"], s1["statement_hi_s"]], "sky_rotation_certain": s1["certain"],
                "sun_motion": {"P_d": [s2["statement"]["P_lo_d"], s2["statement"]["P_hi_d"]], "rho_hi": s2["statement"]["rho_hi"],
                               "b_max_deg": s2["statement"]["b_max_deg"], "certain": s2["certain"]},
+               "aberration_loop": ({"stopped": True, "certain": False} if s3["stopped"] else
+                                   {"kappa_arcsec": [s3["statement"]["kappa_lo"], s3["statement"]["kappa_hi"]],
+                                    "kappa": round(s3["kappa"], 4), "P_Y_d": round(s3["P_Y"], 3),
+                                    "obliquity_deg": round(s3["obliquity_deg"], 3), "certain": s3["certain"]}),
                "ledger_ok": not errors, "errors": errors}
     ctx.save("summary", summary)
     return summary

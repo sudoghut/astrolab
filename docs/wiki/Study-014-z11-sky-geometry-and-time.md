@@ -193,23 +193,58 @@ Two numbers from this section feed the distance: P and ρ. Section 7 still uses 
 
 ### 3.3 Every star traces a small loop · 每颗恒星画出一个小圈
 
-The third motion is too small for the eye. In the 1720s James Bradley set out to measure the **parallax** of a star: the small shift in a nearby star's direction as the Earth goes round the Sun, which would reveal the star's distance. He found a shift, but the wrong one. Every star he watched moved by about 20″ to either side of its mean position over the year, and the shift reached its extremes three months away from where parallax would put them. He announced in 1729 that this was not parallax but an effect of the Earth's motion on the light itself. It is called **annual aberration**, and its size, about 20.5″, is the **constant of aberration**, written κ ("kappa").
+**What we observe.** From 1727 to 1747 James Bradley watched the stars that pass almost overhead at Wanstead, near London, with a **zenith sector**: a telescope 12½ feet long, hung so that a plumb line marks the vertical, able to look only within about 6° of the zenith. Each night a star crossed the meridian, he set the telescope to a dot on its graduated arc and read with a micrometer screw how far the star stood from that dot. In 1838 Busch printed every reading with its date (Table V of his *Reduction of the observations made by Bradley at Kew and Wansted*). An earlier instrument at Kew, Samuel Molyneux's, gives γ Draconis through 1726 and 1727. We use only two of Busch's columns, the date and the micrometer reading. They come from two scans of the book, each read by its own OCR, and a third text. Every disagreement is settled on the page images and Busch's own printed corrections are applied: 2 004 rows. His other columns, which reduce each reading with an assumed constant of aberration, are his model, and their values are not used. One division of the micrometer is 0.98886″, Bradley's own calibration of 1747.
 
-第三种运动小到肉眼看不见。18 世纪 20 年代，詹姆斯·布拉德雷（James Bradley）想测一颗恒星的**视差（parallax）**：地球绕太阳运动时，近处恒星方向的微小移动，它会揭示恒星的距离。他找到了移动，却不是预期的那种。他观察的每颗恒星一年中都在其平均位置两侧各移动约 20″，而且移动的极值出现的时间，比视差应有的极值相差三个月。他在 1729 年宣布，这不是视差，而是地球的运动作用在光本身上的效应。它叫**周年光行差（annual aberration）**，其大小约 20.5″，称为**光行差常数（constant of aberration）**，记作 κ。
+**我们观察到什么。** 1727 到 1747 年，詹姆斯·布拉德雷（James Bradley）在伦敦附近的 Wanstead 观察几乎从头顶经过的恒星。他用的是**天顶扇形仪（zenith sector）**：一架 12½ 英尺长的望远镜，悬挂起来，由铅垂线标出竖直方向，只能看天顶附近约 6° 以内。一颗星每晚过子午线时，他把望远镜对准弧上的一个点，用测微螺旋读出星离这个点多远。1838 年 Busch 把每一个读数连同日期印了出来（他的《布拉德雷在 Kew 与 Wansted 的观测的归算》表 V）。更早在 Kew 的一台仪器，即 Samuel Molyneux 的那台，给出 1726 与 1727 年的 γ Draconis。我们只用 Busch 的两列：日期与测微器读数。它们取自这本书的两份扫描（各有自己的 OCR）与第三份文本；每一处不一致都对着页面图像解决，并用上 Busch 自己印出的勘误，共 2 004 行。他的其余各列用一个假定的光行差常数归算每个读数，那是他的模型，其数值不用。测微器 1 格 = 0.98886″，是布拉德雷 1747 年自己的标定。
 
-Two features told Bradley it was not parallax, and they will matter to us. First, all stars show the same size of loop, whatever their brightness or presumed distance; parallax would be larger for nearer stars. Second, the timing: the shift follows the Earth's direction of motion, not its position. The next section shows why.
+**What follows from it, step by step.**
 
-有两个特征让布拉德雷断定它不是视差，这两点对我们也很重要。第一，所有恒星的小圈大小相同，不论亮暗、不论估计的远近；视差则对近的恒星更大。第二，时间：移动跟随的是地球运动的方向，而不是地球的位置。下一节说明原因。
+1. *The reading has no sign.* The printed reading is a distance from the dot, always positive. At Kew in June 1726 γ Draconis drifts down to 0.23 division and climbs again (Figure 3.3a): the star crossed its dot and the reading folded. Busch's last two columns, built from the reading and his model, record which side the star was on: his "reduced" value equals the reading plus or minus his correction, and the sign shows the side. We take only that sign from his arithmetic. Where a precessing star moved past one 5′ dot, Bradley set the sector at the next one; this happens once (ζ Ursae Majoris, 1740), and Busch's columns record the 300″ step too. With the side restored, each series is smooth.
+2. *Each star swings once a year.* We use the stars within 3° of the zenith with at least 40 readings: seven stars, 880 readings. Remove from each star a slow drift (a parabola over the twenty years and one long wave, period free between 10 and 30 years), and one offset for each of Bradley's four periods between adjustments of the instrument. What remains swings once a year, by 10″ to 20″ to either side (Figure 3.3b). The size and the timing differ from star to star, and change smoothly with the star's right ascension.
+3. *One law fits all.* Suppose every star is pushed by one and the same small vector, κ times a unit vector u(t) that turns once a year in some plane, and that what the sector measures is the part of that push along the star's north. Then stars in different directions see different amounts at different times, which is exactly what step 2 shows. One κ, one plane and one period are fitted to all seven stars at once (with a term for the yearly change of refraction with the temperature): κ = 20.05″ ± 0.06″, the period 365.28 ± 0.05 days, and 0.73″ left over (rms), about what one reading is worth. The plane's pole lies 23.07° from the celestial pole.
+4. *Star by star.* Each star fitted alone, with the plane and period held, gives its own κ between 19.20″ and 20.45″. All agree with the common κ within their errors (Figure 3.3c).
+5. *Checks.* The yearly period found in Bradley's stars, 365.28 ± 0.05 days, falls inside S2's interval for the Sun's return to the same stars, 364.78–365.89 days, measured 280 years later with a different instrument and different stars. At Kew, Molyneux's instrument gives κ = 20.19″ ± 0.21″ from γ Draconis. Synthetic readings at Bradley's dates, with κ = 20″ put in, return 19.997″ ± 0.054″. Readings dated 1 January to 24 March fit as well as the rest; counted as Old-Style years (moved a year later) they would fit eleven times worse.
+6. *What the data cannot separate.* All seven stars lie within 3° of the same declination. A yearly change of the instrument itself, the same for every star, would look almost like the part of the push along the celestial pole. We checked this from the dates and positions alone, before fitting any reading: the two cannot be told apart. So the result names it as a way it could fail.
 
-<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3a-parallax-vs-aberration.svg" width="720" alt="Parallax versus aberration for a star near the ecliptic pole"></p>
+**由此一步一步得到什么。**
 
-**Figure 3.3a.** Left: the Earth's orbit seen from above, from the side of a star near the ecliptic pole, with a side view showing where that star is. Right: the star's yearly shift around its average position (★); both effects would trace a circle in a year. Parallax (dashed) would follow where the Earth is; aberration, which is what Bradley saw, follows where the Earth is going. The two dots stay a quarter of a circle, three months, apart. Sizes are not to scale.<br>
-**图 3.3a** 左：从黄极附近那颗星的一侧往下看地球轨道，下方的侧视图标出这颗星在哪里。右：这颗星一年中围绕其平均位置（★）的移动；两种效应一年里都画一个圆。视差（虚线）跟随地球的位置；光行差，即布拉德雷实际看到的，跟随地球运动的方向。两个点始终相差四分之一圈，即三个月。大小未按比例。
+1. *读数没有符号。* 印出的读数是到那个点的距离，总是正的。1726 年 6 月在 Kew，γ Draconis 的读数降到 0.23 格又回升（图 3.3a）：星越过了它的点，读数折了回来。Busch 的最后两列由读数与他的模型算出，记下了星在哪一侧：他的"归算值"等于读数加或减他的改正，符号就表明了哪一侧。我们只从他的算术中取这个符号。岁差带着一颗星越过一个 5′ 的点时，布拉德雷改对准下一个点；这只发生过一次（大熊座 ζ，1740 年），Busch 的列同样记下了这 300″ 的一步。恢复了哪一侧之后，每个序列都是平滑的。
+2. *每颗星一年摆动一次。* 我们用离天顶 3° 以内、至少有 40 个读数的星：七颗星，880 个读数。从每颗星去掉缓慢的漂移（二十年里的一条抛物线，加一个周期在 10 到 30 年之间自由的长波），再给布拉德雷调整仪器之间的四个时期各一个偏移。剩下的部分一年摆动一次，两侧各 10″ 到 20″（图 3.3b）。大小与时间因星而异，随恒星的赤经平滑变化。
+3. *一条规律拟合全部。* 假设每颗星都被同一个小矢量推动：κ 乘以一个在某个平面内一年转一圈的单位矢量 u(t)；扇形仪量到的，是这一推动沿这颗星的北向的分量。那么不同方向的星，在不同时刻看到不同的大小，正是第 2 步所见。对七颗星同时拟合一个 κ、一个平面与一个周期（再加一项折射随温度的周年变化）：κ = 20.05″ ± 0.06″，周期 365.28 ± 0.05 天，剩下 0.73″（均方根），大约就是一个读数的精度。平面的极离天极 23.07°。
+4. *逐颗星。* 平面与周期固定，每颗星单独拟合，得到自己的 κ，在 19.20″ 与 20.45″ 之间。它们都在误差之内与共同的 κ 一致（图 3.3c）。
+5. *核对。* 布拉德雷的星给出的一年周期 365.28 ± 0.05 天，落在 S2 中太阳回到同一批恒星的区间 364.78–365.89 天之内；那是 280 年后用另一台仪器、另一批恒星测的。Kew 的 Molyneux 仪器由 γ Draconis 得到 κ = 20.19″ ± 0.21″。在布拉德雷的观测日期上放入 κ = 20″ 的模拟读数，拟合返回 19.997″ ± 0.054″。日期在 1 月 1 日到 3 月 24 日之间的读数与其余的一样合；若按旧历计年（推后一年），它们的拟合会差十一倍。
+6. *数据分不开的东西。* 七颗星都在同一赤纬 3° 以内。仪器本身的周年变化，对每颗星都一样，看起来几乎就是推动中沿天极的那一部分。我们在拟合任何读数之前，只用日期与位置检查过：两者分不开。所以结论把它点名为一种可能失败的方式。
 
-<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3b-aberration-loop-shapes.svg" width="720" alt="Shape of the aberration loop at different ecliptic latitudes"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3a-kew-fold.svg" width="720" alt="Kew readings of gamma Draconis, as printed and with their side restored"></p>
 
-**Figure 3.3b.** The aberration loop has the same long axis, κ ≈ 20.5″, for every star, near or far. Only its shape changes with the star's ecliptic latitude β: a circle at the pole, a flatter ellipse lower down, almost a line near the ecliptic.<br>
-**图 3.3b** 光行差小圈的长轴对每颗星都一样，κ ≈ 20.5″，不论远近。只有形状随恒星的黄纬 β 变化：在黄极是圆，纬度越低越扁，靠近黄道几乎成一条线。
+**Figure 3.3a.** Bradley's data. γ Draconis at Kew, 1726–1727. Grey: the reading as printed, a distance with no sign; it folds back at zero in June 1726. Green: the same readings with the side of the dot restored, one smooth swing of about 40″ through the year.<br>
+**图 3.3a** 布拉德雷的数据。Kew 的 γ Draconis，1726–1727 年。灰色：印出的读数，一个没有符号的距离；它在 1726 年 6 月于零处折回。绿色：恢复了点的哪一侧之后的同一批读数，一年里一个约 40″ 的平滑摆动。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3b-one-law.svg" width="720" alt="One yearly law fits every star in Bradley's Wanstead readings"></p>
+
+**Figure 3.3b.** Bradley's data. The seven Wanstead stars, ordered by right ascension. Dots: each reading's northward displacement after the star's slow terms are removed, against the time of year. Green: the one common law, with the same κ, plane and year for all seven; it changes from star to star only through the star's direction.<br>
+**图 3.3b** 布拉德雷的数据。Wanstead 的七颗星，按赤经排列。点：去掉这颗星的缓慢项之后，每个读数向北的位移，对一年中的时间作图。绿色：同一条共同规律，七颗星的 κ、平面与年都相同；它因星而异，只是因为星的方向不同。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-3c-kappa-per-star.svg" width="720" alt="Bradley's kappa star by star, and the stated interval"></p>
+
+**Figure 3.3c.** Each star's own κ with five standard errors either side, the common κ (green line), the stated interval (green band), and Kew (dashed, reported only). Busch's value and today's IAU value are marked below as comparisons, not inputs.<br>
+**图 3.3c** 每颗星自己的 κ（两侧各五个标准误差）、共同的 κ（绿线）、陈述的区间（绿色带），以及 Kew（虚线，只报告）。Busch 的值与今天 IAU 的值标在下方作对照，不是输入。
+
+**Result.** In Bradley's readings every star moves through the same yearly loop, scaled by one constant
+
+> **κ = 20.05″ ± 0.06″**, stated as between **14.95″ and 25.17″**.
+
+It is a certain entry of the ledger (`z11.aberration_loop`), with two named ways to fail: the sector's scale is wrong by more than one part in a thousand, or the instrument had a yearly change of its own, common to all stars, larger than 0.2″. The interval is far wider than κ's own error, and that is the cost of a rule fixed in advance. To guard against a drift over the twenty years, the rule refits the first and the second half separately and adds their difference to the interval. The second half has only 150 readings, mostly of three stars, and cannot fix κ by itself (24.8″ ± 5.3″). The rule was applied as written; whether to change it is left open in the [study README, section 4.7, amendment 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md), together with everything else decided after the data were in hand. Only after the fit did we compare: Busch's own result, 20.14″, and today's IAU value, 20.4955″, are both inside. Bradley's loop and its timing follow the Earth's direction of motion; section 4 shows why that gives a loop of this shape, the same for every star.
+
+**结论。** 在布拉德雷的读数中，每颗星都走同一个一年的小圈，只差一个常数比例：
+
+> **κ = 20.05″ ± 0.06″**，陈述为在 **14.95″ 与 25.17″ 之间**。
+
+它是账本中的一个确定条目（`z11.aberration_loop`），点明了两种可能失败的方式：扇形仪的尺度误差超过千分之一，或者仪器自己有一个对所有星共同、大于 0.2″ 的周年变化。区间远宽于 κ 自己的误差，这是事先固定规则的代价。为了防范二十年里的漂移，这条规则把前后两半分开重新拟合，并把两者之差加进区间。后一半只有 150 个读数，大多来自三颗星，自己定不住 κ（24.8″ ± 5.3″）。规则按原文执行；是否修改，连同其他在拿到数据之后决定的事，一起留在[研究 README 第 4.7 节修订 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中待定。拟合完成之后我们才比较：Busch 自己的结果 20.14″ 与今天 IAU 的值 20.4955″ 都在区间内。布拉德雷的小圈及其时间跟随地球的运动方向；第 4 节说明为什么这会给出这样形状、对每颗星都一样的小圈。
+
+κ feeds the distance. Section 7 still uses the first version's κ until the distance is rebuilt from S1–S3 in the next step.
+
+κ 要用于距离。在下一步由 S1–S3 重建距离之前，第 7 节仍用第一版的 κ。
 
 ## 4. Light seen from a moving Earth · 从运动的地球上看光
 
@@ -258,19 +293,23 @@ The Earth's velocity changes direction through the year, turning once around in 
 - A star on the ecliptic moves back and forth on a short **line**.
   位于黄道上的恒星在一条短**线段**上来回移动。
 
-The size of the effect, v/c, is the same for all stars: the star's distance does not appear anywhere in the derivation. That is Bradley's first clue. And the push points toward the Earth's direction of motion, which (for a nearly circular path) is 90° away from the direction to the Sun, a quarter of a year out of step with the Earth's position, which is what parallax follows. That is his second clue. The direction the Earth is heading toward is called the **apex**; it lies on the ecliptic 90° west of the Sun (west meaning toward smaller λ).
+The size of the effect, v/c, is the same for all stars: the star's distance does not appear anywhere in the derivation. That is what section 3.3 found in Bradley's readings: one κ for every star (steps 3 and 4). And the push points toward the Earth's direction of motion, which (for a nearly circular path) is 90° away from the direction to the Sun, a quarter of a year out of step with the Earth's position. A shift that followed the Earth's position (a **parallax**, which would be larger for nearer stars) would be a quarter of a year out of step with what Bradley saw. The direction the Earth is heading toward is called the **apex**; it lies on the ecliptic 90° west of the Sun (west meaning toward smaller λ).
 
-效应的大小 v/c 对所有恒星都一样：推导中根本没有出现恒星的距离。这是布拉德雷的第一条线索。而推动指向地球的运动方向，对于近乎圆形的路径，它与太阳方向相差 90°，与地球的位置相差四分之一年，而视差跟随的正是位置。这是他的第二条线索。地球正前往的方向叫**向点（apex）**；它在黄道上太阳以西 90° 处（以西指 λ 减小的方向）。
+效应的大小 v/c 对所有恒星都一样：推导中根本没有出现恒星的距离。这正是第 3.3 节在布拉德雷的读数中所见：每颗星同一个 κ（第 3、4 步）。而推动指向地球的运动方向，对于近乎圆形的路径，它与太阳方向相差 90°，与地球的位置相差四分之一年。跟随地球位置的移动（**视差**，parallax，近的星更大）会与布拉德雷所见相差四分之一年。地球正前往的方向叫**向点（apex）**；它在黄道上太阳以西 90° 处（以西指 λ 减小的方向）。
 
 ### 4.4 A first number · 第一个数
 
-The loop's radius is κ ≈ 20.5″. In radians that is 20.5 / 206 265 = 9.94 × 10⁻⁵. Multiply by c: v ≈ 9.94 × 10⁻⁵ × 299 792 km/s ≈ 29.8 km/s. The Earth moves at about 30 kilometres every second, about thirty times faster than a rifle bullet, and we have found this with a telescope and a clock.
+Section 3.3 measured the loop's radius in Bradley's readings: κ = 20.05″. In radians that is 20.05 / 206 265 = 9.72 × 10⁻⁵. Multiply by c: v ≈ 9.72 × 10⁻⁵ × 299 792 km/s ≈ 29.1 km/s. The Earth moves at about 30 kilometres every second, about thirty times faster than a rifle bullet, and we have found this with a telescope and a clock.
 
-小圈的半径是 κ ≈ 20.5″。换成弧度是 20.5 / 206 265 = 9.94 × 10⁻⁵。乘以 c：v ≈ 9.94 × 10⁻⁵ × 299 792 km/s ≈ 29.8 km/s。地球每秒走约 30 千米，比步枪子弹快约三十倍，而我们用望远镜和时钟就发现了这一点。
+第 3.3 节在布拉德雷的读数中测得小圈的半径：κ = 20.05″。换成弧度是 20.05 / 206 265 = 9.72 × 10⁻⁵。乘以 c：v ≈ 9.72 × 10⁻⁵ × 299 792 km/s ≈ 29.1 km/s。地球每秒走约 30 千米，比步枪子弹快约三十倍，而我们用望远镜和时钟就发现了这一点。
 
 ## 5. What the observers measured, and how well · 观测者测到了什么，测得多准
 
 ### 5.1 The aberration programmes · 光行差观测项目
+
+This section and sections 6–7 are the first version's route, with κ from the programmes of around 1900. From amendment 5 on, κ comes from Bradley's readings (section 3.3); the programmes below stay as a comparison, and the distance is rebuilt from S1–S3 in the next step.
+
+本节与第 6–7 节是第一版的路线，κ 取自 1900 年前后的观测项目。从修订 5 起，κ 取自布拉德雷的读数（第 3.3 节）；下面的项目留作对照，距离将在下一步由 S1–S3 重建。
 
 Around 1900 several observatories measured κ with great care, mostly with **zenith telescopes**: instruments that measure, night after night, the angles of stars passing nearly overhead, to follow small changes of the observatory's latitude. Aberration shows up in these angles as a yearly term. The programmes fitted a fixed pattern (the classical **reduction**: the star's displacement is κ times a unit vector pointing toward the apex, plus constants) and reported the best-fitting κ.
 
@@ -634,6 +673,9 @@ Every result of the series is recorded as an entry in a ledger, with the kind of
 |---|---|---|---|
 | `z11.sun_distance` | certain · 确定 (O, L, M) | 7.5 | [SunDistance.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/SunDistance.lean) |
 | `z11.orbit_shape` | certain · 确定 (O, M) | 10.4 | [OrbitShape.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/OrbitShape.lean) |
+| `z11.sky_rotation` | certain · 确定 (O, M) | 3.1 | [SkyRotation.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/SkyRotation.lean) |
+| `z11.sun_motion` | certain · 确定 (O, M) | 3.2 | [SunMotion.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/SunMotion.lean) |
+| `z11.aberration_loop` | certain · 确定 (O, M) | 3.3 | [AberrationLoop.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/AberrationLoop.lean) |
 | `z11.velocity_template` | inference frontier · 推理边界 (H) | 6.2, 8 | — |
 | `z11.star_frame` | inference frontier · 推理边界 (H) | 7.5, 8 | — |
 | `z11.au` | inference frontier · 推理边界 (H: Kepler I, II) | 7.5 | [AuSemimajor.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/AuSemimajor.lean) (proves that certainty fails · 证明不能确定) |
