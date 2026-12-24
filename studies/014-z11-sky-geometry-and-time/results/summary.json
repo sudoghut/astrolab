@@ -47,6 +47,15 @@
   86165.33
  ],
  "sky_rotation_certain": true,
+ "sun_motion": {
+  "P_d": [
+   364.78,
+   365.89
+  ],
+  "rho_hi": 1.122,
+  "b_max_deg": 0.04,
+  "certain": true
+ },
  "ledger_ok": true,
  "errors": []
 }

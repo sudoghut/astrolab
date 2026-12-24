@@ -251,6 +251,26 @@
     }
    ],
    "lean": "ledger/SkyRotation.lean"
+  },
+  {
+   "id": "z11.sun_motion",
+   "kind": "certain",
+   "statement": "Seen from SOHO in 2020, the Sun moves among the stars along a great circle, apart from a half-year wobble of 255 arcsec across it, departing from it by less than 0.04 deg after that wobble; it returns to the same stars after a time between 364.78 and 365.89 days of UTC; the ratio of its fastest to slowest motion over the year is below 1.122; both bounds include the half-year term that one year of data cannot separate from SOHO's own orbit. Or the LASCO C3 image geometry (scale and distortion) changed during 2020 by more than 1e-3 of itself, or SOHO's pointing let the occulter wander relative to the Sun's centre by more than 1 arcmin between frames of the same roll state.",
+   "statement_zh": "从 SOHO 看，2020 年太阳在恒星之间沿一个大圆移动：除去横向 255 角秒的半年摆动之后，偏离这个大圆不超过 0.04°；它经过 364.78 到 365.89 天（UTC）回到同一批恒星旁；一年中最快与最慢移动之比低于 1.122；两个界限都包含一年数据无法与 SOHO 自身轨道分开的半年项。或者 LASCO C3 的成像几何（像元尺度与畸变）在 2020 年内变化超过自身的 10⁻³，或者 SOHO 的指向使遮光板在同一滚转状态的各帧之间相对太阳中心漂移超过 1′。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "SOHO/LASCO C3 quicklook frames (Helioviewer JPEG2000; star pixels, the occulter's shadow, DATE_OBS), one every 4 days 2020-01-01 to 2021-01-31; WCS keywords and CDELT never used",
+     "what_zh": "SOHO/LASCO C3 快视帧（Helioviewer JPEG2000；恒星像素、遮光板阴影、DATE_OBS），2020-01-01 至 2021-01-31 每 4 天一帧；从不使用 WCS 关键字与 CDELT",
+     "source": "api.helioviewer.org/jp2/LASCO-C3/"
+    },
+    {
+     "class": "M",
+     "what": "similarity matching of star pairs, one bundle of camera attitudes on the sphere (gnomonic projection, one radial term), least squares, interval value +- (5 sigma + floor)",
+     "what_zh": "恒星对的相似变换匹配、球面上相机姿态的整体平差（日心投影、一个径向项）、最小二乘、区间 = 值 ±（5σ + 下限）"
+    }
+   ],
+   "lean": "ledger/SunMotion.lean"
   }
  ]
 }

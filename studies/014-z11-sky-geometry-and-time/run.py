@@ -505,6 +505,51 @@ def sky_rotation_entry(s1):
     return entry
 
 
+def _s2_module():
+    spec = importlib.util.spec_from_file_location("z11_s2_sun", Path(__file__).with_name("s2_sun.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def sun_motion_entry(s2):
+    """Amendment 5 S2 (README 2.6, 4.7; amendment 5c): the ledger entry z11.sun_motion."""
+    plo, phi, rh = s2["statement"]["P_lo_d"], s2["statement"]["P_hi_d"], s2["statement"]["rho_hi"]
+    bm, A = s2["statement"]["b_max_deg"], s2["great_circle"]["half_year"]["A_arcsec"]
+    entry = {
+        "id": "z11.sun_motion", "kind": "certain" if s2["certain"] else "frontier",
+        "statement": f"Seen from SOHO in 2020, the Sun moves among the stars along a great circle, apart from a "
+                     f"half-year wobble of {A:.0f} arcsec across it, departing from it by less than {bm:.2f} deg after that "
+                     f"wobble; it returns to the same stars after a time between {plo} and {phi} days of UTC; the ratio of "
+                     f"its fastest to slowest motion over the year is below {rh}; both bounds include the half-year term "
+                     f"that one year of data cannot separate from SOHO's own orbit. Or the LASCO C3 image geometry (scale "
+                     f"and distortion) changed during 2020 by more than 1e-3 of itself, or SOHO's pointing let the "
+                     f"occulter wander relative to the Sun's centre by more than 1 arcmin between frames of the same "
+                     f"roll state.",
+        "statement_zh": f"从 SOHO 看，2020 年太阳在恒星之间沿一个大圆移动：除去横向 {A:.0f} 角秒的半年摆动之后，偏离这个大圆"
+                        f"不超过 {bm:.2f}°；它经过 {plo} 到 {phi} 天（UTC）回到同一批恒星旁；一年中最快与最慢移动之比低于 "
+                        f"{rh}；两个界限都包含一年数据无法与 SOHO 自身轨道分开的半年项。或者 LASCO C3 的成像几何（像元尺度"
+                        f"与畸变）在 2020 年内变化超过自身的 10⁻³，或者 SOHO 的指向使遮光板在同一滚转状态的各帧之间相对太阳"
+                        f"中心漂移超过 1′。",
+        "inputs": [
+            {"class": "O", "what": "SOHO/LASCO C3 quicklook frames (Helioviewer JPEG2000; star pixels, the occulter's "
+                                   "shadow, DATE_OBS), one every 4 days 2020-01-01 to 2021-01-31; WCS keywords and "
+                                   "CDELT never used",
+             "what_zh": "SOHO/LASCO C3 快视帧（Helioviewer JPEG2000；恒星像素、遮光板阴影、DATE_OBS），2020-01-01 至 "
+                        "2021-01-31 每 4 天一帧；从不使用 WCS 关键字与 CDELT",
+             "source": "api.helioviewer.org/jp2/LASCO-C3/"},
+            {"class": "M", "what": "similarity matching of star pairs, one bundle of camera attitudes on the sphere "
+                                   "(gnomonic projection, one radial term), least squares, interval value +- (5 sigma + floor)",
+             "what_zh": "恒星对的相似变换匹配、球面上相机姿态的整体平差（日心投影、一个径向项）、最小二乘、区间 = 值 ±（5σ + 下限）"}],
+        "lean": "ledger/SunMotion.lean",
+    }
+    if not s2["certain"]:
+        entry.update(frontier="measurement", needs="the great-circle and geometry checks of README 4.7 S2 (amendment 5c)",
+                     needs_zh="README 4.7 S2 的大圆与成像几何检验（修订 5c）")
+        entry.pop("lean")
+    return entry
+
+
 def main(ctx):
     k, w, om = PARAMS["k"], PARAMS["w_kms"], PARAMS["omega_arcsec_per_yr"]
     year_floor, rho_floor = PARAMS["year_floor_d"], PARAMS["rho_floor"]
@@ -619,12 +664,38 @@ def main(ctx):
     ctx.log(f"S1 statement: T* in [{s1['statement_lo_s']}, {s1['statement_hi_s']}] s; certain {s1['certain']}")
     ctx.save("sky_rotation", s1)
 
+    # ---- amendment 5, S2: the Sun among the stars, the year and rho (README 2.6, 4.7; amendment 5c) ----
+    s2 = _s2_module().run_s2(ctx)
+    iv, gc = s2["interval"], s2["great_circle"]
+    s2["statement"] = {"P_lo_d": math.floor(iv["P_lo_d"] * 100) / 100, "P_hi_d": math.ceil(iv["P_hi_d"] * 100) / 100,
+                       "rho_hi": math.ceil(s2["rho"]["rho_hi"] * 1000) / 1000,
+                       "b_max_deg": math.ceil(gc["b_max_after_half_year_deg"] * 100) / 100}
+    tstar_d = s1["fit"]["T_s"] / 86400.0
+    s2["check_one_more_turn"] = {
+        "T_star_s": s1["fit"]["T_s"], "P_implied_d": tstar_d / (1 - tstar_d),
+        "P_implied_range_d": [s1["statement_lo_s"] / (86400 - s1["statement_lo_s"]),
+                              s1["statement_hi_s"] / (86400 - s1["statement_hi_s"])],
+        "note": "one more turn per year against the stars than against the Sun: 1/T* - 1/86400 s = 1/P; "
+                "P_implied = T* / (86400 s - T*) in days, compared with S2's interval"}
+    ck = s2["check_one_more_turn"]
+    ck["overlaps"] = ck["P_implied_range_d"][0] <= s2["statement"]["P_hi_d"] and ck["P_implied_range_d"][1] >= s2["statement"]["P_lo_d"]
+    s2["comparison"] = {"iers_sidereal_year_d": SIDEREAL_YEAR_D,
+                        "inside": s2["statement"]["P_lo_d"] <= SIDEREAL_YEAR_D <= s2["statement"]["P_hi_d"],
+                        "note": "made after the fit; the IERS value is the Earth's, not SOHO's"}
+    s2["certain"] = (gc["pass_after_half_year"] and s2["geometry"]["pass"] and s2["bundle"]["frac_clipped"] <= 0.02
+                     and s2["comparison"]["inside"])
+    ctx.log(f"S2 statement: P in [{s2['statement']['P_lo_d']}, {s2['statement']['P_hi_d']}] d, rho_hi "
+            f"{s2['statement']['rho_hi']}, b_max {s2['statement']['b_max_deg']} deg (literal {gc['b_max_literal_deg']:.3f}); "
+            f"certain {s2['certain']}")
+    ctx.save("sun_motion", s2)
+
     fw = L.load_framework(ctx.path.parent / "013-z00-zero-assumption-framework" / "framework.yaml")
     led = z11_ledger(fw["version"], {"statement_lo_mkm": stmt_lo, "statement_hi_mkm": stmt_hi,
                                      "au_statement_hi_mkm": au_hi, "w_kms": w, "omega_arcsec_per_yr": om,
                                      "kappa_floor_arcsec": kappa["floor_arcsec"]}, certain)
     led["entries"] += v2_entries(shape, dlg)
     led["entries"].append(sky_rotation_entry(s1))
+    led["entries"].append(sun_motion_entry(s2))
     ctx.save("ledger", led)
     ledgers = L.load_ledgers(ctx.path.parent)
     ledgers[ctx.path.name] = led  # an explore run writes elsewhere: check the ledger it just built
@@ -639,6 +710,8 @@ def main(ctx):
                "orbit_shape_certain": shape["certain"], "q": [shape["statement_q_lo"], shape["statement_q_hi"]],
                "dialogue_verdicts": {"d1": dlg["d1_verdict"], "d2": "beyond_frontier", "d3": "beyond_frontier"},
                "sky_rotation_s": [s1["statement_lo_s"], s1["statement_hi_s"]], "sky_rotation_certain": s1["certain"],
+               "sun_motion": {"P_d": [s2["statement"]["P_lo_d"], s2["statement"]["P_hi_d"]], "rho_hi": s2["statement"]["rho_hi"],
+                              "b_max_deg": s2["statement"]["b_max_deg"], "certain": s2["certain"]},
                "ledger_ok": not errors, "errors": errors}
     ctx.save("summary", summary)
     return summary

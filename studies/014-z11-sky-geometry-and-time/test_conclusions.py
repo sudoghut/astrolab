@@ -107,7 +107,9 @@ def test_ledger_verdicts():
                      "z11.orbit_shape": ("certain", None), "z11.dlg_de440": ("dialogue_verdict", None),
                      "z11.dlg_gaia_acceleration": ("dialogue_verdict", None), "z11.dlg_gaia_crf3": ("dialogue_verdict", None),
                      # amendment 5, S1
-                     "z11.sky_rotation": ("certain", None)}
+                     "z11.sky_rotation": ("certain", None),
+                     # amendment 5, S2
+                     "z11.sun_motion": ("certain", None)}
 
 
 def test_comparison_inside():
@@ -455,3 +457,230 @@ def test_s1_entry_and_comparison():
     assert e["kind"] == ("certain" if r["certain"] else "frontier")
     assert f"{r['statement_lo_s']}" in e["statement"] and f"{r['statement_hi_s']}" in e["statement"]
     assert r["comparison"]["inside"] == (r["statement_lo_s"] <= 86164.09053083288 <= r["statement_hi_s"])
+
+
+# ---------------------------------------------------------------- S2 (README 2.6, 4.7 S2; amendment 5c)
+
+S2_PINNED = {"STEP_DAYS": 4, "N_DATES": 100, "TARGET_UTC_H": 12, "B_MAX_PASS_DEG": 0.1, "DELTA_P_FLOOR_D": 0.02,
+             "RHO_FLOOR": 0.03, "GEOM_LIMIT": 1e-3}
+
+
+def s2_module():
+    spec = importlib.util.spec_from_file_location("z11_s2", HERE / "s2_sun.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_s2_preregistered_values():
+    mod = s2_module()
+    for key, val in S2_PINNED.items():
+        assert getattr(mod, key) == val, key
+    assert str(mod.FIRST_DATE) == "2020-01-01"
+    import inspect
+    assert inspect.signature(mod.lambda_fit).parameters["psa_lo"].default == 150.0
+    assert inspect.signature(mod.lambda_fit).parameters["psa_hi"].default == 200.0
+
+
+def test_s2_header_wcs_not_used():
+    """README 3.1: CRPIX, CROTA and CDELT are read only for the audit, never in the analysis."""
+    import inspect
+    mod = s2_module()
+    src = inspect.getsource(mod.run_s2)
+    assert '"CDELT' not in src and '"CRPIX' not in src
+    # CROTA is only stored in hdr and copied to the frames as crota_audit
+    assert all("hdr" in line for line in src.splitlines() if "CROTA" in line)
+    for fn in (mod.occulter, mod.find_stars, mod.match_pair, mod.bundle, mod.closure, mod.roll_state):
+        f = inspect.getsource(fn)
+        assert all(f'"{k}"' not in f for k in ("CROTA", "CDELT", "CRPIX1", "CRPIX2"))   # never read as keys
+
+
+def test_s2_frames_and_roll_states():
+    r = load("sun_motion")
+    fr = r["frames"]
+    assert len(fr) == 100
+    assert all(f["filter"].lower().startswith("clear") for f in fr)
+    # the roll state is measured from the pylon; it agrees with the header's roll (audit only) wherever
+    # the header is not near a turn
+    agree = [f["flipped"] == (abs(f["crota_audit"]) > 90) for f in fr]
+    assert sum(agree) >= 97
+
+
+def test_s2_closure_recomputed():
+    r = load("sun_motion")
+    c = r["closure"]
+    P = [x["P_d"] for x in c["pairings"]]
+    nE = len({x["E"] for x in c["pairings"]})
+    assert nE == c["n_first_frames"] >= 5
+    assert math.isclose(c["P_d"], float(np.mean(P)), rel_tol=1e-12)
+    assert math.isclose(c["sigma_d"], float(np.std(P, ddof=1)) / math.sqrt(nE), rel_tol=1e-9)
+    flipped = {i: f["flipped"] for i, f in enumerate(r["frames"])}
+    assert all(not flipped[x["E"]] and not flipped[x["L"]] for x in c["pairings"])   # same roll state
+
+
+def test_s2_rho_and_intervals_recomputed():
+    r = load("sun_motion")
+    mod = s2_module()
+    lf, rh, iv, st = r["lambda_fit"], r["rho"], r["interval"], r["statement"]
+    q = math.hypot(lf["p"][2], lf["p"][3])
+    assert math.isclose(rh["q"], q, rel_tol=1e-12)
+    assert math.isclose(rh["rho1"], (1 + q) / (1 - q), rel_tol=1e-12)
+    A_hi = lf["A_sa_rad"] + 5 * lf["sA_sa_rad"]
+    wP = 2 * math.pi / iv["P_d"]
+    d_sa = 2 * (2 * math.pi / 150.0) * A_hi / wP
+    assert math.isclose(rh["delta_sa"], d_sa, rel_tol=1e-12)
+    assert math.isclose(rh["rho_hi"], rh["rho1"] + 5 * rh["srho"] + mod.RHO_FLOOR + d_sa, rel_tol=1e-12)
+    dP = mod.DELTA_P_FLOOR_D + 2 * A_hi / wP
+    assert math.isclose(iv["delta_P_d"], dP, rel_tol=1e-12)
+    assert math.isclose(iv["P_lo_d"], iv["P_d"] - (5 * iv["sigma_d"] + dP), rel_tol=1e-12)
+    assert math.isclose(iv["P_hi_d"], iv["P_d"] + (5 * iv["sigma_d"] + dP), rel_tol=1e-12)
+    assert st["P_lo_d"] <= iv["P_lo_d"] and st["P_hi_d"] >= iv["P_hi_d"] and st["rho_hi"] >= rh["rho_hi"]
+    # the fit's own period agrees with the closure within the interval
+    assert iv["P_lo_d"] <= lf["P_fit_d"] <= iv["P_hi_d"]
+
+
+def test_s2_lambda_fit_recomputed_from_frames():
+    r = load("sun_motion")
+    mod = s2_module()
+    t = np.array([f["t_d"] for f in r["frames"]])
+    lam = np.radians([f["lambda_deg"] for f in r["frames"]])
+    lf = mod.lambda_fit(t, lam, r["closure"]["P_d"])
+    assert math.isclose(lf["q"], r["rho"]["q"], rel_tol=1e-6)
+    assert math.isclose(lf["P_fit_d"], r["lambda_fit"]["P_fit_d"], abs_tol=1e-5)
+    assert 150.0 <= lf["P_sa_d"] <= 200.0
+
+
+def test_s2_great_circle_reported_both_ways():
+    r = load("sun_motion")
+    mod = s2_module()
+    gc = r["great_circle"]
+    beta = np.array([f["beta_arcsec"] for f in r["frames"]])
+    idx = np.arange(mod.GC_LAST + 1)
+    assert math.isclose(gc["b_max_literal_deg"], float(np.abs(beta[idx]).max()) / 3600, rel_tol=1e-9)
+    assert gc["pass_literal"] == (gc["b_max_literal_deg"] < 0.1)     # the pre-registered test, reported
+    t = np.array([f["t_d"] for f in r["frames"]])
+    hy = mod.half_year_fit(t[idx], beta[idx])
+    assert math.isclose(hy["A_arcsec"], gc["half_year"]["A_arcsec"], rel_tol=1e-4)
+    assert math.isclose(float(np.abs(hy["resid"]).max()) / 3600, gc["b_max_after_half_year_deg"], rel_tol=1e-4)
+    assert r["statement"]["b_max_deg"] >= gc["b_max_after_half_year_deg"]
+
+
+def test_s2_geometry_and_clipping():
+    """Image geometry (amendment 5c after review): per-quarter scale and distortion changes from the bundle;
+    the largest change of the mapping over the field, plus 5 sigma, must stay below 1e-3."""
+    r = load("sun_motion")
+    g = r["geometry"]
+    worst = []
+    for q in g["quarters"]:
+        w = max(abs(q["ds"]), abs(q["ds"] + q["dk"]))
+        assert math.isclose(q["max_change"], w, rel_tol=1e-12)
+        worst.append(w + 5 * math.hypot(q["s_ds"], q["s_dk"]))
+    assert len(g["quarters"]) == 4
+    assert math.isclose(g["max_change_5sigma"], max(worst), rel_tol=1e-12)
+    assert g["pass"] == (g["max_change_5sigma"] < 1e-3)
+    assert r["bundle"]["frac_clipped"] <= 0.02                     # README 4.7 common rules
+    n = sum(p["n"] for p in r["pairs"]); c = sum(p["n_clipped"] for p in r["pairs"])
+    assert c <= 0.02 * (n + c)                                   # the matching step as a whole
+
+
+def test_s2_closure_from_its_parts():
+    """P = t_L - u / v - t_E recomputed from the saved offsets and steps (not only re-averaged)."""
+    r = load("sun_motion")
+    t = [f["t_d"] for f in r["frames"]]
+    steps = {p["a"]: (p["step_px"], p["dt_d"]) for p in r["pairs"] if p["b"] == p["a"] + 1}
+    for x in r["closure"]["pairings"]:
+        s, dt_ = steps[x["E"]]
+        v = math.hypot(*s) / dt_
+        assert math.isclose(x["P_d"], t[x["L"]] - x["u_px"] / v - t[x["E"]], abs_tol=1e-9)
+
+
+def test_s2_bundle_recovers_a_simulated_loop():
+    """bundle(): simulated frames going once round a great circle, known scale, distortion and attitudes."""
+    from scipy.spatial.transform import Rotation
+    mod = s2_module()
+    rng = np.random.default_rng(11)
+    N, sig, k1, c = 24, math.radians(60 / 3600) * 30, -0.02, np.array([515.0, 492.0])
+    stars = rng.normal(size=(6000, 3)); stars /= np.linalg.norm(stars, axis=1)[:, None]
+    R = []
+    for k in range(N):
+        a = 2 * math.pi * k / N
+        n = np.array([math.cos(a), math.sin(a), 0.0]); e1 = np.array([-math.sin(a), math.cos(a), 0.0]); e2 = np.array([0, 0, 1.0])
+        tw = Rotation.from_rotvec(n * rng.normal(0, 0.02)).as_matrix()
+        R.append(tw @ np.c_[e1, e2, n])
+    R = np.array(R)
+
+    def project(k):
+        w = stars @ R[k]                            # camera coordinates
+        ok = w[:, 2] > 0.5
+        q = w[ok, :2] / w[ok, 2:3] / sig
+        ok2 = (np.abs(q) < 480).all(axis=1)
+        q = q[ok2]
+        # invert q_u = q_d (1 + k1 |q_d|^2 / 512^2) by iteration
+        qd = q.copy()
+        for _ in range(20):
+            qd = q / (1 + k1 * (qd ** 2).sum(axis=1) / 512.0 ** 2)[:, None]
+        return np.nonzero(ok)[0][ok2], c + qd + rng.normal(0, 0.1, qd.shape)
+    proj = [project(k) for k in range(N)]
+    pairs = []
+    for a in range(N):
+        for b in (a + 1, a + 2):
+            b %= N
+            ia, xa = proj[a]; ib, xb = proj[b]
+            common, ja, jb = np.intersect1d(ia, ib, return_indices=True)
+            pairs.append((a, b, xa[ja], xb[jb]))
+    R0 = np.array([Rotation.from_rotvec(rng.normal(0, 0.003, 3)).as_matrix() @ Rk for Rk in R])
+    R0[0] = R[0]
+    bd = mod.bundle(R0, pairs, c + 2.0, 0.0, sig * 1.01)
+    assert abs(bd["sig"] / sig - 1) < 1e-3
+    assert abs(bd["k1"] - k1) < 2e-3
+    assert np.allclose(bd["c"], c, atol=0.5)
+    assert bd["rms_px"] < 0.25                           # 0.1 px noise per axis in each frame: 0.2 px expected
+
+
+def test_s2_certain_is_the_conjunction():
+    r = load("sun_motion")
+    want = (r["great_circle"]["pass_after_half_year"] and r["geometry"]["pass"] and r["bundle"]["frac_clipped"] <= 0.02
+            and r["comparison"]["inside"])
+    assert r["certain"] == want
+
+
+def test_s2_match_pair_recovers_a_known_similarity():
+    mod = s2_module()
+    rng = np.random.default_rng(5)
+    A = np.c_[rng.uniform(0, 1024, (250, 2)), rng.uniform(20, 200, 250)]
+    th, s, t = math.radians(0.4), 1.0003, (253.0, -27.0)
+    a = np.array([s * math.cos(th), s * math.sin(th), *t])
+    B = mod.sim_apply(A[:, :2], a) + rng.normal(0, 0.3, (250, 2))
+    keep = (B[:, 0] > 0) & (B[:, 0] < 1024) & (B[:, 1] > 0) & (B[:, 1] < 1024)
+    Bs = np.c_[B[keep], A[keep, 2]]
+    Bs = np.r_[Bs, np.c_[rng.uniform(0, 1024, (80, 2)), rng.uniform(20, 200, 80)]]   # unmatched sources
+    m = mod.match_pair(A, Bs)
+    assert m is not None and m["n"] >= 0.8 * keep.sum()
+    assert np.allclose(m["sim"], a, atol=[2e-5, 2e-5, 0.2, 0.2])
+
+
+def test_s2_lambda_fit_recovers_a_simulated_year():
+    mod = s2_module()
+    rng = np.random.default_rng(7)
+    t = np.arange(100) * 4.0 + rng.uniform(-0.1, 0.1, 100)
+    p = [0.0, 365.3, -0.002, 0.033, 0.004, 1.0, 178.0]
+    lam = mod.lambda_model(p, t) + rng.normal(0, 50 / 206264.806, 100)
+    lf = mod.lambda_fit(t, lam, 365.0)
+    q_true = math.hypot(p[2], p[3])
+    assert abs(lf["q"] - q_true) < 5 * lf["sq"]
+    assert abs(lf["P_fit_d"] - p[1]) < 5 * lf["sP_fit_d"]
+
+
+def test_s2_entry_comparison_and_one_more_turn():
+    r = load("sun_motion")
+    led = load("ledger")
+    e = next(x for x in led["entries"] if x["id"] == "z11.sun_motion")
+    st = r["statement"]
+    assert e["kind"] == ("certain" if r["certain"] else "frontier")
+    for v in (st["P_lo_d"], st["P_hi_d"], st["rho_hi"]):
+        assert f"{v}" in e["statement"]
+    assert r["comparison"]["inside"] == (st["P_lo_d"] <= 365.256363004 <= st["P_hi_d"])
+    ck = r["check_one_more_turn"]
+    T = load("sky_rotation")["fit"]["T_s"]
+    assert math.isclose(ck["P_implied_d"], (T / 86400) / (1 - T / 86400), rel_tol=1e-12)
+    assert ck["overlaps"]
