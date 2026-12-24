@@ -495,6 +495,29 @@ The interval is about ±27 % wide, and almost all of it is κ. Section 3.3's flo
 **Figure 7.5.** Top: the certain interval for the longitude-averaged distance in the 1730s from Bradley's κ and LASCO's year and ρ, with the semi-major axis if Kepler's first two laws hold (dashed). Below it, for comparison only: the first version's narrower interval from literature values, the single number κ alone gives through the circle of section 7.1, and today's value. Bottom: how far each input moves each end.<br>
 **图 7.5** 上：由布拉德雷的 κ 与 LASCO 的年和 ρ 得到的 18 世纪 30 年代经度平均日地距离的确定区间；虚线是开普勒前两定律成立时的半长轴。其下仅作对照：第一版由文献值得到的较窄区间、只用 κ 经第 7.1 节的圆得到的一个数，以及今天的值。下：每项输入把两端各推多远。
 
+### 7.7 A second route: timing a pulsar · 第二条路线：给脉冲星计时
+
+The interval of section 7.5 is wide because Bradley's later readings are weak. A route that does not use angles at all would test it. The millisecond pulsar J1730-2304 lies about 0.2° from the plane of the Earth's path (catalogue value, quoted) and has no companion. Its pulses come every 8.12 ms. In a year their arrival times swing by about 2 × 499 s: when the Earth is on the pulsar's side of the Sun, the pulses arrive early. So the swing is the width of the Earth's path along the pulsar's direction, in light-seconds. No aberration, no κ and no Bradley enter.
+
+第 7.5 节的区间宽，是因为布拉德雷后期的读数弱。一条完全不用角度的路线可以检验它。毫秒脉冲星 J1730-2304 离地球路径的平面约 0.2°（星表值，引用），而且没有伴星。它的脉冲每 8.12 ms 一个。一年中到达时间摆动约 2 × 499 s：地球在太阳靠脉冲星的一侧时，脉冲早到。所以这个摆动就是地球路径沿脉冲星方向的宽度，以光秒计。光行差、κ 与布拉德雷都不进入。
+
+The catch is counting. An arrival time says where in its 8 ms cycle a pulse arrived, not which pulse it was. Over twenty years there are about 8 × 10¹⁰ pulses. To know the swing to a second, every arrival time must be assigned the right pulse number, and that needs a model of the Earth's motion good to well under 8 ms (2 400 km of light travel) at every observation. We pre-registered such a model before fitting (README 2.7, 4.8). It has a yearly part of free shape, a monthly part (the Earth swings around its common centre with the Moon), slow terms, and other periods found in the data. It has no law of gravitation.
+
+难处在于计数。一个到达时间只说明脉冲落在它 8 ms 周期的哪个位置，不说明它是第几个脉冲。二十年里大约有 8 × 10¹⁰ 个脉冲。要把摆动知道到一秒，就要给每个到达时间配上正确的脉冲编号，而这需要一个在每次观测时都准到远小于 8 ms（光走 2 400 km）的地球运动模型。拟合之前，我们预注册了这样一个模型（README 2.7、4.8）。它有一个形状自由的周年部分、一个月部分（地球绕它与月球的共同中心摆动）、缓慢项，以及在数据中找到的其他周期。它不用引力定律。
+
+It does not reach that accuracy. After the pre-registered fit the arrival times still miss by 2.6 ms rms and by up to 28 ms, three and a half pulses; 14 % miss by more than a quarter pulse. One 5σ clip would remove 2.3 % of them, above the 2 % the rules allow, so the fit stopped. Both entries are frontiers. The reason is now known, from the ephemeris used only for diagnosis: along the pulsar's direction, the Sun itself moves about the centre of the solar system by several light-seconds over these twenty years, pulled mainly by Jupiter and Saturn. The Earth's path also carries ripples of a few milliseconds, at periods near 400 and 220 days. A gravity-free model has to discover each of these terms from about 600 arrival times. After the stop we tried other settings, and they are reported, not used. They give a swing between 976.2 and 998.0 s, and none brings every arrival time within a quarter pulse.
+
+它达不到这个精度。按预注册的方式拟合之后，到达时间的残差仍有 2.6 ms rms，最大 28 ms，即三个半脉冲；14 % 的残差超过四分之一脉冲。做一次 5σ 剔除会删去其中 2.3 %，超过规则允许的 2 %，所以拟合停止。两个条目都是边界。原因现在知道了（由只用于诊断的历表得知）：沿脉冲星方向，太阳自己在这二十年里绕太阳系中心移动好几个光秒，主要是木星与土星的拉动。地球的路径上还有几毫秒的起伏，周期在 400 天与 220 天附近。一个不用引力的模型，要从大约 600 个到达时间里把这些项一项项找出来。停止之后我们试了其他设置，结果只报告，不使用。它们给出的摆动在 976.2 与 998.0 s 之间，没有一种能让每个到达时间都落在四分之一脉冲以内。
+
+The published timing solution, which uses a gravitational ephemeris of the solar system, puts every one of these arrival times within 0.11 pulse (68 µs rms). That ephemeris is not ours yet. We used it only to number the pulses at the start. So this route is open once the law of gravitation is earned (Z12), or with denser timing than these 30 arrival times a year.
+
+已发表的计时解用的是太阳系的引力历表，它把这些到达时间每一个都放在 0.11 个脉冲以内（68 µs rms）。那个历表还不是我们的。我们只用它在开始时给脉冲编号。所以，等引力定律挣得之后（Z12），或者有比每年 30 个到达时间更密的计时，这条路线就会打开。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/7-7-pulsar-frontier.svg" width="720" alt="Timing residuals of J1730-2304 under a gravity-free model, and the yearly swing under several model choices"></p>
+
+**Figure 7.7.** Top: the arrival times of J1730-2304, 1994–2014, minus the pre-registered gravity-free model, against a quarter pulse (band) and half a pulse (dotted). Bottom: the yearly swing under the pre-registered setting and the settings tried after the stop (reported, not used).
+**图 7.7** 上：J1730-2304 在 1994–2014 年的到达时间减去预注册的、不用引力的模型，与四分之一脉冲（带）和半个脉冲（虚线）对照。下：预注册设置以及停止之后所试各设置下的周年摆动（只报告，不使用）。
+
 ## 8. What we now know, and what we do not · 我们现在知道什么，还不知道什么
 
 **Established in this chapter (certain), from our own measurements:** the sky turns once in a sidereal day (section 3.1); the Sun returns to the same stars after 364.78–365.89 days (section 3.2); every star near the zenith traces the same yearly loop, κ between 14.95″ and 25.17″ (section 3.3), so the Earth moves at 22–37 km/s relative to the Sun if the pattern holds; in the 1730s the longitude-averaged Earth–Sun distance was 107.4–185.1 million km, as the disjunction of section 7.5.
@@ -505,6 +528,8 @@ The interval is about ±27 % wide, and almost all of it is κ. Section 3.3's flo
 
 **尚未确立的，以及各自需要什么：**
 
+- *A second, angle-free distance from pulsar timing.* Needs a model of the Earth's motion good to a few hundred km at every observation, which means the law of gravitation (Z12) or denser timing (section 7.7).
+  *由脉冲星计时得到的第二个、不用角度的距离。* 需要一个在每次观测时都准到几百千米的地球运动模型，也就是需要引力定律（Z12）或更密的计时（第 7.7 节）。
 - *That the Earth's velocity follows the pattern to 0.1 km/s.* Exactly, the pattern is Kepler's first two laws; excluding departures needs the law of gravitation (the next chapter, Z12) or a direct test of the pattern's shape.
   *地球的速度在 0.1 km/s 以内遵循样式。* 精确成立时，样式就是开普勒第一、第二定律；排除偏离需要引力定律（下一章 Z12），或者对样式形状的直接检验。
 - *That the star frame does not rotate by more than 1″ a year.* This needs either a frame tied to very distant objects or a comparison with gyroscopes. Section 9.3 shows how modern astronomy does it, and what it assumes.
@@ -682,6 +707,8 @@ Every result of the series is recorded as an entry in a ledger, with the kind of
 | `z11.star_frame` | inference frontier · 推理边界 (H) | 7.5, 8 | — |
 | `z11.au` | inference frontier · 推理边界 (DER; H: Kepler I, II) | 7.5 | [AuSemimajor.lean](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/ledger/AuSemimajor.lean) (proves that certainty fails · 证明不能确定) |
 | `z11.distance_precision` | measurement frontier · 测量边界 | 7.6 | — |
+| `z11.roemer_chord` | measurement frontier · 测量边界 (O) | 7.7 | — |
+| `z11.roemer_distance` | inference frontier · 推理边界 (DER; H: ellipse) | 7.7 | — |
 | `z11.dlg_de440` | dialogue: extended · 对话：扩展 | 9.1 | — |
 | `z11.dlg_gaia_acceleration` | dialogue: beyond the frontier · 对话：在边界之外 | 9.2 | — |
 | `z11.dlg_gaia_crf3` | dialogue: beyond the frontier · 对话：在边界之外 | 9.3 | — |
@@ -702,3 +729,5 @@ Changes of result only; how each came about is in the [log](https://github.com/s
   2026-12-12：加入与三篇论文的对话（DE440/DE441：扩展；Gaia 加速度与 Gaia-CRF3：在边界之外）与一项探索：不用任何引力定律，2020 年每天测一次，地球离太阳最大与最小距离之比确定在 1.031–1.0371。
 - 2026-12-24: rebuilt from our own data (plan 032). The stellar day from all-sky camera frames, the sidereal year and ρ from LASCO C3 frames, κ = 20.05″ (stated 14.95–25.17″) from Bradley's own readings; the longitude-averaged distance in the 1730s is certain at 107.4–185.1 million km. The interval is wide because the later half of Bradley's readings is weak; the first version's 148.0–151.5 (literature inputs) is kept as a comparison.
   2026-12-24：由我们自己的数据重建（计划 032）。恒星日取自全天相机帧，恒星年与 ρ 取自 LASCO C3 帧，κ = 20.05″（陈述 14.95–25.17″）取自布拉德雷自己的读数；18 世纪 30 年代按黄经平均的日地距离确定在 1.074–1.851 亿千米。区间宽，是因为布拉德雷读数的后一半很弱；第一版的 1.480–1.515 亿千米（文献输入）保留作对照。
+- 2026-12-24: the pulsar route (J1730-2304, IPTA DR2) stopped as pre-registered. A model of the Earth's motion without gravity leaves 2.6 ms rms in the arrival times, up to 3.5 pulse periods, so the pulses cannot be counted. `z11.roemer_chord` and `z11.roemer_distance` are frontiers.
+  2026-12-24：脉冲星路线（J1730-2304，IPTA DR2）按预注册停止。不用引力的地球运动模型在到达时间上留下 2.6 ms rms 的残差，最大达 3.5 个脉冲周期，所以无法给脉冲计数。`z11.roemer_chord` 与 `z11.roemer_distance` 都是边界。

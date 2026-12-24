@@ -277,6 +277,53 @@
     }
    ],
    "lean": "ledger/AberrationLoop.lean"
+  },
+  {
+   "id": "z11.roemer_chord",
+   "kind": "frontier",
+   "frontier": "measurement",
+   "statement": "Target: the swing PP of the yearly part of the arrival times of the pulsar J1730-2304, 1994-2014, from a model of the Earth's motion that uses no law of gravitation (README 2.7 S7a).",
+   "statement_zh": "目标：在不用任何引力定律的地球运动模型下，得到 1994–2014 年脉冲星 J1730-2304 到达时间周年部分的摆动 PP（README 2.7 S7a）。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "IPTA DR2 VersionA arrival times of J1730-2304 (ten tim files)",
+     "what_zh": "IPTA DR2 VersionA 中 J1730-2304 的到达时间（十个 tim 文件）",
+     "source": "gitlab.com/IPTA/DR2 release/VersionA/J1730-2304/tims"
+    },
+    {
+     "class": "O",
+     "what": "ITRF site positions (tempo2 observatories.dat), quoted",
+     "what_zh": "ITRF 台站位置（tempo2 observatories.dat），引用",
+     "source": "bitbucket.org/psrsoft/tempo2 T2runtime/observatory"
+    }
+   ],
+   "needs": "a fit that passes the gates of README 4.8 (stopped: clipped fraction 0.0228 > 0.02 (README 4.7 common rule); before the clip the model left 2.6 ms rms, at most 28 ms (3.5 pulse periods)); a gravity-free model of the Earth's motion does not follow these arrival times to within a pulse period",
+   "needs_zh": "通过 README 4.8 各项检验的拟合（已停止：clipped fraction 0.0228 > 0.02 (README 4.7 common rule)；剔除之前模型残差 2.6 ms rms，最大 28 ms（3.5 个脉冲周期））；不用引力的地球运动模型跟不上这些到达时间，误差超过一个脉冲周期"
+  },
+  {
+   "id": "z11.roemer_distance",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target: the Earth-Sun distance averaged over the Sun's longitude, 1994-2014, from the swing of z11.roemer_chord and S2's rho, under an ellipse template of 20 000 km (README 2.7 S7b).",
+   "statement_zh": "目标：由 z11.roemer_chord 的摆动与 S2 的 ρ，在 20 000 km 的椭圆样式下，得到 1994–2014 年按太阳黄经平均的日地距离（README 2.7 S7b）。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z11.roemer_chord"
+    },
+    {
+     "class": "DER",
+     "ref": "z11.sun_motion"
+    },
+    {
+     "class": "H",
+     "what": "the Earth's yearly path is, within 20 000 km, an ellipse with the Sun at a focus swept at equal areas in equal times",
+     "what_zh": "地球的周年路径在 20 000 km 以内是一个太阳位于焦点、相等时间扫过相等面积的椭圆"
+    }
+   ],
+   "needs": "a certain z11.roemer_chord",
+   "needs_zh": "确定的 z11.roemer_chord"
   }
  ]
 }
