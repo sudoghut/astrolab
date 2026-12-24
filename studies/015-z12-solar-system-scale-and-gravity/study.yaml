@@ -2,7 +2,7 @@ title: "Zero-assumption Z12 · Scale and gravity of the Solar System"
 title_zh: "零预设 Z12 · 太阳系的尺度与引力"
 id: "015-z12-solar-system-scale-and-gravity"
 level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
-status: active                # planned | active | reproduced | concluded | paused | abandoned
+status: concluded             # planned | active | reproduced | concluded | paused | abandoned
 created: 2026-12-25
 question: "From the measured places of the Sun and the planets among the stars, clocks and what Z11 earned, without any ephemeris, without the IAU constants and without assuming the law of gravitation: what force moves the planets, how far apart are they in kilometres, how massive are the Sun and the planets, and which assumptions does each answer still stand on?"
 question_zh: "只用太阳与行星在恒星之间测得的位置、时钟以及 Z11 挣得的东西，不用任何历表、不用 IAU 系统的常数、也不假定引力定律：是什么力推动行星？它们之间以千米计相距多远？太阳和行星有多重？每个答案还依赖哪些假设？"

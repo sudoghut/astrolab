@@ -161,9 +161,11 @@ def entries(r):
     sf = frontier_if({
         "id": "z12.star_frame", "kind": "certain" if certain else "frontier",
         "statement": f"Over 1977-1996 the star frame of the W1J00/W2J00 places turns, relative to the frame in which the fitted "
-                     f"motions need no rotation, by less than {s['omega_max_arcsec_yr']} arcsec per year about any axis.",
+                     f"motions need no rotation, by less than {s['omega_max_arcsec_yr']} arcsec per year about any axis (the norm of the largest ends of the three "
+                     f"components; about each equatorial axis separately, less than {s['omega_axis_max_arcsec_yr']}).",
         "statement_zh": f"1977–1996 年，W1J00/W2J00 位置所在的恒星参考架相对于\"拟合出的运动不需要任何转动\"的那个参考架，"
-                        f"绕任何轴每年转动小于 {s['omega_max_arcsec_yr']} 角秒。",
+                        f"绕任何轴每年转动小于 {s['omega_max_arcsec_yr']} 角秒（三个分量最大端的模；"
+                        f"绕每个赤道坐标轴分别小于 {s['omega_axis_max_arcsec_yr']}）。",
         "inputs": [places, eop, k02, fitm],
         "lean": "ledger/StarFrameSpin.lean"}, stop_needs, stop_needs_zh)
     eo = frontier_if({
@@ -185,7 +187,9 @@ def entries(r):
                      f"{s['T_hi_s']} s.",
         "statement_zh": f"这些位置显示出来自每颗行星的光的延迟；把它当作单位距离的一个时间来拟合，得到 1977–1996 年光走过地球"
                         f"轨道半长轴所需的时间：介于 {s['T_lo_s']} 与 {s['T_hi_s']} 秒之间。",
-        "inputs": [gi_in, eo_in, k02, fitm],
+        "inputs": [gi_in, eo_in, dict(places, what="the light-time constant tau of the same fit of the USNO places "
+                                                    "(README 4.2), at 5 sigma plus the largest variant",
+                                      what_zh="同一次 USNO 位置拟合中的光行时间常数 τ（README 4.2），取 5σ 加最大变体"), k02, fitm],
         "lean": "ledger/LightTime.lean"}, stop_needs, stop_needs_zh)
     au = frontier_if({
         "id": "z12.au_km", "kind": "certain" if (certain and r["z11_comparison"]["inside"]) else "frontier",
@@ -221,7 +225,9 @@ def entries(r):
                      f"Jupiter, Saturn and Uranus, from their moons' orbits (route b), and the mass in kg with G: {pm_parts}.",
         "statement_zh": f"每颗行星的常数与太阳常数之比，由行星之间的相互牵引（路线 a）以及木星、土星、天王星卫星的轨道"
                         f"（路线 b）得到，并用 G 给出以千克计的质量：{pm_parts_zh}。",
-        "inputs": [gi_in, sm_in, {"class": "O", "what": "CMC places of Callisto, Ganymede, Titan, Iapetus and Oberon (CDS I/256), "
+        "inputs": [gi_in, sm_in, dict(places, what="route (a): the mass ratios mu_i of the same fit of the USNO places, at 5 "
+                                                    "sigma plus the largest variant",
+                                      what_zh="路线 (a)：同一次 USNO 位置拟合中的质量比 μ_i，取 5σ 加最大变体"), {"class": "O", "what": "CMC places of Callisto, Ganymede, Titan, Iapetus and Oberon (CDS I/256), "
                                                        "apparent geocentric places of date",
                                   "what_zh": "CMC 测得的木卫四、木卫三、土卫六、土卫八与天卫四的位置（CDS I/256），当日视地心位置",
                                   "source": "CDS I/256"}, fitm],
@@ -264,6 +270,10 @@ def entries(r):
                    "perturbations (Einstein 1915; Clemence 1947); a power-law force mimics it with q - 2 of about 1.6 x 10^-7.",
           "statement": d["d3_text"], "statement_zh": d["d3_text_zh"],
           "inputs": [gi_in, gr_h]}
+    # README 4.9: every statement from the fit names amendment 1 (referee finding 3)
+    for e in (gi, sf, eo, lt, au, gm, sm, pm):
+        e["statement"] += " (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)"
+        e["statement_zh"] += "（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）"
     return [gi, sf, eo, lt, au, gm, sm, pm, beyond, prec, d1, d2, d3]
 
 
@@ -396,7 +406,8 @@ def main(ctx):
 
     gates_pass = bool(g0["pass_"]) and bool(fit.get("converged"))
     known = res[("known", "0")]["result"] if res[("known", "0")]["ok"] else dict(error=res[("known", "0")]["result"]["error"])
-    certain = gates_pass and unique_pass and all_var_ok
+    known_ok = known.get("flag") is False
+    certain = gates_pass and unique_pass and all_var_ok and known_ok
     why = []
     if not g0["pass_"]:
         why.append(f"gates (a)-(c): clipped {g0['clipped_fraction']:.4f}, failing sets {g0['failing_sets']}")
@@ -404,6 +415,8 @@ def main(ctx):
         why.append("uniqueness of README 4.3 step 4 failed")
     if not all_var_ok:
         why.append("variant(s) failed: " + ", ".join(v for v in var if not var[v]["passes"]))
+    if not known_ok:
+        why.append("known-answer test failed or flagged")
 
     par = {}
     for kk in keys:
@@ -417,7 +430,9 @@ def main(ctx):
     om = {a: dict(lo=par[f"rot.{a}"]["lo"] * yr_rad_to_arcsec, hi=par[f"rot.{a}"]["hi"] * yr_rad_to_arcsec,
                   value=par[f"rot.{a}"]["value"] * yr_rad_to_arcsec, sigma=par[f"rot.{a}"]["sigma"] * yr_rad_to_arcsec)
           for a in "xyz"}
-    omega_max = max(max(abs(om[a]["lo"]), abs(om[a]["hi"])) for a in "xyz")
+    omega_axis_max = max(max(abs(om[a]["lo"]), abs(om[a]["hi"])) for a in "xyz")
+    # a rotation about an oblique axis: the largest norm over the corners of the three intervals (referee finding 2)
+    omega_max = math.sqrt(sum(max(abs(om[a]["lo"]), abs(om[a]["hi"])) ** 2 for a in "xyz"))
     sets = np.concatenate([obs["set_ra"], obs["set_de"]])
     rms = {}
     for b in ["Sun"] + O.PLANETS:
@@ -426,6 +441,11 @@ def main(ctx):
         bi = -1 if b == "Sun" else O.PLANETS.index(b)
         m = np.concatenate([obs["body"] == bi] * 2) & fit["active"]
         rms[b] = float(np.sqrt(np.mean(fit["res"][m] ** 2)))
+    rms_set = {}
+    for g, name in enumerate(obs["set_names"]):
+        m = (sets == g) & fit["active"]
+        if m.any():
+            rms_set[name] = float(np.sqrt(np.mean(fit["res"][m] ** 2)))
     ctx.log(f"S2: q {q['lo']:.9f} .. {q['hi']:.9f}; Omega_max {omega_max:.4f} arcsec/yr")
 
     # ---- S3 Earth's orbit
@@ -486,7 +506,8 @@ def main(ctx):
         moons[mn] = dict(planet=O.MOONS[mn], n=f0["n"], period_d=f0["period_d"], a_U=f0["a_U"], e=f0["e"],
                          sigma_arcsec=f0["sigma"], clipped_fraction=f0["clipped_fraction"], converged=f0["converged"],
                          stop=bool(f0["stop"]), mu_ratio=f0["mu_ratio"], mu_ratio_sd=f0["mu_ratio_sd"], delta=dd,
-                         delta_by_variant=dv, lo=lo, hi=hi, start=f0["start"], chi2=f0["chi2"], chi2_alt=f0["chi2_alt"])
+                         delta_by_variant=dv, lo=lo, hi=hi, start=f0["start"], chi2=f0["chi2"], sigma_other_start=f0["sigma_other_start"],
+                         F=f0["F"], mu_ratio_sd_raw=f0["mu_ratio_sd_raw"])
     route_b = {}
     for pl in ("Jupiter", "Saturn", "Uranus"):
         ms = [m for m in moons.values() if m["planet"] == pl and not m["stop"]]
@@ -524,8 +545,10 @@ def main(ctx):
     minor = res[("minor", "0")]["result"]
     d1_in = {"AU": AU_lo <= IAU_AU_KM <= AU_hi, "GM": GM_lo <= DE440_GM <= GM_hi}
     for b, inv in IAU2009_INV.items():
-        if masses[b]["stated"]:
-            d1_in[b] = masses[b]["route_a"]["lo"] <= 1 / inv <= masses[b]["route_a"]["hi"]
+        # every route (a) interval, stated or not, and every route (b) interval (referee finding 8)
+        d1_in[b] = bool(masses[b]["route_a"]["lo"] <= 1 / inv <= masses[b]["route_a"]["hi"])
+        if b in route_b and "lo" in route_b[b] and not route_b[b]["empty"]:
+            d1_in[f"{b} (b)"] = bool(route_b[b]["lo"] <= 1 / inv <= route_b[b]["hi"])
     d1_ok = all(d1_in.values())
     outside = [kk for kk, v in d1_in.items() if not v]
     q_width = q["hi"] - q["lo"]
@@ -533,14 +556,14 @@ def main(ctx):
         d1_verdict="proved" if d1_ok else "refuted", d1_inside=d1_in,
         d1_text=(f"The IAU astronomical unit (149 597 870.7 km) lies {'inside' if d1_in['AU'] else 'outside'} our "
                  f"{lo_s(AU_lo, 0)}-{hi_s(AU_hi, 0)} km; DE440's GM of the Sun lies {'inside' if d1_in['GM'] else 'outside'} our "
-                 f"{lo_s(GM_lo, sig=7, sci=True)}-{hi_s(GM_hi, sig=7, sci=True)} km^3 s^-2; of the IAU 2009 mass ratios of the planets we state, "
-                 + ("all lie inside our route (a) intervals." if not [x for x in outside if x not in ('AU', 'GM')]
-                    else "these lie outside: " + ", ".join(x for x in outside if x not in ('AU', 'GM')) + ".")
+                 f"{lo_s(GM_lo, sig=7, sci=True)}-{hi_s(GM_hi, sig=7, sci=True)} km^3 s^-2; the IAU 2009 mass ratios of all eight planets "
+                 + ("lie inside our route (a) and route (b) intervals." if not [x for x in outside if x not in ('AU', 'GM')]
+                    else "are not all inside; outside: " + ", ".join(x for x in outside if x not in ('AU', 'GM')) + ".")
                  + " Their precision rests on relativistic dynamics and spacecraft ranging."),
         d1_text_zh=(f"IAU 的天文单位（149 597 870.7 km）{'在' if d1_in['AU'] else '不在'}我们的 {lo_s(AU_lo, 0)}–{hi_s(AU_hi, 0)} km 之内；"
                     f"DE440 的太阳 GM {'在' if d1_in['GM'] else '不在'}我们的 {lo_s(GM_lo, sig=7, sci=True)}–{hi_s(GM_hi, sig=7, sci=True)} km³ s⁻² 之内；"
-                    f"在我们给出的行星质量比中，IAU 2009 的值"
-                    + ("全部落在路线 (a) 的区间内。" if not [x for x in outside if x not in ('AU', 'GM')]
+                    f"IAU 2009 的行星质量比"
+                    + ("全部落在我们路线 (a) 与路线 (b) 的区间内。" if not [x for x in outside if x not in ('AU', 'GM')]
                        else "以下几个落在区间外：" + "、".join(x for x in outside if x not in ('AU', 'GM')) + "。")
                     + "它们的精度依赖相对论动力学与航天器测距。"),
         d2_text=(f"Our dynamical bound on the rotation of the W1J00/W2J00 star frame, {hi_s(omega_max, sig=3)} arcsec per year, "
@@ -569,8 +592,8 @@ def main(ctx):
 
     statement = dict(
         q_lo=lo_s(q["lo"], 8), q_hi=hi_s(q["hi"], 8), rms_by_body={b: round(v, 2) for b, v in rms.items()},
-        omega_max_arcsec_yr=hi_s(omega_max, sig=3),
-        D_max_km=hi_s(eo_iv["D_max_U"]["hi"] * AU_hi, sig=3), eps_area=hi_s(eo_iv["eps_area"]["hi"], sig=3),
+        omega_max_arcsec_yr=hi_s(omega_max, sig=3), omega_axis_max_arcsec_yr=hi_s(omega_axis_max, sig=3),
+        D_max_km=hi_s(eo_iv["D_max_U"]["hi"] * AU_hi / eo_iv["a_E"]["lo"], sig=3), eps_area=hi_s(eo_iv["eps_area"]["hi"], sig=3),
         aE_lo=lo_s(aE["lo"], 8), aE_hi=hi_s(aE["hi"], 8), eE_lo=lo_s(eE["lo"], 6), eE_hi=hi_s(eE["hi"], 6),
         T_lo_s=lo_s(T_lo, 3), T_hi_s=hi_s(T_hi, 3), AU_lo_km=lo_s(AU_lo, 0), AU_hi_km=hi_s(AU_hi, 0),
         GM_lo=lo_s(GM_lo, sig=7, sci=True), GM_hi=hi_s(GM_hi, sig=7, sci=True),
@@ -603,8 +626,9 @@ def main(ctx):
         active_moon=model.active_moon, gates=g0, gates_pass=gates_pass, uniqueness=dict(starts=uniq, chi2_primary=chi2_p,
                                                                                           passes=bool(unique_pass)),
         variants=var, all_variants_pass=bool(all_var_ok), known_answer=known, parameters=par,
-        S2=dict(q=q, omega_arcsec_yr=om, omega_max_arcsec_yr=omega_max, rms_arcsec=rms),
-        S3=dict(primary=eo0, sigma=eo_sd, by_variant=eo_var, interval=eo_iv, D_max_km_hi=eo_iv["D_max_U"]["hi"] * AU_hi),
+        S2=dict(q=q, omega_arcsec_yr=om, omega_max_arcsec_yr=omega_max, omega_axis_max_arcsec_yr=omega_axis_max,
+                rms_arcsec=rms, rms_by_set_arcsec=rms_set),
+        S3=dict(primary=eo0, sigma=eo_sd, by_variant=eo_var, interval=eo_iv, D_max_km_hi=eo_iv["D_max_U"]["hi"] * AU_hi / eo_iv["a_E"]["lo"]),
         S4=dict(T_lo_s=T_lo, T_hi_s=T_hi, AU_lo_km=AU_lo, AU_hi_km=AU_hi, tau=tau,
                 light_time_to_planets_min={b: [float(np.min(geo["rho"][0][obs["body"] == O.PLANETS.index(b)]) * tau["value"] * DAY_S / 60),
                                                float(np.max(geo["rho"][0][obs["body"] == O.PLANETS.index(b)]) * tau["value"] * DAY_S / 60)]

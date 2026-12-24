@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-title-zh="零预设 Z12 · 太阳系的尺度与引力">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-assumption Z12 · Scale and gravity of the Solar System</title>
+<!-- Bilingual rule (AGENTS.md): keep this script, write text as <span class="en">…</span><span class="zh">…</span>,
+     use i18n.L(en, zh) for generated HTML and i18n.t(en, zh) + i18n.onLangChange for plain text / charts. -->
+<script src="../../../atlas/web/i18n.js"></script>
+<link rel="stylesheet" href="../../../atlas/web/base.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; }
+  .stat { border: 1px solid #ccc4; border-radius: 6px; padding: .5rem .7rem; }
+  .stat b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .ok { color: #2a9d55; } .fr { color: #d9822b; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid #ccc4; vertical-align: top; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: .75rem; border-radius: 3px; padding: 0 .3rem; border: 1px solid #8886; }
+  .cls-M, .cls-O, .cls-L, .cls-DER { background: #2a9d5522; }
+  .cls-E, .cls-H { background: #d9822b33; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .ctl label { display: block; font-size: .88rem; margin: .35rem 0; }
+  .ctl input[type=range] { width: 220px; vertical-align: middle; }
+  svg text { font-size: 11px; fill: currentColor; }
+  ol.chain li { margin-bottom: .45rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / <a href="../../013-z00-zero-assumption-framework/web/">Z00</a> / <a href="../../014-z11-sky-geometry-and-time/web/">Z11</a> / 015-z12-solar-system-scale-and-gravity</p>
+  <h1><span class="en">Zero-assumption Z12 · Scale and gravity of the Solar System</span><span class="zh">零预设 Z12 · 太阳系的尺度与引力</span></h1>
+  <p><span class="en">Twenty years of USNO transit-circle places of the Sun and the planets (1977–1996) are fitted by motions in which every body pulls every other with an acceleration proportional to the distance to the power −q, with q, the masses and the time light takes to cross a unit of length all free. No ephemeris, no IAU constant and no inverse-square law go in; the speed of light turns the light delay into kilometres, and the laboratory G turns the Sun's pull into kilograms.</span><span class="zh">把 USNO 二十年（1977–1996）的太阳与行星子午环位置，拟合成这样的运动：每个天体以与距离的 −q 次方成正比的加速度拉其他每个天体，q、各质量以及光走过一个长度单位的时间都自由。不用历表、不用 IAU 常数，也不用平方反比定律；光速把光的延迟变成千米，实验室的 G 把太阳的拉力变成千克。</span></p>
+
+  <section class="card">
+    <h2><span class="en">Result</span><span class="zh">结果</span></h2>
+    <div class="stats" id="stats"><span class="en">loading…</span><span class="zh">加载中……</span></div>
+    <p class="muted" id="gates"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">The chain from Z11</span><span class="zh">从 Z11 出发的推理链</span></h2>
+    <ol class="chain">
+      <li><span class="en"><b>Places</b> (<span class="tag cls-O">O</span>): 8251 transit-circle observations of the Sun and seven planets, with UT1 from IERS; the catalogue's reductions are undone, fitted as nuisance terms or bounded by variants.</span><span class="zh"><b>位置</b>（<span class="tag cls-O">O</span>）：8251 次子午环观测，太阳与七颗行星，UT1 取自 IERS；星表的归算被撤销、作为冗余项拟合，或由变体界定。</span></li>
+      <li><span class="en"><b>Light delay</b> (law K02, <span class="tag cls-L">L</span>): a planet is seen where it was when the light left it; the delay τ per unit of length is fitted.</span><span class="zh"><b>光的延迟</b>（定律 K02，<span class="tag cls-L">L</span>）：看到的行星是光离开它时的位置；每单位长度的延迟 τ 被拟合。</span></li>
+      <li><span class="en"><b>Fit</b> (<span class="tag cls-M">M</span>): N-body motions under a power law, 102 free parameters; gates, uniqueness, eight variants, a known-answer test. Intervals are value ± (5σF + δ).</span><span class="zh"><b>拟合</b>（<span class="tag cls-M">M</span>）：幂律下的 N 体运动，102 个自由参数；检验、唯一性、八个变体、已知答案检验。区间为 值 ± (5σF + δ)。</span></li>
+      <li><span class="en"><b>Earth's orbit</b> (<span class="tag cls-DER">DER</span>): the fitted path is one ellipse to within a few thousand km, with semi-major axis a_E in the fit's unit U.</span><span class="zh"><b>地球轨道</b>（<span class="tag cls-DER">DER</span>）：拟合的路径与一个椭圆相差不过几千千米，半长轴 a_E 以拟合单位 U 计。</span></li>
+      <li><span class="en"><b>Scale</b>: T = τ a_E · 86400 s; AU = c T; GM☉ = μ☉ a_E^(2−q) (km per U)³ / 86400²; M☉ = GM☉ / G (CODATA, law K03, <span class="tag cls-L">L</span>).</span><span class="zh"><b>尺度</b>：T = τ a_E · 86400 s；AU = c T；GM☉ = μ☉ a_E^(2−q) (每 U 的千米数)³ / 86400²；M☉ = GM☉ / G（CODATA，定律 K03，<span class="tag cls-L">L</span>）。</span></li>
+      <li><span class="en"><b>Planet masses</b>: route (a) from the planets' pulls on one another in the same fit; route (b) from five moons' orbits, μ = n² a^(q+1) (<span class="tag cls-O">O</span> CMC places).</span><span class="zh"><b>行星质量</b>：路线 (a) 来自同一拟合中行星之间的拉力；路线 (b) 来自五颗卫星的轨道，μ = n² a^(q+1)（<span class="tag cls-O">O</span> CMC 位置）。</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Residuals</span><span class="zh">残差</span></h2>
+    <div class="ctl"><label><span class="en">body</span><span class="zh">天体</span> <select id="body"></select></label></div>
+    <svg id="rchart" width="100%" height="240" viewBox="0 0 720 240" role="img"></svg>
+    <p class="muted"><span class="en">Observed minus fitted, arcsec (dots: right ascension × cos δ; rings: declination). Blue W1J00 Washington, green W2J00 Washington, orange W2J00 Black Birch.</span><span class="zh">观测减拟合，角秒（点：赤经 × cos δ；圈：赤纬）。蓝：W1J00 华盛顿；绿：W2J00 华盛顿；橙：W2J00 黑桦。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">What if? (exploration, does not change the results)</span><span class="zh">如果……？（探索，不改变结果）</span></h2>
+    <div class="row">
+      <div class="ctl">
+        <label>k (σ) <input type="range" id="k" min="1" max="10" step="0.5"> <b id="kv"></b></label>
+        <label><input type="checkbox" id="usedelta" checked> <span class="en">add the largest variant shift δ</span><span class="zh">加上最大的变体移动 δ</span></label>
+      </div>
+      <div id="whatif" style="min-width:300px"></div>
+    </div>
+    <p class="muted"><span class="en">Recomputed from the saved values, σ (already × F) and δ. Without δ, the AU interval misses the IAU value at k = 5: the light time rests on one variant (V5).</span><span class="zh">由保存的值、σ（已乘 F）与 δ 重算。不加 δ 时，k = 5 的天文单位区间不含 IAU 值：光行时间依赖一个变体（V5）。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Planet masses (ratio to the Sun)</span><span class="zh">行星质量（与太阳之比）</span></h2>
+    <div id="masses"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Dialogue and exploration</span><span class="zh">对话与探索</span></h2>
+    <div id="dialogue"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Ledger</span><span class="zh">账本</span></h2>
+    <div id="ledger"></div>
+  </section>
+
+  <section id="skylinks" class="card" hidden></section>
+</main>
+<script src="../../../atlas/web/skylinks.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const C = 299792.458, DAY = 86400, IAU_AU = 149597870.7, CODATA_G = [6.67430e-11, 0.00015e-11];
+const IAU_INV = {Mercury: 6023600.0, Venus: 408523.71, EMB: 328900.56, Mars: 3098703.59, Jupiter: 1047.348644,
+                 Saturn: 3497.9018, Uranus: 22902.98, Neptune: 19412.26};
+const NAME = {Sun: ['Sun', '太阳'], Mercury: ['Mercury', '水星'], Venus: ['Venus', '金星'], EMB: ['Earth+Moon', '地球+月球'],
+              Mars: ['Mars', '火星'], Jupiter: ['Jupiter', '木星'], Saturn: ['Saturn', '土星'], Uranus: ['Uranus', '天王星'], Neptune: ['Neptune', '海王星']};
+const PLANETS = ['Mercury', 'Venus', 'EMB', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'];
+const TEL = {W1: '#56B4E9', W6: '#2a9d55', B7: '#d9822b'};
+let R = null, LED = null, RES = null, DLG = null, EXP = null;
+const nm = b => i18n.L(NAME[b][0], NAME[b][1]);
+
+function stats() {
+  const s = R.statement, S3 = R.S3.interval;
+  const items = [
+    [i18n.L('power of the distance q', '距离的幂次 q'), `${s.q_lo}–${s.q_hi}`, i18n.L('certain', '确定'), 'ok'],
+    [i18n.L('star-frame spin, any axis', '恒星参考架转动，任何轴'), `< ${s.omega_max_arcsec_yr}″/yr`, i18n.L(`each axis < ${s.omega_axis_max_arcsec_yr}″/yr`, `每个坐标轴 < ${s.omega_axis_max_arcsec_yr}″/年`), 'ok'],
+    [i18n.L("Earth's orbit: semi-major axis", '地球轨道：半长轴'), `${s.aE_lo}–${s.aE_hi} U`, i18n.L(`e = ${s.eE_lo}–${s.eE_hi}; one ellipse within ${s.D_max_km} km`, `e = ${s.eE_lo}–${s.eE_hi}；与一个椭圆相差 ≤ ${s.D_max_km} km`), 'ok'],
+    [i18n.L('light time across a_E', '光走过 a_E 的时间'), `${s.T_lo_s}–${s.T_hi_s} s`, i18n.L('certain', '确定'), 'ok'],
+    [i18n.L('astronomical unit', '天文单位'), `${s.AU_lo_km}–${s.AU_hi_km} km`, i18n.L('IAU 149.60 inside (comparison)', 'IAU 149.60 在区间内（对照）'), 'ok'],
+    [i18n.L("Sun's GM", '太阳的 GM'), `${s.GM_lo}–${s.GM_hi} km³/s²`, i18n.L('certain', '确定'), 'ok'],
+    [i18n.L("Sun's mass (CODATA G)", '太阳质量（CODATA 的 G）'), `${s.M_lo_kg}–${s.M_hi_kg} kg`, i18n.L('certain', '确定'), 'ok'],
+  ];
+  document.getElementById('stats').innerHTML = items.map(([t, v, n, c]) =>
+    `<div class="stat"><span>${t}</span><b class="${c}">${esc(v)}</b><span class="muted">${n}</span></div>`).join('');
+  const pre = R.configurations.prereg;
+  document.getElementById('gates').innerHTML = i18n.L(
+    `Amended fit (README 4.9): ${R.n_obs} observations, χ² = ${R.chi2.toFixed(0)}, F = ${R.F.toFixed(3)}, gates ${R.gates_pass ? 'pass' : 'fail'}, uniqueness ${R.uniqueness.passes ? 'passes' : 'fails'}, all eight variants ${R.all_variants_pass ? 'pass' : 'do not pass'}, known-answer largest pull ${R.known_answer.max_abs_pull.toFixed(2)}. The pre-registered configuration stopped at gate (b) (Black Birch Mars right ascensions, σ 2.62″); its q was ${pre.parameters.q.toFixed(8)}.`,
+    `修订后的拟合（README 4.9）：${R.n_obs} 次观测，χ² = ${R.chi2.toFixed(0)}，F = ${R.F.toFixed(3)}，检验${R.gates_pass ? '通过' : '未通过'}，唯一性${R.uniqueness.passes ? '通过' : '未通过'}，八个变体${R.all_variants_pass ? '全部通过' : '未全部通过'}，已知答案检验最大偏差 ${R.known_answer.max_abs_pull.toFixed(2)}。预注册配置停在检验 (b)（黑桦火星赤经，σ 2.62″）；它的 q 为 ${pre.parameters.q.toFixed(8)}。`);
+}
+
+function rchart() {
+  const sel = document.getElementById('body').value;
+  const bi = sel === 'Sun' ? -1 : PLANETS.indexOf(sel);
+  const yr = t => 2000 + (t + 2446800.5 - 2451545.0) / 365.25;
+  const X = y => 50 + (y - 1977) / 20 * 660, Y = v => 115 - Math.max(-2.5, Math.min(2.5, v)) * 40;
+  let g = '';
+  for (let v = -2; v <= 2; v++) g += `<line x1="50" x2="710" y1="${Y(v)}" y2="${Y(v)}" stroke="#8882"/><text x="6" y="${Y(v) + 4}">${v}″</text>`;
+  for (let y = 1978; y <= 1996; y += 2) g += `<text x="${X(y)}" y="232" text-anchor="middle">${y}</text>`;
+  const r = RES;
+  for (let i = 0; i < r.t.length; i++) {
+    if (r.body[i] !== bi) continue;
+    const x = X(yr(r.t[i])).toFixed(1), col = TEL[r.tel[i]];
+    if (r.active_ra[i] && r.ra[i] !== null) g += `<circle cx="${x}" cy="${Y(r.ra[i]).toFixed(1)}" r="1.4" fill="${col}" fill-opacity=".7"/>`;
+    if (r.active_de[i] && r.de[i] !== null) g += `<circle cx="${x}" cy="${Y(r.de[i]).toFixed(1)}" r="1.6" fill="none" stroke="${col}" stroke-opacity=".6"/>`;
+  }
+  const rms = R.statement.rms_by_body[sel];
+  g += `<text x="54" y="14">${i18n.t(`${NAME[sel][0]}: rms ${rms}″`, `${NAME[sel][1]}：均方根 ${rms}″`)}</text>`;
+  document.getElementById('rchart').innerHTML = g;
+}
+
+function iv(p, k, useD) { const w = k * p.sigma + (useD ? p.delta : 0); return [p.value - w, p.value + w]; }
+
+function whatif() {
+  const k = +document.getElementById('k').value, useD = document.getElementById('usedelta').checked;
+  document.getElementById('kv').textContent = k;
+  const P = R.parameters, eo = R.S3.interval.a_E;
+  const q = iv(P.q, k, useD), tau = iv(P.tau, k, useD), a = iv(eo, k, useD);
+  const T = [tau[0] * a[0] * DAY, tau[1] * a[1] * DAY], AU = [C * T[0], C * T[1]];
+  const MU = (2 * Math.PI / 365.25) ** 2;
+  // GM at the least favourable corners over AU, a_E and q (as in run.py)
+  const gm = [];
+  for (const au of AU) for (const aa of a) for (const qq of q) gm.push(MU * aa ** (2 - qq) * (au / aa) ** 3 / DAY ** 2);
+  const GM = [Math.min(...gm), Math.max(...gm)];
+  const M = [GM[0] * 1e9 / (CODATA_G[0] + k * CODATA_G[1]), GM[1] * 1e9 / (CODATA_G[0] - k * CODATA_G[1])];
+  const inside = IAU_AU >= AU[0] && IAU_AU <= AU[1];
+  document.getElementById('whatif').innerHTML = `<table>
+    <tr><td>q</td><td class="n">${q[0].toFixed(8)}–${q[1].toFixed(8)}</td></tr>
+    <tr><td>T (s)</td><td class="n">${T[0].toFixed(2)}–${T[1].toFixed(2)}</td></tr>
+    <tr><td>AU (Mkm)</td><td class="n">${(AU[0] / 1e6).toFixed(2)}–${(AU[1] / 1e6).toFixed(2)} <span class="${inside ? 'ok' : 'fr'}">${inside ? i18n.L('IAU inside', '含 IAU 值') : i18n.L('IAU outside', '不含 IAU 值')}</span></td></tr>
+    <tr><td>GM☉ (km³/s²)</td><td class="n">${GM[0].toExponential(4)}–${GM[1].toExponential(4)}</td></tr>
+    <tr><td>M☉ (kg)</td><td class="n">${M[0].toExponential(4)}–${M[1].toExponential(4)}</td></tr></table>`;
+}
+
+function masses() {
+  const m = R.S6.masses, rb = R.S6.route_b;
+  const f = (x, d) => x.toExponential(d);
+  const rows = PLANETS.map(b => {
+    const e = m[b], a = e.route_a, ref = 1 / IAU_INV[b], b2 = rb[b];
+    const ina = a.lo <= ref && ref <= a.hi, inb = b2 && b2.lo <= ref && ref <= b2.hi;
+    return `<tr><td>${nm(b)}</td><td class="n">${e.stated ? `${f(a.lo, 4)}–${f(a.hi, 4)}` : `<span class="muted">${i18n.L('contains 0, not stated', '含 0，不陈述')}</span>`}</td>
+      <td class="n">${b2 ? `${f(b2.lo, 5)}–${f(b2.hi, 5)} <span class="muted">(${b2.moons.join(', ')})</span>` : '–'}</td>
+      <td class="n">${e.kg ? `${f(e.kg[0], 3)}–${f(e.kg[1], 3)}` : '–'}</td>
+      <td class="n">${f(ref, 5)} <span class="${ina && (!b2 || inb) ? 'ok' : 'fr'}">${ina && (!b2 || inb) ? '✓' : '✗'}</span></td></tr>`;
+  }).join('');
+  document.getElementById('masses').innerHTML = `<table><tr><th>${i18n.L('planet', '行星')}</th><th>${i18n.L('(a) mutual pulls', '(a) 相互拉力')}</th>
+    <th>${i18n.L('(b) moons', '(b) 卫星')}</th><th>${i18n.L('mass (kg)', '质量（kg）')}</th><th>${i18n.L('IAU 2009 (comparison)', 'IAU 2009（对照）')}</th></tr>${rows}</table>`;
+}
+
+const VERDICT = x => ({extended: i18n.L('extended', '扩展'), proved: i18n.L('proved', '证明'), refuted: i18n.L('refuted', '证伪'), beyond_frontier: i18n.L('beyond the frontier', '在边界之外')}[x] || esc(x));
+
+function dialogue() {
+  const v = id => LED.entries.find(e => e.id === id);
+  const card = (id, title) => { const e = v(id); return `<div class="card" style="margin:.6em 0"><h3>${title} · <span class="${e.verdict === 'refuted' ? 'fr' : 'ok'}">${VERDICT(e.verdict)}</span></h3>
+    <p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
+  const x2 = EXP.x2_orbit_ratio, x1 = EXP.x1_minor_planets;
+  const w2 = Object.entries(x1).filter(([k]) => !k.startsWith('W1.'));
+  const lo = Math.min(...w2.map(([, s]) => s.sigma_arcsec)), hi = Math.max(...w2.map(([, s]) => s.sigma_arcsec));
+  document.getElementById('dialogue').innerHTML =
+    card('z12.dlg_de440', 'D1 · DE440, IAU 2012, IAU 2009') + card('z12.dlg_frame_spin', 'D2 · Hipparcos') + card('z12.dlg_perihelion', i18n.L('D3 · Mercury’s perihelion', 'D3 · 水星近日点')) +
+    `<div class="card" style="margin:.6em 0"><h3>${i18n.L('X1 · thirteen minor planets', 'X1 · 十三颗小行星')}</h3><p>${i18n.L(
+      `With the law and the planets held at the fit, only the minor planets' starting states are fitted: their W2J00 places fit to ${lo.toFixed(2)}–${hi.toFixed(2)}″ per coordinate.`,
+      `把定律与行星固定在拟合值上，只拟合小行星的初始状态：它们在 W2J00 中的位置残差为每个坐标 ${lo.toFixed(2)}–${hi.toFixed(2)}″。`)}</p></div>
+    <div class="card" style="margin:.6em 0"><h3>${i18n.L('X2 · Z11’s gravity-free orbit shape', 'X2 · Z11 不用引力的轨道形状')}</h3><p>${i18n.L(
+      `Largest/smallest Earth–Sun distance from the fitted orbit: ${x2.ratio_lo.toFixed(7)}–${x2.ratio_hi.toFixed(7)}; Z11 found ${x2.z11[0]}–${x2.z11[1]} from the Sun's apparent size. ${x2.overlap ? 'They agree.' : 'They disagree.'}`,
+      `由拟合轨道得到的日地最大/最小距离之比：${x2.ratio_lo.toFixed(7)}–${x2.ratio_hi.toFixed(7)}；Z11 由太阳视大小得到 ${x2.z11[0]}–${x2.z11[1]}。${x2.overlap ? '两者一致。' : '两者不一致。'}`)}</p></div>`;
+}
+
+function ledger() {
+  const rows = LED.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td>
+    <td>${e.kind === 'certain' ? `<b class="ok">${i18n.L('certain', '确定')}</b>` : e.kind === 'dialogue_verdict' ? `<span class="muted">${i18n.L('dialogue', '对话')} · ${VERDICT(e.verdict)}</span>` : `<span class="fr">${esc(e.kind)}${e.frontier ? ' · ' + esc(e.frontier) : ''}</span>`}</td>
+    <td>${i18n.L(esc(e.statement), esc(e.statement_zh))}</td>
+    <td>${e.inputs.map(x => `<span class="tag cls-${esc(x.class)}" title="${esc(x.what || x.ref || '')}">${esc(x.class)}</span>`).join(' ')}</td>
+    <td>${e.lean ? `<code>${esc(e.lean)}</code>` : ''}</td></tr>`).join('');
+  document.getElementById('ledger').innerHTML = `<table><tr><th>${i18n.L('entry', '条目')}</th><th>${i18n.L('kind', '类型')}</th>
+    <th>${i18n.L('statement', '陈述')}</th><th>${i18n.L('inputs', '输入')}</th><th>Lean</th></tr>${rows}</table>`;
+}
+
+function render() { if (!R) return; stats(); rchart(); whatif(); masses(); dialogue(); ledger(); }
+
+Promise.all(['orbits', 'ledger', 'residuals', 'dialogue', 'exploration'].map(n => fetch(`../results/${n}.json`).then(r => {
+  if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); })))
+  .then(([o, l, rs, dl, ex]) => {
+    R = o; LED = l; RES = rs; DLG = dl; EXP = ex;
+    const sel = document.getElementById('body');
+    sel.innerHTML = ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'].map(b => `<option value="${b}">${NAME[b][0]} · ${NAME[b][1]}</option>`).join('');
+    sel.value = 'Jupiter';
+    sel.addEventListener('change', rchart);
+    document.getElementById('k').value = o.params.k;
+    document.getElementById('k').addEventListener('input', whatif);
+    document.getElementById('usedelta').addEventListener('change', whatif);
+    render();
+    i18n.onLangChange(render);
+  })
+  .catch(e => {
+    document.getElementById('stats').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + esc(e);
+  });
+</script>
+</body>
+</html>

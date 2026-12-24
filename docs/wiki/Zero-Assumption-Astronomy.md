@@ -54,7 +54,7 @@ The series is organised like a textbook: six parts, 22 units, each building only
 
 | Part · 部 | Units · 单元 |
 |---|---|
-| 1 The sky and the Solar System · 天空与太阳系 | [Z11 sky geometry and time · 天空的几何与时间](Study-014-z11-sky-geometry-and-time) (done · 完成); Z12 scale and gravity of the Solar System · 太阳系的尺度与引力; Z13 the scale of time · 时间的刻度; Z14 the Sun · 太阳 |
+| 1 The sky and the Solar System · 天空与太阳系 | [Z11 sky geometry and time · 天空的几何与时间](Study-014-z11-sky-geometry-and-time) (done · 完成); [Z12 scale and gravity of the Solar System · 太阳系的尺度与引力](Study-015-z12-solar-system-scale-and-gravity) (done · 完成); Z13 the scale of time · 时间的刻度; Z14 the Sun · 太阳 |
 | 2 Stars · 恒星 | Z21 geometric distances · 几何距离球; Z22 local census and the HR diagram · 近邻普查与赫罗图; Z23 composition and motion · 成分与运动; Z24 masses and sizes · 质量与大小; Z25 energy, lifetimes and ends · 能源、寿命与终点; Z26 exoplanets · 系外行星 |
 | 3 The Milky Way · 银河系 | Z31 shape and our place · 形状与我们的位置; Z32 motion and mass · 运动与质量; Z33 history · 历史 |
 | 4 Galaxies · 星系 | Z41 beyond parallax · 越出视差; Z42 redshift and expansion · 红移与膨胀; Z43 masses of galaxies · 星系的质量 |
@@ -101,3 +101,5 @@ Ask a coding agent questions such as "how strict could k be before the first exa
   2026-12-12：总纲 v2：每个单元成为一章教材和一项研究，分三层（推导、与近五年研究的对话、越过边界的探索）；单向规则改为按条目执行；各章遵守教材标准，增加读者审查与文献核实。Z11 一章将按此标准重写（T-104）。
 - 2026-12-12: the Z11 chapter rewritten to the v2 standard ([Study-014](Study-014-z11-sky-geometry-and-time)): a step-by-step derivation; dialogues with the DE440/DE441 ephemerides, Gaia's measurement of the Solar System's acceleration and the Gaia-CRF3 frame; and an exploration that finds, from the Sun's apparent size in SDO/HMI images, without gravity, that the Earth's farthest distance from the Sun exceeds its nearest by a factor of 1.031–1.0371.
   2026-12-12：Z11 一章按 v2 标准重写（[Study-014](Study-014-z11-sky-geometry-and-time)）：逐步推导；与 DE440/DE441 历表、Gaia 对太阳系加速度的测量和 Gaia-CRF3 参考架对话；一项探索由 SDO/HMI 图像中太阳的视大小，不用引力，求得地球离太阳最远与最近距离之比在 1.031–1.0371。
+- 2026-12-25: Z12 done ([Study-015](Study-015-z12-solar-system-scale-and-gravity)): from the USNO transit-circle places of 1977–1996, the power of the distance in the law of gravitation is certain at 1.99999896–2.00000104; the astronomical unit, from the light time, at 133.5–153.0 million km; the Sun's mass at 1.41–2.13 × 10³⁰ kg (with the laboratory G); planet masses by two routes (mutual pulls, moons) that agree. Knowledge block K03 verified as a measurement; the law beyond the Solar System stays on the inference frontier.
+  2026-12-25：Z12 完成（[Study-015](Study-015-z12-solar-system-scale-and-gravity)）：由 USNO 1977–1996 年的子午环位置，引力定律中距离的幂次确定在 1.99999896–2.00000104；由光行时间得到的天文单位确定在 1.335–1.530 亿千米；太阳质量（用实验室的 G）确定在 1.41–2.13 × 10³⁰ kg；两条路线（相互拉力、卫星）得到的行星质量相互一致。知识块 K03 作为测量得到核实；太阳系之外的定律留在推理边界上。
