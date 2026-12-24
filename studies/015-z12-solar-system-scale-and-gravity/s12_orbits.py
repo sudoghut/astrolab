@@ -1089,15 +1089,23 @@ def fit_moon(model, th, moon, rows, t_lo, t_hi, clip_k=5.0, log=None):
         best = dict(P=P, chi2=float(np.sum((r[act] / sig) ** 2)), sigma=sig, active=act, finite=fin, cov=cov,
                     n=int(fin.sum()), clipped_fraction=float(1 - act.sum() / fin.sum()), converged=bool(s.success))
     best["sigma_other_start"] = alts
-    best["chi2_alt"] = alts[0] if alts else None
     best["start"] = info
+    # README 4.5: inflate sigma for time-correlated errors, one set per coordinate (referee finding 1)
+    rb = moon_residuals(best["P"], model, th, geo, mo)
+    M = len(mo["t"])
+    sets_m = np.concatenate([np.zeros(M, int), np.ones(M, int)])
+    t2 = np.concatenate([mo["t"], mo["t"]])
+    act2 = best["active"] & np.isfinite(rb)
+    Fm, _ = inflation(np.nan_to_num(rb), sets_m, act2, t2, {0: best["sigma"], 1: best["sigma"]})
+    best["F"] = float(Fm)
     q = th[model.ix["q"]]
     n, a = best["P"][0], best["P"][1] * A_SCALE
     grad = np.zeros(len(best["P"]))
     grad[0] = 2 * n * a ** (q + 1)
     grad[1] = (q + 1) * n * n * a ** q * A_SCALE
     best["mu_ratio"] = float(n * n * a ** (q + 1) / MU_SUN)
-    best["mu_ratio_sd"] = float(math.sqrt(abs(grad @ best["cov"] @ grad)) / MU_SUN)
+    best["mu_ratio_sd_raw"] = float(math.sqrt(abs(grad @ best["cov"] @ grad)) / MU_SUN)
+    best["mu_ratio_sd"] = best["mu_ratio_sd_raw"] * best["F"]
     best["period_d"] = float(2 * math.pi / n)
     best["a_U"] = float(a)
     best["e"] = float(best["P"][2])

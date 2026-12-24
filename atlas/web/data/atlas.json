@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T13:57:42+00:00",
+ "generated_at": "2026-12-24T18:27:59+00:00",
  "levels": [
   "L0",
   "L1",
@@ -753,8 +753,8 @@
        "name": "Gaia BH1",
        "ra": 262.1712048245581,
        "dec": -0.5811027231268827,
-       "l": 22.625636689072543,
-       "b": 18.04580637311983,
+       "l": 22.62563668907254,
+       "b": 18.045806373119834,
        "note": "Dormant black hole orbiting a Sun-like star. From DR3 astrometry alone the study finds a companion of 13.3 (+2.9/-2.3) Msun, against 9.62 +/- 0.18 published (R1 passes, with low power).",
        "note_zh": "绕一颗类太阳恒星运动的休眠黑洞。只用 DR3 天体测量，本研究得到伴星质量 13.3（+2.9/−2.3）M☉，论文值 9.62 ± 0.18（R1 通过，功效低）。"
       },
@@ -771,8 +771,8 @@
        "name": "Gaia BH3",
        "ra": 294.82785023817934,
        "dec": 14.930919070461693,
-       "l": 51.67166969900268,
-       "b": -3.4880852167052883,
+       "l": 51.67166969900267,
+       "b": -3.488085216705293,
        "note": "Dormant black hole of about 33 Msun announced from Gaia DR4 pre-release data; no DR3 orbit. Its DR4 AstroSpectroSB1 solution gives a central 34.5 Msun against 32.70 +/- 0.82 published (shorter DR4 period); R3 is not evaluable because the DR4 covariance is not yet propagated (2026-12-03).",
        "note_zh": "由 Gaia DR4 预发布数据宣布的约 33 M☉ 休眠黑洞；DR3 中没有轨道解。它的 DR4 `AstroSpectroSB1` 解给出中心值 34.5 M☉，论文值 32.70 ± 0.82（DR4 周期更短）；DR4 协方差尚未传播，R3 不可评估（2026-12-03）。"
       }
@@ -874,8 +874,8 @@
        "name": "NGC 1015",
        "ra": 39.5486,
        "dec": -1.3178,
-       "l": 172.18802952539914,
-       "b": -53.65297789964797,
+       "l": 172.18802952539912,
+       "b": -53.652977899647986,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -892,8 +892,8 @@
        "name": "NGC 1309",
        "ra": 50.5278,
        "dec": -15.4005,
-       "l": 202.20288956838476,
-       "b": -53.15663068639037,
+       "l": 202.20288956838473,
+       "b": -53.15663068639038,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -920,7 +920,7 @@
        "ra": 64.406,
        "dec": -62.7844,
        "l": 274.5098260421535,
-       "b": -41.19504371511421,
+       "b": -41.195043715114195,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -929,7 +929,7 @@
        "ra": 114.0996,
        "dec": -69.5306,
        "l": 281.2992429556624,
-       "b": -21.501540764517454,
+       "b": -21.50154076451745,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -938,7 +938,7 @@
        "ra": 121.409,
        "dec": -11.4281,
        "l": 231.85232138473324,
-       "b": 10.787426328744901,
+       "b": 10.787426328744907,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -947,7 +947,7 @@
        "ra": 128.8211,
        "dec": 28.4742,
        "l": 195.45461861122638,
-       "b": 34.047161623841134,
+       "b": 34.04716162384116,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -955,8 +955,8 @@
        "name": "NGC 3021",
        "ra": 147.739,
        "dec": 33.5545,
-       "l": 192.17652479234454,
-       "b": 50.83945438257031,
+       "l": 192.1765247923445,
+       "b": 50.839454382570324,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -974,7 +974,7 @@
        "ra": 157.3336,
        "dec": 29.4912,
        "l": 200.11029360165955,
-       "b": 58.75384458793282,
+       "b": 58.753844587932825,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -992,7 +992,7 @@
        "ra": 163.3478,
        "dec": 16.7734,
        "l": 227.55990884564196,
-       "b": 60.82737556249412,
+       "b": 60.82737556249413,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -1001,7 +1001,7 @@
        "ra": 168.5482,
        "dec": 48.3201,
        "l": 158.11134725115494,
-       "b": 61.6296424415415,
+       "b": 61.62964244154151,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -1091,7 +1091,7 @@
        "ra": 218.1729,
        "dec": -44.1734,
        "l": 321.44539396825377,
-       "b": 15.02822088322614,
+       "b": 15.028220883226137,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -1099,7 +1099,7 @@
        "name": "NGC 5728",
        "ra": 220.6008,
        "dec": -17.2534,
-       "l": 337.32557542749873,
+       "l": 337.3255754274987,
        "b": 38.097601791291716,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
@@ -1117,7 +1117,7 @@
        "name": "NGC 5917",
        "ra": 230.3862,
        "dec": -7.3781,
-       "l": 354.875629883714,
+       "l": 354.87562988371394,
        "b": 39.897966001455146,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
@@ -1127,7 +1127,7 @@
        "ra": 334.5737,
        "dec": 40.5625,
        "l": 93.9744288941621,
-       "b": -13.544010364130212,
+       "b": -13.54401036413022,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -1136,7 +1136,7 @@
        "ra": 340.0984,
        "dec": -66.4788,
        "l": 320.97385779725755,
-       "b": -45.78956215328541,
+       "b": -45.789562153285424,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -1144,7 +1144,7 @@
        "name": "NGC 7541",
        "ra": 348.6799,
        "dec": 4.5344,
-       "l": 82.84043910809919,
+       "l": 82.8404391080992,
        "b": -50.65258401835339,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
@@ -1154,7 +1154,7 @@
        "ra": 352.1174,
        "dec": 22.4228,
        "l": 98.88391640696767,
-       "b": -36.54445296977249,
+       "b": -36.5444529697725,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
       },
@@ -1171,7 +1171,7 @@
        "name": "UGC 9391",
        "ra": 218.6504,
        "dec": 59.3334,
-       "l": 101.17800206473652,
+       "l": 101.17800206473653,
        "b": 53.21882980834205,
        "note": "SH0ES Cepheid host of a calibrator type Ia supernova (R22 data). Hosts marked CCHP form the 10-host subset whose ladder gives about 2 km/s/Mpc lower H0; that shift is not significant once a host-level random effect is modelled.",
        "note_zh": "SH0ES 的造父变星宿主，含一颗定标用的 Ia 型超新星（R22 数据）。标注 CCHP 的是 10 个宿主的子集，用它们的阶梯得到的 H0 低约 2 km/s/Mpc；加入宿主级随机效应后，这一移动不显著。"
@@ -1240,8 +1240,8 @@
        "name": "PSR J0023+0923",
        "ra": 5.8203,
        "dec": 9.39,
-       "l": 111.38305463433478,
-       "b": -52.84922028656691,
+       "l": 111.3830546343348,
+       "b": -52.84922028656692,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1259,7 +1259,7 @@
        "ra": 55.097,
        "dec": 41.5126,
        "l": 153.78333978951588,
-       "b": -11.021858367576264,
+       "b": -11.021858367576256,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1268,7 +1268,7 @@
        "ra": 61.5,
        "dec": 30.65,
        "l": 165.10029159050646,
-       "b": -15.871036688280212,
+       "b": -15.871036688280215,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1277,7 +1277,7 @@
        "ra": 69.3163,
        "dec": -47.2525,
        "l": 253.39441389070822,
-       "b": -41.96335424314918,
+       "b": -41.96335424314919,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1295,7 +1295,7 @@
        "ra": 89.25,
        "dec": 15.85,
        "l": 192.60860895251417,
-       "b": -4.4113489792611915,
+       "b": -4.411348979261191,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1303,8 +1303,8 @@
        "name": "PSR J0605+3757",
        "ra": 91.25,
        "dec": 37.95,
-       "l": 174.19325412203065,
-       "b": 8.000872494185632,
+       "l": 174.19325412203062,
+       "b": 8.000872494185629,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1313,7 +1313,7 @@
        "ra": 92.5566,
        "dec": -21.0078,
        "l": 227.74655161678157,
-       "b": -18.18363662545276,
+       "b": -18.183636625452763,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1349,7 +1349,7 @@
        "ra": 107.25,
        "dec": 4.9667,
        "l": 210.49487929208215,
-       "b": 6.162807647870878,
+       "b": 6.16280764787088,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1367,7 +1367,7 @@
        "ra": 142.8297,
        "dec": -19.0486,
        "l": 250.99921836206497,
-       "b": 23.053675207289718,
+       "b": 23.053675207289725,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1376,7 +1376,7 @@
        "ra": 153.1393,
        "dec": 53.1174,
        "l": 160.347022196401,
-       "b": 50.85778255799287,
+       "b": 50.85778255799288,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1385,7 +1385,7 @@
        "ra": 153.0292,
        "dec": -42.5833,
        "l": 274.1937609778121,
-       "b": 11.226181392207208,
+       "b": 11.226181392207206,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1394,7 +1394,7 @@
        "ra": 155.7417,
        "dec": 10.0313,
        "l": 231.79458857845532,
-       "b": 51.10068630666103,
+       "b": 51.10068630666104,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1403,7 +1403,7 @@
        "ra": 156.1612,
        "dec": -7.3221,
        "l": 251.70165284294228,
-       "b": 40.51550814897056,
+       "b": 40.51550814897057,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1411,8 +1411,8 @@
        "name": "PSR J1125+7819",
        "ra": 171.25,
        "dec": 78.3167,
-       "l": 128.35406997822332,
-       "b": 37.886116537782335,
+       "l": 128.35406997822335,
+       "b": 37.88611653778233,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1429,7 +1429,7 @@
        "name": "PSR J1453+1902",
        "ra": 223.4405,
        "dec": 19.0367,
-       "l": 23.3947450100596,
+       "l": 23.394745010059598,
        "b": 60.81226427000745,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1447,8 +1447,8 @@
        "name": "PSR J1600-3053",
        "ra": 240.2162,
        "dec": -30.8971,
-       "l": 344.0903598884135,
-       "b": 16.45138128181469,
+       "l": 344.09035988841345,
+       "b": 16.451381281814715,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1466,7 +1466,7 @@
        "ra": 247.5,
        "dec": 37.5667,
        "l": 60.218018200807876,
-       "b": 43.33397898753536,
+       "b": 43.333978987535374,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1483,7 +1483,7 @@
        "name": "PSR J1643-1224",
        "ra": 250.909,
        "dec": -12.4163,
-       "l": 5.669486505011396,
+       "l": 5.669486505011394,
        "b": 21.217624399607065,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1492,7 +1492,7 @@
        "name": "PSR J1705-1903",
        "ra": 256.25,
        "dec": -19.05,
-       "l": 3.1555628637500455,
+       "l": 3.1555628637500392,
        "b": 13.177613260010613,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1501,8 +1501,8 @@
        "name": "PSR J1713+0747",
        "ra": 258.4564,
        "dec": 7.7938,
-       "l": 28.75061474657708,
-       "b": 25.222851608056118,
+       "l": 28.750614746577074,
+       "b": 25.22285160805612,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1510,8 +1510,8 @@
        "name": "PSR J1719-1438",
        "ra": 259.792,
        "dec": -14.6336,
-       "l": 8.858518844432416,
-       "b": 12.83831608766924,
+       "l": 8.858518844432407,
+       "b": 12.838316087669238,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1519,8 +1519,8 @@
        "name": "PSR J1730-2304",
        "ra": 262.5903,
        "dec": -23.0753,
-       "l": 3.137224609710433,
-       "b": 6.023277261936262,
+       "l": 3.137224609710426,
+       "b": 6.023277261936263,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1528,7 +1528,7 @@
        "name": "PSR J1738+0333",
        "ra": 264.7249,
        "dec": 3.553,
-       "l": 27.721285064794436,
+       "l": 27.721285064794433,
        "b": 17.7421913684131,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1546,8 +1546,8 @@
        "name": "PSR J1744-1134",
        "ra": 266.1225,
        "dec": -11.5819,
-       "l": 14.79382647455908,
-       "b": 9.179722863715034,
+       "l": 14.793826474559076,
+       "b": 9.179722863715032,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1565,7 +1565,7 @@
        "ra": 266.953,
        "dec": -40.6152,
        "l": 350.2077539745377,
-       "b": -6.412003635456577,
+       "b": -6.412003635456578,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1573,8 +1573,8 @@
        "name": "PSR J1751-2857",
        "ra": 267.8863,
        "dec": -28.9629,
-       "l": 0.6456157036639301,
-       "b": -1.1243233157600883,
+       "l": 0.6456157036639272,
+       "b": -1.124323315760089,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1582,8 +1582,8 @@
        "name": "PSR J1802-2124",
        "ra": 270.5223,
        "dec": -21.401,
-       "l": 8.382134277875624,
-       "b": 0.6108896529486005,
+       "l": 8.382134277875615,
+       "b": 0.6108896529486021,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1591,8 +1591,8 @@
        "name": "PSR J1811-2405",
        "ra": 272.8327,
        "dec": -24.0884,
-       "l": 7.073004889568671,
-       "b": -2.5589531305490136,
+       "l": 7.073004889568664,
+       "b": -2.558953130549015,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1600,8 +1600,8 @@
        "name": "PSR J1832-0836",
        "ra": 278.115,
        "dec": -8.6153,
-       "l": 23.10856768400089,
-       "b": 0.2564641912489214,
+       "l": 23.108567684000878,
+       "b": 0.25646419124891845,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1609,8 +1609,8 @@
        "name": "PSR J1843-1113",
        "ra": 280.9219,
        "dec": -11.2253,
-       "l": 22.05468036943185,
-       "b": -3.396752700366048,
+       "l": 22.054680369431846,
+       "b": -3.3967527003660485,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1619,7 +1619,7 @@
        "ra": 283.4888,
        "dec": 13.0623,
        "l": 44.874572146365196,
-       "b": 5.366995201827784,
+       "b": 5.366995201827783,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1627,8 +1627,8 @@
        "name": "PSR J1857+0943",
        "ra": 284.4016,
        "dec": 9.7214,
-       "l": 42.290246757434055,
-       "b": 3.0604191670076255,
+       "l": 42.29024675743405,
+       "b": 3.0604191670076246,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1636,8 +1636,8 @@
        "name": "PSR J1903+0327",
        "ra": 285.7741,
        "dec": 3.4553,
-       "l": 37.336294661387484,
-       "b": -1.0135936231013907,
+       "l": 37.33629466138748,
+       "b": -1.013593623101392,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1646,7 +1646,7 @@
        "ra": 287.4476,
        "dec": -37.7374,
        "l": 359.7307373813236,
-       "b": -19.59579142106099,
+       "b": -19.595791421060987,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1655,7 +1655,7 @@
        "ra": 287.5404,
        "dec": 12.9404,
        "l": 46.56384433141848,
-       "b": 1.7952210378095599,
+       "b": 1.7952210378095583,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1673,7 +1673,7 @@
        "ra": 289.7001,
        "dec": -6.7097,
        "l": 30.02652431893807,
-       "b": -9.123047370462185,
+       "b": -9.123047370462189,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1682,7 +1682,7 @@
        "ra": 290.8437,
        "dec": 25.2613,
        "l": 58.945564871478545,
-       "b": 4.749051211149292,
+       "b": 4.749051211149297,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1690,8 +1690,8 @@
        "name": "PSR J1939+2134",
        "ra": 294.9107,
        "dec": 21.5831,
-       "l": 57.50891392163285,
-       "b": -0.28961813705383527,
+       "l": 57.50891392163284,
+       "b": -0.28961813705383443,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1700,7 +1700,7 @@
        "ra": 296.0389,
        "dec": 9.1231,
        "l": 47.160227760549034,
-       "b": -7.357061133329019,
+       "b": -7.357061133329022,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1709,7 +1709,7 @@
        "ra": 296.6047,
        "dec": 34.2874,
        "l": 69.29431187962224,
-       "b": 4.712641874921957,
+       "b": 4.712641874921952,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1718,7 +1718,7 @@
        "ra": 298.8662,
        "dec": 29.1454,
        "l": 65.8393006021782,
-       "b": 0.4431938562060309,
+       "b": 0.4431938562060306,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1726,7 +1726,7 @@
        "name": "PSR J2010-1323",
        "ra": 302.6913,
        "dec": -13.3989,
-       "l": 29.44560750985664,
+       "l": 29.445607509856625,
        "b": -23.539666770863967,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1735,8 +1735,8 @@
        "name": "PSR J2017+0603",
        "ra": 304.3446,
        "dec": 6.0516,
-       "l": 48.62080204407895,
-       "b": -16.026297060549254,
+       "l": 48.62080204407894,
+       "b": -16.026297060549258,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1745,7 +1745,7 @@
        "ra": 308.3647,
        "dec": 17.5829,
        "l": 60.856641266708394,
-       "b": -13.154229471528689,
+       "b": -13.154229471528687,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1753,8 +1753,8 @@
        "name": "PSR J2043+1711",
        "ra": 310.837,
        "dec": 17.1914,
-       "l": 61.918847294848476,
-       "b": -15.312864234378875,
+       "l": 61.91884729484846,
+       "b": -15.312864234378882,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1762,7 +1762,7 @@
        "name": "PSR J2124-3358",
        "ra": 321.1827,
        "dec": -33.9791,
-       "l": 10.925059201807347,
+       "l": 10.92505920180734,
        "b": -45.437540743812505,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1771,8 +1771,8 @@
        "name": "PSR J2145-0750",
        "ra": 326.4602,
        "dec": -7.8385,
-       "l": 47.7766483855989,
-       "b": -42.08360030094043,
+       "l": 47.77664838559889,
+       "b": -42.083600300940425,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1780,7 +1780,7 @@
        "name": "PSR J2214+3000",
        "ra": 333.6619,
        "dec": 30.0106,
-       "l": 86.85536362259336,
+       "l": 86.85536362259337,
        "b": -21.665181062801377,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
@@ -1789,8 +1789,8 @@
        "name": "PSR J2229+2643",
        "ra": 337.462,
        "dec": 26.7327,
-       "l": 87.69304382614243,
-       "b": -26.283904902361336,
+       "l": 87.69304382614241,
+       "b": -26.28390490236134,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1808,7 +1808,7 @@
        "ra": 338.5,
        "dec": 9.7333,
        "l": 76.08280332239426,
-       "b": -40.318144762783284,
+       "b": -40.3181447627833,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1817,7 +1817,7 @@
        "ra": 345.6958,
        "dec": 44.7061,
        "l": 103.39526839914495,
-       "b": -14.004630069486412,
+       "b": -14.004630069486414,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1826,7 +1826,7 @@
        "ra": 349.2885,
        "dec": 14.6587,
        "l": 91.36077477112832,
-       "b": -42.36017672394269,
+       "b": -42.3601767239427,
        "note": "One of the 67 NANOGrav 15-yr pulsars used for the gravitational-wave background. The study fits the background's amplitude and spectral index from the combined free spectrum, not pulsar by pulsar.",
        "note_zh": "NANOGrav 15 年数据中用于引力波背景的 67 颗脉冲星之一。本研究从合并的自由谱拟合背景的振幅与谱指数，不是逐颗脉冲星分析。"
       },
@@ -1874,7 +1874,7 @@
        "ra": 150.0933255,
        "dec": 2.2731627,
        "l": 236.72809181312945,
-       "b": 42.13964241737201,
+       "b": 42.139642417372016,
        "note": "Spectroscopically confirmed galaxy at z = 14.44, one of the two galaxies behind N26's number density at z = 14-15, which the study reproduces.",
        "note_zh": "光谱确认的 z = 14.44 星系，是 N26 在 z = 14–15 的数密度所依据的两个星系之一；本研究复现了这一数密度。"
       },
@@ -1883,7 +1883,7 @@
        "ra": 53.0829375,
        "dec": -27.8556306,
        "l": 223.6460346281118,
-       "b": -54.47393087710956,
+       "b": -54.47393087710958,
        "note": "Spectroscopically confirmed galaxy at z of about 14.2-14.3, the other galaxy in N26's z = 14-15 count, and the only one in the Harikane et al. 2025 z ~ 14 bin (context, R4).",
        "note_zh": "光谱确认的星系，z 约 14.2–14.3，是 N26 在 z = 14–15 计数中的另一个星系，也是 Harikane 等 2025 z ≈ 14 箱中唯一的星系（背景，R4）。"
       }
@@ -2131,6 +2131,36 @@
       "all-sky"
      ],
      "survey": null,
+     "targets": []
+    }
+   }
+  },
+  {
+   "id": "015-z12-solar-system-scale-and-gravity",
+   "title": "Zero-assumption Z12 · Scale and gravity of the Solar System",
+   "title_zh": "零预设 Z12 · 太阳系的尺度与引力",
+   "level": "L4",
+   "status": "concluded",
+   "question": "From the measured places of the Sun and the planets among the stars, clocks and what Z11 earned, without any ephemeris, without the IAU constants and without assuming the law of gravitation: what force moves the planets, how far apart are they in kilometres, how massive are the Sun and the planets, and which assumptions does each answer still stand on?",
+   "question_zh": "只用太阳与行星在恒星之间测得的位置、时钟以及 Z11 挣得的东西，不用任何历表、不用 IAU 系统的常数、也不假定引力定律：是什么力推动行星？它们之间以千米计相距多远？太阳和行星有多重？每个答案还依赖哪些假设？",
+   "claims": [],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": -5.823908740944319,
+     "log10_max": -3.8239087409443187,
+     "note": "the Solar System from Mercury's orbit (0.31 AU) to Neptune's (30 AU); the stars serve only as a reference frame and their distances do not enter",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "survey"
+     ],
+     "survey": {
+      "name": "ecliptic band",
+      "note": "the paths of the Sun and the planets among the stars, 1977–1996 (USNO transit circles), and of five moons, 1984–1996 (Carlsberg Meridian Circle)"
+     },
      "targets": []
     }
    }

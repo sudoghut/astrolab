@@ -1,7 +1,7 @@
 {
  "study": "015-z12-solar-system-scale-and-gravity",
- "finished_at": "2026-12-24T18:05:31+00:00",
- "seconds": 204.73,
+ "finished_at": "2026-12-24T18:27:58+00:00",
+ "seconds": 202.15,
  "outputs": [
   "residuals.json",
   "earth_path.json",
