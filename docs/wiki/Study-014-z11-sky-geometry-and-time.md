@@ -136,23 +136,60 @@ Why is it shorter than the clock's day? The clock's day is set by the Sun: noon 
 
 ### 3.2 The Sun drifts among the stars · 太阳在恒星之间漂移
 
-Note which stars rise just before the Sun, night after night, and you find the Sun creeping eastward against them by about one degree a day. Its path through the stars is a great circle on the celestial sphere called the **ecliptic**. A position along the ecliptic is given by the **ecliptic longitude** λ, measured in degrees from a fixed starting point; λ of the Sun grows by 360° in one **sidereal year**, the time the Sun takes to return to the same star: 365.256 363 days (International Earth Rotation and Reference Systems Service, IERS).
+**What we observe.** Stars cannot be seen next to the Sun from the ground, so we use a camera that blocks the Sun: LASCO C3, a coronagraph on the spacecraft SOHO, which, as its operators describe it, orbits near a point between the Earth and the Sun. A disc, the occulter, covers the Sun and a little more; around it the camera sees the faint outer glow of the Sun and the stars behind it, out to about 8° from the Sun (by the scale found in step 2). We took one frame every 4 days from 2020-01-01 to 2021-01-31, 100 frames from a public archive (Helioviewer). From each frame we use only the pixels and the time it was taken. The archive also writes where the Sun's centre should be and how the camera is rolled, computed from SOHO's orbit and attitude; we do not use those numbers in the analysis, because they already contain the answer we are after. In each frame a program finds about 300 points of light and fits a circle to the edge of the occulter's shadow; the circle's centre marks the Sun.
 
-一夜接一夜地记下哪些恒星恰在太阳之前升起，就会发现太阳相对它们每天向东挪约一度。它在恒星之间的路径是天球上的一个大圆，叫**黄道（ecliptic）**。黄道上的位置用**黄经（ecliptic longitude）** λ 表示，从一个固定的起点量起，以度计；太阳的 λ 在一个**恒星年**（sidereal year）里增加 360°，恒星年就是太阳回到同一颗恒星旁所需的时间：365.256 363 天（国际地球自转与参考系服务，IERS）。
+**我们观察到什么。** 在地面上看不到太阳旁边的恒星，所以我们用一台挡住太阳的相机：LASCO C3，SOHO 飞船上的日冕仪（coronagraph）；按其运行方的说法，SOHO 在地球与太阳之间的一点附近绕行。一块圆盘（遮光板，occulter）挡住太阳和它周围的一小圈；圆盘四周，相机看到太阳暗弱的外层光晕以及它后面的恒星，一直到离太阳约 8°（按第 2 步得到的尺度）。我们从公开档案（Helioviewer）取了 2020-01-01 到 2021-01-31 每 4 天一帧，共 100 帧。每帧只用像素和拍摄时刻。档案里还写着太阳中心应在哪里、相机怎样滚转，那是由 SOHO 的轨道与姿态算出来的；分析中我们不用这些数，因为它们已经包含了我们要找的答案。程序在每帧里找出约 300 个光点，并给遮光板阴影的边缘拟合一个圆；圆心标出太阳。
 
-<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2a-sun-drifts-along-ecliptic.svg" width="720" alt="The Sun drifting eastward along the ecliptic in 1900"></p>
+**What follows from it, step by step.**
 
-**Figure 3.2a.** The band of sky around the ecliptic, with the Sun's daily positions for 1900 (JPL Horizons) driving the animation: it passes Aldebaran in June, Regulus in August, Spica in October, about one degree a day.<br>
-**图 3.2a** 黄道附近的一条天带，动画由 1900 年太阳的逐日位置（JPL Horizons）驱动：太阳六月经过毕宿五，八月经过轩辕十四，十月经过角宿一，每天约一度。
+1. *The stars move together; the Sun stays.* Take two frames four days apart (Figure 3.2a). About 40 points are found in both, and one shift with a slight turn carries the first set onto the second to 0.3–0.6 pixel: the stars move as one pattern. The occulter, and the Sun behind it, stay at the centre of the picture. So relative to the stars, the Sun has moved, about 250 pixels in four days.
+2. *All frames at once.* Every pair of neighbouring frames, every pair eight days apart, and the frames a year apart are tied together by the stars they share: 7 500 star pairs in all. One fit finds where every frame was pointing on the sky, how the lens bends the edges of the field (one term), and how many degrees one pixel spans. It misses by 0.24 pixel (root mean square). The pixel scale comes out of the fit itself, because the frames go once around the whole sky and must close up: 57.07″ per pixel. The scale the archive writes is not used.
+3. *Where the Sun is among the stars.* The occulter's centre, carried through each frame's pointing, gives the Sun's direction against the stars for all 100 frames. That centre is not perfect: from frame to frame it scatters by about 47″ around a smooth path, either because the occulter really drifts on the Sun or because its edge is hard to measure in these compressed images. We cannot tell which, so the errors below are taken from that scatter itself.
+4. *The year.* The frames of late December 2020 and early January 2021 show the same stars as the first frames of January 2020. Matched directly, they show how far the Sun is from where it stood among those stars a year earlier (Figure 3.2c, top). The offset is zero after P = 365.335 days, from 22 such pairings. This is the **sidereal year**: the time the Sun takes to return to the same stars.
+5. *A great circle.* The Sun's 100 positions lie close to one great circle of the sky (the **ecliptic**). Their distance from it (Figure 3.2c, bottom) is not random: it swings by ±255″ (0.07°) with a period near 180 days. With that half-year swing removed, no position is more than 0.034° from the great circle. The swing has a cause we can name but not yet test: according to its operators, SOHO itself circles a point between the Earth and the Sun every 178 days and also moves across that plane (quoted, not measured here), so the Sun seen from SOHO shifts back and forth. One year of data cannot tell this apart from a real half-year wobble of the Sun.
+6. *The pace.* Along the great circle, the Sun's position λ (its **ecliptic longitude**) grows by 360° per year, but not evenly (Figure 3.2b): the measured four-day steps range from about 0.94° to 1.02° a day. A fit of λ(t) with one yearly term and one half-year term (period free between 150 and 200 days; it comes out at 180 days, the same swing as in step 5) leaves 47″ (root mean square). The yearly term alone is fastest in early January (1.019° a day) and slowest in early July (0.953°). Call the ratio of its fastest to slowest daily motion **ρ** ("rho"): ρ₁ = 1.0691 ± 0.0002.
+7. *Checking the stellar day.* Section 3.1 predicted that the sky turns once more per year against the stars than against the Sun. With T★ = 86 164.2 s, that means P = T★ / (86 400 s − T★) = 365.4 days, between 363.7 and 367.2 days given the interval of T★. The measured 365.335 days fits. The same check gives the direction, under one premise we name rather than earn: that the clock's day is the Sun's day (civil time is kept in step with the Sun; quoted, not measured here). Then the stellar day is the shorter one, so the Sun falls behind the stars; it moves among them against their daily turning, that is, **eastward**. Because of that premise, the ledger entry below does not state the direction.
 
-The Sun does not move at an even pace. Around the start of January it covers about 1.020° a day; around the start of July only about 0.953°. Call the ratio of its fastest to slowest daily motion **ρ** ("rho"); in 1900 it was 1.070. (Our daily positions come from a modern ephemeris, the JPL Horizons service; section 9.1 discusses what that implies.) The Sun also stays on the ecliptic: its distance from it never exceeded 0.8″ in 1900. Remember ρ; it will limit how wrong a simple calculation can be.
+**一步一步，由此能推出什么。**
 
-太阳走得并不均匀。一月初它每天走约 1.020°；七月初只有约 0.953°。把它每日移动最快与最慢之比记作 **ρ**；1900 年它是 1.070。（我们的每日位置取自一份现代历表，即 JPL 的 Horizons 服务；第 9.1 节讨论这意味着什么。）太阳也始终在黄道上：1900 年它离黄道从未超过 0.8″。记住 ρ；它将限制一个简单计算可能错多少。
+1. *恒星一起移动，太阳不动。* 取相隔四天的两帧（图 3.2a）。约 40 个光点在两帧中都能找到，一个平移加上微小的转动就把第一组点送到第二组上，偏差 0.3–0.6 像素：恒星作为同一个图案移动。遮光板以及它后面的太阳，始终在画面中心。所以相对恒星，太阳动了，四天约 250 像素。
+2. *所有帧一起拟合。* 每一对相邻帧、每一对相隔八天的帧，以及相隔一年的帧，由它们共有的星连在一起：共 7 500 个星对。一次拟合求出每帧在天空中指向哪里、镜头怎样弯曲视场边缘（一项），以及一个像素张多少度。偏差为 0.24 像素（均方根）。像素尺度由拟合本身给出，因为这些帧绕整个天空一圈，必须首尾闭合：每像素 57.07″。档案写下的尺度没有用。
+3. *太阳在恒星之间的位置。* 遮光板中心经每帧的指向转出，给出 100 帧中太阳相对恒星的方向。这个中心并不完美：它在帧与帧之间围绕一条光滑路径散布约 47″，可能是遮光板真的在太阳上漂移，也可能是在这些压缩图像中它的边缘难以测准。我们分不清是哪一种，所以下面的误差就取自这一散布本身。
+4. *一年。* 2020 年 12 月底与 2021 年 1 月初的帧，显示的是 2020 年 1 月最初几帧中的同一批恒星。直接匹配，就看出太阳离一年前它在这些恒星之间站的位置有多远（图 3.2c 上）。22 个这样的配对表明，经过 P = 365.335 天，偏移为零。这就是**恒星年**（sidereal year）：太阳回到同一批恒星旁所需的时间。
+5. *一个大圆。* 太阳的 100 个位置靠近天空中的同一个大圆（**黄道**，ecliptic）。它们离这个大圆的距离（图 3.2c 下）不是随机的：以接近 180 天的周期摆动 ±255″（0.07°）。去掉这个半年摆动后，没有一个位置离大圆超过 0.034°。这一摆动有一个我们能点名、但还不能检验的原因：据其运行方的说法，SOHO 自己每 178 天绕地球与太阳之间的一点转一圈，并在那个平面两侧来回（引用，不是这里测得的），所以从 SOHO 看，太阳来回移动。一年的数据分不清这一点与太阳自己真正的半年摆动。
+6. *步调。* 沿着这个大圆，太阳的位置 λ（**黄经**，ecliptic longitude）一年增加 360°，但并不均匀（图 3.2b）：测得的四天步长从每天约 0.94° 到 1.02° 不等。用一个一年项与一个半年项（周期在 150 到 200 天之间自由，拟合得 180 天，正是第 5 步的摆动）拟合 λ(t)，剩下 47″（均方根）。只看一年项，一月初最快（每天 1.019°），七月初最慢（0.953°）。把它每日移动最快与最慢之比记作 **ρ**：ρ₁ = 1.0691 ± 0.0002。
+7. *检验恒星日。* 第 3.1 节预言：一年里天空相对恒星比相对太阳多转一圈。由 T★ = 86 164.2 秒，这意味着 P = T★ / (86 400 秒 − T★) = 365.4 天；按 T★ 的区间，在 363.7 到 367.2 天之间。测得的 365.335 天与之相符。同一个检验还给出方向，但要用一个我们点名而非挣得的前提：钟表的一天就是太阳的一天（民用时与太阳保持一致；引用，不是这里测得的）。这样，恒星日是较短的那个，所以太阳落在恒星后面；它在恒星之间逆着恒星的周日转动而行，也就是**向东**。由于这个前提，下面的账本条目不陈述方向。
 
-<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2b-sun-daily-motion-1900.svg" width="720" alt="The Sun's daily motion along the ecliptic through 1900"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2a-lasco-four-days.svg" width="720" alt="Four days of LASCO C3: the stars slide past the occulted Sun"></p>
 
-**Figure 3.2b.** How far the Sun moved each day of 1900: fastest in early January, slowest in early July. The ratio of the two is ρ.<br>
-**图 3.2b** 1900 年太阳每天移动的度数：一月初最快，七月初最慢。两者之比就是 ρ。
+**Figure 3.2a.** Our data. Two LASCO C3 frames four days apart (2020-01-01 and 01-05). Green: the stars found in both, sliding from their first to their second positions (sped up to 4 s). The dark disc is the occulter; the gold ring marks its centre, where the Sun is. Relative to the stars, the Sun moves the other way.<br>
+**图 3.2a** 我们的数据。相隔四天的两帧 LASCO C3（2020-01-01 与 01-05）。绿色：两帧都找到的星，从第一帧的位置滑到第二帧的位置（加速为 4 秒）。黑色圆盘是遮光板；金色圆圈标出它的中心，即太阳所在。相对恒星，太阳朝相反方向移动。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2b-sun-speed-2020.svg" width="720" alt="The Sun's daily motion among the stars through 2020"></p>
+
+**Figure 3.2b.** Our data. Dots: how far the Sun moved per day between neighbouring frames. Green: the fitted law. Dashed: its yearly term alone, whose fastest and slowest values give ρ.<br>
+**图 3.2b** 我们的数据。点：相邻两帧之间太阳每天移动的度数。绿色：拟合出的规律。虚线：只取其中的一年项，它的最快与最慢之比给出 ρ。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-2c-year-and-great-circle.svg" width="720" alt="The year from the stars, and the great circle"></p>
+
+**Figure 3.2c.** Our data. Top: for frames a year apart, the Sun's offset from its place among the same stars, against the days between the two frames; it is zero after the sidereal year. The shaded band is the interval. Bottom: the Sun's distance from one great circle through 2020, and the half-year swing.<br>
+**图 3.2c** 我们的数据。上：相隔一年的帧中，太阳相对它在同一批恒星之间位置的偏移，对两帧相隔的天数作图；经过一个恒星年偏移为零。阴影带是区间。下：2020 年太阳离同一个大圆的距离，以及半年摆动。
+
+**Result.** Seen from SOHO in 2020, the Sun moves among the stars along a great circle, apart from a half-year swing of 255″ across it, and comes back to the same stars after
+
+> **P = 365.335 days**, between **364.78 and 365.89 days**;
+
+the ratio of its fastest to slowest daily motion is **ρ₁ = 1.069**, and below **1.122** with every allowance. It is a certain entry of the ledger (`z11.sun_motion`), with the two ways it could fail named: the camera's scale or distortion changed during 2020 by more than one part in a thousand (fitted quarter by quarter, it changed by less than 3 parts in 10 000; with 5 standard deviations added, less than 6.1 in 10 000), or SOHO let the occulter drift off the Sun's centre by more than 1′ between frames of the same roll state. The interval for P is wide on purpose. The statistical error is only 0.006 days; most of the width (0.52 days) is the largest shift that the half-year swing could give the moment of return, because we cannot tell whether the swing belongs to the Sun or to SOHO. The bound on ρ adds 0.03 and the swing's largest possible effect to the measured value. Only after the fit did we compare: the International Earth Rotation Service gives 365.256 days for the Earth's sidereal year, inside the interval. Rules written in advance did not all survive the data: the processed images had already been turned upright, so the spacecraft's roll had to be read from the occulter's support arm instead; and one great circle alone leaves 0.106°, just over the pre-set 0.1°, until the half-year swing is taken out as it already was for λ. All of this is disclosed in the [study README, section 4.7, amendment 5c](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md).
+
+**结论。** 从 SOHO 看，2020 年太阳在恒星之间沿一个大圆移动（除去横向 255″ 的半年摆动），经过
+
+> **P = 365.335 天**回到同一批恒星旁，在 **364.78 与 365.89 天之间**；
+
+它每日移动最快与最慢之比 **ρ₁ = 1.069**，加上全部余量后低于 **1.122**。它是账本中的一个确定条目（`z11.sun_motion`），点明了它可能失败的两种方式：相机的尺度或畸变在 2020 年内变化超过千分之一（逐季度拟合，变化不到万分之三；加上 5 倍标准差，不到万分之 6.1）；或者 SOHO 让遮光板在同一滚转状态的帧与帧之间偏离太阳中心超过 1′。P 的区间是有意取宽的。统计误差只有 0.006 天；宽度的大部分（0.52 天）是半年摆动能给回归时刻造成的最大移动，因为我们分不清这个摆动属于太阳还是属于 SOHO。ρ 的上界在测得值上加了 0.03 以及摆动可能造成的最大影响。拟合完成之后我们才比较：国际地球自转服务给出地球的恒星年 365.256 天，在区间之内。事先写下的规则并没有全部经受住数据：处理过的图像已经被转正，所以飞船的滚转只好改由遮光板的支撑臂读出；只用一个大圆时剩下 0.106°，略超事先定的 0.1°，直到像对 λ 那样去掉半年摆动。这一切都公开披露在[研究 README 第 4.7 节，修订 5c](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中。
+
+Two numbers from this section feed the distance: P and ρ. Section 7 still uses the first version's values (the IERS year and ρ from an ephemeris) until the distance is rebuilt from S1–S3 in a later step; the values above already agree with them.
+
+本节有两个数要用于距离：P 与 ρ。在后面的一步由 S1–S3 重建距离之前，第 7 节仍用第一版的值（IERS 的年与历表给出的 ρ）；上面的值已经与它们一致。
 
 ### 3.3 Every star traces a small loop · 每颗恒星画出一个小圈
 

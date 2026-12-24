@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:12:34+00:00",
+  "generated_at": "2026-12-24T08:41:44+00:00",
   "inputs": [
     {
       "source": "http",
@@ -495,6 +495,2006 @@
       "cache_key": "e38dc464bc443194bb562dcf",
       "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
       "label": "MASN01 2025-01-10 MASN01-2025-01-10T04-59-59-368Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/01/white-light/",
+      "retrieved_at": "2026-12-24T06:33:06+00:00",
+      "sha256": "6ff179dbed360704bdf183d42a31666ba257925e8d55328f8c619723ddfde3af",
+      "bytes": 28423,
+      "cache_key": "24ea9de1b3b78a01d60c5171",
+      "note": "Helioviewer LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-01"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/01/white-light/2020_01_01__11_54_07_595__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:33:23+00:00",
+      "sha256": "51d2a091f0ca40c4c7b09eae5b3189a0c07a8c9dce681735227db61af30448ee",
+      "bytes": 504278,
+      "cache_key": "0db4c74067b9c10165cbf485",
+      "note": "S2 trial frame",
+      "label": "LASCO C3 2020_01_01__11_54_07_595__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/05/white-light/",
+      "retrieved_at": "2026-12-24T06:34:59+00:00",
+      "sha256": "53aaa61bcab97d2f1b9561b16be90032c7a5a10297d5adf94aa7ef6d821dd410",
+      "bytes": 28945,
+      "cache_key": "16f1687405471154f9c4234d",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-05"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/05/white-light/2020_01_05__11_54_09_085__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:03+00:00",
+      "sha256": "9d44e6331fb6d5116255917a687cd974cf1d8e89fd2560acf6a138893da4b21d",
+      "bytes": 503576,
+      "cache_key": "29730bc030b41d7bc41fdf39",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_05__11_54_09_085__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/09/white-light/",
+      "retrieved_at": "2026-12-24T06:35:06+00:00",
+      "sha256": "f7de7cf1dc35b4cd2a6b73d6a278f09ee508b390f0b8b8335c1cd9efcf070fee",
+      "bytes": 27640,
+      "cache_key": "3d9bb2c6318a1b6513281342",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-09"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/09/white-light/2020_01_09__11_54_07_620__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:10+00:00",
+      "sha256": "eb0b2a5237faf56e9265b1b1c3e8e322a7abdf3de224b5325d5b976b43892a90",
+      "bytes": 501718,
+      "cache_key": "5af0281784464fc8421a08f1",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_09__11_54_07_620__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/13/white-light/",
+      "retrieved_at": "2026-12-24T06:35:13+00:00",
+      "sha256": "fe242a5914ea654f438fec970287e9b808dda2a5142d99d3ba5de75c3be59374",
+      "bytes": 28423,
+      "cache_key": "048d0abc479e60bea5ba7f8c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-13"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/13/white-light/2020_01_13__11_54_08_028__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:17+00:00",
+      "sha256": "825810fbad3cd62912342f37ef977f2347e14d0b2498af73395f518256b36654",
+      "bytes": 499152,
+      "cache_key": "eb5331ffd4a6eccdc42cecbe",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_13__11_54_08_028__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/17/white-light/",
+      "retrieved_at": "2026-12-24T06:35:20+00:00",
+      "sha256": "807843424ebb806da172068db5aee0e4499716b920c4b43c53ea32b311ee50ef",
+      "bytes": 26074,
+      "cache_key": "ccfb9cf15be44f78dad52a2d",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-17"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/17/white-light/2020_01_17__11_54_07_385__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:25+00:00",
+      "sha256": "463a0396b15c6abb9bf5eb93d6876a11cbc96fc0f5056781bf2c5887c9f29ee6",
+      "bytes": 498558,
+      "cache_key": "cd2b2e01b79cc918bb373131",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_17__11_54_07_385__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/21/white-light/",
+      "retrieved_at": "2026-12-24T06:35:28+00:00",
+      "sha256": "e68ea13fb7b3857c86492bc311beb0e0c251e36f839894daba0570c9491ee58a",
+      "bytes": 28423,
+      "cache_key": "7622ce0fcb709ec0a2214b9e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-21"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/21/white-light/2020_01_21__11_54_07_682__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:32+00:00",
+      "sha256": "4533bfcf041ad3aec194b70a12bf44889f338928705286b26cd55288df4b6af8",
+      "bytes": 516130,
+      "cache_key": "09cb093ef9dda8e8fd0ed153",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_21__11_54_07_682__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/25/white-light/",
+      "retrieved_at": "2026-12-24T06:35:35+00:00",
+      "sha256": "20efda49da5be98af438b1bbbdc193f66175a44616f46f677b477918f9b00289",
+      "bytes": 14068,
+      "cache_key": "6922a6b02d9e952e890caaba",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-25"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/25/white-light/2020_01_25__11_54_07_450__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:38+00:00",
+      "sha256": "2afc9d921fca11716e8a429c7a86e24091a14326f6997bb9518697b651be6d06",
+      "bytes": 509119,
+      "cache_key": "2eb6cc80b8e8c14c4d8196b1",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_25__11_54_07_450__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/29/white-light/",
+      "retrieved_at": "2026-12-24T06:35:41+00:00",
+      "sha256": "43c0df88c9718267e03073e1811a62e8f5bb5d8c527869d5bf6953bc51a0d4bb",
+      "bytes": 19288,
+      "cache_key": "642c54c5a18f032ae3826e0e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-01-29"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/01/29/white-light/2020_01_29__11_54_07_916__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:44+00:00",
+      "sha256": "3e4c49ce2ec83a81c51b51b4190c22698244a5bfe6362a7b69770b15ee057d0e",
+      "bytes": 516139,
+      "cache_key": "48796e5b124df42655e5898d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_01_29__11_54_07_916__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/02/white-light/",
+      "retrieved_at": "2026-12-24T06:35:47+00:00",
+      "sha256": "47f598867c11db3b934005e7cff4562619edab735161ffffd92aa055278d9ea0",
+      "bytes": 29467,
+      "cache_key": "428990e08493268347e80e6f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-02"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/02/white-light/2020_02_02__12_06_07_528__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:51+00:00",
+      "sha256": "29c7cbce60ab54af50ca38dd3b7d3bbdaca5fe2d529909a09e4ab2f644c75b8f",
+      "bytes": 497424,
+      "cache_key": "99c42a976d1692abf2f1e338",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_02__12_06_07_528__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/06/white-light/",
+      "retrieved_at": "2026-12-24T06:35:53+00:00",
+      "sha256": "567cce734305e7825b7afa436ff67e5cc02dda19ab8deeeb0985abde01a980f1",
+      "bytes": 28945,
+      "cache_key": "38be75f04942a3305612327c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-06"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/06/white-light/2020_02_06__11_54_08_891__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:35:57+00:00",
+      "sha256": "4714b5654a49f81b60f272b9e28136259208ec87cbb8e4e52d57c65d994f8d82",
+      "bytes": 496721,
+      "cache_key": "b24ff93fe0e195cc7be3c2df",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_06__11_54_08_891__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/10/white-light/",
+      "retrieved_at": "2026-12-24T06:36:00+00:00",
+      "sha256": "8f8392cadbaac326f65f2c160d4f621f1c7ea67db392c5cd2756fc5b0fc9e345",
+      "bytes": 28945,
+      "cache_key": "d01c42db179cf65cd74e162a",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-10"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/10/white-light/2020_02_10__11_54_07_679__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:03+00:00",
+      "sha256": "df1d2b1a9822b04a5bf643a0ea586f6b1115c2ee00d158e36bd06f94f7470219",
+      "bytes": 489301,
+      "cache_key": "a913ded414ee9159c4f667f6",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_10__11_54_07_679__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/14/white-light/",
+      "retrieved_at": "2026-12-24T06:36:07+00:00",
+      "sha256": "6c7b376d5f5119fdd3d11ac3e41c9a9ba033f05fa33f9b50380bb6b86b66df88",
+      "bytes": 25291,
+      "cache_key": "3532b63f080c0c0fc49a69a4",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-14"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/14/white-light/2020_02_14__11_54_07_449__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:11+00:00",
+      "sha256": "c5540c190abe24d35d1663b0ea303ce511a0d9db81404b28f4649d82374fb038",
+      "bytes": 487315,
+      "cache_key": "148b8ad22d1e709003b92d35",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_14__11_54_07_449__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/18/white-light/",
+      "retrieved_at": "2026-12-24T06:36:14+00:00",
+      "sha256": "544cad3a757e084165d45f4c9a38994c9020f33ec49ce69c7b4a160b0dbd9c05",
+      "bytes": 28423,
+      "cache_key": "34d671d0a0363d5ba0f95fda",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-18"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/18/white-light/2020_02_18__11_54_07_431__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:19+00:00",
+      "sha256": "26605251a175ba8a865d73c4e5df46323820f16b307d4429cbbcdd8424551802",
+      "bytes": 482626,
+      "cache_key": "6a2e7c65a2b3ff5038694599",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_18__11_54_07_431__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/22/white-light/",
+      "retrieved_at": "2026-12-24T06:36:22+00:00",
+      "sha256": "ca97c360153ed0a27fd7c3a3f151091b491ee546888ae1f79da549e969ab45d5",
+      "bytes": 28945,
+      "cache_key": "f3ff54278b2a2f7d81e9f61f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-22"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/22/white-light/2020_02_22__11_54_07_435__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:26+00:00",
+      "sha256": "ed0e0195c2de8be0827239f13ef34579ffd5c3606877ff29e3b14b960a7fe032",
+      "bytes": 483701,
+      "cache_key": "ba3e5389e70cf048cd285116",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_22__11_54_07_435__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/26/white-light/",
+      "retrieved_at": "2026-12-24T06:36:29+00:00",
+      "sha256": "25598b3b00dcc28d9746361e242dfe8f71eb60794f80e05e2fd501cc881f3502",
+      "bytes": 28423,
+      "cache_key": "9ad8a212d73a0a209a271750",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-02-26"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/02/26/white-light/2020_02_26__11_54_07_556__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:33+00:00",
+      "sha256": "b3c29cd2912fb52cdae66cd96942a88696fd800f2171e539983b69e401d6c3f1",
+      "bytes": 485995,
+      "cache_key": "55c1840b9f240f7f88a211c5",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_02_26__11_54_07_556__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/01/white-light/",
+      "retrieved_at": "2026-12-24T06:36:36+00:00",
+      "sha256": "921400a2212c9201243c3956a4b683217a671bf839c81d0c00f4d452b72ea322",
+      "bytes": 28684,
+      "cache_key": "278cda3ca544d064aa97091e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-01"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/01/white-light/2020_03_01__11_54_07_561__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:40+00:00",
+      "sha256": "1f63c2fead2e975796e711316d41282893df83a2ad38e2ca3fbe8457dadd8c9a",
+      "bytes": 483650,
+      "cache_key": "6c9fd44ccbc9e47ff1095325",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_01__11_54_07_561__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/05/white-light/",
+      "retrieved_at": "2026-12-24T06:36:43+00:00",
+      "sha256": "05e0f5d608516ac446aefd065c7a496318aa766bbcc0cca59ae8aa19b22af0a3",
+      "bytes": 27640,
+      "cache_key": "fd5b02697144ae633b4d8669",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-05"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/05/white-light/2020_03_05__11_54_07_717__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:47+00:00",
+      "sha256": "89082401aa5f76c76143172433f61b0b15a4f6df4b7d4d12f1a612bbec76b386",
+      "bytes": 482972,
+      "cache_key": "fcd41409d486e788275aaf04",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_05__11_54_07_717__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/09/white-light/",
+      "retrieved_at": "2026-12-24T06:36:50+00:00",
+      "sha256": "cb7bef9f5f54dcdde6cfaa731595daac59db4c1c82999a8d95fc9df6f50e4692",
+      "bytes": 26596,
+      "cache_key": "efbd2ad4daf405b7b6870d4b",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-09"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/09/white-light/2020_03_09__11_54_07_761__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:36:54+00:00",
+      "sha256": "ad2681efeaad6a2dcfec8dad0e0a27466cd486277e9abfc46df2684a0110aae4",
+      "bytes": 480357,
+      "cache_key": "513a935edb2816afd2ac5e97",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_09__11_54_07_761__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/13/white-light/",
+      "retrieved_at": "2026-12-24T06:36:56+00:00",
+      "sha256": "27f2eb0c2f735e8b0bce86813c211789ce491a89236c4cb5f8e72cf935eeeca4",
+      "bytes": 24508,
+      "cache_key": "51c7580e0d8903567d98448d",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-13"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/13/white-light/2020_03_13__11_54_07_451__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:00+00:00",
+      "sha256": "c6d4636d59b20b038fed615ea2362644cca0dcf92e48e7698abf468994a7483d",
+      "bytes": 483398,
+      "cache_key": "c0850018950f5c4fd0ae1efd",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_13__11_54_07_451__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/17/white-light/",
+      "retrieved_at": "2026-12-24T06:37:03+00:00",
+      "sha256": "b57e435c88655e2207dcfcdf27b546905f5434cc5039390e2bbaeec780f88391",
+      "bytes": 27901,
+      "cache_key": "0044c1ce4cbfa0cd16d8bd20",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-17"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/17/white-light/2020_03_17__11_54_07_877__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:06+00:00",
+      "sha256": "e62592c766f8e453dcedd876bf82ba7ce7910b2b6838e6fe1a98759c69c65f9f",
+      "bytes": 484669,
+      "cache_key": "1683a9de3e43b5f2e4e9cd8d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_17__11_54_07_877__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/21/white-light/",
+      "retrieved_at": "2026-12-24T06:37:09+00:00",
+      "sha256": "6bde0275b3c38a4951ccbf5970f0e0de0ef7a6e4d401cc3d78ba6f5cc69593ec",
+      "bytes": 29206,
+      "cache_key": "4f95122c3d7a0019b52d37a6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-21"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/21/white-light/2020_03_21__11_54_07_643__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:13+00:00",
+      "sha256": "a625a46b12cfd90e7007f6d57a52493b83803613d382ebe93df82a9f96cbf46f",
+      "bytes": 485604,
+      "cache_key": "9568e1f6f0dac256c30036af",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_21__11_54_07_643__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/25/white-light/",
+      "retrieved_at": "2026-12-24T06:37:15+00:00",
+      "sha256": "3fb24928452074f40f7d6c112afb7d1ec1d3aa94bf270a7df4744e1019996eb1",
+      "bytes": 28684,
+      "cache_key": "af5833cd294a8e6b905fec7f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-25"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/25/white-light/2020_03_25__11_54_07_435__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:20+00:00",
+      "sha256": "8920e5ba2c2c175f062bacfe1d912768184d3514b7bbd5f130da8f5803a8ce46",
+      "bytes": 486037,
+      "cache_key": "a04cb29114afac9fb6f32b4d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_25__11_54_07_435__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/29/white-light/",
+      "retrieved_at": "2026-12-24T06:37:23+00:00",
+      "sha256": "fb0cea951af1797cb61f72547257489ca84f6edc4f5052887c2d760e9369dc67",
+      "bytes": 28162,
+      "cache_key": "ade9cfe530b69d87dd1d7831",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-03-29"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/03/29/white-light/2020_03_29__11_54_07_504__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:26+00:00",
+      "sha256": "b7e34d036a596628148f1775244cd415960c1243ea2698abd91af6826694e5c9",
+      "bytes": 486397,
+      "cache_key": "8e6f6f0827f5783ef340298d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_03_29__11_54_07_504__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/02/white-light/",
+      "retrieved_at": "2026-12-24T06:37:29+00:00",
+      "sha256": "98f1d85e8dfc17f9dec83f724483aebfe45af66fa39676d4ba53cf99ee37bb72",
+      "bytes": 28423,
+      "cache_key": "4961653eb879ffa568f94785",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-02"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/02/white-light/2020_04_02__11_54_07_469__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:34+00:00",
+      "sha256": "d3ea591e826f0d4044606a96c51c535d2e4fbc5864e5968135816658ebebb6cb",
+      "bytes": 486764,
+      "cache_key": "19e94173f046f22189a647e3",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_02__11_54_07_469__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/06/white-light/",
+      "retrieved_at": "2026-12-24T06:37:36+00:00",
+      "sha256": "4b7061242cd8ca577682e9888db5ef3c2b5a6a1a22112e6ee9dd00de522874f8",
+      "bytes": 28423,
+      "cache_key": "30505b813367650c0d9da4c4",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-06"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/06/white-light/2020_04_06__12_06_07_834__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:40+00:00",
+      "sha256": "c36b7de25f2ecba4857b47090b905d08258c1442a4baa66dd5743fe34037f25b",
+      "bytes": 487010,
+      "cache_key": "f143678c0f8d5cf33e599192",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_06__12_06_07_834__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/10/white-light/",
+      "retrieved_at": "2026-12-24T06:37:42+00:00",
+      "sha256": "256a99281ac9e96ce470aa21beb697d9ef88a55cd5d67912d0183decf09b0f31",
+      "bytes": 24508,
+      "cache_key": "6a8459c5d66f9b072a79870d",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-10"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/10/white-light/2020_04_10__11_54_07_401__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:46+00:00",
+      "sha256": "ce01e121a06cfa11d655cc47dd2627a562389c882b57d497bc9d98644e4a81f5",
+      "bytes": 487523,
+      "cache_key": "50a450de5e3eef22ff29f39d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_10__11_54_07_401__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/14/white-light/",
+      "retrieved_at": "2026-12-24T06:37:49+00:00",
+      "sha256": "bbc13b1cef07f7f11a2d09a62fdec973f39c87e6cd0b58fb8cc94e2b9f6a57cf",
+      "bytes": 19810,
+      "cache_key": "688f42ad0150e29a87bcdde1",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-14"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/14/white-light/2020_04_14__11_54_07_479__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:37:53+00:00",
+      "sha256": "15c9450d0d1c738783e544c0e93b9eaba0b5208eed66af7e42574c4fc5dc8f40",
+      "bytes": 488634,
+      "cache_key": "9f75905a2eb6d8ee92fc4ab5",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_14__11_54_07_479__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/18/white-light/",
+      "retrieved_at": "2026-12-24T06:37:56+00:00",
+      "sha256": "19f8d9f4541e97e46857714fbeebc208f5f091c9fa7ed500c326589993ab510f",
+      "bytes": 29989,
+      "cache_key": "6f490e5140058894bd9ce534",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-18"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/18/white-light/2020_04_18__11_54_07_441__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:00+00:00",
+      "sha256": "b525ddcfd4b36d8eff18ad2afa13ed4a3d9bf48ee111b9bf046b6ec275fba6ea",
+      "bytes": 507106,
+      "cache_key": "79d5cd6e79568603199fa74e",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_18__11_54_07_441__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/22/white-light/",
+      "retrieved_at": "2026-12-24T06:38:02+00:00",
+      "sha256": "b169c807d1789ca6907456a3ff99c74db12310e07bbfce284450a8e15bbb68e5",
+      "bytes": 29728,
+      "cache_key": "987946f5ff870c114e1ce7be",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-22"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/22/white-light/2020_04_22__11_54_07_821__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:06+00:00",
+      "sha256": "3941763cdf84f63afd4b953d15967f55f652497bce66a8911be12e0f547a2c2f",
+      "bytes": 506829,
+      "cache_key": "4abb37221620f6b4390e3700",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_22__11_54_07_821__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/26/white-light/",
+      "retrieved_at": "2026-12-24T06:38:09+00:00",
+      "sha256": "1ba2a481894e9bda7d5f9ffc52b3a6483c8b500f669b398176c9115f5f19497c",
+      "bytes": 28423,
+      "cache_key": "ad1637e8e944ad82ed49366f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-26"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/26/white-light/2020_04_26__11_54_07_625__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:12+00:00",
+      "sha256": "c98438025ead981c5d10453325bcf446bbd7e086aec660c2110f5ab73169078c",
+      "bytes": 507247,
+      "cache_key": "2694510678bf34a83bdcadc4",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_26__11_54_07_625__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/30/white-light/",
+      "retrieved_at": "2026-12-24T06:38:15+00:00",
+      "sha256": "b9bacec8e9a5044038554516407d6f29c896ee0ba51bc624057685cb9dbe8f6d",
+      "bytes": 20071,
+      "cache_key": "83f5cdad08914b6e86a47399",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-04-30"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/04/30/white-light/2020_04_30__11_54_08_190__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:18+00:00",
+      "sha256": "ae0f463c51df372ee059c10e7bf48c37277dc2d5715f78c528c2369cb0314611",
+      "bytes": 506551,
+      "cache_key": "12f11ffbd5dbf1d265f3eaa6",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_04_30__11_54_08_190__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/04/white-light/",
+      "retrieved_at": "2026-12-24T06:38:21+00:00",
+      "sha256": "d0d927a674ccc7ab9b91cadb49a0c7cc13a12865cf8fecfc99b9944fc859e052",
+      "bytes": 27640,
+      "cache_key": "b8eeeffd432ca383a9dfa30e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-04"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/04/white-light/2020_05_04__11_54_07_589__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:25+00:00",
+      "sha256": "13dc1429e09f9fa597dde4ada80becdd43439dccbbd5f7867249a25bdc4e3754",
+      "bytes": 488043,
+      "cache_key": "1bcc7a2137fe2ab390363aa2",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_04__11_54_07_589__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/08/white-light/",
+      "retrieved_at": "2026-12-24T06:38:28+00:00",
+      "sha256": "03c6ae37778572c877286bf54f42ff92d5cb71b5949d7002678684d200ee1c79",
+      "bytes": 25291,
+      "cache_key": "4aa1ca3ff0b0a4199641163c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-08"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/08/white-light/2020_05_08__11_54_07_393__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:31+00:00",
+      "sha256": "b93fe5892da96e74d5b02c8524d34b01d0518045b3a506540a25798d16036687",
+      "bytes": 488237,
+      "cache_key": "df51794382828bca2035bb36",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_08__11_54_07_393__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/12/white-light/",
+      "retrieved_at": "2026-12-24T06:38:34+00:00",
+      "sha256": "b872e969ca72960463c3cd039b1e0186106ad7c1c2cc7edb22fe2f55acd0e94e",
+      "bytes": 27640,
+      "cache_key": "e67e68760f2df15dd705470a",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-12"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/12/white-light/2020_05_12__11_54_07_438__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:37+00:00",
+      "sha256": "748fa08562a66568881382c25f5fc0fe364b8cf1620aafe6f9a9ffee26f94a28",
+      "bytes": 496030,
+      "cache_key": "d8c03c62eac2ef9671e4e375",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_12__11_54_07_438__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/16/white-light/",
+      "retrieved_at": "2026-12-24T06:38:40+00:00",
+      "sha256": "684f5d99f311a6cb43283c477ea6a68e9b4582f6a745385825bbd12b4ac85a11",
+      "bytes": 5455,
+      "cache_key": "9b429eaa90be0f259315faf8",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-16"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/16/white-light/2020_05_16__11_39_51_077__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:44+00:00",
+      "sha256": "d0cccf45fc6fcebc6b4a1ae74e413acf8d2ae87902a394ac45acb9b14fcc9296",
+      "bytes": 495527,
+      "cache_key": "6af21e06c040de327401b289",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_16__11_39_51_077__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/20/white-light/",
+      "retrieved_at": "2026-12-24T06:38:47+00:00",
+      "sha256": "909d7c79ef01e175d9cfc7d28f930bde3c6bd597010c79e5de2319c7d93faec2",
+      "bytes": 28684,
+      "cache_key": "3e4c4bbb2727b5ac13218c9b",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-20"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/20/white-light/2020_05_20__11_54_07_411__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:52+00:00",
+      "sha256": "88477111d4519b43dab0ea9935f3656a63cb933afe38b6c4bfef5fe8a89adba6",
+      "bytes": 497521,
+      "cache_key": "895d36f8daf44716f3c831a7",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_20__11_54_07_411__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/24/white-light/",
+      "retrieved_at": "2026-12-24T06:38:54+00:00",
+      "sha256": "3ef8df0048ee53d7b620e908cd87a1e43dff053edb3606db6c498acdcf3a351e",
+      "bytes": 28423,
+      "cache_key": "09fd88b8d6a7059de0d147df",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-24"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/24/white-light/2020_05_24__11_54_07_689__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:38:58+00:00",
+      "sha256": "18f0f70131cecf4621c0ff0cbfc5b4359271f044c945c30c25044434456daa94",
+      "bytes": 498572,
+      "cache_key": "65240307bcc3da6897c4a90d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_24__11_54_07_689__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/28/white-light/",
+      "retrieved_at": "2026-12-24T06:39:00+00:00",
+      "sha256": "b7a4ddb7843167cb11a596d9ccd80e8cd0cd5f0bb39209a873417dc790326857",
+      "bytes": 28684,
+      "cache_key": "8cdf1ec68c30327d06c4f8aa",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-05-28"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/05/28/white-light/2020_05_28__11_54_07_519__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:04+00:00",
+      "sha256": "aefc95f112e314c3dccfbd9333f8e46da2d9135efce3ab66db54be5135a304ac",
+      "bytes": 497352,
+      "cache_key": "05d329d6456dfe40ec615d4e",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_05_28__11_54_07_519__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/01/white-light/",
+      "retrieved_at": "2026-12-24T06:39:07+00:00",
+      "sha256": "c21277177100d8e1c4ff1a3720606b50078cd2c5b6b8e3e1aff9694ce7ef24a7",
+      "bytes": 28423,
+      "cache_key": "126270ce3754b6fddf657a36",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-01"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/01/white-light/2020_06_01__11_54_07_470__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:11+00:00",
+      "sha256": "69d29cee28877fd099a2ef179d4cb9d03c63195ef4483d9c41cd8a0588202be7",
+      "bytes": 500184,
+      "cache_key": "0d9b5c3c8b102ac1743a78df",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_01__11_54_07_470__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/05/white-light/",
+      "retrieved_at": "2026-12-24T06:39:14+00:00",
+      "sha256": "a7e9ad93541bcd238b221e65e44733001acd1cc1e4c4b6dbcedf94517b53282a",
+      "bytes": 19288,
+      "cache_key": "1c2f0bbf54082f87075aae42",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-05"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/05/white-light/2020_06_05__11_54_07_563__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:18+00:00",
+      "sha256": "d4aa5803e5b331c841e4dfaf30f08da5faef69dbf0dbe362429eee2fa09b8fcb",
+      "bytes": 497925,
+      "cache_key": "7a3d71f59f3e2caa61d53b0a",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_05__11_54_07_563__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/09/white-light/",
+      "retrieved_at": "2026-12-24T06:39:21+00:00",
+      "sha256": "5d425f2747c9bf27653f25554e41ae4a2aca83a73f40f43df966355d29589e32",
+      "bytes": 2845,
+      "cache_key": "b2d2381a49e35db1c5d344c2",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-09"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/09/white-light/2020_06_09__12_01_27_435__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:29+00:00",
+      "sha256": "0b9e3cb12a369ad19f7eaca45c55977a973724048be9274d31ae195f8d3a4d18",
+      "bytes": 518942,
+      "cache_key": "9c1321e4c2c5f6d574e0e067",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_09__12_01_27_435__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/13/white-light/",
+      "retrieved_at": "2026-12-24T06:39:32+00:00",
+      "sha256": "99d9df4f452f58e33970c5888948344c2c2bdacd5a0f79306b65a847a999bde8",
+      "bytes": 29206,
+      "cache_key": "c47be9c3b9fa084921d4dcf6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-13"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/13/white-light/2020_06_13__11_54_09_104__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:36+00:00",
+      "sha256": "dddb0e7398b5630ca545901960888381475829b72839c870ebeb3e7cf9c6b2d9",
+      "bytes": 502902,
+      "cache_key": "8e170fb0d124a794f1be01da",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_13__11_54_09_104__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/17/white-light/",
+      "retrieved_at": "2026-12-24T06:39:39+00:00",
+      "sha256": "7527858a344d03494b47b2ba33a33ac1cbb95e6a1201385b1f72e12328c942b4",
+      "bytes": 28945,
+      "cache_key": "c8a45592c3f35021f831b6f2",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-17"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/17/white-light/2020_06_17__11_54_08_375__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:43+00:00",
+      "sha256": "6bb878a32d9e2b752283dbb930a2c14f3b28ebfe385e70f595710c105ce1afc2",
+      "bytes": 509151,
+      "cache_key": "c1d18ea585bd6d536b5372d0",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_17__11_54_08_375__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/21/white-light/",
+      "retrieved_at": "2026-12-24T06:39:46+00:00",
+      "sha256": "c6f0baf86e7f9484a370a12ef86115eb30f0f6584a31fef630897656c8d8d71c",
+      "bytes": 28945,
+      "cache_key": "10118da6663f2dea45b4e7dc",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-21"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/21/white-light/2020_06_21__11_54_07_696__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:39:50+00:00",
+      "sha256": "5d307dc924d9a459898592b9efea830692fab817046aa9e25471ff02f4c8707c",
+      "bytes": 511805,
+      "cache_key": "e8c905086c64392682098715",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_21__11_54_07_696__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/27/white-light/",
+      "retrieved_at": "2026-12-24T06:39:57+00:00",
+      "sha256": "2a4a45aca89ee2cf124b568c2f9252e415a2ed2e690f41ad6df95569d5340aee",
+      "bytes": 20593,
+      "cache_key": "d1b1ba5731f5d59414e10da6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-27"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/27/white-light/2020_06_27__11_54_07_384__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:01+00:00",
+      "sha256": "3a48f016ead1e4775ecd99d5f4c6591ef01840ff08812fb0e40605240132fe02",
+      "bytes": 507820,
+      "cache_key": "b2931fe862d28d80e86b3ba1",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_27__11_54_07_384__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/29/white-light/",
+      "retrieved_at": "2026-12-24T06:40:04+00:00",
+      "sha256": "3023667f35f56e1fa8351d1fcfca3a4f863a1a7e1eae32ec102c493c4a3664b0",
+      "bytes": 28423,
+      "cache_key": "27e1d94bf58f88c3b38e59fa",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-06-29"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/06/29/white-light/2020_06_29__11_54_07_953__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:10+00:00",
+      "sha256": "e1dc038e722803f1e84ad2877823fbfb703f491d436cd28d4b6931e5145f1103",
+      "bytes": 508579,
+      "cache_key": "79eeebb8fca0613d77ff7940",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_06_29__11_54_07_953__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/03/white-light/",
+      "retrieved_at": "2026-12-24T06:40:13+00:00",
+      "sha256": "ceef4d9f541d1d8a1f9e072a65ca203a4a7bd142207e4ed78db938267d1f9719",
+      "bytes": 26074,
+      "cache_key": "faf54d6f358620a3e813baec",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-03"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/03/white-light/2020_07_03__11_54_07_608__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:18+00:00",
+      "sha256": "c8504ce81d84aef94bbcdc741cdb04c8f3aaaa3143d1b88e5c76e70fedb7557f",
+      "bytes": 507380,
+      "cache_key": "1745ec60cecf23b3153c80ca",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_03__11_54_07_608__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/07/white-light/",
+      "retrieved_at": "2026-12-24T06:40:21+00:00",
+      "sha256": "b278f06275435fde596ca92e949eb06c9ab3e2bab8e6d4c93a2476954a89fe13",
+      "bytes": 28945,
+      "cache_key": "09cd4977ff7447a1c4dadde6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-07"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/07/white-light/2020_07_07__11_54_07_723__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:25+00:00",
+      "sha256": "4fa3917b4c325c12c8c9d7d00f5840e9de6779c6b78e171871792b7816243253",
+      "bytes": 507938,
+      "cache_key": "e91e79f36774dac32072f60a",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_07__11_54_07_723__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/11/white-light/",
+      "retrieved_at": "2026-12-24T06:40:28+00:00",
+      "sha256": "79864a3cc22d4620e7d33b964901fd9982a076cfa9f114887742324ce9eedfce",
+      "bytes": 28945,
+      "cache_key": "109a53f91fd9a98f1cfd151c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-11"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/11/white-light/2020_07_11__11_54_07_415__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:32+00:00",
+      "sha256": "6cada871a23550b9b2bf7bcf377f46aab6bef23e339613dab5ad98107d0f6af7",
+      "bytes": 503912,
+      "cache_key": "893784e69e1d311cd56ffcb4",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_11__11_54_07_415__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/15/white-light/",
+      "retrieved_at": "2026-12-24T06:40:35+00:00",
+      "sha256": "3903272e9c30977e9d1737c891c0149fa0333dc2228bb7a313292246371e5546",
+      "bytes": 28945,
+      "cache_key": "25d8c29fda6fbac8aa16517c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-15"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/15/white-light/2020_07_15__11_54_09_048__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:38+00:00",
+      "sha256": "deb4e5d76a337d6feaadb92d68187ce0fca8bc063b2fca040a3c880510ffbb81",
+      "bytes": 506025,
+      "cache_key": "7d01eef6b4b67e90af449bdc",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_15__11_54_09_048__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/19/white-light/",
+      "retrieved_at": "2026-12-24T06:40:41+00:00",
+      "sha256": "579d62347732ca749362b03c64dc8505cfac2a602f04d325d888b2c1ddf19fac",
+      "bytes": 30511,
+      "cache_key": "297cde57f7a00978cd361338",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-19"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/19/white-light/2020_07_19__12_02_15_667__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:45+00:00",
+      "sha256": "6223a440b66151b933ca2831bc9f2bd457498756ebf3feaff54b85fd82491d14",
+      "bytes": 522196,
+      "cache_key": "d1f75df23bc890c671409944",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_19__12_02_15_667__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/23/white-light/",
+      "retrieved_at": "2026-12-24T06:40:47+00:00",
+      "sha256": "869de43e2eb97dee819e66a250a67308bfa07b95281e6f88047b343971c2384e",
+      "bytes": 28945,
+      "cache_key": "6d8a7c7dfceae73f64048063",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-23"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/23/white-light/2020_07_23__11_54_07_740__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:51+00:00",
+      "sha256": "8402b0b67fc96742d5525503f8d642b48590c30e4d8e5d0c3d9a000760bf0ce8",
+      "bytes": 516072,
+      "cache_key": "70f2b89bde0eedd83bb3d94c",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_23__11_54_07_740__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/27/white-light/",
+      "retrieved_at": "2026-12-24T06:40:54+00:00",
+      "sha256": "c2584b985fa32f5ce2c638955b255e576ef5050bd6f3bb4e2ad6f9eb146eaad1",
+      "bytes": 27901,
+      "cache_key": "8d41d8b1e5eaf82941b04611",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-27"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/27/white-light/2020_07_27__11_54_07_508__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:40:57+00:00",
+      "sha256": "9d7a01272f1fa27da74a50b2cbcdd3fca71fb1a558b5b68a83e18b6ffac3543b",
+      "bytes": 492276,
+      "cache_key": "723f933e6e4f7a254bde0ef6",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_27__11_54_07_508__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/31/white-light/",
+      "retrieved_at": "2026-12-24T06:41:00+00:00",
+      "sha256": "98f3b2b58a98bcaa3c2bdee2a77266486bf0b218fbc308fb0998a9c0a404c223",
+      "bytes": 26074,
+      "cache_key": "ecd88230402f2c935fa20dfd",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-07-31"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/07/31/white-light/2020_07_31__11_54_07_495__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:03+00:00",
+      "sha256": "90dda27487de3060231024c81a10da403b3b68a42562552a66d8cd2191bbd6b3",
+      "bytes": 490400,
+      "cache_key": "51fc88fe4bd64b11f9804854",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_07_31__11_54_07_495__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/04/white-light/",
+      "retrieved_at": "2026-12-24T06:41:06+00:00",
+      "sha256": "eebb0f8ff29983e63fa16ec1f51f7db729bf6c15d88447c982acd6651626387c",
+      "bytes": 28945,
+      "cache_key": "5e6fcbf314ef4e179e82b595",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-04"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/04/white-light/2020_08_04__11_54_07_583__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:09+00:00",
+      "sha256": "158824e2f8d57c3b3092aa61e8928da4866d499791e403371d0e6fb7558cf6d6",
+      "bytes": 490330,
+      "cache_key": "e9c900c0bf6b8e9fca856b80",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_04__11_54_07_583__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/08/white-light/",
+      "retrieved_at": "2026-12-24T06:41:11+00:00",
+      "sha256": "a1e1e15026201052f4e9f8fae3dc8741cbb033a55d4823b0d165d16c25551500",
+      "bytes": 29206,
+      "cache_key": "eca0aa74bd0c4ef582932b11",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-08"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/08/white-light/2020_08_08__11_54_07_532__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:15+00:00",
+      "sha256": "0258a141b1edb0ce927dd4ac3e23d97c2272d80a9752bb4827709d89bb8b8877",
+      "bytes": 484312,
+      "cache_key": "f24132cd2312c54f71246421",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_08__11_54_07_532__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/12/white-light/",
+      "retrieved_at": "2026-12-24T06:41:17+00:00",
+      "sha256": "347df25030a80f2911d0a1657f5850c4ae323c6e37c32c6060c14f516258168d",
+      "bytes": 28945,
+      "cache_key": "9e24a04bdce91e7a0fa7bf90",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-12"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/12/white-light/2020_08_12__11_54_07_464__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:20+00:00",
+      "sha256": "36b6522b61456dffff0d4268a8fdb01997eeda6f24196e13d9630cb6811e217a",
+      "bytes": 403438,
+      "cache_key": "b227c77577dd4550812027f2",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_12__11_54_07_464__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/16/white-light/",
+      "retrieved_at": "2026-12-24T06:41:23+00:00",
+      "sha256": "2873f73ffb4f8cbff6c08894701d8d9ac005cbf2118987efb14db1fc63a9af3f",
+      "bytes": 28945,
+      "cache_key": "434bb169a4a41aa5d48c9ed0",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-16"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/16/white-light/2020_08_16__11_54_07_422__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:26+00:00",
+      "sha256": "81c4994e82cf98070c91e5328c38c7016167d9c6112af4faaecd5d10773227b0",
+      "bytes": 481551,
+      "cache_key": "d3c185d411d9bca928b5f190",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_16__11_54_07_422__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/20/white-light/",
+      "retrieved_at": "2026-12-24T06:41:29+00:00",
+      "sha256": "cf17e19e0dc4f5b92ad9231773f3abebfb4587c1785a5c7a5363adc8ece4c944",
+      "bytes": 27640,
+      "cache_key": "ef1ca14f612a5da401a337b4",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-20"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/20/white-light/2020_08_20__12_19_25_343__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:32+00:00",
+      "sha256": "66293a2cb991a20ca1280e9d48112f23b7be162340f27ffa608afee0f7ebe079",
+      "bytes": 483103,
+      "cache_key": "f180a64eda6539b491825f7a",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_20__12_19_25_343__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/24/white-light/",
+      "retrieved_at": "2026-12-24T06:41:34+00:00",
+      "sha256": "a04766f7b129c17da9135e234f756fa8e37c4b893bbb9834fdd5883881b0950c",
+      "bytes": 27901,
+      "cache_key": "5d26cdb69ae055b97a18cf4a",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-24"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/24/white-light/2020_08_24__11_54_07_867__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:37+00:00",
+      "sha256": "d5a7db53cd9eaf8bcd253f67c59193ab37f55570495ea0d0fef4f3e88f1515e8",
+      "bytes": 481693,
+      "cache_key": "901074fd0c6b0cb68f6d24be",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_24__11_54_07_867__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/28/white-light/",
+      "retrieved_at": "2026-12-24T06:41:39+00:00",
+      "sha256": "c09343e0d5f1f54011211c6b2638e3085c8c109df349323ee3f223bd8d0330b3",
+      "bytes": 26074,
+      "cache_key": "5fbbd73077faf569c03bafd6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-08-28"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/08/28/white-light/2020_08_28__11_54_07_402__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:42+00:00",
+      "sha256": "c869d4db5086edb61c6c74753c05782ece7f476f594d064e951adbfd43829e4a",
+      "bytes": 480465,
+      "cache_key": "a27e3603dd6dafbbd3db23e2",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_08_28__11_54_07_402__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/01/white-light/",
+      "retrieved_at": "2026-12-24T06:41:44+00:00",
+      "sha256": "c8609e62df248f8642b0e3c97e8e9b7f9ce765570db79a69cb0dc3c9b294be26",
+      "bytes": 29206,
+      "cache_key": "c3b4b6a9b1d69e627533f387",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-01"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/01/white-light/2020_09_01__11_54_07_393__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:48+00:00",
+      "sha256": "bfa1932c8462159b2f8b12631bd9cb5cb913afa5848427632db0cfe5835cda21",
+      "bytes": 474166,
+      "cache_key": "03d5cfb3f27dd403f8c554d7",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_01__11_54_07_393__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/05/white-light/",
+      "retrieved_at": "2026-12-24T06:41:50+00:00",
+      "sha256": "881f960ac4ceb58a06c031a720252d3a7bd6f13fff42d5fe6c84ab92efe2b89d",
+      "bytes": 28945,
+      "cache_key": "635cc5db30cdd9a959bdc7cf",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-05"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/05/white-light/2020_09_05__11_54_07_489__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:53+00:00",
+      "sha256": "e6895365a6599a3258fb2a1cff21c42cc5c453fd1ff0af9645d048667eed4301",
+      "bytes": 476689,
+      "cache_key": "f80ba815ad841e98e0ccdd62",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_05__11_54_07_489__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/09/white-light/",
+      "retrieved_at": "2026-12-24T06:41:55+00:00",
+      "sha256": "4f4b45784c6403a2e59f0ec3fb33293a2b532789bc604c2bdc22af992247b704",
+      "bytes": 28945,
+      "cache_key": "5da2c4b0ed1a37c745ebbc06",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-09"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/09/white-light/2020_09_09__11_54_07_563__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:41:59+00:00",
+      "sha256": "a8a72fc8b55476371fb0f4942fedfaf2d30a897d7699ad709d02e5bb7851f01a",
+      "bytes": 478536,
+      "cache_key": "3ceb68aba930dad67df968c0",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_09__11_54_07_563__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/13/white-light/",
+      "retrieved_at": "2026-12-24T06:42:01+00:00",
+      "sha256": "3bb3eef171e4f81535e01945c964994684588287a8d0627de5519c59b312e4fe",
+      "bytes": 28684,
+      "cache_key": "4ac3c8ef87f7f4a70194f856",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-13"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/13/white-light/2020_09_13__11_54_07_578__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:05+00:00",
+      "sha256": "e5125572d3e1c08b527973601599341db9002a7bdfdf3c81ec1cf12fbe372809",
+      "bytes": 480063,
+      "cache_key": "ed8937b2ec5fe973524aacdc",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_13__11_54_07_578__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/17/white-light/",
+      "retrieved_at": "2026-12-24T06:42:07+00:00",
+      "sha256": "ba06dbcac51566fb2809cdc907842fca71fcd99df7fb567c2f7f03245e9ad51d",
+      "bytes": 27640,
+      "cache_key": "423858f17feec554158386d0",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-17"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/17/white-light/2020_09_17__11_54_07_425__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:10+00:00",
+      "sha256": "b4dac1e265596c472dc8924045b31ffd7f4b1edb9cefca05e394cb71c0dfd3e9",
+      "bytes": 476965,
+      "cache_key": "4518e8609c75fef11d0ab825",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_17__11_54_07_425__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/21/white-light/",
+      "retrieved_at": "2026-12-24T06:42:13+00:00",
+      "sha256": "58479e664a23882e7a482260ab017cce40a3551722d7cdc85408c9e5d61ea56b",
+      "bytes": 28423,
+      "cache_key": "fd4be5075b5ee6f0cf858fbd",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-21"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/21/white-light/2020_09_21__11_54_08_939__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:17+00:00",
+      "sha256": "845e5b1d1ec8133e772703ca5c28a1044b0a049e44ee38276c278f3945709668",
+      "bytes": 481322,
+      "cache_key": "a650c0321206bb851459aacf",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_21__11_54_08_939__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/25/white-light/",
+      "retrieved_at": "2026-12-24T06:42:19+00:00",
+      "sha256": "a4154bd9429d30c79ac324ad60212a9a44cd072e52de87f0bc17969a92c6f3bd",
+      "bytes": 44344,
+      "cache_key": "12c14aa13098e89bf8795b76",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-25"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/25/white-light/2020_09_25__12_00_07_535__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:22+00:00",
+      "sha256": "df1af01cc77f88108da74bdfc33d927b3a1ae831286ed70b083c49f04b615927",
+      "bytes": 482574,
+      "cache_key": "ed92c9d89d94a4150992370b",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_25__12_00_07_535__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/29/white-light/",
+      "retrieved_at": "2026-12-24T06:42:24+00:00",
+      "sha256": "19dec59aa7beb55f32a733de281729fa692e45c6d7fff776b03bf0dcb6d72b60",
+      "bytes": 28684,
+      "cache_key": "a9b57afd14cbfb7fd03a920a",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-09-29"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/09/29/white-light/2020_09_29__11_54_08_189__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:28+00:00",
+      "sha256": "491bf9024eb4eca0880d0025e355fc99f87b219e362911668b2e5a374eb4aee3",
+      "bytes": 469616,
+      "cache_key": "33e82169f1a0cb72ed67a3a3",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_09_29__11_54_08_189__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/03/white-light/",
+      "retrieved_at": "2026-12-24T06:42:30+00:00",
+      "sha256": "1281b46b65d5a170431f020636ca3d335186142ba1ff8873e590593d292abc27",
+      "bytes": 29206,
+      "cache_key": "66d04dec7c6fc7b3fe2a69a7",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-03"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/03/white-light/2020_10_03__11_54_07_563__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:33+00:00",
+      "sha256": "05fc5c7dca29e848d2b5943743fab5c00e51581b34aa4a94af14ab62a37c35fc",
+      "bytes": 483891,
+      "cache_key": "d7b122c2ec88c84f3b6ad894",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_03__11_54_07_563__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/07/white-light/",
+      "retrieved_at": "2026-12-24T06:42:36+00:00",
+      "sha256": "c6182ae2a45e770e3df425950944e9a7d8d5e230a143c7ffc9555e9377599d7d",
+      "bytes": 28945,
+      "cache_key": "7fa3d92af937f81fbd5ad960",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-07"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/07/white-light/2020_10_07__11_54_07_724__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:39+00:00",
+      "sha256": "60b9ca590c6797415c7fcce190fd0894c5458ccc8ddeece2c0a7d16bd17cbb9c",
+      "bytes": 484192,
+      "cache_key": "0b2a3912419d6ac529501c17",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_07__11_54_07_724__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/11/white-light/",
+      "retrieved_at": "2026-12-24T06:42:42+00:00",
+      "sha256": "0d66d664dcf735e2d06e3a32fa253edf431bcabbee4be81677e652ba82abc601",
+      "bytes": 28423,
+      "cache_key": "be73fecf580aa376bb2b6b34",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-11"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/11/white-light/2020_10_11__11_54_09_313__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:45+00:00",
+      "sha256": "fbc647f25e4889c4c4c30493a9f9a954187384b22577f02b7dc4d59ccfeb484d",
+      "bytes": 484661,
+      "cache_key": "1c8708a627305ae8e07898c3",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_11__11_54_09_313__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/15/white-light/",
+      "retrieved_at": "2026-12-24T06:42:47+00:00",
+      "sha256": "849a217616cb970bd939997cdd13c111c45633106b386acac62945dee7f3302a",
+      "bytes": 28162,
+      "cache_key": "7ed5b63ec331958493db6bc0",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-15"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/15/white-light/2020_10_15__11_54_09_264__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:51+00:00",
+      "sha256": "468be04128315aaa02a67b5d3ef0ffa775e58fd4dc6decb31f365ccd55f2e453",
+      "bytes": 505069,
+      "cache_key": "15cedc549938cec651c657c3",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_15__11_54_09_264__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/19/white-light/",
+      "retrieved_at": "2026-12-24T06:42:53+00:00",
+      "sha256": "ce28a53f79c0e3cd59acf062d4f32493d093b677ae8cf7c97fbbe934a88565a1",
+      "bytes": 28423,
+      "cache_key": "3ed14017f6793ac6c883793f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-19"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/19/white-light/2020_10_19__11_54_07_588__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:42:56+00:00",
+      "sha256": "5bec46e1961b830221d191d8e46ae421979ec8a7ee84e356d02df269c44557ff",
+      "bytes": 503401,
+      "cache_key": "ec20d62d195acd63d1e9f16a",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_19__11_54_07_588__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/23/white-light/",
+      "retrieved_at": "2026-12-24T06:42:59+00:00",
+      "sha256": "0d2499058c2bbd0cc717f7c809b55379833fd4ce3ae1036966e5d4f08212d4f2",
+      "bytes": 16417,
+      "cache_key": "793188c6aa72d6c9c27c7d00",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-23"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/23/white-light/2020_10_23__11_54_08_649__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:02+00:00",
+      "sha256": "d55d677c4707718e34367107db6833f0ca5cec307dd1b1d73e6730ad059284b0",
+      "bytes": 502667,
+      "cache_key": "019b240d5b3fde5df2192b98",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_23__11_54_08_649__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/27/white-light/",
+      "retrieved_at": "2026-12-24T06:43:04+00:00",
+      "sha256": "29ff3e6c2b25139c0d43f305a11b114ebb30b5bbb117604d54fde2c8c07cc034",
+      "bytes": 27901,
+      "cache_key": "33f648d4e34f0bc43cad70a6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-27"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/27/white-light/2020_10_27__11_54_07_464__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:07+00:00",
+      "sha256": "b93e91863c5629a31a25ba1c8e1b9b707d1ea027ca28f4c8a1d71e1b7ba07c03",
+      "bytes": 501443,
+      "cache_key": "ac9e84a439d9c4a5f69d9a03",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_27__11_54_07_464__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/31/white-light/",
+      "retrieved_at": "2026-12-24T06:43:10+00:00",
+      "sha256": "34bd2477c78828c7d3501b770fc82bc01d5fe0ed83f8ecf2b81b2f28bb60aecb",
+      "bytes": 28945,
+      "cache_key": "552cf42e57e206f50aa50d7e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-10-31"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/10/31/white-light/2020_10_31__11_54_07_425__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:13+00:00",
+      "sha256": "e17da10aba6d714190cb74b104f4afa06ec4bc7a2c7c4fe9227b55e257978e0e",
+      "bytes": 504376,
+      "cache_key": "2f64c9bff07d77d89bac7be0",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_10_31__11_54_07_425__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/04/white-light/",
+      "retrieved_at": "2026-12-24T06:43:15+00:00",
+      "sha256": "2caeca97752ba3ece2922fb54344e2589da7b8efaa97d70da66662844cec9571",
+      "bytes": 28945,
+      "cache_key": "c4da67db5d60ecf23c374f1c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-04"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/04/white-light/2020_11_04__11_54_07_431__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:18+00:00",
+      "sha256": "d967618d73a48c8cb566b57d0a6b6903f6f2753a5f98c4d0a4b0e64f34b42f6b",
+      "bytes": 502908,
+      "cache_key": "9db2a813b435a83c22d34887",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_04__11_54_07_431__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/08/white-light/",
+      "retrieved_at": "2026-12-24T06:43:21+00:00",
+      "sha256": "60b37141ac336ee1768b59899db9149f29f5d60173e8224af7572400a9875491",
+      "bytes": 28945,
+      "cache_key": "f74df40c13202e76a4aa24a7",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-08"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/08/white-light/2020_11_08__11_54_07_438__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:26+00:00",
+      "sha256": "c547e5dde7e363d19cdfc7493f529d30053ef913c863645bb447fba3c295f5bd",
+      "bytes": 497502,
+      "cache_key": "2617e0b09c20b14a0661d0ed",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_08__11_54_07_438__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/12/white-light/",
+      "retrieved_at": "2026-12-24T06:43:28+00:00",
+      "sha256": "d47f2066f268e9877d080824eddcf34cb03a7222e3fee8d304ad5a3bbf7f71c2",
+      "bytes": 28162,
+      "cache_key": "ff52fbec78e49ff7f4a6acc4",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-12"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/12/white-light/2020_11_12__11_54_07_595__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:32+00:00",
+      "sha256": "bc852c7dd3836f6b980b6e90fd92a70e5626061e041df9e97e891c74abd56c88",
+      "bytes": 503530,
+      "cache_key": "1853212b5639acb7daed0d97",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_12__11_54_07_595__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/16/white-light/",
+      "retrieved_at": "2026-12-24T06:43:35+00:00",
+      "sha256": "05e4e3eebc29ea8a4a1bb59ed92bd67d13f99f6967aefe3a36de6b790c5b977b",
+      "bytes": 28945,
+      "cache_key": "2a77924ccb420ec4afd6fcdd",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-16"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/16/white-light/2020_11_16__11_54_10_033__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:38+00:00",
+      "sha256": "a6b4ada4a8f4c5ffe37113bef6b18f8e115b812b71a286b6af3cc19443f5e361",
+      "bytes": 503688,
+      "cache_key": "f86480012a01dea7aadcaec1",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_16__11_54_10_033__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/20/white-light/",
+      "retrieved_at": "2026-12-24T06:43:40+00:00",
+      "sha256": "02fc9f4d9f6ef9c4544a6c2be3397d63617dfae45d0633677d642420cfba1662",
+      "bytes": 24769,
+      "cache_key": "e1524327249d5181e9fe9156",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-20"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/20/white-light/2020_11_20__11_54_07_724__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:44+00:00",
+      "sha256": "06284b1af461f7d29bcb473ea615b722c14fe6c36e59ff8730a5a4204e585256",
+      "bytes": 504641,
+      "cache_key": "cdf11884ef5c613f479ab85d",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_20__11_54_07_724__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/24/white-light/",
+      "retrieved_at": "2026-12-24T06:43:46+00:00",
+      "sha256": "c232a89b5d95ee4eac919d28ae6e183b4f61e146247c55012b4041176d2c365b",
+      "bytes": 27640,
+      "cache_key": "88ef3c3db4c8dc010bf34a22",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-24"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/24/white-light/2020_11_24__11_54_07_774__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:49+00:00",
+      "sha256": "a88c1f12c11996e27962801a707334b1ebd581cf113fb3a301648ce12a088ff6",
+      "bytes": 504678,
+      "cache_key": "68e9033977674d27498006a7",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_24__11_54_07_774__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/28/white-light/",
+      "retrieved_at": "2026-12-24T06:43:51+00:00",
+      "sha256": "eb082e312bec3b0aee13913cc9791e1ca3b8fa06502c418aad998c0ffe7f589e",
+      "bytes": 29206,
+      "cache_key": "d1b3ee4e2b089b6bf87d6f2e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-11-28"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/11/28/white-light/2020_11_28__11_54_07_407__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:43:54+00:00",
+      "sha256": "bbba896fb00493c4d7150e5d7a20c365c70510dfe257c2360e3459d386151740",
+      "bytes": 499521,
+      "cache_key": "9cd8fe2b370b956d6336c05c",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_11_28__11_54_07_407__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/02/white-light/",
+      "retrieved_at": "2026-12-24T06:43:56+00:00",
+      "sha256": "c089a2d17c79d2d68c715ff96206f8fe28e054ca92099f9e317c6fd21f85a8c1",
+      "bytes": 28945,
+      "cache_key": "e3e21894bf0df21635fb0db4",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-02"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/02/white-light/2020_12_02__11_54_07_460__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:00+00:00",
+      "sha256": "f94a5fe1c7ba65efe2288063c1c541a2e5689343222dc12f9b981d60b3dbec24",
+      "bytes": 505402,
+      "cache_key": "c760c66a7d73afb9bb5122e1",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_02__11_54_07_460__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/06/white-light/",
+      "retrieved_at": "2026-12-24T06:44:02+00:00",
+      "sha256": "524541a885aa5338aba7d31a3784ebb2c91263aa5867ec3ffa1583624b37198a",
+      "bytes": 28684,
+      "cache_key": "814da6b2cef40763e962c019",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-06"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/06/white-light/2020_12_06__11_54_07_515__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:05+00:00",
+      "sha256": "c7959e1d84c00727b28771734a18400c1e203c9baf9193c5310db4655d53b521",
+      "bytes": 505517,
+      "cache_key": "1b7e9609de947d269cba2148",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_06__11_54_07_515__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/10/white-light/",
+      "retrieved_at": "2026-12-24T06:44:08+00:00",
+      "sha256": "78266d1eaa57a4f8dab3edec18c9f9f04ed534860ea4e9531242357e0a00c270",
+      "bytes": 28684,
+      "cache_key": "ad886480d36deacfb23f09a1",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-10"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/10/white-light/2020_12_10__11_54_07_393__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:11+00:00",
+      "sha256": "1e545fd8676c995fedb81c74eacd0e99c342499599aea2c48bd6b5fc6d5c16fa",
+      "bytes": 499080,
+      "cache_key": "55b06a17fc567dbf942a5aef",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_10__11_54_07_393__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/14/white-light/",
+      "retrieved_at": "2026-12-24T06:44:13+00:00",
+      "sha256": "2bb859d91e51518ecee4401d79469cf99adbc8deaf682239202329ef43c9a5d1",
+      "bytes": 28945,
+      "cache_key": "9c3b2b1a33667f7bcacee8ce",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-14"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/14/white-light/2020_12_14__11_54_07_479__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:18+00:00",
+      "sha256": "5257b1ce7fdd49e8fcf5b3d5fa8eb5573db07943035d6b000d79b756d854b362",
+      "bytes": 506261,
+      "cache_key": "ab8c3c7c25927e5c493dbab2",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_14__11_54_07_479__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/18/white-light/",
+      "retrieved_at": "2026-12-24T06:44:20+00:00",
+      "sha256": "c09fe491c4c6714065e2fda020b3cd5d7de78cf4df63b865971c87208142a89d",
+      "bytes": 25291,
+      "cache_key": "2660393ffab61f79365bc76f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-18"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/18/white-light/2020_12_18__11_54_07_783__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:24+00:00",
+      "sha256": "14c9b1bde7f7f073feca89d2bc74f8807e37a82904bc695e873a5262fdae6b07",
+      "bytes": 506333,
+      "cache_key": "fa651a19b3a87f2718e2bb1e",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_18__11_54_07_783__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/22/white-light/",
+      "retrieved_at": "2026-12-24T06:44:26+00:00",
+      "sha256": "c589e72a4c4d2173bbb7d831ee607c12807a44d2a7e5e9514e87abeae86ee275",
+      "bytes": 28423,
+      "cache_key": "31d8b4d2ad2288c9ad5f44fe",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-22"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/22/white-light/2020_12_22__11_54_07_492__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:30+00:00",
+      "sha256": "47fe031de48537814f345c117433bcd96fd7bb0660728b0fabacd3efd71df66a",
+      "bytes": 508005,
+      "cache_key": "51d89cb7370285bc13abdae4",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_22__11_54_07_492__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/26/white-light/",
+      "retrieved_at": "2026-12-24T06:44:32+00:00",
+      "sha256": "0a27175c0156429dbc37d9cd65824a135fdfd1260a5d335ffe3b8864302abb6b",
+      "bytes": 29206,
+      "cache_key": "61c3006a028535beb4b0208e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-26"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/26/white-light/2020_12_26__11_54_07_547__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:35+00:00",
+      "sha256": "5c72b106cacf7448c67c57d2bd8e6685cd63d1df135ebffd4e942db8f805b04a",
+      "bytes": 507999,
+      "cache_key": "53f660a854f58264f9483972",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_26__11_54_07_547__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/30/white-light/",
+      "retrieved_at": "2026-12-24T06:44:37+00:00",
+      "sha256": "b7aba9818b557956a8fd1af46307c1b91bf10374c2da08038def4b8f31348d77",
+      "bytes": 28945,
+      "cache_key": "3c7b407831ca942c4bec4014",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2020-12-30"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2020/12/30/white-light/2020_12_30__11_54_07_441__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:41+00:00",
+      "sha256": "17ba35c12c5dc3d2d9e87b0458ef0ffa8b4d00fb6311a187d5823ed7d6973988",
+      "bytes": 507627,
+      "cache_key": "3eab228a9f4a8fed967dfec5",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2020_12_30__11_54_07_441__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/03/white-light/",
+      "retrieved_at": "2026-12-24T06:44:44+00:00",
+      "sha256": "54864781da660c223f66d186ddf1b41d9a617706c89020c2c3d9e033f8526fec",
+      "bytes": 28684,
+      "cache_key": "e2da3b983900a6e8a4135a2b",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-03"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/03/white-light/2021_01_03__11_54_07_437__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:47+00:00",
+      "sha256": "7f257126114a7f87a993c7d42f2d608ce089b40d0c9a4cb64546c20abc0430ce",
+      "bytes": 504705,
+      "cache_key": "8506b2bc10a2c8d7fb0c6ec6",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_03__11_54_07_437__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/07/white-light/",
+      "retrieved_at": "2026-12-24T06:44:49+00:00",
+      "sha256": "461a22ca5b6c00bcbf52ab18f53703287b66b6e3172861f4f03f435e1557eadd",
+      "bytes": 27640,
+      "cache_key": "4d5bb67543a89a78f7b5eb8e",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-07"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/07/white-light/2021_01_07__11_54_07_704__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:53+00:00",
+      "sha256": "af56a9deb86efd17ba9454ad91a8919be39160b6c3fd5064662f2fb14cda3122",
+      "bytes": 504284,
+      "cache_key": "d96d0c05d718daf434e43838",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_07__11_54_07_704__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/11/white-light/",
+      "retrieved_at": "2026-12-24T06:44:55+00:00",
+      "sha256": "7313ab755b009011d105f9f4c7fa3fe7355b968bd97c0ea61aeaec0c494ecb71",
+      "bytes": 21637,
+      "cache_key": "154d1d2b164b7e5e403c0d8f",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-11"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/11/white-light/2021_01_11__11_54_07_448__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:44:59+00:00",
+      "sha256": "2f81003bc95ba27ce327f7d028c9fcfbdd015665a5fe7d6fa43276ad50385472",
+      "bytes": 521182,
+      "cache_key": "1d80b5f5c0b1958243a13eec",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_11__11_54_07_448__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/15/white-light/",
+      "retrieved_at": "2026-12-24T06:45:02+00:00",
+      "sha256": "82f3602065918dca8e8e0e93927b7ed92ade0dd6980d8e0ae762d781a56afa2f",
+      "bytes": 1018,
+      "cache_key": "429e2b11f5bc8e2a0da520d1",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-15"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/15/white-light/2021_01_15__00_36_17_301__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:45:05+00:00",
+      "sha256": "54809bc363907a03b8209106b47747029b3512a19387734a83c1997d038f542a",
+      "bytes": 521763,
+      "cache_key": "18e3fcce89fa8daa5cc7db1b",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_15__00_36_17_301__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/19/white-light/",
+      "retrieved_at": "2026-12-24T06:45:08+00:00",
+      "sha256": "32fcb19c2937375a8f089b4d5de5f955f927573228f6ab0e3823b153d6991bd5",
+      "bytes": 10153,
+      "cache_key": "0b09951b4f4e89e075438587",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-19"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/19/white-light/2021_01_19__11_46_08_355__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:45:11+00:00",
+      "sha256": "d0c4fb0ac6810635d89990665ef399e6f6322cbb44d6745b56c4306a2735a5d6",
+      "bytes": 520323,
+      "cache_key": "626622e83fc1916c3b88fc82",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_19__11_46_08_355__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/23/white-light/",
+      "retrieved_at": "2026-12-24T06:45:14+00:00",
+      "sha256": "2a9f33d10baf3248299fe92d472e2aa854a6f62483a636b32a27e3886003657f",
+      "bytes": 28945,
+      "cache_key": "89192eb69e5551412120761b",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-23"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/23/white-light/2021_01_23__11_54_07_935__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:45:17+00:00",
+      "sha256": "892f19b215c7db0f7d825c8aab3bf1291c8732d20343c2ad2012af2cd46353de",
+      "bytes": 493788,
+      "cache_key": "30c25d3b3afc2f1a98bc2d93",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_23__11_54_07_935__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/27/white-light/",
+      "retrieved_at": "2026-12-24T06:45:20+00:00",
+      "sha256": "50794d98d8d3b04775b8a1c15b9ce0d28af4161bc8ee6350033875ff5aea9c2c",
+      "bytes": 24247,
+      "cache_key": "08433f23baa7e2333fb85d5c",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-27"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/27/white-light/2021_01_27__11_54_07_438__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:45:25+00:00",
+      "sha256": "680cbdeb503c1709ff3f2a7215c1e01aefa9b4afea2950f91ef988338f40694f",
+      "bytes": 492432,
+      "cache_key": "c38fa7c4532c4987e8b1a6e9",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_27__11_54_07_438__SOHO_LASCO_C3_white-light.jp2"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/31/white-light/",
+      "retrieved_at": "2026-12-24T06:45:27+00:00",
+      "sha256": "3f70eaccc08148ada5f5411bc1ba572cac0c20e837b2ad1a0aa8c968edc373e6",
+      "bytes": 28684,
+      "cache_key": "68985de8acd7d5927db05ef6",
+      "note": "LASCO C3 index",
+      "label": "LASCO C3 index 2021-01-31"
+    },
+    {
+      "source": "http",
+      "request": "https://api.helioviewer.org/jp2/LASCO-C3/2021/01/31/white-light/2021_01_31__11_54_07_557__SOHO_LASCO_C3_white-light.jp2",
+      "retrieved_at": "2026-12-24T06:45:32+00:00",
+      "sha256": "82641e27e6c430e744d34e21ae805f5fb1ad4fcf06bd644acc1c65ac05befd0d",
+      "bytes": 491529,
+      "cache_key": "a9c93adfe08dd4030fd4b968",
+      "note": "S2 LASCO C3 frame; user consent 2026-12-24",
+      "label": "LASCO C3 2021_01_31__11_54_07_557__SOHO_LASCO_C3_white-light.jp2"
     }
   ]
 }
