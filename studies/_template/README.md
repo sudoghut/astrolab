@@ -15,9 +15,11 @@ TODO: what result would support / refute the hypothesis? Quantitative thresholds
 
 ## 3. Data (with size estimate)
 
-| Input | Source (service / URL) | Selection | Est. rows / size |
-|---|---|---|---|
-| TODO | | | |
+| Input | Source (service / URL) | Selection | Est. rows / size | Raw measurement or product; models used in processing |
+|---|---|---|---|---|
+| TODO | | | | |
+
+Every conclusion must be recomputable from public data by `run.py`; inputs that are only quoted (not recomputed) are marked as such (AGENTS.md section 2).
 
 All inputs must be MB-scale. Push filtering and aggregation to the server.
 
