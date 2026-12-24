@@ -10,6 +10,7 @@ images, without any law of gravitation (README 2.5, 4.6).
 Run with:      python -m astrolab run 014-z11-sky-geometry-and-time
 Explore with:  python -m astrolab explore 014-z11-sky-geometry-and-time --tag <topic> --set KEY=VALUE
 """
+import importlib.util
 import math
 from pathlib import Path
 
@@ -464,6 +465,46 @@ def v2_entries(shape, dlg):
     return [orbit, d1, d2, d3]
 
 
+def _s1_module():
+    spec = importlib.util.spec_from_file_location("z11_s1_sky", Path(__file__).with_name("s1_sky.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def sky_rotation_entry(s1):
+    """Amendment 5 S1 (README 2.6, 4.7; amendment 5a): the ledger entry z11.sky_rotation."""
+    lo, hi = s1["statement_lo_s"], s1["statement_hi_s"]
+    sm = s1["horizon"]["sigma_m_used_deg"]
+    entry = {
+        "id": "z11.sky_rotation", "kind": "certain" if s1["certain"] else "frontier",
+        "statement": f"Seen from the all-sky camera MASN01 (Maryland) over 2024, one rigid rotation of a sphere about "
+                     f"one axis fits the stars of the first night to {s1['night1']['rms_px']:.2f} pixel rms, and the sky "
+                     f"returns to the same place after a time between {lo} and {hi} seconds of UTC; or the camera clock "
+                     f"(DATE-OBS) is wrong by more than 2 s at a frame used, or the horizon misjudges the camera's turning "
+                     f"about that axis by more than 5 times its error estimated from the data ({sm:.3f} deg) at a frame "
+                     f"used, or the stars move on the sphere by more than 40 arcsec within the year.",
+        "statement_zh": f"从马里兰的全天相机 MASN01 看，2024 年中一个球面绕一根轴的刚性转动，拟合第一夜的星到 "
+                        f"{s1['night1']['rms_px']:.2f} 像素（均方根），天空经过 {lo} 到 {hi} 秒（UTC）回到同一位置；"
+                        f"或者相机时钟（DATE-OBS）在所用的某一帧上误差超过 2 s，或者在所用的某一帧上，地平线对相机绕这根轴转动的"
+                        f"测量误差超过由数据估计的误差（{sm:.3f}°）的 5 倍，或者一年之内恒星在球面上移动超过 40 角秒。",
+        "inputs": [
+            {"class": "O", "what": "MASN01 raw FITS frames (pixels, DATE-OBS, EXPTIME) of 2024-01-11 to 2025-01-10; "
+                                   "CRVAL1/CRVAL2 never read",
+             "what_zh": "MASN01 原始 FITS 帧（像素、DATE-OBS、EXPTIME），2024-01-11 到 2025-01-10；从不读 CRVAL1/CRVAL2",
+             "source": "Maryland All-Sky Network archive, mdallsky.astro.umd.edu/masn01-archive"},
+            {"class": "M", "what": "fisheye camera model, rigid rotation of a sphere (Rodrigues), least squares, turn "
+                                   "counting by bootstrap from the clock's day, interval value +- (5 sigma + floor)",
+             "what_zh": "鱼眼相机模型、球面的刚性转动（罗德里格斯公式）、最小二乘、从钟表的一天出发自举数圈数、区间 = 值 ±（5σ + 下限）"}],
+        "lean": "ledger/SkyRotation.lean",
+    }
+    if not s1["certain"]:
+        entry.update(frontier="measurement", needs="the rigidity and horizon checks of README 4.7 S1 (amendments 5a, 5b)",
+                     needs_zh="README 4.7 S1 的刚性与地平线检验（修订 5a、5b）")
+        entry.pop("lean")
+    return entry
+
+
 def main(ctx):
     k, w, om = PARAMS["k"], PARAMS["w_kms"], PARAMS["omega_arcsec_per_yr"]
     year_floor, rho_floor = PARAMS["year_floor_d"], PARAMS["rho_floor"]
@@ -565,11 +606,25 @@ def main(ctx):
                              "daily": [{"t_rec": x["t_rec"], "R_px": round(x["R_px"], 5)} for x in days]})
     ctx.save("dialogue", {"params": dict(PARAMS), **dlg})
 
+    # ---- amendment 5, S1: the stellar day from our own frames (README 2.6, 4.7; amendment 5a) ----
+    s1 = _s1_module().run_s1(ctx)
+    s1["statement_lo_s"] = math.floor(s1["interval"]["T_lo_s"] * 100) / 100
+    s1["statement_hi_s"] = math.ceil(s1["interval"]["T_hi_s"] * 100) / 100
+    s1["comparison"] = {"iers_sidereal_day_s": SIDEREAL_DAY_S,
+                        "inside": s1["statement_lo_s"] <= SIDEREAL_DAY_S <= s1["statement_hi_s"],
+                        "note": "IERS value is referred to the moving equinox; relative to the stars the day is longer "
+                                "by the precession over one day, about 0.008 s"}
+    s1["certain"] = (s1["night1"]["rms_px"] <= 0.30 and s1["fit"]["n_later"] >= 3
+                     and s1["comparison"]["inside"])
+    ctx.log(f"S1 statement: T* in [{s1['statement_lo_s']}, {s1['statement_hi_s']}] s; certain {s1['certain']}")
+    ctx.save("sky_rotation", s1)
+
     fw = L.load_framework(ctx.path.parent / "013-z00-zero-assumption-framework" / "framework.yaml")
     led = z11_ledger(fw["version"], {"statement_lo_mkm": stmt_lo, "statement_hi_mkm": stmt_hi,
                                      "au_statement_hi_mkm": au_hi, "w_kms": w, "omega_arcsec_per_yr": om,
                                      "kappa_floor_arcsec": kappa["floor_arcsec"]}, certain)
     led["entries"] += v2_entries(shape, dlg)
+    led["entries"].append(sky_rotation_entry(s1))
     ctx.save("ledger", led)
     ledgers = L.load_ledgers(ctx.path.parent)
     ledgers[ctx.path.name] = led  # an explore run writes elsewhere: check the ledger it just built
@@ -583,6 +638,7 @@ def main(ctx):
                "semi_minor_inside": comparison["semi_minor_inside"], "au_inside": comparison["au_inside_au_interval"],
                "orbit_shape_certain": shape["certain"], "q": [shape["statement_q_lo"], shape["statement_q_hi"]],
                "dialogue_verdicts": {"d1": dlg["d1_verdict"], "d2": "beyond_frontier", "d3": "beyond_frontier"},
+               "sky_rotation_s": [s1["statement_lo_s"], s1["statement_hi_s"]], "sky_rotation_certain": s1["certain"],
                "ledger_ok": not errors, "errors": errors}
     ctx.save("summary", summary)
     return summary

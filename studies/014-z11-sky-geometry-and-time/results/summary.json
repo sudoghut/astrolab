@@ -42,6 +42,11 @@
   "d2": "beyond_frontier",
   "d3": "beyond_frontier"
  },
+ "sky_rotation_s": [
+  86163.11,
+  86165.33
+ ],
+ "sky_rotation_certain": true,
  "ledger_ok": true,
  "errors": []
 }

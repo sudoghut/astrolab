@@ -24,9 +24,9 @@
  "d1_product_stability": {
   "peak_to_peak": 4.591914007945341e-05,
   "rms": 1.129940689479525e-05,
-  "annual_amplitude": 1.3423884578122934e-05,
-  "trend_per_year": -1.1002316750418436e-05,
-  "resid_rms": 3.2825526702764035e-06,
+  "annual_amplitude": 1.3423884578122944e-05,
+  "trend_per_year": -1.1002316750419057e-05,
+  "resid_rms": 3.282552670276404e-06,
   "below_eps": true
  },
  "d2_dkappa_mas": 0.11109999999999999,

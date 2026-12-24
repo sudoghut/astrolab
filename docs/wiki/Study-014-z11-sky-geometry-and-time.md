@@ -83,23 +83,56 @@ Before any theory, here is what a patient observer with a clock and a protractor
 
 ### 3.1 The whole sky turns · 整个天空在转
 
-The stars keep fixed patterns relative to each other and the whole pattern turns around a point near the Pole Star. It is convenient to describe this as a **celestial sphere**: an imaginary sphere around us on which each star has a fixed position, the way a city has a fixed position on a globe. The sphere turns once every **sidereal day**: 86 164.09 seconds, about 3 minutes 56 seconds shorter than the 24 hours of the ordinary day.
+**What we observe.** We use our own pictures, not a star chart. The Maryland All-Sky Network camera MASN01 photographs the whole sky through a fisheye lens every minute or so and puts every raw frame in a public archive. From each frame we use only the pixels and two numbers the camera writes: the time the frame was taken (`DATE-OBS`, UTC) and the exposure length. We fetched 20 frames, the number the project agreed to. Five of them are from one night, 2024-01-10/11, two hours apart. In each frame a program finds the points of light that stand well above the background: up to 400 per clear frame, a few dozen when clouds cover part of the sky.
 
-恒星之间保持固定的图案，整个图案绕北极星附近的一点转动。把它描述成一个**天球**（celestial sphere）很方便：一个包围着我们的假想球面，每颗恒星在上面有固定的位置，就像一座城市在地球仪上有固定的位置。天球每个**恒星日**（sidereal day）转一圈：86 164.09 秒，比日常一天的 24 小时短约 3 分 56 秒。
+**我们观察到什么。** 我们用自己取得的照片，不用星图。马里兰全天网（Maryland All-Sky Network）的相机 MASN01 每隔一分钟左右用鱼眼镜头拍一张全天照片，每一帧原始数据都放在公开的档案里。每一帧我们只用像素和相机写下的两个数：拍摄时刻（`DATE-OBS`，UTC）与曝光长度。我们取了 20 帧，这是项目同意的数目。其中 5 帧来自同一个夜晚（2024-01-10/11），相隔两小时。程序在每帧里找出明显高于背景的光点：晴朗的帧中最多 400 个，云遮住部分天空时只有几十个。
 
-<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1a-sky-turns.svg" width="720" alt="The northern sky turning about the north celestial pole"></p>
+**What follows from it, step by step.**
 
-**Figure 3.1a.** Facing north from latitude 42°: the whole pattern of stars turns counter-clockwise about the north celestial pole, once per sidereal day (here sped up to 24 s). Stars inside the dashed circle never set. Star positions are approximate.<br>
-**图 3.1a** 从北纬 42° 面向北方：整个星空图案绕北天极逆时针转动，每个恒星日一圈（此处加速为 24 秒）。虚线圈内的星永不落下。恒星位置为近似值。
+1. *The pattern does not change; only its orientation does.* Take the five frames of one night. Suppose the points are fixed on one sphere around the camera, and the sphere turns, as a rigid body, about some axis. Then a single set of unknowns must explain every frame: where each point sits on the sphere, where the axis points, how far the sphere has turned at each frame, and how the lens maps directions to pixels. A least-squares fit finds such a set for 129 points seen in at least two frames. The positions it predicts miss the measured ones by 0.28 pixel (root mean square, about 0.05°). That is close to how well a single star's position can be measured in these images (about 0.23 pixel), so nothing is left for the sky to do besides turning rigidly. If one frame were stretched by only 1 %, the miss would rise to about 0.7 pixel. So, to this precision, **the sky is a rigid sphere turning about a fixed axis**. We will call it the celestial sphere: a name for what we just measured, not an assumption.
+2. *The axis.* The one direction that does not move (Figure 3.1a) stands 39.67° above the camera's image plane, which is tilted from the horizontal by a degree or two. For now it is just a measured direction.
+3. *The rate, from one night.* Between 01:00 and 09:00 UTC by the camera's clock the sphere turned 120.05°. One night alone gives a turning period of 86 199 ± 54 s. That is close to the clock's day of 86 400 s, but one night cannot tell the two apart.
+4. *Counting turns over a year.* A frame taken days later shows the sphere turned by some angle, but only modulo a whole turn: the picture cannot say how many full turns happened in between. So we go step by step. We start from the clock's own day (86 400 s); even the rough starting guess for the camera and the axis is found by a search seeded only with it. With it, night 1 predicts where the stars should be on 2024-01-12, one day later; that is close enough to fix the number of whole turns, and the measured angle sharpens the period. The sharper period then predicts 2024-01-14, then March, May and November, each time with an uncertainty far below a whole turn. No known value of the stellar day enters.
+5. *Two corrections.* The camera was moved by 1–2.5° between months. The horizon (trees, roofs) is fixed to the ground, so the turning of the camera is measured from the horizon band of each frame. The stars also measure the part of that turning that is not about the sky's axis, so each frame checks the horizon. One frame (2025-01-10) failed the check by a rule fixed in advance and was dropped. From the other frames the horizon's error is estimated twice: 0.15° from that check, 0.18° from the scatter of the fit; the larger is used. Second, exposures last 4 to 83 s. The fit finds the written time is one exposure after the effective time (α = −1.02 ± 0.22 exposures), that is, it is written at the end of the exposure or later; the middle of the exposure (−0.5) is 2.4σ away.
 
-Why two kinds of day? The ordinary (**solar**) day is measured from noon to noon, by the Sun. If the Sun stayed among the same stars, the two days would be equal. They differ because the Sun drifts among the stars, as the next section shows. In one year the Sun drifts once around the sky, so the sky turns once more relative to the stars than relative to the Sun. Check with the numbers: in one year of 365.256 days of 86 400 s there are 365.256 × 86 400 / 86 164.09 = 366.256 sidereal days, exactly one more.
+**一步一步，由此能推出什么。**
 
-为什么有两种日？日常的（**太阳**）日是从正午到正午，以太阳为准。如果太阳一直停在同一些恒星之间，两种日就一样长。它们不同，是因为太阳在恒星之间漂移，下一节会讲。一年里太阳在天上漂移一整圈，所以天空相对恒星比相对太阳多转一圈。用数字核对：一年 365.256 个 86 400 秒的日里，有 365.256 × 86 400 / 86 164.09 = 366.256 个恒星日，正好多一个。
+1. *图案不变，变的只是朝向。* 取同一夜的五帧。设这些光点固定在相机周围的同一个球面上，而这个球面作为刚体绕某根轴转动。那么同一组未知量就必须解释每一帧：每个点在球面上的位置、轴的方向、每一帧时球面转过的角度，以及镜头怎样把方向映成像素。最小二乘拟合对至少在两帧中出现的 129 个点找到了这样一组量。它预测的位置与测得的位置相差 0.28 像素（均方根，约 0.05°）。这已接近这些图像中单颗星位置本身能测到的精度（约 0.23 像素），所以除了刚性转动，没有留下别的运动。哪怕某一帧只被拉伸 1 %，偏差也会升到约 0.7 像素。所以在这个精度上，**天空是一个绕固定轴转动的刚性球面**。我们把它叫作天球（celestial sphere）：这是刚刚测出的东西的名字，不是假设。
+2. *轴。* 唯一不动的方向（图 3.1a）在相机像平面之上 39.67°，而像平面与水平面有一两度的倾斜。现在它只是一个测得的方向。
+3. *一夜给出的转动速率。* 按相机的时钟，从 01:00 到 09:00 UTC，球面转过了 120.05°。单凭一夜，得到的转动周期是 86 199 ± 54 秒。它接近钟表的一天 86 400 秒，但一夜的数据分不清这两者。
+4. *一年里数圈数。* 几天后拍的一帧显示球面转过了某个角度，但只能确定到整圈以内：照片说不出中间转了多少个整圈。所以一步一步来。先从钟表自己的一天（86 400 秒）出发；连相机与轴的粗略初值，也是由只用这一天做种子的搜索找到的。用它，第 1 夜就能预测一天后 2024-01-12 星的位置；这已足够定下整圈数，测得的角度又使周期更准。更准的周期再去预测 2024-01-14，然后是 3 月、5 月、11 月，每一次的不确定度都远小于一整圈。恒星日的已知值没有进入任何一步。
+5. *两个修正。* 几个月之间相机被挪动过 1–2.5°。地平线（树、屋顶）固定在地面上，所以相机的转动由每帧的地平线带测出。星点也能测出这一转动中不绕天轴的那部分，于是每一帧都能检验地平线。按事先定好的规则，有一帧（2025-01-10）没有通过检验，被剔除。由其余各帧，地平线的误差有两个估计：由这一检验得 0.15°，由拟合的离散得 0.18°；取较大的。其次，曝光长 4 到 83 秒。拟合发现，写下的时刻比有效时刻晚一个曝光长度（α = −1.02 ± 0.22 个曝光长度），也就是写在曝光结束时或更晚；曝光中点（−0.5）相差 2.4σ。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1a-masn01-night.svg" width="720" alt="One night of stars from the MASN01 camera, fitted by one rigid rotation"></p>
+
+**Figure 3.1a.** Our data. Open circles: the stars found in the five frames of 2024-01-11 (01:00 to 09:00 UTC), in the camera's pixels. Green: one rigid sphere turning about one point, fitted to all of them, with its motion through the night sped up to 16 s. Only the point marked with a cross does not move.<br>
+**图 3.1a** 我们的数据。空心圆：2024-01-11（01:00 至 09:00 UTC）五帧中找到的星，按相机的像素位置画出。绿色：拟合所有这些点的同一个刚性球面绕一点转动，整夜的运动加速为 16 秒。只有十字标出的那一点不动。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1c-counting-turns.svg" width="720" alt="The stars run ahead of the clock by about one degree a day"></p>
+
+**Figure 3.1c.** Our data. For each frame: how many degrees the stars have turned beyond one turn per 86 400 s of clock time. If the sky turned once per clock day, every point would lie on the dashed line. Instead they climb by about 0.99° a day. Below: what is left after the straight-line fit; the hollow point is the frame dropped by the horizon check.<br>
+**图 3.1c** 我们的数据。对每一帧：在每 86 400 秒钟表时间转一圈之外，恒星还多转了多少度。若天空每个钟表日转一圈，所有点都会落在虚线上；实际上它们每天上升约 0.99°。下图：直线拟合之后剩下的部分；空心点是被地平线检验剔除的那一帧。
+
+**Result.** The sky turns once every
+
+> **T★ = 86 164.2 s**, between **86 163.11 and 86 165.33 s**,
+
+about 3 minutes 56 seconds shorter than the clock's day. We call this the **stellar day** (*sidereal day*). It is a certain entry of the ledger (`z11.sky_rotation`), with the three ways it could fail named: the camera's clock is wrong by more than 2 s at a frame; the horizon misjudges the camera's turning by more than five times its measured error at a frame; or the stars move on the sphere by more than 40″ within the year (section 3.3 will show they do move, by about half that). The interval is not just "five standard deviations": it adds the worst case of all three bounds, frame by frame. Most of its width (0.95 of 1.11 s) comes from the horizon, so a better measurement of the camera's turning is the way to a narrower day. Leaving out any one frame keeps the value inside. Only after the fit did we compare with the International Earth Rotation Service: 86 164.09 s, a day counted against the equinox, which is 0.008 s shorter than the day against the stars. It lies inside. Two rules written in advance did not survive contact with the data: "every residual below 0.1°" (0.1° is only 0.6 pixel) and a 0.02° allowance for the camera's mount. An independent review then found that the first replacement did not fully hold together. All of this is disclosed in the [study README, section 4.7, amendments 5a and 5b](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md).
+
+**结论。** 天空每隔
+
+> **T★ = 86 164.2 秒**转一圈，在 **86 163.11 与 86 165.33 秒之间**，
+
+比钟表的一天短约 3 分 56 秒。我们把它叫作**恒星日**（sidereal day）。它是账本中的一个确定条目（`z11.sky_rotation`），并点明了它可能失败的三种方式：相机时钟在某一帧上误差超过 2 秒；地平线在某一帧上对相机转动的测量误差超过其实测误差的五倍；或者一年之内恒星在球面上移动超过 40″（3.3 节会表明它们确实在动，幅度约为它的一半）。这个区间不只是"五倍标准差"：它还逐帧加上了三个界限的最坏情形。区间的宽度大部分（1.11 秒中占 0.95 秒）来自地平线，所以要让恒星日更窄，出路是更好地测量相机的转动。逐一去掉任何一帧，值都仍在区间内。拟合完成之后，我们才与国际地球自转服务（IERS）比较：86 164.09 秒，这是以春分点计的日，比相对恒星的日短 0.008 秒。它在区间之内。事先写下的两条规则在数据面前没有站住："每个残差都小于 0.1°"（0.1° 只有 0.6 像素），以及给相机支架留的 0.02° 余量。随后的独立审稿又发现，第一次替换的做法并不完全自洽。这一切都公开披露在[研究 README 第 4.7 节，修订 5a 与 5b](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中。
+
+Why is it shorter than the clock's day? The clock's day is set by the Sun: noon to noon. If the Sun stayed among the same stars, the two days would be equal. They differ because the Sun drifts among the stars, which section 3.2 measures. If the Sun goes once around the sky in a year, the sky must turn once more per year relative to the stars than relative to the Sun. That is a prediction: section 3.2 will measure the year and check it against T★.
+
+为什么它比钟表的一天短？钟表的一天由太阳决定：从正午到正午。如果太阳一直停在同一些恒星之间，两种日就一样长。它们不同，是因为太阳在恒星之间漂移，这在 3.2 节测量。如果太阳一年在天上绕一整圈，那么天空一年里相对恒星就必然比相对太阳多转一圈。这是一个预言：3.2 节会测出一年的长度，并用 T★ 来检验它。
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1b-sidereal-vs-solar-day.svg" width="720" alt="Why a sidereal day is shorter than a solar day"></p>
 
-**Figure 3.1b.** Seen from above, the Earth spins while it goes round the Sun. Watch the green marker: it faces the distant star again (grey) a little before it faces the Sun again (gold). In this sped-up year of 4 solar days the Earth turns 5 times against the stars; in the real year, 365.256 solar days hold 366.256 sidereal days.<br>
-**图 3.1b** 从上方看，地球一边自转一边绕太阳公转。看绿色标记：它重新对准远方恒星（灰色）总比重新对准太阳（金色）早一点。在这个加速演示的、只有 4 个太阳日的一年里，地球相对恒星转了 5 圈；真实的一年里，365.256 个太阳日包含 366.256 个恒星日。
+**Figure 3.1b (schematic).** Seen from above, the Earth spins while it goes round the Sun. Watch the green marker: it faces the distant star again (grey) a little before it faces the Sun again (gold). In this sped-up year of 4 solar days the Earth turns 5 times against the stars.<br>
+**图 3.1b（示意）** 从上方看，地球一边自转一边绕太阳公转。看绿色标记：它重新对准远方恒星（灰色）总比重新对准太阳（金色）早一点。在这个加速演示的、只有 4 个太阳日的一年里，地球相对恒星转了 5 圈。
 
 ### 3.2 The Sun drifts among the stars · 太阳在恒星之间漂移
 

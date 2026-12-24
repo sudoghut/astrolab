@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" aria-labelledby="t d">
+<title id="t">The stars run ahead of the clock by about one degree a day</title>
+<desc id="d">Angle by which the measured star rotation leads one turn per 86 400 s, for each MASN01 frame, with the straight-line fit that gives the stellar day, and the residuals.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="539" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<line x1="84" y1="300" x2="690" y2="300" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="304" class="nt" text-anchor="end">0°</text>
+<line x1="84" y1="241" x2="690" y2="241" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="245" class="nt" text-anchor="end">100°</text>
+<line x1="84" y1="182" x2="690" y2="182" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="186" class="nt" text-anchor="end">200°</text>
+<line x1="84" y1="123" x2="690" y2="123" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="127" class="nt" text-anchor="end">300°</text>
+<line x1="84" y1="64" x2="690" y2="64" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="68" class="nt" text-anchor="end">400°</text>
+<line x1="84" y1="300" x2="84" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="318" class="nt" text-anchor="middle">0</text>
+<line x1="179.68" y1="300" x2="179.68" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="179.68" y="318" class="nt" text-anchor="middle">60</text>
+<line x1="275.37" y1="300" x2="275.37" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="275.37" y="318" class="nt" text-anchor="middle">120</text>
+<line x1="371.05" y1="300" x2="371.05" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="371.05" y="318" class="nt" text-anchor="middle">180</text>
+<line x1="466.74" y1="300" x2="466.74" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="466.74" y="318" class="nt" text-anchor="middle">240</text>
+<line x1="562.42" y1="300" x2="562.42" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="562.42" y="318" class="nt" text-anchor="middle">300</text>
+<line x1="658.11" y1="300" x2="658.11" y2="304" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="658.11" y="318" class="nt" text-anchor="middle">360</text>
+<text x="387" y="336" class="nt" text-anchor="middle">days after the first night · 第一夜之后的天数</text>
+<text x="84" y="30" class="lb" text-anchor="start">How far the stars run ahead of the clock&#x27;s day</text><text x="84" y="46" class="zh" text-anchor="start">恒星比钟表的一天多转了多少</text>
+<line x1="84" y1="300" x2="690" y2="300" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="690" y="292" class="nt" text-anchor="end">if the sky turned once per 86 400 s · 若一天 86 400 秒转一圈</text>
+<line x1="84" y1="300" x2="690" y2="79.14" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="84" cy="300" r="4.5" fill="#2FD1A4"/>
+<circle cx="84.13" cy="299.96" r="4.5" fill="#2FD1A4"/>
+<circle cx="84.27" cy="299.91" r="4.5" fill="#2FD1A4"/>
+<circle cx="84.4" cy="299.86" r="4.5" fill="#2FD1A4"/>
+<circle cx="84.53" cy="299.8" r="4.5" fill="#2FD1A4"/>
+<circle cx="85.86" cy="299.29" r="4.5" fill="#2FD1A4"/>
+<circle cx="89.05" cy="298.12" r="4.5" fill="#2FD1A4"/>
+<circle cx="179.95" cy="265.03" r="4.5" fill="#2FD1A4"/>
+<circle cx="280.42" cy="228.68" r="4.5" fill="#2FD1A4"/>
+<circle cx="569.07" cy="123.1" r="4.5" fill="#2FD1A4"/>
+<circle cx="666.34" cy="87.64" r="4.5" fill="none" stroke="#93A1BC" stroke-width="1.2"/>
+<text x="103.14" y="105.3" class="lb" text-anchor="start">T★ = 86 164.2 s, interval 86163.11–86165.33 s</text><text x="103.14" y="121.3" class="zh" text-anchor="start">区间 86163.11–86165.33 秒</text>
+<line x1="84" y1="435" x2="690" y2="435" stroke="#2FD1A4" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="84" y1="478" x2="690" y2="478" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="482" class="nt" text-anchor="end">-1°</text>
+<line x1="84" y1="392" x2="690" y2="392" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="396" class="nt" text-anchor="end">+1°</text>
+<text x="76" y="439" class="nt" text-anchor="end">0</text>
+<line x1="84" y1="435" x2="84" y2="435" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="84" cy="435" r="3.5" fill="#2FD1A4"/>
+<line x1="84.13" y1="437.06" x2="84.13" y2="434.32" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="84.13" cy="435.69" r="3.5" fill="#2FD1A4"/>
+<line x1="84.27" y1="437.27" x2="84.27" y2="433.72" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="84.27" cy="435.5" r="3.5" fill="#2FD1A4"/>
+<line x1="84.4" y1="438.17" x2="84.4" y2="433.29" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="84.4" cy="435.73" r="3.5" fill="#2FD1A4"/>
+<line x1="84.53" y1="437.93" x2="84.53" y2="431.54" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="84.53" cy="434.73" r="3.5" fill="#2FD1A4"/>
+<line x1="85.86" y1="440.23" x2="85.86" y2="424.88" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="85.86" cy="432.56" r="3.5" fill="#2FD1A4"/>
+<line x1="89.05" y1="439.71" x2="89.05" y2="424.37" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="89.05" cy="432.04" r="3.5" fill="#2FD1A4"/>
+<line x1="179.95" y1="443" x2="179.95" y2="427.64" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="179.95" cy="435.32" r="3.5" fill="#2FD1A4"/>
+<line x1="280.42" y1="462.21" x2="280.42" y2="446.68" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="280.42" cy="454.45" r="3.5" fill="#2FD1A4"/>
+<line x1="569.07" y1="434.82" x2="569.07" y2="419.22" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="569.07" cy="427.02" r="3.5" fill="#2FD1A4"/>
+<line x1="666.34" y1="434.08" x2="666.34" y2="418.48" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="666.34" cy="426.28" r="3.5" fill="none" stroke="#93A1BC" stroke-width="1.2"/>
+<text x="658.34" y="467.25" class="nt" text-anchor="end">horizon check failed · 地平线检验未过</text>
+<text x="84" y="378" class="nt" text-anchor="start">left over after the fit (bars: 1σ, with the camera&#x27;s turning) · 拟合后剩下的（误差棒 1σ，含相机转动）</text>
+<text x="24" y="524" class="nt" text-anchor="start">11 frames of MASN01, 2024-01-11 to 2025-01-10; hollow: dropped by the pre-set horizon rule.</text>
+</svg>
