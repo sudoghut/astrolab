@@ -1,15 +1,16 @@
 {
  "study": "014-z11-sky-geometry-and-time",
- "finished_at": "2026-12-12T13:57:36+00:00",
- "seconds": 0.23,
+ "finished_at": "2026-12-24T05:12:34+00:00",
+ "seconds": 231.59,
  "outputs": [
   "sun_distance.json",
   "exploration.json",
   "dialogue.json",
+  "sky_rotation.json",
   "ledger.json",
   "summary.json"
  ],
- "bytes_charged": 122855,
+ "bytes_charged": 65113661,
  "budget_bytes": 209715200,
  "bytes_exempt": 0,
  "budget_exempt": []

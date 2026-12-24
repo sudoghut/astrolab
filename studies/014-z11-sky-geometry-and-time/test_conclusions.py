@@ -105,7 +105,9 @@ def test_ledger_verdicts():
                      "z11.distance_precision": ("frontier", "measurement"),
                      # amendment 3
                      "z11.orbit_shape": ("certain", None), "z11.dlg_de440": ("dialogue_verdict", None),
-                     "z11.dlg_gaia_acceleration": ("dialogue_verdict", None), "z11.dlg_gaia_crf3": ("dialogue_verdict", None)}
+                     "z11.dlg_gaia_acceleration": ("dialogue_verdict", None), "z11.dlg_gaia_crf3": ("dialogue_verdict", None),
+                     # amendment 5, S1
+                     "z11.sky_rotation": ("certain", None)}
 
 
 def test_comparison_inside():
@@ -290,3 +292,166 @@ def test_product_stability_reported():
     st = load("dialogue")["d1_product_stability"]
     assert st["below_eps"] == (st["peak_to_peak"] < PINNED_V2["shape_eps"])
     assert 0 <= st["annual_amplitude"] <= st["peak_to_peak"]
+
+
+# ---------------------------------------------------------------- amendment 5 S1 (README 2.6, 4.7, amendment 5a)
+
+S1_PINNED = {"NIGHT1_DAY": "2024-01-11", "NIGHT1_HOURS": [1, 3, 5, 7, 9], "MIN_MATCHED": 30,
+             "CLOCK_SEED_S": 86400.0, "CLOCK_DISJUNCT_S": 2.0, "EXTRA_MIN_GAP_S": 30.0,
+             "EXTRA_MONTHS": ["2024-03", "2024-05", "2024-06", "2024-08", "2024-09", "2024-11"]}
+
+
+def s1_module():
+    spec = importlib.util.spec_from_file_location("z11_s1", HERE / "s1_sky.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_s1_preregistered_values():
+    mod = s1_module()
+    for key, val in S1_PINNED.items():
+        assert getattr(mod, key) == val, key
+    assert [s for s, _ in mod.LATER_SLOTS] == ["2024-01-12", "2024-01-14", "2024-02-10", "2024-04-10",
+                                               "2024-07-10", "2024-10-10", "2025-01-10"]
+    assert all(len(c) <= 3 for _, c in mod.LATER_SLOTS)          # up to 3 tries (where the 20-frame cap allows)
+
+
+def test_s1_frame_budget_and_selection():
+    r = load("sky_rotation")
+    assert r["n_frames_fetched"] <= 20                           # the user's cap
+    used = {u["day"] for u in r["frames_used"]}
+    for t in r["frames_tried"]:
+        if t["outcome"] == "used":
+            assert t["day"] in used
+    assert all(u["n"] >= S1_PINNED["MIN_MATCHED"] for u in r["frames_used"])
+
+
+def _s1_rows(r):
+    rej = set(r["horizon"]["rejected"])
+    rows = [dict(x, night1=x["label"].startswith("night1")) for x in r["fit"]["rows"]]
+    return [x for x in rows if x["label"] not in rej], rows
+
+
+def test_s1_fit_recomputed_from_rows():
+    """T, alpha and chi2 from the saved per-frame angles, independently of the saved fit."""
+    mod, r = s1_module(), load("sky_rotation")
+    keep, _ = _s1_rows(r)
+    sm = math.radians(r["horizon"]["sigma_m_used_deg"])
+    # started away from the saved value (a direct start from 86 400 s needs the bootstrap of run_s1)
+    sol = mod._solve_T(keep, keep[0]["exptime"], sm, r["fit"]["T_s"] + 0.5)
+    assert math.isclose(sol["T"], r["fit"]["T_s"], abs_tol=1e-6)
+    assert math.isclose(sol["alpha"], r["fit"]["alpha"], abs_tol=1e-6)
+    # sigma_m from chi2: at the chi2 value chi2/dof = 1 (when it is the larger estimate)
+    if r["horizon"]["sigma_m_chi2_deg"] >= r["horizon"]["sigma_m_perp_deg"]:
+        assert math.isclose(sol["chi2"] / sol["dof"], 1.0, abs_tol=1e-6)
+
+
+def test_s1_camera_turn_sign_fits_the_data():
+    """The horizon correction m enters with the sign that makes the frames agree: flipping or dropping it
+    must make the fit worse (the referee found chi2 8 / 10.6 / 48 for m, 0, -m)."""
+    mod, r = s1_module(), load("sky_rotation")
+    keep, _ = _s1_rows(r)
+    sm = math.radians(r["horizon"]["sigma_m_perp_deg"])
+    E1 = keep[0]["exptime"]
+    chi = {}
+    for k, fac in (("m", 1.0), ("none", 0.0), ("flip", -1.0)):
+        rr = [dict(x, m=fac * x["m"]) for x in keep]
+        chi[k] = mod._solve_T(rr, E1, sm, r["fit"]["T_s"])["chi2"]
+    assert chi["m"] < chi["none"] < chi["flip"]
+
+
+def test_s1_interval_recomputed():
+    r = load("sky_rotation")
+    f, iv = r["fit"], r["interval"]
+    keep, _ = _s1_rows(r)
+    g = iv["dT_dphi_s_per_rad"]
+    assert len(g) == len(keep) == len(iv["dT_dt"])
+    sm = math.radians(r["horizon"]["sigma_m_used_deg"])
+    later = [abs(x) for x, row in zip(g, keep) if not row["night1"]]
+    assert math.isclose(iv["floor_horizon_s"], 5 * sm * sum(later), rel_tol=1e-9)
+    assert math.isclose(iv["floor_aberration_s"], math.radians(40 / 3600) * sum(later), rel_tol=1e-9)
+    assert math.isclose(iv["floor_clock_s"], 2.0 * sum(abs(x) for x in iv["dT_dt"]), rel_tol=1e-9)
+    stat = math.sqrt(sum((x * row["sigma"]) ** 2 for x, row in zip(g, keep)))
+    assert math.isclose(iv["sigma_stat_s"], stat, rel_tol=1e-9)
+    half = 5 * stat + iv["floor_horizon_s"] + iv["floor_aberration_s"] + iv["floor_clock_s"]
+    assert math.isclose(iv["T_lo_s"], f["T_s"] - half, abs_tol=1e-9)
+    assert math.isclose(iv["T_hi_s"], f["T_s"] + half, abs_tol=1e-9)
+    assert r["statement_lo_s"] <= iv["T_lo_s"] and r["statement_hi_s"] >= iv["T_hi_s"]
+    # the worst case must cover moving any one later frame by 5 sigma_m (first-order check, recomputed)
+    mod = s1_module()
+    for j, row in enumerate(keep):
+        if row["night1"]:
+            continue
+        for sgn in (1, -1):
+            rr = [dict(x) for x in keep]; rr[j]["m"] += sgn * 5 * sm
+            T = mod._solve_T(rr, keep[0]["exptime"], sm, f["T_s"])["T"]
+            assert iv["T_lo_s"] <= T <= iv["T_hi_s"]
+    # leaving out any one frame stays inside
+    for x in f["leave_one_out"]:
+        assert iv["T_lo_s"] <= x["T"] <= iv["T_hi_s"], x
+
+
+def test_s1_rough_start_from_the_clock_day():
+    mod, r = s1_module(), load("sky_rotation")
+    rs = r["rough_start"]
+    assert rs["pair"] == list(mod.ROUGH_PAIR) and rs["matches"] >= 30
+    assert 10 <= rs["pole_tilt_azimuth_deg"][0] < 80                 # searched over the whole grid
+    assert not hasattr(mod, "ROUGH_CAM") and not hasattr(mod, "ROUGH_AXIS_DEG")
+
+
+def test_s1_error_rule_followed():
+    r = load("sky_rotation")
+    h = r["horizon"]
+    perps = [u["horizon_perp_deg"] for u in r["frames_used"]]
+    lim = 5 * float(np.median(perps))
+    assert math.isclose(h["reject_above_deg"], lim, rel_tol=1e-9)
+    assert sorted(h["rejected"]) == sorted(u["day"] for u in r["frames_used"] if u["horizon_perp_deg"] > lim)
+    kept = [p for p in perps if p <= lim]
+    assert math.isclose(h["sigma_m_perp_deg"], math.sqrt(np.mean(np.square(kept))) / math.sqrt(2), rel_tol=1e-9)
+    assert math.isclose(h["sigma_m_used_deg"], max(h["sigma_m_perp_deg"], h["sigma_m_chi2_deg"]), rel_tol=1e-12)
+    assert r["fit"]["chi2"] / r["fit"]["dof"] <= 1.0 + 1e-6      # the larger of the two estimates was used
+
+
+def test_s1_rigidity_reported_both_ways():
+    rig = load("sky_rotation")["night1"]["rigidity"]
+    assert rig["amendment_5a_pass"] == (rig["max_star_mean_residual_deg"] < 0.1)
+    # the pre-registered test is reported, not hidden
+    assert rig["preregistered_pass"] == (rig["clipped_fraction"] <= 0.02 and rig["max_kept_residual_deg"] < 0.1)
+
+
+def test_s1_turn_counting_unambiguous():
+    mod = s1_module()
+    assert mod.TURN_ACCEPT == 0.2                                 # README 4.7 S1 step 4, enforced in run_s1
+    for u in load("sky_rotation")["frames_used"]:
+        assert u["pred_5sigma_turns"] < 0.2
+
+
+def test_s1_bootstrap_recovers_a_simulated_period():
+    """The period fit with turn counting from the clock's day, on simulated angles with known T and alpha."""
+    mod = s1_module()
+    rng = np.random.default_rng(3)
+    T, alpha = 86170.0, -0.5
+    days = [0, 0.0833, 0.1667, 0.25, 0.3333, 1.0, 3.0, 60.0, 120.0, 270.0, 300.0]
+    rows = []
+    for i, d in enumerate(days):
+        E = 20.0 if i == 0 else float(rng.uniform(10, 80))
+        dts = 0.0 if i == 0 else d * 86400.0 + rng.uniform(-60, 60)
+        phi = -2 * math.pi * (dts + alpha * (E - 20.0)) / T
+        phi = (phi + math.pi) % (2 * math.pi) - math.pi + (rng.normal(0, 2e-4) if i else 0.0)
+        rows.append({"label": str(i), "night1": i < 5, "dt": dts, "exptime": E, "phi": phi,
+                     "sigma": 2e-4 if i else 1e-9, "m": 0.0})
+    sol = mod._solve_T(rows[:5], 20.0, 0.0, mod.CLOCK_SEED_S)
+    for k in range(5, len(rows)):
+        sol = mod._solve_T(rows[:k + 1], 20.0, 0.0, sol["T"])
+    assert abs(sol["T"] - T) < 5 * sol["sT"] + 1e-3
+    assert abs(sol["alpha"] - alpha) < 5 * sol["salpha"] + 1e-3
+
+
+def test_s1_entry_and_comparison():
+    r = load("sky_rotation")
+    led = load("ledger")
+    e = next(x for x in led["entries"] if x["id"] == "z11.sky_rotation")
+    assert e["kind"] == ("certain" if r["certain"] else "frontier")
+    assert f"{r['statement_lo_s']}" in e["statement"] and f"{r['statement_hi_s']}" in e["statement"]
+    assert r["comparison"]["inside"] == (r["statement_lo_s"] <= 86164.09053083288 <= r["statement_hi_s"])

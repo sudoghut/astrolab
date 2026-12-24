@@ -231,6 +231,26 @@
      "source": "Gaia Collaboration, Lindegren et al. 2021"
     }
    ]
+  },
+  {
+   "id": "z11.sky_rotation",
+   "kind": "certain",
+   "statement": "Seen from the all-sky camera MASN01 (Maryland) over 2024, one rigid rotation of a sphere about one axis fits the stars of the first night to 0.28 pixel rms, and the sky returns to the same place after a time between 86163.11 and 86165.33 seconds of UTC; or the camera clock (DATE-OBS) is wrong by more than 2 s at a frame used, or the horizon misjudges the camera's turning about that axis by more than 5 times its error estimated from the data (0.178 deg) at a frame used, or the stars move on the sphere by more than 40 arcsec within the year.",
+   "statement_zh": "从马里兰的全天相机 MASN01 看，2024 年中一个球面绕一根轴的刚性转动，拟合第一夜的星到 0.28 像素（均方根），天空经过 86163.11 到 86165.33 秒（UTC）回到同一位置；或者相机时钟（DATE-OBS）在所用的某一帧上误差超过 2 s，或者在所用的某一帧上，地平线对相机绕这根轴转动的测量误差超过由数据估计的误差（0.178°）的 5 倍，或者一年之内恒星在球面上移动超过 40 角秒。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "MASN01 raw FITS frames (pixels, DATE-OBS, EXPTIME) of 2024-01-11 to 2025-01-10; CRVAL1/CRVAL2 never read",
+     "what_zh": "MASN01 原始 FITS 帧（像素、DATE-OBS、EXPTIME），2024-01-11 到 2025-01-10；从不读 CRVAL1/CRVAL2",
+     "source": "Maryland All-Sky Network archive, mdallsky.astro.umd.edu/masn01-archive"
+    },
+    {
+     "class": "M",
+     "what": "fisheye camera model, rigid rotation of a sphere (Rodrigues), least squares, turn counting by bootstrap from the clock's day, interval value +- (5 sigma + floor)",
+     "what_zh": "鱼眼相机模型、球面的刚性转动（罗德里格斯公式）、最小二乘、从钟表的一天出发自举数圈数、区间 = 值 ±（5σ + 下限）"
+    }
+   ],
+   "lean": "ledger/SkyRotation.lean"
   }
  ]
 }

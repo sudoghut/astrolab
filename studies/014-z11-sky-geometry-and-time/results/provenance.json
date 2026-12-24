@@ -1,20 +1,21 @@
 {
-  "generated_at": "2026-12-12T13:57:36+00:00",
+  "generated_at": "2026-12-24T05:12:34+00:00",
   "inputs": [
     {
       "source": "http",
       "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%271900-01-01%27&STOP_TIME=%271901-01-01%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2731%27&CSV_FORMAT=%27YES%27",
-      "retrieved_at": "2026-12-12T10:15:48+00:00",
-      "sha256": "4cb83ead30538fd90ecad2c3557b51f781a66943abe5aab98e9294a25e39543e",
+      "retrieved_at": "2026-12-23T14:49:00+00:00",
+      "sha256": "a46e9ec16020ef04a092ede19adeaeee1a5eb1f71f5f098e9ea7ba40082ee9ca",
       "bytes": 23033,
       "cache_key": "45f64ac7db0473f18b9d5b9b",
+      "note": "wiki figure 3.2 (z11 section 3 figures)",
       "label": "JPL Horizons: Sun ecliptic longitude"
     },
     {
       "source": "http",
       "request": "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?ds=hmi.Ic_720s[2020.01.01_00:00:00_TAI/366d@1d]&op=rs_list&key=T_REC,RSUN_OBS,CDELT1,DSUN_OBS,QUALITY",
-      "retrieved_at": "2026-12-12T13:29:03+00:00",
-      "sha256": "031d55cbcd4905f9bf70d8bc5e71162c7ae6f6af71751cdb15d8839b1e2108da",
+      "retrieved_at": "2026-12-24T04:37:02+00:00",
+      "sha256": "fbd7be43d096b1862f17cae2c19cce69f5e6b3b145f1b05f8f0ac1b809d133d0",
       "bytes": 29862,
       "cache_key": "423aeccbe2aea3473083011e",
       "label": "JSOC HMI keywords 2020"
@@ -22,8 +23,8 @@
     {
       "source": "http",
       "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%271900-01-01%27&STOP_TIME=%271901-01-06%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2720,31%27&RANGE_UNITS=%27KM%27&CSV_FORMAT=%27YES%27",
-      "retrieved_at": "2026-12-12T13:29:22+00:00",
-      "sha256": "2af4cc49cf909a7048094bdcabca54e61588a3612120a4631cac7d3ce7a7dbc8",
+      "retrieved_at": "2026-12-24T04:37:04+00:00",
+      "sha256": "687cce12bef24563e01156114d27fb8c52be882e400faf513d34fa0a5ff2e9e8",
       "bytes": 35140,
       "cache_key": "530239e9b820ad5c5ae6ed07",
       "label": "JPL Horizons DE441: Sun distance and longitude 1900"
@@ -31,11 +32,469 @@
     {
       "source": "http",
       "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500@399%27&START_TIME=%272020-01-01%27&STOP_TIME=%272021-01-01%27&STEP_SIZE=%271%20d%27&QUANTITIES=%2720,31%27&RANGE_UNITS=%27KM%27&CSV_FORMAT=%27YES%27",
-      "retrieved_at": "2026-12-12T13:29:06+00:00",
-      "sha256": "201e86fe9de19ff66c3aef281a948e0f894d37c2f92baab4f0e0698b6bb4107c",
+      "retrieved_at": "2026-12-24T04:37:06+00:00",
+      "sha256": "ff73712d8994099d0b8d46186bb80d046053357e42a28d78a6e36c8d3b26514a",
       "bytes": 34820,
       "cache_key": "e1243f66c7444d701c647ec5",
       "label": "JPL Horizons DE441: Sun distance and longitude 2020"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/",
+      "retrieved_at": "2026-12-24T03:52:49+00:00",
+      "sha256": "e8db111309a258142315c0ac01e5cc007318a2c7c730fba2ca4a9cf92e5cdca0",
+      "bytes": 264789,
+      "cache_key": "99e043dd79f8a83d3ba24c7b",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/MASN01-2024-01-11T00-59-53-217Z.fits",
+      "retrieved_at": "2026-12-24T03:53:04+00:00",
+      "sha256": "624f18dcadb7aad47668ba7d5ffbf9ad21703e3936b4b8efe307a4aafa769661",
+      "bytes": 2900160,
+      "cache_key": "f4e0f6e33012d3e10dfb5731",
+      "note": "T-112 S1 night 1 (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 night 1 MASN01-2024-01-11T00-59-53-217Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/",
+      "retrieved_at": "2026-12-24T03:52:49+00:00",
+      "sha256": "e8db111309a258142315c0ac01e5cc007318a2c7c730fba2ca4a9cf92e5cdca0",
+      "bytes": 264789,
+      "cache_key": "99e043dd79f8a83d3ba24c7b",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/MASN01-2024-01-11T03-00-05-165Z.fits",
+      "retrieved_at": "2026-12-24T03:53:08+00:00",
+      "sha256": "63a72c5982452b02bbff1dd290a811075209e74a1212b8ba36e4aefe8271b674",
+      "bytes": 2900160,
+      "cache_key": "32ea880d3a4e8ca89edf7c61",
+      "note": "T-112 S1 night 1 (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 night 1 MASN01-2024-01-11T03-00-05-165Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/",
+      "retrieved_at": "2026-12-24T03:52:49+00:00",
+      "sha256": "e8db111309a258142315c0ac01e5cc007318a2c7c730fba2ca4a9cf92e5cdca0",
+      "bytes": 264789,
+      "cache_key": "99e043dd79f8a83d3ba24c7b",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/MASN01-2024-01-11T05-00-10-827Z.fits",
+      "retrieved_at": "2026-12-24T03:53:11+00:00",
+      "sha256": "e1c7f2950077faa50030db288bec1cee493b7ecc1826b730beeeec951621d630",
+      "bytes": 2900160,
+      "cache_key": "605a845ecfb9b7f3477c0dbb",
+      "note": "T-112 S1 night 1 (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 night 1 MASN01-2024-01-11T05-00-10-827Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/",
+      "retrieved_at": "2026-12-24T03:52:49+00:00",
+      "sha256": "e8db111309a258142315c0ac01e5cc007318a2c7c730fba2ca4a9cf92e5cdca0",
+      "bytes": 264789,
+      "cache_key": "99e043dd79f8a83d3ba24c7b",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/MASN01-2024-01-11T07-00-14-424Z.fits",
+      "retrieved_at": "2026-12-24T03:53:15+00:00",
+      "sha256": "93baa16af6c9a122525c11cf55d32e2dfc45fa497fd862693dbdce27786e01cd",
+      "bytes": 2900160,
+      "cache_key": "36508f9bc888939a5d282b74",
+      "note": "T-112 S1 night 1 (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 night 1 MASN01-2024-01-11T07-00-14-424Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/",
+      "retrieved_at": "2026-12-24T03:52:49+00:00",
+      "sha256": "e8db111309a258142315c0ac01e5cc007318a2c7c730fba2ca4a9cf92e5cdca0",
+      "bytes": 264789,
+      "cache_key": "99e043dd79f8a83d3ba24c7b",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-11/MASN01-2024-01-11T08-59-39-990Z.fits",
+      "retrieved_at": "2026-12-24T03:53:18+00:00",
+      "sha256": "cbb32d09e94cf3bd09cfc6879a7d6585c40a0b39a363e273a26502e4e470ce8a",
+      "bytes": 2900160,
+      "cache_key": "1a977955e2d78359134c9313",
+      "note": "T-112 S1 night 1 (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 night 1 MASN01-2024-01-11T08-59-39-990Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-12/",
+      "retrieved_at": "2026-12-24T03:52:52+00:00",
+      "sha256": "47f1b1c05f2c32bca304617c54718bb6ba542b594aa01e3d6795870899a5354a",
+      "bytes": 183235,
+      "cache_key": "b32f7813f711026fbba1d229",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-12"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-12/MASN01-2024-01-12T04-59-44-123Z.fits",
+      "retrieved_at": "2026-12-24T03:58:04+00:00",
+      "sha256": "39626921a7635495e0a79cf57b97aa49138d827b0a06486e51dae92151d2facc",
+      "bytes": 2900160,
+      "cache_key": "b8da092323a0a6e101e728a5",
+      "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-01-12 MASN01-2024-01-12T04-59-44-123Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-14/",
+      "retrieved_at": "2026-12-24T03:58:06+00:00",
+      "sha256": "2365f7ff46fcbcdfeacee1938fab7a0fc7e7a5e059b7ab96d5fdac6942ade073",
+      "bytes": 174523,
+      "cache_key": "abdc55a87b6cc4732b52b7cf",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-01-14"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-01/2024-01-14/MASN01-2024-01-14T05-00-37-276Z.fits",
+      "retrieved_at": "2026-12-24T03:58:10+00:00",
+      "sha256": "8ca96cf044f9ef988b62bd9080d9878d1b0cc65904ea73dc64b77dd5ff01c433",
+      "bytes": 2900160,
+      "cache_key": "f14e1f65ac308020832c7f5b",
+      "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-01-14 MASN01-2024-01-14T05-00-37-276Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-03/2024-03-10/",
+      "retrieved_at": "2026-12-24T04:23:07+00:00",
+      "sha256": "a0dfb0ebb597303503fac0f74c97e7141996573449d240a8e25ab2c5f12a9f7c",
+      "bytes": 411441,
+      "cache_key": "2f3bbbf1d2d17cfd1dd5a09a",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-03-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-03/2024-03-11/",
+      "retrieved_at": "2026-12-24T04:23:10+00:00",
+      "sha256": "8f857fb9e7dea9c14faf687ea198d34beb9e7049982f191d0589641808f4ca70",
+      "bytes": 274469,
+      "cache_key": "dc1a01b184c7fbac8f28d0e6",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-03-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-03/2024-03-11/MASN01-2024-03-11T04-59-38-308Z.fits",
+      "retrieved_at": "2026-12-24T04:23:13+00:00",
+      "sha256": "1b8a534600715dda61bae637c1302b00766652fb232e9c436c92fedfaca3587b",
+      "bytes": 2900160,
+      "cache_key": "d208d7704efaa655c8eec4d5",
+      "note": "S1 frame (6 extra, log rule)",
+      "label": "MASN01 2024-03-10 MASN01-2024-03-11T04-59-38-308Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-04/2024-04-10/",
+      "retrieved_at": "2026-12-24T03:58:26+00:00",
+      "sha256": "9a2b43852db6f0b2f566157866a58b3f7725d0979a8ed7bb4aaa8841e24cb9aa",
+      "bytes": 395953,
+      "cache_key": "229b3734b4557973e5cf6198",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-04-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-04/2024-04-10/MASN01-2024-04-10T05-00-03-719Z.fits",
+      "retrieved_at": "2026-12-24T03:58:53+00:00",
+      "sha256": "6c9b6c3542d31446817c169cacbb52f6cd83b0c3c345647849f75fc8dffb3157",
+      "bytes": 2900160,
+      "cache_key": "837de6d01e2eca7694b1bb78",
+      "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-04-10 MASN01-2024-04-10T05-00-03-719Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-04/2024-04-11/",
+      "retrieved_at": "2026-12-24T04:02:35+00:00",
+      "sha256": "9ecd3a8de6977b81d24c023ecfd9c31e1df1c5e11ace324408fe3977cd37706c",
+      "bytes": 314883,
+      "cache_key": "a58c824351ddefe983d9605b",
+      "label": "MASN01 index 2024-04-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-04/2024-04-11/MASN01-2024-04-11T05-00-00-839Z.fits",
+      "retrieved_at": "2026-12-24T04:02:38+00:00",
+      "sha256": "a69d6bb5ad8ab4c11ac1b4cc2e30df17a0ab3409576e7702b14b8e68361c7e32",
+      "bytes": 2900160,
+      "cache_key": "e4554107f539b0deb0e89f66",
+      "note": "T-112 S1 replacement night (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-04-10 MASN01-2024-04-11T05-00-00-839Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-04/2024-04-12/",
+      "retrieved_at": "2026-12-24T04:09:44+00:00",
+      "sha256": "8a7a64966d982020dc6637f38b5299ecf5f1a17213d3945fb7d794c247435a7b",
+      "bytes": 368849,
+      "cache_key": "63c5e0b2aae1ac2794c9ec53",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-04-12"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-04/2024-04-12/MASN01-2024-04-12T04-59-58-683Z.fits",
+      "retrieved_at": "2026-12-24T04:09:48+00:00",
+      "sha256": "09c46742a8cc7f603a1021faa76d0c27fb9a1f844358ec25b0937b13c68157dc",
+      "bytes": 2900160,
+      "cache_key": "2c29ce02b774f9d4adf3d762",
+      "note": "S1 replacement frame (3rd try)",
+      "label": "MASN01 2024-04-10 MASN01-2024-04-12T04-59-58-683Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-05/2024-05-10/",
+      "retrieved_at": "2026-12-24T04:23:15+00:00",
+      "sha256": "e7b63c6631f32ac8e1e2cec75fa1e96486d646b9c2659bdd9820e7438b1e37d7",
+      "bytes": 297943,
+      "cache_key": "6638cc526a277be049d5e822",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-05-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-05/2024-05-11/",
+      "retrieved_at": "2026-12-24T04:23:18+00:00",
+      "sha256": "b3ce664c1961d9ac0570cdef24ce1d68d308265db29d99fd474e9e09bbfc2c05",
+      "bytes": 255835,
+      "cache_key": "218928ed1fc0e0f3a50f4473",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-05-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-05/2024-05-12/",
+      "retrieved_at": "2026-12-24T04:23:21+00:00",
+      "sha256": "253cba4a17fff7e3552b362a57c2b51635aed5670b03b7df7b2f75b500f40a79",
+      "bytes": 265031,
+      "cache_key": "2b753f659ad75256a9e03f53",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-05-12"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-05/2024-05-13/",
+      "retrieved_at": "2026-12-24T04:23:23+00:00",
+      "sha256": "9074d360ceaaa4223f703efb97068b185200e1b592c73f2f82b157ccb180a98a",
+      "bytes": 166295,
+      "cache_key": "79c97b84804f6469c6d31b18",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-05-13"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-05/2024-05-13/MASN01-2024-05-13T04-59-51-947Z.fits",
+      "retrieved_at": "2026-12-24T04:23:26+00:00",
+      "sha256": "4d6a8f9ea01a6e063b0dfcaef5584cb332bafc9924d78a18801e6c83686bddb0",
+      "bytes": 2900160,
+      "cache_key": "0fe63f89bce28e2af6f885b4",
+      "note": "S1 frame (6 extra, log rule)",
+      "label": "MASN01 2024-05-10 MASN01-2024-05-13T04-59-51-947Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-06/2024-06-10/",
+      "retrieved_at": "2026-12-24T04:23:28+00:00",
+      "sha256": "0131a1a19d7c911d869632cd2be0965a08e0f409ed6714733661fdd4f12aeec1",
+      "bytes": 195093,
+      "cache_key": "306493555324989d156ac751",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-06-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-06/2024-06-11/",
+      "retrieved_at": "2026-12-24T04:23:31+00:00",
+      "sha256": "c437caed5cce3384bb4339cffd9925db5a1f20271131e5334664e88f6e91177e",
+      "bytes": 301815,
+      "cache_key": "19115655299e8dc0c567cea9",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-06-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-06/2024-06-12/",
+      "retrieved_at": "2026-12-24T04:23:33+00:00",
+      "sha256": "63201b0db5bace3e850739b071b6b9894bd917bcbf3d054ca95c563c9a5cc501",
+      "bytes": 167021,
+      "cache_key": "8d20a66ff237e524d4c1206c",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-06-12"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-06/2024-06-12/MASN01-2024-06-12T05-00-11-173Z.fits",
+      "retrieved_at": "2026-12-24T04:23:36+00:00",
+      "sha256": "d6f144e75960d5f3b2a502d4f15d258a15d3757dd7a821052634044286aa3e69",
+      "bytes": 2900160,
+      "cache_key": "030a87371d25f6c7f956bdf7",
+      "note": "S1 frame (6 extra, log rule)",
+      "label": "MASN01 2024-06-10 MASN01-2024-06-12T05-00-11-173Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-07/2024-07-10/",
+      "retrieved_at": "2026-12-24T03:58:29+00:00",
+      "sha256": "4b55483fe612e0233fca48cf8bb599ebc6fcbd1f4146be4bab4553e7d3e54dce",
+      "bytes": 204773,
+      "cache_key": "0cd19aa97793451d8fe482f8",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-07-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-07/2024-07-10/MASN01-2024-07-10T05-00-16-320Z.fits",
+      "retrieved_at": "2026-12-24T03:59:01+00:00",
+      "sha256": "c6fb40334e1f72203c2682a6aa312a7385ee3c135b29be4c0cef32f403cb3d8c",
+      "bytes": 2900160,
+      "cache_key": "15d82a65e1f3b09e7882f6f6",
+      "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-07-10 MASN01-2024-07-10T05-00-16-320Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-07/2024-07-11/",
+      "retrieved_at": "2026-12-24T04:02:41+00:00",
+      "sha256": "00a660e9630afde3f74339e886a593c56b24931278692fe95f44305df5459751",
+      "bytes": 331097,
+      "cache_key": "57d2a0467cf365ac5e818beb",
+      "label": "MASN01 index 2024-07-11"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-07/2024-07-11/MASN01-2024-07-11T04-59-55-750Z.fits",
+      "retrieved_at": "2026-12-24T04:02:44+00:00",
+      "sha256": "dcd48a7f522001fd46b1858bc00e56fbb3d95246595b503d1114da1c83b00477",
+      "bytes": 2900160,
+      "cache_key": "3a2a8a54b43b8a041d44ded4",
+      "note": "T-112 S1 replacement night (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-07-10 MASN01-2024-07-11T04-59-55-750Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-08/2024-08-10/",
+      "retrieved_at": "2026-12-24T04:23:39+00:00",
+      "sha256": "893e109468e159bcf9f12da4f9dc191667724d8d5c60fea88ef0ca57000883e4",
+      "bytes": 284391,
+      "cache_key": "07c58a903c19206d742c038a",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-08-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-08/2024-08-10/MASN01-2024-08-10T04-59-58-323Z.fits",
+      "retrieved_at": "2026-12-24T04:23:43+00:00",
+      "sha256": "878c47ac6e5ba46a381467cb496da48bd64ed59b0674b26e2420a30754be6f4d",
+      "bytes": 2900160,
+      "cache_key": "487a567c0366739296f573c8",
+      "note": "S1 frame (6 extra, log rule)",
+      "label": "MASN01 2024-08-10 MASN01-2024-08-10T04-59-58-323Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-09/2024-09-10/",
+      "retrieved_at": "2026-12-24T04:23:45+00:00",
+      "sha256": "4a83fa7f0cc1942cd19ce8bb92a6aca8ff42dc40fe2f2bccccdf2234743d4db1",
+      "bytes": 205983,
+      "cache_key": "55d655dc0b64821faad41b93",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-09-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-09/2024-09-10/MASN01-2024-09-10T05-00-17-749Z.fits",
+      "retrieved_at": "2026-12-24T04:23:49+00:00",
+      "sha256": "48bd6a07e5b43a8924585bbb2b0480127f980c460b0c7cd726aae28dcb0e5bcb",
+      "bytes": 2900160,
+      "cache_key": "d99a68b68974a9d6c2b0715f",
+      "note": "S1 frame (6 extra, log rule)",
+      "label": "MASN01 2024-09-10 MASN01-2024-09-10T05-00-17-749Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-10/2024-10-10/",
+      "retrieved_at": "2026-12-24T03:58:31+00:00",
+      "sha256": "041b70caae1ae314dd14fad171f1cf39aa62d16eb52b1cf8ede6c4e4f7775a4c",
+      "bytes": 201385,
+      "cache_key": "bf2d9235813d86fd64e78e13",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2024-10-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-10/2024-10-10/MASN01-2024-10-10T04-59-47-388Z.fits",
+      "retrieved_at": "2026-12-24T03:59:09+00:00",
+      "sha256": "f82ee4747ce383cb0385908a20eea1aa9023423980760fc3e1ec2271dcefedf6",
+      "bytes": 2900160,
+      "cache_key": "83fbb0555f6fa79aedf94cd6",
+      "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2024-10-10 MASN01-2024-10-10T04-59-47-388Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-11/2024-11-10/",
+      "retrieved_at": "2026-12-24T04:23:52+00:00",
+      "sha256": "65a381db819a9ff428a79677aa5a80a53299a861d20c6fd2751af9573bb2b888",
+      "bytes": 311253,
+      "cache_key": "5d184272d93cdf337e34a652",
+      "note": "MASN01 index",
+      "label": "MASN01 index 2024-11-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2024/2024-11/2024-11-10/MASN01-2024-11-10T05-00-19-684Z.fits",
+      "retrieved_at": "2026-12-24T04:23:55+00:00",
+      "sha256": "1f27af296966288f80e6b4d68fe068714cae1fde0f4b7cea493326d7c2170f86",
+      "bytes": 2900160,
+      "cache_key": "1bf7a208e4cfb8e00f018a9b",
+      "note": "S1 frame (6 extra, log rule)",
+      "label": "MASN01 2024-11-10 MASN01-2024-11-10T05-00-19-684Z.fits"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2025/2025-01/2025-01-10/",
+      "retrieved_at": "2026-12-24T03:58:34+00:00",
+      "sha256": "37836f97562484e1f333c0887c17d3a99bee1607d93a7a296fb94d635db00441",
+      "bytes": 352393,
+      "cache_key": "9471179d3d76730bb7b1c842",
+      "note": "T-112 S1 archive index",
+      "label": "MASN01 index 2025-01-10"
+    },
+    {
+      "source": "http",
+      "request": "https://mdallsky.astro.umd.edu/masn01-archive/2025/2025-01/2025-01-10/MASN01-2025-01-10T04-59-59-368Z.fits",
+      "retrieved_at": "2026-12-24T03:59:18+00:00",
+      "sha256": "bee91b299dafeda14cad626faa798691ee5c3fc7d477b89d03ebb03124e6a032",
+      "bytes": 2900160,
+      "cache_key": "e38dc464bc443194bb562dcf",
+      "note": "T-112 S1 later frame (user consent 2026-12-24, AGENTS 1.5)",
+      "label": "MASN01 2025-01-10 MASN01-2025-01-10T04-59-59-368Z.fits"
     }
   ]
 }
