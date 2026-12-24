@@ -73,7 +73,7 @@ def fig(mod) -> str:
         b.append(S.line(X(v), T, X(v), T + 170, S.GUIDE, w=S.W_GUIDE) + S.text(X(v), T + 186, f"{v}", "nt", "middle"))
     b.append(S.text(R, T + 202, "million km · 百万千米", "nt", "end"))
     rows = [(T + 22, "S6, 1730s: certain", "S6，18 世纪 30 年代：确定"),
-            (T + 78, "first version, 1900", "第一版，1900 年：文献值"),
+            (T + 78, "first version, 1900", "第一版，1900 年"),
             (T + 134, "κ alone, one number", "只用 κ 的一个数")]
     for y, en, zh in rows:
         b.append(S.text(24, y + 4, en, "lb") + S.text(24, y + 20, zh, "zh"))

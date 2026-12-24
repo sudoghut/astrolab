@@ -312,7 +312,8 @@ def s6_distance(s2, s3, w_kms, omega, dP, drho):
             "P_Y_s3_d": s3["P_Y"], "sigma_P_Y_s3_d": s3["sigma_P_Y"],
             "P_Y_s3_in_epoch_interval": year_lo <= s3["P_Y"] <= year_hi,
             "measured": bool(d["lo_km"] > 0 and d["monotone"] and math.isfinite(d["hi_km"])
-                             and st2["b_max_deg"] < 0.1)}
+                             and st2["b_max_deg"] < 0.1
+                             and st2["b_max_deg"] + s2["great_circle"]["half_year"]["A_arcsec"] / 3600 < 0.2)}
 
 
 def z11_ledger(fw_version, d, certain):
