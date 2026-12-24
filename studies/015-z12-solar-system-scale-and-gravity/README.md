@@ -133,7 +133,6 @@ Bodies: the Sun and eight bodies, Mercury, Venus, the Earth-Moon barycentre (EMB
 天体：太阳与八个天体——水星、金星、地月质心（EMB）、火星、木星、土星、天王星、海王星，位置 r_i 相对于太阳。每个天体有一个常数 μ_i ≥ 0（写成比值 μ_i/μ☉），天体 i 的加速度为
 
   r̈_i = −(μ☉ + μ_i) r_i |r_i|^−(q+1) + Σ_{j≠i} μ_j [ (r_j − r_i) |r_j − r_i|^−(q+1) − r_j |r_j|^−(q+1) ],
-
 the heliocentric form of pairwise attractions μ_j d^−q (the last term is the Sun's own acceleration toward body j). One q for all pairs. Angles alone cannot fix a length, so the unit U is defined by the convention μ☉ = (2π/365.25)² U³ d⁻² (if q were exactly 2, a circular orbit of radius 1 U around the Sun alone would take 365.25 days); every reported length is a ratio to U, and kilometres come only from S4. Time is TT in days from t₀ = JD 2 446 800.5 (1987 January 23).
 
 这是成对吸引 μ_j d^−q 的日心形式（最后一项是太阳自身被天体 j 吸引的加速度）。所有成对作用用同一个 q。只用角度定不了长度，所以长度单位 U 由约定 μ☉ = (2π/365.25)² U³ d⁻² 定义（若 q 恰为 2，只绕太阳的半径 1 U 的圆轨道周期为 365.25 天）；报告的每个长度都是与 U 的比，千米只来自 S4。时间为 TT，从 t₀ = JD 2 446 800.5（1987 年 1 月 23 日）起以天计。
@@ -222,6 +221,21 @@ Every certain entry has a Lean module in `ledger/` in the form of Z11's (fixed b
 - **Comparisons**: 2.1 (Z11's distance), 2.4 (dialogue), 2.5 (exploration).
   **对照**：2.1（Z11 的距离）、2.4（对话层）、2.5（探索层）。
 
+### 4.9 Amendment 1 (2026-12-25, before the official run): epoch offsets of the W2J00 groups · 修订 1（2026-12-25，正式运行之前）：W2J00 各组的历元偏移
+
+Written after a development run and before the official run; the pre-registered configuration is still run and reported as written.
+
+在一次开发运行之后、正式运行之前写下；预注册的配置仍按原样运行并报告。
+
+- **What the development run showed.** After a code error was fixed (log.md, the double-counted indirect term), the primary configuration of 4.2–4.4 passed every gate except (b): the Black Birch seven-inch set of Mars right ascensions has σ_g = 2.62″ (limit 1.5″). Its residuals follow Mars's apparent rate on the sky: positive near opposition, when Mars moves backward, negative far from it. A single time offset fitted to each Black Birch set gives −151 to −164 s for Mars (RA and Dec), Jupiter (RA) and Saturn (RA), and brings Mars's RA scatter to 0.44″; the Washington six-inch sets give offsets within ±60 s that do not reduce their scatter. The light-time constant τ, also a delay, came out about 5% below what the IAU astronomical unit implies (a dialogue-level comparison, noted only because a time offset and a light delay are correlated).
+  **开发运行显示了什么。** 修正一个代码错误之后（见 log.md：间接项算了两次），4.2–4.4 的主配置通过了除 (b) 以外的所有检验：Black Birch 七英寸的火星赤经集合 σ_g = 2.62″（上限 1.5″）。它的残差跟随火星在天空中的视运动速率：在火星逆行的冲日附近为正，远离冲日时为负。对每个 Black Birch 集合拟合一个时间偏移，火星（赤经与赤纬）、木星（赤经）、土星（赤经）都得到 −151 到 −164 s，火星赤经的离散降到 0.44″；华盛顿六英寸的集合给出 ±60 s 以内、不能减小离散的偏移。光行时间常数 τ 也是一种延迟，它比 IAU 天文单位所隐含的值低约 5%（这是对话层的对照，写在这里只因为时间偏移与光的延迟相关）。
+- **The change.** One free epoch offset Δt_g per W2J00 group, for the Washington six-inch (W6) and the Black Birch seven-inch (B7), added to the catalogue epoch of every place of that group (both coordinates, all bodies). W1J00 is the time reference: an offset common to all groups is the same as moving the epoch t₀ of the orbits and cannot be fitted. Nothing else changes: the same gates (4.4), uniqueness test (4.3), variants and intervals (4.5); Δt_g start at 0. We do not assume what caused the offset; Δt_B7 is reported with its interval.
+  **改动。** 每个 W2J00 组加一个自由的历元偏移 Δt_g：华盛顿六英寸（W6）与 Black Birch 七英寸（B7），加到该组每个位置的星表历元上（两个坐标、所有天体）。W1J00 是时间参照：所有组共同的偏移等于移动轨道的历元 t₀，无法拟合。其余都不变：同样的检验（4.4）、唯一性检验（4.3）、变体与区间（4.5）；Δt_g 从 0 开始。我们不假定偏移的原因；Δt_B7 连同区间一并报告。
+- **Reporting.** The official run fits both configurations from the same start. The pre-registered one is reported in section 5 with its gates; if it stops, that is stated, and the entries come from the amended configuration only if it passes every gate, each statement naming amendment 1. If the amended configuration also stops, every S2–S6 entry is a measurement frontier.
+  **报告方式。** 正式运行从同一个起点拟合两种配置。预注册的配置及其检验结果在第 5 节报告；若它停止，如实写明；条目只有在修订后的配置通过全部检验时才取自修订配置，每条陈述都注明修订 1。若修订后的配置也停止，S2–S6 的所有条目都是测量边界。
+- **Start values of the minor planets (disclosure).** Variant V6 and exploration X1 need start states of Ceres, Pallas, Vesta and ten other minor planets; they are taken from JPL Horizons at t₀ as **search starts only** (the same role as the planets' approximate elements in section 3), and each body is first fitted alone to its own places. They were omitted from the table of section 3.
+  **小行星的起始值（披露）。** 变体 V6 与探索 X1 需要谷神星、智神星、灶神星及另外十颗小行星的起始状态；取自 JPL Horizons 在 t₀ 的状态，**只作搜索起点**（与第 3 节中行星近似根数的作用相同），每个天体先单独拟合自己的位置。第 3 节的表中漏列了这一项。
+
 ## 5. Results · 结果
 
 To be filled after the run.
@@ -242,6 +256,6 @@ To be filled after the run.
 
 ## 8. Exploring via chat · 对话探索
 
-`python -m astrolab explore 015-z12-solar-system-scale-and-gravity --tag <topic> --set KEY=VALUE` overrides `PARAMS` in memory (for example `--set k=3`, `--set step_d=0.5`, `--set pn_model=06`, `--set variants=[]` to skip the variants); outputs go to `explore/<date>-<topic>/` and never touch `results/`.
+`python -m astrolab explore 015-z12-solar-system-scale-and-gravity --tag <topic> --set KEY=VALUE` overrides `PARAMS` in memory (for example `--set k=3`, `--set step_d=0.5`, `--set workers=4`); outputs go to `explore/<date>-<topic>/` and never touch `results/`.
 
-`python -m astrolab explore 015-z12-solar-system-scale-and-gravity --tag <主题> --set 键=值` 在内存中覆盖 `PARAMS`（例如 `--set k=3`、`--set step_d=0.5`、`--set pn_model=06`、`--set variants=[]` 跳过变体）；输出写到 `explore/<日期>-<主题>/`，不碰 `results/`。
+`python -m astrolab explore 015-z12-solar-system-scale-and-gravity --tag <主题> --set 键=值` 在内存中覆盖 `PARAMS`（例如 `--set k=3`、`--set step_d=0.5`、`--set workers=4`）；输出写到 `explore/<日期>-<主题>/`，不碰 `results/`。
