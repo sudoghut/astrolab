@@ -1,0 +1,21 @@
+{
+ "d1_verdict": "proved",
+ "d1_inside": {
+  "AU": true,
+  "GM": true,
+  "Venus": true,
+  "EMB": true,
+  "Mars": true,
+  "Jupiter": true,
+  "Saturn": true,
+  "Uranus": true,
+  "Neptune": true
+ },
+ "d1_text": "The IAU astronomical unit (149 597 870.7 km) lies inside our 133463438-152958584 km; DE440's GM of the Sun lies inside our 9.423684e+10-1.418589e+11 km^3 s^-2; of the IAU 2009 mass ratios of the planets we state, all lie inside our route (a) intervals. Their precision rests on relativistic dynamics and spacecraft ranging.",
+ "d1_text_zh": "IAU 的天文单位（149 597 870.7 km）在我们的 133463438–152958584 km 之内；DE440 的太阳 GM 在我们的 9.423684e+10–1.418589e+11 km³ s⁻² 之内；在我们给出的行星质量比中，IAU 2009 的值全部落在路线 (a) 的区间内。它们的精度依赖相对论动力学与航天器测距。",
+ "d2_text": "Our dynamical bound on the rotation of the W1J00/W2J00 star frame, 0.49 arcsec per year, is 1959 times the Hipparcos tie to the quasars (0.25 mas per year); the two routes reach the same frame property, ours from the planets' motions alone.",
+ "d2_text_zh": "我们由动力学得到的 W1J00/W2J00 恒星参考架转动上限为每年 0.49 角秒，是依巴谷与类星体连接精度（每年 0.25 mas）的 1959 倍；两条路线到达同一个参考架性质，我们的只用行星的运动。",
+ "d3_verdict": "beyond_frontier",
+ "d3_text": "Our q interval is 2.07e-06 wide, wider than the 1.6e-7 by which a power law would mimic the relativistic advance of Mercury's perihelion: the relativistic correction lies beyond this frontier.",
+ "d3_text_zh": "我们的 q 区间宽 2.07e-06，比幂律模仿水星近日点相对论进动所需的 1.6 × 10⁻⁷ 更宽：相对论修正在这条边界之外。"
+}

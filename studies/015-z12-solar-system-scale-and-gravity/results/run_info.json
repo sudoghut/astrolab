@@ -1,0 +1,18 @@
+{
+ "study": "015-z12-solar-system-scale-and-gravity",
+ "finished_at": "2026-12-24T18:05:31+00:00",
+ "seconds": 204.73,
+ "outputs": [
+  "residuals.json",
+  "earth_path.json",
+  "orbits.json",
+  "exploration.json",
+  "dialogue.json",
+  "ledger.json",
+  "summary.json"
+ ],
+ "bytes_charged": 6838260,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}

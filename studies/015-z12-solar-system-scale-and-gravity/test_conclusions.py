@@ -173,8 +173,16 @@ def test_statements_contain_the_numbers():
     assert s["q_lo"] in led["z12.gravity_index"]["statement"] and s["q_hi"] in led["z12.gravity_index"]["statement"]
     assert s["AU_lo_km"] in led["z12.au_km"]["statement"] and s["AU_hi_km"] in led["z12.au_km"]["statement"]
     assert s["T_lo_s"] in led["z12.light_time"]["statement"]
-    assert float(s["q_lo"]) <= r["parameters"]["q"]["lo"] + 1e-8 and float(s["q_hi"]) >= r["parameters"]["q"]["hi"] - 1e-8
-    assert float(s["AU_lo_km"]) <= r["S4"]["AU_lo_km"] + 0.5 and float(s["AU_hi_km"]) >= r["S4"]["AU_hi_km"] - 0.5
+    # statements are rounded outward: never narrower than the computed interval
+    assert float(s["q_lo"]) <= r["parameters"]["q"]["lo"] and float(s["q_hi"]) >= r["parameters"]["q"]["hi"]
+    assert float(s["AU_lo_km"]) <= r["S4"]["AU_lo_km"] and float(s["AU_hi_km"]) >= r["S4"]["AU_hi_km"]
+    assert float(s["T_lo_s"]) <= r["S4"]["T_lo_s"] and float(s["T_hi_s"]) >= r["S4"]["T_hi_s"]
+    assert float(s["GM_lo"]) <= r["S5"]["GM_lo"] and float(s["GM_hi"]) >= r["S5"]["GM_hi"]
+    assert float(s["M_lo_kg"]) <= r["S5"]["M_lo_kg"] and float(s["M_hi_kg"]) >= r["S5"]["M_hi_kg"]
+    aE, eE = r["S3"]["interval"]["a_E"], r["S3"]["interval"]["e_E"]
+    assert float(s["aE_lo"]) <= aE["lo"] and float(s["aE_hi"]) >= aE["hi"]
+    assert float(s["eE_lo"]) <= eE["lo"] and float(s["eE_hi"]) >= eE["hi"]
+    assert float(s["omega_max_arcsec_yr"]) >= r["S2"]["omega_max_arcsec_yr"]
 
 
 def test_certainty_follows_the_gates():
@@ -223,8 +231,9 @@ def test_z11_comparison():
     r = load("orbits")
     c = r["z11_comparison"]
     eE = r["S3"]["interval"]["e_E"]
-    b_lo = r["S4"]["AU_lo_km"] * math.sqrt(1 - max(eE["hi"], 0) ** 2) / 1e6
-    b_hi = r["S4"]["AU_hi_km"] * math.sqrt(1 - max(eE["lo"], 0) ** 2) / 1e6
+    clamp = lambda e: min(max(e, 0.0), 1.0)
+    b_lo = r["S4"]["AU_lo_km"] * math.sqrt(1 - clamp(eE["hi"]) ** 2) / 1e6
+    b_hi = r["S4"]["AU_hi_km"] * math.sqrt(1 - clamp(eE["lo"]) ** 2) / 1e6
     assert math.isclose(c["semi_minor_mkm"][0], b_lo) and math.isclose(c["semi_minor_mkm"][1], b_hi)
     assert c["inside"] == (107.4 <= b_lo and b_hi <= 185.1)
 
