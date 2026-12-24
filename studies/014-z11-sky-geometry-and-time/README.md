@@ -380,6 +380,7 @@ Revised before any data were fetched, after an independent referee read sections
 - *Thresholds.* S2's and S3's statements are already rounded outward, so they are used as the thresholds. The distance is rounded outward to 0.1 million km.
 - *The first version.* It is still computed and saved in `results/sun_distance.json` as a comparison, with its literature κ, IERS year and Horizons ρ. It is no longer a ledger entry, and `SunDistance.lean` now holds S6. Dialogue D1 compares DE441 with S6's interval.
 - *The width.* `results/distance_s6.json` reports how far each input moves each end. κ's floor (a) moves the ends by ±35 million km; everything else together moves them by less than ±4.
+- *Entries cited.* 4.7 named "the three entries above" as the sources of κ, P and ρ; S1 supplies none of them (its T★ is reported only), so S6 cites two, S2 and S3. The epoch label "the 1730s" is the one pre-registered; S3's readings span 1727–1747.
 
 **修订 5e，S6 的实际做法（2026-12-24，S2 与 S3 的结果已知之后；log.md）。** 下面没有一条改变上面规则中的数字；每一条说明 4.2 的某一部分怎样由我们自己的条目承担。
 - *继承的析取支。* `DER` 前提要写出被引用条目的整个结论（计划 030，10.3），所以 S6 的陈述也带上 S2 与 S3 的析取支（扇形仪的尺度与稳定；LASCO C3 的成像几何与指向）。2.6 只列出 S6 新加的析取支。`z11.au` 同样如此，它的 ρ 现在引用 `z11.sun_motion`，不再是取自 Horizons 的 `O` 值。
@@ -387,6 +388,7 @@ Revised before any data were fetched, after an independent referee read sections
 - *阈值。* S2 与 S3 的陈述已经向外取整，所以直接作为阈值。距离向外取整到 0.1 百万千米。
 - *第一版。* 它仍然计算，并保存在 `results/sun_distance.json` 中作为对照，带着它的文献 κ、IERS 的年与 Horizons 的 ρ。它不再是账本条目，`SunDistance.lean` 现在写的是 S6。对话 D1 拿 DE441 与 S6 的区间比较。
 - *宽度。* `results/distance_s6.json` 报告每项输入把两端各推多远。κ 的下限 (a) 使两端移动 ±3 500 万千米；其余全部加起来不到 ±400 万千米。
+- *引用的条目。* 4.7 写的是 κ、P、ρ 来自"上面三个条目"；S1 不提供其中任何一个（它的 T★ 只报告），所以 S6 只引用 S2 与 S3 两个。时代写作"18 世纪 30 年代"是预注册的说法；S3 的读数跨 1727–1747 年。
 
 **Ledger and Lean for amendment 5.** As in 4.3, Lean checks the structure and the classes of each certain entry, not the arithmetic; numbers enter through `NUM` bindings to `results/`. New modules in `ledger/`:
 - `SkyRotation.lean` (S1): premises T_lo, T_hi as `OBS` with `NUM` bindings; (as run, amendments 5a and 5b; the plan as pre-registered named the largest residual, the accepted turn counts and a 0.02° mount condition) the rigidity pass (rms of the one rigid rotation ≤ 0.30 pixel) and the number of later nights as `OBS` with `NUM` bindings; the clock, horizon and star-steadiness conditions as atoms; conclusion "T★ in range, or clock off by more than 2 s, or the horizon misjudges the camera's turning by more than 5σ_m, or the stars move by more than 40″"; proves `certain_sufficient`.
