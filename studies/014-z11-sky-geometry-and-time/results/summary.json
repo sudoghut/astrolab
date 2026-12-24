@@ -85,6 +85,15 @@
   "obliquity_deg": 23.068,
   "certain": true
  },
+ "roemer": {
+  "stopped": true,
+  "why": "clipped fraction 0.0228 > 0.02 (README 4.7 common rule)",
+  "certain": false,
+  "PP_diagnostic_s": [
+   976.169,
+   997.988
+  ]
+ },
  "ledger_ok": true,
  "errors": []
 }

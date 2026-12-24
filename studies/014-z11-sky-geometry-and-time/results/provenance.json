@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:57:53+00:00",
+  "generated_at": "2026-12-24T14:46:09+00:00",
   "inputs": [
     {
       "source": "http",
@@ -2522,6 +2522,151 @@
       "bytes": 346094,
       "cache_key": "825b6f571c357cddc32c08b7",
       "label": "Busch 1838 OCR text (HathiTrust scan)"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/EFF.EBPP.1360.tim",
+      "retrieved_at": "2026-12-24T03:17:33+00:00",
+      "sha256": "807495620e04624d68198d9dff4991d7d93646312e8eaa5e52b37f71c8dc4a0e",
+      "bytes": 4332,
+      "cache_key": "d3f5ddd5053302db89f1a333",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 EFF.EBPP.1360.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/EFF.EBPP.1410.tim",
+      "retrieved_at": "2026-12-24T03:17:35+00:00",
+      "sha256": "d75ee37cd0ebc7828db5effd3020f59120644b546027d33d3e4116d3e712769b",
+      "bytes": 2594,
+      "cache_key": "098b64059f8523b80236e98b",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 EFF.EBPP.1410.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/EFF.EBPP.2639.tim",
+      "retrieved_at": "2026-12-24T03:17:36+00:00",
+      "sha256": "4798ff1c92e91910e699828b3c1a75877eb7cfd2c97277e11e23074ae27e6d5d",
+      "bytes": 3200,
+      "cache_key": "e5c441f2ceed5a416c2c1716",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 EFF.EBPP.2639.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/J1730-2304_dr1dr2.tim",
+      "retrieved_at": "2026-12-24T03:15:43+00:00",
+      "sha256": "0013efd8d1b806aafd6872275d16725f7a543a29b8d1f6f86dbc190bc4eb9f11",
+      "bytes": 102209,
+      "cache_key": "2e4afb8221e55923c49fcb24",
+      "note": "T-110 format check only (pre-registration not yet written)",
+      "label": "IPTA DR2 J1730-2304 J1730-2304_dr1dr2.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/J1730-2304_ppta_legacy.tim",
+      "retrieved_at": "2026-12-24T03:17:37+00:00",
+      "sha256": "d4dd97eedb25d34233aa359f8a84df63915a27e97ec6f9cd13dd183819d86947",
+      "bytes": 24078,
+      "cache_key": "29f50773d755e512a5e56b2c",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 J1730-2304_ppta_legacy.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/JBO.DFB.1400.tim",
+      "retrieved_at": "2026-12-24T03:17:38+00:00",
+      "sha256": "9fc4f919f843666572793473b3b9f652c9b77096347651f0b8b8ba6d99e02810",
+      "bytes": 1143,
+      "cache_key": "0855c1aa3f60f9f6e64445ca",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 JBO.DFB.1400.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/JBO.DFB.1520.tim",
+      "retrieved_at": "2026-12-24T03:17:39+00:00",
+      "sha256": "7aff9fc0df51f386737b45185d42f7bb76e3169b9db3856b71906b5b3af0142e",
+      "bytes": 21042,
+      "cache_key": "412d6759e9d45f5d648f3027",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 JBO.DFB.1520.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/NRT.BON.1400.tim",
+      "retrieved_at": "2026-12-24T03:17:40+00:00",
+      "sha256": "2b9eea68ddb81a9129ca0d4bce47c18e29049bf4fe5c1eb284925ee6d1bbfd70",
+      "bytes": 26286,
+      "cache_key": "3a39f4589e45de7a0e77dbdf",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 NRT.BON.1400.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/NRT.BON.1600.tim",
+      "retrieved_at": "2026-12-24T03:17:41+00:00",
+      "sha256": "20f020c979920756a53f82f37b22f1e968d5a7433716a6756c85092f220ea0de",
+      "bytes": 6678,
+      "cache_key": "8cb2cb453f161ebc45beb082",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 NRT.BON.1600.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/tims/NRT.BON.2000.tim",
+      "retrieved_at": "2026-12-24T03:17:42+00:00",
+      "sha256": "15f740fef9b5db8eeec7dfa1063dcbd651893df2dfc874f895f587ef965d7cd0",
+      "bytes": 2273,
+      "cache_key": "59a0b8c1008eec3d011c07b0",
+      "note": "T-110 cadence check (epochs only)",
+      "label": "IPTA DR2 J1730-2304 NRT.BON.2000.tim"
+    },
+    {
+      "source": "http",
+      "request": "https://bitbucket.org/psrsoft/tempo2/raw/master/T2runtime/observatory/observatories.dat",
+      "retrieved_at": "2026-12-24T14:43:35+00:00",
+      "sha256": "64c718b333d91651315fd6333ab266521099c0ee0120c1c2e2a6a4b91d6f33d1",
+      "bytes": 10633,
+      "cache_key": "d7b1894dd6b7af250688357d",
+      "label": "tempo2 observatories.dat"
+    },
+    {
+      "source": "http",
+      "request": "https://bitbucket.org/psrsoft/tempo2/raw/master/T2runtime/observatory/aliases",
+      "retrieved_at": "2026-12-24T14:43:39+00:00",
+      "sha256": "a5678d9a6028d07f30d022e7e8e436d65ef9b590cf8c6c04d7b27167ce975a03",
+      "bytes": 791,
+      "cache_key": "f5b6bc532af9191b2d527a64",
+      "label": "tempo2 observatory aliases"
+    },
+    {
+      "source": "http",
+      "request": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat",
+      "retrieved_at": "2026-12-24T14:43:42+00:00",
+      "sha256": "6cb6f5d4b819f2e568e25db4b0b26d89dedf031fdffb18bc94d40f4e94e268d7",
+      "bytes": 1352,
+      "cache_key": "b59db1ab3136db1d1d53b5bd",
+      "label": "IERS Leap_Second.dat"
+    },
+    {
+      "source": "http",
+      "request": "https://gitlab.com/IPTA/DR2/-/raw/master/release/VersionA/J1730-2304/J1730-2304.IPTADR2.TDB.par",
+      "retrieved_at": "2026-12-24T14:43:45+00:00",
+      "sha256": "1dbd49b3a0cb78716e89edae0451b277cfaeb9f473c27bd37c90fa6d37b929b7",
+      "bytes": 11337,
+      "cache_key": "192639f41479ece15c25b5de",
+      "label": "IPTA DR2 J1730-2304 TDB par (search start only)"
+    },
+    {
+      "source": "http",
+      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27399%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500@0%27&START_TIME=%271994-03-08%27&STOP_TIME=%272014-06-25%27&STEP_SIZE=%271%20d%27&VEC_TABLE=%271%27&REF_PLANE=%27FRAME%27&OUT_UNITS=%27KM-S%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27TDB%27",
+      "retrieved_at": "2026-12-24T14:44:33+00:00",
+      "sha256": "4ed2efa804c36e30a4fa2df3510f71c20d60378614f538a8e7ddaaa42b397a0f",
+      "bytes": 916255,
+      "cache_key": "8293f3b63fdc60c0075f0b5e",
+      "label": "JPL Horizons: Earth from the solar-system barycentre (search start only)"
     }
   ]
 }

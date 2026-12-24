@@ -109,7 +109,10 @@ def test_ledger_verdicts():
                      # amendment 5, S2
                      "z11.sun_motion": ("certain", None),
                      # amendment 5, S3
-                     "z11.aberration_loop": ("certain", None)}
+                     "z11.aberration_loop": ("certain", None),
+                     # amendment 6, S7 (stopped as pre-registered)
+                     "z11.roemer_chord": ("frontier", "measurement"),
+                     "z11.roemer_distance": ("frontier", "inference")}
 
 
 def test_comparison_inside():

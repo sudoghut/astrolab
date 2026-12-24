@@ -298,8 +298,8 @@
      "source": "bitbucket.org/psrsoft/tempo2 T2runtime/observatory"
     }
    ],
-   "needs": "a fit that passes the gates of README 4.8 (stopped: clipped fraction 0.0228 > 0.02 (README 4.7 common rule); before the clip the model left 2.6 ms rms, at most 28 ms (3.5 pulse periods)); a gravity-free model of the Earth's motion does not follow these arrival times to within a pulse period",
-   "needs_zh": "通过 README 4.8 各项检验的拟合（已停止：clipped fraction 0.0228 > 0.02 (README 4.7 common rule)；剔除之前模型残差 2.6 ms rms，最大 28 ms（3.5 个脉冲周期））；不用引力的地球运动模型跟不上这些到达时间，误差超过一个脉冲周期"
+   "needs": "a fit that passes the gates of README 4.8 (stopped: clipped fraction 0.0228 > 0.02 (README 4.7 common rule); before the clip the model left 2.6 ms rms, at most 28 ms (3.5 pulse periods)); the pre-registered gravity-free model of the Earth's motion does not follow these arrival times to within a pulse period",
+   "needs_zh": "通过 README 4.8 各项检验的拟合（已停止：clipped fraction 0.0228 > 0.02 (README 4.7 common rule)；剔除之前模型残差 2.6 ms rms，最大 28 ms（3.5 个脉冲周期））；预注册的、不用引力的地球运动模型跟不上这些到达时间，误差超过一个脉冲周期"
   },
   {
    "id": "z11.roemer_distance",
