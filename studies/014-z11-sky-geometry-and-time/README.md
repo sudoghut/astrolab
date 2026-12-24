@@ -126,6 +126,19 @@ Each step below is written as observation → derivation → result (plan 032 se
 - **Comparison, not input.** As in 2.1: after the run the IAU value is compared with S6's interval; if it falls outside, the certain entry is demoted and the cause is investigated before anything else. Bradley's own and Busch's values of the constant of aberration (Busch 1838: 20.2527″ from Kew, 20.1411″ combined) are compared with S3's κ; they are not inputs. Disclosure: these two values were known when this pre-registration was written; they lie 0.25–0.35″ below the value implied by the IAU constants, so a demotion of S6 is possible and will be reported as it falls.
   **对照，不是输入。** 与 2.1 相同：运行后把 IAU 的值与 S6 的区间比较；如果落在区间外，确定条目降级，先查明原因再做别的。布拉德雷本人与 Busch 得到的光行差常数（Busch 1838：Kew 得 20.2527″，合并得 20.1411″）与 S3 的 κ 比较；它们不是输入。如实说明：写这份预注册时已经知道这两个值；它们比 IAU 常数导出的值低 0.25–0.35″，所以 S6 有可能降级，结果如何就如实报告。
 
+### 2.7 The pulsar route (amendment 6) · 脉冲星路线（修订 6）
+
+> **Amendment 6 (2026-12-24, T-110, plan 032 step S7; written before any fit of pulse arrival times; the only data seen are the format checks of log.md).** A second route to the Earth–Sun distance. It measures time, not angle. The millisecond pulsar J1730-2304 lies almost in the plane of the Earth's orbit, and it has no companion. Its pulses arrive up to about 500 s earlier or later over the year, as the Earth moves toward or away from it. The swing is the width of the Earth's yearly path along the pulsar's direction, divided by c. No aberration, no κ and no Bradley enter. The two routes share only the speed of light and S2's ρ. Where they agree, the result does not rest on the systematics of either instrument.
+>
+> **修订 6（2026-12-24，T-110，计划 032 第 S7 步；写于对脉冲到达时间做任何拟合之前；看过的数据只有 log.md 中记录的格式检查）。** 通往日地距离的第二条路线。它量时间，不量角度。毫秒脉冲星 J1730-2304 几乎位于地球轨道的平面内，而且没有伴星。一年中，随着地球朝向它或远离它运动，它的脉冲最多提前或推迟约 500 s。这个摆动就是地球周年路径沿脉冲星方向的宽度除以 c。光行差、κ 与布拉德雷都不进入。两条路线共用的只有光速与 S2 的 ρ。两者一致之处，结论就不依赖任何一台仪器的系统误差。
+
+- **S7a `z11.roemer_chord`** (target: `certain`, measurement). From 1994 to 2014 (IPTA DR2), the arrival times of J1730-2304's pulses contain a part that repeats every year. Its swing PP (largest minus smallest over one year, at the middle of the span) lies between `PP_lo` and `PP_hi` seconds; **or** a station clock departed from UTC by more than 1 ms with a yearly pattern; **or** the pulsar's own pulse rate has a yearly modulation larger than 1 ms in accumulated delay. Pass conditions: the pulse numbering is unique (4.8 step 5); at most 2 % of arrival times are clipped; the simulation of 4.8 step 8 returns PP within 5σ. Otherwise the entry is a measurement frontier and the failure is reported.
+  **S7a `z11.roemer_chord`**（目标：`certain`，测量）。1994–2014 年（IPTA DR2），J1730-2304 脉冲的到达时间中有一部分每年重复。它的摆动 PP（时间段中点处一年内的最大减最小）在 `PP_lo` 与 `PP_hi` 秒之间；**或者**某个台站的时钟偏离 UTC 超过 1 ms，且偏离有周年规律；**或者**脉冲星自身的脉冲速率有周年调制，累积延迟超过 1 ms。通过条件：脉冲编号唯一（4.8 第 5 步）；剔除的到达时间不超过 2 %；4.8 第 8 步的模拟在 5σ 以内返回 PP。否则条目为测量边界，并报告失败原因。
+- **S7b `z11.roemer_distance`** (target: `certain`). From 1994 to 2014, the Earth–Sun distance averaged over the Sun's longitude lies between `R_lo` and `R_hi`. It is computed from S7a's swing by 4.8 step 9, with S2's ρ (for the shape). **Or** the Earth's yearly path is not, within `d_T = 20 000 km`, an ellipse with the Sun at a focus swept at equal areas in equal times (the **ellipse template**, `H`; the data test it, 4.8 step 7); **or** the pulsar lies more than 2° from the plane of the Earth's yearly path; **or**, between 1994–2014 and 2020, ρ changed by more than 0.1; **or** the Sun's displacement from the centre of the Earth's yearly motion has a yearly part larger than `d_S = 2 000 km`; **or** the rate of clocks on Earth relative to the pulsar changes with the year by more than 2 ms in accumulated delay; **or** one of the alternatives of the entries it cites holds.
+  **S7b `z11.roemer_distance`**（目标：`certain`）。1994–2014 年，按太阳黄经平均的日地距离在 `R_lo` 与 `R_hi` 之间。它由 S7a 的摆动按 4.8 第 9 步算出，用到 S2 的 ρ（定形状）。**或者**地球的周年路径在 `d_T = 20 000 km` 以内不是一个太阳位于焦点、按"相等时间扫过相等面积"运行的椭圆（**椭圆样式**，`H`；数据会检验它，4.8 第 7 步）；**或者**脉冲星偏离地球周年路径的平面超过 2°；**或者**从 1994–2014 年到 2020 年，ρ 的变化超过 0.1；**或者**太阳相对于地球周年运动中心的位移中，周年部分大于 `d_S = 2 000 km`；**或者**地球上的时钟相对于脉冲星的速率随年份变化，累积延迟超过 2 ms；**或者**它所引用条目的某个析取支成立。
+- **Comparison, not input.** After the run, S7b is compared with S6 (the 1730s) and with today's a√(1−e²). If S7b and S6 do not overlap, that is a finding about the systematics of one route, and it is reported before anything else. The demotion rule of 2.1 applies to S7b against today's value. The published timing solution of J1730-2304 (DR2 `.par`) and JPL's positions of the Earth are used for one thing only: to number the pulses at the start (4.8 step 4). Neither enters any result. Step 5 must show that the numbering is the only one our own model accepts.
+  **对照，不是输入。** 运行后把 S7b 与 S6（18 世纪 30 年代）以及今天的 a√(1−e²) 比较。S7b 与 S6 不重叠，就是关于其中一条路线系统误差的发现，首先报告。2.1 的降级规则对 S7b 与今天的值适用。J1730-2304 已发表的计时解（DR2 `.par`）与 JPL 的地球位置只做一件事：在开始时给脉冲编号（4.8 第 4 步）。两者都不进入任何结果。第 5 步必须证明这个编号是我们自己的模型唯一接受的编号。
+
 ## 3. Data (with size estimate) · 数据（附大小估计）
 
 | Input · 输入 | Class · 类别 | Source · 出处 | Value used · 取值 | Size · 大小 |
@@ -179,6 +192,20 @@ Every input says whether it is a raw measurement or a processed product, and whi
 Total new download for amendment 5: at most about 115 MB, within the study budget of 200 MB.
 
 修订 5 新增下载合计最多约 115 MB，在单个研究 200 MB 的预算之内。
+
+### 3.2 Data for amendment 6 · 修订 6 的数据
+
+| Input · 输入 | Source and selection · 出处与选择 | Raw or product; models used · 原始还是产品；用到的模型 | Size · 大小 |
+|---|---|---|---|
+| pulse arrival times · 脉冲到达时间 | IPTA DR2 VersionA, `release/VersionA/J1730-2304/tims/*.tim`, all ten files (Parkes, Nançay, Jodrell Bank, Effelsberg), via `ctx.http`; `TIME` lines and `-padd` flags applied as written; lines whose first word is `C` or `CC` are comments · 全部十个文件，`TIME` 行与 `-padd` 标记照写的执行；首词为 `C` 或 `CC` 的行是注释 | product of each observatory's template matching: one arrival time per observation and band, in the station's UTC, with an error; models used: the pulse template and the station clock; not used: tempo2's clock corrections (µs) · 各台站模板匹配的产品；用到的模型：脉冲模板与台站时钟；不用 tempo2 的时钟改正（微秒级） | about 190 kB · 约 190 kB |
+| station positions · 台站位置 | tempo2 `observatories.dat` (ITRF coordinates of the four sites) · 四个台站的 ITRF 坐标 | geodesy, quoted, not recomputed; enters only the daily term (at most 21 ms) · 大地测量，引用、未复算；只进入周日项（至多 21 ms） | about 30 kB · 约 30 kB |
+| leap seconds · 闰秒 | IERS `Leap_Second.dat` (TAI − UTC) | a metrological convention (the definition of UTC) · 计量约定（UTC 的定义） | about 2 kB · 约 2 kB |
+| search start only · 只作搜索起点 | DR2 `J1730-2304.IPTADR2.TDB.par` (F0, F1, DM, position, proper motion); JPL Horizons, Earth relative to the solar-system barycentre, daily 1994–2015 · DR2 的 `.TDB.par`；JPL Horizons 地球相对太阳系质心的每日位置 | not inputs: they number the pulses at the start; step 5 tests that the numbering does not depend on them · 不是输入：只在开始时给脉冲编号；第 5 步检验编号不依赖它们 | about 0.9 MB · 约 0.9 MB |
+| pulsar direction · 脉冲星方向 | the same `.par` position · 同一 `.par` 位置 | quoted (`O`); enters only the daily term, which the fit corrects (4.8 step 3) · 引用（`O`）；只进入周日项，拟合会修正它（4.8 第 3 步） | — |
+
+Total about 1.2 MB.
+
+合计约 1.2 MB。
 
 ## 4. Method · 方法
 
@@ -407,6 +434,83 @@ The tests of `tests/test_lean_arguments.py` and the study's `test_conclusions.py
 **Order and figures.** Steps are implemented and merged one at a time (plan 032 phase 2); each brings its figure drawn from its own data (plan 032 section 1.1) and the rewritten handbook section, keeping the handbook's dialogue, frontier and exploration sections.
 
 **顺序与配图。** 各步逐一实现并合并（计划 032 阶段 2）；每一步带上由它自己的数据画出的图（计划 032 第 1.1 节）与重写的手册小节，手册中的对话、边界与探索各节保留。
+
+### 4.8 Method for amendment 6 · 修订 6 的方法
+
+The common rules of 4.7 hold: one 5σ clip, at most 2 %; time in days. Time here is TT: UTC + (TAI − UTC) + 32.184 s, from the leap-second table.
+
+4.7 的共同规则照样适用：5σ 剔除一次，至多 2 %；时间以日计。这里的时间是 TT：UTC + (TAI − UTC) + 32.184 s，由闰秒表得到。
+
+1. **Arrival times.** All TOAs of the ten files, with their frequency f, error σ_i, site and system (the `-group` flag, else `-f`, else the file name). TOAs within ±15 d of the Sun's passage are dropped (near the Sun the solar wind delays low frequencies). The day of passage is found from the data: it is the day of the year on which the yearly part of a first fit with all TOAs is largest (the Earth then lies farthest from the pulsar, beyond the Sun). The same day of the year is used every year.
+   **到达时间。** 十个文件中的全部 TOA，连同频率 f、误差 σ_i、台站与系统（取 `-group` 标记，没有则取 `-f`，再没有则取文件名）。太阳经过前后 ±15 d 以内的 TOA 删去（靠近太阳时，太阳风会推迟低频信号）。经过日由数据定出：用全部 TOA 做第一次拟合，取周年部分最大的那一天（此时地球离脉冲星最远，在太阳的另一侧）。每年用同一天。
+2. **What a pulse number means (`M`).** The pulsar emits pulse N at its own time τ with N = φ₀ + F₀τ + ½F₁τ². The pulse reaches the site at TT time t, with t = τ + Δ(t). No law of motion enters: Δ is written as a sum of terms of fixed shapes with free sizes, and the data decide them.
+   **脉冲编号的含义（`M`）。** 脉冲星在它自己的时间 τ 发出第 N 个脉冲，N = φ₀ + F₀τ + ½F₁τ²。脉冲在 TT 时刻 t 到达台站，t = τ + Δ(t)。这里不用任何运动定律：Δ 写成若干形状固定、大小自由的项之和，大小由数据决定。
+3. **The terms of Δ.**
+   - *yearly:* harmonics 1–6 of a free period P_Y, each with a sine and a cosine, and each of those with a slope in (t − t_mid). The slopes absorb a slow turn of the pulsar's direction; PP is evaluated at t_mid.
+   - *monthly:* harmonics 1–2 of a free period P_M (the Earth swings around the centre of its yearly motion with the Moon).
+   - *slow:* Legendre polynomials of degree 3–10 over the span (degrees 0–2 are φ₀, F₀, F₁). They absorb the Sun's slow drift about the centre of the solar system.
+   - *daily:* −(site vector · n̂)/c. The site vector is the ITRF position rotated by the Earth rotation angle, with UT1 ≈ UTC (|UT1 − UTC| < 0.9 s, at most 1.4 µs here). n̂ is the `.par` direction, corrected by two fitted angles and their slopes in time.
+   - *dispersion:* D/f², one D for all data. Plus one constant offset per system, except the first.
+   - *other periods:* sinusoids found in the residuals (step 6).
+   **Δ 的各项。**
+   - *周年项：* 自由周期 P_Y 的 1–6 次谐波，各有正弦与余弦，每一个再带一个对 (t − t_mid) 的斜率。斜率吸收脉冲星方向的缓慢转动；PP 在 t_mid 处计算。
+   - *月项：* 自由周期 P_M 的 1–2 次谐波（地球随月球绕其周年运动的中心摆动）。
+   - *缓慢项：* 在整个时间段上 3–10 阶的勒让德多项式（0–2 阶就是 φ₀、F₀、F₁）。它们吸收太阳绕太阳系中心的缓慢漂移。
+   - *周日项：* −(台站矢量 · n̂)/c。台站矢量是 ITRF 位置按地球自转角转动后的结果，取 UT1 ≈ UTC（|UT1 − UTC| < 0.9 s，在这里至多 1.4 µs）。n̂ 是 `.par` 方向，再用两个拟合角及其随时间的斜率修正。
+   - *色散：* D/f²，全部数据用同一个 D。另外每个系统一个常数偏移（第一个系统除外）。
+   - *其他周期：* 在残差中找到的正弦项（第 6 步）。
+4. **Numbering the pulses (search start).** With the `.par` values and JPL's Earth positions, the predicted phase of every TOA is computed; the per-system offset is removed by a circular mean; N_i is the nearest integer. This is the only use of the `.par` file and of JPL.
+   **给脉冲编号（搜索起点）。** 用 `.par` 的数值与 JPL 的地球位置算出每个 TOA 的预测相位；用圆周平均去掉每个系统的偏移；N_i 取最近的整数。这是 `.par` 文件与 JPL 的唯一用处。
+5. **Our own model, and uniqueness.** With N_i fixed, the model of steps 2–3 is fitted by least squares to the times t_i (weights 1/σ_i², the errors of each system scaled once so that its χ²/dof = 1). Pass conditions for "unique": (i) after the fit, every residual is below 0.25 of the pulse period; (ii) at every gap of more than 30 d, adding +1 or −1 to all later N_i and refitting raises χ² by more than 100. If either fails, S7a is a frontier.
+   **我们自己的模型与唯一性。** N_i 固定后，用最小二乘把第 2–3 步的模型拟合到时刻 t_i（权重 1/σ_i²；每个系统的误差缩放一次，使其 χ²/dof = 1）。"唯一"的通过条件：(i) 拟合后每个残差都小于脉冲周期的 0.25；(ii) 在每个超过 30 d 的空档处，把之后所有的 N_i 加 +1 或 −1 再拟合，χ² 增加都超过 100。任一条不满足，S7a 就是边界。
+6. **Other periods.** A periodogram of the residuals (periods 20 d to 4 yr, leaving out ±2 % around the yearly harmonics) is searched; the strongest sinusoid is added if its amplitude exceeds 5σ; the model is refitted; the search repeats, at most 20 times. Each period found is reported.
+   **其他周期。** 在残差的周期图中搜索（周期 20 d 至 4 yr，避开周年各次谐波 ±2 % 的范围）；最强的正弦项若振幅超过 5σ 就加入；重新拟合；重复搜索，至多 20 次。找到的每个周期都报告。
+7. **The swing, and the template tested.** A(t) is the yearly part at t_mid; PP = max A − min A over one period, on a grid of 0.01 d. σ_PP comes from 2 000 draws of the fit's covariance. The ellipse template is tested by fitting an ellipse instead of the harmonics: a·cos β, e, the perihelion's direction, the time of perihelion, P_Y and equal areas in equal times. The largest difference between the two yearly curves, times c, is reported against d_T. The fitted e and the ellipse's own b are reported, not used.
+   **摆动，以及对样式的检验。** A(t) 是 t_mid 处的周年部分；在 0.01 d 的网格上取一个周期内的 PP = max A − min A。σ_PP 由拟合协方差的 2 000 次抽样得到。椭圆样式的检验：把谐波换成椭圆来拟合，参数为 a·cos β、e、近日点方向、过近日点时刻、P_Y，并要求相等时间扫过相等面积。两条周年曲线的最大差乘以 c，与 d_T 比较并报告。拟合出的 e 与椭圆自己的 b 只报告，不使用。
+8. **Floors and simulation.** Floor (a): the model fitted to each half of the span (split at t_mid) gives PP₁ and PP₂; the floor is |PP₁ − PP₂|, the rule of S3. Floor (b): the largest change of PP when the harmonics go to 1–8 and the Legendre degree to 14. The interval is PP ± (5σ_PP + floor (a) + floor (b)). Simulation: arrival times made from the fitted model plus Gaussian noise of the scaled errors, refitted from the same numbering, must return PP within 5σ_PP.
+   **下限与模拟。** 下限 (a)：把模型分别拟合到时间段的两半（在 t_mid 处分开），得到 PP₁ 与 PP₂；下限取 |PP₁ − PP₂|，与 S3 的规则相同。下限 (b)：把谐波改为 1–8 次、勒让德阶数改为 14 时 PP 的最大变化。区间为 PP ±（5σ_PP + 下限 (a) + 下限 (b)）。模拟：用拟合模型加上按缩放后误差的高斯噪声造出到达时间，从同一编号重新拟合，必须在 5σ_PP 以内返回 PP。
+9. **From the swing to the distance (`M` with the template).** For an ellipse with the Sun at a focus, the width W of the path in any direction in its plane lies between 2b and 2a, and the distance averaged over the Sun's longitude is b = a√(1 − e²). So b lies between √(1 − e²)·W/2 and W/2. The steps:
+   - The pulsar's direction is at latitude β to the plane of the path, so W = c·PP_R / cos β.
+   - PP_R, the part of PP due to the path, differs from PP by at most 4 ms (twice the clock disjunct of S7b).
+   - |β| ≤ β_max = 2°, the size named in S7b. Neither the timing nor S2 can measure β: S2's frame is LASCO's own, not tied to the stars' catalogue directions, and the yearly delay contains β only through cos β, together with the size of the path.
+   - e ≤ e_max = (√ρ_hi − 1)/(√ρ_hi + 1), from equal areas in equal times, with ρ_hi = S2's ρ_hi + 0.1.
+   - The template's tolerance enters twice (once for the width, once for the average), d_S once. d_M is the Earth's monthly swing, measured: c times the sum of the monthly amplitudes, divided by cos β_max.
+   - R_lo = √(1 − e_max²)·[c(PP_lo − 4 ms)/2] − 2d_T − d_S − d_M, and R_hi = c(PP_hi + 4 ms)/(2 cos β_max) + 2d_T + d_S + d_M.
+   - Both are rounded outward to 0.01 million km.
+   **从摆动到距离（`M` 加样式）。** 对于太阳位于焦点的椭圆，路径在其平面内任一方向上的宽度 W 介于 2b 与 2a 之间，而按太阳黄经平均的距离是 b = a√(1 − e²)。所以 b 介于 √(1 − e²)·W/2 与 W/2 之间。步骤如下：
+   - 脉冲星方向与路径平面的夹角是黄纬 β，所以 W = c·PP_R / cos β。
+   - PP_R 是 PP 中由路径造成的部分，与 PP 之差至多 4 ms（S7b 时钟析取支的两倍）。
+   - |β| ≤ β_max = 2°，即 S7b 点名的大小。计时与 S2 都测不出 β：S2 的参考架是 LASCO 自己的，没有与星表方向相连；周年延迟只通过 cos β 含有 β，而且与路径的大小乘在一起。
+   - e ≤ e_max = (√ρ_hi − 1)/(√ρ_hi + 1)，由"相等时间扫过相等面积"得到，ρ_hi = S2 的 ρ_hi + 0.1。
+   - 样式的容差进入两次（一次在宽度，一次在平均），d_S 进入一次。d_M 是地球的月摆动，由测量得到：c 乘以各月项振幅之和，再除以 cos β_max。
+   - R_lo = √(1 − e_max²)·[c(PP_lo − 4 ms)/2] − 2d_T − d_S − d_M，R_hi = c(PP_hi + 4 ms)/(2 cos β_max) + 2d_T + d_S + d_M。
+   - 两者都向外取整到 0.01 百万千米。
+10. **Reported with it, not ledger entries.**
+    - The pulsar's direction from the daily term alone (the two fitted angles), against the `.par` value.
+    - P_Y against S2's P.
+    - P_M.
+    - The periods of step 6.
+    - The ellipse's e and b from step 7.
+    - The pulsar's ecliptic latitude in the catalogue (quoted), against the 2° of S7b.
+    - The two halves.
+    **一同报告、不是账本条目的。**
+    - 只由周日项得到的脉冲星方向（两个拟合角），与 `.par` 的值对照。
+    - P_Y 与 S2 的 P 对照。
+    - P_M。
+    - 第 6 步找到的周期。
+    - 第 7 步椭圆的 e 与 b。
+    - 星表中脉冲星的黄纬（引用），与 S7b 的 2° 对照。
+    - 两半各自的结果。
+11. **Ledger and Lean.**
+    - `RoemerChord.lean` takes the shape of `SunMotion.lean`: an `O` measurement with its two instrument disjuncts.
+    - `RoemerDistance.lean` cites `z11.roemer_chord` and `z11.sun_motion` by `DER`. It carries the template as `H` and the epoch, Sun and clock alternatives as named disjuncts. It proves `final`, `consistent`, `alone_insufficient`, one `*_needed` per premise, and `certain_sufficient`.
+    - The thresholds: PP to 0.001 s outward; ρ as in S6.
+    - If S7a stops, S7b becomes a frontier entry, and the reason is reported.
+    **账本与 Lean。**
+    - `RoemerChord.lean` 仿照 `SunMotion.lean` 的形状：一个 `O` 测量，带两个仪器析取支。
+    - `RoemerDistance.lean` 以 `DER` 引用 `z11.roemer_chord` 与 `z11.sun_motion`。它把样式作为 `H`，把时代、太阳、时钟三种可能作为点名的析取支。它证明 `final`、`consistent`、`alone_insufficient`、每个前提各一个 `*_needed`，以及 `certain_sufficient`。
+    - 阈值：PP 向外取到 0.001 s；ρ 同 S6。
+    - 若 S7a 停止，S7b 就成为边界条目，并报告原因。
 
 ## 5. Results · 结果
 
