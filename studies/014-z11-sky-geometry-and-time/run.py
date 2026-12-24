@@ -639,9 +639,9 @@ def roemer_entries(s7):
                    {"class": "O", "what": "ITRF site positions (tempo2 observatories.dat), quoted",
                     "what_zh": "ITRF 台站位置（tempo2 observatories.dat），引用",
                     "source": "bitbucket.org/psrsoft/tempo2 T2runtime/observatory"}],
-        "needs": f"a fit that passes the gates of README 4.8 (stopped: {why}{detail}); a gravity-free model of the "
+        "needs": f"a fit that passes the gates of README 4.8 (stopped: {why}{detail}); the pre-registered gravity-free model of the "
                  f"Earth's motion does not follow these arrival times to within a pulse period",
-        "needs_zh": f"通过 README 4.8 各项检验的拟合（已停止：{why}{detail_zh}）；不用引力的地球运动模型跟不上这些到达时间，"
+        "needs_zh": f"通过 README 4.8 各项检验的拟合（已停止：{why}{detail_zh}）；预注册的、不用引力的地球运动模型跟不上这些到达时间，"
                     f"误差超过一个脉冲周期"}
     dist = {
         "id": "z11.roemer_distance", "kind": "frontier", "frontier": "inference",
