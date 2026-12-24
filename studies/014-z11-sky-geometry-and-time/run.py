@@ -606,6 +606,57 @@ def sun_motion_entry(s2):
     return entry
 
 
+def _s7_module():
+    spec = importlib.util.spec_from_file_location("z11_s7_pulsar", Path(__file__).with_name("s7_pulsar.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def roemer_entries(s7):
+    """Amendment 6 (README 2.7, 4.8): z11.roemer_chord and z11.roemer_distance. The pre-registered run stops
+    or fails a pass condition, so both are frontier entries; the Lean modules of 4.8 step 11 are written only
+    for a run that passes."""
+    if s7["stopped"]:
+        why = s7["why"]
+    else:
+        why = ("pass conditions: unique numbering " + str(s7["unique"]["pass_i"] and s7["unique"]["pass_ii"])
+               + f", clipped {s7['clipped_fraction']:.4f}, simulation {s7['simulation']['within_5sigma']}")
+    bc = s7.get("before_clip") or {}
+    detail = (f"; before the clip the model left {bc['rms_ms']:.1f} ms rms, at most {bc['max_abs_ms']:.0f} ms "
+              f"({bc['max_abs_turn']:.1f} pulse periods)") if bc else ""
+    detail_zh = (f"；剔除之前模型残差 {bc['rms_ms']:.1f} ms rms，最大 {bc['max_abs_ms']:.0f} ms"
+                 f"（{bc['max_abs_turn']:.1f} 个脉冲周期）") if bc else ""
+    chord = {
+        "id": "z11.roemer_chord", "kind": "frontier", "frontier": "measurement",
+        "statement": "Target: the swing PP of the yearly part of the arrival times of the pulsar J1730-2304, 1994-2014, "
+                     "from a model of the Earth's motion that uses no law of gravitation (README 2.7 S7a).",
+        "statement_zh": "目标：在不用任何引力定律的地球运动模型下，得到 1994–2014 年脉冲星 J1730-2304 到达时间周年部分的摆动 PP"
+                        "（README 2.7 S7a）。",
+        "inputs": [{"class": "O", "what": "IPTA DR2 VersionA arrival times of J1730-2304 (ten tim files)",
+                    "what_zh": "IPTA DR2 VersionA 中 J1730-2304 的到达时间（十个 tim 文件）",
+                    "source": "gitlab.com/IPTA/DR2 release/VersionA/J1730-2304/tims"},
+                   {"class": "O", "what": "ITRF site positions (tempo2 observatories.dat), quoted",
+                    "what_zh": "ITRF 台站位置（tempo2 observatories.dat），引用",
+                    "source": "bitbucket.org/psrsoft/tempo2 T2runtime/observatory"}],
+        "needs": f"a fit that passes the gates of README 4.8 (stopped: {why}{detail}); a gravity-free model of the "
+                 f"Earth's motion does not follow these arrival times to within a pulse period",
+        "needs_zh": f"通过 README 4.8 各项检验的拟合（已停止：{why}{detail_zh}）；不用引力的地球运动模型跟不上这些到达时间，"
+                    f"误差超过一个脉冲周期"}
+    dist = {
+        "id": "z11.roemer_distance", "kind": "frontier", "frontier": "inference",
+        "statement": "Target: the Earth-Sun distance averaged over the Sun's longitude, 1994-2014, from the swing of "
+                     "z11.roemer_chord and S2's rho, under an ellipse template of 20 000 km (README 2.7 S7b).",
+        "statement_zh": "目标：由 z11.roemer_chord 的摆动与 S2 的 ρ，在 20 000 km 的椭圆样式下，得到 1994–2014 年按太阳黄经平均的"
+                        "日地距离（README 2.7 S7b）。",
+        "inputs": [{"class": "DER", "ref": "z11.roemer_chord"}, {"class": "DER", "ref": "z11.sun_motion"},
+                   {"class": "H", "what": "the Earth's yearly path is, within 20 000 km, an ellipse with the Sun at a focus "
+                                          "swept at equal areas in equal times",
+                    "what_zh": "地球的周年路径在 20 000 km 以内是一个太阳位于焦点、相等时间扫过相等面积的椭圆"}],
+        "needs": "a certain z11.roemer_chord", "needs_zh": "确定的 z11.roemer_chord"}
+    return [chord, dist]
+
+
 def _s3_module():
     spec = importlib.util.spec_from_file_location("z11_s3_bradley", Path(__file__).with_name("s3_bradley.py"))
     mod = importlib.util.module_from_spec(spec)
@@ -856,6 +907,19 @@ def main(ctx):
     dlg["d1_verdict"] = "extended" if (dlg["d1_rbar_inside"] and dlg["d1_q_inside"]) else "refuted"
     ctx.save("dialogue", {"params": dict(PARAMS), **dlg})
 
+    # ---- amendment 6, S7: the pulsar route (README 2.7, 3.2, 4.8) ----
+    s7mod = _s7_module()
+
+    def fetch(url, label, max_bytes):
+        return Path(ctx.http(url, label=label, max_bytes=int(max_bytes))).read_text(encoding="utf-8", errors="replace")
+    st2 = s2["statement"]
+    s7 = s7mod.run_s7(fetch, st2, s2_P_d=0.5 * (st2["P_lo_d"] + st2["P_hi_d"]))
+    s7["comparison"] = {"s6_mkm": [lo6, hi6], "semi_minor_km": semi_minor,
+                        "note": "made after the computation; none of these values is an input"}
+    ctx.log(f"S7: stopped {s7['stopped']} ({s7.get('why')}); diagnostics PP "
+            f"{(s7.get('diagnostics') or {}).get('PP_min_s')} .. {(s7.get('diagnostics') or {}).get('PP_max_s')} s")
+    ctx.save("roemer", s7)
+
     fw = L.load_framework(ctx.path.parent / "013-z00-zero-assumption-framework" / "framework.yaml")
     led = z11_ledger(fw["version"], {"statement_lo_mkm": lo6, "statement_hi_mkm": hi6, "au_statement_hi_mkm": au6,
                                      "w_kms": w, "omega_arcsec_per_yr": om, "epoch_dP_d": PARAMS["epoch_dP_d"],
@@ -865,6 +929,7 @@ def main(ctx):
     led["entries"].append(sky_rotation_entry(s1))
     led["entries"].append(sun_motion_entry(s2))
     led["entries"].append(aberration_loop_entry(s3))
+    led["entries"] += roemer_entries(s7)
     ctx.save("ledger", led)
     ledgers = L.load_ledgers(ctx.path.parent)
     ledgers[ctx.path.name] = led  # an explore run writes elsewhere: check the ledger it just built
@@ -889,6 +954,9 @@ def main(ctx):
                                    {"kappa_arcsec": [s3["statement"]["kappa_lo"], s3["statement"]["kappa_hi"]],
                                     "kappa": round(s3["kappa"], 4), "P_Y_d": round(s3["P_Y"], 3),
                                     "obliquity_deg": round(s3["obliquity_deg"], 3), "certain": s3["certain"]}),
+               "roemer": {"stopped": s7["stopped"], "why": s7.get("why"), "certain": False,
+                          "PP_diagnostic_s": ([round(s7["diagnostics"]["PP_min_s"], 3), round(s7["diagnostics"]["PP_max_s"], 3)]
+                                              if s7.get("diagnostics") else None)},
                "ledger_ok": not errors, "errors": errors}
     ctx.save("summary", summary)
     return summary

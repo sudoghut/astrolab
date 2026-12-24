@@ -983,3 +983,80 @@ def test_s6_epoch_partly_tested_by_s3_period():
     s3 = load("aberration_loop")
     assert r["P_Y_s3_d"] == s3["P_Y"]
     assert r["P_Y_s3_in_epoch_interval"] == (r["inputs"]["year_lo_d"] <= s3["P_Y"] <= r["inputs"]["year_hi_d"])
+
+
+# ---- amendment 6, S7: the pulsar route (README 2.7, 3.2, 4.8) ----
+PINNED_S7 = {"SUN_GAP_D": 15.0, "N_HARM": 6, "N_HARM_B": 8, "LEG_DEG": 10, "LEG_DEG_B": 14, "N_MONTH": 2,
+             "GAP_D": 30.0, "GAP_DCHI2": 100.0, "MAX_RESID_TURN": 0.25, "SEARCH_P_D": (20.0, 4 * 365.25),
+             "SEARCH_GUARD": 0.02, "SEARCH_MAX": 20, "SEARCH_NSIG": 5.0, "CLIP_NSIG": 5.0, "CLIP_MAX": 0.02,
+             "D_T_KM": 20000.0, "D_S_KM": 2000.0, "CLOCK_PP_S": 0.004, "BETA_MAX_DEG": 2.0, "EPOCH_DRHO": 0.1}
+
+
+def s7_module():
+    spec = importlib.util.spec_from_file_location("z11_s7", HERE / "s7_pulsar.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_s7_preregistered_values():
+    mod = s7_module()
+    for k, v in PINNED_S7.items():
+        assert getattr(mod, k) == v, k
+    assert mod.PAR_URL.endswith(".TDB.par")  # the TCB par would misnumber by hundreds of pulses
+    assert len(mod.TIM_FILES) == 10
+
+
+def test_s7_tim_parser_rules():
+    mod = s7_module()
+    text = ("FORMAT 1\nC skipped 1400.0 55000.1 1.0 g\nCC ?skipped 1400.0 55000.1 1.0 g\n"
+            "a 1400.0 55000.5 2.0 g -group X -padd 0.1\nTIME +1\nb 1400.0 55001.5 2.0 g -group X\nTIME -1\n"
+            "c 1400.0 55002.5 2.0 g -sys Y\n")
+    t = mod.parse_tim(text, "f")
+    assert [x["sys"] for x in t] == ["X", "X", "Y"]
+    assert abs(t[1]["frac"] - (0.5 + 1 / 86400)) < 1e-12 and abs(t[2]["frac"] - 0.5) < 1e-12
+    assert t[0]["padd"] == 0.1
+
+
+def test_s7_search_start_numbers_cleanly():
+    r = load("roemer")
+    s = r["search"]
+    assert s["n_toas"] == 648 and s["systems"] == 18
+    # the published solution and JPL's Earth leave every TOA well within half a pulse
+    assert s["wrapped_max_turn"] < 0.25 and s["wrapped_rms_turn"] < 0.02
+
+
+def test_s7_stops_as_preregistered_and_entries_are_frontiers():
+    r = load("roemer")
+    led = load("ledger")
+    ents = {e["id"]: e for e in led["entries"]}
+    chord, dist = ents["z11.roemer_chord"], ents["z11.roemer_distance"]
+    assert chord["kind"] == "frontier" and chord["frontier"] == "measurement" and "lean" not in chord
+    assert dist["kind"] == "frontier" and dist["frontier"] == "inference" and "lean" not in dist
+    assert {"class": "DER", "ref": "z11.roemer_chord"} in dist["inputs"]
+    if r["stopped"]:
+        assert r["clipped_fraction"] > PINNED_S7["CLIP_MAX"]
+        assert "stopped" in chord["needs"]
+        bc = r["before_clip"]
+        # the reason in words: a gravity-free model does not follow the arrival times to within a pulse
+        assert bc["max_abs_turn"] > PINNED_S7["MAX_RESID_TURN"]
+        assert f"{bc['rms_ms']:.1f} ms" in chord["needs"]
+    summ = load("summary")
+    assert summ["roemer"]["certain"] is False
+
+
+def test_s7_diagnostics_reported_not_used():
+    r = load("roemer")
+    if not r["stopped"]:
+        pytest.skip("the pre-registered run passed")
+    d = r["diagnostics"]
+    assert len(d["configs"]) == len(s7_module().DIAG_CONFIGS)
+    pps = [c["PP_s"] for c in d["configs"]]
+    assert d["PP_min_s"] == min(pps) and d["PP_max_s"] == max(pps)
+    # no variant brings every residual within a quarter pulse: the stop is not a matter of one setting
+    assert all(c["max_abs_turn"] > PINNED_S7["MAX_RESID_TURN"] for c in d["configs"])
+    # the swing itself is near 2 x 499 s in every variant (|beta| small): 0.1 s to 25 s spread, reported only
+    assert all(950 < p < 1010 for p in pps)
+    led = load("ledger")
+    text = json.dumps([e for e in led["entries"] if e["id"].startswith("z11.roemer")])
+    assert "PP_min" not in text and str(round(d["PP_max_s"], 3)) not in text

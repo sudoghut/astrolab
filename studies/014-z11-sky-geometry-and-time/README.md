@@ -132,8 +132,8 @@ Each step below is written as observation → derivation → result (plan 032 se
 >
 > **修订 6（2026-12-24，T-110，计划 032 第 S7 步；写于对脉冲到达时间做任何拟合之前；看过的数据只有 log.md 中记录的格式检查）。** 通往日地距离的第二条路线。它量时间，不量角度。毫秒脉冲星 J1730-2304 几乎位于地球轨道的平面内，而且没有伴星。一年中，随着地球朝向它或远离它运动，它的脉冲最多提前或推迟约 500 s。这个摆动就是地球周年路径沿脉冲星方向的宽度除以 c。光行差、κ 与布拉德雷都不进入。两条路线共用的只有光速与 S2 的 ρ。两者一致之处，结论就不依赖任何一台仪器的系统误差。
 
-- **S7a `z11.roemer_chord`** (target: `certain`, measurement). From 1994 to 2014 (IPTA DR2), the arrival times of J1730-2304's pulses contain a part that repeats every year. Its swing PP (largest minus smallest over one year, at the middle of the span) lies between `PP_lo` and `PP_hi` seconds; **or** a station clock departed from UTC by more than 1 ms with a yearly pattern; **or** the pulsar's own pulse rate has a yearly modulation larger than 1 ms in accumulated delay. Pass conditions: the pulse numbering is unique (4.8 step 5); at most 2 % of arrival times are clipped; the simulation of 4.8 step 8 returns PP within 5σ. Otherwise the entry is a measurement frontier and the failure is reported.
-  **S7a `z11.roemer_chord`**（目标：`certain`，测量）。1994–2014 年（IPTA DR2），J1730-2304 脉冲的到达时间中有一部分每年重复。它的摆动 PP（时间段中点处一年内的最大减最小）在 `PP_lo` 与 `PP_hi` 秒之间；**或者**某个台站的时钟偏离 UTC 超过 1 ms，且偏离有周年规律；**或者**脉冲星自身的脉冲速率有周年调制，累积延迟超过 1 ms。通过条件：脉冲编号唯一（4.8 第 5 步）；剔除的到达时间不超过 2 %；4.8 第 8 步的模拟在 5σ 以内返回 PP。否则条目为测量边界，并报告失败原因。
+- **S7a `z11.roemer_chord`** (target: `certain`, measurement). From 1994 to 2014 (IPTA DR2), the arrival times of J1730-2304's pulses contain a part that repeats every year. Its swing PP (largest minus smallest over one year, at the middle of the span) lies between `PP_lo` and `PP_hi` seconds; **or** a station clock departed from UTC by more than 1 ms with a yearly pattern; **or** the pulsar's own pulse rate has a yearly modulation larger than 1 ms in accumulated delay. Pass conditions: the pulse numbering is unique (4.8 step 5); at most 2 % of arrival times are clipped; the simulation of 4.8 step 8 returns PP within 5σ. Otherwise the entry is a measurement frontier and the failure is reported. *The run stopped (more than 2 % clipped); see 5.6.*
+  **S7a `z11.roemer_chord`**（目标：`certain`，测量）。1994–2014 年（IPTA DR2），J1730-2304 脉冲的到达时间中有一部分每年重复。它的摆动 PP（时间段中点处一年内的最大减最小）在 `PP_lo` 与 `PP_hi` 秒之间；**或者**某个台站的时钟偏离 UTC 超过 1 ms，且偏离有周年规律；**或者**脉冲星自身的脉冲速率有周年调制，累积延迟超过 1 ms。通过条件：脉冲编号唯一（4.8 第 5 步）；剔除的到达时间不超过 2 %；4.8 第 8 步的模拟在 5σ 以内返回 PP。否则条目为测量边界，并报告失败原因。*运行停止了（剔除超过 2 %）；见 5.6。*
 - **S7b `z11.roemer_distance`** (target: `certain`). From 1994 to 2014, the Earth–Sun distance averaged over the Sun's longitude lies between `R_lo` and `R_hi`. It is computed from S7a's swing by 4.8 step 9, with S2's ρ (for the shape). **Or** the Earth's yearly path is not, within `d_T = 20 000 km`, an ellipse with the Sun at a focus swept at equal areas in equal times (the **ellipse template**, `H`; the data test it, 4.8 step 7); **or** the pulsar lies more than 2° from the plane of the Earth's yearly path; **or**, between 1994–2014 and 2020, ρ changed by more than 0.1; **or** the Sun's displacement from the centre of the Earth's yearly motion has a yearly part larger than `d_S = 2 000 km`; **or** the rate of clocks on Earth relative to the pulsar changes with the year by more than 2 ms in accumulated delay; **or** one of the alternatives of the entries it cites holds.
   **S7b `z11.roemer_distance`**（目标：`certain`）。1994–2014 年，按太阳黄经平均的日地距离在 `R_lo` 与 `R_hi` 之间。它由 S7a 的摆动按 4.8 第 9 步算出，用到 S2 的 ρ（定形状）。**或者**地球的周年路径在 `d_T = 20 000 km` 以内不是一个太阳位于焦点、按"相等时间扫过相等面积"运行的椭圆（**椭圆样式**，`H`；数据会检验它，4.8 第 7 步）；**或者**脉冲星偏离地球周年路径的平面超过 2°；**或者**从 1994–2014 年到 2020 年，ρ 的变化超过 0.1；**或者**太阳相对于地球周年运动中心的位移中，周年部分大于 `d_S = 2 000 km`；**或者**地球上的时钟相对于脉冲星的速率随年份变化，累积延迟超过 2 ms；**或者**它所引用条目的某个析取支成立。
 - **Comparison, not input.** After the run, S7b is compared with S6 (the 1730s) and with today's a√(1−e²). If S7b and S6 do not overlap, that is a finding about the systematics of one route, and it is reported before anything else. The demotion rule of 2.1 applies to S7b against today's value. The published timing solution of J1730-2304 (DR2 `.par`) and JPL's positions of the Earth are used for one thing only: to number the pulses at the start (4.8 step 4). Neither enters any result. Step 5 must show that the numbering is the only one our own model accepts.
@@ -662,6 +662,34 @@ Run 2026-12-24 under amendment 5e (`results/distance_s6.json`; ledger entry `z11
 | S3's own period against the widened year · S3 自己的周期与加宽的年 | 365.278 ± 0.051 d, inside · 在区间内 |
 | comparison (not inputs) · 对照（不是输入） | today's a√(1−e²) 149.58 million km: inside; DE441's 1900 average 149.577: inside (D1 extended); the first version's 148.0–151.5 (literature κ, 1900): inside · 都在区间内 |
 | verdict · 判定 | `z11.sun_distance` certain (DER S2, S3; L K02; M) · 确定 |
+
+### 5.6 S7: the pulsar route (amendment 6) · S7：脉冲星路线（修订 6）
+
+Run 2026-12-24 (`results/roemer.json`; ledger entries `z11.roemer_chord`, `z11.roemer_distance`). **Both are frontiers: the pre-registered fit stopped.** · 2026-12-24 运行。**两个条目都是边界：预注册的拟合停止了。**
+
+- **Search start (4.8 step 4).** 648 arrival times, 18 systems, MJD 49421–56830. With the TDB par file and JPL's Earth, every arrival time lies within 0.11 pulse of the predicted one (0.0084 rms, 69 µs). The numbering is not in doubt for a gravitational ephemeris.
+  **搜索起点（4.8 第 4 步）。** 648 个到达时间，18 个系统，MJD 49421–56830。用 TDB 的 par 文件与 JPL 的地球位置，每个到达时间离预测值都在 0.11 个脉冲以内（rms 0.0084，69 µs）。对引力历表来说，编号没有疑问。
+- **Our own model (steps 1–6).** The Sun's passage falls on day 348 of the year; 35 arrival times within 15 d of it are dropped. After the fit, with 13 other periods found, the residuals are 2.57 ms rms and at most 28.2 ms (3.47 pulse periods); 13.5 % are beyond a quarter pulse. The one 5σ clip would remove 2.28 % > 2 %. By the common rule of 4.7 the step stops. Condition (i) of step 5 would also fail.
+  **我们自己的模型（第 1–6 步）。** 太阳经过日是一年中的第 348 天，前后 15 d 以内的 35 个到达时间删去。拟合（找到 13 个其他周期）之后，残差 2.57 ms rms，最大 28.2 ms（3.47 个脉冲周期）；13.5 % 超过四分之一脉冲。一次 5σ 剔除会删去 2.28 % > 2 %。按 4.7 的共同规则，这一步停止。第 5 步的条件 (i) 也不会满足。
+- **Entries.** `z11.roemer_chord` is a measurement frontier. `z11.roemer_distance` is an inference frontier, because the ellipse template (`H`) lies on its chain; it needs a certain chord. No Lean module is written (4.8 step 11 writes them only for a run that passes).
+  **条目。** `z11.roemer_chord` 是测量边界。`z11.roemer_distance` 是推理边界，因为椭圆样式（`H`）在它的推理链上；它需要一个确定的弦。没有写 Lean 模块（4.8 第 11 步只为通过的运行写）。
+- **After the stop (reported, not used; not pre-registered).** The same steps under other settings:
+  **停止之后（只报告，不使用；未预注册）。** 同样的步骤，换用其他设置：
+
+| Setting · 设置 | rms (ms) | max (pulses · 脉冲) | clip · 剔除 | PP (s) | P_Y (d) |
+|---|---|---|---|---|---|
+| slow degree 10 · 缓慢项 10 阶 (pre-registered · 预注册) | 2.57 | 3.5 | 2.3 % | 997.27 | 365.14 |
+| slow degree 14 · 缓慢项 14 阶 | 2.22 | 2.5 | 1.6 % | 997.90 | 365.36 |
+| slow degree 20 · 缓慢项 20 阶 | 2.63 | 4.1 | 2.0 % | 997.78 | 365.38 |
+| slow degree 26 · 缓慢项 26 阶 | 1.86 | 1.8 | 1.1 % | 997.95 | 365.19 |
+| slow degree 20, daily term fixed · 缓慢项 20 阶，周日项固定 | 2.30 | 4.4 | 2.1 % | 997.70 | 365.38 |
+| slow degree 20, daily term fixed, month varies (degree 4) · 缓慢项 20 阶，周日项固定，月项可变（4 阶） | 1.58 | 2.4 | 2.3 % | 997.99 | 365.25 |
+| slow degree 20, daily term fixed, month varies (degree 4), year varies (degree 4) · 缓慢项 20 阶，周日项固定，月项可变（4 阶），周年项可变（4 阶） | 1.75 | 3.4 | 1.6 % | 976.17 | 367.35 |
+
+- **Diagnosis.** No setting brings every residual within a quarter pulse, and PP moves between 976.2 and 998.0 s. The cause was found with JPL's positions of the Earth and the Sun. These were used only for diagnosis, in scratch scripts, not in the run. Along the pulsar's direction the Sun moves about the barycentre between −3.6 and +2.9 light-seconds over the span. A degree-10 polynomial leaves 12 ms of it, degree 14 leaves 1.4 ms. The Earth's path relative to the Sun carries terms of a few ms at periods near 400–440 d, 225 d and 292 d, which a free yearly curve with linear drift cannot follow. Fitted to JPL's own Earth with no noise, the pre-registered basis leaves 15 ms rms, degree 20 leaves 9 ms. So the stop is a property of the gravity-free model at this sampling (about 30 arrival times a year), not of the data.
+  **诊断。** 没有一种设置能让每个残差都落在四分之一脉冲以内，PP 在 976.2 与 998.0 s 之间移动。原因是用 JPL 的地球与太阳位置找到的。这些位置只在草稿脚本中用于诊断，没有进入运行。沿脉冲星方向，太阳在这段时间里绕质心在 −3.6 到 +2.9 光秒之间移动。10 阶多项式留下其中 12 ms，14 阶留下 1.4 ms。地球相对太阳的路径上有几 ms 的项，周期在 400–440 d、225 d 与 292 d 附近，带线性漂移的自由周年曲线跟不上。用无噪声的 JPL 地球位置来拟合，预注册的基底留下 15 ms rms，20 阶留下 9 ms。所以停止是不用引力的模型在这种采样（每年约 30 个到达时间）下的性质，而不是数据的问题。
+- **What would open the route.** A model of the Earth's and the Sun's motion good to a few hundred km at every observation. That means the law of gravitation (an ephemeris: Z12 and later), or timing dense enough for a gravity-free model to find every term. Comparisons (after the computation; not inputs): S6 107.4–185.1 million km; today's a√(1−e²) 149.58.
+  **什么能打开这条路线。** 一个在每次观测时都准到几百千米的地球与太阳运动模型。这需要引力定律（历表：Z12 及以后），或者足够密的计时，让不用引力的模型找得到每一项。对照（计算之后；不是输入）：S6 为 1.074–1.851 亿千米；今天的 a√(1−e²) 为 1.4958 亿千米。
 
 ## 6. Referee notes · 审稿意见
 
