@@ -32,16 +32,20 @@
   <h1><span class="en">Zero-assumption Z12 · Scale and gravity of the Solar System</span><span class="zh">零预设 Z12 · 太阳系的尺度与引力</span></h1>
   <p><span class="en">Twenty years of USNO transit-circle places of the Sun and the planets (1977–1996) are fitted by motions in which every body pulls every other with an acceleration proportional to the distance to the power −q, with q, the masses and the time light takes to cross a unit of length all free. No ephemeris, no IAU constant and no inverse-square law go in; the speed of light turns the light delay into kilometres, and the laboratory G turns the Sun's pull into kilograms.</span><span class="zh">把 USNO 二十年（1977–1996）的太阳与行星子午环位置，拟合成这样的运动：每个天体以与距离的 −q 次方成正比的加速度拉其他每个天体，q、各质量以及光走过一个长度单位的时间都自由。不用历表、不用 IAU 常数，也不用平方反比定律；光速把光的延迟变成千米，实验室的 G 把太阳的拉力变成千克。</span></p>
 
+  <p class="muted"><span class="en"><b>Units.</b> Angles are in degrees (°), arcminutes (′) and arcseconds (″): 1° = 60′ = 3600″; mas (milliarcsecond) is 10⁻³″. Time is in hours (h), minutes (min) and seconds (s); the two never share a symbol on this page. Right ascension is the one angle the catalogues write in units of time: 24 h is the full turn, 360°, so 1 h = 360° ÷ 24 = 15°, 1 min = 15′ and 1 s = 15″. A residual in right ascension is turned into an angle on the sky as (α_obs − α) × 15 ″/s × cos δ, because the circles of right ascension close up toward the poles. 1 rad = 360° ÷ 2π = 57.2958° = 206 265″.</span><span class="zh"><b>单位。</b>角度用度（°）、角分（′）、角秒（″）：1° = 60′ = 3600″；mas（毫角秒）是 10⁻³″。时间用时（h）、分（min）、秒（s）；本页两者从不共用符号。赤经是星表里唯一用时间单位写的角度：24 时是一整圈 360°，所以 1 时 = 360° ÷ 24 = 15°，1 分 = 15′，1 秒 = 15″。赤经残差换成天空上的角度：(α_obs − α) × 15 ″/秒 × cos δ，因为赤经圈越靠近天极越收拢。1 弧度 = 360° ÷ 2π = 57.2958° = 206 265″。</span></p>
+
   <section class="card">
     <h2><span class="en">Result</span><span class="zh">结果</span></h2>
     <div class="stats" id="stats"><span class="en">loading…</span><span class="zh">加载中……</span></div>
     <p class="muted" id="gates"></p>
+    <h3><span class="en">From the fit to kilometres and kilograms, every step</span><span class="zh">从拟合到千米与千克，每一步</span></h3>
+    <ol class="chain" id="worked"></ol>
   </section>
 
   <section class="card">
     <h2><span class="en">The chain from Z11</span><span class="zh">从 Z11 出发的推理链</span></h2>
     <ol class="chain">
-      <li><span class="en"><b>Places</b> (<span class="tag cls-O">O</span>): 8251 transit-circle observations of the Sun and seven planets, with UT1 from IERS; the catalogue's reductions are undone, fitted as nuisance terms or bounded by variants.</span><span class="zh"><b>位置</b>（<span class="tag cls-O">O</span>）：8251 次子午环观测，太阳与七颗行星，UT1 取自 IERS；星表的归算被撤销、作为冗余项拟合，或由变体界定。</span></li>
+      <li><span class="en"><b>Places</b> (<span class="tag cls-O">O</span>): 8251 transit-circle observations of the Sun and seven planets, with UT1 from IERS (how one record becomes a direction and a time: wiki Figure 0); the catalogue's reductions are undone, fitted as nuisance terms or bounded by variants.</span><span class="zh"><b>位置</b>（<span class="tag cls-O">O</span>）：8251 次子午环观测，太阳与七颗行星，UT1 取自 IERS（一条记录怎样变成一个方向和一个时刻：见 wiki 图 0）；星表的归算被撤销、作为冗余项拟合，或由变体界定。</span></li>
       <li><span class="en"><b>Light delay</b> (law K02, <span class="tag cls-L">L</span>): a planet is seen where it was when the light left it; the delay τ per unit of length is fitted.</span><span class="zh"><b>光的延迟</b>（定律 K02，<span class="tag cls-L">L</span>）：看到的行星是光离开它时的位置；每单位长度的延迟 τ 被拟合。</span></li>
       <li><span class="en"><b>Fit</b> (<span class="tag cls-M">M</span>): N-body motions under a power law, 102 free parameters; gates, uniqueness, eight variants, a known-answer test. Intervals are value ± (5σF + δ).</span><span class="zh"><b>拟合</b>（<span class="tag cls-M">M</span>）：幂律下的 N 体运动，102 个自由参数；检验、唯一性、八个变体、已知答案检验。区间为 值 ± (5σF + δ)。</span></li>
       <li><span class="en"><b>Earth's orbit</b> (<span class="tag cls-DER">DER</span>): the fitted path is one ellipse to within a few thousand km, with semi-major axis a_E in the fit's unit U.</span><span class="zh"><b>地球轨道</b>（<span class="tag cls-DER">DER</span>）：拟合的路径与一个椭圆相差不过几千千米，半长轴 a_E 以拟合单位 U 计。</span></li>
@@ -54,7 +58,7 @@
     <h2><span class="en">Residuals</span><span class="zh">残差</span></h2>
     <div class="ctl"><label><span class="en">body</span><span class="zh">天体</span> <select id="body"></select></label></div>
     <svg id="rchart" width="100%" height="240" viewBox="0 0 720 240" role="img"></svg>
-    <p class="muted"><span class="en">Observed minus fitted, arcsec (dots: right ascension × cos δ; rings: declination). Blue W1J00 Washington, green W2J00 Washington, orange W2J00 Black Birch.</span><span class="zh">观测减拟合，角秒（点：赤经 × cos δ；圈：赤纬）。蓝：W1J00 华盛顿；绿：W2J00 华盛顿；橙：W2J00 黑桦。</span></p>
+    <p class="muted"><span class="en">Observed minus fitted, in arcseconds ″ of angle (dots: right ascension, converted from seconds of time × 15 ″/s × cos δ; rings: declination). Blue W1J00 Washington, green W2J00 Washington, orange W2J00 Black Birch.</span><span class="zh">观测减拟合，单位为角秒 ″（角度）（点：赤经，由时间秒 × 15 ″/秒 × cos δ 换算；圈：赤纬）。蓝：W1J00 华盛顿；绿：W2J00 华盛顿；橙：W2J00 黑桦。</span></p>
   </section>
 
   <section class="card">
@@ -103,7 +107,7 @@ function stats() {
   const s = R.statement, S3 = R.S3.interval;
   const items = [
     [i18n.L('power of the distance q', '距离的幂次 q'), `${s.q_lo}–${s.q_hi}`, i18n.L('certain', '确定'), 'ok'],
-    [i18n.L('star-frame spin, any axis', '恒星参考架转动，任何轴'), `< ${s.omega_max_arcsec_yr}″/yr`, i18n.L(`each axis < ${s.omega_axis_max_arcsec_yr}″/yr`, `每个坐标轴 < ${s.omega_axis_max_arcsec_yr}″/年`), 'ok'],
+    [i18n.L('star-frame spin, any axis', '恒星参考架转动，任何轴'), `< ${s.omega_max_arcsec_yr}″ per year`, i18n.L(`each axis < ${s.omega_axis_max_arcsec_yr}″ per year`, `每个坐标轴 < ${s.omega_axis_max_arcsec_yr}″/年`), 'ok'],
     [i18n.L("Earth's orbit: semi-major axis", '地球轨道：半长轴'), `${s.aE_lo}–${s.aE_hi} U`, i18n.L(`e = ${s.eE_lo}–${s.eE_hi}; one ellipse within ${s.D_max_km} km`, `e = ${s.eE_lo}–${s.eE_hi}；与一个椭圆相差 ≤ ${s.D_max_km} km`), 'ok'],
     [i18n.L('light time across a_E', '光走过 a_E 的时间'), `${s.T_lo_s}–${s.T_hi_s} s`, i18n.L('certain', '确定'), 'ok'],
     [i18n.L('astronomical unit', '天文单位'), `${s.AU_lo_km}–${s.AU_hi_km} km`, i18n.L('IAU 149.60 inside (comparison)', 'IAU 149.60 在区间内（对照）'), 'ok'],
@@ -114,8 +118,32 @@ function stats() {
     `<div class="stat"><span>${t}</span><b class="${c}">${esc(v)}</b><span class="muted">${n}</span></div>`).join('');
   const pre = R.configurations.prereg;
   document.getElementById('gates').innerHTML = i18n.L(
-    `Amended fit (README 4.9): ${R.n_obs} observations, χ² = ${R.chi2.toFixed(0)}, F = ${R.F.toFixed(3)}, gates ${R.gates_pass ? 'pass' : 'fail'}, uniqueness ${R.uniqueness.passes ? 'passes' : 'fails'}, all eight variants ${R.all_variants_pass ? 'pass' : 'do not pass'}, known-answer largest pull ${R.known_answer.max_abs_pull.toFixed(2)}. The pre-registered configuration stopped at gate (b) (Black Birch Mars right ascensions, σ 2.62″); its q was ${pre.parameters.q.toFixed(8)}.`,
+    `Amended fit (README 4.9): ${R.n_obs} observations, χ² = ${R.chi2.toFixed(0)}, F = ${R.F.toFixed(3)}, gates ${R.gates_pass ? 'pass' : 'fail'}, uniqueness ${R.uniqueness.passes ? 'passes' : 'fails'}, all eight variants ${R.all_variants_pass ? 'pass' : 'do not pass'}, known-answer largest pull ${R.known_answer.max_abs_pull.toFixed(2)}. The pre-registered configuration stopped at gate (b) (Black Birch Mars right ascensions, σ 2.62″ of arc); its q was ${pre.parameters.q.toFixed(8)}.`,
     `修订后的拟合（README 4.9）：${R.n_obs} 次观测，χ² = ${R.chi2.toFixed(0)}，F = ${R.F.toFixed(3)}，检验${R.gates_pass ? '通过' : '未通过'}，唯一性${R.uniqueness.passes ? '通过' : '未通过'}，八个变体${R.all_variants_pass ? '全部通过' : '未全部通过'}，已知答案检验最大偏差 ${R.known_answer.max_abs_pull.toFixed(2)}。预注册配置停在检验 (b)（黑桦火星赤经，σ 2.62″）；它的 q 为 ${pre.parameters.q.toFixed(8)}。`);
+}
+
+function worked() {
+  const P = R.parameters, a = R.S3.interval.a_E, s = R.statement, MU = (2 * Math.PI / 365.25) ** 2;
+  const tl = P.tau.lo, th = P.tau.hi, al = a.lo, ah = a.hi;
+  const T = [tl * al * DAY, th * ah * DAY], AU = [C * T[0], C * T[1]];
+  // the least favourable corner for GM, as in run.py: GM = mu a^(2-q) (AU/a)^3 / 86400^2
+  let lo = null, hi = null;
+  for (const au of AU) for (const aa of [al, ah]) for (const qq of [P.q.lo, P.q.hi]) {
+    const g = MU * aa ** (2 - qq) * (au / aa) ** 3 / DAY ** 2;
+    if (!lo || g < lo.g) lo = {g, au, aa, qq};
+    if (!hi || g > hi.g) hi = {g, au, aa, qq};
+  }
+  const e = (x, d = 6) => x.toExponential(d), G = CODATA_G, Gk = 5 * G[1];
+  const L = (en, zh) => `<li>${i18n.L(en, zh)}</li>`;
+  document.getElementById('worked').innerHTML =
+    L(`<b>Light time.</b> τ is the light delay in days per unit U of length; a_E is Earth's semi-major axis in U; × 86 400 s per day gives seconds. Lower end: ${tl.toFixed(9)} d/U × ${al.toFixed(8)} U × 86 400 s/d = ${T[0].toFixed(3)} s. Upper end: ${th.toFixed(9)} × ${ah.toFixed(8)} × 86 400 = ${T[1].toFixed(3)} s.`,
+      `<b>光行时间。</b>τ 是光每走一个长度单位 U 延迟的天数；a_E 是以 U 计的地球半长轴；× 86 400 秒/天 换成秒。下端：${tl.toFixed(9)} 天/U × ${al.toFixed(8)} U × 86 400 秒/天 = ${T[0].toFixed(3)} 秒。上端：${th.toFixed(9)} × ${ah.toFixed(8)} × 86 400 = ${T[1].toFixed(3)} 秒。`) +
+    L(`<b>AU = c T.</b> ${C} km/s × ${T[0].toFixed(3)} s = ${AU[0].toFixed(0)} km; ${C} × ${T[1].toFixed(3)} = ${AU[1].toFixed(0)} km. Stated outward: ${s.AU_lo_km}–${s.AU_hi_km} km.`,
+      `<b>AU = c T。</b>${C} km/s × ${T[0].toFixed(3)} 秒 = ${AU[0].toFixed(0)} km；${C} × ${T[1].toFixed(3)} = ${AU[1].toFixed(0)} km。向外取整陈述：${s.AU_lo_km}–${s.AU_hi_km} km。`) +
+    L(`<b>The Sun's GM.</b> The unit convention μ☉ = (2π / 365.25)² = ${MU.toExponential(6)} U³/d² defines U. One U is AU / a_E km, so GM = μ☉ × a_E^(2−q) × (AU / a_E)³ ÷ 86 400². Smallest corner (AU = ${lo.au.toFixed(0)}, a_E = ${lo.aa.toFixed(8)}, q = ${lo.qq.toFixed(8)}): ${e(lo.g)} km³/s². Largest corner (AU = ${hi.au.toFixed(0)}, a_E = ${hi.aa.toFixed(8)}, q = ${hi.qq.toFixed(8)}): ${e(hi.g)} km³/s².`,
+      `<b>太阳的 GM。</b>单位约定 μ☉ = (2π / 365.25)² = ${MU.toExponential(6)} U³/天² 定义了 U。一个 U 等于 AU / a_E 千米，所以 GM = μ☉ × a_E^(2−q) × (AU / a_E)³ ÷ 86 400²。最小的组合（AU = ${lo.au.toFixed(0)}，a_E = ${lo.aa.toFixed(8)}，q = ${lo.qq.toFixed(8)}）：${e(lo.g)} km³/s²。最大的组合（AU = ${hi.au.toFixed(0)}，a_E = ${hi.aa.toFixed(8)}，q = ${hi.qq.toFixed(8)}）：${e(hi.g)} km³/s²。`) +
+    L(`<b>The Sun's mass.</b> M = GM / G, with km³ → m³ a factor 10⁹ and G = (6.67430 ± 5 × 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²: ${e(lo.g)} × 10⁹ ÷ ${e(G[0] + Gk, 5)} = ${e(lo.g * 1e9 / (G[0] + Gk), 5)} kg; ${e(hi.g)} × 10⁹ ÷ ${e(G[0] - Gk, 5)} = ${e(hi.g * 1e9 / (G[0] - Gk), 5)} kg. Stated outward: ${s.M_lo_kg}–${s.M_hi_kg} kg.`,
+      `<b>太阳质量。</b>M = GM / G，km³ 换成 m³ 乘 10⁹，G = (6.67430 ± 5 × 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²：${e(lo.g)} × 10⁹ ÷ ${e(G[0] + Gk, 5)} = ${e(lo.g * 1e9 / (G[0] + Gk), 5)} kg；${e(hi.g)} × 10⁹ ÷ ${e(G[0] - Gk, 5)} = ${e(hi.g * 1e9 / (G[0] - Gk), 5)} kg。向外取整陈述：${s.M_lo_kg}–${s.M_hi_kg} kg。`);
 }
 
 function rchart() {
@@ -155,7 +183,7 @@ function whatif() {
   const inside = IAU_AU >= AU[0] && IAU_AU <= AU[1];
   document.getElementById('whatif').innerHTML = `<table>
     <tr><td>q</td><td class="n">${q[0].toFixed(8)}–${q[1].toFixed(8)}</td></tr>
-    <tr><td>T (s)</td><td class="n">${T[0].toFixed(2)}–${T[1].toFixed(2)}</td></tr>
+    <tr><td>T (s, time)</td><td class="n">${T[0].toFixed(2)}–${T[1].toFixed(2)}</td></tr>
     <tr><td>AU (Mkm)</td><td class="n">${(AU[0] / 1e6).toFixed(2)}–${(AU[1] / 1e6).toFixed(2)} <span class="${inside ? 'ok' : 'fr'}">${inside ? i18n.L('IAU inside', '含 IAU 值') : i18n.L('IAU outside', '不含 IAU 值')}</span></td></tr>
     <tr><td>GM☉ (km³/s²)</td><td class="n">${GM[0].toExponential(4)}–${GM[1].toExponential(4)}</td></tr>
     <tr><td>M☉ (kg)</td><td class="n">${M[0].toExponential(4)}–${M[1].toExponential(4)}</td></tr></table>`;
@@ -205,7 +233,7 @@ function ledger() {
     <th>${i18n.L('statement', '陈述')}</th><th>${i18n.L('inputs', '输入')}</th><th>Lean</th></tr>${rows}</table>`;
 }
 
-function render() { if (!R) return; stats(); rchart(); whatif(); masses(); dialogue(); ledger(); }
+function render() { if (!R) return; stats(); worked(); rchart(); whatif(); masses(); dialogue(); ledger(); }
 
 Promise.all(['orbits', 'ledger', 'residuals', 'dialogue', 'exploration'].map(n => fetch(`../results/${n}.json`).then(r => {
   if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); })))
