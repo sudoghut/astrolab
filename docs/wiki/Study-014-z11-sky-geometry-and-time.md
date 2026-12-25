@@ -155,6 +155,28 @@ Why is it shorter than the clock's day? The clock's day is set by the Sun: noon 
 **Figure 3.1b (schematic).** Seen from above, the Earth spins while it goes round the Sun. Watch the green marker: it faces the distant star again (grey) a little before it faces the Sun again (gold). In this sped-up year of 4 solar days the Earth turns 5 times against the stars.<br>
 **图 3.1b（示意）** 从上方看，地球一边自转一边绕太阳公转。看绿色标记：它重新对准远方恒星（灰色）总比重新对准太阳（金色）早一点。在这个加速演示的、只有 4 个太阳日的一年里，地球相对恒星转了 5 圈。
 
+**Noon to noon is not the same every day.** The argument above is about the whole year: in one year the sky turns 366.24 times against the stars and 365.24 times against the Sun. Day by day, what sets the time from one noon to the next is how far the Sun moves east among the stars that day, measured along the equator (its gain in right ascension, Δα). Noon is the moment the Sun crosses the meridian, the north–south line overhead; how high the Sun stands does not change that moment. After one stellar day the Earth faces the same stars again, and it must turn a further Δα before the Sun is back on the meridian (Figure 3.1d). The Earth turns 360° in 86 164.09 s, so each degree takes 86 164.09 s ÷ 360 = 239.34 s.
+
+Δα changes through the year, for two reasons. First, the Earth's path is an ellipse: early in January the Earth is nearest the Sun and the Sun moves fastest among the stars, about 1.02° a day; early in July it moves slowest, about 0.95° a day. Section 3.2 measures this from our own frames: the ratio of the fastest to the slowest daily motion is ρ = 1.069. Second, the Sun's path is tilted 23.44° to the equator (a cited value; this chapter does not measure it). Near the equinoxes the Sun moves partly north or south, so less of its motion counts along the equator; near the solstices it moves parallel to the equator, at a point where the circles of right ascension lie closer together, so more of its motion counts. Together they make the day from noon to noon about 21 s shorter than 86 400 s in mid-September and about 30 s longer around December 22 (Figure 3.1e).
+
+Every one of these days is still longer than the stellar day. Δα is never smaller than about 0.896° a day, and 0.896° × 239.34 s/° = 214.5 s. So the shortest day from noon to noon, about 86 379 s, is still more than 200 s longer than the stellar day, 86 164 s. The clock's 86 400 s is the average over the year. The daily differences of tens of seconds add up: a sundial runs up to 16.4 min ahead of the clock in early November and up to 14.2 min behind it in February. This difference is called the equation of time.
+
+**一天从正午到正午并不总是一样长。** 上面的论证说的是整年：一年里天空相对恒星转 366.24 圈，相对太阳转 365.24 圈。具体到某一天，决定两次正午之间间隔的，是那一天太阳在恒星之间往东挪了多远，沿赤道量（即它的赤经增加量 Δα）。正午是太阳过子午线（头顶上的南北方向线）的时刻；太阳高还是低，不改变这个时刻。一个恒星日之后，地球重新对准同一批恒星，还要再转 Δα，太阳才回到子午线上（图 3.1d）。地球 86 164.09 秒转 360°，所以每转 1° 需要 86 164.09 秒 ÷ 360 = 239.34 秒。
+
+Δα 一年里在变，有两个原因。第一，地球的路径是椭圆：一月初地球离太阳最近，太阳在恒星间走得最快，每天约 1.02°；七月初走得最慢，每天约 0.95°。3.2 节用我们自己的帧测出了这一点：每天移动最快与最慢之比 ρ = 1.069。第二，太阳的路径与赤道成 23.44° 的倾角（引用值，本章没有测）。在春分、秋分附近，太阳的移动有一部分是往南或往北，沿赤道计入的就少；在夏至、冬至附近，它平行于赤道移动，而且所在之处的赤经圈彼此靠得更近，计入的就多。两个原因合起来，九月中旬一天从正午到正午比 86 400 秒短约 21 秒，12 月 22 日前后长约 30 秒（图 3.1e）。
+
+这些日子每一天都仍比恒星日长。Δα 每天从不小于约 0.896°，而 0.896° × 239.34 秒/度 = 214.5 秒。所以最短的一天从正午到正午约 86 379 秒，仍比恒星日 86 164 秒长 200 多秒。钟表的 86 400 秒是全年的平均。每天几十秒的差会累积起来：日晷在十一月初比钟表最多快 16.4 分钟，在二月最多慢 14.2 分钟。这个差叫作时差（equation of time）。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1d-facing-south.svg" width="720" alt="Facing south at 40 degrees north on December 20: after one stellar day a star is back on the meridian while the Sun is still to the east"></p>
+
+**Figure 3.1d.** Facing south at 40° N on December 20, with angles across the sky drawn 20 times larger. Left: one stellar day after yesterday's noon, the star that crossed the meridian with the Sun is back on it, while the Sun is still 1.110° to the east. Right: 1.110° × 239.34 s/° = 266 s later the Sun crosses the meridian. That is today's noon, 24 h 0 min 29.8 s after yesterday's.<br>
+**图 3.1d** 北纬 40°、12 月 20 日面朝正南，天空中的角度放大 20 倍画。左：昨天正午之后一个恒星日，与太阳一起过子午线的那颗星已经回到子午线上，太阳却还在东边 1.110°。右：再过 1.110° × 239.34 秒/度 = 266 秒，太阳过子午线，这才是今天的正午，距昨天正午 24 时 0 分 29.8 秒。
+
+<p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/3-1e-solar-day-length.svg" width="720" alt="The length of each day from noon to noon through a year, its two causes, and the equation of time"></p>
+
+**Figure 3.1e.** A: how much longer than 86 400 s each day is, from noon to noon, through 2026. The two dashed curves each keep only one cause: the ellipse or the tilt. B: the range of real days, 86 379–86 430 s, against the stellar day. C: the daily differences added up, the equation of time. The Sun's place comes from the Astronomical Almanac's low-precision formula (cited, for illustration only, not an input of the study). Its ellipse term gives ρ = 1.0691, the same as section 3.2's measured 1.0691.<br>
+**图 3.1e** A：2026 年每一天从正午到正午比 86 400 秒长多少。两条虚线各只保留一个原因：椭圆，或倾斜。B：真实的日的范围 86 379–86 430 秒，与恒星日对照。C：每天的差累积起来，即时差。太阳位置取自《天文年历》的低精度公式（引用，只作图示，不是研究的输入）。它的椭圆项给出 ρ = 1.0691，与 3.2 节实测的 1.0691 相同。
+
 ### 3.2 The Sun drifts among the stars · 太阳在恒星之间漂移
 
 **What we observe.** Stars cannot be seen next to the Sun from the ground, so we use a camera that blocks the Sun: LASCO C3, a coronagraph on the spacecraft SOHO, which, as its operators describe it, orbits near a point between the Earth and the Sun. A disc, the occulter, covers the Sun and a little more; around it the camera sees the faint outer glow of the Sun and the stars behind it, out to about 8° from the Sun (by the scale found in step 2). We took one frame every 4 days from 2020-01-01 to 2021-01-31, 100 frames from a public archive (Helioviewer). From each frame we use only the pixels and the time it was taken. The archive also writes where the Sun's centre should be and how the camera is rolled, computed from SOHO's orbit and attitude; we do not use those numbers in the analysis, because they already contain the answer we are after. In each frame a program finds about 300 points of light and fits a circle to the edge of the occulter's shadow; the circle's centre marks the Sun.
@@ -216,6 +238,18 @@ the ratio of its fastest to slowest daily motion is **ρ₁ = 1.069**, and below
 Two numbers from this section feed the distance in section 7: P and ρ.
 
 本节有两个数用于第 7 节的距离：P 与 ρ。
+
+<details><summary><b>Aside · 旁注: the Sun's sign and the constellations · 太阳星座与星座</b></summary>
+
+"The Sun is in Aries" describes the drift measured in this section: the Sun's place among the stars along the great circle. Astrology's twelve signs, however, are 30° pieces of that circle counted from the March equinox, not from the stars. The equinox itself slides west among the stars by about 50″ a year (one degree in about 72 years, a full turn in about 25 800 years; cited values, not measured here). This slow turn is the same reason section 3.1's day counted against the equinox is 0.008 s shorter than the day against the stars. Since the signs were fixed about two thousand years ago, they have slid about 24° from the stars they were named after. So from March 21 to April 19, the sign called Aries, the Sun stands mostly in front of the stars of Pisces.
+
+The constellations the International Astronomical Union draws are also unequal in width. Along the Sun's path the Sun spends about 45 days in Virgo but only about 7 in Scorpius, and it crosses a thirteenth constellation, Ophiuchus, from about November 29 to December 17. The signs, by contrast, are equal in angle but not in time: from the Almanac formula used for Figure 3.1e (cited), the Sun spends 29.4 days in Capricorn, around the turn of the year when the Earth is nearest the Sun, and 31.4 days in Cancer, around early July. 31.4 days ÷ 29.4 days ≈ 1.07, the same unevenness as the ρ = 1.069 measured above. A "moon sign" uses the same twelve pieces for the Moon, which crosses all of them in about 27.3 days.
+
+"太阳在白羊座"说的正是本节测的漂移：太阳沿那个大圆在恒星之间的位置。但占星的十二星座是把这个大圆从三月的春分点起每 30° 切一段，起点是春分点，不是恒星。春分点本身每年在恒星之间往西滑约 50″（约 72 年 1 度，约 25 800 年一整圈；引用值，这里没有测）。这个缓慢的转动，也正是 3.1 节以春分点计的日比相对恒星的日短 0.008 秒的原因。十二星座约两千年前定下，至今已相对它们得名的那些恒星滑开约 24°。所以 3 月 21 日到 4 月 19 日，即叫作白羊座的那一段，太阳大部分时间其实在双鱼座的恒星前面。
+
+国际天文学联合会划定的星座宽窄也不一样。沿着太阳的路径，太阳在室女座约 45 天，在天蝎座只约 7 天，还要在约 11 月 29 日到 12 月 17 日穿过第十三个星座：蛇夫座。反过来，十二星座角度相等，时间却不等：按图 3.1e 所用的《天文年历》公式（引用），太阳在摩羯座 29.4 天（年初前后，地球离太阳最近），在巨蟹座 31.4 天（七月初前后）。31.4 天 ÷ 29.4 天 ≈ 1.07，正是上面测得的 ρ = 1.069 那种不均匀。"月亮星座"是用同样的十二段来数月亮的位置，月亮约 27.3 天走完全部十二段。
+
+</details>
 
 <details><summary><b>Process note · 过程注</b></summary>
 

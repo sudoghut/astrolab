@@ -64,6 +64,21 @@
   </section>
 
   <section class="card">
+    <h2><span class="en">Noon to noon: why real days are not all 86 400 s</span><span class="zh">从正午到正午：为什么真实的一天并不都是 86 400 秒</span></h2>
+    <p><span class="en">Noon is when the Sun crosses the meridian. After one stellar day, 86 164.09 s, the Earth faces the same stars again, but the Sun has moved east among them by Δα, its daily gain in right ascension (measured along the equator). The Earth must turn that extra angle before the Sun is back on the meridian; at 360° per 86 164.09 s, each degree takes 86 164.09 s ÷ 360 = 239.34 s. Δα varies for two reasons: the elliptical orbit (the Sun moves faster among the stars in January; this is the ρ = 1.069 measured from LASCO) and the 23.44° tilt of the Sun's path to the equator (cited, not measured here).</span><span class="zh">正午是太阳过子午线的时刻。一个恒星日（86 164.09 秒）之后，地球重新对准同一批恒星，但太阳已在恒星间向东移了 Δα，即它每天赤经的增加量（沿赤道量）。地球还要多转这个角度，太阳才回到子午线上；按 86 164.09 秒转 360°，每度需要 86 164.09 秒 ÷ 360 = 239.34 秒。Δα 变化有两个原因：椭圆轨道（太阳一月在恒星间走得快，这就是由 LASCO 测得的 ρ = 1.069），以及太阳路径与赤道的 23.44° 倾角（引用值，这里没有测）。</span></p>
+    <div class="ctl">
+      <label><span class="en">Date (2026)</span><span class="zh">日期（2026 年）</span>: <b id="sdv"></b>
+        <input type="range" id="sd" min="0" max="364" value="353" style="width:min(520px,90%)"></label>
+    </div>
+    <div class="stats" id="sdstats"></div>
+    <div class="row" style="margin-top:.6rem">
+      <svg id="sdsky" width="300" height="220" viewBox="0 0 300 220" role="img"></svg>
+      <svg id="sdyear" style="flex:1;min-width:300px" height="240" viewBox="0 0 560 240" role="img"></svg>
+    </div>
+    <p class="muted"><span class="en">Left: facing south, one stellar day after the previous noon; the star that crossed the meridian with the Sun is back on it, and the Sun is still Δα to the east (angles drawn 20 times larger). Right: how much longer than 86 400 s each day is, through the year; the dashed curves keep only one cause each. The Sun's place comes from the Astronomical Almanac's low-precision formula (cited, for illustration only, not an input of the study).</span><span class="zh">左：面朝正南，距上一个正午一个恒星日；与太阳一起过子午线的那颗星已回到子午线上，太阳还在东边 Δα（角度放大 20 倍画）。右：一年中每一天比 86 400 秒长多少；两条虚线各只保留一个原因。太阳位置取自《天文年历》的低精度公式（引用，只作图示，不是研究的输入）。</span></p>
+  </section>
+
+  <section class="card">
     <h2><span class="en">First version, for comparison: the aberration programmes 1840–1961</span><span class="zh">第一版（仅作对照）：1840–1961 年的光行差观测项目</span></h2>
     <p><span class="en">The first version of this chapter took κ from these published determinations; it gave 148.0–151.5 million km around 1900. The present result uses Bradley's own readings instead (above), because the programmes' stated errors could not be checked from raw data.</span><span class="zh">本章第一版的 κ 取自这些已发表的测定，得到 1900 年前后 1.480–1.515 亿千米。现在的结果改用布拉德雷自己的读数（见上），因为这些观测项目自报的误差无法从原始数据核对。</span></p>
     <svg id="kchart" width="100%" height="280" viewBox="0 0 720 280" role="img"></svg>
@@ -261,6 +276,84 @@ function dialogue() {
 }
 
 function render() { if (!R) return; stats(); orbit(); kchart(); whatif(); hmichart(); dialogue(); ledger(); facts(); }
+
+// Noon to noon. Sun's place from the Astronomical Almanac low-precision formula (cited; illustration only).
+const TSTAR = 86164.0905, SPD = TSTAR / 360, JD2026 = 2461041.5, RAD = Math.PI / 180;
+function sunAt(jd, mode) {           // mode: 'full', 'ellipse' (no tilt), 'tilt' (no ellipse)
+  const n = jd - 2451545, L = 280.460 + 0.9856474 * n, g = (357.528 + 0.9856003 * n) * RAD;
+  const lam = mode === 'tilt' ? L : L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g);
+  const eps = mode === 'ellipse' ? 0 : (23.439 - 4e-7 * n) * RAD;
+  const a = Math.atan2(Math.cos(eps) * Math.sin(lam * RAD), Math.cos(lam * RAD)) / RAD;
+  return {lam, a, L};
+}
+const wrap = x => ((x + 540) % 360) - 180;
+function solarDay(jd, mode) {         // the day from one noon to the next, starting at jd: T* + 239.34 s per degree of Δα
+  let d = 86400, da = 0, dl = 0;
+  for (let i = 0; i < 4; i++) {
+    const s0 = sunAt(jd, mode), s1 = sunAt(jd + d / 86400, mode);
+    da = wrap(s1.a - s0.a); dl = wrap(s1.lam - s0.lam); d = TSTAR + da * SPD;
+  }
+  return {d, da, dl};
+}
+let SD = null;
+function sdYear() {
+  if (SD) return SD;
+  SD = {full: [], ellipse: [], tilt: []};
+  for (let i = 0; i < 365; i++) for (const m of ['full', 'ellipse', 'tilt']) SD[m].push(solarDay(JD2026 + i, m));
+  return SD;
+}
+function solar() {
+  const Y = sdYear(), i = +document.getElementById('sd').value, jd = JD2026 + i, r = Y.full[i];
+  const date = new Date(Date.UTC(2026, 0, 1 + i));
+  document.getElementById('sdv').textContent = i18n.t(
+    date.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}),
+    `${date.getUTCMonth() + 1} 月 ${date.getUTCDate()} 日`);
+  const s = sunAt(jd, 'full'), eot = 4 * wrap(s.L - s.a);   // minutes of time
+  const extra = r.da * SPD, hms = x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return `${h} h ${m} min ${(x % 60).toFixed(1)} s`; };
+  const hmsZh = x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return `${h} 时 ${m} 分 ${(x % 60).toFixed(1)} 秒`; };
+  const minDa = Math.min(...Y.full.map(x => x.da));
+  const st = (t, v, n) => `<div class="stat"><span>${t}</span><b>${v}</b><span class="muted">${n}</span></div>`;
+  document.getElementById('sdstats').innerHTML =
+    st(i18n.L('Sun along its path, Δλ', '太阳沿路径移动 Δλ'), `${r.dl.toFixed(3)}°`, i18n.L('per day', '每天')) +
+    st(i18n.L('Along the equator, Δα', '沿赤道 Δα'), `${r.da.toFixed(3)}°`, i18n.L(`smallest in the year ${minDa.toFixed(3)}°`, `全年最小 ${minDa.toFixed(3)}°`)) +
+    st(i18n.L('Extra turning', '多转的时间'), `${extra.toFixed(1)} s`, `${r.da.toFixed(3)}° × 239.34 s/° `) +
+    st(i18n.L('Noon to noon', '正午到正午'), i18n.L(hms(r.d), hmsZh(r.d)),
+      i18n.L(`86 164.09 + ${extra.toFixed(1)} = ${r.d.toFixed(1)} s; ${r.d >= 86400 ? '+' : '−'}${Math.abs(r.d - 86400).toFixed(1)} s vs 86 400 s`,
+             `86 164.09 + ${extra.toFixed(1)} = ${r.d.toFixed(1)} 秒；比 86 400 秒${r.d >= 86400 ? '长' : '短'} ${Math.abs(r.d - 86400).toFixed(1)} 秒`)) +
+    st(i18n.L('Sundial minus clock', '日晷减钟表'), i18n.L(`${eot >= 0 ? '+' : '−'}${Math.abs(eot).toFixed(1)} min`, `${eot >= 0 ? '+' : '−'}${Math.abs(eot).toFixed(1)} 分钟`), i18n.L('equation of time (time, not angle)', '时差（时间，不是角度）'));
+
+  // facing south: meridian at x=150, east to the left; the angle is drawn 20 times larger, at 2.6 px per drawn degree
+  const px = r.da * 20 * 2.6;
+  let g = `<rect x="0" y="0" width="300" height="220" fill="#0d1b2a" rx="6"/>
+    <rect x="0" y="180" width="300" height="40" fill="#22303c"/>
+    <line x1="150" y1="14" x2="150" y2="180" stroke="#8aa" stroke-dasharray="4 4"/>
+    <text x="154" y="26" style="fill:#cde">${i18n.t('meridian', '子午线')}</text>
+    <text x="8" y="200" style="fill:#cde">${i18n.t('E', '东')}</text><text x="150" y="200" text-anchor="middle" style="fill:#cde">${i18n.t('S', '南')}</text><text x="284" y="200" style="fill:#cde">${i18n.t('W', '西')}</text>
+    <circle cx="150" cy="110" r="3.5" fill="#fff"/><text x="156" y="104" style="fill:#fff">${i18n.t('star', '恒星')}</text>
+    <circle cx="${150 - px}" cy="110" r="11" fill="#f2b632"/>
+    <line x1="${150 - px}" y1="136" x2="150" y2="136" stroke="#f2b632"/>
+    <text x="${150 - px / 2}" y="152" text-anchor="middle" style="fill:#f2b632">Δα = ${r.da.toFixed(3)}° → ${extra.toFixed(0)} s</text>
+    <text x="8" y="174" style="fill:#9ab">${i18n.t('after one stellar day; ×20', '一个恒星日之后；放大 20 倍')}</text>`;
+  document.getElementById('sdsky').innerHTML = g;
+
+  // the year curve
+  const X = k => 50 + k / 364 * 495, V = v => 120 - v * 3.2;
+  g = '';
+  for (let v = -20; v <= 30; v += 10) g += `<line x1="50" x2="545" y1="${V(v)}" y2="${V(v)}" stroke="#8883"/><text x="8" y="${V(v) + 4}">${v > 0 ? '+' : ''}${v} s</text>`;
+  [0, 90, 181, 273].forEach((d, k) => g += `<text x="${X(d)}" y="236">${i18n.t(['Jan', 'Apr', 'Jul', 'Oct'][k], ['1月', '4月', '7月', '10月'][k])}</text>`);
+  const path = (arr, col, dash) => `<path d="${arr.map((x, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)},${V(x.d - 86400).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${dash ? 1.4 : 2.2}" ${dash ? 'stroke-dasharray="5 4"' : ''}/>`;
+  g += path(Y.ellipse, '#3a7bd5', 1) + path(Y.tilt, '#d9822b', 1) + path(Y.full, '#2a9d55', 0);
+  g += `<line x1="${X(i)}" x2="${X(i)}" y1="10" y2="222" stroke="#8888"/><circle cx="${X(i)}" cy="${V(r.d - 86400)}" r="4.5" fill="#2a9d55"/>`;
+  g += `<text x="56" y="14" style="fill:#2a9d55">${i18n.t('both causes', '两个原因合起来')}</text>
+    <text x="190" y="14" style="fill:#3a7bd5">${i18n.t('ellipse only', '只有椭圆')}</text>
+    <text x="300" y="14" style="fill:#d9822b">${i18n.t('tilt only', '只有倾斜')}</text>`;
+  const rhoF = Math.max(...Y.ellipse.map(x => x.dl)) / Math.min(...Y.ellipse.map(x => x.dl));
+  g += `<text x="545" y="14" text-anchor="end">${i18n.t(`formula's ρ = ${rhoF.toFixed(3)}; LASCO: 1.069`, `公式的 ρ = ${rhoF.toFixed(3)}；LASCO 实测 1.069`)}</text>`;
+  document.getElementById('sdyear').innerHTML = g;
+}
+solar();
+document.getElementById('sd').addEventListener('input', solar);
+i18n.onLangChange(solar);
 
 Promise.all(['sun_distance', 'ledger', 'exploration', 'dialogue', 'distance_s6'].map(n => fetch(`../results/${n}.json`).then(r => {
   if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); })))
