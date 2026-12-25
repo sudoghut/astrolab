@@ -54,13 +54,13 @@
 
   <section class="card">
     <h2><span class="en">Ledger</span><span class="zh">账本</span></h2>
-    <p class="muted"><span class="en">Every entry of the series with the class computed through its chain (the weakest input). Certain entries carry a Lean proof of <code>certain_sufficient</code>; frontier entries name what would resolve them.</span><span class="zh">系列的全部条目，类别沿依赖链计算（最弱的输入）。确定条目带有 <code>certain_sufficient</code> 的 Lean 证明；边界条目写明消解它需要什么。</span></p>
+    <p class="muted"><span class="en">Every entry of the series with the class computed through its chain (the weakest input). Classes, from strongest to weakest: M mathematics, O direct observable, L laboratory law, E extrapolation, H hypothesised entity or model; an input marked DER is an earlier entry and carries that entry's class. Certain entries carry a Lean proof of <code>certain_sufficient</code> (the premises other than E and H suffice); frontier entries (needed but not certain) name what would resolve them.</span><span class="zh">系列的全部条目，类别沿依赖链计算（最弱的输入）。类别由强到弱：M 数学、O 直接观测、L 实验室定律、E 外推、H 假设的实体或模型；标为 DER 的输入是前面的条目，带有该条目的类别。确定条目带有 <code>certain_sufficient</code> 的 Lean 证明（E 与 H 以外的前提已经足够）；边界条目（需要但不确定）写明消解它需要什么。</span></p>
     <table id="ledger"></table>
   </section>
 
   <section class="card">
     <h2><span class="en">Worked example X1: the age of the oldest solids</span><span class="zh">示例 X1：最老固体的年龄</span></h2>
-    <p><span class="en">The CAI Pb–Pb age is taken at its 5σ lower end; each uranium half-life is moved to its 5σ ends and the Pb–Pb equation is inverted at the four corners; the worst corner minus a 10 Myr floor is the conservative lower end. Because the half-lives are tested only over decades and the dated inclusions must have stayed closed, the certain statement is a disjunction.</span><span class="zh">CAI 的 Pb–Pb 年龄取 5σ 下端；两个铀半衰期各移到 5σ 端点，在四个角上反解 Pb–Pb 方程；最坏的角再减去 10 Myr 的下限，就是保守下限。由于半衰期只在几十年里检验过、所测包体还必须保持封闭，确定的陈述是一个析取式。</span></p>
+    <p><span class="en">CAIs (calcium–aluminium-rich inclusions in meteorites) are the oldest dated solids of the Solar System; their Pb–Pb age, 4567.30 ± 0.16 Myr, is read from the measured ²⁰⁷Pb/²⁰⁶Pb ratio through the uranium decay law (the Pb–Pb equation). The ratio is taken at the age's 5σ lower end, 4567.30 − 5 × 0.16 = 4566.50 Myr; each uranium half-life is moved to its 5σ ends and the Pb–Pb equation is inverted at the four combinations of ends (corners); the worst corner minus a 10 Myr systematic floor (for what is not propagated) is the conservative lower end. Because the half-lives are tested only over decades and the dated inclusions must have stayed closed, the certain statement is a disjunction.</span><span class="zh">CAI（陨石中的富钙铝包体）是太阳系中定年最老的固体；它们的 Pb–Pb 年龄 4567.30 ± 0.16 Myr 由测得的 ²⁰⁷Pb/²⁰⁶Pb 比值经铀衰变定律（Pb–Pb 方程）读出。比值取在年龄的 5σ 下端，4567.30 − 5 × 0.16 = 4566.50 Myr；两个铀半衰期各移到 5σ 端点，在端点的四种组合（四个角）上反解 Pb–Pb 方程；最坏的角再减去 10 Myr 的系统误差下限（涵盖没有传播的部分），就是保守下限。由于半衰期只在几十年里检验过、所测包体还必须保持封闭，确定的陈述是一个析取式。</span></p>
     <table id="x1"></table>
   </section>
 
@@ -81,7 +81,7 @@ Promise.all([get('summary'), get('framework'), get('ledger_all'), get('examples'
     stat(s.f1_ok ? '✓' : '✗', 'F1 framework valid', 'F1 总纲有效') +
     stat(s.f2_ok ? '✓' : '✗', 'F2 ledgers valid', 'F2 账本有效') +
     stat(`${kinds.certain || 0} / ${(kinds.frontier || 0) + (kinds.in_resolution || 0)}`, 'certain / on the frontier', '确定 / 在边界上') +
-    stat(`≥ ${s.x1_lower_myr.toFixed(1)} Myr`, 'X1 lower end (conservative)', 'X1 保守下限');
+    stat(`≥ ${s.x1_lower_myr.toFixed(1)} Myr`, 'X1: age of the oldest solids, conservative lower end', 'X1：最老固体的年龄，保守下限');
 
   // syllabus
   const units = fw.units.filter(u => u.code !== 'Z00');
@@ -126,8 +126,8 @@ Promise.all([get('summary'), get('framework'), get('ledger_all'), get('examples'
   const x = ex.x1;
   document.getElementById('x1').innerHTML =
     `<tr><th>${L('Corner (U-238, U-235 half-life at ±5σ)', '角（U-238、U-235 半衰期取 ±5σ）')}</th><th>${L('Age (Myr)', '年龄（Myr）')}</th></tr>` +
-    Object.entries(x.corner_ages_myr).map(([k, v]) => `<tr${k === x.worst_corner ? ' style="font-weight:600"' : ''}><td>${esc(k)}</td><td>${v.toFixed(2)}</td></tr>`).join('') +
-    `<tr><td>${L('worst corner minus floor', '最坏的角减去下限')} (${x.floor_myr} Myr)</td><td><b>${x.lower_myr.toFixed(2)}</b> ${x.certain ? '≥' : '<'} ${x.threshold_myr}</td></tr>`;
+    Object.entries(x.corner_ages_myr).map(([k, v]) => `<tr${k === x.worst_corner ? ' style="font-weight:600"' : ''}><td>${esc(k.replace(/^t238([+-])_t235([+-])$/, (m, a, b) => `U-238 ${a === '+' ? '+' : '−'}5σ, U-235 ${b === '+' ? '+' : '−'}5σ`))}</td><td>${v.toFixed(2)}</td></tr>`).join('') +
+    `<tr><td>${L('worst corner minus systematic floor', '最坏的角减去系统误差下限')} (${x.lower_before_floor_myr.toFixed(2)} − ${x.floor_myr} Myr)</td><td><b>${x.lower_myr.toFixed(2)}</b> ${x.certain ? '≥' : '<'} ${x.threshold_myr} ${L('(the age X1 asserts)', '（X1 断言的年龄）')}</td></tr>`;
 }).catch(e => {
   document.getElementById('stats').innerHTML = L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + esc(e);
 });
