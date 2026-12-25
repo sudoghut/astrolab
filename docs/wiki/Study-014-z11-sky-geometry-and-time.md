@@ -824,6 +824,402 @@ Inputs and their kinds: Bradley's readings (O; Busch 1838, Table V), LASCO C3 fr
 
 输入及其类别：布拉德雷的读数（O；Busch 1838 表 V），LASCO C3 帧（O；Helioviewer），全天相机帧（O；MASN01），光速（L，K02），HMI 半径（O；JSOC），SDO 的轨道（O；Pesnell 等 2012）。距离把光行差小圈与太阳的运动作为确定条目引用（DER）。第一版的文献输入（κ 取自 Doolittle 1912、Böhme 与 Fricke 1965、Chandler 1903；IERS 的年；经 Horizons 取自 DE441 的 ρ）保留在 `results/sun_distance.json` 中作为对照，不再进入账本。对话条目从不被确定条目或边界条目引用。下载的数据总计约 0.12 MB。研究的 README 记录了研究是怎样计划与检查的。
 
+## 13. The data of this chapter, open to explore · 本章的数据，公开供你探索
+
+<!-- datasets:begin -->
+
+The tables this chapter computed are published as an open dataset: **[oopus/astrolab-z11-sky-geometry-and-time](https://huggingface.co/datasets/oopus/astrolab-z11-sky-geometry-and-time)**. Each can be previewed and downloaded there (Parquet and CSV), with the same description as below. The raw upstream files are not redistributed; the dataset's `provenance.csv` lists every request with its sha256.
+
+本章算出的表公开为一个数据集：**[oopus/astrolab-z11-sky-geometry-and-time](https://huggingface.co/datasets/oopus/astrolab-z11-sky-geometry-and-time)**。每张表都可以在那里预览和下载（Parquet 与 CSV），说明与下面相同。上游原始文件不再分发；数据集中的 `provenance.csv` 列出每个请求及其 sha256。
+
+### `bradley_readings` · Bradley's zenith-sector readings, 1726–1747 (transcribed) · 布拉德雷的天顶扇形仪读数，1726–1747（转录）
+
+Every reading of Table V of Busch's 1838 reduction of Bradley's observations: 1 941 readings of 23 stars near the zenith made with Bradley's sector at Wanstead (1727–1747) and 63 readings of γ Draconis made at Kew (1726–1727). Each row is one night's micrometer reading of one star, with the date, the signed southward offset from the arc dot at which the sector was set, the time of the star's culmination, and how the row was read. The yearly loop of about ±20″ in y_south_arcsec is the aberration of light. Used in section 3.3; 2004 rows.
+
+Busch 1838 年对布拉德雷观测的归算中表 V 的全部读数：布拉德雷在 Wanstead 用扇形仪对天顶附近 23 颗星的 1 941 个读数（1727–1747），以及在 Kew 对天龙座 γ 的 63 个读数（1726–1727）。每行是某一夜对某颗星的一次测微器读数，附日期、相对扇形仪所对准的弧上刻点的带符号向南偏移、该星上中天的时刻，以及这一行是怎样读出的。y_south_arcsec 中约 ±20″ 的周年小圈就是光行差。用于第 3.3 节；共 2004 行。
+
+**Source · 来源.** [Busch 1838, Reduction of the Observations made by Bradley at Kew and Wansted (Oxford), Table V: two Internet Archive scans of the same edition (University of California copy reductionofobser00buscrich, Oxford copy reductionobserv00buscgoog) with their OCR, and the distantreader.org text of the HathiTrust scan (uc2 ark:/13960/t7dr2r44m)](https://archive.org/details/reductionofobser00buscrich) · Busch 1838，《布拉德雷在 Kew 与 Wansted 的观测的归算》（牛津），表 V：Internet Archive 上同一版本的两份扫描（加州大学藏本 reductionofobser00buscrich、牛津藏本 reductionobserv00buscgoog）及其 OCR，以及 HathiTrust 扫描本的 distantreader.org 文本（uc2 ark:/13960/t7dr2r44m）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Raw and derived. The raw measurements are Bradley's: the date and the micrometer reading in divisions (dates New Style, as Busch states). Busch's 'Seconds' column is his own conversion of the division and serves only as a checksum. His other columns (precession, nutation, aberration, 'Sum', 'Reduced to 1730') are his model; their values are never used as data. The page images from HathiTrust were refused (HTTP 403), so the two Internet Archive scans replaced them.
+2. Parsing. In each scan's OCR word file (_djvu.xml) the rows of Table V are read from the heading of the Wanstead reduction to the 'CORRECTIONS' page; each heading 'Assuming P = …' starts the next star (23 Wanstead stars in Busch's order, then γ Draconis at Kew). From each row only the date and the first two numbers (division, seconds) are taken. Common OCR confusions (l→1, O→0, S→5, B→8 and similar) are tried as variants, and a (division, seconds) pair is accepted only if |division × scale − seconds| ≤ 0.025″, with scale = 0.98886″ per division at Wanstead (Bradley's calibration) and 0.992226″ at Kew (from screw pitch and focal length, Busch p. 2).
+3. Merging and voting. The rows of the two scans are aligned by sequence matching on (day, division). A row found in only one copy is kept and marked (ocr_copy = 'uc' or 'ox'); an Oxford-only row is kept only if its pair passes the check. Year and month are carried forward within each star's table. Each row's (division, seconds) is the pair most often given by three sources: the UC OCR, the Oxford OCR, and the distantreader text (where a pair counts if it appears as two consecutive numbers passing the same check); 'votes' is that count.
+4. Corrections and checks on the page images. Busch's printed corrections (p. 56) that touch the date, division or seconds are applied (seven: five to division or seconds, two to dates). Twenty-seven rows flagged by the checks were read on the UC page images: one division the OCR could not read was set (its seconds are then division × scale), 13 rows printed with a division and seconds that disagree, with no correction by Busch, were left out, and 13 were confirmed as printed. Rows with votes = 0 are the six whose pair was set by a correction or on the image. The result, 2 004 rows, gives every star Busch's own count of observations (his p. 11–12, column m) or one more (four stars).
+5. Side of the arc dot. The printed division is unsigned: it is the star's distance from the 5′ dot of the arc at which the sector was set. The signs are taken from Busch's own arithmetic, 'Reduced to 1730' = s1 × seconds + 300″ × k + s2 × Sum: s2 (one per star) is the sign under which most rows close; for each row, (s1, k) with s1 = ±1 and k from −3 to 3 is the one choice that closes the addition within 0.02″ (side_from = 'exact', 1 968 rows); otherwise the best choice within 2″ with every other choice more than 15″ off ('loose', 24 rows); 12 rows whose last two columns neither OCR read were read on the images and accepted if the best choice missed by at most 25″ and every other by more than 4 times that plus 15″ ('image'). A dot step k ≠ 0 is allowed only where the star's exact rows show one: ζ UMa alone, 15 rows from 1740 on. The values of Busch's Sum decide only the signs; they never enter y_south_arcsec.
+6. Offset. y_south_arcsec = s2 × (s1 × division × scale + 300″ × dot_step), rounded to 0.001″. The common sign is set by Busch's example on p. 3: γ Draconis, with s2 = s1 = +1, is south of its dot by the reading.
+7. Time of the reading (a model). t_obs_d_from_1737 is the time of the star's culmination in days from 1737-01-01 0h. The Sun's right ascension is taken as λ₀ + 360° t / P, a uniform turn, with P = 365.3351 d from this study's LASCO closure (table lasco_year_closure) and λ₀ = 202.72° estimated from the dates alone (the stars were observed at night, so on average a culmination fell near midnight); the star's right ascension for 1730 is Busch's (p. 6; the Kew rows use γ Draconis). The astronomers' day (noon to noon) is used, because it gives the smaller χ² in the fit (879.97 against 880.67 for the civil day). Moving P by one day moves κ by at most 0.005″. Two dates printed with a half day carry the suffix '.5' and add 0.5 d.
+8. used_for_kappa marks the 880 Wanstead readings of the seven stars that enter the fit of the constant of aberration κ (table bradley_stars): stars whose heading declination (90° minus Busch's assumed polar distance P) lies within 3° of the zenith declination estimated from the data, φ̂ = 51.779°, with at least 40 usable readings: τ Per, α Per, γ Per, 35 Cam, η UMa, β Dra and γ Dra. None of the 880 was clipped in the fit.
+
+1. 原始与派生。原始测量是布拉德雷的：日期与以格计的测微器读数（Busch 说明日期为新历）。Busch 的“Seconds”一栏是他自己对格数的换算，只用作校验。他的其他各栏（岁差、章动、光行差、“Sum”、“Reduced to 1730”）是他的模型，其数值从不作为数据使用。HathiTrust 拒绝提供页面图像（HTTP 403），因此改用 Internet Archive 的两份扫描。
+2. 解析。在每份扫描的 OCR 文字文件（_djvu.xml）中，从 Wanstead 归算的标题读到“CORRECTIONS”一页为止；每个“Assuming P = …”标题开始下一颗星（先是按 Busch 顺序的 23 颗 Wanstead 星，再是 Kew 的天龙座 γ）。每行只取日期和前两个数（格数、角秒）。常见的 OCR 混淆（l→1、O→0、S→5、B→8 等）作为候选逐一尝试；只有满足 |格数 × 尺度 − 角秒| ≤ 0.025″ 的（格数，角秒）对才被接受，尺度在 Wanstead 为每格 0.98886″（布拉德雷的标定），在 Kew 为每格 0.992226″（由螺距与焦距得出，Busch 第 2 页）。
+3. 合并与投票。两份扫描的行按（日，格数）做序列比对对齐。只在一份扫描中出现的行保留并标记（ocr_copy = “uc”或“ox”）；只见于牛津本的行，只有其数对通过校验才保留。年与月在每颗星的表内向下沿用。每行的（格数，角秒）取三个来源中出现最多的一对：加州本 OCR、牛津本 OCR、distantreader 文本（在该文本中，一对数作为相邻两个数出现并通过同一校验才算）；“votes”就是这个次数。
+4. 勘误与对照页面图像的核查。应用 Busch 印出的勘误（第 56 页）中涉及日期、格数或角秒的七条（五条改格数或角秒，两条改日期）。核查标出的 27 行在加州本页面图像上逐一查看：一行 OCR 读不出的格数据图像补上（其角秒取格数 × 尺度）；13 行印出的格数与角秒互相矛盾且 Busch 没有更正，予以剔除；13 行确认与印刷一致。votes = 0 的六行就是数对由勘误或图像确定的行。结果为 2 004 行，每颗星的行数等于 Busch 自己给出的观测次数（他的第 11–12 页 m 栏），或多一行（四颗星）。
+5. 刻点的哪一侧。印出的格数不带符号：它是星到扇形仪所对准的弧上 5′ 刻点的距离。符号取自 Busch 自己的算术，“Reduced to 1730” = s1 × 角秒 + 300″ × k + s2 × Sum：s2（每颗星一个）取使多数行算式闭合的符号；对每一行，在 s1 = ±1、k 从 −3 到 3 中，取唯一使加法在 0.02″ 内闭合的（s1, k）（side_from = “exact”，1 968 行）；否则取2″ 以内的最佳选择，且其他每种选择都偏离 15″ 以上（“loose”，24 行）；两份 OCR 都没读出最后两栏的 12 行在图像上读取，最佳选择偏离不超过 25″、其他每种都超过其 4 倍加 15″ 时接受（“image”）。只有在该星的 exact 行显示换点时才允许 k ≠ 0：只有大熊座 ζ，1740 年起 15 行。Busch 的 Sum 数值只决定符号，从不进入 y_south_arcsec。
+6. 偏移。y_south_arcsec = s2 × (s1 × 格数 × 尺度 + 300″ × dot_step)，取到 0.001″。共同的符号按 Busch 第 3 页的例子确定：天龙座 γ 的 s2 = s1 = +1，按读数位于其刻点以南。
+7. 读数的时刻（一个模型）。t_obs_d_from_1737 是该星上中天的时刻，以从 1737-01-01 0 时起的天数计。太阳赤经取为 λ₀ + 360° t / P（匀速转动），其中 P = 365.3351 天，来自本研究的 LASCO 闭合（表 lasco_year_closure），λ₀ = 202.72° 只由日期估计（这些星都在夜间观测，平均而言上中天落在午夜附近）；星的赤经取 Busch 给出的 1730 年值（第 6 页；Kew 的行用天龙座 γ 的）。采用天文日（正午到正午），因为它在拟合中给出较小的 χ²（879.97，民用日为 880.67）。P 改变一天，κ 至多改变 0.005″。两个印成半日的日期带后缀“.5”，并加 0.5 天。
+8. used_for_kappa 标出进入光行差常数 κ 拟合（表 bradley_stars）的七颗星在 Wanstead 的 880 个读数：标题赤纬（90° 减 Busch 假定的极距 P）离由数据估计的天顶赤纬 φ̂ = 51.779° 在 3° 以内，且可用读数至少 40 个的星：英仙座 τ、英仙座 α、英仙座 γ、鹿豹座 35、大熊座 η、天龙座 β 与天龙座 γ。拟合中这 880 个读数无一被剔除。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `star` | — | Star, as named in Busch's Table V (Bayer or Flamsteed designation with the constellation abbreviated, e.g. 'gamma Dra'); 'Kew gamma Dra' is the Kew series. | 星名，按 Busch 表 V（拜耳或弗兰斯蒂德命名，星座缩写，如“gamma Dra”）；“Kew gamma Dra”是 Kew 的系列。 | 24 distinct; most common: gamma Dra (288), beta Dra (240), alpha Aur (201), eta UMa (147) |
+| `site` | — | W = Wanstead (Bradley's sector); K = Kew (Molyneux's instrument). | W = Wanstead（布拉德雷的扇形仪）；K = Kew（莫利纽克斯的仪器）。 | 2 distinct; most common: W (1941), K (63) |
+| `uc_scan_page` | — | Page index (leaf) of the University of California scan on the Internet Archive where the row is. | 该行在 Internet Archive 加州大学藏本扫描中的页序号（叶）。 | 47 … 68 … 89 |
+| `printed_page` | — | Busch's printed page number (uc_scan_page − 33). | Busch 原书的印刷页码（uc_scan_page − 33）。 | 14 … 35 … 56 |
+| `date` | — | Date of observation, New Style, as YYYY-MM-DD; the suffix '.5' marks a date printed with a half day (2 rows). | 观测日期，新历，格式 YYYY-MM-DD；后缀“.5”表示印成半日的日期（2 行）。 | 689 distinct; most common: 1728-01-27 (16), 1728-01-09 (15), 1727-11-25 (13), 1727-12-24 (12) |
+| `division` | division | Micrometer reading as printed (after Busch's corrections), unsigned, in divisions of the screw. | 印出的测微器读数（已按 Busch 勘误改正），不带符号，以螺旋的格数计。 | 0 … 106.3 … 513.8 |
+| `seconds_arcsec` | arcsec | Busch's 'Seconds' column: the division converted with the instrument's scale (Wanstead 0.98886″, Kew 0.992226″ per division); our checksum of the transcription. | Busch 的“Seconds”栏：用仪器尺度把格数换成角秒（Wanstead 每格 0.98886″，Kew 每格 0.992226″）；我们用作转录的校验。 | 0 … 105.115 … 508.08 |
+| `s1` | — | +1 or −1 per row: which side of the arc dot the star was on (−1 where the reading folds back through zero). | 每行 +1 或 −1：星在刻点的哪一侧（读数穿过零而折回处为 −1）。 | -1 … 1 … 1 |
+| `dot_step` | — | k: the number of 5′ (300″) arc dots between the dot used that night and the table's reference dot; non-zero only for ζ UMa from 1740. | k：当夜所用刻点与该表参考刻点之间相隔的 5′（300″）刻点数；只有大熊座 ζ 自 1740 年起不为零。 | 0 … 0 … 1 |
+| `s2` | — | +1 or −1 per star: Busch's sign for the star's table. | 每颗星 +1 或 −1：Busch 对该星之表的符号。 | -1 … 1 … 1 |
+| `side_from` | — | How s1 and dot_step were decided: 'exact' (Busch's addition closes within 0.02″), 'loose' (within 2″, all others beyond 15″), 'image' (his last two columns read on the page image). | s1 与 dot_step 怎样确定：“exact”（Busch 的加法在 0.02″ 内闭合）、“loose”（2″ 以内，其他都超过 15″）、“image”（他的最后两栏在页面图像上读取）。 | 3 distinct; most common: exact (1968), loose (24), image (12) |
+| `y_south_arcsec` | arcsec | Southward offset of the star from the table's reference dot: s2 × (s1 × division × scale + 300″ × dot_step). The quantity fitted for κ. | 星相对该表参考刻点的向南偏移：s2 × (s1 × 格数 × 尺度 + 300″ × dot_step)。拟合 κ 时用的量。 | -428.671 … 64.3255 … 508.076 |
+| `t_obs_d_from_1737` | d | Time of the star's culmination in days from 1737-01-01 0h (astronomers' day; see preprocessing for the model of the Sun's right ascension used to place it within the day). | 该星上中天的时刻，以从 1737-01-01 0 时起的天数计（天文日；把它放进一天之内所用的太阳赤经模型见预处理）。 | -4017.32 … -2852.52 … 3908.81 |
+| `ocr_copy` | — | Which scan contained the row: 'both', 'uc' (University of California copy only) or 'ox' (Oxford copy only). | 哪份扫描中有这一行：“both”（两份都有）、“uc”（只有加州大学藏本）或“ox”（只有牛津藏本）。 | 3 distinct; most common: both (1915), uc (80), ox (9) |
+| `votes` | — | How many of the three sources (UC OCR, Oxford OCR, distantreader text) gave the accepted (division, seconds) pair; 0 where it was set by Busch's corrections or on the page image. | 三个来源（加州本 OCR、牛津本 OCR、distantreader 文本）中给出被接受的（格数，角秒）对的个数；由 Busch 勘误或页面图像确定的为 0。 | 0 … 3 … 3 |
+| `used_for_kappa` | — | True for the 880 Wanstead readings of the seven stars used in the fit of κ. | 进入 κ 拟合的七颗星在 Wanstead 的 880 个读数为 True。 | 2 distinct; most common: False (1124), True (880) |
+
+</details>
+
+### `bradley_stars` · Each star's own constant of aberration κ_s (Wanstead) · 每颗星自己的光行差常数 κ_s（Wanstead）
+
+For the seven Wanstead stars of the κ fit, the radius of the yearly aberration loop fitted to that star alone (κ_s), with the common law held at the joint fit of all 880 readings (κ = 20.053″ ± 0.057″). The test that one law fits every star is that each κ_s lies within its limit 5σ_s + δ_κ of κ. Used in section 3.3; 7 rows.
+
+对进入 κ 拟合的七颗 Wanstead 星，只用该星拟合得到的周年光行差小圈半径（κ_s），共同规律固定在全部 880 个读数的联合拟合（κ = 20.053″ ± 0.057″）。“同一个规律适用于每颗星”的检验是：每个 κ_s 离 κ 不超过其界限 5σ_s + δ_κ。用于第 3.3 节；共 7 行。
+
+**Source · 来源.** [Busch 1838, Reduction of the Observations made by Bradley at Kew and Wansted (Oxford), Table V: two Internet Archive scans of the same edition (University of California copy reductionofobser00buscrich, Oxford copy reductionobserv00buscgoog) with their OCR, and the distantreader.org text of the HathiTrust scan (uc2 ark:/13960/t7dr2r44m)](https://archive.org/details/reductionofobser00buscrich) · Busch 1838，《布拉德雷在 Kew 与 Wansted 的观测的归算》（牛津），表 V：Internet Archive 上同一版本的两份扫描（加州大学藏本 reductionofobser00buscrich、牛津藏本 reductionobserv00buscgoog）及其 OCR，以及 HathiTrust 扫描本的 distantreader.org 文本（uc2 ark:/13960/t7dr2r44m）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Input: the 880 rows of bradley_readings with used_for_kappa = True (y_south_arcsec against t_obs_d_from_1737). Every number in this table is our fit, not a measurement.
+2. Common fit (model, README 4.7 S3 with amendment 5d). For star s: y = c_s + Δ_p + a_s t + b_s t² + N_s(t) + H_s(t) + κ ê_s·u(t) + τ_s J(t). Δ_p is one collimation offset per Busch period (1727–1731, 1732–1735, 1736–1740, 1741–1747; the first is 0); N_s is a long-period sinusoid with one period common to all stars, free between 10 and 30 years (fitted 5 915.6 d); H_s a free half-year sinusoid; u(t) a unit circle of free period P_Y in a plane whose pole is free (two angles); ê_s the northward unit vector at the star from its 1730 position (Busch p. 6); τ_s = tan z_s and J(t) a yearly sinusoid of free amplitude and phase (refraction). A yearly instrument term common to all stars was dropped before any reading was fitted, because the identifiability test on the dates alone failed (worst σ(κ) = 0.261″ > 0.2″ and |corr| = 0.931 > 0.9).
+3. Weights and clipping: an unweighted fit, weights from each period's scatter, a refit, one clip of points beyond 5 × 1.4826 × the median absolute deviation (none clipped), weights again, final fit. Result: κ = 20.053″ ± 0.057″, P_Y = 365.278 ± 0.051 d, χ²_ν = 1.07.
+4. Per star: κ_s is fitted with that star's own terms (mean, a, b, the long-period and half-year sine and cosine) refitted and every common parameter (pole, P_Y, long period, collimation offsets, refraction) held at the common fit. σ_s is from the covariance, scaled by √χ²_ν when χ²_ν > 1.
+5. Limit: 5σ_s + δ_κ with the floor δ_κ = 4.798″ (the difference of the two halves 1727–1737 and 1738–1747, 4.738″, plus 0.06″ for annual nutation not modelled; the star-to-star scatter and the right-ascension shift terms are zero). passes = |κ_s − κ| ≤ limit.
+
+1. 输入：bradley_readings 中 used_for_kappa = True 的 880 行（y_south_arcsec 对 t_obs_d_from_1737）。本表每个数都是我们的拟合结果，不是测量值。
+2. 共同拟合（模型，README 4.7 S3 与修订 5d）。对星 s：y = c_s + Δ_p + a_s t + b_s t² + N_s(t) + H_s(t) + κ ê_s·u(t) + τ_s J(t)。Δ_p 是按 Busch 时期（1727–1731、1732–1735、1736–1740、1741–1747；第一期为 0）各一个的准直偏移；N_s 是长周期正弦，周期为各星共用、在 10 到 30 年之间自由（拟合得 5 915.6 天）；H_s 是自由的半年正弦；u(t) 是周期 P_Y 自由的单位圆，所在平面的极自由（两个角）；ê_s 是由星的 1730 年位置（Busch 第 6 页）得到的向北单位矢量；τ_s = tan z_s，J(t) 是振幅与相位自由的周年正弦（大气折射）。所有星共有的周年仪器项在拟合任何读数之前就去掉了，因为只用日期做的可辨识性检验未通过（最坏 σ(κ) = 0.261″ > 0.2″，|相关| = 0.931 > 0.9）。
+3. 权重与剔除：先做不加权拟合，再由每个时期的离散定权、重拟合，剔除一次超过 5 × 1.4826 × 中位绝对偏差的点（无一被剔除），再次定权，最终拟合。结果：κ = 20.053″ ± 0.057″，P_Y = 365.278 ± 0.051 天，χ²_ν = 1.07。
+4. 逐星：拟合 κ_s 时重新拟合该星自己的各项（均值、a、b、长周期与半年项的正弦和余弦），所有共同参数（极、P_Y、长周期、准直偏移、折射）固定在共同拟合的值。σ_s 取自协方差，χ²_ν > 1 时乘以 √χ²_ν。
+5. 界限：5σ_s + δ_κ，下限 δ_κ = 4.798″（前后两半 1727–1737 与 1738–1747 之差 4.738″，加上未建模的周年章动 0.06″；星与星之间的散布项与赤经平移项都为零）。passes = |κ_s − κ| ≤ 界限。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `star` | — | Star name, as in bradley_readings. | 星名，与 bradley_readings 相同。 | 7 distinct; most common: tau Per (1), alpha Per (1), gamma Per (1), 35 Cam (1) |
+| `busch_table_index` | — | Position of the star's table in Busch's Table V, counted from 0. | 该星之表在 Busch 表 V 中的位置，从 0 数起。 | 2 … 10 … 21 |
+| `n_readings` | — | Number of readings of the star in the fit. | 该星进入拟合的读数个数。 | 40 … 64 … 288 |
+| `kappa_s_arcsec` | arcsec | κ_s: the star's own constant of aberration (fit). | κ_s：该星自己的光行差常数（拟合值）。 | 19.1966 … 20.0254 … 20.4469 |
+| `sigma_kappa_s_arcsec` | arcsec | 1σ uncertainty of κ_s. | κ_s 的 1σ 不确定度。 | 0.0728609 … 0.204288 … 0.630472 |
+| `chi2_nu` | — | Reduced χ² of the star's own fit. | 该星自身拟合的约化 χ²。 | 0.909025 … 1.12288 … 1.44011 |
+| `kappa_s_minus_kappa_arcsec` | arcsec | κ_s minus the common κ = 20.053″. | κ_s 减去共同的 κ = 20.053″。 | -0.856369 … -0.0276271 … 0.393943 |
+| `limit_arcsec` | arcsec | Allowed distance from κ: 5σ_s + δ_κ (δ_κ = 4.798″). | 允许离 κ 的距离：5σ_s + δ_κ（δ_κ = 4.798″）。 | 5.16278 … 5.81992 … 7.95083 |
+| `passes` | — | True if \|κ_s − κ\| ≤ limit. | \|κ_s − κ\| ≤ 界限时为 True。 | 1 distinct; most common: True (7) |
+
+</details>
+
+### `lasco_frames` · The Sun among the stars: one row per LASCO C3 frame, 2020–2021 · 太阳在恒星之间：每幅 LASCO C3 图像一行，2020–2021
+
+One hundred SOHO/LASCO C3 frames, one every four days from 2020-01-01 to 2021-01-31. For each frame: the time, the occulter's centre and radius measured in the image (our stand-in for the Sun's centre), the number of point sources found, the roll state read from the occulter pylon, and the Sun's position along and across its yearly path among the stars (λ, β) after all frames were tied together through their common stars. λ advances by 360° in one sidereal year. Used in section 3.2; 100 rows.
+
+100 幅 SOHO/LASCO C3 图像，2020-01-01 至 2021-01-31 每四天一幅。每幅给出：时刻；在图像中测得的遮光板中心与半径（我们用它代表太阳中心）；找到的点源个数；由遮光板支架读出的滚转状态；以及所有图像通过共同的恒星连在一起之后，太阳沿其周年路径与垂直于路径的位置（λ、β）。一个恒星年里 λ 前进 360°。用于第 3.2 节；共 100 行。
+
+**Source · 来源.** [SOHO/LASCO C3 white-light coronagraph frames, as served by Helioviewer in JPEG2000 (quicklook)](https://api.helioviewer.org/jp2/LASCO-C3/) · SOHO/LASCO C3 白光日冕仪图像，由 Helioviewer 以 JPEG2000 提供（快视图像）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Frames. For 100 dates every 4 days from 2020-01-01, the Helioviewer directory of that day is listed and the frame nearest 12:00 UTC is taken; if none is within 12 h, the next day is tried, up to 3 days (2020-06-25 became 2020-06-27). All 100 are clear-filter frames. They are quicklook (level 0.5) images that Helioviewer has rescaled, compressed to JPEG2000 and turned so that solar north is up, using the roll in the header; that turning is a model inside the processed data. The header's WCS (CRPIX, CROTA, CDELT) is not used; CROTA is kept only as an audit column.
+2. Occulter (raw image measurement). The dark disc (pixels ≤ 0.5) around the image centre, within 140 px of (512, 512), is labelled; a circle is fitted to its edge pixels, four times, keeping edge pixels within 2 px of the circle (this also drops the pylon). The centre is our proxy for the Sun's centre; occulter_fit_rms_px is the rms of the kept edge pixels about the circle.
+3. Point sources. Background = median in a 15 px box; noise = 1.4826 × the median absolute deviation in the same box. Local peaks at least 8σ above it are kept if they are at least 12 px inside the non-zero area, outside 1.25 × the occulter radius, not on bright corona (background at most 3σ above the radial median profile), and unsaturated (< 255); the brightest 300 are centred by a 2-D Gaussian fit in a 7 × 7 box and kept if the width is below 2.5 px. n_sources counts them (most frames reach the cap of 300).
+4. Roll state. pylon_deg is the direction of the occulter's pylon (the zero-valued arm that turns with the spacecraft): the peak of the angular histogram (72 bins) of pixels ≤ 2 between 1.3 × the occulter radius and 400 px, refined by a circular mean. flipped = the pylon differs from frame 0's by more than 90°.
+5. Tying frames together (our fit). Stars are matched between frames (table lasco_pairs). Then the attitudes of all 100 frames, one radial distortion (centre and k₁) and the pixel scale are fitted in one bundle adjustment to 7 501 matched star pairs (75 clipped at 5σ; rms 0.236 px): a star's direction in frame a, turned by the two attitudes, must land on the same star in frame b (gnomonic projection). Frame 0 fixes the gauge; the scale, 57.0685″ per px, is fixed by the path closing on itself after a year, not by the header.
+6. λ and β (our fit). The occulter centre of each frame is carried through the fitted distortion and scale and turned by the frame's attitude. One great circle is fitted (least squares on the latitudes) to frames 0–91 (one turn); beta_arcsec is each frame's latitude from it, before any half-year term; lambda_deg is the longitude along it from frame 0, unwrapped and signed so that it increases.
+7. Residual (our fit). lambda_resid_arcsec is the residual of λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P_sa + φ) fitted to all 100 frames with P free (365.280 ± 0.016 d) and P_sa free between 150 and 200 d (179.6 d; this term stands for both the Sun's own half-year term and SOHO's halo orbit, which one year cannot separate); rms 47″. geometry_group is the quarter of 2020 (t_d ÷ 91.5 d, the last 8 frames of 2021 forming group 4) used in the test that the scale and distortion stay steady.
+
+1. 图像。从 2020-01-01 起每 4 天一个日期，共 100 个；列出 Helioviewer 当天的目录，取最接近 12:00 UTC 的一幅；12 小时内没有就试下一天，至多 3 天（2020-06-25 改为 2020-06-27）。100 幅都是 clear 滤光片图像。它们是快视（0.5 级）图像，Helioviewer 已重新缩放、压缩为 JPEG2000，并按头部的滚转角转到太阳北向上；这种转动是处理后数据中自带的模型。头部的 WCS（CRPIX、CROTA、CDELT）不使用；CROTA 只作为审计列保留。
+2. 遮光板（原始图像测量）。标记图像中心附近、离 (512, 512) 140 像素以内的暗盘（像素值 ≤ 0.5）；对其边缘像素拟合圆，共四次，每次只保留离圆 2 像素以内的边缘像素（这同时去掉了支架）。圆心是我们对太阳中心的代用量；occulter_fit_rms_px 是保留的边缘像素相对圆的均方根。
+3. 点源。背景为 15 像素方框内的中位数；噪声为同一方框内 1.4826 × 中位绝对偏差。高出背景至少 8σ 的局部峰值，若离非零区域边缘至少 12 像素、在遮光板半径的 1.25 倍以外、不在明亮的日冕结构上（背景不超过径向中位轮廓 3σ）且未饱和（< 255），则保留；最亮的 300 个用 7 × 7 方框内的二维高斯拟合定中心，宽度小于 2.5 像素才保留。n_sources 是其个数（多数图像达到 300 的上限）。
+4. 滚转状态。pylon_deg 是遮光板支架（随航天器转动、像素值为零的臂）的方向：在遮光板半径的 1.3 倍到 400 像素之间，像素值 ≤ 2 的像素的角度直方图（72 格）的峰，再用圆周平均细化。flipped 表示支架方向与第 0 帧相差超过 90°。
+5. 把各帧连在一起（我们的拟合）。在帧与帧之间匹配恒星（表 lasco_pairs）。然后在一次整体平差中，对 7 501 个匹配的星对（5σ 剔除 75 个；均方根 0.236 像素）同时拟合 100 幅图像的姿态、一个径向畸变（中心与 k₁）和像元角尺度：一颗星在 a 帧中的方向，经两帧的姿态转换后，必须落在 b 帧中同一颗星上（心射投影）。第 0 帧固定规范；尺度每像素 57.0685″ 由路径在一年后自行闭合来确定，而不是取自头部。
+6. λ 与 β（我们的拟合）。每帧的遮光板中心经拟合的畸变与尺度换成方向，再按该帧的姿态转动。对第 0–91 帧（一圈）拟合一个大圆（对纬度做最小二乘）；beta_arcsec 是每帧离这个大圆的纬度，未扣除任何半年项；lambda_deg 是沿大圆从第 0 帧起的经度，已展开，并取使其增加的符号。
+7. 残差（我们的拟合）。lambda_resid_arcsec 是 λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P_sa + φ) 对全部 100 帧拟合的残差，P 自由（365.280 ± 0.016 天），P_sa 在 150 到 200 天之间自由（179.6 天；这一项同时代表太阳自身的半年项与 SOHO 的晕轨道，一年的数据无法把两者分开）；均方根 47″。geometry_group 是 2020 年的季度（t_d ÷ 91.5 天，2021 年最后 8 帧为第 4 组），用于检验尺度与畸变是否稳定。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `frame` | — | Frame index, 0–99, in time order. | 帧序号，0–99，按时间顺序。 | 0 … 49.5 … 99 |
+| `date_scheduled` | — | Scheduled date (every 4 days from 2020-01-01). | 计划日期（从 2020-01-01 起每 4 天）。 | 2020-01-01 … 2021-01-31 |
+| `date_used` | — | Date of the frame actually used (differs once: 2020-06-25 → 2020-06-27). | 实际所用图像的日期（只有一次不同：2020-06-25 → 2020-06-27）。 | 2020-01-01 … 2021-01-31 |
+| `file_name` | — | Helioviewer JPEG2000 file name. | Helioviewer JPEG2000 文件名。 | 100 distinct; most common: 2020_01_01__11_54_07_595__SOHO_LASCO_C3_white-light.jp2 (1), 2020_01_05__11_54_09_085__SOHO_LASCO_C3_white-light.jp2 (1), 2020_01_09__11_54_07_620__SOHO_LASCO_C3_white-light.jp2 (1), 2020_01_13__11_54_08_028__SOHO_LASCO_C3_white-light.jp2 (1) |
+| `time_utc` | — | Observation time from the file name (UTC). | 由文件名得到的观测时刻（UTC）。 | 2020-01-01 11:54:07.595 … 2021-01-31 11:54:07.557 |
+| `t_d` | d | Days since frame 0 (2020-01-01 11:54:07.595 UTC). | 自第 0 帧（2020-01-01 11:54:07.595 UTC）起的天数。 | 0 … 198.003 … 396 |
+| `occulter_x_px` | px | x of the occulter centre in the image. | 遮光板中心在图像中的 x。 | 516.42 … 519.244 … 522.141 |
+| `occulter_y_px` | px | y of the occulter centre in the image. | 遮光板中心在图像中的 y。 | 487.574 … 489.806 … 492.133 |
+| `occulter_r_px` | px | Radius of the occulter's shadow. | 遮光板阴影的半径。 | 72.0232 … 74.1289 … 75.8457 |
+| `occulter_fit_rms_px` | px | rms of the edge pixels about the fitted circle. | 边缘像素相对拟合圆的均方根。 | 1.02037 … 1.14643 … 1.23537 |
+| `n_sources` | — | Point sources kept in the frame (at most 300). | 该帧保留的点源数（至多 300）。 | 291 … 298 … 300 |
+| `pylon_deg` | deg | Direction of the occulter pylon in the image, from +x towards +y. | 遮光板支架在图像中的方向，从 +x 量向 +y。 | -51.2355 … 127.213 … 141.914 |
+| `flipped` | — | Roll state: True if the pylon points more than 90° away from frame 0's. | 滚转状态：支架方向与第 0 帧相差超过 90° 时为 True。 | 2 distinct; most common: False (52), True (48) |
+| `crota_header_deg` | deg | The header's CROTA roll angle; audit only, not used. | 头部的 CROTA 滚转角；只作审计，未使用。 | -179.86 … -5.58944 … 179.655 |
+| `filter` | — | Filter from the header (all 'Clear'). | 头部记录的滤光片（全部为“Clear”）。 | 1 distinct; most common: Clear (100) |
+| `lambda_deg` | deg | The Sun's longitude along its fitted great circle, from frame 0, unwrapped. | 太阳沿拟合大圆的经度，从第 0 帧起，已展开。 | -7.46685e-20 … 194.7 … 390.98 |
+| `beta_arcsec` | arcsec | The Sun's latitude from the fitted great circle (no half-year term removed). | 太阳离拟合大圆的纬度（未扣除半年项）。 | -382.01 … -43.4505 … 269.818 |
+| `lambda_resid_arcsec` | arcsec | Residual of the λ(t) fit described in the preprocessing. | 预处理中所述 λ(t) 拟合的残差。 | -156.043 … 2.08841 … 110.797 |
+| `geometry_group` | — | Quarter group used in the image-geometry test (0–4). | 成像几何检验所用的季度分组（0–4）。 | 0 … 2 … 4 |
+
+</details>
+
+### `lasco_pairs` · LASCO C3 frame pairs matched on their common stars · 按共同恒星匹配的 LASCO C3 图像对
+
+Every pair of LASCO C3 frames whose star fields were matched: all 99 neighbours (4 days apart), 97 pairs 8 days apart, and 22 pairs about a year apart. For each pair: how many stars matched, the fitted similarity transform (rotation and scale), its rms, and for neighbours the Sun's step among the stars in pixels. These pairs are what the bundle adjustment of lasco_frames was fitted to. Used in section 3.2; 218 rows.
+
+所有星场被匹配的 LASCO C3 图像对：全部 99 对相邻帧（相隔 4 天）、97 对相隔 8 天的帧，以及 22 对相隔约一年的帧。每对给出：匹配了多少颗星、拟合的相似变换（转角与尺度）及其均方根，以及对相邻帧给出太阳在恒星之间移动的一步（像素）。lasco_frames 的整体平差就是对这些帧对拟合的。用于第 3.2 节；共 218 行。
+
+**Source · 来源.** [SOHO/LASCO C3 white-light coronagraph frames, as served by Helioviewer in JPEG2000 (quicklook)](https://api.helioviewer.org/jp2/LASCO-C3/) · SOHO/LASCO C3 白光日冕仪图像，由 Helioviewer 以 JPEG2000 提供（快视图像）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Input: the point sources of each frame (lasco_frames, step 'Point sources'). All values here are our fits on star pixel positions.
+2. Matching by vote. For two frames, every star pair is compared over rotations about (512, 512) from −3° to +3° in 0.25° steps (and the same about a half turn), with shifts binned at 8 px (two bin offsets). The winning cell, if it has at least 8 votes, seeds a similarity transform (shift, rotation, common scale) refined on nearest neighbours with tolerances 8, 6 and 2 px; then one clip of stars beyond 5 × 1.4826 × the median absolute deviation on either axis, and a final fit.
+3. Distortion at the similarity level: one radial term q → q (1 + k₁ |q|² / 512²) about a fitted centre, common to all frames, fitted to the neighbour matches (centre (518.15, 490.99) px, k₁ = −0.0287, rms 0.60 px over 3 809 star pairs). All pairs in this table are then matched again on the corrected positions with 6 px bins and 1.5 px tolerance, and kept only with at least 10 matched stars.
+4. Kinds. 'consecutive': frames k and k+1. 'two_apart': k and k+2, seeded by the product of the two consecutive transforms. 'year_apart': one of frames 0–7 (2020-01-01 to 01-29) against a frame 330–400 days later, both in the same (not flipped) roll state, matched directly (see lasco_year_closure).
+5. Sun step (consecutive pairs only): the occulter centre of frame b mapped back into frame a's corrected pixels through the inverse similarity, minus frame a's occulter centre: the Sun's motion relative to the stars in those days, in pixels.
+
+1. 输入：每帧的点源（lasco_frames 的“点源”一步）。这里的所有数值都是我们对恒星像素位置的拟合。
+2. 投票匹配。对两帧，把所有星对放在绕 (512, 512) 从 −3° 到 +3°、步长 0.25° 的转角上比较（绕半圈附近也一样），平移按 8 像素分格（两种格偏移）。得票最多的格若至少 8 票，就作为相似变换（平移、转角、共同尺度）的起点，依次以 8、6、2 像素的容差在最近邻上细化；然后在任一轴上剔除一次超过 5 × 1.4826 × 中位绝对偏差的星，再做最终拟合。
+3. 相似变换层面的畸变：绕一个拟合中心的单个径向项 q → q (1 + k₁ |q|² / 512²)，所有帧共用，对相邻帧的匹配拟合（中心 (518.15, 490.99) 像素，k₁ = −0.0287，3 809 个星对上均方根 0.60 像素）。之后本表所有帧对都在改正后的位置上以 6 像素分格、1.5 像素容差重新匹配，匹配星数至少 10 颗才保留。
+4. 类别。“consecutive”：第 k 与 k+1 帧。“two_apart”：第 k 与 k+2 帧，以两个相邻变换之积为起点。“year_apart”：第 0–7 帧之一（2020-01-01 至 01-29）与 330–400 天之后的一帧，两者处于同一（未翻转）滚转状态，直接匹配（见 lasco_year_closure）。
+5. 太阳的一步（只对相邻帧）：b 帧的遮光板中心经相似变换的逆变换回到 a 帧改正后的像素，减去 a 帧的遮光板中心：这几天里太阳相对恒星的移动，以像素计。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `frame_a` | — | Earlier frame (index into lasco_frames). | 较早的一帧（lasco_frames 中的序号）。 | 0 … 43 … 98 |
+| `frame_b` | — | Later frame. | 较晚的一帧。 | 1 … 55.5 … 99 |
+| `kind` | — | 'consecutive', 'two_apart' or 'year_apart'. | “consecutive”、“two_apart”或“year_apart”。 | 3 distinct; most common: consecutive (99), two_apart (97), year_apart (22) |
+| `date_a` | — | Date of frame a. | a 帧的日期。 | 2020-01-01 … 2021-01-27 |
+| `date_b` | — | Date of frame b. | b 帧的日期。 | 2020-01-05 … 2021-01-31 |
+| `dt_d` | d | Time between the two frames. | 两帧之间的时间。 | 2.00001 … 7.9979 … 372 |
+| `n_matched` | — | Stars matched after the clip. | 剔除后匹配的星数。 | 10 … 32 … 99 |
+| `n_clipped` | — | Stars removed by the 5σ clip. | 被 5σ 剔除的星数。 | 0 … 0 … 3 |
+| `rms_px` | px | rms distance of matched stars after the similarity fit. | 相似变换拟合后匹配星的均方根距离。 | 0.207537 … 0.539274 … 0.990778 |
+| `rot_deg` | deg | Rotation of the similarity transform from a to b. | 从 a 到 b 的相似变换的转角。 | -1.14129 … -0.0209778 … 1.00556 |
+| `scale` | — | Scale factor of the similarity transform. | 相似变换的尺度因子。 | 0.997921 … 0.999945 … 1.00102 |
+| `sun_step_x_px` | px | x of the Sun's step among the stars from a to b, in frame a's pixels (consecutive pairs only; empty otherwise). | 从 a 到 b 太阳在恒星之间一步的 x 分量，以 a 帧像素计（只对相邻帧；其他为空）。 | -354.644 … -249.856 … -118.751 |
+| `sun_step_y_px` | px | y of the same step (consecutive pairs only). | 同一步的 y 分量（只对相邻帧）。 | -34.0342 … -3.45628 … 44.6484 |
+
+</details>
+
+### `lasco_year_closure` · When the Sun returns to the same stars: 22 year-apart pairings · 太阳何时回到同一批恒星旁：22 个相隔一年的配对
+
+Frames from January 2020 matched directly with frames about a year later on the same stars. Each pairing gives how far the Sun still is from its first place among those stars, and from that the time it took to return: one estimate of the sidereal year P. Their mean, 365.3351 d (σ 0.0060 d), is the value of P used in the study. Used in section 3.2; 22 rows.
+
+2020 年 1 月的图像与约一年后的图像在同一批恒星上直接匹配。每个配对给出太阳离它在这些星之间的初始位置还差多远，并由此得到它回到原处所用的时间：恒星年 P 的一个估计。它们的平均 365.3351 天（σ 0.0060 天）就是本研究所用的 P。用于第 3.2 节；共 22 行。
+
+**Source · 来源.** [SOHO/LASCO C3 white-light coronagraph frames, as served by Helioviewer in JPEG2000 (quicklook)](https://api.helioviewer.org/jp2/LASCO-C3/) · SOHO/LASCO C3 白光日冕仪图像，由 Helioviewer 以 JPEG2000 提供（快视图像）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. First frames E: frames 0–7 (2020-01-01 to 2020-01-29) that are not flipped. Later frames L: frames 330 to 400 days after frame 0 that are not flipped. Each (E, L) is matched directly on the distortion-corrected star positions (6 px bins, 1.5 px tolerance) and kept with at least 10 stars.
+2. Offset: the Sun of L (its occulter centre) is mapped into E's star frame; its offset from E's Sun is resolved along the direction of the Sun's step from E to E+1 (u_px) and across it (cross_px).
+3. P_d = t_L − u / v − t_E, with v the Sun's speed in the step E → E+1 (px per day): the Sun was at E's place u / v days before t_L. Pairings with |u| / v > 8 d are dropped. P = mean of the 22 values; σ = their standard deviation ÷ √7, the number of distinct first frames.
+4. These values use the similarity-level distortion (k₁ = −0.0287), not the bundle's. The interval stated for P (364.78–365.89 d) adds a floor of 0.52 d for the half-year term; it is not in this table.
+
+1. 首批帧 E：第 0–7 帧（2020-01-01 至 2020-01-29）中未翻转的。后来帧 L：第 0 帧之后 330 到 400 天、未翻转的帧。每个（E, L）在畸变改正后的恒星位置上直接匹配（6 像素分格，1.5 像素容差），至少 10 颗星才保留。
+2. 偏移：把 L 帧的太阳（遮光板中心）映射到 E 帧的星场中；它相对 E 帧太阳的偏移分解为沿太阳从 E 到 E+1 那一步的方向（u_px）与垂直于它的方向（cross_px）。
+3. P_d = t_L − u / v − t_E，v 是太阳在 E → E+1 那一步中的速度（像素/天）：太阳在 t_L 之前 u / v 天位于 E 帧的位置。|u| / v > 8 天的配对舍去。P = 22 个值的平均；σ = 它们的标准差 ÷ √7（不同首批帧的个数）。
+4. 这些值用的是相似变换层面的畸变（k₁ = −0.0287），不是整体平差的。P 的陈述区间（364.78–365.89 天）另加了半年项的下限 0.52 天，不在本表中。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `first_frame` | — | Frame E from January 2020 (index into lasco_frames). | 2020 年 1 月的 E 帧（lasco_frames 中的序号）。 | 0 … 2 … 6 |
+| `later_frame` | — | Frame L about a year later. | 约一年后的 L 帧。 | 90 … 94 … 96 |
+| `date_first` | — | Date of frame E. | E 帧的日期。 | 2020-01-01 … 2020-01-25 |
+| `date_later` | — | Date of frame L. | L 帧的日期。 | 2020-12-26 … 2021-01-19 |
+| `n_matched` | — | Stars matched between E and L. | E 与 L 之间匹配的星数。 | 25 … 48.5 … 99 |
+| `rms_px` | px | rms of the match. | 匹配的均方根。 | 0.207537 … 0.489497 … 0.778609 |
+| `u_px` | px | Offset of L's Sun from E's, along the Sun's path. | L 帧太阳相对 E 帧太阳的偏移，沿太阳路径方向。 | -368.769 … -84.5204 … 423.658 |
+| `cross_px` | px | The same offset across the path. | 同一偏移，垂直于路径方向。 | -3.34041 … -0.892698 … 2.67103 |
+| `P_d` | d | This pairing's estimate of the sidereal year. | 这一配对对恒星年的估计。 | 365.31 … 365.334 … 365.365 |
+
+</details>
+
+### `masn01_frames` · The turning sky: rotation angle of each MASN01 all-sky frame used for the stellar day · 转动的天空：用于恒星日的每幅 MASN01 全天图像的转角
+
+The eleven all-sky frames (five on the night of 2024-01-10/11, six on later dates to January 2025) that gave the sky's rotation angle about the celestial pole. The fit of angle against time over 305 turns gives the stellar day T★ = 86 164.219 s (interval 86 163.11–86 165.33 s). One frame (2025-01-10) was dropped by the horizon check. Used in section 3.1; 11 rows. Licence: The MASN01 images are © University of Maryland (all rights reserved) and are not included. The values in this table are our own measurements read off those images; we claim no copyright in them and do not license them under CC BY 4.0. Use them with credit to MASN01, University of Maryland Astronomy Observatory, and to this study.
+
+给出天空绕天极转角的 11 幅全天图像（2024-01-10/11 夜 5 幅，此后至 2025 年 1 月的日子 6 幅）。对 305 圈的转角与时间做拟合，得到恒星日 T★ = 86 164.219 秒（区间 86 163.11–86 165.33 秒）。其中一幅（2025-01-10）被地平线检验剔除。用于第 3.1 节；共 11 行。许可：MASN01 图像版权属马里兰大学（保留所有权利），本数据集不含这些图像。本表的数值是我们从这些图像上读出的测量值；我们不对其主张版权，也不以 CC BY 4.0 许可它们。使用时请注明 MASN01（马里兰大学天文台）与本研究。
+
+**Source · 来源.** [MASN01 all-sky camera archive, University of Maryland (16-bit FITS frames)](https://mdallsky.astro.umd.edu/masn01-archive/) · MASN01 全天相机存档，马里兰大学（16 位 FITS 图像）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Raw input: the 16-bit pixels of MASN01 all-sky frames and two header keywords, DATE-OBS (the camera computer's UTC time at the start of the exposure) and EXPTIME. The header's CRVAL1/CRVAL2 (computed by the capture software from a sidereal-time formula) are never read.
+2. Frame choice. Night 1: folder 2024-01-11, the frames nearest 01:00, 03:00, 05:00, 07:00 and 09:00 UTC. Pre-registered later slots: the frame nearest 05:00 UTC on 2024-01-12, 2024-01-14, 2024-02-10, 2024-04-10, 2024-07-10, 2024-10-10 and 2025-01-10; a missing folder or fewer than 30 matched stars moves to the next day (up to 3 tries). Amendment 5a, written before those frames were fetched: one frame in each of 2024-03, 05, 06, 08, 09 and 11, the first day from the 10th to the 20th whose frame nearest 05:00 UTC is followed by the next frame at least 30 s later (a long automatic exposure, i.e. a dark sky), with no replacement. At most 20 frames were fetched.
+3. Stars in each frame: local median background and 1.4826 × median absolute deviation in a 15 px box; peaks at least 8σ above it, centred by a 2-D Gaussian fit; saturated sources (≥ 98 % of the frame's maximum) and sources within 20 px of the image edge dropped; at most 400 kept; then only those within 70° of the zenith. n_sources counts these.
+4. Night 1 (our fit; the sky as a rigid sphere). A grid search seeded only by the clock's day, 86 400 s, finds a rough start (zenith pixel within 20 px of the image centre, focal length 0.91, 0.95 or 1 × the value for a 180° field across the short side, pole 10–80° from the optical axis; 48 matches). The five frames are then fitted together: camera model (zenith pixel, focal length, radial lens terms), the rotation axis (two angles), one rotation angle per frame (frame 0 = 0) and each star's position on the sphere: 129 stars, rms 0.28 px. phi_rad of the night-1 rows comes from this fit.
+5. Later frames (our fit). With the camera model, the axis and the star positions of night 1 held, the rotation angle and a small camera tilt are searched in a window of ±(5σ of the prediction + 3°) around the angle predicted from all earlier frames, then refined with one 5σ clip (n_matched, n_clipped, rms_px). A frame is accepted only if the prediction's 5σ is below 0.2 turns (so the whole number of turns is certain) and at least 30 stars match. phi_rad is the accumulated angle (it does not wrap at 2π).
+6. The camera's own turning (measured from the horizon). Strong edges in the horizon band (78–92° from the zenith) of night 1's first frame are registered in 3-D against each later frame. The component of that rotation along the pole axis gives horizon_m_rad (= −along, the correction to φ); the component across the axis is compared with what the stars show (horizon_across_deg). A frame whose across-axis disagreement exceeds 5 × the median (0.93°) is dropped: 2025-01-10 (1.22°).
+7. Fit of the stellar day (our fit). φ = −2π (dt + α (E − E₁)) / T + 2π n + m, with E the exposure time and E₁ that of the first frame; T and α by weighted least squares, n the nearest whole number of turns. Each later frame's σ is √(σ_φ² + σ_m²), σ_m = 0.178° (the larger of two estimates of the horizon's error along the axis). Result: T★ = 86 164.219 s, α = −1.02 ± 0.22, χ² = 8 for 8 degrees of freedom. norm_resid = (φ − model) / σ.
+
+1. 原始输入：MASN01 全天相机图像的 16 位像素，以及头部的两个关键字 DATE-OBS（相机电脑记录的曝光开始时刻，UTC）与 EXPTIME。头部的 CRVAL1/CRVAL2（采集软件用恒星时公式算出）从不读取。
+2. 帧的选择。第 1 夜：2024-01-11 文件夹中最接近 01:00、03:00、05:00、07:00、09:00 UTC 的帧。预注册的后来时段：2024-01-12、2024-01-14、2024-02-10、2024-04-10、2024-07-10、2024-10-10 与 2025-01-10 最接近 05:00 UTC 的帧；文件夹缺失或匹配到的星少于 30 颗时改用下一天（最多 3 次）。修订 5a（在取得这些帧之前写下）：在 2024 年 3、5、6、8、9、11 月各取一帧，取每月 10 日到 20 日中第一个这样的日子：最接近 05:00 UTC 的帧之后的下一帧至少相隔 30 秒（自动长曝光，即天空已暗），不替补。总共至多取 20 帧。
+3. 每帧的星：15 像素方框内的局部中位背景与 1.4826 × 中位绝对偏差；高出背景至少 8σ 的峰，用二维高斯拟合定中心；去掉饱和源（≥ 该帧最大值的 98 %）与离图像边缘 20 像素以内的源；至多保留 400 个；再只取离天顶 70° 以内的。n_sources 是其个数。
+4. 第 1 夜（我们的拟合；把天空当作刚性球）。只以钟表的一天 86 400 秒为起点的网格搜索给出粗略起点（天顶像素离图像中心 20 像素以内，焦距为横跨短边 180° 视场之值的 0.91、0.95 或 1 倍，天极离光轴 10–80°；48 个匹配）。然后五帧一起拟合：相机模型（天顶像素、焦距、径向镜头项）、转轴（两个角）、每帧一个转角（第 0 帧为 0）以及每颗星在球面上的位置：129 颗星，均方根 0.28 像素。第 1 夜各行的 phi_rad 来自这个拟合。
+5. 后来的帧（我们的拟合）。固定第 1 夜的相机模型、转轴与恒星位置，在由此前所有帧预测的转角附近 ±（预测的 5σ + 3°）的窗口内搜索转角与相机的小倾斜，再剔除一次 5σ 后细化（n_matched、n_clipped、rms_px）。只有预测的 5σ 小于 0.2 圈（整圈数因而确定）且匹配星至少 30 颗时才接受该帧。phi_rad 是累计转角（不在 2π 处折回）。
+6. 相机自身的转动（由地平线测得）。把第 1 夜第一帧地平线带（离天顶 78–92°）中的强边缘与每个后来的帧做三维配准。这个转动沿极轴的分量给出 horizon_m_rad（= −沿轴分量，对 φ 的改正）；垂直于极轴的分量与恒星所示的比较（horizon_across_deg）。垂直方向的不一致超过其中位数 5 倍（0.93°）的帧被剔除：2025-01-10（1.22°）。
+7. 恒星日的拟合（我们的拟合）。φ = −2π (dt + α (E − E₁)) / T + 2π n + m，E 为曝光时间，E₁ 为第一帧的曝光时间；T 与 α 用加权最小二乘，n 取最近的整圈数。每个后来帧的 σ 为 √(σ_φ² + σ_m²)，σ_m = 0.178°（地平线沿轴误差两种估计中较大的）。结果：T★ = 86 164.219 秒，α = −1.02 ± 0.22，自由度 8 时 χ² = 8。norm_resid = (φ − 模型) / σ。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `label` | — | 'night1-0' … 'night1-4' for night 1, otherwise the date of the frame. | 第 1 夜为“night1-0”…“night1-4”，其他为该帧的日期。 | 11 distinct; most common: night1-0 (1), night1-1 (1), night1-2 (1), night1-3 (1) |
+| `file_name` | — | MASN01 FITS file name. | MASN01 FITS 文件名。 | 11 distinct; most common: MASN01-2024-01-11T00-59-53-217Z.fits (1), MASN01-2024-01-11T03-00-05-165Z.fits (1), MASN01-2024-01-11T05-00-10-827Z.fits (1), MASN01-2024-01-11T07-00-14-424Z.fits (1) |
+| `date_obs_utc` | — | DATE-OBS from the header (start of exposure, UTC). | 头部的 DATE-OBS（曝光开始，UTC）。 | 2024-01-11 00:59:53.217 … 2025-01-10 04:59:59.368 |
+| `selection` | — | Why the frame was taken: 'night 1', 'pre-registered' or 'amendment 5a'. | 取这一帧的依据：“night 1”、“pre-registered”或“amendment 5a”。 | 3 distinct; most common: night 1 (5), pre-registered (3), amendment 5a (3) |
+| `exptime_s` | s | Exposure time (EXPTIME). | 曝光时间（EXPTIME）。 | 15.274 … 41.979 … 82.976 |
+| `dt_s` | s | DATE-OBS minus that of the first night-1 frame. | DATE-OBS 减去第 1 夜第一帧的 DATE-OBS。 | 0 … 100791 … 3.15504e+07 |
+| `phi_rad` | rad | Accumulated rotation angle of the sky about the pole relative to the first frame (negative as time increases). | 天空绕天极相对第一帧的累计转角（随时间增加为负）。 | -2300.68 … -7.35216 … 0 |
+| `sigma_phi_rad` | rad | 1σ of phi_rad from the star fit (10⁻⁹ for the reference frame). | 由恒星拟合得到的 phi_rad 的 1σ（参考帧为 10⁻⁹）。 | 1e-09 … 0.000557449 … 0.00129731 |
+| `horizon_m_rad` | rad | Correction for the camera's own turning about the pole axis, from the horizon (0 on night 1). | 由地平线测得的相机绕极轴自身转动的改正（第 1 夜为 0）。 | -0.0084972 … 0 … 0.0085353 |
+| `n_sources` | — | Point sources within 70° of the zenith. | 离天顶 70° 以内的点源数。 | 32 … 210 … 274 |
+| `n_matched` | — | Stars matched to night 1's catalogue (later frames only). | 与第 1 夜星表匹配的星数（只对后来的帧）。 | 33 … 87.5 … 115 |
+| `n_clipped` | — | Stars removed by the 5σ clip (later frames only). | 被 5σ 剔除的星数（只对后来的帧）。 | 0 … 1.5 … 2 |
+| `rms_px` | px | rms of matched stars after the angle fit (later frames only). | 转角拟合后匹配星的均方根（只对后来的帧）。 | 0.227817 … 0.309559 … 0.732052 |
+| `horizon_across_deg` | deg | Disagreement between stars and horizon in the camera's turning across the pole axis (later frames only). | 恒星与地平线在相机垂直于极轴的转动上的不一致（只对后来的帧）。 | 0.124568 … 0.186051 … 1.22163 |
+| `horizon_along_deg` | deg | The horizon's measure of the camera's turning along the pole axis (later frames only). | 地平线测得的相机沿极轴的转动（只对后来的帧）。 | -0.489037 … -0.100578 … 0.486854 |
+| `used_in_fit` | — | False for the frame dropped by the horizon check. | 被地平线检验剔除的帧为 False。 | 2 distinct; most common: True (10), False (1) |
+| `norm_resid` | — | Normalised residual of the final fit (empty if not used). | 最终拟合的归一化残差（未使用的帧为空）。 | -1.02367 … 0.020852 … 2.50431 |
+
+</details>
+
+### `masn01_frames_tried` · Every later MASN01 frame tried, and what happened to it · 尝试过的每一个后来 MASN01 帧，以及它的结果
+
+The log of frame selection after night 1: for each slot and candidate day, whether the archive folder existed, whether the frame met the dark-sky rule, how many stars it matched, and whether it was used. Six of the 25 attempts were used (one of them later dropped by the horizon check; see masn01_frames). Used in section 3.1; 25 rows. Licence: The MASN01 images are © University of Maryland (all rights reserved) and are not included. The values in this table are our own measurements read off those images; we claim no copyright in them and do not license them under CC BY 4.0. Use them with credit to MASN01, University of Maryland Astronomy Observatory, and to this study.
+
+第 1 夜之后选帧的记录：对每个时段与候选日，存档文件夹是否存在、该帧是否满足暗天规则、匹配了多少颗星、是否被采用。25 次尝试中有 6 次被采用（其中一帧后来被地平线检验剔除；见 masn01_frames）。用于第 3.1 节；共 25 行。许可：MASN01 图像版权属马里兰大学（保留所有权利），本数据集不含这些图像。本表的数值是我们从这些图像上读出的测量值；我们不对其主张版权，也不以 CC BY 4.0 许可它们。使用时请注明 MASN01（马里兰大学天文台）与本研究。
+
+**Source · 来源.** [MASN01 all-sky camera archive, University of Maryland (16-bit FITS frames)](https://mdallsky.astro.umd.edu/masn01-archive/) · MASN01 全天相机存档，马里兰大学（16 位 FITS 图像）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Raw input: the 16-bit pixels of MASN01 all-sky frames and two header keywords, DATE-OBS (the camera computer's UTC time at the start of the exposure) and EXPTIME. The header's CRVAL1/CRVAL2 (computed by the capture software from a sidereal-time formula) are never read.
+2. Frame choice. Night 1: folder 2024-01-11, the frames nearest 01:00, 03:00, 05:00, 07:00 and 09:00 UTC. Pre-registered later slots: the frame nearest 05:00 UTC on 2024-01-12, 2024-01-14, 2024-02-10, 2024-04-10, 2024-07-10, 2024-10-10 and 2025-01-10; a missing folder or fewer than 30 matched stars moves to the next day (up to 3 tries). Amendment 5a, written before those frames were fetched: one frame in each of 2024-03, 05, 06, 08, 09 and 11, the first day from the 10th to the 20th whose frame nearest 05:00 UTC is followed by the next frame at least 30 s later (a long automatic exposure, i.e. a dark sky), with no replacement. At most 20 frames were fetched.
+3. Outcomes as recorded by the run: 'archive folder missing'; 'gap … s < 30.0 s (not fetched)' (amendment 5a's dark-sky rule failed, frame not downloaded); 'N matched stars < 30' (fetched, too few stars matched night 1's catalogue; n_sources and exptime_s are given for these); 'used'. The 2024-10-10 frame (25 stars) was not replaced because the cap of 20 frames had been reached.
+
+1. 原始输入：MASN01 全天相机图像的 16 位像素，以及头部的两个关键字 DATE-OBS（相机电脑记录的曝光开始时刻，UTC）与 EXPTIME。头部的 CRVAL1/CRVAL2（采集软件用恒星时公式算出）从不读取。
+2. 帧的选择。第 1 夜：2024-01-11 文件夹中最接近 01:00、03:00、05:00、07:00、09:00 UTC 的帧。预注册的后来时段：2024-01-12、2024-01-14、2024-02-10、2024-04-10、2024-07-10、2024-10-10 与 2025-01-10 最接近 05:00 UTC 的帧；文件夹缺失或匹配到的星少于 30 颗时改用下一天（最多 3 次）。修订 5a（在取得这些帧之前写下）：在 2024 年 3、5、6、8、9、11 月各取一帧，取每月 10 日到 20 日中第一个这样的日子：最接近 05:00 UTC 的帧之后的下一帧至少相隔 30 秒（自动长曝光，即天空已暗），不替补。总共至多取 20 帧。
+3. 运行记录的结果：“archive folder missing”（存档文件夹缺失）；“gap … s < 30.0 s (not fetched)”（不满足修订 5a 的暗天规则，未下载）；“N matched stars < 30”（已下载，但与第 1 夜星表匹配的星太少；这些行给出 n_sources 与 exptime_s）；“used”（采用）。2024-10-10 的帧（25 颗星）没有替补，因为已达 20 帧的上限。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `slot` | — | The slot the attempt belongs to (its nominal date). | 该次尝试所属的时段（名义日期）。 | 2024-01-12 … 2025-01-10 |
+| `day` | — | Archive folder (day) tried. | 尝试的存档文件夹（日期）。 | 2024-01-12 … 2025-01-10 |
+| `file_name` | — | Frame nearest 05:00 UTC, if one was examined. | 若检查过帧，则为最接近 05:00 UTC 的帧。 | 15 distinct; most common: MASN01-2024-01-12T04-59-44-123Z.fits (1), MASN01-2024-01-14T05-00-37-276Z.fits (1), MASN01-2024-03-11T04-59-38-308Z.fits (1), MASN01-2024-04-10T05-00-03-719Z.fits (1) |
+| `outcome` | — | What happened, as logged by the run. | 运行记录的结果。 | 14 distinct; most common: used (6), archive folder missing (4), 2 matched stars < 30 (3), 0 matched stars < 30 (2) |
+| `used` | — | True if the frame entered the stellar-day fit. | 该帧进入恒星日拟合时为 True。 | 2 distinct; most common: False (19), True (6) |
+| `n_sources` | — | Point sources within 70° of the zenith (rejected fetched frames only). | 离天顶 70° 以内的点源数（只对下载后未采用的帧）。 | 18 … 50 … 272 |
+| `exptime_s` | s | Exposure time (rejected fetched frames only). | 曝光时间（只对下载后未采用的帧）。 | 3.755 … 13.711 … 40.485 |
+
+</details>
+
+### `hmi_daily_radius` · The Sun's radius in SDO/HMI pixels, daily over 2020 · 2020 年每天 SDO/HMI 图像中以像素计的太阳半径
+
+The Sun's measured radius in pixels in one SDO/HMI continuum image a day (00:00 TAI) over 2020. Its largest value (early January) over its smallest (early July), 1.0341, is the ratio of the Sun's largest to smallest distance, without any ephemeris. Used in section 10; 364 rows.
+
+2020 年每天一幅 SDO/HMI 连续谱图像（00:00 TAI）中测得的以像素计的太阳半径。最大值（1 月初）与最小值（7 月初）之比 1.0341，就是太阳最远与最近距离之比，不用任何历表。用于第 10 节；共 364 行。
+
+**Source · 来源.** [SDO/HMI image keywords from the Joint Science Operations Center (JSOC), series hmi.Ic_720s](http://jsoc.stanford.edu/) · 联合科学运行中心（JSOC）提供的 SDO/HMI 图像关键字，序列 hmi.Ic_720s
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. One JSOC keyword query (jsoc_info, op=rs_list) for series hmi.Ic_720s, 2020.01.01_00:00:00_TAI, 366 records at one per day, keys T_REC, RSUN_OBS, CDELT1, DSUN_OBS, QUALITY. No image is downloaded.
+2. Records with QUALITY ≠ 0, or with a missing, non-finite or non-positive RSUN_OBS, CDELT1 or DSUN_OBS, are dropped: 364 days remain.
+3. r_px = RSUN_OBS / CDELT1, rounded to 10⁻⁵ px. By the JSOC keyword documentation, for HMI CDELT1 is computed from R_SUN (the limb fit on each image), DSUN_OBS and RSUN_REF, and RSUN_OBS = arcsin(RSUN_REF / DSUN_OBS), so the ratio equals R_SUN, the radius measured by HMI's limb fit, and the ephemeris distance cancels. The value is therefore a pipeline product (HMI's limb fit), not our own measurement.
+4. Kept raw: the study uses the largest and smallest daily values (1936.683 px on 2020-01-05, 1872.883 px on 2020-07-05), with floors for daily sampling, limb-fit scatter and SDO's offset from the geocentre, to bound the ratio: 1.0310–1.0371.
+
+1. 一次 JSOC 关键字查询（jsoc_info，op=rs_list）：序列 hmi.Ic_720s，从 2020.01.01_00:00:00_TAI 起每天一条，共 366 条，关键字 T_REC、RSUN_OBS、CDELT1、DSUN_OBS、QUALITY。不下载任何图像。
+2. 剔除 QUALITY ≠ 0，或 RSUN_OBS、CDELT1、DSUN_OBS 缺失、非有限或非正的记录：剩 364 天。
+3. r_px = RSUN_OBS / CDELT1，取到 10⁻⁵ 像素。按 JSOC 关键字文档，HMI 的 CDELT1 由 R_SUN（对每幅图像的边缘拟合）、DSUN_OBS 与 RSUN_REF 算出，而 RSUN_OBS = arcsin(RSUN_REF / DSUN_OBS)，所以这个比值等于 R_SUN，即 HMI 边缘拟合测得的半径，历表距离相互抵消。因此这个值是管线产品（HMI 的边缘拟合），不是我们自己的测量。
+4. 保留原值：研究用每日值中的最大与最小（2020-01-05 的 1936.683 像素、2020-07-05 的 1872.883 像素），加上每日抽样、边缘拟合离散与 SDO 偏离地心的下限，给出比值的范围：1.0310–1.0371。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `t_rec` | — | JSOC record time T_REC (TAI), as returned. | JSOC 记录时刻 T_REC（TAI），原样。 | 364 distinct; most common: 2020.01.01_00:00:00_TAI (1), 2020.01.02_00:00:00_TAI (1), 2020.01.03_00:00:00_TAI (1), 2020.01.04_00:00:00_TAI (1) |
+| `date` | — | Date of the record. | 记录的日期。 | 2020-01-01 … 2020-12-31 |
+| `r_px` | px | The Sun's radius in HMI pixels, RSUN_OBS / CDELT1 (= HMI's limb-fit R_SUN). | 以 HMI 像素计的太阳半径，RSUN_OBS / CDELT1（= HMI 边缘拟合的 R_SUN）。 | 1872.88 … 1903.35 … 1936.68 |
+
+</details>
+
+### `pulsar_residuals` · PSR J1730−2304: arrival-time residuals of the gravity-free model (the run that stopped) · PSR J1730−2304：不含引力模型的到达时间残差（停止了的那次运行）
+
+Residuals of 613 pulse arrival times of the millisecond pulsar J1730−2304 (IPTA DR2, 1994–2014) after the pre-registered fit in which the Earth's path enters only as free yearly, monthly and slow terms, with no law of motion. The residuals are 2.57 ms rms and up to 28.2 ms (3.5 pulse periods), so this route stopped: a single 5σ clip would remove 2.28 % of the points, above the 2 % limit. The table shows what such a model leaves at this sampling. Used in section 7.7; 613 rows.
+
+毫秒脉冲星 J1730−2304 的 613 个脉冲到达时间（IPTA DR2，1994–2014）在预注册拟合之后的残差。这个拟合中地球的路径只以自由的周年、月与缓慢项进入，不含任何运动定律。残差均方根 2.57 毫秒，最大 28.2 毫秒（3.5 个脉冲周期），因此这条路线停止了：一次 5σ 剔除会去掉 2.28 % 的点，超过 2 % 的上限。这张表展示了这样的模型在这种抽样下留下了什么。用于第 7.7 节；共 613 行。
+
+**Source · 来源.** [International Pulsar Timing Array Data Release 2 (IPTA DR2), VersionA, PSR J1730−2304: arrival-time files (.tim) and the timing solution (.par, search start only)](https://gitlab.com/IPTA/DR2); [tempo2 observatory file observatories.dat (ITRF positions of the radio telescopes) and its aliases](https://bitbucket.org/psrsoft/tempo2); [IERS Bulletin C leap-second table Leap_Second.dat (TAI − UTC)](https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat); [JPL Horizons: the Earth's position relative to the solar-system barycentre (used only to number the pulses at the start of the pulsar fit)](https://ssd.jpl.nasa.gov/horizons/) · 国际脉冲星计时阵列第二次数据发布（IPTA DR2），VersionA，PSR J1730−2304：到达时间文件（.tim）与计时解（.par，只作搜索起点）；tempo2 的台站文件 observatories.dat（射电望远镜的 ITRF 位置）及其别名表；IERS C 公报闰秒表 Leap_Second.dat（TAI − UTC）；JPL Horizons：地球相对太阳系质心的位置（只在脉冲星拟合开始时用来给脉冲编号）
+
+<details><summary><b>Preprocessing · 预处理</b></summary>
+
+1. Arrival times: all ten .tim files of IPTA DR2 VersionA for J1730−2304 (Effelsberg ×3, Jodrell Bank ×2, Nançay ×3, the Parkes PPTA legacy file and the dr1dr2 file): 648 TOAs in 18 systems. Lines whose first word is C or CC are comments; TIME offsets are added and -padd flags kept, as tempo2 does. A TOA is a product of each observatory's template matching, in the station's UTC, with an error. tempo2's station clock corrections (microseconds) are not applied.
+2. Time scale: TT = UTC + (TAI − UTC) + 32.184 s, with TAI − UTC from the IERS leap-second table. mjd_tt is this TT as a Modified Julian Date.
+3. Pulse numbering (search start only). With the DR2 timing solution (.TDB.par: spin frequency, its derivative, dispersion measure, position) and JPL Horizons' Earth positions relative to the solar-system barycentre, each TOA's predicted phase is computed, each system's offset removed by a circular mean, and the pulse number N set to the nearest integer (all within 0.11 pulse, rms 0.0084). This is the only use of the .par file and of JPL.
+4. The model (no law of motion; README 4.8). With N fixed, the arrival time minus the emission time of pulse N under the nominal spin is fitted by least squares as: a phase offset and spin terms; Legendre polynomials of degree 3–10 over the span (slow motion); harmonics 1–6 of a free yearly period, each with a linear slope in time; harmonics 1–2 of a free monthly period; the daily term −(site · n̂)/c, with station positions from tempo2's observatories.dat turned by the Earth rotation angle (UT1 ≈ UTC) and n̂ the .par direction corrected by two fitted angles and their slopes; a dispersion term D/f²; one offset per system after the first; and further sinusoids found in the residuals (periodogram 20 d to 4 yr, added while the amplitude exceeds 5σ, at most 20; 13 were found).
+5. The Sun's passage is placed from the data (day 348.1 of the year, where the yearly delay is largest); the 35 TOAs within ±15 d of it each year are dropped (solar wind), leaving 613. Weights are 1/σ², each system's errors scaled once so that its χ²/dof = 1; the frequencies are refined and the model refitted.
+6. resid_ms = observed arrival time minus the fitted model, before any clipping; positive means late. The route stops here: a single 5σ clip (1.4826 × median absolute deviation of the normalised residuals) would remove 2.28 % > 2 %, and 13.5 % of residuals exceed a quarter of the pulse period. A test with JPL's noise-free Earth in place of the arrival times gave the same stop, so it is a property of this model at about 30 arrival times a year, not of the data. The system label of each TOA was not saved, so it is not in this table.
+7. resid_pulse_periods = resid_ms divided by the pulse period 8.12280 ms (1/F0 from the .par file); beyond_quarter_pulse = |resid_pulse_periods| > 0.25.
+
+1. 到达时间：IPTA DR2 VersionA 中 J1730−2304 的全部十个 .tim 文件（Effelsberg 3 个、Jodrell Bank 2 个、Nançay 3 个、Parkes 的 PPTA 旧文件与 dr1dr2 文件）：648 个到达时间，18 个系统。首词为 C 或 CC 的行是注释；TIME 偏移相加，-padd 标记保留，与 tempo2 的做法相同。到达时间是各台站模板匹配的产品，以台站的 UTC 计，附误差。不应用 tempo2 的台站时钟改正（微秒级）。
+2. 时间尺度：TT = UTC + (TAI − UTC) + 32.184 秒，TAI − UTC 取自 IERS 闰秒表。mjd_tt 是以简化儒略日表示的这个 TT。
+3. 脉冲编号（只作搜索起点）。用 DR2 的计时解（.TDB.par：自转频率及其导数、色散量、位置）和 JPL Horizons 给出的地球相对太阳系质心的位置，计算每个到达时间的预测相位，用圆周平均去掉每个系统的偏移，脉冲号 N 取最近的整数（全部在 0.11 个脉冲以内，均方根 0.0084）。这是 .par 文件与 JPL 唯一的用处。
+4. 模型（不含运动定律；README 4.8）。N 固定后，用最小二乘拟合“到达时间减去名义自转下第 N 个脉冲的发射时间”，模型为：相位偏移与自转项；跨整个时段的 3–10 阶勒让德多项式（缓慢运动）；自由周年周期的 1–6 次谐波，每个都带随时间的线性斜率；自由月周期的 1–2 次谐波；周日项 −(台站矢量 · n̂)/c，台站位置取自 tempo2 的 observatories.dat，按地球自转角转动（UT1 ≈ UTC），n̂ 为 .par 中的方向加上两个拟合角及其斜率的改正；色散项 D/f²；第一个系统之外每个系统一个偏移；以及在残差中找到的其他正弦项（周期图 20 天到 4 年，振幅超过 5σ 就加入，至多 20 个；找到 13 个）。
+5. 太阳经过的日子由数据确定（一年中第 348.1 天，此时周年延迟最大）；每年在其前后 ±15 天内的 35 个到达时间被剔除（太阳风），剩 613 个。权重为 1/σ²，每个系统的误差缩放一次使其 χ²/dof = 1；细化各频率后重新拟合。
+6. resid_ms = 观测到达时间减去拟合模型，未做任何剔除；正值表示偏晚。路线在此停止：一次 5σ 剔除（归一化残差的 1.4826 × 中位绝对偏差）会去掉 2.28 % > 2 %，且 13.5 % 的残差超过四分之一个脉冲周期。用 JPL 的无噪声地球代替到达时间所做的检验得到同样的停止，所以这是该模型在每年约 30 个到达时间下的性质，而不是数据的性质。每个到达时间的系统标签没有保存，所以不在本表中。
+7. resid_pulse_periods = resid_ms 除以脉冲周期 8.12280 毫秒（.par 文件中的 1/F0）；beyond_quarter_pulse = |resid_pulse_periods| > 0.25。
+
+</details>
+
+<details><summary><b>Columns · 字段</b></summary>
+
+| column · 列 | unit · 单位 | meaning | 含义 | range or values · 范围或取值 |
+|---|---|---|---|---|
+| `mjd_tt` | d | Arrival time as a Modified Julian Date in TT. | 到达时间，以 TT 的简化儒略日表示。 | 49421.9 … 54588.1 … 56830.9 |
+| `resid_ms` | ms | Arrival time minus the fitted gravity-free model. | 到达时间减去拟合的不含引力模型。 | -14.1257 … -0.0691861 … 28.2083 |
+| `resid_pulse_periods` | — | The residual in units of the pulse period (8.12280 ms). | 以脉冲周期（8.12280 毫秒）为单位的残差。 | -1.73902 … -0.00851752 … 3.47273 |
+| `beyond_quarter_pulse` | — | True if the residual exceeds a quarter of the pulse period. | 残差超过四分之一个脉冲周期时为 True。 | 2 distinct; most common: False (530), True (83) |
+
+</details>
+
+<!-- datasets:end -->
+
 ## Progress · 研究进展
 
 Changes of result only; how each came about is in the [log](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/log.md).

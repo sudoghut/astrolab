@@ -157,6 +157,15 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("gaia-logout", help="end the Gaia archive session and delete the saved cookie"
                    ).set_defaults(func=lambda a: __import__("astrolab.gaia_auth", fromlist=["logout"]).logout())
 
+    sp = sub.add_parser("datasets", help="build a study's open-dataset tables and card (design/033); "
+                                          "--wiki rewrites the Wiki Data block, --publish uploads to Hugging Face")
+    sp.add_argument("study")
+    sp.add_argument("--owner", default=None, help="Hugging Face owner (default: datasets.OWNER)")
+    sp.add_argument("--out", help="output folder (default: <cache>/hf/<repo>)")
+    sp.add_argument("--wiki", action="store_true", help="write the Data block into the Wiki article")
+    sp.add_argument("--publish", action="store_true", help="upload to Hugging Face (needs `hf auth login`)")
+    sp.set_defaults(func=lambda a: __import__("astrolab.datasets", fromlist=["main"]).main(a))
+
     sp = sub.add_parser("serve", help="serve project over http for the web pages")
     sp.add_argument("--port", type=int, default=8765)
     sp.set_defaults(func=cmd_serve)
