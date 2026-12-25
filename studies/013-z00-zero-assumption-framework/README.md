@@ -293,18 +293,18 @@ A block enters at the first unit that needs it, with its laboratory evidence and
 
 ## 5. Results · 结果
 
-First run 2026-12-12, framework v1 (`results/summary.json`). Rerun the same day under framework v2 (amendment 1), now with Z11's ledger included: F1 and F2 pass, X1 and X2 unchanged.
+First run 2026-12-12, framework v1 (`results/summary.json`). Rerun the same day under framework v2 (amendment 1), now with the ledger of Z11 (the first main unit, sky geometry and time) included: F1 and F2 pass, X1 and X2 unchanged.
 
-首次运行 2026-12-12，总纲 v1（`results/summary.json`）。同日在总纲 v2（修订 1）下重跑，已含 Z11 的账本：F1、F2 通过，X1、X2 不变。
+首次运行 2026-12-12，总纲 v1（`results/summary.json`）。同日在总纲 v2（修订 1）下重跑，已含 Z11（第一个主线单元，天空的几何与时间）的账本：F1、F2 通过，X1、X2 不变。
 
 - **F1 passed**: the framework is structurally valid: 6 parts, 22 units, 14 knowledge blocks, prerequisites a DAG, no unit introducing more than two blocks (`summary.f1_ok`).
   **F1 通过**：总纲结构有效：6 部、22 个单元、14 个知识块，前置关系是有向无环图，没有单元引入超过两个知识块（`summary.f1_ok`）。
-- **F2 passed**: at the first run the only series ledger was Z00's own; it is valid (`summary.f2_ok`). Since Z11, F2 covers both ledgers.
-  **F2 通过**：首次运行时唯一的系列账本是 Z00 自己的，有效（`summary.f2_ok`）。Z11 之后 F2 涵盖两个账本。
-- **X1 certain**: the conservative lower end of the Pb–Pb age under the laboratory decay constants is 4528.66 Myr (worst corner: U-238 half-life high, U-235 low, 4538.66 Myr, minus the 10 Myr floor), so *the oldest solids formed at least 4500 Myr ago, or the uranium decay rates were not constant, or the U–Pb system was not closed* is certain (`examples.x1.lower_myr`, `ledger.json` `z00.solids_age`; Lean `ledger/SolidsAge.lean` proves `certain_sufficient`). The floor absorbs a 0.69 % error in ²³⁸U/²³⁵U, the floor plus the margin 2.63 % (`examples.x1.u_ratio`). How strict k can be before X1 stops being certain is an exploration question (section 8).
-  **X1 确定**：在实验室衰变常数下，Pb–Pb 年龄的保守下限为 4528.66 Myr（最坏的角是 U-238 半衰期取高、U-235 取低，4538.66 Myr，再减去 10 Myr 的下限），所以*最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率并不恒定，或者 U–Pb 体系并不封闭*是确定的（`examples.x1.lower_myr`、`ledger.json` 的 `z00.solids_age`；Lean 模块 `ledger/SolidsAge.lean` 证明了 `certain_sufficient`）。下限能吸收 ²³⁸U/²³⁵U 0.69 % 的误差，下限加余量能吸收 2.63 %（`examples.x1.u_ratio`）。k 能取到多严是对话探索的问题（第 8 节）。
-- **X2 beyond the inference frontier**: *the Sun is at least 4500 Myr old* needs two extrapolations (decay-rate constancy; the Sun no later than the oldest solids) and a model (a closed U–Pb system); its class is `H` and Lean `ledger/SunAge.lean` proves `certain_insufficient` (`ledger.json` `z00.sun_age`). What would resolve it is recorded in `needs` and assigned to Z13.
-  **X2 在推理边界之外**：*太阳至少 4500 Myr 老*需要两条外推（衰变率恒定；太阳不晚于最老的固体）与一个模型（U–Pb 体系封闭）；类别为 `H`，Lean 模块 `ledger/SunAge.lean` 证明了 `certain_insufficient`（`ledger.json` 的 `z00.sun_age`）。消解它需要什么记在 `needs` 中，交给 Z13。
+- **F2 passed**: at the first run the only series ledger was Z00's own; it is valid (`summary.f2_ok`). Since Z11 (the first main unit), F2 covers both ledgers.
+  **F2 通过**：首次运行时唯一的系列账本是 Z00 自己的，有效（`summary.f2_ok`）。Z11（第一个主线单元）之后 F2 涵盖两个账本。
+- **X1 certain**: the conservative lower end of the Pb–Pb age under the laboratory decay constants is 4528.66 Myr (worst of the four corners: U-238 half-life at its +5σ end, U-235 at its −5σ end, giving 4538.66 Myr; minus the 10 Myr floor δ_sys: 4538.66 − 10 = 4528.66 Myr), so *the oldest solids formed at least 4500 Myr ago, or the uranium decay rates were not constant, or the U–Pb system was not closed* is certain (`examples.x1.lower_myr`, `ledger.json` `z00.solids_age`; Lean `ledger/SolidsAge.lean` proves `certain_sufficient`). The 10 Myr floor absorbs a 0.69 % error in ²³⁸U/²³⁵U (the present uranium isotope ratio, U in the Pb–Pb equation of 2.8); the floor plus the margin above 4500 Myr (10 + 28.66 = 38.66 Myr) absorbs 2.63 %; both are found by inverting the Pb–Pb equation (`examples.x1.u_ratio`). How strict k (the multiple of σ in the conservative interval, 5 here; 2.2) can be before X1 stops being certain is an exploration question (section 8).
+  **X1 确定**：在实验室衰变常数下，Pb–Pb 年龄的保守下限为 4528.66 Myr（四个角中最坏的是 U-238 半衰期取 +5σ 端、U-235 取 −5σ 端，得 4538.66 Myr；再减去 10 Myr 的系统误差下限 δ_系统：4538.66 − 10 = 4528.66 Myr），所以*最老的固体形成于至少 4500 Myr 之前，或者铀的衰变率并不恒定，或者 U–Pb 体系并不封闭*是确定的（`examples.x1.lower_myr`、`ledger.json` 的 `z00.solids_age`；Lean 模块 `ledger/SolidsAge.lean` 证明了 `certain_sufficient`）。10 Myr 的下限能吸收 ²³⁸U/²³⁵U（现今的铀同位素比，即 2.8 节 Pb–Pb 方程中的 U）0.69 % 的误差；下限加上高出 4500 Myr 的余量（10 + 28.66 = 38.66 Myr）能吸收 2.63 %；两者都由反解 Pb–Pb 方程得到（`examples.x1.u_ratio`）。k（保守区间中 σ 的倍数，这里为 5；2.2 节）能取到多严是对话探索的问题（第 8 节）。
+- **X2 beyond the inference frontier**: *the Sun is at least 4500 Myr old* needs two extrapolations (decay-rate constancy; the Sun no later than the oldest solids) and a model (a closed U–Pb system); its class is `H` (hypothesised model, the weakest class on its chain) and Lean `ledger/SunAge.lean` proves `certain_insufficient` (`ledger.json` `z00.sun_age`). What would resolve it is recorded in `needs` and assigned to Z13.
+  **X2 在推理边界之外**：*太阳至少 4500 Myr 老*需要两条外推（衰变率恒定；太阳不晚于最老的固体）与一个模型（U–Pb 体系封闭）；类别为 `H`（假设的模型，依赖链上最弱的一类），Lean 模块 `ledger/SunAge.lean` 证明了 `certain_insufficient`（`ledger.json` 的 `z00.sun_age`）。消解它需要什么记在 `needs` 中，交给 Z13。
 - The review of this pre-registration (dual gate, plan 030 execution log) changed X1 before the run: from a single statement to a three-way disjunction, and from a linear decay-constant term to a full interval propagation through the Pb–Pb equation.
   对本预注册的审查（双闸，见计划 030 执行记录）在运行之前改变了 X1：从单一陈述改为三支的析取式，从线性的衰变常数项改为通过 Pb–Pb 方程的完整区间传播。
 
@@ -320,8 +320,8 @@ Z00 保持 active，不标为 reproduced 或 concluded，所以暂不需要独�
   排除法（2.5）是暂行的，在最先使用它的单元中定稿。
 - Lean cross-study imports (option b) and integer arithmetic inside Lean (unit conversions checked by `decide`) are undecided; whether Lean 4.35's core library has rationals is unverified.
   Lean 跨研究引用（方案 b）与 Lean 内的整数算术（用 `decide` 检查单位换算）尚未决定；Lean 4.35 核心库是否有有理数未核实。
-- `O` implies trust in instrument pipelines; how far that trust should be itemised (per catalogue, per systematic) is open.
-  `O` 隐含对仪器管线的信任；这种信任要细分到什么程度（按星表、按系统误差）尚未确定。
+- Class `O` (direct observables, 2.1) implies trust in instrument pipelines; how far that trust should be itemised (per catalogue, per systematic) is open.
+  类别 `O`（直接观测，2.1 节）隐含对仪器管线的信任；这种信任要细分到什么程度（按星表、按系统误差）尚未确定。
 
 ## 8. Exploring via chat · 对话探索
 
@@ -332,7 +332,7 @@ How a coding agent answers "what if" questions about this study without touching
 | Knob (`PARAMS`) · 参数 | Meaning · 含义 | Safe range · 安全范围 | Cache only, or new data (size)? · 只用缓存还是新数据（大小）？ |
 |---|---|---|---|
 | `k` | multiple of σ in the conservative interval · 保守区间中 σ 的倍数 | 1–10 | no data · 不取数据 |
-| `x1_floor_myr` | δ_sys of example X1 (Myr) · 示例 X1 的系统误差下限 | 0–50 | no data · 不取数据 |
+| `x1_floor_myr` | δ_sys, the systematic floor subtracted in example X1 (Myr) · 示例 X1 中减去的系统误差下限 δ_系统（Myr） | 0–50 | no data · 不取数据 |
 | `x1_threshold_myr` | the age X1 asserts (Myr) · X1 断言的年龄 | 4000–4567 | no data · 不取数据 |
 
 - Rerun with an override: `python -m astrolab explore 013-z00-zero-assumption-framework --tag <topic> --set k=3` (outputs in `explore/<date>-<topic>/`, not committed; under a second).
@@ -345,3 +345,48 @@ How a coding agent answers "what if" questions about this study without touching
   示例问题："k 取多大时 X1 不再确定？"（`--set k=...`）；"现在哪些单元可以开工？"（`results/framework.json` 的前置与状态）；"边界上有什么？"（`results/ledger_all.json` 的 `frontier`）。
 - Findings that change what we know go into `log.md` and the handbook on a branch.
   改变认识的发现写进 `log.md` 与手册，走分支。
+
+## Notation · 符号
+
+Added on 2026-12-25 for readability; it changes no criterion, number or result of sections 1–4. It lists the symbols and labels of this README that are used far from where they are defined (or are defined only in another document).
+
+2026-12-25 为便于阅读而加；不改变第 1–4 节的任何判据、数字或结果。下表列出本 README 中离定义处较远处使用（或只在别的文件中定义）的符号与记号。
+
+| Symbol · 符号 | Meaning | 含义 | Where defined · 定义处 |
+|---|---|---|---|
+| `M`, `O`, `L`, `E`, `H` | input classes: mathematics; direct observable; laboratory-tested law used inside its tested domain; extrapolation; hypothesised entity or model. Only `E` and `H` are assumptions | 输入类别：数学；直接观测；在检验过的适用域内使用的实验室定律；外推；假设的实体或模型。只有 `E` 与 `H` 是预设 | 1 (Name · 定名), 2.1 |
+| `DER` | a conclusion of an earlier study used as an input; it inherits that entry's class | 作为输入使用的前面研究的结论，继承该条目的类别 | 2.1 |
+| C1–C4 | the four conditions for a certain conclusion: C1 admissible inputs only; C2 holds at the conservative end of intervals; C3 a passing Lean ledger module; C4 rerunnable inputs with provenance | 结论确定的四个条件：C1 只用可准入的输入；C2 在区间的保守端成立；C3 有通过检查的 Lean 账本模块；C4 输入有来源记录、可重跑 | 2.2 |
+| k | the multiple of σ_stat in the conservative interval, fixed at 5 for the series. In "0.016 % (k = 2)" (2.8, 3) k is instead the metrology coverage factor of Richter et al. 2008 (about 2σ) | 保守区间中 σ_统计 的倍数，整个系列固定为 5。在"0.016 %（k = 2）"（2.8、3）中 k 是 Richter 等 2008 的计量学包含因子（约 2σ），不是这里的 k | 2.2 |
+| σ_stat · σ_统计 | the statistical uncertainty of an input; of unstated kind, taken as 1σ | 输入的统计误差；未写明类型时按 1σ | 2.2 |
+| δ_sys · δ_系统 | a registered systematic floor added to k·σ_stat; in X1, 10 Myr subtracted from the age for what is not propagated | 加在 k·σ_统计 之上的登记过的系统误差下限；在 X1 中是从年龄中减去的 10 Myr，涵盖没有传播的部分 | 2.2; X1: 2.8 |
+| `certain_sufficient`, `certain_insufficient` | the Lean theorem that the certain (non-`E`, non-`H`) premises alone give the conclusion, or its countermodel showing they do not; each module proves exactly one | Lean 定理：只用确定前提（非 `E`、非 `H`）就能推出结论；或其反例模型，表明推不出；每个模块恰好证明其一 | 2.2 (C3), 2.3, 2.6 |
+| A | the assumption (`E` or `H` input) being resolved; in 2.5, the one cell of the partition that is not to be excluded | 正在消解的预设（`E` 或 `H` 输入）；在 2.5 中是划分里唯一不被排除的格子 | 2.4; 2.5 step 1 |
+| n | the exponent in gravity ∝ 1/rⁿ, the example parameter of route 2 and of a mathematical partition | 引力 ∝ 1/rⁿ 中的指数，途径 2 与数学划分的示例参数 | 2.4 |
+| F1, F2 | what Z00's run decides: F1 the framework is structurally valid; F2 the series ledgers are valid | Z00 运行判定的两项：F1 总纲结构有效；F2 系列账本有效 | 2.8 |
+| X1, X2 | worked examples: X1 the oldest solids formed at least 4500 Myr ago (or decay rates changed, or the system was not closed), expected certain; X2 the Sun is at least 4500 Myr old, expected beyond the inference frontier | 示例：X1 最老的固体形成于至少 4500 Myr 之前（或者衰变率变过，或者体系不封闭），预期确定；X2 太阳至少 4500 Myr 老，预期在推理边界之外 | 2.8 |
+| CAI | calcium–aluminium-rich inclusion in a meteorite, the oldest dated solids of the Solar System | 陨石中的富钙铝包体，太阳系中定年最老的固体 | 2.8, 3 |
+| t | age (time since the U–Pb system closed), in Myr or Gyr | 年龄（U–Pb 体系封闭以来的时间），单位 Myr 或 Gyr | 2.8 |
+| λ238, λ235 | decay constants of U-238 and U-235, λ = ln 2 / half-life: ln 2 / 4.4683 Gyr = 0.1551 Gyr⁻¹ and ln 2 / 0.70381 Gyr = 0.9848 Gyr⁻¹ | U-238 与 U-235 的衰变常数，λ = ln 2 / 半衰期：ln 2 / 4.4683 Gyr = 0.1551 Gyr⁻¹，ln 2 / 0.70381 Gyr = 0.9848 Gyr⁻¹ | 2.8 (half-lives · 半衰期), 3 |
+| U | the present ²³⁸U/²³⁵U ratio of the dated sample | 所测样品现今的 ²³⁸U/²³⁵U 比值 | 2.8 |
+| R | the radiogenic ²⁰⁷Pb/²⁰⁶Pb ratio, R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U | 放射成因的 ²⁰⁷Pb/²⁰⁶Pb 比值，R = (e^{λ235 t} − 1)/(e^{λ238 t} − 1) / U | 2.8 |
+| Z11–Z62 | syllabus units (`Z` + part + unit); Z13 is "The scale of time" (radioactive dating), Z14 "The Sun". Z13 and Z14 are named in 2.5 and 2.8 before the syllabus table | 大纲单元（`Z` 加部号加单元号）；Z13 为"时间的刻度"（放射性定年），Z14 为"太阳"。Z13、Z14 在大纲表之前的 2.5、2.8 中已出现 | 4.1 |
+| K01–K14 | knowledge blocks: laws entered with their laboratory evidence and tested domain | 知识块：连同实验证据与适用域一起引入的定律 | 4.2 |
+| [V], [S], [U] | source markers: verified against the paper or official page; from a search summary or secondary source only; unverified | 出处标记：已对照论文或官方页面核实；仅来自搜索摘要或二手来源；未核实 | `ROADMAP.md` |
+
+Steps behind the rounded numbers in X1 (2.8), from `run.py` and `results/examples.json`:
+
+X1（2.8）中取整数字的计算步骤，依据 `run.py` 与 `results/examples.json`：
+
+- Age where the measured ratio is taken: 4567.30 − 5 × 0.16 = 4567.30 − 0.80 = 4566.50 Myr. Half-life ends: 4.4683 ± 5 × 0.0024 = 4.4683 ± 0.0120 Gyr; 0.70381 ± 5 × 0.00048 = 0.70381 ± 0.00240 Gyr.
+  比值所取的年龄：4567.30 − 5 × 0.16 = 4567.30 − 0.80 = 4566.50 Myr。半衰期端点：4.4683 ± 5 × 0.0024 = 4.4683 ± 0.0120 Gyr；0.70381 ± 5 × 0.00048 = 0.70381 ± 0.00240 Gyr。
+- Sensitivity at t = 4.567 Gyr: λ235 t = 0.9848 × 4.567 = 4.498, e^{4.498} = 89.82, so λ235 e^{λ235 t}/(e^{λ235 t} − 1) = 0.9848 × 89.82 / 88.82 = 0.9959; λ238 t = 0.1551 × 4.567 = 0.7085, e^{0.7085} = 2.0309, so λ238 e^{λ238 t}/(e^{λ238 t} − 1) = 0.1551 × 2.0309 / 1.0309 = 0.3056; d ln R / dt = 0.9959 − 0.3056 = 0.6903 Gyr⁻¹.
+  t = 4.567 Gyr 处的灵敏度：λ235 t = 0.9848 × 4.567 = 4.498，e^{4.498} = 89.82，所以 λ235 e^{λ235 t}/(e^{λ235 t} − 1) = 0.9848 × 89.82 / 88.82 = 0.9959；λ238 t = 0.1551 × 4.567 = 0.7085，e^{0.7085} = 2.0309，所以 λ238 e^{λ238 t}/(e^{λ238 t} − 1) = 0.1551 × 2.0309 / 1.0309 = 0.3056；d ln R / dt = 0.9959 − 0.3056 = 0.6903 Gyr⁻¹。
+- 10 Myr ↔ 0.69 %: 0.6903 Gyr⁻¹ × 0.010 Gyr = 0.0069 = 0.69 % (by inversion 0.688 %, `x1.u_ratio.floor_absorbs_frac`).
+  10 Myr 对应 0.69 %：0.6903 Gyr⁻¹ × 0.010 Gyr = 0.0069 = 0.69 %（反解得 0.688 %，`x1.u_ratio.floor_absorbs_frac`）。
+- Allende CAI range: (137.885 − 137.409) / 137.409 = 0.476 / 137.409 = 0.346 % (`cai_range_frac`); 0.688 % / 0.346 % = 1.99.
+  Allende CAI 的范围：(137.885 − 137.409) / 137.409 = 0.476 / 137.409 = 0.346 %（`cai_range_frac`）；0.688 % / 0.346 % = 1.99。
+- Calibration: 0.69 % / 0.016 % = 43, "about forty times". Historical change: (137.88 − 137.818) / 137.818 = 0.062 / 137.818 = 0.045 %.
+  校准：0.69 % / 0.016 % = 43，即"约四十倍"。历史变化：(137.88 − 137.818) / 137.818 = 0.062 / 137.818 = 0.045 %。
+- Margin: 4528.66 − 4500 = 28.66 Myr ("about 29 Myr"); 0.6903 Gyr⁻¹ × 0.02866 Gyr = 0.0198, "about 2 %".
+  余量：4528.66 − 4500 = 28.66 Myr（"约 29 Myr"）；0.6903 Gyr⁻¹ × 0.02866 Gyr = 0.0198，即"约 2 %"。
