@@ -223,7 +223,7 @@ def fig_c():
     pw, ph, gy = 320, 200, 0
     panels = [
         (24, "after one stellar day, 23 h 56 min 4.1 s", "一个恒星日之后：23 时 56 分 4.1 秒", 0.0, -dα),
-        (376, f"after the true solar day, 24 h 0 min {L - 86400:.1f} s", f"一个真太阳日之后：24 时 0 分 {L - 86400:.1f} 秒", dα, 0.0),
+        (376, f"after the true solar day, 24 h 0 min {L - 86400:.1f} s", f"一个真太阳日之后：24 小时 0 分钟 {L - 86400:.1f} 秒", dα, 0.0),
     ]
     top = 66
     for px, en, zh, star_ha, sun_ha in panels:

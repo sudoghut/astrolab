@@ -38,7 +38,7 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <text x="588.94" y="114.4" class="nt" text-anchor="middle" style="fill:#E9EEF8">star 星</text>
 <circle cx="536" cy="128.4" r="19.8" fill="url(#halo)"/><circle cx="536" cy="128.4" r="9" fill="#F2B53A"/>
 <text x="536" y="154.4" class="nt" text-anchor="middle" style="fill:#F2B53A">Sun 太阳</text>
-<text x="376" y="290" class="nt" text-anchor="start">after the true solar day, 24 h 0 min 29.8 s</text><text x="376" y="305" class="zh" text-anchor="start">一个真太阳日之后：24 时 0 分 29.8 秒</text>
+<text x="376" y="290" class="nt" text-anchor="start">after the true solar day, 24 h 0 min 29.8 s</text><text x="376" y="305" class="zh" text-anchor="start">一个真太阳日之后：24 小时 0 分钟 29.8 秒</text>
 <text x="24" y="340" class="nt" text-anchor="start">Yesterday at noon the star and the Sun crossed the meridian together. After one stellar day the star is back;</text>
 <text x="24" y="355" class="nt" text-anchor="start">the Sun has moved 1.110° east among the stars, and the Earth needs 1.110° × 239.34 s/° = 266 s</text>
 <text x="24" y="370" class="nt" text-anchor="start">(4.4 min) more to bring it to the meridian. Angles across the sky are drawn 20 times larger.</text>
