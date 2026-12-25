@@ -237,10 +237,10 @@ BRADLEY_READINGS = {
         _bi("Raw and derived. The raw measurements are Bradley's: the date and the micrometer reading in divisions "
             "(dates New Style, as Busch states). Busch's 'Seconds' column is his own conversion of the division "
             "and serves only as a checksum. His other columns (precession, nutation, aberration, 'Sum', 'Reduced to "
-            "1730') are his model; their values are never used as data. The page images from HathiTrust were "
+            "1730': corrections computed from the theory of his day) are his model; their values are never used as data. The page images from HathiTrust were "
             "refused (HTTP 403), so the two Internet Archive scans replaced them.",
             "原始与派生。原始测量是布拉德雷的：日期与以格计的测微器读数（Busch 说明日期为新历）。Busch 的“Seconds”"
-            "一栏是他自己对格数的换算，只用作校验。他的其他各栏（岁差、章动、光行差、“Sum”、“Reduced to 1730”）是他的"
+            "一栏是他自己对格数的换算，只用作校验。他的其他各栏（岁差、章动、光行差、“Sum”、“Reduced to 1730”，即按他那个时代的理论算出的改正）是他的"
             "模型，其数值从不作为数据使用。HathiTrust 拒绝提供页面图像（HTTP 403），因此改用 Internet Archive 的两份扫描。"),
         _bi("Parsing. In each scan's OCR word file (_djvu.xml) the rows of Table V are read from the heading of "
             "the Wanstead reduction to the 'CORRECTIONS' page; each heading 'Assuming P = …' starts the next star "
