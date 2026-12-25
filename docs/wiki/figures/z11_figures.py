@@ -48,7 +48,7 @@ def fig_route(dist) -> str:
 
     lo, hi = dist["statement_lo_mkm"], dist["statement_hi_mkm"]
     body = [
-        node(cols[0], 28, "OBSERVATION · 观测 · §3.3, §5", "Star loops", "恒星小圈", "κ ≈ 20.5″ (telescope 望远镜)"),
+        node(cols[0], 28, "OBSERVATION · 观测 · §3.3, §5", "Star loops", "恒星小圈", "κ ≈ 20.05″ (telescope 望远镜)"),
         node(cols[0], 140, "LAB LAW · 实验室定律 · §2", "Speed of light", "光速", "c = 299 792 km/s"),
         node(cols[0], 252, "OBSERVATION · 观测 · §3", "The year", "恒星年", "P = 365.256 d; ρ = 1.070"),
         node(cols[1], 84, "MATHEMATICS · 数学 · §4, §6", "Earth's speed", "地球速度", "v = κ · c ≈ 30 km/s"),
@@ -93,7 +93,7 @@ def fig_angles() -> str:
     body.append(S.text(ox, 76, "角度（弧度）= 弧长 ÷ 距离；对小角度也是短弦 ÷ 距离", "nt"))
     rx = 452
     rows = [("full turn · 一整圈", "360° = 2π rad"), ("1 degree · 1 度", "1° = 60′ = 3600″"),
-            ("1 radian · 1 弧度", "1 rad = 206 265″"), ("the loop of §3.3 · 小圈", "κ = 20.5″ = 9.94 × 10⁻⁵ rad")]
+            ("1 radian · 1 弧度", "1 rad = 206 265″"), ("the loop of §3.3 · 小圈", "κ = 20.05″ = 9.72 × 10⁻⁵ rad")]
     body.append(S.line(rx - 16, 96, rx - 16, 290, S.GUIDE, w=S.W_GUIDE))
     for i, (lab, val) in enumerate(rows):
         y = 112 + i * 48

@@ -243,3 +243,10 @@
   - IERS 常数表：恒星日 86 164.090 530 832 88 s，恒星年 365.256 363 004 d（以 86 400 s 的日计）；日长变化 1–2 ms（USNO/IERS）。
   - 太阳每日移动的范围没有找到可核实的文献值，改用 JPL Horizons 历表经 `ctx.http` 取一年的地心黄经（约 370 行，小于 60 KB），在 README 中如实标为"信任管线"的 `O`，并加 0.03 的下限。
 - 下一步：提交预注册，然后写 `run.py`、Lean 账本模块、结论测试与网页。
+
+## 2026-12-25 · Wiki: the raw material and how it is read · Wiki：原始材料以及怎样读取
+
+- New figures 3.1-0, 3.2-0, 3.3-0, 7.7-0 and 10.3-0 (`docs/wiki/figures/z11_s*_source.py`, helpers in `rawsrc.py`) show the raw frames, the printed page, the timing files and the JSOC records, with what is used and not used and the arithmetic written out. They read only the study cache; the Busch page images (archive.org, two pages) and two Helioviewer HMI pictures were fetched once into the cache with provenance for these figures.
+  新增图 3.1-0、3.2-0、3.3-0、7.7-0 与 10.3-0：展示原始帧、印本页面、计时文件与 JSOC 记录，标出用与不用的部分，并写出算式。只读研究缓存；Busch 的两页页面图（archive.org）与两幅 Helioviewer HMI 图为这些图一次性取入缓存，带出处记录。
+- Wiki text: angle minutes and seconds (′, ″; 角分、角秒) are kept apart from time minutes and seconds (min, s) throughout, and every computation is written out (for example 1 rad = 360°/2π = 57.2958° = 206 265″). Numbers checked again; 120.05° → 120.04°, the second half's κ ± 5.3 → ± 5.1, Figure 2 κ = 20.05″ = 9.72 × 10⁻⁵ rad (was drawn as 20.5″). Exercise 1 now names which κ interval it uses.
+  Wiki 正文：角分、角秒（′、″）与时间的分、秒（min、s）全程分开；每个计算都写出算式。数字重新核对；120.05° → 120.04°，后半段 κ ± 5.3 → ± 5.1，图 2 的 κ = 20.05″ = 9.72 × 10⁻⁵ rad（原图写成 20.5″）。练习 1 写明使用哪个 κ 区间。

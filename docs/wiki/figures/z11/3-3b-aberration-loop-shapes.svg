@@ -37,7 +37,7 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <line x1="150" y1="232" x2="150" y2="242" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
 <line x1="208" y1="232" x2="208" y2="242" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
 <line x1="150" y1="237" x2="208" y2="237" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round"/>
-<text x="216" y="242" class="lb tab" text-anchor="start">κ ≈ 20.5″</text>
+<text x="216" y="242" class="lb tab" text-anchor="start">κ ≈ 20.05″</text>
 <text x="360" y="274" class="nt" text-anchor="middle">Every star&#x27;s loop has the same long axis κ, along the ecliptic; it flattens by sin β.</text>
 <text x="360" y="292" class="nt" text-anchor="middle">每颗星的小圈长轴都是 κ，沿黄道方向；越靠近黄道越扁（短轴 = κ·sin β）。</text>
 </svg>

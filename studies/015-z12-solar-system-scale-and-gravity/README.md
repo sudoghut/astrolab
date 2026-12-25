@@ -257,7 +257,7 @@ Official run 2026-12-25 with amendment 1 ([web page](web/index.html); numbers in
 | **Earth's orbit (EMB), 1977–1996 · 地球轨道（地月质心）** | **within 7820 km of one ellipse with the Sun at a focus; areal rate constant to 2.51 × 10⁻⁵; a_E = 1.00001299–1.00001383 U; e_E = 0.016711–0.016713 · 与一个以太阳为焦点的椭圆相差不超过 7820 km；面积速度恒定到 2.51 × 10⁻⁵** |
 | **light time across a_E · 光走过 a_E 的时间** | **445.186–510.215 s** (τ = 0.005529 d per U, σ = 4.2 × 10⁻⁵, δ = 1.7 × 10⁻⁴ from V5) |
 | **astronomical unit · 天文单位** | **133 463 438–152 958 584 km** |
-| **GM of the Sun · 太阳的 GM** | **9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²** (GM ∝ AU³, so the 7% of the AU becomes 21%) |
+| **GM of the Sun · 太阳的 GM** | **9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²** (GM ∝ AU³, so the ratio of the ends, 152.96 / 133.46 = 1.146, becomes 1.146³ = 1.505) |
 | **mass of the Sun (with CODATA G) · 太阳质量（用 CODATA 的 G）** | **1.41177 × 10³⁰–2.12569 × 10³⁰ kg** |
 | comparison with Z11 · 与 Z11 对照 | the semi-minor axis, 133.44–152.94 million km, lies inside Z11's 107.4–185.1 · 半短轴 133.44–152.94 百万千米，在 Z11 的 107.4–185.1 之内 |
 
@@ -288,9 +288,9 @@ Mercury's route (a) interval contains zero and is not stated. The two routes ove
 |---|---|
 | D1 · DE440 and IAU constants · DE440 与 IAU 常数 | **proved · 证明**: the IAU AU (149 597 870.7 km), DE440's GM of the Sun and the IAU 2009 mass ratios of all eight planets, by route (a) and, for Jupiter, Saturn and Uranus, by route (b), lie inside our intervals · IAU 天文单位、DE440 的太阳 GM 与 IAU 2009 八颗行星的质量比（路线 (a)，以及木星、土星、天王星的路线 (b)）全部落在我们的区间内 |
 | D2 · Hipparcos frame tie · 依巴谷参考架连接 | **extended · 扩展**: our dynamical bound, 0.527″ per year, is 2105 times the Hipparcos tie (0.25 mas per year) · 我们的动力学上限每年 0.527″，是依巴谷连接精度的 2105 倍 |
-| D3 · relativistic perihelion · 相对论近日点 | **beyond the frontier · 在边界之外**: our q interval is 2.07 × 10⁻⁶ wide, wider than the 1.6 × 10⁻⁷ that would mimic the relativistic advance of Mercury's perihelion · 我们的 q 区间宽 2.07 × 10⁻⁶，比模仿水星近日点相对论进动所需的 1.6 × 10⁻⁷ 更宽 |
+| D3 · relativistic perihelion · 相对论近日点 | **beyond the frontier · 在边界之外**: our q interval is 2.00000104 − 1.99999896 = 2.08 × 10⁻⁶ wide (2.07 × 10⁻⁶ between the unrounded ends), wider than the 1.6 × 10⁻⁷ that would mimic the relativistic advance of Mercury's perihelion · 我们的 q 区间宽 2.00000104 − 1.99999896 = 2.08 × 10⁻⁶（未取整的两端相差 2.07 × 10⁻⁶），比模仿水星近日点相对论进动所需的 1.6 × 10⁻⁷ 更宽 |
 | X1 · thirteen minor planets · 十三颗小行星 | the law with our q and masses fits them with S2 held fixed: σ_g 0.28–0.48″ in declination and 0.34–0.91″ in right ascension for the W2J00 sets; the W1J00 sets reach 8.4″ in right ascension (shorter arcs, start states only) · 固定 S2，用我们的 q 与质量拟合：W2J00 各集合赤纬 σ_g 0.28–0.48″、赤经 0.34–0.91″；W1J00 各集合赤经达 8.4″（弧段较短，只拟合初始状态） |
-| X2 · Z11's gravity-free orbit shape · Z11 不用引力的轨道形状 | largest/smallest distance 1.0339910–1.0339939, inside Z11's 1.031–1.0371 · 最大/最小距离 1.0339910–1.0339939，在 Z11 的 1.031–1.0371 之内 |
+| X2 · Z11's gravity-free orbit shape · Z11 不用引力的轨道形状 | largest/smallest distance 1.0339910–1.0339940, inside Z11's 1.031–1.0371 · 最大/最小距离 1.0339910–1.0339939，在 Z11 的 1.031–1.0371 之内 |
 
 Light time to the planets over the arc (comparison, from τ): Mercury 5.2–11.5 min, Venus 2.1–13.7, Mars 3.1–16.1, Jupiter 31.5–44.7, Saturn 65.6–80.8, Uranus 140–158, Neptune 232–241 min.
 
