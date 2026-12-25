@@ -5,13 +5,13 @@
   {
    "id": "z12.gravity_index",
    "kind": "certain",
-   "statement": "Over 1977-1996 the places of the Sun and the seven planets measured by the USNO transit circles are fitted by motions in which every body attracts every other with an acceleration proportional to a constant of the attracting body and to the distance to the power -q; within this family q lies between 1.99999896 and 2.00000104. Residual rms (arcsec, RA and Dec, all groups): Sun 0.71; Mercury 0.76; Venus 0.88; Mars 0.41; Jupiter 0.34; Saturn 0.36; Uranus 0.31; Neptune 0.31. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
-   "statement_zh": "1977–1996 年 USNO 子午环测得的太阳与七颗行星的位置，可以用这样一族运动来拟合：每个天体都吸引其他每个天体，加速度正比于吸引者的一个常数，并正比于距离的 −q 次方；在这一族中 q 介于 1.99999896 与 2.00000104 之间。残差均方根（角秒，赤经与赤纬，所有组）：Sun 0.71; Mercury 0.76; Venus 0.88; Mars 0.41; Jupiter 0.34; Saturn 0.36; Uranus 0.31; Neptune 0.31。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
+   "statement": "Over 1977-1995 the places of the Sun and the seven planets measured by the USNO transit circles are fitted by motions in which every body attracts every other with an acceleration proportional to a constant of the attracting body and to the distance to the power -q; within this family q lies between 1.99999896 and 2.00000104. Residual rms (arcsec, RA and Dec, all groups): Sun 0.71; Mercury 0.76; Venus 0.88; Mars 0.41; Jupiter 0.34; Saturn 0.36; Uranus 0.31; Neptune 0.31. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
+   "statement_zh": "1977–1995 年 USNO 子午环测得的太阳与七颗行星的位置，可以用这样一族运动来拟合：每个天体都吸引其他每个天体，加速度正比于吸引者的一个常数，并正比于距离的 −q 次方；在这一族中 q 介于 1.99999896 与 2.00000104 之间。残差均方根（角秒，赤经与赤纬，所有组）：Sun 0.71; Mercury 0.76; Venus 0.88; Mars 0.41; Jupiter 0.34; Saturn 0.36; Uranus 0.31; Neptune 0.31。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
    "inputs": [
     {
      "class": "O",
-     "what": "USNO transit-circle places of the Sun and the planets 1977-1996 (W1J00, W2J00), apparent places of date; reductions audited in README section 3 (rotation of date undone, aberration fitted as a nuisance term, the rest bounded by variants)",
-     "what_zh": "USNO 子午环 1977–1996 年太阳与行星的位置（W1J00、W2J00），当日视位置；归算的审计见 README 第 3 节（当日旋转已撤销，光行差作为冗余项拟合，其余由变体界定）",
+     "what": "USNO transit-circle places of the Sun and the planets 1977-1995 (W1J00, W2J00), apparent places of date; reductions audited in README section 3 (rotation of date undone, aberration fitted as a nuisance term, the rest bounded by variants)",
+     "what_zh": "USNO 子午环 1977–1995 年太阳与行星的位置（W1J00、W2J00），当日视位置；归算的审计见 README 第 3 节（当日旋转已撤销，光行差作为冗余项拟合，其余由变体界定）",
      "source": "CDS I/334 (Rafferty, Holdenried & Urban 2016)"
     },
     {
@@ -38,13 +38,13 @@
   {
    "id": "z12.star_frame",
    "kind": "certain",
-   "statement": "Over 1977-1996 the star frame of the W1J00/W2J00 places turns, relative to the frame in which the fitted motions need no rotation, by less than 0.527 arcsec per year about any axis (the norm of the largest ends of the three components; about each equatorial axis separately, less than 0.49). (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
-   "statement_zh": "1977–1996 年，W1J00/W2J00 位置所在的恒星参考架相对于\"拟合出的运动不需要任何转动\"的那个参考架，绕任何轴每年转动小于 0.527 角秒（三个分量最大端的模；绕每个赤道坐标轴分别小于 0.49）。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
+   "statement": "Over 1977-1995 the star frame of the W1J00/W2J00 places turns, relative to the frame in which the fitted motions need no rotation, by less than 0.527 arcsec per year about any axis (the norm of the largest ends of the three components; about each equatorial axis separately, less than 0.49). (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
+   "statement_zh": "1977–1995 年，W1J00/W2J00 位置所在的恒星参考架相对于\"拟合出的运动不需要任何转动\"的那个参考架，绕任何轴每年转动小于 0.527 角秒（三个分量最大端的模；绕每个赤道坐标轴分别小于 0.49）。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
    "inputs": [
     {
      "class": "O",
-     "what": "USNO transit-circle places of the Sun and the planets 1977-1996 (W1J00, W2J00), apparent places of date; reductions audited in README section 3 (rotation of date undone, aberration fitted as a nuisance term, the rest bounded by variants)",
-     "what_zh": "USNO 子午环 1977–1996 年太阳与行星的位置（W1J00、W2J00），当日视位置；归算的审计见 README 第 3 节（当日旋转已撤销，光行差作为冗余项拟合，其余由变体界定）",
+     "what": "USNO transit-circle places of the Sun and the planets 1977-1995 (W1J00, W2J00), apparent places of date; reductions audited in README section 3 (rotation of date undone, aberration fitted as a nuisance term, the rest bounded by variants)",
+     "what_zh": "USNO 子午环 1977–1995 年太阳与行星的位置（W1J00、W2J00），当日视位置；归算的审计见 README 第 3 节（当日旋转已撤销，光行差作为冗余项拟合，其余由变体界定）",
      "source": "CDS I/334 (Rafferty, Holdenried & Urban 2016)"
     },
     {
@@ -71,8 +71,8 @@
   {
    "id": "z12.earth_orbit",
    "kind": "certain",
-   "statement": "Over 1977-1996 the fitted path of the Earth-Moon barycentre stays within 7820 km of one fixed ellipse with the Sun at a focus; its rate of sweeping area about the Sun stays constant to within 0.0000252 of itself; its semi-major axis lies between 1.00001299 and 1.00001383 U and its eccentricity between 0.016711 and 0.016713 (U: the unit of length fixed by the convention mu_Sun = (2 pi / 365.25)^2 U^3 d^-2). (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
-   "statement_zh": "1977–1996 年拟合出的地月质心路径与一个太阳位于焦点的固定椭圆之差不超过 7820 千米；它绕太阳扫过面积的速率在自身的 0.0000252 以内保持不变；半长轴介于 1.00001299 与 1.00001383 U，偏心率介于 0.016711 与 0.016713（U：由约定 μ☉ = (2π/365.25)² U³ d⁻² 确定的长度单位）。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
+   "statement": "Over 1977-1995 the fitted path of the Earth-Moon barycentre stays within 7820 km of one fixed ellipse with the Sun at a focus; its rate of sweeping area about the Sun stays constant to within 0.0000252 of itself; its semi-major axis lies between 1.00001299 and 1.00001383 U and its eccentricity between 0.016711 and 0.016713 (U: the unit of length fixed by the convention mu_Sun = (2 pi / 365.25)^2 U^3 d^-2). (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
+   "statement_zh": "1977–1995 年拟合出的地月质心路径与一个太阳位于焦点的固定椭圆之差不超过 7820 千米；它绕太阳扫过面积的速率在自身的 0.0000252 以内保持不变；半长轴介于 1.00001299 与 1.00001383 U，偏心率介于 0.016711 与 0.016713（U：由约定 μ☉ = (2π/365.25)² U³ d⁻² 确定的长度单位）。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
    "inputs": [
     {
      "class": "DER",
@@ -89,8 +89,8 @@
   {
    "id": "z12.light_time",
    "kind": "certain",
-   "statement": "The places show the delay of light from each planet; fitted as one time per unit of distance, it gives the time light takes to cross Earth's semi-major axis over 1977-1996: between 445.186 and 510.215 s. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
-   "statement_zh": "这些位置显示出来自每颗行星的光的延迟；把它当作单位距离的一个时间来拟合，得到 1977–1996 年光走过地球轨道半长轴所需的时间：介于 445.186 与 510.215 秒之间。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
+   "statement": "The places show the delay of light from each planet; fitted as one time per unit of distance, it gives the time light takes to cross Earth's semi-major axis over 1977-1995: between 445.186 and 510.215 s. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
+   "statement_zh": "这些位置显示出来自每颗行星的光的延迟；把它当作单位距离的一个时间来拟合，得到 1977–1995 年光走过地球轨道半长轴所需的时间：介于 445.186 与 510.215 秒之间。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
    "inputs": [
     {
      "class": "DER",
@@ -124,8 +124,8 @@
   {
    "id": "z12.au_km",
    "kind": "certain",
-   "statement": "With the SI speed of light, the astronomical unit, Earth's semi-major axis over 1977-1996, lies between 133463438 and 152958584 km. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
-   "statement_zh": "用 SI 光速，1977–1996 年地球轨道的半长轴即天文单位介于 133463438 与 152958584 千米之间。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
+   "statement": "With the SI speed of light, the astronomical unit, Earth's semi-major axis over 1977-1995, lies between 133463438 and 152958584 km. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
+   "statement_zh": "用 SI 光速，1977–1995 年地球轨道的半长轴即天文单位介于 133463438 与 152958584 千米之间。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
    "inputs": [
     {
      "class": "DER",
@@ -149,8 +149,8 @@
   {
    "id": "z12.sun_gm",
    "kind": "certain",
-   "statement": "The Sun's gravitational parameter, its acceleration at Earth's semi-major axis times the square of that distance, over 1977-1996, lies between 9.423684e+10 and 1.418589e+11 km^3 s^-2. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
-   "statement_zh": "1977–1996 年太阳的引力参数（它在地球轨道半长轴处产生的加速度乘以该距离的平方）介于 9.423684e+10 与 1.418589e+11 km³ s⁻² 之间。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
+   "statement": "The Sun's gravitational parameter, its acceleration at Earth's semi-major axis times the square of that distance, over 1977-1995, lies between 9.423684e+10 and 1.418589e+11 km^3 s^-2. (Fit with amendment 1, README 4.9: free epoch offsets of the two W2J00 instruments.)",
+   "statement_zh": "1977–1995 年太阳的引力参数（它在地球轨道半长轴处产生的加速度乘以该距离的平方）介于 9.423684e+10 与 1.418589e+11 km³ s⁻² 之间。（拟合含修订 1，README 4.9：W2J00 两台仪器的历元偏移自由。）",
    "inputs": [
     {
      "class": "DER",

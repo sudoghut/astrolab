@@ -263,7 +263,7 @@ For the year and ρ, the comparison with the International Earth Rotation Servic
 
 **What we observe.** From 1727 to 1747 James Bradley watched the stars that pass almost overhead at Wanstead, near London, with a **zenith sector**: a telescope 12½ feet long, hung so that a plumb line marks the vertical, able to look only within about 6° of the zenith. Each night a star crossed the meridian, he set the telescope to a dot on its graduated arc and read with a micrometer screw how far the star stood from that dot. In 1838 Busch printed every reading with its date (Table V of his *Reduction of the observations made by Bradley at Kew and Wansted*). An earlier instrument at Kew, Samuel Molyneux's, gives γ Draconis through 1726 and 1727. We use only two of Busch's columns, the date and the micrometer reading. They come from two scans of the book, each read by its own OCR, and a third text. Every disagreement is settled on the page images and Busch's own printed corrections are applied: 2 004 rows. His other columns, which reduce each reading with an assumed constant of aberration, are his model, and their values are not used. One division of the micrometer is 0.98886″, Bradley's own calibration of 1747.
 
-**我们观察到什么。** 1727 到 1747 年，詹姆斯·布拉德雷（James Bradley）在伦敦附近的 Wanstead 观察几乎从头顶经过的恒星。他用的是**天顶扇形仪（zenith sector）**：一架 12½ 英尺长的望远镜，悬挂起来，由铅垂线标出竖直方向，只能看天顶附近约 6° 以内。一颗星每晚过子午线时，他把望远镜对准弧上的一个点，用测微螺旋读出星离这个点多远。1838 年 Busch 把每一个读数连同日期印了出来（他的《布拉德雷在 Kew 与 Wansted 的观测的归算》表 V）。更早在 Kew 的一台仪器，即 Samuel Molyneux 的那台，给出 1726 与 1727 年的 γ Draconis。我们只用 Busch 的两列：日期与测微器读数。它们取自这本书的两份扫描（各有自己的 OCR）与第三份文本；每一处不一致都对着页面图像解决，并用上 Busch 自己印出的勘误，共 2 004 行。他的其余各列用一个假定的光行差常数归算每个读数，那是他的模型，其数值不用。测微器 1 格 = 0.98886″，是布拉德雷 1747 年自己的标定。
+**我们观察到什么。** 1727 到 1747 年，詹姆斯·布拉德雷（James Bradley）在伦敦附近的 Wanstead 观测在天顶附近经过的恒星。他用的是**天顶扇形仪（zenith sector）**：一架 12½ 英尺长的望远镜，悬挂起来，由铅垂线标出竖直方向，只能看天顶附近约 6° 以内。一颗星每晚过子午线时，他把望远镜对准弧上的一个点，用测微螺旋读出星离这个点多远。1838 年 Busch 把每一个读数连同日期印了出来（他的《布拉德雷在 Kew 与 Wansted 的观测的归算》表 V）。更早在 Kew 的一台仪器，即 Samuel Molyneux 的那台，给出 1726 与 1727 年的 γ Draconis。我们只用 Busch 的两列：日期与测微器读数。它们取自这本书的两份扫描（各有自己的 OCR）与第三份文本；每一处不一致都对着页面图像解决，并用上 Busch 自己印出的勘误，共 2 004 行。他的其余各列用一个假定的光行差常数归算每个读数，那是他的模型，其数值不用。测微器 1 格 = 0.98886″，是布拉德雷 1747 年自己的标定。
 
 **What follows from it, step by step.**
 
@@ -402,7 +402,7 @@ This section is the first version's route, with κ from the programmes of around
 
 Around 1900 several observatories measured κ with great care, mostly with **zenith telescopes**: instruments that measure, night after night, the angles of stars passing nearly overhead, to follow small changes of the observatory's latitude. Aberration shows up in these angles as a yearly term. The programmes fitted a fixed pattern (the classical **reduction**: the star's displacement is κ times a unit vector pointing toward the apex, plus constants) and reported the best-fitting κ.
 
-1900 年前后，几座天文台非常仔细地测量了 κ，大多用**天顶仪（zenith telescope）**：一种逐夜测量几乎从头顶经过的恒星角度的仪器，用来跟踪天文台纬度的微小变化。光行差在这些角度中表现为一个周年项。观测项目拟合一个固定的样式（经典的**归算（reduction）**：恒星的位移等于 κ 乘以指向向点的单位矢量，再加常数），报告最佳拟合的 κ。
+1900 年前后，几座天文台非常仔细地测量了 κ，大多用**天顶仪（zenith telescope）**：一种逐夜测量在天顶附近经过的恒星角度的仪器，用来跟踪天文台纬度的微小变化。光行差在这些角度中表现为一个周年项。观测项目拟合一个固定的样式（经典的**归算（reduction）**：恒星的位移等于 κ 乘以指向向点的单位矢量，再加常数），报告最佳拟合的 κ。
 
 Our main value is from C. L. Doolittle, who combined 22 series of observations made at the Sayre and Flower observatories between 1889 and 1911 (Astronomical Journal, 1912): **κ = 20.525″ with a probable error of 0.0043″**.
 

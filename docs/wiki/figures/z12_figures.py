@@ -62,8 +62,8 @@ def fig_residuals():
     L, R, T, RH = 150, 696, 74, 52
     X = lambda y: L + (R - L) * (y - 1977.0) / (1997.0 - 1977.0)
     H = T + RH * len(rows) + 70
-    b = [S.bilabel(24, 30, "Every place minus the fitted motion, 1977–1996 (arcsec)",
-                   "每一个位置减去拟合的运动，1977–1996 年（角秒）")]
+    b = [S.bilabel(24, 30, "Every place minus the fitted motion, 1977–1995 (arcsec)",
+                   "每一个位置减去拟合的运动，1977–1995 年（角秒）")]
     for yy in range(1978, 1997, 2):
         b.append(S.line(X(yy), T - 6, X(yy), T + RH * len(rows), S.GUIDE, w=S.W_GUIDE))
         b.append(S.text(X(yy), T + RH * len(rows) + 16, str(yy), "nt", "middle"))
@@ -99,7 +99,7 @@ def fig_residuals():
     b.append(S.text(R, T - 10, "rows clipped at ±2″ · 每行截到 ±2″", "nt", "end"))
     return S.doc(H, "\n".join(b), title="Residuals of the fit, by body",
                  desc="For the Sun and each planet, the observed right ascension and declination minus the fitted "
-                      "N-body motion, 1977 to 1996, coloured by instrument; the root-mean-square residual is printed "
+                      "N-body motion, 1977 to 1995, coloured by instrument; the root-mean-square residual is printed "
                       "for each body.")
 
 
@@ -124,8 +124,8 @@ def fig_earth_orbit(O):
     L, R = 110, 696
     X = lambda v: L + (R - L) * (v - 1977.0) / (1997.0 - 1977.0)
     H = 560
-    b = [S.bilabel(24, 30, "Earth's path, 1977–1996: one ellipse to within a few thousand km",
-                   "地球的路径，1977–1996 年：与一个椭圆相差不过几千千米")]
+    b = [S.bilabel(24, 30, "Earth's path, 1977–1995: one ellipse to within a few thousand km",
+                   "地球的路径，1977–1995 年：与一个椭圆相差不过几千千米")]
     # top: distance from the Sun
     T1, H1 = 82, 150
     r = np.asarray(e["r"])
@@ -157,7 +157,7 @@ def fig_earth_orbit(O):
     b.append(S.text(24, H - 34, f"a = {st['aE_lo']}–{st['aE_hi']} U, e = {st['eE_lo']}–{st['eE_hi']}. The departures are the other planets' pulls.", "nt"))
     b.append(S.text(24, H - 16, "偏离来自其他行星的拉力：拟合的运动里有它们，一个固定的椭圆里没有。", "zh"))
     return S.doc(H, "\n".join(b), title="Earth's orbit and its departure from one ellipse",
-                 desc="Top: the fitted Earth-Moon barycentre's distance from the Sun over 1977 to 1996. Bottom: its "
+                 desc="Top: the fitted Earth-Moon barycentre's distance from the Sun over 1977 to 1995. Bottom: its "
                       "departure from the single best-fitting ellipse with the Sun at a focus, in the plane and out "
                       "of it, in kilometres.")
 
