@@ -105,13 +105,21 @@ Altogether 102 free parameters are fitted to 15 804 coordinates by least squares
 
 ## 5. How the fit is judged · 怎样评判拟合
 
-Before any result was seen, the study fixed when a fit may give entries (README 4.4): each group of observations (instrument × body × coordinate) gets its own error scale from its median absolute residual; points beyond 5σ are clipped; the fit stops if more than 2% of all coordinates, or 5% of any group, are clipped, if any group's scatter exceeds 1.5″ (arcseconds), if it fails to converge, if the Moon's periods are not found, or if three further fits from different starting values (q₀ = 2.002, 1.998, 2.002) do not reach the same answer. Eight variants of the analysis (step size, precession model, time scale, phase terms, offsets, single-limb observations, three massive minor planets, clipping level) must each pass the same gates, and the largest shift they produce widens every interval.
+The rules for when a fit may give entries are these: each group of observations (instrument × body × coordinate) gets its own error scale from its median absolute residual; points beyond 5σ are clipped; the fit stops if more than 2% of all coordinates, or 5% of any group, are clipped, if any group's scatter exceeds 1.5″ (arcseconds), if it fails to converge, if the Moon's periods are not found, or if three further fits from different starting values (q₀ = 2.002, 1.998, 2.002) do not reach the same answer. Eight variants of the analysis (step size, precession model, time scale, phase terms, offsets, single-limb observations, three massive minor planets, clipping level) must each pass the same gates, and the largest shift they produce widens every interval.
 
-在看到任何结果之前，本研究就规定了拟合何时可以给出条目（README 4.4）：每组观测（仪器 × 天体 × 坐标）由残差的中位绝对偏差得到自己的误差尺度；超过 5σ 的点剔除；如果剔除超过全部坐标的 2% 或任一组的 5%，如果任一组的离散超过 1.5 角秒（″），如果不收敛，如果找不到月球的周期，或者从另外三个起点（q₀ = 2.002、1.998、2.002）出发的拟合不能到达同一个答案，拟合就停止。八个分析变体（步长、岁差模型、时间尺度、位相项、偏移、单边缘观测、三颗有质量的小行星、剔除水平）都必须通过同样的检验，它们产生的最大移动加宽每个区间。
+拟合何时可以给出条目，规则如下：每组观测（仪器 × 天体 × 坐标）由残差的中位绝对偏差得到自己的误差尺度；超过 5σ 的点剔除；如果剔除超过全部坐标的 2% 或任一组的 5%，如果任一组的离散超过 1.5 角秒（″），如果不收敛，如果找不到月球的周期，或者从另外三个起点（q₀ = 2.002、1.998、2.002）出发的拟合不能到达同一个答案，拟合就停止。八个分析变体（步长、岁差模型、时间尺度、位相项、偏移、单边缘观测、三颗有质量的小行星、剔除水平）都必须通过同样的检验，它们产生的最大移动加宽每个区间。
 
-The pre-registered configuration stopped. The Black Birch Mars right ascensions scatter by 2.62″ (an angle on the sky). During development the cause turned out to be a time offset common to the whole group: one constant shift of the observation times, about two minutes of time, removed it (the fitted shift is −0.0014039 d × 86 400 s/d = −121 s). Amendment 1, committed before the official run, freed one epoch offset for each W2J00 instrument (README 4.9); the pre-registered configuration is still run and reported, and its stop stands. The amended fit passes every gate: 5 of 15 804 coordinates (0.03%) clipped, largest group scatter 0.88″, every variant and every start in agreement, and a known-answer test (simulated data with the fit's own scatter, fitted from a perturbed start) recovering every parameter within 1.35σ.
+The pre-registered configuration stopped: the Black Birch Mars right ascensions scatter by 2.62″ (an angle on the sky), above the 1.5″ limit. The cause is a time offset common to the whole group: one constant shift of the observation times, about two minutes of time, removes it (the fitted shift is −0.0014039 d × 86 400 s/d = −121 s). The fit therefore needs one more parameter per W2J00 instrument: an epoch offset, added to the time of every place of that group, with W1J00 as the time reference. The two offsets come out as dt(B7) = −121 s and dt(W6) = +39 s (section 11). With them the fit passes every gate: 5 of 15 804 coordinates (0.03%) clipped, largest group scatter 0.88″, every variant and every start in agreement, and a known-answer test (simulated data with the fit's own scatter, fitted from a perturbed start) recovering every parameter within 1.35σ.
 
-预注册配置停下了。黑桦的火星赤经离散为 2.62 角秒（天空上的角度）。开发中发现原因是整组共有的时间偏移：观测时刻整体移动一个常数、约两分钟，就消除了它（拟合出的移动为 −0.0014039 天 × 86 400 秒/天 = −121 秒）。修订 1 在正式运行之前提交，为 W2J00 的每台仪器放开一个历元偏移（README 4.9）；预注册配置照常运行并报告，它的停止仍然成立。修订后的拟合通过全部检验：剔除 15 804 个坐标中的 5 个（0.03%），最大的组离散 0.88″，每个变体、每个起点都一致；已知答案检验（用拟合自身的离散生成模拟数据，从扰动的起点拟合）把每个参数恢复到 1.35σ 以内。
+预注册配置停下了：黑桦的火星赤经离散为 2.62 角秒（天空上的角度），超过 1.5 角秒的上限。原因是整组共有的时间偏移：观测时刻整体移动一个常数、约两分钟，就消除了它（拟合出的移动为 −0.0014039 天 × 86 400 秒/天 = −121 秒）。因此拟合需要为 W2J00 的每台仪器多加一个参数：历元偏移，加到该组每个位置的时刻上，以 W1J00 为时间参照。两个偏移为 dt(B7) = −121 秒与 dt(W6) = +39 秒（第 11 节）。加上它们，拟合通过全部检验：剔除 15 804 个坐标中的 5 个（0.03%），最大的组离散 0.88″，每个变体、每个起点都一致；已知答案检验（用拟合自身的离散生成模拟数据，从扰动的起点拟合）把每个参数恢复到 1.35σ 以内。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+The gates and the eight variants above were fixed before any result was seen (README section 4.4). The time offset common to the Black Birch group was found during development. Amendment 1, committed before the official run, freed one epoch offset for each W2J00 instrument (README section 4.9). The pre-registered configuration, without these offsets, is still run and reported, and its stop stands; the entries in this chapter come from the amended configuration.
+
+上述检验与八个变体都是在看到任何结果之前规定的（README 第 4.4 节）。黑桦组共有的时间偏移是在开发中发现的。修订 1 在正式运行之前提交，为 W2J00 的每台仪器放开一个历元偏移（README 第 4.9 节）。不含这些偏移的预注册配置照常运行并报告，它的停止仍然成立；本章的条目来自修订后的配置。
+
+</details>
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z12/1-residuals.svg" width="720" alt="Residuals of every place, by body and instrument, 1977-1996"></p>
 
@@ -175,9 +183,17 @@ Why is the scale so much weaker than the law? Angles fix the shape of the Solar 
 
 为什么尺度比定律弱这么多？角度以 U 为单位把太阳系的形状定到 10⁸ 分之一；它们只能通过光行时间确定大小，而光行时间表现为随距离增大的滞后，从 2 分钟（最近时的金星）到 4 小时（海王星）。在一个会合周期里，这个滞后看上去几乎就是行星沿轨道的一个小位移，被初始状态吸收；把两者分开的是变化着的距离，剩下的效应只有零点几角秒。τ 比 IAU 单位对应的值低 4.3%，约为其自身统计误差的 6σ，去掉单边缘观测的变体使它移动 4σ。IAU 单位对应 149 597 870.7 km / 299 792.458 km/s = 499.005 秒 = 0.0057755 天/U（这里 U 与天文单位只差 1.3 × 10⁻⁵）；(0.0057755 − 0.0055289) / 0.0057755 = 4.3%；0.0002466 / 0.0000416 = 5.9σ；V5 的移动为 0.000168 / 0.0000416 = 4.0σ。这个移动的原因：把圆面归算到中心时用的视半径也随 1/距离变化。区间之所以包含 IAU 值，只是因为这个变体属于规则的一部分。这是一个测出来的弱点，也正是 1960 年代以来天文学用行星的雷达回波、而不是角度来定尺度的原因。
 
-The aberration term τ_ab, by contrast, came out within 0.4σ of the IAU-implied value. That is not a measurement: USNO put the aberration in with an ephemeris velocity, and the fit found it again. It shows the reduction was undone consistently, and, as pre-registered, it is not used.
+The aberration term τ_ab, by contrast, came out within 0.4σ of the IAU-implied value. That is not a measurement: USNO put the aberration in with an ephemeris velocity, and the fit found it again. It shows the reduction was undone consistently; the term is not used.
 
-相比之下，光行差项 τ_ab 与 IAU 对应的值只差 0.4σ。这不是测量：USNO 用历表速度放进了光行差，拟合把它找了回来。它说明归算被一致地撤销了；按预注册，它不使用。
+相比之下，光行差项 τ_ab 与 IAU 对应的值只差 0.4σ。这不是测量：USNO 用历表速度放进了光行差，拟合把它找了回来。它说明归算被一致地撤销了；这一项不使用。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+That τ_ab is fitted but never used was fixed in the pre-registration.
+
+τ_ab 只拟合、从不使用，这是在预注册时规定的。
+
+</details>
 
 ## 9. The Sun's GM and mass · 太阳的 GM 与质量
 

@@ -83,9 +83,17 @@ Before any theory, here is what a patient observer with a clock and a protractor
 
 ### 3.1 The whole sky turns · 整个天空在转
 
-**What we observe.** We use our own pictures, not a star chart. The Maryland All-Sky Network camera MASN01 photographs the whole sky through a fisheye lens every minute or so and puts every raw frame in a public archive. From each frame we use only the pixels and two numbers the camera writes: the time the frame was taken (`DATE-OBS`, UTC) and the exposure length. We fetched 20 frames, the number the project agreed to. Five of them are from one night, 2024-01-10/11, two hours apart. In each frame a program finds the points of light that stand well above the background: up to 400 per clear frame, a few dozen when clouds cover part of the sky.
+**What we observe.** We use our own pictures, not a star chart. The Maryland All-Sky Network camera MASN01 photographs the whole sky through a fisheye lens every minute or so and puts every raw frame in a public archive. From each frame we use only the pixels and two numbers the camera writes: the time the frame was taken (`DATE-OBS`, UTC) and the exposure length. We use 20 frames. Five of them are from one night, 2024-01-10/11, two hours apart. In each frame a program finds the points of light that stand well above the background: up to 400 per clear frame, a few dozen when clouds cover part of the sky.
 
-**我们观察到什么。** 我们用自己取得的照片，不用星图。马里兰全天网（Maryland All-Sky Network）的相机 MASN01 每隔一分钟左右用鱼眼镜头拍一张全天照片，每一帧原始数据都放在公开的档案里。每一帧我们只用像素和相机写下的两个数：拍摄时刻（`DATE-OBS`，UTC）与曝光长度。我们取了 20 帧，这是项目同意的数目。其中 5 帧来自同一个夜晚（2024-01-10/11），相隔两小时。程序在每帧里找出明显高于背景的光点：晴朗的帧中最多 400 个，云遮住部分天空时只有几十个。
+**我们观察到什么。** 我们用自己取得的照片，不用星图。马里兰全天网（Maryland All-Sky Network）的相机 MASN01 每隔一分钟左右用鱼眼镜头拍一张全天照片，每一帧原始数据都放在公开的档案里。每一帧我们只用像素和相机写下的两个数：拍摄时刻（`DATE-OBS`，UTC）与曝光长度。我们取了 20 帧。其中 5 帧来自同一个夜晚（2024-01-10/11），相隔两小时。程序在每帧里找出明显高于背景的光点：晴朗的帧中最多 400 个，云遮住部分天空时只有几十个。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+The number of frames, 20, is the number agreed for this project.
+
+帧数 20 是本项目约定的数目。
+
+</details>
 
 **What follows from it, step by step.**
 
@@ -122,13 +130,21 @@ Before any theory, here is what a patient observer with a clock and a protractor
 
 > **T★ = 86 164.2 s**, between **86 163.11 and 86 165.33 s**,
 
-shorter than the clock's day by 86 400 s − 86 164.2 s = 235.8 s, that is 3 min 55.8 s. We call this the **stellar day** (*sidereal day*). It is a certain entry of the ledger (`z11.sky_rotation`), with the three ways it could fail named: the camera's clock is wrong by more than 2 s at a frame; the horizon misjudges the camera's turning by more than five times its measured error at a frame; or the stars move on the sphere by more than 40″ within the year (section 3.3 will show they do move, by about half that). The interval is not just "five standard deviations": it adds the worst case of all three bounds, frame by frame. Most of its width comes from the horizon: the half-width is 5 × 0.025 s (statistical) + 0.98 s (the three bounds) = 1.11 s, and 0.95 s of that is the horizon (the full width is 86 165.33 − 86 163.11 = 2.22 s), so a better measurement of the camera's turning is the way to a narrower day. Leaving out any one frame keeps the value inside. Only after the fit did we compare with the International Earth Rotation Service: 86 164.09 s, a day counted against the equinox, which is 0.008 s shorter than the day against the stars. It lies inside. Two rules written in advance did not survive contact with the data: "every residual below 0.1°" (0.1° / 0.17° per pixel = 0.6 pixel) and a 0.02° allowance for the camera's mount. An independent review then found that the first replacement did not fully hold together. All of this is disclosed in the [study README, section 4.7, amendments 5a and 5b](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md).
+shorter than the clock's day by 86 400 s − 86 164.2 s = 235.8 s, that is 3 min 55.8 s. We call this the **stellar day** (*sidereal day*). It is a certain entry of the ledger (`z11.sky_rotation`), with the three ways it could fail named: the camera's clock is wrong by more than 2 s at a frame; the horizon misjudges the camera's turning by more than five times its measured error at a frame; or the stars move on the sphere by more than 40″ within the year (section 3.3 will show they do move, by about half that). The interval is not just "five standard deviations": it adds the worst case of all three bounds, frame by frame. Most of its width comes from the horizon: the half-width is 5 × 0.025 s (statistical) + 0.98 s (the three bounds) = 1.11 s, and 0.95 s of that is the horizon (the full width is 86 165.33 − 86 163.11 = 2.22 s), so a better measurement of the camera's turning is the way to a narrower day. Leaving out any one frame keeps the value inside. For comparison, the International Earth Rotation Service gives 86 164.09 s, a day counted against the equinox, which is 0.008 s shorter than the day against the stars. It lies inside.
 
 **结论。** 天空每隔
 
 > **T★ = 86 164.2 秒**转一圈，在 **86 163.11 与 86 165.33 秒之间**，
 
-比钟表的一天短 86 400 秒 − 86 164.2 秒 = 235.8 秒，即 3 分钟 55.8 秒。我们把它叫作**恒星日**（sidereal day）。它是账本中的一个确定条目（`z11.sky_rotation`），并点明了它可能失败的三种方式：相机时钟在某一帧上误差超过 2 秒；地平线在某一帧上对相机转动的测量误差超过其实测误差的五倍；或者一年之内恒星在球面上移动超过 40″（3.3 节会表明它们确实在动，幅度约为它的一半）。这个区间不只是"五倍标准差"：它还逐帧加上了三个界限的最坏情形。区间的宽度大部分来自地平线：半宽 = 5 × 0.025 秒（统计）+ 0.98 秒（三个界限）= 1.11 秒，其中 0.95 秒来自地平线（全宽是 86 165.33 − 86 163.11 = 2.22 秒），所以要让恒星日更窄，出路是更好地测量相机的转动。逐一去掉任何一帧，值都仍在区间内。拟合完成之后，我们才与国际地球自转服务（IERS）比较：86 164.09 秒，这是以春分点计的日，比相对恒星的日短 0.008 秒。它在区间之内。事先写下的两条规则在数据面前没有站住："每个残差都小于 0.1°"（0.1° ÷ 每像素 0.17° = 0.6 像素），以及给相机支架留的 0.02° 余量。随后的独立审稿又发现，第一次替换的做法并不完全自洽。这一切都公开披露在[研究 README 第 4.7 节，修订 5a 与 5b](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中。
+比钟表的一天短 86 400 秒 − 86 164.2 秒 = 235.8 秒，即 3 分钟 55.8 秒。我们把它叫作**恒星日**（sidereal day）。它是账本中的一个确定条目（`z11.sky_rotation`），并点明了它可能失败的三种方式：相机时钟在某一帧上误差超过 2 秒；地平线在某一帧上对相机转动的测量误差超过其实测误差的五倍；或者一年之内恒星在球面上移动超过 40″（3.3 节会表明它们确实在动，幅度约为它的一半）。这个区间不只是"五倍标准差"：它还逐帧加上了三个界限的最坏情形。区间的宽度大部分来自地平线：半宽 = 5 × 0.025 秒（统计）+ 0.98 秒（三个界限）= 1.11 秒，其中 0.95 秒来自地平线（全宽是 86 165.33 − 86 163.11 = 2.22 秒），所以要让恒星日更窄，出路是更好地测量相机的转动。逐一去掉任何一帧，值都仍在区间内。作为对照，国际地球自转服务（IERS）给出 86 164.09 秒，这是以春分点计的日，比相对恒星的日短 0.008 秒。它在区间之内。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+For the stellar day, the comparison with the International Earth Rotation Service was made only after the fit. Two rules written in advance did not survive contact with the data: "every residual below 0.1°" (0.1° / 0.17° per pixel = 0.6 pixel) and a 0.02° allowance for the camera's mount. An independent review then found that the first replacement did not fully hold together. All of this is disclosed in the [study README, section 4.7, amendments 5a and 5b](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md).
+
+对恒星日，与国际地球自转服务（IERS）的比较是在拟合完成之后才做的。事先写下的两条规则在数据面前没有站住："每个残差都小于 0.1°"（0.1° ÷ 每像素 0.17° = 0.6 像素），以及给相机支架留的 0.02° 余量。随后的独立审稿又发现，第一次替换的做法并不完全自洽。这一切都公开披露在[研究 README 第 4.7 节，修订 5a 与 5b](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中。
+
+</details>
 
 Why is it shorter than the clock's day? The clock's day is set by the Sun: noon to noon. If the Sun stayed among the same stars, the two days would be equal. They differ because the Sun drifts among the stars, which section 3.2 measures. If the Sun goes once around the sky in a year, the sky must turn once more per year relative to the stars than relative to the Sun. That is a prediction: section 3.2 will measure the year and check it against T★.
 
@@ -189,17 +205,25 @@ Why is it shorter than the clock's day? The clock's day is set by the Sun: noon 
 
 > **P = 365.335 days**, between **364.78 and 365.89 days**;
 
-the ratio of its fastest to slowest daily motion is **ρ₁ = 1.069**, and below **1.122** with every allowance. It is a certain entry of the ledger (`z11.sun_motion`), with the two ways it could fail named: the camera's scale or distortion changed during 2020 by more than one part in a thousand (fitted quarter by quarter, it changed by less than 3 parts in 10 000; with 5 standard deviations added, less than 6.1 in 10 000), or SOHO let the occulter drift off the Sun's centre by more than 1′ (one arcminute) between frames of the same roll state. The interval for P is wide on purpose: 365.335 ± (5 × 0.006 + 0.52) = 365.335 ± 0.55 days, rounded outward. The statistical error is only 0.006 days; most of the width (0.52 days) is the largest shift that the half-year swing could give the moment of return, because we cannot tell whether the swing belongs to the Sun or to SOHO. The bound on ρ adds five standard errors, 0.03, and the swing's largest possible effect, 0.021, to the measured value: 1.0691 + 5 × 0.00024 + 0.03 + 0.0210 = 1.1213, rounded up to 1.122. Only after the fit did we compare: the International Earth Rotation Service gives 365.256 days for the Earth's sidereal year, inside the interval. Rules written in advance did not all survive the data: the processed images had already been turned upright, so the spacecraft's roll had to be read from the occulter's support arm instead; and one great circle alone leaves 0.106°, just over the pre-set 0.1°, until the half-year swing is taken out as it already was for λ. All of this is disclosed in the [study README, section 4.7, amendment 5c](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md).
+the ratio of its fastest to slowest daily motion is **ρ₁ = 1.069**, and below **1.122** with every allowance. It is a certain entry of the ledger (`z11.sun_motion`), with the two ways it could fail named: the camera's scale or distortion changed during 2020 by more than one part in a thousand (fitted quarter by quarter, it changed by less than 3 parts in 10 000; with 5 standard deviations added, less than 6.1 in 10 000), or SOHO let the occulter drift off the Sun's centre by more than 1′ (one arcminute) between frames of the same roll state. The interval for P is wide on purpose: 365.335 ± (5 × 0.006 + 0.52) = 365.335 ± 0.55 days, rounded outward. The statistical error is only 0.006 days; most of the width (0.52 days) is the largest shift that the half-year swing could give the moment of return, because we cannot tell whether the swing belongs to the Sun or to SOHO. The bound on ρ adds five standard errors, 0.03, and the swing's largest possible effect, 0.021, to the measured value: 1.0691 + 5 × 0.00024 + 0.03 + 0.0210 = 1.1213, rounded up to 1.122. For comparison, the International Earth Rotation Service gives 365.256 days for the Earth's sidereal year, inside the interval.
 
 **结论。** 从 SOHO 看，2020 年太阳在恒星之间沿一个大圆移动（除去横向 255″ 的半年摆动），经过
 
 > **P = 365.335 天**回到同一批恒星旁，在 **364.78 与 365.89 天之间**；
 
-它每日移动最快与最慢之比 **ρ₁ = 1.069**，加上全部余量后低于 **1.122**。它是账本中的一个确定条目（`z11.sun_motion`），点明了它可能失败的两种方式：相机的尺度或畸变在 2020 年内变化超过千分之一（逐季度拟合，变化不到万分之三；加上 5 倍标准差，不到万分之 6.1）；或者 SOHO 让遮光板在同一滚转状态的帧与帧之间偏离太阳中心超过 1′（1 角分）。P 的区间是有意取宽的：365.335 ± (5 × 0.006 + 0.52) = 365.335 ± 0.55 天，向外取整。统计误差只有 0.006 天；宽度的大部分（0.52 天）是半年摆动能给回归时刻造成的最大移动，因为我们分不清这个摆动属于太阳还是属于 SOHO。ρ 的上界在测得值上加了五个标准误差、0.03 以及摆动可能造成的最大影响 0.021：1.0691 + 5 × 0.00024 + 0.03 + 0.0210 = 1.1213，向上取整为 1.122。拟合完成之后我们才比较：国际地球自转服务给出地球的恒星年 365.256 天，在区间之内。事先写下的规则并没有全部经受住数据：处理过的图像已经被转正，所以飞船的滚转只好改由遮光板的支撑臂读出；只用一个大圆时剩下 0.106°，略超事先定的 0.1°，直到像对 λ 那样去掉半年摆动。这一切都公开披露在[研究 README 第 4.7 节，修订 5c](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中。
+它每日移动最快与最慢之比 **ρ₁ = 1.069**，加上全部余量后低于 **1.122**。它是账本中的一个确定条目（`z11.sun_motion`），点明了它可能失败的两种方式：相机的尺度或畸变在 2020 年内变化超过千分之一（逐季度拟合，变化不到万分之三；加上 5 倍标准差，不到万分之 6.1）；或者 SOHO 让遮光板在同一滚转状态的帧与帧之间偏离太阳中心超过 1′（1 角分）。P 的区间是有意取宽的：365.335 ± (5 × 0.006 + 0.52) = 365.335 ± 0.55 天，向外取整。统计误差只有 0.006 天；宽度的大部分（0.52 天）是半年摆动能给回归时刻造成的最大移动，因为我们分不清这个摆动属于太阳还是属于 SOHO。ρ 的上界在测得值上加了五个标准误差、0.03 以及摆动可能造成的最大影响 0.021：1.0691 + 5 × 0.00024 + 0.03 + 0.0210 = 1.1213，向上取整为 1.122。作为对照，国际地球自转服务给出地球的恒星年 365.256 天，在区间之内。
 
-Two numbers from this section feed the distance: P and ρ. Section 7 still uses the first version's values (the IERS year and ρ from an ephemeris) until the distance is rebuilt from S1–S3 in a later step; the values above already agree with them.
+Two numbers from this section feed the distance in section 7: P and ρ.
 
-本节有两个数要用于距离：P 与 ρ。在后面的一步由 S1–S3 重建距离之前，第 7 节仍用第一版的值（IERS 的年与历表给出的 ρ）；上面的值已经与它们一致。
+本节有两个数用于第 7 节的距离：P 与 ρ。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+For the year and ρ, the comparison with the International Earth Rotation Service was made only after the fit. Rules written in advance did not all survive the data: the processed images had already been turned upright, so the spacecraft's roll had to be read from the occulter's support arm instead; and one great circle alone leaves 0.106°, just over the pre-set 0.1°, until the half-year swing is taken out as it already was for λ. All of this is disclosed in the [study README, section 4.7, amendment 5c](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md). The first version of section 7 used other values for these two numbers, the IERS year and ρ from an ephemeris; the values measured here agree with them, and section 7 has since been rebuilt on the values of this section.
+
+对恒星年与 ρ，与国际地球自转服务的比较是在拟合完成之后才做的。事先写下的规则并没有全部经受住数据：处理过的图像已经被转正，所以飞船的滚转只好改由遮光板的支撑臂读出；只用一个大圆时剩下 0.106°，略超事先定的 0.1°，直到像对 λ 那样去掉半年摆动。这一切都公开披露在[研究 README 第 4.7 节，修订 5c](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中。第 7 节的第一版对这两个数用的是别的值，即 IERS 的年与历表给出的 ρ；这里测得的值与它们一致，而第 7 节此后已改用本节的值重建。
+
+</details>
 
 ### 3.3 Every star traces a small loop · 每颗恒星画出一个小圈
 
@@ -249,17 +273,25 @@ Two numbers from this section feed the distance: P and ρ. Section 7 still uses 
 
 > **κ = 20.05″ ± 0.06″**, stated as between **14.95″ and 25.17″**.
 
-It is a certain entry of the ledger (`z11.aberration_loop`), with two named ways to fail: the sector's scale is wrong by more than one part in a thousand, or the instrument had a yearly change of its own, common to all stars, larger than 0.2″. The interval is far wider than κ's own error, and that is the cost of a rule fixed in advance. To guard against a drift over the twenty years, the rule refits the first and the second half separately and adds their difference to the interval. The second half has only 150 readings, mostly of three stars, and cannot fix κ by itself (24.8″ ± 5.1″, against 20.1″ for the first half). The interval is built as follows. The halves differ by 24.834″ − 20.095″ = 4.74″; 0.06″ more is allowed for the yearly nutation (a small wobble of the celestial pole) that the fit does not model, so the floor is 4.80″. Five standard errors add 5 × 0.057″ = 0.29″. That gives 20.053″ ± 5.09″, from 14.967″ to 25.139″. The scale condition, one part in a thousand, then multiplies the ends by 0.999 and 1.001: 14.967″ × 0.999 = 14.952″ and 25.139″ × 1.001 = 25.164″, rounded outward to 14.95″ and 25.17″. The rule was applied as written; whether to change it is left open in the [study README, section 4.7, amendment 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md), together with everything else decided after the data were in hand. Only after the fit did we compare: Busch's own result, 20.14″, and today's IAU value, 20.4955″, are both inside. Bradley's loop and its timing follow the Earth's direction of motion; section 4 shows why that gives a loop of this shape, the same for every star.
+It is a certain entry of the ledger (`z11.aberration_loop`), with two named ways to fail: the sector's scale is wrong by more than one part in a thousand, or the instrument had a yearly change of its own, common to all stars, larger than 0.2″. The interval is far wider than κ's own error, and that is the cost of a rule fixed in advance. To guard against a drift over the twenty years, the rule refits the first and the second half separately and adds their difference to the interval. The second half has only 150 readings, mostly of three stars, and cannot fix κ by itself (24.8″ ± 5.1″, against 20.1″ for the first half). The interval is built as follows. The halves differ by 24.834″ − 20.095″ = 4.74″; 0.06″ more is allowed for the yearly nutation (a small wobble of the celestial pole) that the fit does not model, so the floor is 4.80″. Five standard errors add 5 × 0.057″ = 0.29″. That gives 20.053″ ± 5.09″, from 14.967″ to 25.139″. The scale condition, one part in a thousand, then multiplies the ends by 0.999 and 1.001: 14.967″ × 0.999 = 14.952″ and 25.139″ × 1.001 = 25.164″, rounded outward to 14.95″ and 25.17″. For comparison, Busch's own result, 20.14″, and today's IAU value, 20.4955″, are both inside. Bradley's loop and its timing follow the Earth's direction of motion; section 4 shows why that gives a loop of this shape, the same for every star.
 
 **结论。** 在布拉德雷的读数中，每颗星都走同一个一年的小圈，只差一个常数比例：
 
 > **κ = 20.05″ ± 0.06″**，陈述为在 **14.95″ 与 25.17″ 之间**。
 
-它是账本中的一个确定条目（`z11.aberration_loop`），点明了两种可能失败的方式：扇形仪的尺度误差超过千分之一，或者仪器自己有一个对所有星共同、大于 0.2″ 的周年变化。区间远宽于 κ 自己的误差，这是事先固定规则的代价。为了防范二十年里的漂移，这条规则把前后两半分开重新拟合，并把两者之差加进区间。后一半只有 150 个读数，大多来自三颗星，自己定不住 κ（24.8″ ± 5.1″，前一半是 20.1″）。区间这样构成：两半相差 24.834″ − 20.095″ = 4.74″；再为拟合中没有建模的周年章动（天极的一个微小摆动）留 0.06″，误差底限为 4.80″。五个标准误差加 5 × 0.057″ = 0.29″。于是得 20.053″ ± 5.09″，即 14.967″ 到 25.139″。尺度条件（千分之一）再把两端分别乘以 0.999 与 1.001：14.967″ × 0.999 = 14.952″，25.139″ × 1.001 = 25.164″，向外取整为 14.95″ 与 25.17″。规则按原文执行；是否修改，连同其他在拿到数据之后决定的事，一起留在[研究 README 第 4.7 节修订 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中待定。拟合完成之后我们才比较：Busch 自己的结果 20.14″ 与今天 IAU 的值 20.4955″ 都在区间内。布拉德雷的小圈及其时间跟随地球的运动方向；第 4 节说明为什么这会给出这样形状、对每颗星都一样的小圈。
+它是账本中的一个确定条目（`z11.aberration_loop`），点明了两种可能失败的方式：扇形仪的尺度误差超过千分之一，或者仪器自己有一个对所有星共同、大于 0.2″ 的周年变化。区间远宽于 κ 自己的误差，这是事先固定规则的代价。为了防范二十年里的漂移，这条规则把前后两半分开重新拟合，并把两者之差加进区间。后一半只有 150 个读数，大多来自三颗星，自己定不住 κ（24.8″ ± 5.1″，前一半是 20.1″）。区间这样构成：两半相差 24.834″ − 20.095″ = 4.74″；再为拟合中没有建模的周年章动（天极的一个微小摆动）留 0.06″，误差底限为 4.80″。五个标准误差加 5 × 0.057″ = 0.29″。于是得 20.053″ ± 5.09″，即 14.967″ 到 25.139″。尺度条件（千分之一）再把两端分别乘以 0.999 与 1.001：14.967″ × 0.999 = 14.952″，25.139″ × 1.001 = 25.164″，向外取整为 14.95″ 与 25.17″。作为对照，Busch 自己的结果 20.14″ 与今天 IAU 的值 20.4955″ 都在区间内。布拉德雷的小圈及其时间跟随地球的运动方向；第 4 节说明为什么这会给出这样形状、对每颗星都一样的小圈。
 
-κ feeds the distance. Section 7 still uses the first version's κ until the distance is rebuilt from S1–S3 in the next step.
+κ feeds the distance in section 7.
 
-κ 要用于距离。在下一步由 S1–S3 重建距离之前，第 7 节仍用第一版的 κ。
+κ 用于第 7 节的距离。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+For κ, the rule for the interval was applied as written; whether to change it is left open in the [study README, section 4.7, amendment 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md), together with everything else decided after the data were in hand. The comparison with Busch's result and today's IAU value was made only after the fit. The first version of section 7 used a literature κ (section 5); section 7 has since been rebuilt on the κ measured here.
+
+对 κ，区间的规则按原文执行；是否修改，连同其他在拿到数据之后决定的事，一起留在[研究 README 第 4.7 节修订 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md) 中待定。与 Busch 的结果以及今天 IAU 的值的比较，是在拟合完成之后才做的。第 7 节的第一版用的是文献中的 κ（第 5 节）；第 7 节此后已改用这里测得的 κ 重建。
+
+</details>
 
 ## 4. Light seen from a moving Earth · 从运动的地球上看光
 
@@ -322,9 +354,17 @@ Section 3.3 measured the loop's radius in Bradley's readings: κ = 20.05″. In 
 
 ### 5.1 The aberration programmes · 光行差观测项目
 
-This section is the first version's route, with κ from the programmes of around 1900. From amendment 5 on, κ comes from Bradley's readings (section 3.3) and section 7 uses it; the programmes below stay as a comparison (they would give 148.0–151.5 million km around 1900, but their values are quoted, not recomputed from readings). Section 6 holds for either.
+This section is the first version's route, with κ from the programmes of around 1900. Section 7 takes κ from Bradley's readings (section 3.3); the programmes below stay as a comparison (they would give 148.0–151.5 million km around 1900, but their values are quoted, not recomputed from readings). Section 6 holds for either.
 
-本节是第一版的路线，κ 取自 1900 年前后的观测项目。从修订 5 起，κ 取自布拉德雷的读数（第 3.3 节），第 7 节用的就是它；下面的项目留作对照（它们会给出 1900 年前后 1.480–1.515 亿千米，但其数值是引用的，不是由读数复算的）。第 6 节对两者都成立。
+本节是第一版的路线，κ 取自 1900 年前后的观测项目。第 7 节的 κ 取自布拉德雷的读数（第 3.3 节）；下面的项目留作对照（它们会给出 1900 年前后 1.480–1.515 亿千米，但其数值是引用的，不是由读数复算的）。第 6 节对两者都成立。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+κ has come from Bradley's readings since amendment 5 of the study; before that, the programmes of this section supplied it.
+
+κ 从研究的修订 5 起改取自布拉德雷的读数；在此之前由本节的观测项目提供。
+
+</details>
 
 Around 1900 several observatories measured κ with great care, mostly with **zenith telescopes**: instruments that measure, night after night, the angles of stars passing nearly overhead, to follow small changes of the observatory's latitude. Aberration shows up in these angles as a yearly term. The programmes fitted a fixed pattern (the classical **reduction**: the star's displacement is κ times a unit vector pointing toward the apex, plus constants) and reported the best-fitting κ.
 
@@ -617,9 +657,17 @@ The verdict of each dialogue is one of four, and the rule for choosing it was de
 
 ### 10.1 The question · 问题
 
-Section 9.1 left a question. DE441 knows the shape of the Earth's orbit because it fits the law of gravitation; we could not say anything certain about the shape. Is there a way to see the shape with geometry alone? There is a simple one: the Sun's apparent size. A ball of fixed size looks smaller when it is farther away. If we can measure the Sun's apparent radius precisely through the year, the ratio of its largest to its smallest value is the ratio of the largest to the smallest distance. We fixed the method and the criteria before looking at the data, so that the data could not steer them.
+Section 9.1 left a question. DE441 knows the shape of the Earth's orbit because it fits the law of gravitation; we could not say anything certain about the shape. Is there a way to see the shape with geometry alone? There is a simple one: the Sun's apparent size. A ball of fixed size looks smaller when it is farther away. If we can measure the Sun's apparent radius precisely through the year, the ratio of its largest to its smallest value is the ratio of the largest to the smallest distance.
 
-第 9.1 节留下了一个问题。DE441 知道地球轨道的形状，是因为它拟合了引力定律；而我们对形状说不出任何确定的东西。有没有办法只用几何看见形状？有一个简单的办法：太阳的视大小。大小不变的球，离得越远看起来越小。如果能在一年中精确地测出太阳的视半径，它最大值与最小值之比，就是最大与最小距离之比。我们在看数据之前就定下方法与判据，使数据无法左右它们。
+第 9.1 节留下了一个问题。DE441 知道地球轨道的形状，是因为它拟合了引力定律；而我们对形状说不出任何确定的东西。有没有办法只用几何看见形状？有一个简单的办法：太阳的视大小。大小不变的球，离得越远看起来越小。如果能在一年中精确地测出太阳的视半径，它最大值与最小值之比，就是最大与最小距离之比。
+
+<details><summary><b>Process note · 过程注</b></summary>
+
+The method and the criteria of this exploration were fixed before looking at the data, so that the data could not steer them.
+
+这项探索的方法与判据是在看数据之前定下的，使数据无法左右它们。
+
+</details>
 
 ### 10.2 The geometry · 几何
 

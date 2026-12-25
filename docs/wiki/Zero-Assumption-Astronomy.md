@@ -8,9 +8,9 @@ This is the front page of a handbook that is written as the research is done. Th
 
 这是一本边研究边写成的手册的首页。本系列从头重建天文学：只用观测到的、在实验室里检验过的东西和数学，并清楚标出这种确定性在哪里结束。它的总纲是研究 Z00（[README](https://github.com/sudoghut/astrolab/blob/main/studies/013-z00-zero-assumption-framework/README.md)、[交互网页](https://sudoghut.github.io/astrolab/studies/013-z00-zero-assumption-framework/web/)）；工作计划见 [design/030](https://github.com/sudoghut/astrolab/blob/main/design/030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md)。
 
-Conventions: angles are written in degrees, arcminutes and arcseconds (°, ′, ″), times in hours, minutes and seconds (h, min, s), and every number a chapter derives is shown with its arithmetic.
+Conventions: angles are written in degrees, arcminutes and arcseconds (°, ′, ″), times in hours, minutes and seconds (h, min, s), and every number a chapter derives is shown with its arithmetic. The body text is about the sky and the measurements; how the work was done (rules fixed in advance, amendments, what an independent review found) sits in collapsible **process notes** next to the paragraph it concerns, and in full in each study's README.
 
-约定：角度用度、角分、角秒（°、′、″），时间用小时、分钟、秒（h、min、s）；每章推出的每个数都写出算式。
+约定：角度用度、角分、角秒（°、′、″），时间用小时、分钟、秒（h、min、s）；每章推出的每个数都写出算式。正文讲天空与测量；研究是怎么做的（事先定下的规则、修订、独立审稿的发现）放在相关段落旁可折叠的**过程注**里，完整记录在各研究的 README 中。
 
 ## Why "zero-assumption" · 为什么叫"零预设"
 
