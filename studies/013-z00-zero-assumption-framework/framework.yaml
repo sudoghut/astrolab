@@ -169,7 +169,7 @@ units:
      frontier: "trust in the instrument's reference frame", frontier_zh: "对仪器参考架的信任",
      frontier_exit: "rotation and stability of the extragalactic reference frame [U]", frontier_exit_zh: "河外参考架的自转与稳定性 [U]"}
   - {code: Z12, part: 1, title: Scale and gravity of the Solar System, title_zh: 太阳系的尺度与引力, blocks: [K03], prereq: [Z11], status: done,
-     narrowed: "done 2026-12-25 (study 015): certain from USNO transit-circle places 1977-1996 (amendment 1) are the power-law index q = 1.99999896-2.00000104, the star-frame spin, Earth's orbit, the light time and AU (133.5-153.0 million km, limited by the light time), the Sun's GM and mass (with CODATA G) and the planets' masses by two routes; the law beyond Neptune stays on the inference frontier, q narrower than 1e-6 and the scale better than 7% need ranging",
+     narrowed: "done 2026-12-25 (study 015): certain from USNO transit-circle places 1977-1996 (amendment 1) are the power-law index q = 1.99999896-2.00000104, the star-frame spin, Earth's orbit, the light time and AU (133.4-153.0 million km, limited by the light time), the Sun's GM and mass (with CODATA G) and the planets' masses by two routes; the law beyond Neptune stays on the inference frontier, q narrower than 1e-6 and the scale better than 7% need ranging",
      narrowed_zh: "2026-12-25 完成（研究 015）：由 USNO 1977-1996 年子午环位置（修订 1）确定的有幂律指数 q = 1.99999896-2.00000104、恒星参考架转动、地球轨道、光行时间与天文单位（1.335-1.530 亿千米，受光行时间限制）、太阳 GM 与质量（用 CODATA 的 G）以及两条路线的行星质量；海王星以外的定律留在推理边界上，比 1e-6 更窄的 q 与好于 7% 的尺度需要测距",
      goal: "measure the power-law index of gravity from planetary orbits; GM of the Sun; the Sun's mass (limited by G); planet masses from their moons; light travel times",
      goal_zh: "用行星轨道测引力的幂律指数；太阳的 GM；太阳质量（受 G 的精度限制）；由卫星测行星质量；光行时间",

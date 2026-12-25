@@ -47,3 +47,10 @@
   - IERS EOP 20 C04 `eopc04.1962-now`：23 710 行，5.2 MB，每日 UT1−UTC。
 - **模拟试验（只用模拟观测）**：在真实时刻与天体上，由近似根数与标准质量比生成 0.25″ 噪声的观测，从扰动起点拟合，8 次迭代收敛（每次约 20–30 s）；全部参数在 0.6σ 内恢复；σ(q) = 2.0 × 10⁻⁷，光行时间 0.6%，木星、土星质量比 0.07%、0.05%；加入参考架转动后 σ(ω) = 6、27、62 mas/年，σ(q) 不变。第一次试验 LM 步的符号写反、遇到零列的奇异矩阵，都已修正（加 10⁻¹⁰ 的脊项）。
 - **设计要点**：q 与所有质量都自由，月球项的频率由数据搜索；光行时间 τ（观测到的）与光行差 τ_ab（归算放进去的，只作冗余参数）分开；长度单位由约定 μ☉ = (2π/365.25)² U³ d⁻² 定义，千米只来自光行时间；参考架转动 ω 自由，因此可以用动力学检验 `z11.star_frame`。
+
+## 2026-12-25 · Wiki: the catalogue records and how they are read · Wiki：星表记录以及怎样读取
+
+- New wiki Figure 0 (`docs/wiki/figures/z12_source.py`): one W1J00 record of Mars with every field marked used or not used, decoded step by step (hours of time → degrees, UT1 → TT with the IERS lines, the undoing of the turn to the equator of date, cos δ), W2J00 and CMC records, and the counts of every record kept (8251 records, 15 804 coordinates; nothing sampled away). The two CDS ReadMe files were fetched once into the cache with provenance for the byte layouts.
+  新增 wiki 图 0：W1J00 中火星的一条记录，每个字段标出用或不用，并逐步解码；W2J00 与 CMC 的记录；保留的全部记录数（8251 条，15 804 个坐标，没有抽样丢弃）。两份 CDS ReadMe 为字节布局一次性取入缓存，带出处记录。
+- Rounding of stated ends made outward everywhere: AU 133.4–153.0 million km (was 133.5 in README.md, framework.yaml and Figure 4); X2 upper end 1.0339940 (was 1.0339939); D3 width 2.00000104 − 1.99999896 = 2.08 × 10⁻⁶ (2.07 × 10⁻⁶ between the unrounded ends, as in results/). Wiki text: units of angle and of time kept apart, every computation written out.
+  陈述的两端一律向外取整：AU 1.334–1.530 亿千米（README.md、framework.yaml 与图 4 原为 133.5）；X2 上端 1.0339940（原为 1.0339939）；D3 宽度 2.00000104 − 1.99999896 = 2.08 × 10⁻⁶（未取整的两端相差 2.07 × 10⁻⁶，与 results/ 一致）。Wiki 正文：角度与时间的单位分开，每个计算都写出算式。

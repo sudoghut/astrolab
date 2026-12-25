@@ -229,7 +229,7 @@ def fig_scale():
             b.append(f'<rect x="{S.f(X(lo))}" y="{y - 7}" width="{S.f(X(hi) - X(lo))}" height="14" rx="3" fill="none" stroke="{col}" stroke-dasharray="{dash}"/>')
         else:
             b.append(f'<rect x="{S.f(X(lo))}" y="{y - 7}" width="{S.f(X(hi) - X(lo))}" height="14" rx="3" fill="{col}" fill-opacity="0.5"/>')
-        b.append(S.text(X(hi) + 6, y + 4, f"{lo:.1f}–{hi:.1f}", "nt"))
+        b.append(S.text(X(hi) + 6, y + 4, f"{math.floor(lo * 10) / 10:.1f}–{math.ceil(hi * 10) / 10:.1f}", "nt"))  # rounded outward
     b.append(S.line(X(AU_KM / 1e6), T - 14, X(AU_KM / 1e6), T + 150, S.SUN, w=S.W_LINE, dash=S.DASH_GUIDE))
     b.append(S.text(X(AU_KM / 1e6), T - 18, "IAU 149.6 (comparison · 对照)", "nt", "middle"))
     b.append(S.text(24, H - 52, f"Light across a_E takes {st['T_lo_s']}–{st['T_hi_s']} s. The light time is the widest link: dropping", "nt"))

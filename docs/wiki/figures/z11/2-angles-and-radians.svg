@@ -31,5 +31,5 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <text x="452" y="208" class="nt" text-anchor="start">1 radian · 1 弧度</text>
 <text x="452" y="228" class="lb tab" text-anchor="start">1 rad = 206 265″</text>
 <text x="452" y="256" class="nt" text-anchor="start">the loop of §3.3 · 小圈</text>
-<text x="452" y="276" class="lb tab" text-anchor="start">κ = 20.5″ = 9.94 × 10⁻⁵ rad</text>
+<text x="452" y="276" class="lb tab" text-anchor="start">κ = 20.05″ = 9.72 × 10⁻⁵ rad</text>
 </svg>

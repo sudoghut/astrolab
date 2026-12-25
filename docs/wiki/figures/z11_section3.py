@@ -450,7 +450,7 @@ def fig_loop_shapes() -> str:
     for x in (cx, cx + kappa_px):
         body.append(S.line(x, cy + kappa_px + 14, x, cy + kappa_px + 24, S.INK_2, w=S.W_GUIDE))
     body.append(S.line(cx, cy + kappa_px + 19, cx + kappa_px, cy + kappa_px + 19, S.INK_2, w=S.W_GUIDE))
-    body.append(S.text(cx + kappa_px + 8, cy + kappa_px + 24, "κ ≈ 20.5″", "lb tab"))
+    body.append(S.text(cx + kappa_px + 8, cy + kappa_px + 24, "κ ≈ 20.05″", "lb tab"))
     body.append(S.text(360, 274, "Every star's loop has the same long axis κ, along the ecliptic; it flattens by sin β.", "nt", "middle"))
     body.append(S.text(360, 292, "每颗星的小圈长轴都是 κ，沿黄道方向；越靠近黄道越扁（短轴 = κ·sin β）。", "nt", "middle"))
     return S.doc(310, "\n".join(body), css=css,
