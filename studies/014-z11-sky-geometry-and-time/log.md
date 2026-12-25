@@ -250,3 +250,12 @@
   新增图 3.1-0、3.2-0、3.3-0、7.7-0 与 10.3-0：展示原始帧、印本页面、计时文件与 JSOC 记录，标出用与不用的部分，并写出算式。只读研究缓存；Busch 的两页页面图（archive.org）与两幅 Helioviewer HMI 图为这些图一次性取入缓存，带出处记录。
 - Wiki text: angle minutes and seconds (′, ″; 角分、角秒) are kept apart from time minutes and seconds (min, s) throughout, and every computation is written out (for example 1 rad = 360°/2π = 57.2958° = 206 265″). Numbers checked again; 120.05° → 120.04°, the second half's κ ± 5.3 → ± 5.1, Figure 2 κ = 20.05″ = 9.72 × 10⁻⁵ rad (was drawn as 20.5″). Exercise 1 now names which κ interval it uses.
   Wiki 正文：角分、角秒（′、″）与时间的分、秒（min、s）全程分开；每个计算都写出算式。数字重新核对；120.05° → 120.04°，后半段 κ ± 5.3 → ± 5.1，图 2 的 κ = 20.05″ = 9.72 × 10⁻⁵ rad（原图写成 20.5″）。练习 1 写明使用哪个 κ 区间。
+
+## 2026-12-25 · Wiki and page: noon to noon, and the Sun's sign · Wiki 与网页：从正午到正午，以及太阳星座
+
+- Wiki 3.1: why the day from noon to noon is not constant (the ellipse and the 23.44° tilt, cited), with the 214.5 s floor (0.896° × 239.34 s/°) and the equation of time; new figures 3.1d (facing south at 40° N) and 3.1e (day length through 2026) from `docs/wiki/figures/z11_solar_day.py`. The Sun's place is the Astronomical Almanac low-precision formula, cited and for illustration only; its ellipse term gives ρ = 1.0691, the same as the LASCO value.
+  Wiki 3.1：为什么从正午到正午不是定值（椭圆与 23.44° 倾角，引用），最短也多 214.5 秒（0.896° × 239.34 秒/度），以及时差；新图 3.1d（北纬 40° 面朝正南）与 3.1e（2026 年每天的长度）。太阳位置用《天文年历》低精度公式，引用、只作图示；其椭圆项给出 ρ = 1.0691，与 LASCO 值相同。
+- Wiki 3.2: a collapsible aside on the Sun's sign and the constellations (precession, about 24° offset, unequal IAU constellations, sign durations 29.4–31.4 days ≈ ρ).
+  Wiki 3.2：可折叠旁注，太阳星座与星座（岁差、约 24° 偏移、IAU 星座宽窄不一、各星座 29.4–31.4 天 ≈ ρ）。
+- Web page: an interactive "noon to noon" section with a date slider, the facing-south view and the year curve.
+  网页：交互的"从正午到正午"一节：日期滑块、面朝正南视图与全年曲线。
