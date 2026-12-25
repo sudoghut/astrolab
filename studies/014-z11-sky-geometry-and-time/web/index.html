@@ -310,7 +310,7 @@ function solar() {
     `${date.getUTCMonth() + 1} 月 ${date.getUTCDate()} 日`);
   const s = sunAt(jd, 'full'), eot = 4 * wrap(s.L - s.a);   // minutes of time
   const extra = r.da * SPD, hms = x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return `${h} h ${m} min ${(x % 60).toFixed(1)} s`; };
-  const hmsZh = x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return `${h} 时 ${m} 分 ${(x % 60).toFixed(1)} 秒`; };
+  const hmsZh = x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return `${h} 小时 ${m} 分钟 ${(x % 60).toFixed(1)} 秒`; };
   const minDa = Math.min(...Y.full.map(x => x.da));
   const st = (t, v, n) => `<div class="stat"><span>${t}</span><b>${v}</b><span class="muted">${n}</span></div>`;
   document.getElementById('sdstats').innerHTML =
