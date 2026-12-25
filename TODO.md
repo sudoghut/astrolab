@@ -6,6 +6,7 @@
 
 ## 进行中（Doing）
 
+- [ ] **T-115** 研究数据在 Hugging Face 公开：Z11 与 Z12 的中英数据集卡与 Wiki 数据一节 · 登记 2026-12-25 · 分支 open-datasets-hf · 计划 [033](design/033-plan_open-datasets-on-hugging-face-with-bilingual-dataset-cards.md)
 
 ## 下一步（Next）
 

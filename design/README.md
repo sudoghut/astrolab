@@ -58,6 +58,7 @@ NNN-<类型>_<核心内容>.md
 | 030 | plan | [零预设天文学系列：总纲研究、确定性账本与假设的消解（T-098，研究 013-z00）](030-plan_zero-assumption-astronomy-series-framework-certainty-ledger-and-assumption-resolution.md) | 已完成 |
 | 031 | plan | [Wiki 图示设计语言与动画 SVG 图（T-106）](031-plan_wiki-figure-design-language-and-animated-svg-figures.md) | 完成 |
 | 032 | plan | [按"建立而非教学"重建零预设 Z11：每一步从自己复算的公开数据出发（T-112）](032-plan_rebuild-z11-from-own-data-step-by-step.md) | 计划 |
+| 033 | plan | [研究数据在 Hugging Face 公开：中英双语数据集卡](033-plan_open-datasets-on-hugging-face-with-bilingual-dataset-cards.md) | 已完成 |
 
 ## 术语约定
 
