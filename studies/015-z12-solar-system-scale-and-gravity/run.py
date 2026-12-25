@@ -1,6 +1,6 @@
 """Zero-assumption Z12 · Scale and gravity of the Solar System
 
-From the places of the Sun and the planets measured by the USNO transit circles 1977-1996 (W1J00, W2J00),
+From the places of the Sun and the planets measured by the USNO transit circles 1977-1995 (W1J00, W2J00),
 the Carlsberg Meridian Circle's places of five moons, UT1 and leap seconds, and what Z11 earned: the
 power-law index of the force between the bodies, the rotation of the star frame, Earth's orbit, the light
 time across it and the astronomical unit in km, the Sun's GM and mass (with G cited), and the planets'
@@ -116,10 +116,10 @@ def entries(r):
            "what": "the constant of gravitation G = 6.67430(15) x 10^-11 m^3 kg^-1 s^-2, cited, not recomputed",
            "what_zh": "引力常数 G = 6.67430(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²，引用、未复算",
            "source": "CODATA 2022"}
-    places = {"class": "O", "what": "USNO transit-circle places of the Sun and the planets 1977-1996 (W1J00, W2J00), apparent "
+    places = {"class": "O", "what": "USNO transit-circle places of the Sun and the planets 1977-1995 (W1J00, W2J00), apparent "
                                     "places of date; reductions audited in README section 3 (rotation of date undone, aberration "
                                     "fitted as a nuisance term, the rest bounded by variants)",
-              "what_zh": "USNO 子午环 1977–1996 年太阳与行星的位置（W1J00、W2J00），当日视位置；归算的审计见 README 第 3 节"
+              "what_zh": "USNO 子午环 1977–1995 年太阳与行星的位置（W1J00、W2J00），当日视位置；归算的审计见 README 第 3 节"
                          "（当日旋转已撤销，光行差作为冗余项拟合，其余由变体界定）",
               "source": "CDS I/334 (Rafferty, Holdenried & Urban 2016)"}
     eop = {"class": "O", "what": "UT1 - UTC (IERS EOP 20 C04) and leap seconds, to turn UT1 into TT",
@@ -149,33 +149,33 @@ def entries(r):
     stop_needs_zh = f"通过 README 4.4 与 4.3 第 4 步各项检验的拟合（{why_stop}）"
     gi = frontier_if({
         "id": "z12.gravity_index", "kind": "certain" if certain else "frontier",
-        "statement": f"Over 1977-1996 the places of the Sun and the seven planets measured by the USNO transit circles are fitted by "
+        "statement": f"Over 1977-1995 the places of the Sun and the seven planets measured by the USNO transit circles are fitted by "
                      f"motions in which every body attracts every other with an acceleration proportional to a constant of the "
                      f"attracting body and to the distance to the power -q; within this family q lies between {s['q_lo']} and "
                      f"{s['q_hi']}. Residual rms (arcsec, RA and Dec, all groups): {rms}.",
-        "statement_zh": f"1977–1996 年 USNO 子午环测得的太阳与七颗行星的位置，可以用这样一族运动来拟合：每个天体都吸引其他每个天体，"
+        "statement_zh": f"1977–1995 年 USNO 子午环测得的太阳与七颗行星的位置，可以用这样一族运动来拟合：每个天体都吸引其他每个天体，"
                         f"加速度正比于吸引者的一个常数，并正比于距离的 −q 次方；在这一族中 q 介于 {s['q_lo']} 与 {s['q_hi']} 之间。"
                         f"残差均方根（角秒，赤经与赤纬，所有组）：{rms}。",
         "inputs": [places, eop, k02, fitm],
         "lean": "ledger/GravityIndex.lean"}, stop_needs, stop_needs_zh)
     sf = frontier_if({
         "id": "z12.star_frame", "kind": "certain" if certain else "frontier",
-        "statement": f"Over 1977-1996 the star frame of the W1J00/W2J00 places turns, relative to the frame in which the fitted "
+        "statement": f"Over 1977-1995 the star frame of the W1J00/W2J00 places turns, relative to the frame in which the fitted "
                      f"motions need no rotation, by less than {s['omega_max_arcsec_yr']} arcsec per year about any axis (the norm of the largest ends of the three "
                      f"components; about each equatorial axis separately, less than {s['omega_axis_max_arcsec_yr']}).",
-        "statement_zh": f"1977–1996 年，W1J00/W2J00 位置所在的恒星参考架相对于\"拟合出的运动不需要任何转动\"的那个参考架，"
+        "statement_zh": f"1977–1995 年，W1J00/W2J00 位置所在的恒星参考架相对于\"拟合出的运动不需要任何转动\"的那个参考架，"
                         f"绕任何轴每年转动小于 {s['omega_max_arcsec_yr']} 角秒（三个分量最大端的模；"
                         f"绕每个赤道坐标轴分别小于 {s['omega_axis_max_arcsec_yr']}）。",
         "inputs": [places, eop, k02, fitm],
         "lean": "ledger/StarFrameSpin.lean"}, stop_needs, stop_needs_zh)
     eo = frontier_if({
         "id": "z12.earth_orbit", "kind": "certain" if certain else "frontier",
-        "statement": f"Over 1977-1996 the fitted path of the Earth-Moon barycentre stays within {s['D_max_km']} km of one fixed "
+        "statement": f"Over 1977-1995 the fitted path of the Earth-Moon barycentre stays within {s['D_max_km']} km of one fixed "
                      f"ellipse with the Sun at a focus; its rate of sweeping area about the Sun stays constant to within "
                      f"{s['eps_area']} of itself; its semi-major axis lies between {s['aE_lo']} and {s['aE_hi']} U and its "
                      f"eccentricity between {s['eE_lo']} and {s['eE_hi']} (U: the unit of length fixed by the convention "
                      f"mu_Sun = (2 pi / 365.25)^2 U^3 d^-2).",
-        "statement_zh": f"1977–1996 年拟合出的地月质心路径与一个太阳位于焦点的固定椭圆之差不超过 {s['D_max_km']} 千米；"
+        "statement_zh": f"1977–1995 年拟合出的地月质心路径与一个太阳位于焦点的固定椭圆之差不超过 {s['D_max_km']} 千米；"
                         f"它绕太阳扫过面积的速率在自身的 {s['eps_area']} 以内保持不变；半长轴介于 {s['aE_lo']} 与 {s['aE_hi']} U，"
                         f"偏心率介于 {s['eE_lo']} 与 {s['eE_hi']}（U：由约定 μ☉ = (2π/365.25)² U³ d⁻² 确定的长度单位）。",
         "inputs": [gi_in, fitm],
@@ -183,9 +183,9 @@ def entries(r):
     lt = frontier_if({
         "id": "z12.light_time", "kind": "certain" if certain else "frontier",
         "statement": f"The places show the delay of light from each planet; fitted as one time per unit of distance, it gives "
-                     f"the time light takes to cross Earth's semi-major axis over 1977-1996: between {s['T_lo_s']} and "
+                     f"the time light takes to cross Earth's semi-major axis over 1977-1995: between {s['T_lo_s']} and "
                      f"{s['T_hi_s']} s.",
-        "statement_zh": f"这些位置显示出来自每颗行星的光的延迟；把它当作单位距离的一个时间来拟合，得到 1977–1996 年光走过地球"
+        "statement_zh": f"这些位置显示出来自每颗行星的光的延迟；把它当作单位距离的一个时间来拟合，得到 1977–1995 年光走过地球"
                         f"轨道半长轴所需的时间：介于 {s['T_lo_s']} 与 {s['T_hi_s']} 秒之间。",
         "inputs": [gi_in, eo_in, dict(places, what="the light-time constant tau of the same fit of the USNO places "
                                                     "(README 4.2), at 5 sigma plus the largest variant",
@@ -193,9 +193,9 @@ def entries(r):
         "lean": "ledger/LightTime.lean"}, stop_needs, stop_needs_zh)
     au = frontier_if({
         "id": "z12.au_km", "kind": "certain" if (certain and r["z11_comparison"]["inside"]) else "frontier",
-        "statement": f"With the SI speed of light, the astronomical unit, Earth's semi-major axis over 1977-1996, lies between "
+        "statement": f"With the SI speed of light, the astronomical unit, Earth's semi-major axis over 1977-1995, lies between "
                      f"{s['AU_lo_km']} and {s['AU_hi_km']} km.",
-        "statement_zh": f"用 SI 光速，1977–1996 年地球轨道的半长轴即天文单位介于 {s['AU_lo_km']} 与 {s['AU_hi_km']} 千米之间。",
+        "statement_zh": f"用 SI 光速，1977–1995 年地球轨道的半长轴即天文单位介于 {s['AU_lo_km']} 与 {s['AU_hi_km']} 千米之间。",
         "inputs": [lt_in, k02, {"class": "M", "what": "AU = c T; monotone interval arithmetic", "what_zh": "AU = cT；单调区间算术"}],
         "lean": "ledger/AuKm.lean"},
         stop_needs + "; and the comparison with z11.sun_distance of README 2.1",
@@ -203,8 +203,8 @@ def entries(r):
     gm = frontier_if({
         "id": "z12.sun_gm", "kind": "certain" if au["kind"] == "certain" else "frontier",
         "statement": f"The Sun's gravitational parameter, its acceleration at Earth's semi-major axis times the square of that "
-                     f"distance, over 1977-1996, lies between {s['GM_lo']} and {s['GM_hi']} km^3 s^-2.",
-        "statement_zh": f"1977–1996 年太阳的引力参数（它在地球轨道半长轴处产生的加速度乘以该距离的平方）介于 {s['GM_lo']} 与 "
+                     f"distance, over 1977-1995, lies between {s['GM_lo']} and {s['GM_hi']} km^3 s^-2.",
+        "statement_zh": f"1977–1995 年太阳的引力参数（它在地球轨道半长轴处产生的加速度乘以该距离的平方）介于 {s['GM_lo']} 与 "
                         f"{s['GM_hi']} km³ s⁻² 之间。",
         "inputs": [au_in, eo_in, gi_in, {"class": "M", "what": "GM = mu_Sun a_E^(2-q) (AU_km / a_E)^3 / 86400^2 at the least "
                                                                "favourable ends of AU, a_E and q",
