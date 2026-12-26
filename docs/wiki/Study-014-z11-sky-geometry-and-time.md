@@ -307,23 +307,19 @@ For the year and ρ, the comparison with the International Earth Rotation Servic
 
 > **κ = 20.05″ ± 0.06″**, stated as between **14.95″ and 25.17″**.
 
-It is a certain entry of the ledger (`z11.aberration_loop`), with two named ways to fail: the sector's scale is wrong by more than one part in a thousand, or the instrument had a yearly change of its own, common to all stars, larger than 0.2″. The interval is far wider than κ's own error because the rule fixed in advance also adds the difference between the first and second halves of the twenty years (4.74″); how the interval is built is in the process note below. For comparison, Busch's own result, 20.14″, and today's IAU value, 20.4955″, are both inside. Bradley's loop and its timing follow the Earth's direction of motion; section 4 shows why that gives a loop of this shape, the same for every star.
+It is a certain entry of the ledger (`z11.aberration_loop`), with two named ways to fail: the sector's scale is wrong by more than one part in a thousand, or the instrument had a yearly change of its own, common to all stars, larger than 0.2″. The interval is far wider than κ's own error, and that is the cost of a rule fixed in advance. To guard against a drift over the twenty years, the rule refits the first and the second half separately and adds their difference to the interval. The second half has only 150 readings, mostly of three stars, and cannot fix κ by itself (24.8″ ± 5.1″, against 20.1″ for the first half). The interval is built as follows. The halves differ by 24.834″ − 20.095″ = 4.74″; 0.06″ more is allowed for the yearly nutation (a small wobble of the celestial pole) that the fit does not model, so the floor is 4.80″. Five standard errors add 5 × 0.057″ = 0.29″. That gives 20.053″ ± 5.09″, from 14.967″ to 25.139″. The scale condition, one part in a thousand, then multiplies the ends by 0.999 and 1.001: 14.967″ × 0.999 = 14.952″ and 25.139″ × 1.001 = 25.164″, rounded outward to 14.95″ and 25.17″. For comparison, Busch's own result, 20.14″, and today's IAU value, 20.4955″, are both inside. Bradley's loop and its timing follow the Earth's direction of motion; section 4 shows why that gives a loop of this shape, the same for every star.
 
 **结论。** 在布拉德雷的读数中，每颗星都走同一个一年的小圈，只差一个常数比例：
 
 > **κ = 20.05″ ± 0.06″**，陈述为在 **14.95″ 与 25.17″ 之间**。
 
-它是账本中的一个确定条目（`z11.aberration_loop`），点明了两种可能失败的方式：扇形仪的尺度误差超过千分之一，或者仪器自己有一个对所有星共同、大于 0.2″ 的周年变化。区间远宽于 κ 自己的误差，因为事先固定的规则还要加上二十年前后两半之差（4.74″）；区间怎样构成，见下面的过程注。作为对照，Busch 自己的结果 20.14″ 与今天 IAU 的值 20.4955″ 都在区间内。布拉德雷的小圈及其时间跟随地球的运动方向；第 4 节说明为什么这会给出这样形状、对每颗星都一样的小圈。
+它是账本中的一个确定条目（`z11.aberration_loop`），点明了两种可能失败的方式：扇形仪的尺度误差超过千分之一，或者仪器自己有一个对所有星共同、大于 0.2″ 的周年变化。区间远宽于 κ 自己的误差，这是事先固定规则的代价。为了防范二十年里的漂移，这条规则把前后两半分开重新拟合，并把两者之差加进区间。后一半只有 150 个读数，大多来自三颗星，自己定不住 κ（24.8″ ± 5.1″，前一半是 20.1″）。区间这样构成：两半相差 24.834″ − 20.095″ = 4.74″；再为拟合中没有建模的周年章动（天极的一个微小摆动）留 0.06″，误差底限为 4.80″。五个标准误差加 5 × 0.057″ = 0.29″。于是得 20.053″ ± 5.09″，即 14.967″ 到 25.139″。尺度条件（千分之一）再把两端分别乘以 0.999 与 1.001：14.967″ × 0.999 = 14.952″，25.139″ × 1.001 = 25.164″，向外取整为 14.95″ 与 25.17″。作为对照，Busch 自己的结果 20.14″ 与今天 IAU 的值 20.4955″ 都在区间内。布拉德雷的小圈及其时间跟随地球的运动方向；第 4 节说明为什么这会给出这样形状、对每颗星都一样的小圈。
 
 κ feeds the distance in section 7.
 
 κ 用于第 7 节的距离。
 
 <details><summary><b>Process note · 过程注</b></summary>
-
-**How the interval is built.** The interval is far wider than κ's own error, and that is the cost of a rule fixed in advance. To guard against a drift over the twenty years, the rule refits the first and the second half separately and adds their difference to the interval. The second half has only 150 readings, mostly of three stars, and cannot fix κ by itself (24.8″ ± 5.1″, against 20.1″ for the first half). The interval is built as follows. The halves differ by 24.834″ − 20.095″ = 4.74″; 0.06″ more is allowed for the yearly nutation (a small wobble of the celestial pole) that the fit does not model, so the floor is 4.80″. Five standard errors add 5 × 0.057″ = 0.29″. That gives 20.053″ ± 5.09″, from 14.967″ to 25.139″. The scale condition, one part in a thousand, then multiplies the ends by 0.999 and 1.001: 14.967″ × 0.999 = 14.952″ and 25.139″ × 1.001 = 25.164″, rounded outward to 14.95″ and 25.17″.
-
-**区间怎样构成。**区间远宽于 κ 自己的误差，这是事先固定规则的代价。为了防范二十年里的漂移，这条规则把前后两半分开重新拟合，并把两者之差加进区间。后一半只有 150 个读数，大多来自三颗星，自己定不住 κ（24.8″ ± 5.1″，前一半是 20.1″）。区间这样构成：两半相差 24.834″ − 20.095″ = 4.74″；再为拟合中没有建模的周年章动（天极的一个微小摆动）留 0.06″，误差底限为 4.80″。五个标准误差加 5 × 0.057″ = 0.29″。于是得 20.053″ ± 5.09″，即 14.967″ 到 25.139″。尺度条件（千分之一）再把两端分别乘以 0.999 与 1.001：14.967″ × 0.999 = 14.952″，25.139″ × 1.001 = 25.164″，向外取整为 14.95″ 与 25.17″。
 
 For κ, the rule for the interval was applied as written; whether to change it is left open in the [study README, section 4.7, amendment 5d](https://github.com/sudoghut/astrolab/blob/main/studies/014-z11-sky-geometry-and-time/README.md), together with everything else decided after the data were in hand. The comparison with Busch's result and today's IAU value was made only after the fit. The first version of section 7 used a literature κ (section 5); section 7 has since been rebuilt on the κ measured here.
 
