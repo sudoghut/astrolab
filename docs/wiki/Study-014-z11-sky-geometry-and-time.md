@@ -356,9 +356,17 @@ Let a star lie in the direction of the unit vector **n** (a unit vector is an ar
 
 设一颗恒星在单位矢量 **n** 的方向（单位矢量是长度为 1、只表示方向的箭头）。它的光朝我们传来，所以在太阳静止的参考系里，光的速度是 −c **n**。现在让观测者以速度 **v** 运动。相对于观测者，光的速度是光的速度减去观测者的速度：−c **n** − **v**。观测者在与之相反的方向看到这颗星，也就是沿 c **n** + **v** 的方向。
 
-So the apparent direction is the true direction tilted toward **v**. How much? Split **v** into a part along **n** and a part perpendicular to it, v⊥ = v sin θ, where θ is the angle between the star's direction and the motion. The part along **n** only changes the length of c **n** + **v**, not its direction. The perpendicular part turns it by an angle δ with tan δ = v⊥ / (c + v cos θ). Since v/c is about 10⁻⁴, to first order
+So the apparent direction is the true direction tilted toward **v**. How much? Let θ be the angle between the star's direction **n** and the motion **v**, and split **v** into two parts (Figure 4.2): one along **n**, of length v cos θ, and one perpendicular to **n**, v⊥ = v sin θ. Then c **n** + **v** goes c + v cos θ along **n** and v sin θ across it. These are the two short sides of a right triangle whose long side is c **n** + **v**, and δ, the angle between c **n** + **v** and **n**, is the angle opposite the short side v sin θ. So tan δ = (opposite side) / (adjacent side) = v sin θ / (c + v cos θ). The part of **v** along **n** only lengthens the adjacent side; only v⊥ turns the direction. Three steps simplify this:
 
-所以视方向是真方向朝 **v** 倾斜。倾斜多少？把 **v** 分成沿 **n** 的部分和垂直于它的部分 v⊥ = v sin θ，θ 是恒星方向与运动方向的夹角。沿 **n** 的部分只改变 c **n** + **v** 的长度，不改变方向。垂直部分把它转过一个角度 δ，tan δ = v⊥ / (c + v cos θ)。由于 v/c 约为 10⁻⁴，取一阶
+1. Divide the top and the bottom by c: tan δ = (v/c) sin θ / (1 + (v/c) cos θ).
+2. For the Earth v/c ≈ 30 km/s ÷ 299 792 km/s = 1.0 × 10⁻⁴, so the bottom, 1 + (v/c) cos θ, lies between 0.9999 and 1.0001. Replacing it by 1 changes tan δ by at most one part in ten thousand: tan δ ≈ (v/c) sin θ. Keeping the terms proportional to v/c and dropping those in (v/c)² and smaller is what "to first order" means.
+3. δ is then at most about 10⁻⁴ radian. For a small angle in radians, tan δ ≈ δ (the difference is about δ³ / 3, here below 10⁻¹²). So, to first order,
+
+所以视方向是真方向朝 **v** 倾斜。倾斜多少？设 θ 是恒星方向 **n** 与运动方向 **v** 的夹角，把 **v** 分成两部分（图 4.2）：沿 **n** 的部分，长 v cos θ；垂直于 **n** 的部分，v⊥ = v sin θ。于是 c **n** + **v** 沿 **n** 走了 c + v cos θ，横向走了 v sin θ。这两段是一个直角三角形的两条直角边，斜边就是 c **n** + **v**；δ 是 c **n** + **v** 与 **n** 的夹角，正对着直角边 v sin θ。所以 tan δ = 对边 / 邻边 = v sin θ / (c + v cos θ)。**v** 沿 **n** 的部分只让邻边变长；只有 v⊥ 改变方向。再分三步化简：
+
+1. 分子分母同除以 c：tan δ = (v/c) sin θ / (1 + (v/c) cos θ)。
+2. 对地球，v/c ≈ 30 km/s ÷ 299 792 km/s = 1.0 × 10⁻⁴，所以分母 1 + (v/c) cos θ 介于 0.9999 与 1.0001 之间。把它换成 1，tan δ 最多改变万分之一：tan δ ≈ (v/c) sin θ。保留与 v/c 成正比的项、舍去 (v/c)² 及更小的项，就是"取一阶"的意思。
+3. 这样 δ 最多约 10⁻⁴ 弧度。对以弧度计的小角，tan δ ≈ δ（两者之差约为 δ³ / 3，这里小于 10⁻¹²）。所以，取一阶，
 
 `δ = (v / c) sin θ` (in radians) · （以弧度计）
 
