@@ -402,13 +402,13 @@ The general formula agrees. At the touching point AO = √(c² − v²) (Pythago
 
 **如果这就是原因，v/c 能有多大？** 到这里还没有任何东西给出 v。但如果这个候选解释正是布拉德雷的星移动的原因，数据就给 v/c 定了上限。按这个候选解释，每颗星都向 **v** 偏转（图 4.2a），所以第 3.3 节发现的推动方向，即单位矢量 u(t)，就是 **v** 的方向。第 3.3 节发现 u(t) 在一个平面内一年转一圈。一个在平面内转一整圈的方向，每转一圈至少有两次与任一给定恒星的方向垂直；在这些时刻 tan δ = v / c 精确成立（上面直角在 P 的情形）。按第 3.3 节的描述，这时恒星被推动的量就是整个推动 κ，而 κ 至多是 25.17″，即它陈述区间的上端。所以，如果这个候选解释就是原因，v / c = tan δ 至多是 tan 25.17″。换成弧度，25.17″ 是 25.17 ÷ 206 265 = 1.2203 × 10⁻⁴；由上面的小角事实，tan 25.17″ 比它大不到 10⁻¹²：v / c 小于 1.23 × 10⁻⁴。更大的 v 会让恒星的偏转超过布拉德雷所见的任何量。第 4.3 节用小圈的共同平面，以及它们相对太阳的时间，来检验这个候选解释。
 
-**Simplifying.** With v / c that small, three steps simplify the exact formula:
+**Simplifying.** Back to the exact formula from the triangle (Figure 4.2a): `tan δ = v sin θ / (c + v cos θ)`. Here δ is how far the star is seen tilted toward **v**, θ is the angle between the star's direction **n** and **v**, and the formula holds for any v. Since v / c is below 1.23 × 10⁻⁴, three steps simplify it:
 
 1. Divide the top and the bottom by c: tan δ = (v/c) sin θ / (1 + (v/c) cos θ).
 2. The bottom, 1 + (v/c) cos θ, lies between 1 − 1.23 × 10⁻⁴ and 1 + 1.23 × 10⁻⁴, that is between 0.99988 and 1.00012. Replacing it by 1 changes tan δ by at most about 1.2 parts in ten thousand: tan δ ≈ (v/c) sin θ. (The paragraph after this list shows exactly what this throws away.)
 3. δ is at most δ_max, and sin δ_max = v / c < 1.23 × 10⁻⁴, so δ is at most about 1.23 × 10⁻⁴ radian. By the small-angle facts, tan δ − δ is less than tan δ × δ² / 2, at most 1.23 × 10⁻⁴ × (1.23 × 10⁻⁴)² / 2 = 9.3 × 10⁻¹³ radian, and 9.3 × 10⁻¹³ × 206 265″ = 2 × 10⁻⁷″. So
 
-**化简。** v / c 这么小，精确公式可以分三步化简：
+**化简。** 回到由三角形（图 4.2a）得到的精确公式：`tan δ = v sin θ / (c + v cos θ)`。其中 δ 是恒星看起来向 **v** 偏转的角，θ 是恒星方向 **n** 与 **v** 的夹角；这个公式对任何 v 都成立。由于 v / c 小于 1.23 × 10⁻⁴，它可以分三步化简：
 
 1. 分子分母同除以 c：tan δ = (v/c) sin θ / (1 + (v/c) cos θ)。
 2. 分母 1 + (v/c) cos θ 介于 1 − 1.23 × 10⁻⁴ 与 1 + 1.23 × 10⁻⁴ 之间，即 0.99988 与 1.00012 之间。把它换成 1，tan δ 最多改变约万分之 1.2：tan δ ≈ (v/c) sin θ。（这串步骤之后的一段会写出这一步到底扔掉了什么。）
