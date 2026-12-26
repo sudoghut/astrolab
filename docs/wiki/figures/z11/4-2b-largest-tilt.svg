@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t d">
-<title id="t">The largest tilt: the apparent direction touches the circle of possible velocities</title>
-<desc id="d">O, A and a dashed circle of radius v about A. B, the tip of c n + v, can lie anywhere on the circle as the observer&#x27;s velocity turns; faint lines from O to several such points show smaller tilts. The tilt is largest when OB touches the circle; there the angle at B is a right angle, OA = c is the hypotenuse and AB = v is opposite the angle, so sin of the largest tilt is v / c. Not to scale.</desc>
+<title id="t">The largest tilt: the light&#x27;s relative velocity touches the circle of possible velocities</title>
+<desc id="d">Every arrow is a velocity. The light&#x27;s velocity runs from A to P with length c; the observer&#x27;s velocity reversed runs from P to O with length v, so as the observer&#x27;s velocity turns, O runs on a dashed circle of radius v about P. Faint lines from A show smaller tilts. The tilt at A is largest when AO touches the circle; there the angle at O is a right angle, AP = c is the hypotenuse and PO = v is opposite the angle, so sin of the largest tilt is v / c. Not to scale.</desc>
 <style>
 text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
 .lb { font-size: 14px; font-weight: 600; }
@@ -14,8 +14,8 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
 <rect x="0.5" y="0.5" width="719" height="419" rx="14" fill="#0B1220" stroke="#1C2840"/>
 <circle cx="350" cy="230" r="135" fill="none" stroke="#41557C" stroke-width="1.5" stroke-dasharray="2 5"/>
-<text x="350" y="387" class="nt" text-anchor="middle">B can be anywhere on this circle (radius v)</text>
-<text x="350" y="403" class="nt" text-anchor="middle">B 可以在这个圆上任何位置（半径 v）</text>
+<text x="350" y="387" class="nt" text-anchor="middle">O can be anywhere on this circle (radius v)</text>
+<text x="350" y="403" class="nt" text-anchor="middle">O 可以在这个圆上任何位置（半径 v）</text>
 <line x1="50" y1="230" x2="223.14" y2="276.17" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 4"/>
 <circle cx="223.14" cy="276.17" r="3" fill="#93A1BC"/>
 <line x1="50" y1="230" x2="233.09" y2="162.5" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 4"/>
@@ -27,26 +27,28 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <line x1="50" y1="230" x2="350" y2="230" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-white)"/>
 <line x1="350" y1="230" x2="289.25" y2="109.44" stroke="#56B4E9" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-earth)"/>
 <line x1="50" y1="230" x2="289.25" y2="109.44" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<text x="42" y="248" class="lb" text-anchor="end">O</text>
-<text x="356" y="250" class="lb" text-anchor="start">A</text>
-<text x="285.25" y="97.44" class="lb" text-anchor="middle">B</text>
-<text x="200" y="250" class="lb" text-anchor="middle">c</text>
-<text x="331.62" y="173.72" class="lb" text-anchor="start">v</text>
+<text x="42" y="248" class="lb" text-anchor="end">A</text>
+<text x="356" y="250" class="lb" text-anchor="start">P</text>
+<text x="285.25" y="97.44" class="lb" text-anchor="middle">O</text>
+<text x="200" y="250" class="nt" text-anchor="middle">−c n, length c</text>
+<text x="364" y="200" class="nt" text-anchor="start">−v, length v</text>
 <text x="175.59" y="153.69" class="nt" text-anchor="end">√(c² − v²)</text>
 <path d="M280.32 113.94 L284.82 122.87 L293.75 118.37" fill="none" stroke="#93A1BC" stroke-width="1.0"/>
 <path d="M120 230 A70 70 0 0 0 112.51 198.5" fill="none" stroke="#2FD1A4" stroke-width="1.5"/>
 <text x="137.56" y="214.19" class="lb" text-anchor="middle">δ_max</text>
 <text x="500" y="52" class="num" text-anchor="start">sin δ_max = v / c</text>
-<text x="500" y="86" class="nt" text-anchor="start">The tilt is largest when OB</text>
-<text x="500" y="102" class="nt" text-anchor="start">just touches the circle. There</text>
-<text x="500" y="118" class="nt" text-anchor="start">OB is perpendicular to the</text>
-<text x="500" y="134" class="nt" text-anchor="start">radius AB: right angle at B,</text>
-<text x="500" y="150" class="nt" text-anchor="start">hypotenuse OA = c, and AB = v</text>
-<text x="500" y="166" class="nt" text-anchor="start">is the side opposite δ_max.</text>
-<text x="500" y="190" class="nt" text-anchor="start">OB 恰好与圆相切时偏转最大。</text>
-<text x="500" y="206" class="nt" text-anchor="start">切线垂直于半径 AB：B 处是</text>
-<text x="500" y="222" class="nt" text-anchor="start">直角，斜边 OA = c，AB = v</text>
-<text x="500" y="238" class="nt" text-anchor="start">是 δ_max 的对边。</text>
-<text x="500" y="268" class="nt" text-anchor="start">Not to scale (v ≈ 0.45 c).</text>
-<text x="500" y="284" class="nt" text-anchor="start">不按比例（v 约画成 0.45 c）。</text>
+<text x="500" y="86" class="nt" text-anchor="start">The light&#x27;s arrow AP is fixed;</text>
+<text x="500" y="102" class="nt" text-anchor="start">the observer&#x27;s velocity turns,</text>
+<text x="500" y="118" class="nt" text-anchor="start">so O runs round the circle.</text>
+<text x="500" y="134" class="nt" text-anchor="start">The tilt is largest when AO</text>
+<text x="500" y="150" class="nt" text-anchor="start">just touches the circle: right</text>
+<text x="500" y="166" class="nt" text-anchor="start">angle at O, hypotenuse AP = c,</text>
+<text x="500" y="182" class="nt" text-anchor="start">and PO = v opposite δ_max.</text>
+<text x="500" y="206" class="nt" text-anchor="start">光的箭头 AP 不变；观测者的</text>
+<text x="500" y="222" class="nt" text-anchor="start">速度在转，所以 O 沿圆周移动。</text>
+<text x="500" y="238" class="nt" text-anchor="start">AO 恰好与圆相切时偏转最大：</text>
+<text x="500" y="254" class="nt" text-anchor="start">O 处是直角，斜边 AP = c，</text>
+<text x="500" y="270" class="nt" text-anchor="start">PO = v 是 δ_max 的对边。</text>
+<text x="500" y="300" class="nt" text-anchor="start">Not to scale (v ≈ 0.45 c).</text>
+<text x="500" y="316" class="nt" text-anchor="start">不按比例（v 约画成 0.45 c）。</text>
 </svg>

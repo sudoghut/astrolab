@@ -143,8 +143,12 @@ def fig_two_days() -> str:
     body.append(S.inline(cx, cy + 40, "Sun", "太阳", anchor="middle", cls="nt"))
     # distant stars far to the left: parallel rays
     for dy in (-50, 0, 50):
-        body.append(S.line(96, cy + dy, 40, cy + dy, S.INK_2, w=S.W_LINE, head="ink"))
-    body.append(S.bilabel(36, 40, "← a distant star: the same direction", "← 远方恒星：从轨道上任何位置看方向都一样", cls="nt"))
+        body.append(S.line(40, cy + dy, 96, cy + dy, S.INK_2, w=S.W_LINE, head="ink"))
+    for k, (t_, c_) in enumerate((("Light from a distant star, far to the left, arrives", "nt"),
+                                  ("from the same direction anywhere on the orbit.", "nt"),
+                                  ("远方恒星（在左边很远处）射来的光，", "zh"),
+                                  ("在轨道上任何位置都从同一方向射来。", "zh"))):
+        body.append(S.text(36, 34 + 16 * k + (4 if k >= 2 else 0), t_, c_))
 
     def ghost(t_frac, kind):
         phi = 360 * t_frac

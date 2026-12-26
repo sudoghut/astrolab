@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d">
 <title id="t">The apparent direction of a star seen by a moving observer</title>
-<desc id="d">Velocity diagram with points O, A, B, F: OA is c n toward the star, AB is the observer&#x27;s velocity v at angle theta to n, OB is c n + v, the apparent direction, tilted by delta. F is the foot of the perpendicular from B onto line OA, so OFB is a right triangle with OF = c + v cos theta and FB = v sin theta. Not to scale: v/c is drawn at least 3600 times too large.</desc>
+<desc id="d">Velocity diagram in which every arrow is a velocity. From A, the light&#x27;s velocity minus c n runs to P; from P, the observer&#x27;s velocity reversed, minus v, runs to O, the eye; their sum, from A to O, is the light&#x27;s velocity relative to the observer. The star is seen back along OA, tilted by delta from its true direction toward v. F is the foot of the perpendicular from O onto line AP, so AFO is a right triangle with AF = c + v cos theta and FO = v sin theta. Not to scale: v/c is drawn at least 3600 times too large.</desc>
 <style>
 text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
 .lb { font-size: 14px; font-weight: 600; }
@@ -12,43 +12,55 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
-<rect x="0.5" y="0.5" width="719" height="359" rx="14" fill="#0B1220" stroke="#1C2840"/>
-<line x1="70" y1="300" x2="212.72" y2="31.58" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
-<polygon points="212.72,22.58 210.34,28.31 204.16,28.8 208.87,32.84 207.43,38.87 212.72,35.63 218.01,38.87 216.57,32.84 221.28,28.8 215.1,28.31" fill="#E9EEF8"/>
-<text x="226.72" y="36.58" class="nt" text-anchor="start">star 恒星</text>
-<line x1="70" y1="300" x2="164" y2="300" stroke="#56B4E9" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-earth)"/>
-<text x="172" y="305" class="lb" text-anchor="start">v</text>
-<line x1="70" y1="300" x2="168.59" y2="114.58" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-white)"/>
-<line x1="168.59" y1="114.58" x2="260.59" y2="114.58" stroke="#56B4E9" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-earth)"/>
-<line x1="70" y1="300" x2="262.59" y2="114.58" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<text x="112.22" y="198.02" class="lb" text-anchor="end">c n</text>
-<text x="215.59" y="104.58" class="lb" text-anchor="middle">v</text>
-<text x="190.92" y="207.13" class="lb" text-anchor="start">c n + v</text>
-<text x="62" y="318" class="lb" text-anchor="end">O</text>
-<text x="158.59" y="106.58" class="lb" text-anchor="end">A</text>
-<text x="270.59" y="106.58" class="lb" text-anchor="start">B</text>
-<path d="M112 300 A42 42 0 0 0 89.72 262.92" fill="none" stroke="#93A1BC" stroke-width="1.5"/>
-<text x="116.29" y="277.19" class="lb" text-anchor="middle">θ</text>
-<path d="M178.06 195.96 A150 150 0 0 0 140.42 167.56" fill="none" stroke="#2FD1A4" stroke-width="1.5"/>
-<text x="167.59" y="175.69" class="lb" text-anchor="middle">δ</text>
-<line x1="168.59" y1="114.58" x2="189.31" y2="75.62" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
-<line x1="189.31" y1="75.62" x2="262.59" y2="114.58" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 3"/>
-<path d="M185.55 82.68 L192.61 86.44 L196.37 79.37" fill="none" stroke="#93A1BC" stroke-width="1.0"/>
-<text x="179.31" y="79.62" class="lb" text-anchor="end">F</text>
-<text x="237.95" y="89.1" class="nt tab" text-anchor="start">v sin θ</text>
-<text x="400" y="52" class="num" text-anchor="start">tan δ = v sin θ / (c + v cos θ)</text>
-<text x="400" y="86" class="nt" text-anchor="start">Arrows are velocities: length = speed.</text>
-<text x="400" y="102" class="nt" text-anchor="start">OA = c n: the light&#x27;s speed c, toward the star.</text>
-<text x="400" y="118" class="nt" text-anchor="start">AB = v: the observer&#x27;s velocity.</text>
-<text x="400" y="134" class="nt" text-anchor="start">OB = c n + v: where the star is seen.</text>
-<text x="400" y="150" class="nt" text-anchor="start">OF = c + v cos θ, FB = v sin θ; right angle at F.</text>
-<text x="400" y="174" class="nt" text-anchor="start">箭头表示速度：长度代表速率。</text>
-<text x="400" y="190" class="nt" text-anchor="start">OA = c n：大小为光速 c，指向恒星。</text>
-<text x="400" y="206" class="nt" text-anchor="start">AB = v：观测者的速度。</text>
-<text x="400" y="222" class="nt" text-anchor="start">OB = c n + v：看到恒星的方向。</text>
-<text x="400" y="238" class="nt" text-anchor="start">OF = c + v cos θ，FB = v sin θ；F 处是直角。</text>
-<text x="400" y="268" class="nt" text-anchor="start">Not to scale: v is drawn ≈ 0.45 c; the data</text>
-<text x="400" y="284" class="nt" text-anchor="start">allow at most 1.2 × 10⁻⁴ c (text): ≥ 3600× shorter.</text>
-<text x="400" y="300" class="nt" text-anchor="start">不按比例：v 画成约 0.45 c；数据只允许它至多</text>
-<text x="400" y="316" class="nt" text-anchor="start">1.2 × 10⁻⁴ c（见正文），即 v 画长了至少 3600 倍。</text>
+<rect x="0.5" y="0.5" width="719" height="439" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<line x1="70" y1="340" x2="220.23" y2="57.46" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="262.59" y1="154.58" x2="307.73" y2="111.12" stroke="#2FD1A4" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<polygon points="220.23,48.46 217.85,54.18 211.67,54.68 216.38,58.71 214.94,64.74 220.23,61.51 225.52,64.74 224.08,58.71 228.79,54.68 222.61,54.18" fill="#E9EEF8"/>
+<text x="234.23" y="62.46" class="nt" text-anchor="start">the star 恒星</text>
+<polygon points="307.73,102.12 305.35,107.85 299.17,108.34 303.88,112.37 302.44,118.4 307.73,115.17 313.02,118.4 311.58,112.37 316.29,108.34 310.11,107.85" fill="#2FD1A4"/>
+<text x="321.73" y="112.12" class="nt" text-anchor="start">seen here</text>
+<text x="321.73" y="128.12" class="nt" text-anchor="start">看到的位置</text>
+<line x1="262.59" y1="154.58" x2="164" y2="340" stroke="#E6EBF5" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-white)"/>
+<line x1="164" y1="340" x2="73" y2="340" stroke="#56B4E9" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-earth)"/>
+<line x1="262.59" y1="154.58" x2="70" y2="340" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<circle cx="70" cy="340" r="4" fill="#E6EBF5"/>
+<text x="225.29" y="251.29" class="lb" text-anchor="start">−c n</text>
+<text x="117" y="330" class="lb" text-anchor="middle">−v</text>
+<text x="155.65" y="251.84" class="lb" text-anchor="end">−c n − v</text>
+<text x="270.59" y="148.58" class="lb" text-anchor="start">A</text>
+<text x="176" y="356" class="lb" text-anchor="start">P</text>
+<text x="60" y="334" class="lb" text-anchor="end">O</text>
+<text x="60" y="360" class="nt" text-anchor="end">eye 眼睛</text>
+<line x1="164" y1="340" x2="143.28" y2="378.96" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="143.28" y1="378.96" x2="70" y2="340" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M147.04 371.9 L139.97 368.15 L136.22 375.21" fill="none" stroke="#93A1BC" stroke-width="1.0"/>
+<text x="147.28" y="396.96" class="lb" text-anchor="middle">F</text>
+<text x="110.64" y="379.48" class="nt tab" text-anchor="start">v sin θ</text>
+<line x1="164" y1="340" x2="208" y2="340" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M192 340 A28 28 0 0 0 177.15 315.28" fill="none" stroke="#93A1BC" stroke-width="1.5"/>
+<text x="198.29" y="324.4" class="lb" text-anchor="middle">θ</text>
+<path d="M120.43 291.45 A70 70 0 0 0 102.86 278.19" fill="none" stroke="#2FD1A4" stroke-width="1.5"/>
+<text x="119.4" y="279.55" class="lb" text-anchor="middle">δ</text>
+<line x1="70" y1="412" x2="164" y2="412" stroke="#56B4E9" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-earth)"/>
+<text x="174" y="416" class="nt" text-anchor="start">v: the observer&#x27;s velocity 观测者的速度</text>
+<text x="440" y="46" class="num" text-anchor="start">tan δ = v sin θ / (c + v cos θ)</text>
+<text x="440" y="76" class="nt" text-anchor="start">Every arrow is a velocity: it points the</text>
+<text x="440" y="92" class="nt" text-anchor="start">way something moves; its length is the speed.</text>
+<text x="440" y="108" class="nt" text-anchor="start">AP = −c n: the light from the star.</text>
+<text x="440" y="124" class="nt" text-anchor="start">PO = −v: the observer&#x27;s velocity, reversed.</text>
+<text x="440" y="140" class="nt" text-anchor="start">AO = −c n − v: the light relative to the</text>
+<text x="440" y="156" class="nt" text-anchor="start">observer, entering the eye at O. The star</text>
+<text x="440" y="172" class="nt" text-anchor="start">is seen back along OA, tilted by δ toward v.</text>
+<text x="440" y="188" class="nt" text-anchor="start">AF = c + v cos θ, FO = v sin θ; right angle F.</text>
+<text x="440" y="210" class="nt" text-anchor="start">每支箭头都是速度：指向运动的方向，</text>
+<text x="440" y="226" class="nt" text-anchor="start">长度是速率。AP = −c n：从恒星射来的光。</text>
+<text x="440" y="242" class="nt" text-anchor="start">PO = −v：观测者的速度，反过来。</text>
+<text x="440" y="258" class="nt" text-anchor="start">AO = −c n − v：光相对于观测者的速度，</text>
+<text x="440" y="274" class="nt" text-anchor="start">在 O 射入眼睛。恒星沿 OA 往回看到，</text>
+<text x="440" y="290" class="nt" text-anchor="start">向 v 偏转了 δ。</text>
+<text x="440" y="306" class="nt" text-anchor="start">AF = c + v cos θ，FO = v sin θ；F 处是直角。</text>
+<text x="440" y="332" class="nt" text-anchor="start">Not to scale: v is drawn ≈ 0.45 c; the</text>
+<text x="440" y="348" class="nt" text-anchor="start">data allow at most 1.2 × 10⁻⁴ c (text).</text>
+<text x="440" y="364" class="nt" text-anchor="start">不按比例：v 画成约 0.45 c；数据只允许</text>
+<text x="440" y="380" class="nt" text-anchor="start">它至多 1.2 × 10⁻⁴ c（见正文）。</text>
 </svg>
