@@ -16,6 +16,7 @@ MU_SUN = (2 * math.pi / 365.25) ** 2                # unit convention, README 4.
 EPS_START = math.radians(23.4392911)                # only to rotate the START elements into the equatorial frame
 
 PLANETS = ["Mercury", "Venus", "EMB", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
+OUTER = {"Jupiter", "Saturn", "Uranus", "Neptune"}                              # amendment 2 (X3)
 DISK_BODIES = ["Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"]          # per-group offsets (README 4.2)
 PHASE_BODIES = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn"]               # variant V3
 SINGLE_LIMB = set("PFNSR")                                                      # variant V5
@@ -164,21 +165,27 @@ def kepler_state(elem, mu, dt):
     return np.array(rot(xp, yp) + rot(vxp, vyp))
 
 
-def accel(r, mu_s, mu, q, nm):
+def accel(r, mu_s, mu, q, nm, dq=None, outer=None):
     """r (B,N,3) heliocentric; the first nm bodies have constants mu (B,nm); the rest are massless.
-    Acceleration of pairwise power-law attractions mu_j d^-q in the heliocentric frame (README 4.2)."""
+    Acceleration of pairwise power-law attractions mu_j d^-q in the heliocentric frame (README 4.2).
+    Amendment 2 (exploration X3): with dq (B,) and outer (N,) bool, a body in the outer group feels every pull with
+    the power q + dq; the Sun's own reflex keeps q."""
     p = -(q + 1.0)
     d = np.sqrt(np.einsum("bnk,bnk->bn", r, r))
     dp = d ** p[:, None]
     mu_all = np.zeros(d.shape)
     mu_all[:, :nm] = mu
-    a = -((mu_s[:, None] + mu_all) * dp)[..., None] * r
+    if dq is None:              # the expressions of the official run, unchanged, so its fits reproduce bit for bit
+        a = -((mu_s[:, None] + mu_all) * dp)[..., None] * r
+    else:
+        pb = p[:, None] - dq[:, None] * outer[None, :].astype(float)
+        a = -(mu_s[:, None] * d ** pb + mu_all * dp)[..., None] * r
     rm = r[:, :nm, :]
     rij = rm[:, None, :, :] - r[:, :, None, :]                    # [b, i, j] = r_j - r_i, j massive
     dij = np.sqrt(np.einsum("bijk,bijk->bij", rij, rij))
     idx = np.arange(nm)
     dij[:, idx, idx] = 1.0
-    f = mu[:, None, :] * dij ** p[:, None, None]
+    f = mu[:, None, :] * (dij ** p[:, None, None] if dq is None else dij ** pb[:, :, None])
     f[:, idx, idx] = 0.0
     a += np.einsum("bij,bijk->bik", f, rij)
     a -= np.einsum("bj,bjk->bk", mu * dp[:, :nm], rm)[:, None, :]  # the Sun's acceleration toward the bodies
@@ -187,7 +194,7 @@ def accel(r, mu_s, mu, q, nm):
     return a
 
 
-def integrate(y0, mu_s, mu, q, nm, t_lo, t_hi, h):
+def integrate(y0, mu_s, mu, q, nm, t_lo, t_hi, h, dq=None, outer=None):
     """Fixed-step 8th-order Runge-Kutta with the Dormand-Prince 8(5,3) coefficients, forward and backward from
     t = 0. y0 (B,N,6). Returns (t, pos, vel, acc) on the grid."""
     from scipy.integrate._ivp import dop853_coefficients as DC
@@ -197,7 +204,7 @@ def integrate(y0, mu_s, mu, q, nm, t_lo, t_hi, h):
         nsteps = int(math.ceil(abs(t_end) / h)) + 2
         hh = direction * h
         r, v = y0[..., :3].copy(), y0[..., 3:].copy()
-        a0 = accel(r, mu_s, mu, q, nm)
+        a0 = accel(r, mu_s, mu, q, nm, dq, outer)
         ts, R, V, Ac = [0.0], [r], [v], [a0]
         KR = np.empty((12,) + r.shape)
         KV = np.empty((12,) + r.shape)
@@ -206,13 +213,13 @@ def integrate(y0, mu_s, mu, q, nm, t_lo, t_hi, h):
             for s in range(1, 12):
                 rs = r + hh * np.tensordot(A[s, :s], KR[:s], axes=1)
                 KR[s] = v + hh * np.tensordot(A[s, :s], KV[:s], axes=1)
-                KV[s] = accel(rs, mu_s, mu, q, nm)
+                KV[s] = accel(rs, mu_s, mu, q, nm, dq, outer)
             r = r + hh * np.tensordot(Bw, KR, axes=1)
             v = v + hh * np.tensordot(Bw, KV, axes=1)
             ts.append(ts[-1] + hh)
             R.append(r)
             V.append(v)
-            Ac.append(accel(r, mu_s, mu, q, nm))
+            Ac.append(accel(r, mu_s, mu, q, nm, dq, outer))
         return ts, R, V, Ac
     tf, Rf, Vf, Af = run(+1, t_hi)
     tb, Rb, Vb, Ab = run(-1, t_lo)
@@ -258,6 +265,8 @@ class Model:
         for b in self.bodies:
             names += [f"{b}.{c}" for c in ("x", "y", "z", "vx", "vy", "vz")]
         names += ["q"] + [f"mu.{b}" for b in self.bodies[:nm]] + ["tau", "tau_ab", "rot.x", "rot.y", "rot.z"]
+        if cfg.get("q_split"):                                # amendment 2: outer planets' power q + dq_out (X3)
+            names += ["dq_out"]
         names += ["moon.w_s", "moon.w_d", "moon.w_a"]
         for f in ("s", "d", "p", "m"):
             names += [f"moon.{f}.{k}" for k in ("cx", "cy", "cz", "sx", "sy", "sz")]
@@ -277,7 +286,7 @@ class Model:
                 sc[i] = 1e-7
             elif n.endswith((".vx", ".vy", ".vz")):
                 sc[i] = 1e-9
-            elif n == "q":
+            elif n in ("q", "dq_out"):
                 sc[i] = 1e-7
             elif n.startswith("mu."):
                 sc[i] = 1e-10
@@ -322,8 +331,12 @@ class Model:
         q = th[:, self.ix["q"]]
         i0 = self.ix[f"mu.{self.bodies[0]}"]
         mu = th[:, i0:i0 + self.nm] * MU_SUN
+        dq = outer = None
+        if "dq_out" in self.ix:
+            dq = th[:, self.ix["dq_out"]]
+            outer = np.array([b in OUTER for b in self.bodies])
         return integrate(y0, np.full(B, MU_SUN), mu, q, self.nm, obs["t"].min() - 5, obs["t"].max() + 5,
-                         self.cfg.get("step_d", 1.0))
+                         self.cfg.get("step_d", 1.0), dq, outer)
 
     def geometry(self, th, obs, grid=None):
         """Apparent directions (B,M,3) in the star frame, plus geometry for the phase terms."""
@@ -1230,6 +1243,15 @@ def job(kind, arg):
         elif kind == "variant":
             model, obs, fit = run_variant(arg, D["rows"], D["c04"], D["leap"], cfg, D["model"], D["theta"],
                                           D["starts"], log=log)
+            out = _pack(model, fit)
+            out["sigma_param"] = param_sigma(model, fit, obs)[0]
+        elif kind == "qsplit":                    # amendment 2, exploration X3: one power inside, one outside
+            c = dict(cfg)
+            c["q_split"] = True
+            model, obs = build(D["rows"], c, D["c04"], D["leap"])
+            th = map_theta(D["model"], D["theta"], model)
+            fit = weighted_fit(model, th, obs, free_list(model), clip_k=c.get("clip_k", 5.0), log=log)
+            fit["gates"] = gates(fit, obs, c)
             out = _pack(model, fit)
             out["sigma_param"] = param_sigma(model, fit, obs)[0]
         elif kind == "known":

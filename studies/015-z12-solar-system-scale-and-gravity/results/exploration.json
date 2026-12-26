@@ -320,6 +320,16 @@
   ],
   "overlap": true
  },
+ "x3_q_split": {
+  "q_inner": 1.999999990365329,
+  "sigma_q_inner": 1.7683059997424597e-07,
+  "dq_out": 1.513077462134502e-07,
+  "sigma_dq_out": 1.0480577396838805e-06,
+  "q_outer": 2.000000141673075,
+  "passed_gates": true,
+  "dq_over_5sigma": 0.028873933273769494,
+  "same_power": true
+ },
  "planets_sigma": {
   "B7.Jupiter.ra": 0.2677934840341009,
   "B7.Jupiter.de": 0.5593136249590002,

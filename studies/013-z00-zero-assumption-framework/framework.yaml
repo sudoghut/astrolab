@@ -51,10 +51,10 @@ knowledge_blocks:
   - id: K03
     name: the law of gravitation, entered as a measurement (first measure the power-law index, then use it)
     name_zh: 引力定律（以测量引入：先测幂律指数，再使用）
-    classes: [L]
+    classes: [L, E]
     unit: Z12
-    evidence: orbits of planets and moons in the Solar System; torsion balances measure G; laboratory inverse-square tests at separations down to 52 micrometres (gravitational-strength Yukawa terms excluded above 38.6 micrometres, 95% CL)
-    evidence_zh: "太阳系中行星与卫星的轨道；扭秤测量 G；实验室平方反比检验的间距小至 52 微米（95% 置信度下排除力程大于 38.6 微米、强度为引力级别的汤川项）"
+    evidence: orbits of planets and moons in the Solar System; torsion balances measure G; laboratory inverse-square tests at separations down to 52 micrometres (gravitational-strength Yukawa terms excluded above 38.6 micrometres, 95% CL); the orbits measure only GM, so the laboratory value of G applied to the Sun and planets is E (Z12 amendment 2, 2026-12-26)
+    evidence_zh: "太阳系中行星与卫星的轨道；扭秤测量 G；实验室平方反比检验的间距小至 52 微米（95% 置信度下排除力程大于 38.6 微米、强度为引力级别的汤川项）；轨道只测得 GM，所以把实验室的 G 用到太阳与行星上是 E（Z12 修订 2，2026-12-26）"
     sources: ["CODATA 2022 (G)", "Lee et al. 2020, PRL 124, 101101, arXiv:2002.11761"]
     marker: V
   - id: K04
@@ -169,10 +169,10 @@ units:
      frontier: "trust in the instrument's reference frame", frontier_zh: "对仪器参考架的信任",
      frontier_exit: "rotation and stability of the extragalactic reference frame [U]", frontier_exit_zh: "河外参考架的自转与稳定性 [U]"}
   - {code: Z12, part: 1, title: Scale and gravity of the Solar System, title_zh: 太阳系的尺度与引力, blocks: [K03], prereq: [Z11], status: done,
-     narrowed: "done 2026-12-25 (study 015): certain from USNO transit-circle places 1977-1995 (amendment 1) are the power-law index q = 1.99999896-2.00000104, the star-frame spin, Earth's orbit, the light time and AU (133.4-153.0 million km, limited by the light time), the Sun's GM and mass (with CODATA G) and the planets' masses by two routes; the law beyond Neptune stays on the inference frontier, q narrower than 1e-6 and the scale better than 7% need ranging",
-     narrowed_zh: "2026-12-25 完成（研究 015）：由 USNO 1977-1995 年子午环位置（修订 1）确定的有幂律指数 q = 1.99999896-2.00000104、恒星参考架转动、地球轨道、光行时间与天文单位（1.335-1.530 亿千米，受光行时间限制）、太阳 GM 与质量（用 CODATA 的 G）以及两条路线的行星质量；海王星以外的定律留在推理边界上，比 1e-6 更窄的 q 与好于 7% 的尺度需要测距",
-     goal: "measure the power-law index of gravity from planetary orbits; GM of the Sun; the Sun's mass (limited by G); planet masses from their moons; light travel times",
-     goal_zh: "用行星轨道测引力的幂律指数；太阳的 GM；太阳质量（受 G 的精度限制）；由卫星测行星质量；光行时间",
+     narrowed: "done 2026-12-25 (study 015): certain from USNO transit-circle places 1977-1995 (amendment 1) are the power-law index q = 1.99999896-2.00000104, the star-frame spin, Earth's orbit, the light time and AU (133.4-153.0 million km, limited by the light time), the Sun's GM and the planets' mass ratios by two routes; the Sun's and planets' masses in kg (laboratory G, amendment 2) and the law beyond Neptune stay on the inference frontier, q narrower than 1e-6 and the scale better than 7% need ranging",
+     narrowed_zh: "2026-12-25 完成（研究 015）：由 USNO 1977-1995 年子午环位置（修订 1）确定的有幂律指数 q = 1.99999896-2.00000104、恒星参考架转动、地球轨道、光行时间与天文单位（1.335-1.530 亿千米，受光行时间限制）、太阳 GM 以及两条路线的行星质量比；以千克计的太阳与行星质量（实验室的 G，修订 2）与海王星以外的定律留在推理边界上，比 1e-6 更窄的 q 与好于 7% 的尺度需要测距",
+     goal: "measure the power-law index of gravity from planetary orbits; GM of the Sun; the Sun's mass (needs the laboratory G applied to the Sun: an extrapolation); planet masses from their moons; light travel times",
+     goal_zh: "用行星轨道测引力的幂律指数；太阳的 GM；太阳质量（需把实验室的 G 用到太阳上：外推）；由卫星测行星质量；光行时间",
      frontier: "gravity beyond the Solar System", frontier_zh: "太阳系之外的引力",
      frontier_exit: "hypothesised unseen bodies in the outer Solar System [U]", frontier_exit_zh: "太阳系外围的未知天体假说 [U]"}
   - {code: Z13, part: 1, title: The scale of time, title_zh: 时间的刻度, blocks: [K04], prereq: [Z11], status: planned,

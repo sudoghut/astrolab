@@ -34,9 +34,9 @@ Z11 ended with the Earth–Sun distance, averaged over the Sun's longitude, know
 
 Z11 结束时，按太阳黄经平均的日地距离只知道到 185.1 / 107.4 = 1.72 倍以内（由布拉德雷的光行差读数得到，18 世纪 30 年代为 107.4–185.1 百万千米；Z11 第 6.3 节），而作为半长轴的天文单位留在推理边界上，因为它需要开普勒第一、第二定律。本章问行星自己的运动还能告诉我们什么。按顺序有三个问题：天体之间的拉力是否随距离的平方减小，根据二十年的位置能说得多准？把这条定律作为测量结果、而不是假定来用，地球轨道以千米计有多大？太阳和行星有多重？
 
-The answers, stated with the series' rule (value ± 5σ, plus the largest shift any pre-registered variant of the analysis produces, at the least favourable end): the power of the distance is q = 1.99999896–2.00000104; the astronomical unit lies between 133.4 and 153.0 million km; the Sun's mass lies between 1.41 and 2.13 × 10³⁰ kg; Jupiter's mass ratio to the Sun is 9.5386–9.5519 × 10⁻⁴ from its moons. Each is certain in the ledger's sense. The most precise number is the law; the least precise is the scale, and section 8 says why.
+The answers, stated with the series' rule (value ± 5σ, plus the largest shift any pre-registered variant of the analysis produces, at the least favourable end): the power of the distance is q = 1.99999896–2.00000104; the astronomical unit lies between 133.4 and 153.0 million km; the Sun's GM lies between 0.94 and 1.42 × 10¹¹ km³ s⁻²; Jupiter's mass ratio to the Sun is 9.5386–9.5519 × 10⁻⁴ from its moons. Each is certain in the ledger's sense. The masses in kilograms are not: the orbits measure only the product G M, and splitting it needs the laboratory G applied to the Sun, an extrapolation; the Sun's mass, 1.41–2.13 × 10³⁰ kg if it holds, stays on the inference frontier (section 9). The most precise number is the law; the least precise is the scale, and section 8 says why.
 
-按本系列的规则陈述答案（值 ± 5σ，再加上预注册的各种分析变体中最大的移动，取最不利的一端）：距离的幂次 q = 1.99999896–2.00000104；天文单位介于 1.334 亿与 1.530 亿千米之间；太阳质量介于 1.41 与 2.13 × 10³⁰ kg 之间；由卫星得到的木星与太阳质量之比为 9.5386–9.5519 × 10⁻⁴。每一项在账本的意义上都是确定的。最精确的是定律，最不精确的是尺度，第 8 节说明原因。
+按本系列的规则陈述答案（值 ± 5σ，再加上预注册的各种分析变体中最大的移动，取最不利的一端）：距离的幂次 q = 1.99999896–2.00000104；天文单位介于 1.334 亿与 1.530 亿千米之间；太阳的 GM 介于 0.94 与 1.42 × 10¹¹ km³ s⁻² 之间；由卫星得到的木星与太阳质量之比为 9.5386–9.5519 × 10⁻⁴。每一项在账本的意义上都是确定的。以千克计的质量则不是：轨道只测得乘积 G M，要把它拆开，就得把实验室的 G 用到太阳上，这是外推；若外推成立，太阳质量为 1.41–2.13 × 10³⁰ kg，它留在推理边界上（第 9 节）。最精确的是定律，最不精确的是尺度，第 8 节说明原因。
 
 ## 2. What we start from · 我们从什么出发
 
@@ -48,9 +48,9 @@ Units. Angles are in degrees (°), arcminutes (′, 1/60 of a degree) and arcsec
 
 单位。角度用度（°）、角分（′，一度的 1/60）、角秒（″，一度的 1/3600）；mas 是毫角秒，即 0.001″。时间用天、小时、分钟、秒。赤经在这里从不用时、分、秒表示：赤经残差是天空上的角度 (α_obs − α) cos δ，和赤纬一样以角秒计。乘以 cos δ 是因为等赤纬圈越靠近天极越小：赤纬 δ 处的等赤纬圈半径是赤道的 cos δ 倍，所以沿它相差 Δα，在天空上对应的弧长是 Δα cos δ。转动速率写作"每年 … 角秒"。
 
-The new knowledge block is K03, the law of gravitation, and it enters as a measurement. We do not assume Newton's inverse square. We let every body pull every other with an acceleration proportional to a constant of the pulling body and to the distance to the power −q, and we let the data decide q along with everything else. The only laboratory number used is the constant of gravitation G (CODATA 2022: (6.67430 ± 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²), measured with torsion balances, and only at the last step, to turn the Sun's gravitational parameter into kilograms.
+The new knowledge block is K03, the law of gravitation, and it enters as a measurement. We do not assume Newton's inverse square. We let every body pull every other with an acceleration proportional to a constant of the pulling body and to the distance to the power −q, and we let the data decide q along with everything else. K03 also holds a laboratory number, the constant of gravitation G (CODATA 2022: (6.67430 ± 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²), measured with torsion balances between masses of a few kilograms. No certain result of this chapter uses it. Applying it to the Sun would be an extrapolation, so the one step that needs it, the masses in kilograms, ends on the inference frontier (section 9).
 
-新的知识块是 K03，引力定律，它以测量的方式引入。我们不假定牛顿的平方反比。我们让每个天体以一个加速度拉其他每个天体，加速度与施力天体的一个常数成正比、与距离的 −q 次方成正比，让数据连同其他一切一起决定 q。唯一用到的实验室数值是引力常数 G（CODATA 2022：(6.67430 ± 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²），由扭秤测得，并且只在最后一步用来把太阳的引力参数变成千克。
+新的知识块是 K03，引力定律，它以测量的方式引入。我们不假定牛顿的平方反比。我们让每个天体以一个加速度拉其他每个天体，加速度与施力天体的一个常数成正比、与距离的 −q 次方成正比，让数据连同其他一切一起决定 q。K03 还含有一个实验室数值，引力常数 G（CODATA 2022：(6.67430 ± 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²），由扭秤在几千克的质量之间测得。本章没有哪个确定的结果用到它。把它用到太阳上是外推，所以唯一需要它的一步，即以千克计的质量，停在推理边界上（第 9 节）。
 
 The length unit of the fit, U, is defined by the Sun's constant: μ☉ = (2π/365.25)² U³ d⁻². This is a choice of unit, not a claim: it says how many U a body circling the Sun once in 365.25 days would be away if q were 2. A body's constant μ is defined by its pull: at distance r it gives any other body an acceleration μ / r^q towards itself (section 4). A body on a circle of radius a, turning at n radians per day, needs an acceleration n² a towards the centre (section 6). With q = 2 the two are equal when n² a = μ☉ / a², that is a³ = μ☉ / n². A body that circles once in 365.25 days has n = 2π/365.25 per day, so n² = (2π/365.25)² = μ☉, a³ = 1 and a = 1 U. Nothing in this chapter assumes that U equals the astronomical unit or any number of kilometres. Kilometres enter only through light.
 
@@ -146,6 +146,25 @@ The gates and the eight variants above were fixed before any result was seen (RE
 **Figure 1.** Every observed place minus the fitted motion. The Sun, Mercury and Venus were observed only in 1977–1982; the outer planets show the near-yearly gaps of conjunction. The rms ranges from 0.31″ (Uranus, Neptune) to 0.88″ (Venus).<br>
 **图 1** 每个观测位置减去拟合的运动。太阳、水星、金星只在 1977–1982 年观测；外行星显示出接近每年一次的合日空缺。均方根从 0.31″（天王星、海王星）到 0.88″（金星）。
 
+<!-- data: fit-judged -->
+**Data · 数据.** [`transit_circle_residuals`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/transit_circle_residuals/train) (8251 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/transit_circle_residuals.csv)): `body`, `telescope`, `t_tt_d`, `resid_ra_arcsec`, `resid_dec_arcsec`, `status_ra`, `status_dec`; [`gate_scatter`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/gate_scatter/train) (72 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/gate_scatter.csv)): `configuration`, `set_name`, `sigma_g_arcsec`, `clipped_fraction`, `passes_set_gate`.
+
+<details><summary><b>Reproduce and explore · 复现与探索</b></summary>
+
+*Reproduce · 复现*
+
+1. Group `transit_circle_residuals` by `body`, `telescope` and coordinate, keep the rows whose `status_ra` (or `status_dec`) is `used`, and take σ = 1.4826 × the median of the absolute residuals. Compare with `sigma_g_arcsec` of `gate_scatter` for `configuration` = `amend1`.<br>把 `transit_circle_residuals` 按 `body`、`telescope` 与坐标分组，保留 `status_ra`（或 `status_dec`）为 `used` 的行，取 σ = 1.4826 × 残差绝对值的中位数。与 `gate_scatter` 中 `configuration` = `amend1` 的 `sigma_g_arcsec` 比较。
+2. Count the clipped coordinates: 5 of 15 804 (0.03 %) in the amended configuration; every set has `passes_set_gate` true and the largest σ is 0.88″.<br>数被剔除的坐标：修订后的配置中 15 804 个里有 5 个（0.03%）；每个集合的 `passes_set_gate` 都为真，最大的 σ 是 0.88″。
+3. Now take `configuration` = `prereg`: the Black Birch Mars right ascensions have σ = 2.62″, above the 1.5″ gate. That is the stop of section 5.<br>再看 `configuration` = `prereg`：Black Birch 火星赤经的 σ = 2.62″，超过 1.5″ 的闸门。这就是第 5 节的停止。
+
+*Explore · 探索*
+
+- Plot the Black Birch right-ascension residuals against `t_tt_d`. Is the pattern a constant offset in time, as amendment 1 assumes, or does it drift?<br>把 Black Birch 赤经残差对 `t_tt_d` 作图。图形是时间上的常数偏移（修订 1 的假定），还是在漂移？
+- Compute each body's rms in 10-day bins. Where are the residuals correlated in time, and by how much does that inflate σ (the factor F of section 12)?<br>按 10 天分箱计算每个天体的均方根。残差在哪里随时间相关，它使 σ 放大多少（第 12 节的因子 F）？
+
+</details>
+<!-- /data -->
+
 ## 6. The power of the distance · 距离的幂次
 
 **Result.** q = 1.9999999992 ± 1.6 × 10⁻⁷; with 5σ and the largest variant shift (2.2 × 10⁻⁷, from V4, the variant without per-body offsets; section 5) the stated interval is **1.99999896–2.00000104**. The arithmetic: σ is 1.6287 × 10⁻⁷ before rounding, so 5σ = 5 × 1.6287 × 10⁻⁷ = 8.14 × 10⁻⁷; adding 2.22 × 10⁻⁷ gives 1.036 × 10⁻⁶; 1.9999999992 − 1.036 × 10⁻⁶ = 1.9999989632 and 1.9999999992 + 1.036 × 10⁻⁶ = 2.0000010352, rounded outward.
@@ -169,6 +188,25 @@ The same fit bounds the rotation of the star frame in which the places are given
 
 同一次拟合给出了位置所在的恒星参考架转动的上限：绕任何轴每年小于 **0.527 角秒**，绕每个赤道坐标轴每年小于 0.49 角秒（`z12.star_frame`）。它们来自 ω，即第 4 节拟合的恒星参考架转动，把它分解为绕三个赤道坐标轴的分量：x 与 y 在赤道面内（x 指向春分点），z 指向天极。取 5σ 加变体后，绕 x 的分量在每年 −0.0320 到 +0.0203 角秒之间，绕 y 在 −0.0779 到 +0.1896 之间，绕 z 在 −0.4898 到 +0.1546 之间。每个都是 值 ± (5σ + δ)，δ 为最大的变体移动。以 x 为例：拟合的转动速率为每天 −7.733 × 10⁻¹¹ 弧度，乘以每弧度 206 264.8 角秒和每年 365.25 天，得每年 −0.005826 角秒，σ = 0.003430，δ = 0.009015（V4）；5σ + δ = 0.017148 + 0.009015 = 0.026163，−0.005826 ∓ 0.026163 给出 −0.031989 到 +0.020337。绝对值较大的一端：x 为 0.03199，y 为 0.18959，z 为 0.48977；三者中最大的是 z 的 0.48977，给出逐轴上限 0.49。绕斜轴的转动可以把三者合在一起。绕单位向量为 n̂ 的轴的转动速率是分量 ω·n̂ = |ω| cos(ω 与 n̂ 的夹角)，不会超过长度 |ω| = √(ω_x² + ω_y² + ω_z²)；而每个分量的大小至多是它绝对值较大的一端。所以绕任何轴的上限是三个最大端组成的向量的长度，√(0.03199² + 0.18959² + 0.48977²) = 每年 0.5262 角秒，向上取整为 0.527。Z11 必须假定参考架每年转动不超过 1 角秒；Z12 由行星测出了它。
 
+<!-- data: power -->
+**Data · 数据.** [`fit_parameters`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/fit_parameters/train) (115 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/fit_parameters.csv)): `name`, `value`, `sigma`, `delta`, `delta_variant`, `interval_lo`, `interval_hi`.
+
+<details><summary><b>Reproduce and explore · 复现与探索</b></summary>
+
+*Reproduce · 复现*
+
+1. Take the row with `name` = `q`: `value` = 1.9999999992, `sigma` = 1.6287 × 10⁻⁷, `delta` = 2.22 × 10⁻⁷ from `delta_variant` V4.<br>取 `name` = `q` 的行：`value` = 1.9999999992，`sigma` = 1.6287 × 10⁻⁷，`delta` = 2.22 × 10⁻⁷，来自 `delta_variant` V4。
+2. The interval is value ± (5 × sigma + delta) = 1.9999999992 ± 1.036 × 10⁻⁶, rounded outward to 1.99999896–2.00000104; compare with `interval_lo` and `interval_hi`.<br>区间是 value ± (5 × sigma + delta) = 1.9999999992 ± 1.036 × 10⁻⁶，向外取整为 1.99999896–2.00000104；与 `interval_lo`、`interval_hi` 比较。
+3. The star frame's turning: the rows `rot.x`, `rot.y`, `rot.z` (radians per day) times 206 264.8″ per radian and 365.25 days per year, each ± (5 sigma + delta), give the three components of section 6.<br>恒星参考架的转动：`rot.x`、`rot.y`、`rot.z` 三行（弧度每天）乘以每弧度 206 264.8″ 与每年 365.25 天，各取 ± (5 sigma + delta)，得到第 6 节的三个分量。
+
+*Explore · 探索*
+
+- Use the fitted starting states (rows `Mercury.x` … `Neptune.vz`) to compute each planet's semi-major axis and period, and fit log(period) against log(a). Is the slope (q + 1)/2 = 1.5?<br>用拟合出的初始状态（`Mercury.x` … `Neptune.vz` 各行）算出每颗行星的半长轴与周期，对 log(周期) 与 log(a) 作直线拟合。斜率是否等于 (q + 1)/2 = 1.5？
+- How much of q's width is σ and how much the variants? What would halving σ buy (section 12)?<br>q 的宽度中有多少来自 σ，多少来自变体？把 σ 减半能换来什么（第 12 节）？
+
+</details>
+<!-- /data -->
+
 ## 7. Earth's orbit · 地球的轨道
 
 From the fitted motion we take the path of the Earth–Moon barycentre, one point a day for eighteen years (1977-10-01 to 1995-10-21), and fit one ellipse with the Sun at a focus. The path never leaves that ellipse by more than **7820 km** (the stated bound, 5σ plus variants); the rate at which it sweeps area about the Sun is constant to **2.52 × 10⁻⁵** of itself; the semi-major axis is **a_E = 1.00001299–1.00001383 U** and the eccentricity **e = 0.016711–0.016713**. The 7820 km comes from the largest departure, 4.8565 × 10⁻⁵ U: adding 5σ (5 × 0.02196 × 10⁻⁵ = 0.1098 × 10⁻⁵ U) and the largest variant shift (0.1447 × 10⁻⁵ U) gives 5.1110 × 10⁻⁵ U. One U is the distance light crosses in τ days, τ being the light-time constant of section 4 (days per U), so one U is c × τ × 86 400 s/d in km. At the upper end of τ, 0.00590518357 d per U (found in section 8, where it is written to nine decimals as 0.005905184; both are 0.005905183566 rounded), a U has its largest possible length, 299 792.458 km/s × 0.00590518357 d × 86 400 s/d = 152 956 468 km, and the departure is 5.1110 × 10⁻⁵ × 152 956 468 km = 7818 km, stated as 7820 km. The rate of sweeping area is ½ |r × v|, with r the position from the Sun and v the velocity: in a short time dt the line from the Sun sweeps a thin triangle with sides r and v dt, whose area is ½ |r × v| dt. It is computed for every day of the path; its largest value minus its smallest, divided by its mean, is 2.3819 × 10⁻⁵, and adding 5σ (5 × 0.020313 × 10⁻⁵ = 0.10156 × 10⁻⁵) and the largest variant shift (0.02834 × 10⁻⁵) gives 2.5118 × 10⁻⁵, stated upward as 2.52 × 10⁻⁵. The semi-major axis is half the sum of the largest and smallest distance from the Sun in each year, averaged over the years, and the eccentricity is (largest − smallest) / (largest + smallest). The same rule gives a_E = 1.00001341 ± (5 × 0.00000003 + 0.00000027) = 1.00001341 ± 0.00000042, that is 1.00001299–1.00001383, and e = 0.016712192 ± (5 × 0.000000115 + 0.000000133) = 0.016712192 ± 0.000000706, that is 0.016711486–0.016712898, written outward as 0.016711–0.016713.
@@ -183,6 +221,25 @@ These are Kepler's first and second laws, now as measured facts about this orbit
 
 **Figure 3.** Top: the Earth–Moon barycentre's distance from the Sun. Bottom: its departure from the single best ellipse, in the orbital plane and out of it.<br>
 **图 3** 上：地月质心到太阳的距离。下：它偏离唯一的最佳椭圆的量，分面内与面外。
+
+<!-- data: earth-orbit -->
+**Data · 数据.** [`earth_path`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/earth_path/train) (1319 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/earth_path.csv)): `t_tt_d`, `x_u`, `y_u`, `z_u`, `r_u`, `h_u2_per_d`.
+
+<details><summary><b>Reproduce and explore · 复现与探索</b></summary>
+
+*Reproduce · 复现*
+
+1. For each year take the largest and smallest `r_u`; a is half their sum, averaged over the years (1.00001341 U), and e is (largest − smallest) / (largest + smallest) (0.016712192).<br>每年取 `r_u` 的最大值与最小值；a 是两者和的一半，再对各年平均（1.00001341 U）；e = (最大 − 最小) ÷ (最大 + 最小)（0.016712192）。
+2. `h_u2_per_d` is |r × v|, twice the rate of sweeping area. Its (largest − smallest) / mean is 2.3819 × 10⁻⁵: Kepler's second law, measured.<br>`h_u2_per_d` 是 |r × v|，即扫面积速率的两倍。它的 (最大 − 最小) ÷ 平均 = 2.3819 × 10⁻⁵：开普勒第二定律，测得。
+3. Fit one ellipse with the Sun at a focus to (`x_u`, `y_u`, `z_u`) and take the largest distance of the path from it: 4.8565 × 10⁻⁵ U, the 7820 km of section 7 after 5σ, the variants and the length of U.<br>对 (`x_u`, `y_u`, `z_u`) 拟合一个以太阳为焦点的椭圆，取路径偏离它的最大距离：4.8565 × 10⁻⁵ U，加上 5σ、变体并换成 U 的长度后就是第 7 节的 7820 千米。
+
+*Explore · 探索*
+
+- Plot the departure from the ellipse against time and look for Venus's synodic period (584 d) and Jupiter's (399 d). Which planet bends the Earth's path most?<br>把偏离椭圆的量对时间作图，找金星的会合周期（584 天）与木星的会合周期（399 天）。哪颗行星使地球路径弯得最多？
+- Compute (1 + e)/(1 − e) and compare with Z11's gravity-free 1.031–1.0371 from the Sun's apparent size.<br>计算 (1 + e)/(1 − e)，与 Z11 由太阳视大小、不用引力得到的 1.031–1.0371 比较。
+
+</details>
+<!-- /data -->
 
 ## 8. Light time and the astronomical unit · 光行时间与天文单位
 
@@ -215,11 +272,34 @@ That τ_ab, the aberration nuisance term, is fitted but never used was fixed in 
 
 </details>
 
-## 9. The Sun's GM and mass · 太阳的 GM 与质量
+<!-- data: light-time -->
+**Data · 数据.** [`fit_parameters`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/fit_parameters/train) (115 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/fit_parameters.csv)): `name`, `value`, `sigma`, `delta`, `delta_variant`; [`transit_circle_residuals`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/transit_circle_residuals/train) (8251 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/transit_circle_residuals.csv)): `body`, `geocentric_distance_u`, `light_time_min`, `resid_ra_arcsec`.
 
-The Sun's gravitational parameter, GM☉ (G the constant of gravitation, M☉ the Sun's mass), is its acceleration at a distance r times r². This is Newton's law of gravitation, F = G M m / r² (cited), combined with Newton's second law F = m a: a body of mass m at distance r from a mass M is accelerated by a = F / m = G M / r², the same for every m. Compared with the fit's μ r^(−q) at q = 2, this gives μ = G M, so μ☉ = G M☉. In the fit the Sun's acceleration at r is μ☉ r^(−q), where μ☉ = (2π/365.25)² U³ d⁻² is the Sun's constant that defines U (section 2) and q = 1.99999896–2.00000104 is the measured power (section 6); times r² this is μ☉ r^(2−q). With q ≠ 2 that depends on r, so it is stated at r = a_E, the Earth's semi-major axis, 1.00001299–1.00001383 U (section 7): GM = μ☉ a_E^(2−q) in U³ d⁻². To turn U into km: one AU (section 8: 133 463 438–152 958 584 km) is a_E U, so one U is AU / a_E km, and U³ becomes (AU / a_E)³ km³. To turn days into seconds: d⁻² = (86 400 s)⁻², so divide by 86 400². Together, GM = μ☉ a_E^(2−q) × (AU / a_E)³ / 86 400² km³ s⁻², each end of the AU taken with the end of a_E that widens the result. GM scales as the cube of the length scale: **GM☉ = 9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²**. The arithmetic: μ☉ = (2π/365.25)² = 0.017202424² = 2.9592339 × 10⁻⁴ U³ d⁻². The factor a_E^(2−q) is 1 to within 2 × 10⁻¹¹: its logarithm is (2 − q) × ln a_E, with |2 − q| at most 1.04 × 10⁻⁶ and ln a_E at most ln 1.00001383 = 1.383 × 10⁻⁵, so |a_E^(2−q) − 1| ≤ 1.04 × 10⁻⁶ × 1.383 × 10⁻⁵ = 1.44 × 10⁻¹¹ < 2 × 10⁻¹¹, and it is left out below. Low end: 133 463 438 km / 1.00001383 = 133 461 592 km per U, and 2.9592339 × 10⁻⁴ × 133 461 592³ / 86 400² = 9.423684 × 10¹⁰ km³ s⁻². High end: 152 958 584 km / 1.00001299 = 152 956 597 km per U, and 2.9592339 × 10⁻⁴ × 152 956 597³ / 86 400² = 1.418589 × 10¹¹ km³ s⁻². The AU's ends differ by a factor 152 958 584 / 133 463 438 = 1.146, and 1.146³ = 1.505, the ratio of GM's ends. Since GM☉ = G × M☉, the Sun's mass follows by dividing by G at its CODATA value ± 5σ (section 2): **M☉ = 1.41177 × 10³⁰–2.12569 × 10³⁰ kg**. G is 6.67430 ± 5 × 0.00015 = 6.67355–6.67505 × 10⁻¹¹ m³ kg⁻¹ s⁻², and 1 km³ = 10⁹ m³, so 9.423684 × 10¹⁹ / 6.67505 × 10⁻¹¹ = 1.41177 × 10³⁰ kg and 1.418589 × 10²⁰ / 6.67355 × 10⁻¹¹ = 2.12569 × 10³⁰ kg.
+<details><summary><b>Reproduce and explore · 复现与探索</b></summary>
 
-太阳的引力参数 GM☉（G 为引力常数，M☉ 为太阳质量）是它在距离 r 处的加速度乘以 r²。这是牛顿万有引力定律 F = G M m / r²（引用）与牛顿第二定律 F = m a 的结合：质量为 m、离质量 M 距离为 r 的物体获得加速度 a = F / m = G M / r²，对任何 m 都一样。与拟合中 q = 2 时的 μ r^(−q) 比较，得 μ = G M，所以 μ☉ = G M☉。拟合中太阳在 r 处的加速度为 μ☉ r^(−q)，μ☉ = (2π/365.25)² U³ d⁻² 是定义 U 的太阳常数（第 2 节），q = 1.99999896–2.00000104 是测得的幂次（第 6 节）；乘以 r² 得 μ☉ r^(2−q)。q ≠ 2 时这与 r 有关，所以在 r = a_E 处陈述，a_E 是地球半长轴，1.00001299–1.00001383 U（第 7 节）：GM = μ☉ a_E^(2−q)，以 U³ d⁻² 计。把 U 换成千米：一个天文单位（第 8 节：133 463 438–152 958 584 km）等于 a_E 个 U，所以一个 U 是 AU / a_E 千米，U³ 变成 (AU / a_E)³ km³。把天换成秒：d⁻² = (86 400 s)⁻²，所以除以 86 400²。合起来，GM = μ☉ a_E^(2−q) × (AU / a_E)³ / 86 400² km³ s⁻²，天文单位的每一端都配上使结果更宽的 a_E 端。GM 随长度尺度的立方变化：**GM☉ = 9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²**。算式：μ☉ = (2π/365.25)² = 0.017202424² = 2.9592339 × 10⁻⁴ U³ d⁻²。因子 a_E^(2−q) 与 1 相差不到 2 × 10⁻¹¹：它的对数是 (2 − q) × ln a_E，|2 − q| 至多 1.04 × 10⁻⁶，ln a_E 至多 ln 1.00001383 = 1.383 × 10⁻⁵，所以 |a_E^(2−q) − 1| ≤ 1.04 × 10⁻⁶ × 1.383 × 10⁻⁵ = 1.44 × 10⁻¹¹ < 2 × 10⁻¹¹，下面略去。下端：133 463 438 km / 1.00001383 = 133 461 592 km/U，2.9592339 × 10⁻⁴ × 133 461 592³ / 86 400² = 9.423684 × 10¹⁰ km³ s⁻²。上端：152 958 584 km / 1.00001299 = 152 956 597 km/U，2.9592339 × 10⁻⁴ × 152 956 597³ / 86 400² = 1.418589 × 10¹¹ km³ s⁻²。天文单位两端之比 152 958 584 / 133 463 438 = 1.146，1.146³ = 1.505，正是 GM 两端之比。由于 GM☉ = G × M☉，除以取 CODATA 值 ± 5σ 的 G（第 2 节）就得到太阳质量：**M☉ = 1.41177 × 10³⁰–2.12569 × 10³⁰ kg**。G 为 6.67430 ± 5 × 0.00015 = 6.67355–6.67505 × 10⁻¹¹ m³ kg⁻¹ s⁻²，1 km³ = 10⁹ m³，所以 9.423684 × 10¹⁹ / 6.67505 × 10⁻¹¹ = 1.41177 × 10³⁰ kg，1.418589 × 10²⁰ / 6.67355 × 10⁻¹¹ = 2.12569 × 10³⁰ kg。
+*Reproduce · 复现*
+
+1. Take the row `name` = `tau`: 0.005528867 ± 0.000041574 days per U, `delta` 0.000168446 from V5. Its interval is 0.005152550–0.005905184.<br>取 `name` = `tau` 的行：每 U 0.005528867 ± 0.000041574 天，`delta` 为 0.000168446，来自 V5。区间 0.005152550–0.005905184。
+2. Multiply by the Earth's semi-major axis (1.00001299–1.00001383 U, section 7) and 86 400 s: T = 445.186–510.215 s; times c = 299 792.458 km/s, AU = 133.46–152.96 million km.<br>乘以地球半长轴（1.00001299–1.00001383 U，第 7 节）与 86 400 秒：T = 445.186–510.215 秒；乘以 c = 299 792.458 km/s，天文单位 = 1.3346–1.5296 亿千米。
+3. `light_time_min` is τ × `geocentric_distance_u` × 1440: from 2.1 min (Venus) to 4.0 h (Neptune), and 7.8–8.1 min for the Sun.<br>`light_time_min` 是 τ × `geocentric_distance_u` × 1440：从 2.1 分钟（金星）到 4.0 小时（海王星），太阳为 7.8–8.1 分钟。
+
+*Explore · 探索*
+
+- For Mars, plot `resid_ra_arcsec` against `geocentric_distance_u`. Is any trend left that a different τ would remove? How large is it compared with the 0.7″ that section 8's simplified model leaves after the orbits absorb what they can?<br>对火星，把 `resid_ra_arcsec` 对 `geocentric_distance_u` 作图。还剩下换一个 τ 就能去掉的趋势吗？它与第 8 节简化模型在轨道吸收之后剩下的 0.7″ 相比有多大？
+- Drop the single-limb observations (variant V5) and see how τ moves; why does this one choice matter most?<br>去掉单边缘观测（变体 V5），看 τ 怎样移动；为什么偏偏这个选择影响最大？
+
+</details>
+<!-- /data -->
+
+## 9. The Sun's GM, and why its mass stays a frontier · 太阳的 GM，以及它的质量为什么停在边界上
+
+The Sun's constant μ☉ is its acceleration at a distance r times r^q (section 4). The fit fixes it in U³ d⁻²; section 8 has given the length of U in kilometres, so it can now be stated in km³ s⁻². By custom this number is written GM☉, for a reason the next paragraph examines; nothing in this paragraph uses G or a mass. In the fit the Sun's acceleration at r is μ☉ r^(−q), where μ☉ = (2π/365.25)² U³ d⁻² is the Sun's constant that defines U (section 2) and q = 1.99999896–2.00000104 is the measured power (section 6); times r² this is μ☉ r^(2−q). With q ≠ 2 that depends on r, so it is stated at r = a_E, the Earth's semi-major axis, 1.00001299–1.00001383 U (section 7): GM = μ☉ a_E^(2−q) in U³ d⁻². To turn U into km: one AU (section 8: 133 463 438–152 958 584 km) is a_E U, so one U is AU / a_E km, and U³ becomes (AU / a_E)³ km³. To turn days into seconds: d⁻² = (86 400 s)⁻², so divide by 86 400². Together, GM = μ☉ a_E^(2−q) × (AU / a_E)³ / 86 400² km³ s⁻², each end of the AU taken with the end of a_E that widens the result. GM scales as the cube of the length scale: **GM☉ = 9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²**. The arithmetic: μ☉ = (2π/365.25)² = 0.017202424² = 2.9592339 × 10⁻⁴ U³ d⁻². The factor a_E^(2−q) is 1 to within 2 × 10⁻¹¹: its logarithm is (2 − q) × ln a_E, with |2 − q| at most 1.04 × 10⁻⁶ and ln a_E at most ln 1.00001383 = 1.383 × 10⁻⁵, so |a_E^(2−q) − 1| ≤ 1.04 × 10⁻⁶ × 1.383 × 10⁻⁵ = 1.44 × 10⁻¹¹ < 2 × 10⁻¹¹, and it is left out below. Low end: 133 463 438 km / 1.00001383 = 133 461 592 km per U, and 2.9592339 × 10⁻⁴ × 133 461 592³ / 86 400² = 9.423684 × 10¹⁰ km³ s⁻². High end: 152 958 584 km / 1.00001299 = 152 956 597 km per U, and 2.9592339 × 10⁻⁴ × 152 956 597³ / 86 400² = 1.418589 × 10¹¹ km³ s⁻². The AU's ends differ by a factor 152 958 584 / 133 463 438 = 1.146, and 1.146³ = 1.505, the ratio of GM's ends.
+
+**The mass in kilograms.** Turning GM☉ into a mass needs two steps the orbits do not give. First, a link between a body's pull and its mass. Newton's law of gravitation, F = G M m / r² (cited), with Newton's second law F = m a, gives a body of mass m at distance r from a mass M the acceleration a = F / m = G M / r², the same for every m; compared with the fit's μ r^(−q) at q = 2, μ = G M. Second, the value of G. It is measured in the laboratory, between masses of a few kilograms (section 2). Using it for the Sun carries it across some thirty powers of ten in mass, and nothing in these data tests that step: every orbit, a planet's about the Sun or a moon's about its planet, measures only the product G M, never G and M apart. That makes it an extrapolation (E), the same kind of step as K04 makes when it uses laboratory half-lives over billions of years. If it holds, dividing by G at its CODATA value ± 5σ gives M☉ = 1.41177 × 10³⁰–2.12569 × 10³⁰ kg: G is 6.67430 ± 5 × 0.00015 = 6.67355–6.67505 × 10⁻¹¹ m³ kg⁻¹ s⁻², and 1 km³ = 10⁹ m³, so 9.423684 × 10¹⁹ / 6.67505 × 10⁻¹¹ = 1.41177 × 10³⁰ kg and 1.418589 × 10²⁰ / 6.67355 × 10⁻¹¹ = 2.12569 × 10³⁰ kg. The ledger keeps this as `z12.sun_mass` on the inference frontier (amendment 2). Crossing it needs an observation that separates G from M for a body of astronomical mass.
+
+太阳的常数 μ☉ 是它在距离 r 处的加速度乘以 r^q（第 4 节）。拟合把它定在 U³ d⁻² 中；第 8 节已经给出 U 以千米计的长度，所以现在可以用 km³ s⁻² 陈述它。按惯例这个数写作 GM☉，原因下一段讨论；这一段没有用到 G，也没有用到质量。拟合中太阳在 r 处的加速度为 μ☉ r^(−q)，μ☉ = (2π/365.25)² U³ d⁻² 是定义 U 的太阳常数（第 2 节），q = 1.99999896–2.00000104 是测得的幂次（第 6 节）；乘以 r² 得 μ☉ r^(2−q)。q ≠ 2 时这与 r 有关，所以在 r = a_E 处陈述，a_E 是地球半长轴，1.00001299–1.00001383 U（第 7 节）：GM = μ☉ a_E^(2−q)，以 U³ d⁻² 计。把 U 换成千米：一个天文单位（第 8 节：133 463 438–152 958 584 km）等于 a_E 个 U，所以一个 U 是 AU / a_E 千米，U³ 变成 (AU / a_E)³ km³。把天换成秒：d⁻² = (86 400 s)⁻²，所以除以 86 400²。合起来，GM = μ☉ a_E^(2−q) × (AU / a_E)³ / 86 400² km³ s⁻²，天文单位的每一端都配上使结果更宽的 a_E 端。GM 随长度尺度的立方变化：**GM☉ = 9.423684 × 10¹⁰–1.418589 × 10¹¹ km³ s⁻²**。算式：μ☉ = (2π/365.25)² = 0.017202424² = 2.9592339 × 10⁻⁴ U³ d⁻²。因子 a_E^(2−q) 与 1 相差不到 2 × 10⁻¹¹：它的对数是 (2 − q) × ln a_E，|2 − q| 至多 1.04 × 10⁻⁶，ln a_E 至多 ln 1.00001383 = 1.383 × 10⁻⁵，所以 |a_E^(2−q) − 1| ≤ 1.04 × 10⁻⁶ × 1.383 × 10⁻⁵ = 1.44 × 10⁻¹¹ < 2 × 10⁻¹¹，下面略去。下端：133 463 438 km / 1.00001383 = 133 461 592 km/U，2.9592339 × 10⁻⁴ × 133 461 592³ / 86 400² = 9.423684 × 10¹⁰ km³ s⁻²。上端：152 958 584 km / 1.00001299 = 152 956 597 km/U，2.9592339 × 10⁻⁴ × 152 956 597³ / 86 400² = 1.418589 × 10¹¹ km³ s⁻²。天文单位两端之比 152 958 584 / 133 463 438 = 1.146，1.146³ = 1.505，正是 GM 两端之比。
+
+**以千克计的质量。** 把 GM☉ 变成质量需要两步，轨道都给不了。第一，天体的拉力与它的质量之间的联系。牛顿万有引力定律 F = G M m / r²（引用）与牛顿第二定律 F = m a 合起来，给离质量 M 距离为 r、质量为 m 的物体加速度 a = F / m = G M / r²，对任何 m 都一样；与拟合中 q = 2 时的 μ r^(−q) 比较，μ = G M。第二，G 的值。它是在实验室里、几千克的质量之间测得的（第 2 节）。把它用于太阳，要跨过质量上大约三十个数量级，而这些数据里没有任何东西检验这一步：每一条轨道，无论行星绕太阳还是卫星绕行星，测到的都只是乘积 G M，从来不能把 G 和 M 分开。所以这是外推（E），与 K04 把实验室半衰期用到数十亿年上的那一步同类。若外推成立，除以取 CODATA 值 ± 5σ 的 G 得 M☉ = 1.41177 × 10³⁰–2.12569 × 10³⁰ kg：G 为 6.67430 ± 5 × 0.00015 = 6.67355–6.67505 × 10⁻¹¹ m³ kg⁻¹ s⁻²，1 km³ = 10⁹ m³，所以 9.423684 × 10¹⁹ / 6.67505 × 10⁻¹¹ = 1.41177 × 10³⁰ kg，1.418589 × 10²⁰ / 6.67355 × 10⁻¹¹ = 2.12569 × 10³⁰ kg。账本把它记作 `z12.sun_mass`，放在推理边界上（修订 2）。要越过它，需要一项能对天文质量的天体把 G 与 M 分开的观测。
 
 ## 10. The planets' masses, by two routes · 行星的质量，两条路线
 
@@ -231,15 +311,15 @@ The Sun's gravitational parameter, GM☉ (G the constant of gravitation, M☉ th
 
 **路线 (b)：卫星。** 绕行星运动的卫星遵守与绕太阳的行星相同的定律（第 6 节），只是把 μ☉ 换成行星的常数 μ_行星：n² a^(q+1) = μ_行星，这里 n 是卫星绕行星的平均运动（每天转过的角度），a 是卫星轨道的半长轴（以 U 计）。这是开普勒第三定律，用椭圆的半长轴代替圆的半径：第 6 节对圆推出了它，椭圆的形式这里引用。卫星相对于行星的偏移是以角度测得的；行星离地球的距离（以 U 计）由第 4 节的拟合得知，以弧度计的角度乘以这个距离就是以 U 计的偏移。（拟合是在三维中做这件事的：把以 U 计的卫星椭圆加到拟合出的行星位置上，再把得到的方向与观测方向比较。）冲日附近木星离我们约 4.2 U，木卫四的轨道 a = 0.012585 U，离木星最远可达 0.012585 / 4.2 = 0.0030 弧度 = 618″ = 10.3′。平均运动 n = 2π / 周期，以弧度/天计；q 取第 6 节的拟合值 1.9999999992，此时 a^(q+1) 与 a³ 相差不到自身的 10⁻⁸。以木卫四为例，周期 16.69051 天，a = 0.01258485 U，n = 2π / 16.69051 = 0.3764526 弧度/天，μ_木星 = n² a^(q+1) = 0.3764526² × 0.01258485³ = 2.82465 × 10⁻⁷ U³ d⁻²，2.82465 × 10⁻⁷ / 2.9592339 × 10⁻⁴ = 9.5452 × 10⁻⁴。卫星与行星相互吸引，所以与第 4 节的 μ☉ + μᵢ 一样，严格说卫星的轨道给出的是 μ_行星 + μ_卫星。因此每颗卫星的区间为 值 ± (5σ + δ + 10⁻⁴ × 值)，最后一项是为卫星自身质量与行星扁率设的下限；木卫四为 9.5452 × 10⁻⁴ ± (4.794 + 0.854 + 0.955) × 10⁻⁷ = 9.53861–9.55182 × 10⁻⁴，它落在木卫三的区间之内，因此也就是木星的区间。土卫六是土星的 2.4 × 10⁻⁴（引用值），大于这个下限，但土星路线 (b) 的区间宽 2.86052 / 2.85518 = 1.0019，即自身的 1.9 × 10⁻³，是它的八倍。我们用投影到天空上的开普勒椭圆拟合每颗卫星相对于其行星的视偏移，单位同样是 U 与天，所以 μ_行星 与 μ☉ 单位相同；μ☉ = (2π/365.25)² U³ d⁻² 由 U 的定义确定（第 2 节），除以它就直接得到比值 μ_行星/μ☉，不涉及千米。每颗卫星的残差为 0.19–0.31″。一颗行星有两颗卫星时取区间的交集：木星 **9.53861–9.55182 × 10⁻⁴**（木卫四与木卫三），土星 **2.85518–2.86052 × 10⁻⁴**（土卫六与土卫八），天王星 **4.19667–4.54028 × 10⁻⁵**（天卫四）。卫星的 σ 与行星一样针对时间相关误差放大：每颗卫星的残差按 10 天分箱平均，χ²_bin 是这些箱平均值的离散除以独立误差应有的离散，σ 乘以 F = √χ²_bin（χ²_bin < 1 时乘以 1）；每颗卫星的 F 为 1.11–1.35（README 第 4.5 节与第 5 节）。
 
-The two routes are independent observations of the same constants, and they overlap for all three planets. (Strictly, route (b) measures the planet together with any moons inside the orbit, route (a) the planet with all its moons; at this width the difference does not show.) With the Sun's mass, the masses in kilograms follow: M_planet = (μ_planet/μ☉) × M☉ (since μ = G M for every body, μ_planet/μ☉ = G M_planet / (G M☉) = M_planet / M☉: G cancels), with M☉ = 1.41177–2.12569 × 10³⁰ kg (section 9) and the lower end of each factor taken together, then the upper ends (Jupiter 1.342–2.034 × 10²⁷ kg). Here the width of an interval is its upper end divided by its lower end, and the width of each mass is the product of the two factors' widths. The Sun's mass spans a factor 2.12569 ÷ 1.41177 = 1.506. For Jupiter and Saturn the ratio adds almost nothing (route (a): 9.5660 ÷ 9.5103 = 1.006 and 2.8634 ÷ 2.8538 = 1.003), so their width is nearly all the Sun's; for Venus and the Earth–Moon pair the ratio adds about 6% (2.5235 ÷ 2.3891 = 1.056 and 3.1797 ÷ 2.9968 = 1.061). For Uranus, Mars and Neptune the ratio's own width is comparable to the Sun's or larger (route (a): 5.6056 ÷ 3.8508 = 1.456, 3.7017 ÷ 1.2902 = 2.869 and 6.6687 ÷ 1.9294 = 3.456), so their masses in kilograms span factors of 1.506 × 1.456 = 2.19, 1.506 × 2.869 = 4.32 and 1.506 × 3.456 = 5.20. For Jupiter, from route (a): 9.5103 × 10⁻⁴ × 1.41177 × 10³⁰ kg = 1.342 × 10²⁷ kg and 9.5660 × 10⁻⁴ × 2.12569 × 10³⁰ kg = 2.034 × 10²⁷ kg.
+The two routes are independent observations of the same constants, and they overlap for all three planets. (Strictly, route (b) measures the planet together with any moons inside the orbit, route (a) the planet with all its moons; at this width the difference does not show.) These ratios are certain. The masses in kilograms are not: they follow only if the Sun's mass in kilograms is granted, and section 9 left that on the inference frontier. Granting it, they follow: M_planet = (μ_planet/μ☉) × M☉ (since μ = G M for every body, μ_planet/μ☉ = G M_planet / (G M☉) = M_planet / M☉: G cancels), with M☉ = 1.41177–2.12569 × 10³⁰ kg (section 9) and the lower end of each factor taken together, then the upper ends (Jupiter 1.342–2.034 × 10²⁷ kg). Here the width of an interval is its upper end divided by its lower end, and the width of each mass is the product of the two factors' widths. The Sun's mass spans a factor 2.12569 ÷ 1.41177 = 1.506. For Jupiter and Saturn the ratio adds almost nothing (route (a): 9.5660 ÷ 9.5103 = 1.006 and 2.8634 ÷ 2.8538 = 1.003), so their width is nearly all the Sun's; for Venus and the Earth–Moon pair the ratio adds about 6% (2.5235 ÷ 2.3891 = 1.056 and 3.1797 ÷ 2.9968 = 1.061). For Uranus, Mars and Neptune the ratio's own width is comparable to the Sun's or larger (route (a): 5.6056 ÷ 3.8508 = 1.456, 3.7017 ÷ 1.2902 = 2.869 and 6.6687 ÷ 1.9294 = 3.456), so their masses in kilograms span factors of 1.506 × 1.456 = 2.19, 1.506 × 2.869 = 4.32 and 1.506 × 3.456 = 5.20. For Jupiter, from route (a): 9.5103 × 10⁻⁴ × 1.41177 × 10³⁰ kg = 1.342 × 10²⁷ kg and 9.5660 × 10⁻⁴ × 2.12569 × 10³⁰ kg = 2.034 × 10²⁷ kg.
 
-两条路线是对同一组常数的独立观测，三颗行星的结果都相互重叠。（严格说，路线 (b) 测的是行星连同轨道以内的卫星，路线 (a) 测的是行星连同它所有的卫星；在现在的宽度下看不出差别。）乘以太阳质量就得到以千克计的质量：M_行星 = (μ_行星/μ☉) × M☉（每个天体都有 μ = G M，所以 μ_行星/μ☉ = G M_行星 / (G M☉) = M_行星 / M☉：G 约掉了），M☉ = 1.41177–2.12569 × 10³⁰ kg（第 9 节），两个因子的下端相乘、上端相乘（木星 1.342–2.034 × 10²⁷ kg）。这里区间的宽度指上端除以下端，每个质量的宽度是两个因子宽度的乘积。太阳质量两端相差 2.12569 ÷ 1.41177 = 1.506 倍。木星与土星的比值几乎不增加宽度（路线 (a)：9.5660 ÷ 9.5103 = 1.006，2.8634 ÷ 2.8538 = 1.003），所以它们的宽度几乎全部来自太阳质量；金星与地月的比值增加约 6%（2.5235 ÷ 2.3891 = 1.056，3.1797 ÷ 2.9968 = 1.061）。天王星、火星与海王星的比值自身的宽度与太阳质量相当或更大（路线 (a)：5.6056 ÷ 3.8508 = 1.456，3.7017 ÷ 1.2902 = 2.869，6.6687 ÷ 1.9294 = 3.456），所以它们以千克计的质量两端分别相差 1.506 × 1.456 = 2.19、1.506 × 2.869 = 4.32 与 1.506 × 3.456 = 5.20 倍。木星按路线 (a)：9.5103 × 10⁻⁴ × 1.41177 × 10³⁰ kg = 1.342 × 10²⁷ kg，9.5660 × 10⁻⁴ × 2.12569 × 10³⁰ kg = 2.034 × 10²⁷ kg。
+两条路线是对同一组常数的独立观测，三颗行星的结果都相互重叠。（严格说，路线 (b) 测的是行星连同轨道以内的卫星，路线 (a) 测的是行星连同它所有的卫星；在现在的宽度下看不出差别。）这些比值是确定的。以千克计的质量则不是：只有承认以千克计的太阳质量，它们才成立，而第 9 节把太阳质量留在了推理边界上。承认它，乘以太阳质量就得到以千克计的质量：M_行星 = (μ_行星/μ☉) × M☉（每个天体都有 μ = G M，所以 μ_行星/μ☉ = G M_行星 / (G M☉) = M_行星 / M☉：G 约掉了），M☉ = 1.41177–2.12569 × 10³⁰ kg（第 9 节），两个因子的下端相乘、上端相乘（木星 1.342–2.034 × 10²⁷ kg）。这里区间的宽度指上端除以下端，每个质量的宽度是两个因子宽度的乘积。太阳质量两端相差 2.12569 ÷ 1.41177 = 1.506 倍。木星与土星的比值几乎不增加宽度（路线 (a)：9.5660 ÷ 9.5103 = 1.006，2.8634 ÷ 2.8538 = 1.003），所以它们的宽度几乎全部来自太阳质量；金星与地月的比值增加约 6%（2.5235 ÷ 2.3891 = 1.056，3.1797 ÷ 2.9968 = 1.061）。天王星、火星与海王星的比值自身的宽度与太阳质量相当或更大（路线 (a)：5.6056 ÷ 3.8508 = 1.456，3.7017 ÷ 1.2902 = 2.869，6.6687 ÷ 1.9294 = 3.456），所以它们以千克计的质量两端分别相差 1.506 × 1.456 = 2.19、1.506 × 2.869 = 4.32 与 1.506 × 3.456 = 5.20 倍。木星按路线 (a)：9.5103 × 10⁻⁴ × 1.41177 × 10³⁰ kg = 1.342 × 10²⁷ kg，9.5660 × 10⁻⁴ × 2.12569 × 10³⁰ kg = 2.034 × 10²⁷ kg。
 
-All stated intervals: the ratio μ/μ☉ by route (a) and by route (b), and the mass in kilograms from route (a) (lower ends multiplied together, then upper ends, rounded outward). Mercury's interval contains zero and is not stated.
+All stated intervals: the ratio μ/μ☉ by route (a) and by route (b), and, if section 9's extrapolation holds, the mass in kilograms from route (a) (lower ends multiplied together, then upper ends, rounded outward). Mercury's interval contains zero and is not stated.
 
-全部陈述的区间：路线 (a) 与路线 (b) 的比值 μ/μ☉，以及由路线 (a) 得到的以千克计的质量（下端相乘、上端相乘，向外取整）。水星的区间包含零，不陈述。
+全部陈述的区间：路线 (a) 与路线 (b) 的比值 μ/μ☉，以及若第 9 节的外推成立、由路线 (a) 得到的以千克计的质量（下端相乘、上端相乘，向外取整）。水星的区间包含零，不陈述。
 
-| Planet · 行星 | μ/μ☉, route (a) · 路线 (a) | μ/μ☉, route (b) · 路线 (b) | Mass · 质量 (kg) |
+| Planet · 行星 | μ/μ☉, route (a) · 路线 (a) | μ/μ☉, route (b) · 路线 (b) | Mass (kg), if section 9's extrapolation holds · 质量（kg），若第 9 节的外推成立 |
 |---|---|---|---|
 | Venus · 金星 | 2.3891–2.5235 × 10⁻⁶ | – | 3.372–5.365 × 10²⁴ |
 | Earth–Moon · 地月 | 2.9968–3.1797 × 10⁻⁶ | – | 4.230–6.759 × 10²⁴ |
@@ -253,6 +333,24 @@ All stated intervals: the ratio μ/μ☉ by route (a) and by route (b), and the 
 
 **Figure 5.** Mass ratios to the Sun by route (a) and route (b), divided by the IAU 2009 values (comparison only), on a logarithmic axis.<br>
 **图 5** 路线 (a) 与路线 (b) 得到的与太阳之比，除以 IAU 2009 的值（只作对照），对数坐标。
+
+<!-- data: moons -->
+**Data · 数据.** [`moon_fits`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/moon_fits/train) (5 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/moon_fits.csv)): `moon`, `planet`, `period_d`, `a_u`, `mu_ratio`, `mu_ratio_sigma`, `delta_variants`, `floor`, `interval_lo`, `interval_hi`.
+
+<details><summary><b>Reproduce and explore · 复现与探索</b></summary>
+
+*Reproduce · 复现*
+
+1. Callisto: `period_d` = 16.69051, `a_u` = 0.01258485. n = 2π / 16.69051 = 0.3764526 rad/d, and n² a³ = 2.82465 × 10⁻⁷ U³ d⁻²; divide by μ☉ = (2π/365.25)² = 2.9592339 × 10⁻⁴ to get `mu_ratio` = 9.5452 × 10⁻⁴.<br>木卫四：`period_d` = 16.69051，`a_u` = 0.01258485。n = 2π ÷ 16.69051 = 0.3764526 弧度/天，n² a³ = 2.82465 × 10⁻⁷ U³ d⁻²；除以 μ☉ = (2π/365.25)² = 2.9592339 × 10⁻⁴ 得 `mu_ratio` = 9.5452 × 10⁻⁴。
+2. The interval is `mu_ratio` ± (5 × `mu_ratio_sigma` + `delta_variants` + `floor`), with the floor 10⁻⁴ of the value: 9.53861–9.55182 × 10⁻⁴ for Callisto. Where a planet has two moons, the planet's interval is the overlap.<br>区间是 `mu_ratio` ± (5 × `mu_ratio_sigma` + `delta_variants` + `floor`)，floor 为值的 10⁻⁴：木卫四为 9.53861–9.55182 × 10⁻⁴。一颗行星有两颗卫星时，行星的区间取两者的重叠。
+
+*Explore · 探索*
+
+- Compare each moon's n² a³ with its planet's route-(a) ratio in `fit_parameters` (rows `mu.Jupiter`, `mu.Saturn`, `mu.Uranus`). Which route is narrower, and why?<br>把每颗卫星的 n² a³ 与 `fit_parameters` 中该行星的路线 (a) 比值（`mu.Jupiter`、`mu.Saturn`、`mu.Uranus` 各行）比较。哪条路线更窄，为什么？
+- Kepler's third law with two moons of one planet: does (period ratio)² equal (a ratio)³ to within the errors?<br>用同一颗行星的两颗卫星检验开普勒第三定律：(周期之比)² 是否在误差内等于 (a 之比)³？
+
+</details>
+<!-- /data -->
 
 ## 11. Where the widths come from, and what stopped · 宽度从哪里来，以及什么停下了
 
@@ -277,11 +375,29 @@ What stopped: the pre-registered configuration (section 5), and with it nothing 
 
 停下的是预注册配置（第 5 节），别的都没有停。它缺的历元偏移，即加到 W2J00 每组时刻上的常数移动 dt（第 5 节），很大：黑桦七英寸组 dt(B7) = −0.0014039 天 × 86 400 秒/天 = −121 秒，华盛顿六英寸组 dt(W6) = +0.0004534 天 × 86 400 秒/天 = +39 秒，远大于那个年代任何时钟的误差。这是时间尺度的约定还是星表中的归算效应，我们不知道。
 
+<!-- data: widths -->
+**Data · 数据.** [`variant_shifts`](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/viewer/variant_shifts/train) (128 rows · 行; [CSV](https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity/resolve/main/data/variant_shifts.csv)): `variant`, `change`, `parameter`, `shift_sigma`, `variant_passes`.
+
+<details><summary><b>Reproduce and explore · 复现与探索</b></summary>
+
+*Reproduce · 复现*
+
+1. Sort the rows by |`shift_sigma`|. The largest are V5 on Mercury's mass ratio (11.6σ), V6 on Mars's (7.2σ) and the Earth–Moon pair's (5.6σ), and V5 on τ (4.1σ).<br>按 |`shift_sigma`| 排序。最大的是 V5 对水星质量比（11.6σ）、V6 对火星（7.2σ）与地月（5.6σ），以及 V5 对 τ（4.1σ）。
+2. For each `parameter` the largest |shift| over the variants is the δ added to 5σ in every stated interval.<br>对每个 `parameter`，各变体中最大的 |shift| 就是每个陈述区间在 5σ 之外再加的 δ。
+
+*Explore · 探索*
+
+- Which parameters are limited by σ and which by a variant? Make the list, and say what new data would narrow each.<br>哪些参数受 σ 限制，哪些受某个变体限制？列出来，并说明什么新数据能使每一个变窄。
+- V6 moves Mars and the Earth–Moon pair onto the IAU values while Ceres's own fitted mass is negative. What does that say about what the primary fit's μ for Mars contains?<br>V6 把火星与地月移到 IAU 值上，而谷神星自己的拟合质量是负的。这说明主拟合中火星的 μ 包含了什么？
+
+</details>
+<!-- /data -->
+
 ## 12. What we now know, and what we do not · 我们现在知道什么，还不知道什么
 
-Certain, from the places of 1977–1995 with light and the laboratory G:
+Certain, from the places of 1977–1995 and the speed of light:
 
-由 1977–1995 年的位置、光和实验室的 G，确定的有：
+由 1977–1995 年的位置与光速，确定的有：
 
 - the pull between the Sun and planets falls off as the distance to a power between 1.99999896 and 2.00000104;
   太阳与行星之间的拉力随距离的幂次减小，幂次在 1.99999896 与 2.00000104 之间；
@@ -291,14 +407,14 @@ Certain, from the places of 1977–1995 with light and the laboratory G:
   地球轨道是一个椭圆，误差不超过 7820 km，面积速度恒定到 2.52 × 10⁻⁵；
 - light crosses its semi-major axis in 445.186–510.215 s (7.42–8.50 minutes), which is 133.4–153.0 million km;
   光走过它的半长轴需要 445.186–510.215 秒（7.42–8.50 分钟），即 1.334–1.530 亿千米；
-- the Sun's GM is 0.94–1.42 × 10¹¹ km³ s⁻² and its mass 1.41–2.13 × 10³⁰ kg;
-  太阳的 GM 为 0.94–1.42 × 10¹¹ km³ s⁻²，质量为 1.41–2.13 × 10³⁰ kg；
-- the planets' masses as stated in section 10, by two routes that agree.
-  行星质量如第 10 节所述，两条路线相互一致。
+- the Sun's GM is 0.94–1.42 × 10¹¹ km³ s⁻²;
+  太阳的 GM 为 0.94–1.42 × 10¹¹ km³ s⁻²；
+- the planets' mass ratios to the Sun as stated in section 10, by two routes that agree.
+  行星与太阳的质量比如第 10 节所述，两条路线相互一致。
 
-Not known from this chapter: whether the same law holds beyond Neptune or outside the Solar System (inference frontier, `z12.law_beyond`); q to better than 10⁻⁶ (measurement frontier, `z12.index_precision`: 5σ alone is 8.1 × 10⁻⁷, and the variants add 2.2 × 10⁻⁷. More angles of the same kind gain slowly: σ falls only as 1/√N, and only for independent errors, whereas these are partly correlated in time (σ already carries a factor F = 1.4756 for that, found from 10-day bins as for the moons in section 10); the variant part does not fall at all. Halving the half-width, from 1.04 to 0.52 × 10⁻⁶, would need 5σ = 0.52 − 0.22 = 0.30 × 10⁻⁶, a σ smaller by 8.14 / 2.96 = 2.75, and so 2.75² = 7.6 times as many independent places); the scale to better than 7%, which needs ranging rather than angles (the AU's interval, 133 463 438–152 958 584 km, has its middle at 143.21 million km and a half-width of (152.96 − 133.46) / 2 = 9.75 million km, and 9.75 / 143.21 = 6.8%, about ±7%).
+Not known from this chapter: the masses in kilograms, which need the laboratory G applied to the Sun (inference frontier, `z12.sun_mass`; 1.41–2.13 × 10³⁰ kg for the Sun if it holds); whether the same law holds beyond Neptune or outside the Solar System (inference frontier, `z12.law_beyond`); q to better than 10⁻⁶ (measurement frontier, `z12.index_precision`: 5σ alone is 8.1 × 10⁻⁷, and the variants add 2.2 × 10⁻⁷. More angles of the same kind gain slowly: σ falls only as 1/√N, and only for independent errors, whereas these are partly correlated in time (σ already carries a factor F = 1.4756 for that, found from 10-day bins as for the moons in section 10); the variant part does not fall at all. Halving the half-width, from 1.04 to 0.52 × 10⁻⁶, would need 5σ = 0.52 − 0.22 = 0.30 × 10⁻⁶, a σ smaller by 8.14 / 2.96 = 2.75, and so 2.75² = 7.6 times as many independent places); the scale to better than 7%, which needs ranging rather than angles (the AU's interval, 133 463 438–152 958 584 km, has its middle at 143.21 million km and a half-width of (152.96 − 133.46) / 2 = 9.75 million km, and 9.75 / 143.21 = 6.8%, about ±7%).
 
-本章不知道的：同一定律在海王星以外或太阳系之外是否成立（推理边界，`z12.law_beyond`）；比 10⁻⁶ 更好的 q（测量边界，`z12.index_precision`：单是 5σ 就有 8.1 × 10⁻⁷，变体再加 2.2 × 10⁻⁷。同类角度测量增加得再多，收效也很慢：σ 只按 1/√N 减小，而且只对独立的误差如此，这里的误差部分地随时间相关（σ 已为此乘了因子 F = 1.4756，与第 10 节的卫星一样由 10 天分箱求得）；变体那部分则完全不会减小。要把半宽从 1.04 × 10⁻⁶ 减半到 0.52 × 10⁻⁶，需要 5σ = 0.52 − 0.22 = 0.30 × 10⁻⁶，即 σ 缩小 8.14 / 2.96 = 2.75 倍，独立位置的数目要增加到 2.75² = 7.6 倍）；比 7% 更好的尺度，那需要测距而不是角度（天文单位的区间 133 463 438–152 958 584 km 中点为 1.4321 亿千米，半宽为 (152.96 − 133.46) / 2 = 9.75 百万千米，9.75 / 143.21 = 6.8%，约 ±7%）。
+本章不知道的：以千克计的质量，它需要把实验室的 G 用到太阳上（推理边界，`z12.sun_mass`；若成立，太阳为 1.41–2.13 × 10³⁰ kg）；同一定律在海王星以外或太阳系之外是否成立（推理边界，`z12.law_beyond`）；比 10⁻⁶ 更好的 q（测量边界，`z12.index_precision`：单是 5σ 就有 8.1 × 10⁻⁷，变体再加 2.2 × 10⁻⁷。同类角度测量增加得再多，收效也很慢：σ 只按 1/√N 减小，而且只对独立的误差如此，这里的误差部分地随时间相关（σ 已为此乘了因子 F = 1.4756，与第 10 节的卫星一样由 10 天分箱求得）；变体那部分则完全不会减小。要把半宽从 1.04 × 10⁻⁶ 减半到 0.52 × 10⁻⁶，需要 5σ = 0.52 − 0.22 = 0.30 × 10⁻⁶，即 σ 缩小 8.14 / 2.96 = 2.75 倍，独立位置的数目要增加到 2.75² = 7.6 倍）；比 7% 更好的尺度，那需要测距而不是角度（天文单位的区间 133 463 438–152 958 584 km 中点为 1.4321 亿千米，半宽为 (152.96 − 133.46) / 2 = 9.75 百万千米，9.75 / 143.21 = 6.8%，约 ±7%）。
 
 ## 13. Dialogue with research · 与研究的对话
 
@@ -324,11 +440,15 @@ Not known from this chapter: whether the same law holds beyond Neptune or outsid
 
 **X2 · Z11 不用引力的轨道形状。** Z11 由 2020 年太阳的视大小、不用任何引力定律测得：地球离太阳的最大距离是最小距离的 1.031–1.0371 倍。我们拟合的轨道给出 1.0339910–1.0339940。半长轴为 a、偏心率为 e 的椭圆，最大距离为 a(1 + e)，最小距离为 a(1 − e)，所以比值为 (1 + e)/(1 − e)；取第 7 节未取整的 e = 0.0167115–0.0167129，(1 + 0.0167115)/(1 − 0.0167115) = 1.0339910，(1 + 0.0167129)/(1 − 0.0167129) = 1.0339939，向外写作 1.0339940。两者一致，后者窄约两千倍：两者的宽度分别为 1.0371 − 1.031 = 0.0061 与 1.0339940 − 1.0339910 = 0.0000030，0.0061 / 0.0000030 = 2033。
 
+**X3 · One power inside and outside (amendment 2).** Section 6 fitted one power q for every pair of bodies. That is itself a choice, so we let the data choose between it and the alternative that the outer planets feel a different law: every pull on Jupiter, Saturn, Uranus and Neptune gets the power q + dq, with dq a new free parameter, and everything else is refitted from the amended primary fit. The fit passes every gate of section 5. It gives q = 1.99999999037 ± 1.77 × 10⁻⁷ for the inner bodies and dq = +1.51 × 10⁻⁷ ± 1.05 × 10⁻⁶, so q + dq = 2.00000014 for the outer ones. dq is 1.51 / 10.48 = 0.14σ from zero, and |dq| / 5σ = 1.51 × 10⁻⁷ / (5 × 1.048 × 10⁻⁶ = 5.24 × 10⁻⁶) = 0.029: one power serves both, and the outer planets alone pin their power six times less tightly than the whole fit pins q (1.05 × 10⁻⁶ / 1.77 × 10⁻⁷ = 5.9). This is reported only; q of section 6 is unchanged.
+
+**X3 · 内外是同一个幂次吗（修订 2）。** 第 6 节对每一对天体拟合同一个幂次 q。这本身也是一种选择，所以让数据在它与另一种可能之间挑：外行星受的是另一条定律。木星、土星、天王星、海王星所受的每一个拉力都用幂次 q + dq，dq 是新的自由参数，其余一切从修订后的主拟合出发重新拟合。这个拟合通过第 5 节的全部检验。它给出内侧天体 q = 1.99999999037 ± 1.77 × 10⁻⁷，dq = +1.51 × 10⁻⁷ ± 1.05 × 10⁻⁶，所以外侧天体 q + dq = 2.00000014。dq 离零 1.51 / 10.48 = 0.14σ，|dq| / 5σ = 1.51 × 10⁻⁷ / (5 × 1.048 × 10⁻⁶ = 5.24 × 10⁻⁶) = 0.029：一个幂次对两者都成立；只靠外行星，幂次的限定比整个拟合对 q 的限定松六倍（1.05 × 10⁻⁶ / 1.77 × 10⁻⁷ = 5.9）。只报告；第 6 节的 q 不变。
+
 ## 15. Appendix: this chapter in the certainty ledger · 附录：本章在确定性账本中的形式
 
-Kinds of input: **M** mathematics, **O** observation, **L** a laboratory law (K02 the speed of light; K03 the constant of gravitation, cited), **DER** a certain entry of the ledger, **E** extrapolation, **H** hypothesis. Each certain entry has a Lean 4 module that checks its logical structure and that no E or H premise is needed; the arithmetic is checked by `test_conclusions.py`, and each Lean threshold is bound to the saved results by a `NUM[...]` tag.
+Kinds of input: **M** mathematics, **O** observation, **L** a laboratory law (K02 the speed of light; K03 the constant of gravitation, cited, used only in the frontier entry `z12.sun_mass`), **DER** a certain entry of the ledger, **E** extrapolation, **H** hypothesis. Each certain entry has a Lean 4 module that checks its logical structure and that no E or H premise is needed, and `SunMass.lean` checks the opposite for the Sun's mass: without the E premise the conclusion does not follow; the arithmetic is checked by `test_conclusions.py`, and each Lean threshold is bound to the saved results by a `NUM[...]` tag.
 
-输入的类别：**M** 数学，**O** 观测，**L** 实验室定律（K02 光速；K03 引力常数，引用），**DER** 账本中的确定条目，**E** 外推，**H** 假设。每个确定条目都有一个 Lean 4 模块，检查它的逻辑结构以及不需要任何 E 或 H 前提；算术由 `test_conclusions.py` 核对，每个 Lean 阈值由 `NUM[...]` 标签绑定到保存的结果。
+输入的类别：**M** 数学，**O** 观测，**L** 实验室定律（K02 光速；K03 引力常数，引用，只用于边界条目 `z12.sun_mass`），**DER** 账本中的确定条目，**E** 外推，**H** 假设。每个确定条目都有一个 Lean 4 模块，检查它的逻辑结构以及不需要任何 E 或 H 前提；`SunMass.lean` 对太阳质量检查的是反面：没有那个 E 前提，结论推不出来；算术由 `test_conclusions.py` 核对，每个 Lean 阈值由 `NUM[...]` 标签绑定到保存的结果。
 
 | Entry · 条目 | Kind · 种类 | Section · 章节 | Lean |
 |---|---|---|---|
@@ -338,13 +458,39 @@ Kinds of input: **M** mathematics, **O** observation, **L** a laboratory law (K0
 | `z12.light_time` | certain · 确定 (DER, L, M) | 8 | [LightTime.lean](https://github.com/sudoghut/astrolab/blob/main/studies/015-z12-solar-system-scale-and-gravity/ledger/LightTime.lean) |
 | `z12.au_km` | certain · 确定 (DER, L, M) | 8 | [AuKm.lean](https://github.com/sudoghut/astrolab/blob/main/studies/015-z12-solar-system-scale-and-gravity/ledger/AuKm.lean) |
 | `z12.sun_gm` | certain · 确定 (DER, M) | 9 | [SunGm.lean](https://github.com/sudoghut/astrolab/blob/main/studies/015-z12-solar-system-scale-and-gravity/ledger/SunGm.lean) |
-| `z12.sun_mass` | certain · 确定 (DER, L, M) | 9 | [SunMass.lean](https://github.com/sudoghut/astrolab/blob/main/studies/015-z12-solar-system-scale-and-gravity/ledger/SunMass.lean) |
+| `z12.sun_mass` | inference frontier · 推理边界 (DER, L, M; E) | 9 | [SunMass.lean](https://github.com/sudoghut/astrolab/blob/main/studies/015-z12-solar-system-scale-and-gravity/ledger/SunMass.lean) |
 | `z12.planet_masses` | certain · 确定 (DER, O, M) | 10 | [PlanetMasses.lean](https://github.com/sudoghut/astrolab/blob/main/studies/015-z12-solar-system-scale-and-gravity/ledger/PlanetMasses.lean) |
 | `z12.law_beyond` | inference frontier · 推理边界 (DER; H) | 6, 12 | — |
 | `z12.index_precision` | measurement frontier · 测量边界 | 12 | — |
 | `z12.dlg_de440` | dialogue: proved · 对话：证明 | 13 | — |
 | `z12.dlg_frame_spin` | dialogue: extended · 对话：扩展 | 13 | — |
 | `z12.dlg_perihelion` | dialogue: beyond the frontier · 对话：在边界之外 | 13 | — |
+
+### 15.1 The argument spine in Lean · Lean 中的论证主线
+
+The ledger modules above check each entry's premises and their kinds. The steps from the fitted motion to the scale of the Solar System are also written out, in the chapter's order, in [`spine/Spine/Z12.lean`](https://github.com/sudoghut/astrolab/blob/main/spine/Spine/Z12.lean), in Lean 4 with its mathematics library, Mathlib, as for Z11 (Z11 section 11.1). The fit itself (sections 4–7) is numerical and is not re-done in Lean: its results enter as hypotheses, named after the entries they come from, and the test (`tests/test_spine.py`) checks each assumed interval against `results/orbits.json`.
+
+上面的账本模块检查每个条目的前提及其类别。从拟合出的运动到太阳系尺度的各步，还按本章的顺序写在 [`spine/Spine/Z12.lean`](https://github.com/sudoghut/astrolab/blob/main/spine/Spine/Z12.lean) 中，用 Lean 4 及其数学库 Mathlib，与 Z11 一样（Z11 第 11.1 节）。拟合本身（第 4–7 节）是数值计算，不在 Lean 中重做：它的结果作为假设进入，按所来自的条目命名；测试（`tests/test_spine.py`）把每个假设的区间与 `results/orbits.json` 核对。
+
+**Proved in Lean.** Section 6: equal pull and turning on a circle give n² = μ a^(−(q+1)) (`circular_rate`), so two such bodies satisfy (n₁/n₂)² = (a₂/a₁)^(q+1), and q enters only through the ratio of the radii (`rate_ratio`). Section 8: T = τ a_E × 86 400 s lies in 445.186–510.216 s (`light_time`); AU = c T lies in 133.4–153.0 million km (`au_interval`); the semi-minor axis b = AU √(1 − e²) lies inside Z11's 107.4–185.1 million km (`inside_z11`). Section 9: GM = μ☉ (AU / a_E)³ / 86 400² lies in 9.4 × 10¹⁰–1.42 × 10¹¹ km³ s⁻² (`sun_gm`; π is bounded by Mathlib's 3.141592 < π < 3.141593, and the factor a_E^(2−q), within 2 × 10⁻¹¹ of 1, is left out as in section 9). The final theorem `scale` joins these.
+
+**在 Lean 中证明了的。** 第 6 节：圆周上拉力与转动相等给出 n² = μ a^(−(q+1))（`circular_rate`），所以两个这样的天体满足 (n₁/n₂)² = (a₂/a₁)^(q+1)，q 只通过半径之比进入（`rate_ratio`）。第 8 节：T = τ a_E × 86 400 秒落在 445.186–510.216 秒（`light_time`）；AU = c T 落在 1.334–1.530 亿千米（`au_interval`）；半短轴 b = AU √(1 − e²) 落在 Z11 的 107.4–185.1 百万千米之内（`inside_z11`）。第 9 节：GM = μ☉ (AU / a_E)³ / 86 400² 落在 9.4 × 10¹⁰–1.42 × 10¹¹ km³ s⁻²（`sun_gm`；π 用 Mathlib 的 3.141592 < π < 3.141593 限定，与 1 相差不到 2 × 10⁻¹¹ 的因子 a_E^(2−q) 与第 9 节一样略去）。最终定理 `scale` 把它们连起来。
+
+**What the final theorem still needs.** `scale` has these hypotheses, and no others:
+- `τ`, `aE`, `e`, `T`, `AU`, `b`, `GM`: the quantities themselves.
+- `hτ`: τ = 0.005152550–0.005905184 days per U (DER `z12.light_time`, section 8).
+- `haE`, `he`: a_E = 1.00001299–1.00001383 U and e = 0.016711–0.016713 (DER `z12.earth_orbit`, section 7).
+- `hT`, `hAU`, `hb`, `hGM`: the definitions of T, the AU, the semi-minor axis and GM, as written in sections 8 and 9.
+
+No hypothesis is a laboratory G or a mass: the spine stops at GM, where the certain chain stops.
+
+**最终定理还需要什么。** `scale` 有下面这些假设，没有别的：
+- `τ`、`aE`、`e`、`T`、`AU`、`b`、`GM`：量本身。
+- `hτ`：τ = 0.005152550–0.005905184 天/U（DER `z12.light_time`，第 8 节）。
+- `haE`、`he`：a_E = 1.00001299–1.00001383 U，e = 0.016711–0.016713（DER `z12.earth_orbit`，第 7 节）。
+- `hT`、`hAU`、`hb`、`hGM`：T、天文单位、半短轴与 GM 的定义，如第 8、9 节所写。
+
+没有哪个假设是实验室的 G 或质量：主线停在 GM，确定的推理链也停在那里。
 
 ## 16. The data of this chapter, open to explore · 本章的数据，公开供你探索
 
@@ -635,3 +781,5 @@ Changes of result only; how each came about is in the [log](https://github.com/s
 
 - 2026-12-25: first results. From the USNO transit-circle places of 1977–1995 and the CMC places of five moons, with amendment 1: q = 1.99999896–2.00000104; the AU 133.4–153.0 million km; the Sun's mass 1.41–2.13 × 10³⁰ kg; planet masses by two routes that agree. The pre-registered configuration stopped at gate (b), the 1.5″ limit on a group's scatter (section 5), and is reported. Knowledge block K03 verified as a measurement.
   2026-12-25：首批结果。由 USNO 1977–1995 年的子午环位置与 CMC 中五颗卫星的位置，含修订 1：q = 1.99999896–2.00000104；天文单位 1.334–1.530 亿千米；太阳质量 1.41–2.13 × 10³⁰ kg；两条路线相互一致的行星质量。预注册配置停在检验 (b)，即每组离散不超过 1.5 角秒的上限（第 5 节），如实报告。知识块 K03 作为测量得到核实。
+- 2026-12-26: amendment 2. The orbits measure only G M, so the laboratory G applied to the Sun is an extrapolation: the Sun's mass in kilograms (1.41–2.13 × 10³⁰ kg if it holds) and the planets' masses in kilograms move to the inference frontier; the Sun's GM and the planets' mass ratios stay certain. Exploration X3 (one power inside and outside) added.
+  2026-12-26：修订 2。轨道只测得 G M，所以把实验室的 G 用到太阳上是外推：以千克计的太阳质量（若成立，为 1.41–2.13 × 10³⁰ kg）与行星质量移到推理边界；太阳的 GM 与行星质量比仍为确定。新增探索 X3（内外是同一个幂次吗）。

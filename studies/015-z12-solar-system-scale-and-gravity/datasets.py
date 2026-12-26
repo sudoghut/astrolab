@@ -750,3 +750,133 @@ TABLES = [
         "build": build_gates,
     },
 ]
+
+
+# ------------------------------------------------------------------------------------------------ the data in the article
+# User decision 2026-12-26 (AGENTS.md, open datasets): each step of the article that uses data names its table and
+# columns, how to reproduce the article's numbers from them, and what to change to explore.
+def _s(en, zh):
+    return {"en": en, "zh": zh}
+
+
+USES = [
+    {"id": "fit-judged",
+     "tables": {"transit_circle_residuals": ["body", "telescope", "t_tt_d", "resid_ra_arcsec", "resid_dec_arcsec",
+                                             "status_ra", "status_dec"],
+                "gate_scatter": ["configuration", "set_name", "sigma_g_arcsec", "clipped_fraction", "passes_set_gate"]},
+     "reproduce": [
+         _s("Group `transit_circle_residuals` by `body`, `telescope` and coordinate, keep the rows whose `status_ra` "
+            "(or `status_dec`) is `used`, and take σ = 1.4826 × the median of the absolute residuals. Compare with "
+            "`sigma_g_arcsec` of `gate_scatter` for `configuration` = `amend1`.",
+            "把 `transit_circle_residuals` 按 `body`、`telescope` 与坐标分组，保留 `status_ra`（或 `status_dec`）为 `used` 的行，"
+            "取 σ = 1.4826 × 残差绝对值的中位数。与 `gate_scatter` 中 `configuration` = `amend1` 的 `sigma_g_arcsec` 比较。"),
+         _s("Count the clipped coordinates: 5 of 15 804 (0.03 %) in the amended configuration; every set has "
+            "`passes_set_gate` true and the largest σ is 0.88″.",
+            "数被剔除的坐标：修订后的配置中 15 804 个里有 5 个（0.03%）；每个集合的 `passes_set_gate` 都为真，最大的 σ 是 0.88″。"),
+         _s("Now take `configuration` = `prereg`: the Black Birch Mars right ascensions have σ = 2.62″, above the "
+            "1.5″ gate. That is the stop of section 5.",
+            "再看 `configuration` = `prereg`：Black Birch 火星赤经的 σ = 2.62″，超过 1.5″ 的闸门。这就是第 5 节的停止。")],
+     "explore": [
+         _s("Plot the Black Birch right-ascension residuals against `t_tt_d`. Is the pattern a constant offset in time, "
+            "as amendment 1 assumes, or does it drift?",
+            "把 Black Birch 赤经残差对 `t_tt_d` 作图。图形是时间上的常数偏移（修订 1 的假定），还是在漂移？"),
+         _s("Compute each body's rms in 10-day bins. Where are the residuals correlated in time, and by how much does "
+            "that inflate σ (the factor F of section 12)?",
+            "按 10 天分箱计算每个天体的均方根。残差在哪里随时间相关，它使 σ 放大多少（第 12 节的因子 F）？")]},
+    {"id": "power",
+     "tables": {"fit_parameters": ["name", "value", "sigma", "delta", "delta_variant", "interval_lo", "interval_hi"]},
+     "reproduce": [
+         _s("Take the row with `name` = `q`: `value` = 1.9999999992, `sigma` = 1.6287 × 10⁻⁷, `delta` = 2.22 × 10⁻⁷ "
+            "from `delta_variant` V4.",
+            "取 `name` = `q` 的行：`value` = 1.9999999992，`sigma` = 1.6287 × 10⁻⁷，`delta` = 2.22 × 10⁻⁷，来自 `delta_variant` V4。"),
+         _s("The interval is value ± (5 × sigma + delta) = 1.9999999992 ± 1.036 × 10⁻⁶, rounded outward to "
+            "1.99999896–2.00000104; compare with `interval_lo` and `interval_hi`.",
+            "区间是 value ± (5 × sigma + delta) = 1.9999999992 ± 1.036 × 10⁻⁶，向外取整为 1.99999896–2.00000104；"
+            "与 `interval_lo`、`interval_hi` 比较。"),
+         _s("The star frame's turning: the rows `rot.x`, `rot.y`, `rot.z` (radians per day) times 206 264.8″ per radian "
+            "and 365.25 days per year, each ± (5 sigma + delta), give the three components of section 6.",
+            "恒星参考架的转动：`rot.x`、`rot.y`、`rot.z` 三行（弧度每天）乘以每弧度 206 264.8″ 与每年 365.25 天，"
+            "各取 ± (5 sigma + delta)，得到第 6 节的三个分量。")],
+     "explore": [
+         _s("Use the fitted starting states (rows `Mercury.x` … `Neptune.vz`) to compute each planet's semi-major axis "
+            "and period, and fit log(period) against log(a). Is the slope (q + 1)/2 = 1.5?",
+            "用拟合出的初始状态（`Mercury.x` … `Neptune.vz` 各行）算出每颗行星的半长轴与周期，对 log(周期) 与 log(a) "
+            "作直线拟合。斜率是否等于 (q + 1)/2 = 1.5？"),
+         _s("How much of q's width is σ and how much the variants? What would halving σ buy (section 12)?",
+            "q 的宽度中有多少来自 σ，多少来自变体？把 σ 减半能换来什么（第 12 节）？")]},
+    {"id": "earth-orbit",
+     "tables": {"earth_path": ["t_tt_d", "x_u", "y_u", "z_u", "r_u", "h_u2_per_d"]},
+     "reproduce": [
+         _s("For each year take the largest and smallest `r_u`; a is half their sum, averaged over the years "
+            "(1.00001341 U), and e is (largest − smallest) / (largest + smallest) (0.016712192).",
+            "每年取 `r_u` 的最大值与最小值；a 是两者和的一半，再对各年平均（1.00001341 U）；e = (最大 − 最小) ÷ (最大 + 最小)（0.016712192）。"),
+         _s("`h_u2_per_d` is |r × v|, twice the rate of sweeping area. Its (largest − smallest) / mean is "
+            "2.3819 × 10⁻⁵: Kepler's second law, measured.",
+            "`h_u2_per_d` 是 |r × v|，即扫面积速率的两倍。它的 (最大 − 最小) ÷ 平均 = 2.3819 × 10⁻⁵：开普勒第二定律，测得。"),
+         _s("Fit one ellipse with the Sun at a focus to (`x_u`, `y_u`, `z_u`) and take the largest distance of the path "
+            "from it: 4.8565 × 10⁻⁵ U, the 7820 km of section 7 after 5σ, the variants and the length of U.",
+            "对 (`x_u`, `y_u`, `z_u`) 拟合一个以太阳为焦点的椭圆，取路径偏离它的最大距离：4.8565 × 10⁻⁵ U，"
+            "加上 5σ、变体并换成 U 的长度后就是第 7 节的 7820 千米。")],
+     "explore": [
+         _s("Plot the departure from the ellipse against time and look for Venus's synodic period (584 d) and "
+            "Jupiter's (399 d). Which planet bends the Earth's path most?",
+            "把偏离椭圆的量对时间作图，找金星的会合周期（584 天）与木星的会合周期（399 天）。哪颗行星使地球路径弯得最多？"),
+         _s("Compute (1 + e)/(1 − e) and compare with Z11's gravity-free 1.031–1.0371 from the Sun's apparent size.",
+            "计算 (1 + e)/(1 − e)，与 Z11 由太阳视大小、不用引力得到的 1.031–1.0371 比较。")]},
+    {"id": "light-time",
+     "tables": {"fit_parameters": ["name", "value", "sigma", "delta", "delta_variant"],
+                "transit_circle_residuals": ["body", "geocentric_distance_u", "light_time_min", "resid_ra_arcsec"]},
+     "reproduce": [
+         _s("Take the row `name` = `tau`: 0.005528867 ± 0.000041574 days per U, `delta` 0.000168446 from V5. "
+            "Its interval is 0.005152550–0.005905184.",
+            "取 `name` = `tau` 的行：每 U 0.005528867 ± 0.000041574 天，`delta` 为 0.000168446，来自 V5。区间 0.005152550–0.005905184。"),
+         _s("Multiply by the Earth's semi-major axis (1.00001299–1.00001383 U, section 7) and 86 400 s: T = 445.186–"
+            "510.215 s; times c = 299 792.458 km/s, AU = 133.46–152.96 million km.",
+            "乘以地球半长轴（1.00001299–1.00001383 U，第 7 节）与 86 400 秒：T = 445.186–510.215 秒；乘以 "
+            "c = 299 792.458 km/s，天文单位 = 1.3346–1.5296 亿千米。"),
+         _s("`light_time_min` is τ × `geocentric_distance_u` × 1440: from 2.1 min (Venus) to 4.0 h (Neptune), and 7.8–8.1 min for the Sun.",
+            "`light_time_min` 是 τ × `geocentric_distance_u` × 1440：从 2.1 分钟（金星）到 4.0 小时（海王星），太阳为 7.8–8.1 分钟。")],
+     "explore": [
+         _s("For Mars, plot `resid_ra_arcsec` against `geocentric_distance_u`. Is any trend left that a different τ "
+            "would remove? How large is it compared with the 0.7″ that section 8's simplified model leaves after the orbits absorb what they can?",
+            "对火星，把 `resid_ra_arcsec` 对 `geocentric_distance_u` 作图。还剩下换一个 τ 就能去掉的趋势吗？"
+            "它与第 8 节简化模型在轨道吸收之后剩下的 0.7″ 相比有多大？"),
+         _s("Drop the single-limb observations (variant V5) and see how τ moves; why does this one choice matter most?",
+            "去掉单边缘观测（变体 V5），看 τ 怎样移动；为什么偏偏这个选择影响最大？")]},
+    {"id": "moons",
+     "tables": {"moon_fits": ["moon", "planet", "period_d", "a_u", "mu_ratio", "mu_ratio_sigma", "delta_variants",
+                              "floor", "interval_lo", "interval_hi"]},
+     "reproduce": [
+         _s("Callisto: `period_d` = 16.69051, `a_u` = 0.01258485. n = 2π / 16.69051 = 0.3764526 rad/d, and "
+            "n² a³ = 2.82465 × 10⁻⁷ U³ d⁻²; divide by μ☉ = (2π/365.25)² = 2.9592339 × 10⁻⁴ to get `mu_ratio` = 9.5452 × 10⁻⁴.",
+            "木卫四：`period_d` = 16.69051，`a_u` = 0.01258485。n = 2π ÷ 16.69051 = 0.3764526 弧度/天，n² a³ = "
+            "2.82465 × 10⁻⁷ U³ d⁻²；除以 μ☉ = (2π/365.25)² = 2.9592339 × 10⁻⁴ 得 `mu_ratio` = 9.5452 × 10⁻⁴。"),
+         _s("The interval is `mu_ratio` ± (5 × `mu_ratio_sigma` + `delta_variants` + `floor`), with the floor 10⁻⁴ of "
+            "the value: 9.53861–9.55182 × 10⁻⁴ for Callisto. Where a planet has two moons, the planet's interval is the "
+            "overlap.",
+            "区间是 `mu_ratio` ± (5 × `mu_ratio_sigma` + `delta_variants` + `floor`)，floor 为值的 10⁻⁴：木卫四为 "
+            "9.53861–9.55182 × 10⁻⁴。一颗行星有两颗卫星时，行星的区间取两者的重叠。")],
+     "explore": [
+         _s("Compare each moon's n² a³ with its planet's route-(a) ratio in `fit_parameters` (rows `mu.Jupiter`, "
+            "`mu.Saturn`, `mu.Uranus`). Which route is narrower, and why?",
+            "把每颗卫星的 n² a³ 与 `fit_parameters` 中该行星的路线 (a) 比值（`mu.Jupiter`、`mu.Saturn`、`mu.Uranus` 各行）比较。"
+            "哪条路线更窄，为什么？"),
+         _s("Kepler's third law with two moons of one planet: does (period ratio)² equal (a ratio)³ to within the "
+            "errors?",
+            "用同一颗行星的两颗卫星检验开普勒第三定律：(周期之比)² 是否在误差内等于 (a 之比)³？")]},
+    {"id": "widths",
+     "tables": {"variant_shifts": ["variant", "change", "parameter", "shift_sigma", "variant_passes"]},
+     "reproduce": [
+         _s("Sort the rows by |`shift_sigma`|. The largest are V5 on Mercury's mass ratio (11.6σ), V6 on Mars's "
+            "(7.2σ) and the Earth–Moon pair's (5.6σ), and V5 on τ (4.1σ).",
+            "按 |`shift_sigma`| 排序。最大的是 V5 对水星质量比（11.6σ）、V6 对火星（7.2σ）与地月（5.6σ），以及 V5 对 τ（4.1σ）。"),
+         _s("For each `parameter` the largest |shift| over the variants is the δ added to 5σ in every stated interval.",
+            "对每个 `parameter`，各变体中最大的 |shift| 就是每个陈述区间在 5σ 之外再加的 δ。")],
+     "explore": [
+         _s("Which parameters are limited by σ and which by a variant? Make the list, and say what new data would "
+            "narrow each.",
+            "哪些参数受 σ 限制，哪些受某个变体限制？列出来，并说明什么新数据能使每一个变窄。"),
+         _s("V6 moves Mars and the Earth–Moon pair onto the IAU values while Ceres's own fitted mass is negative. What "
+            "does that say about what the primary fit's μ for Mars contains?",
+            "V6 把火星与地月移到 IAU 值上，而谷神星自己的拟合质量是负的。这说明主拟合中火星的 μ 包含了什么？")]},
+]

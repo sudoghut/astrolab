@@ -39,7 +39,7 @@ def test_tables_build_with_declared_columns(study):
 
 
 # Studies whose article is still to be rewritten with the data woven in; each names its TODO entry.
-NOT_YET_WOVEN = {"015-z12-solar-system-scale-and-gravity": "T-117: Z12 rewrite weaves its data into the body"}
+NOT_YET_WOVEN: dict[str, str] = {}
 
 
 @pytest.mark.parametrize("study", STUDIES, ids=lambda p: p.name)

@@ -31,6 +31,11 @@ SOURCES = ["lakefile.toml", "lean-toolchain", "lake-manifest.json", "Spine.lean"
 Z11_RESULTS = ROOT / "studies" / "014-z11-sky-geometry-and-time" / "results" / "aberration_loop.json"
 Z11_WIKI = ROOT / "docs" / "wiki" / "Study-014-z11-sky-geometry-and-time.md"
 
+Z12_RESULTS = ROOT / "studies" / "015-z12-solar-system-scale-and-gravity" / "results" / "orbits.json"
+Z12_WIKI = ROOT / "docs" / "wiki" / "Study-015-z12-solar-system-scale-and-gravity.md"
+# Hypotheses of Z12.scale, in order; the wiki's appendix names each (section 15.1).
+Z12_HYPS = ["τ", "aE", "e", "T", "AU", "b", "GM", "hτ", "haE", "he", "hT", "hAU", "hb", "hGM"]
+
 # Hypotheses of Z11.sun_distance, in order; the wiki's appendix names each (section 11.1).
 Z11_HYPS = ["ScaleGood", "InstrumentSteady", "hscale", "hinst", "L", "P", "v", "K", "Pyr", "s", "D",
             "hrel", "hK", "hP", "hρ", "hid"]
@@ -80,6 +85,7 @@ def audit_output():
 
 def test_spine_only_standard_axioms(audit_output):
     assert "AUDIT Spine.Z11:" in audit_output
+    assert "AUDIT Spine.Z12:" in audit_output
     assert "non-standard axiom" not in audit_output
 
 
@@ -118,3 +124,39 @@ def test_z11_loop_bounds_match_results():
     assert "arcsec 14.95 ≤ κ ∧ κ ≤ arcsec 25.17" in src
     r = json.loads(Z11_RESULTS.read_text(encoding="utf-8"))
     assert r["kappa_lo"] >= 14.95 and r["kappa_hi"] <= 25.17
+
+
+def test_z12_final_hypotheses_are_the_named_ones(audit_output):
+    m = re.search(r"HYPS Z12\.scale: \[(.*?)\]", audit_output)
+    assert m, audit_output
+    assert [h.strip() for h in m.group(1).split(",")] == Z12_HYPS
+
+
+def test_z12_wiki_appendix_names_every_hypothesis():
+    text = Z12_WIKI.read_text(encoding="utf-8")
+    sec = text[text.index("### 15.1"):text.index("## 16.")]
+    for h in Z12_HYPS[7:]:
+        assert f"`{h}`" in sec, f"wiki section 15.1 does not name the spine hypothesis {h}"
+    for name in ("scale", "circular_rate", "rate_ratio", "light_time", "au_interval", "inside_z11", "sun_gm"):
+        assert f"`{name}`" in sec, f"wiki section 15.1 does not name the theorem {name}"
+        assert re.search(rf"\btheorem {name}\b", (SPINE / "Spine" / "Z12.lean").read_text(encoding="utf-8"))
+
+
+def test_z12_bounds_match_results():
+    """The intervals Z12.lean assumes (tau, a_E, e) contain the study's stated intervals, and the derived bounds
+    (T, AU, GM) contain the study's."""
+    src = (SPINE / "Spine" / "Z12.lean").read_text(encoding="utf-8")
+    for frag in ("0.005152550 ≤ τ ∧ τ ≤ 0.005905184", "1.00001299 ≤ aE ∧ aE ≤ 1.00001383",
+                 "0.016711 ≤ e ∧ e ≤ 0.016713", "445.186 ≤ T ∧ T ≤ 510.216", "133.4e6 ≤ AU ∧ AU ≤ 153.0e6"):
+        assert frag in src, frag
+    r = json.loads(Z12_RESULTS.read_text(encoding="utf-8"))
+    tau = r["parameters"]["tau"]
+    assert 0.005152550 <= tau["lo"] + 1e-9 and tau["hi"] <= 0.005905184 + 1e-9
+    s3 = r["S3"]
+    for key, lo, hi in (("a_E", 1.00001299, 1.00001383), ("e_E", 0.016711, 0.016713)):
+        v, sg = s3["primary"][key], s3["sigma"][key]
+        d = max(abs(x[key] - v) for x in s3["by_variant"].values())
+        assert lo <= v - 5 * sg - d and v + 5 * sg + d <= hi, key
+    assert 445.186 <= r["S4"]["T_lo_s"] and r["S4"]["T_hi_s"] <= 510.216
+    assert 133.4e6 <= r["S4"]["AU_lo_km"] and r["S4"]["AU_hi_km"] <= 153.0e6
+    assert 9.4e10 <= r["S5"]["GM_lo"] and r["S5"]["GM_hi"] <= 1.42e11
