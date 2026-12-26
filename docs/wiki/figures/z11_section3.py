@@ -134,50 +134,38 @@ def fig_sky_turns() -> str:
 
 
 def fig_two_days() -> str:
-    """3.1b: why a sidereal day is shorter than a solar day (sped-up year of 4 solar days)."""
-    T, n_solar = 20.0, 4                     # one sped-up year: 4 solar days = 5 turns against the stars
+    """3.1b: why a stellar day is shorter than the day from noon to noon (sped-up year of 4 noons).
+    Model-neutral: only what is seen, the sky turning and the Sun drifting east among the stars."""
+    T, n_solar = 20.0, 4                     # one sped-up year: 4 noons = 5 turns of the sky against the stars
     hold = 2.0                               # the year ends on its result: hold the final counts
     frac = T / (T + hold)                    # fraction of the cycle that is motion
-    cx, cy, R = 280.0, 222.0, 130.0
-    body = [S.circle(cx, cy, R, stroke=S.GUIDE_2, w=S.W_GUIDE, dash=S.DASH_GUIDE), S.sun(cx, cy)]
-    body.append(S.inline(cx, cy + 40, "Sun", "太阳", anchor="middle", cls="nt"))
-    # distant stars far to the left: parallel rays
-    for dy in (-50, 0, 50):
-        body.append(S.line(40, cy + dy, 96, cy + dy, S.INK_2, w=S.W_LINE, head="ink"))
-    for k, (t_, c_) in enumerate((("Light from a distant star, far to the left, arrives", "nt"),
-                                  ("from the same direction anywhere on the orbit.", "nt"),
-                                  ("远方恒星（在左边很远处）射来的光，", "zh"),
-                                  ("在轨道上任何位置都从同一方向射来。", "zh"))):
-        body.append(S.text(36, 34 + 16 * k + (4 if k >= 2 else 0), t_, c_))
-
-    def ghost(t_frac, kind):
-        phi = 360 * t_frac
-        ex, ey = S.polar(cx, cy, R, phi)
-        beta = 180 + 360 * (n_solar + 1) * t_frac
-        tx, ty = S.polar(ex, ey, 20, beta)
-        col = S.STAR if kind == "star" else S.SUN
-        return (S.circle(ex, ey, 7, stroke=S.GUIDE_2, w=S.W_GUIDE)
-                + S.line(ex, ey, tx, ty, col, w=S.W_LINE, extra=' stroke-opacity="0.55"'))
-
-    for k in range(1, n_solar + 1):
-        body.append(ghost(k / (n_solar + 1), "star"))
-    for k in range(1, n_solar):
-        body.append(ghost(k / n_solar, "sun"))
-    css = S.spin("orbit", T, -1, hold) + S.spin("earthspin", T, -n_solar, hold)
-    earth_g = (S.earth(0, 0, 9) + S.line(0, 0, -26, 0, S.ACCENT, w=S.W_EMPH)
-               + S.circle(-26, 0, 3.2, fill=S.ACCENT))
-    body.append(f'<g transform="translate({cx} {cy})"><g class="anim orbit"><g transform="translate({R} 0)">'
-                f'<g class="anim earthspin">{earth_g}</g></g></g></g>')
+    cx, cy, R = 230.0, 250.0, 150.0
+    body = [S.circle(cx, cy, R, stroke=S.GUIDE_2, w=S.W_GUIDE, dash=S.DASH_GUIDE)]
+    # the meridian: fixed to the ground, from the pole (centre) to the top
+    body.append(S.line(cx, cy, cx, cy - R - 24, S.ACCENT, w=S.W_EMPH))
+    body.append(S.circle(cx, cy, 3.2, fill=S.ACCENT))
+    body.append(S.inline(cx + 8, cy - R - 14, "meridian", "子午线", cls="nt"))
+    body.append(S.inline(cx + 8, cy + 18, "pole of the sky", "天极", cls="nt"))
+    for k, (t_, c_) in enumerate((("Looking up at the pole of the sky. The sky", "nt"),
+                                  ("turns, carrying the star; the Sun turns", "nt"),
+                                  ("with it but drifts east, so it is back later.", "nt"),
+                                  ("仰望天极。天空在转，带着恒星；", "zh"),
+                                  ("太阳也随天空转，但在恒星间往东挪，", "zh"),
+                                  ("所以回到子午线晚一点。", "zh"))):
+        body.append(S.text(468, 22 + 16 * k + (4 if k >= 3 else 0), t_, c_))
+    css = S.spin("skyspin", T, -(n_solar + 1), hold) + S.spin("sunspin", T, -n_solar, hold)
+    body.append(f'<g transform="translate({cx} {cy})"><g class="anim skyspin">'
+                f'{S.star_icon(0, -R, r=9)}</g></g>')
+    body.append(f'<g transform="translate({cx} {cy})"><g class="anim sunspin">'
+                f'{S.sun(0, -R + 30, r=11)}</g></g>')
     # legend + counters on the right
     lx = 468
-    body.append(S.earth(lx + 11, 52, 7))
-    body.append(S.inline(lx + 32, 57, "Earth", "地球", cls="nt"))
-    body.append(S.line(lx, 92, lx + 22, 92, S.ACCENT, w=S.W_EMPH) + S.circle(lx, 92, 3.2, fill=S.ACCENT))
-    body.append(S.bilabel(lx + 32, 96, "an observer's meridian", "观测者所在的子午方向", cls="nt"))
-    body.append(S.line(lx, 132, lx + 22, 132, S.STAR, w=S.W_LINE, extra=' stroke-opacity="0.55"'))
-    body.append(S.bilabel(lx + 32, 136, "faces the star again: 1 sidereal day", "再次对准恒星：1 个恒星日", cls="nt"))
-    body.append(S.line(lx, 172, lx + 22, 172, S.SUN, w=S.W_LINE, extra=' stroke-opacity="0.55"'))
-    body.append(S.bilabel(lx + 32, 176, "faces the Sun again: 1 solar day", "再次对准太阳：1 个太阳日", cls="nt"))
+    body.append(S.star_icon(lx + 11, 132, r=8))
+    body.append(S.bilabel(lx + 32, 136, "a star: back on the meridian", "恒星：回到子午线", cls="nt"))
+    body.append(S.bilabel(lx + 32, 168, "after 1 stellar day", "要 1 个恒星日", cls="nt"))
+    body.append(S.sun(lx + 11, 208, r=9))
+    body.append(S.bilabel(lx + 32, 212, "the Sun: back on the meridian", "太阳：回到子午线", cls="nt"))
+    body.append(S.bilabel(lx + 32, 244, "after 1 day from noon to noon", "要从正午到正午的 1 天", cls="nt"))
 
     def counter(x, y, n_events, label_en, label_zh, cls_prefix):
         out = [S.bilabel(x, y, label_en, label_zh, cls="nt")]
@@ -193,18 +181,19 @@ def fig_two_days() -> str:
     extra_css = ""
     for x, n, en, zh, p in ((lx, n_solar + 1, "turns against the stars", "相对恒星转过的圈数", "cs"),
                             (lx + 150, n_solar, "noons", "正午次数", "cn")):
-        items = counter(x, 238, n, en, zh, p)
+        items = counter(x, 286, n, en, zh, p)
         body.append(items[0])
         for c, t in items[1:]:
             extra_css += c
             body.append(t)
-    body.append(S.bilabel(lx, 320, "Sped up: 4 days a year, 5 turns.", "加速演示：一年 4 天，转 5 圈。", cls="nt"))
-    body.append(S.bilabel(lx, 356, "Real: 365.256 days, 366.256 turns.", "真实的一年：365.256 天，366.256 圈。", cls="nt"))
-    return S.doc(420, "\n".join(body), css=css + extra_css, defs=S.SUN_DEFS,
-                 title="Why a sidereal day is shorter than a solar day",
-                 desc=("Top-down animation: the Earth orbits the Sun while spinning. In a sped-up year of four "
-                       "solar days the Earth turns five times relative to the distant stars, so each turn "
-                       "against the stars is shorter than the time from noon to noon."))
+    body.append(S.bilabel(lx, 368, "Sped up: 4 noons a year, 5 turns.", "加速演示：一年 4 次正午，转 5 圈。", cls="nt"))
+    body.append(S.bilabel(lx, 404, "Measured: 365.3 noons, 366.3 turns.", "实测：365.3 次正午，366.3 圈。", cls="nt"))
+    return S.doc(440, "\n".join(body), css=css + extra_css, defs=S.SUN_DEFS,
+                 title="Why a stellar day is shorter than the day from noon to noon",
+                 desc=("Animation looking up at the pole of the sky: the sky turns, carrying a star and the Sun, "
+                       "while the Sun drifts east among the stars. In a sped-up year of four noons the star "
+                       "crosses the meridian five times, so each turn against the stars is shorter than the "
+                       "time from noon to noon."))
 
 
 # Bright stars near the ecliptic, approximate J2000 ecliptic longitude and latitude (deg), V magnitude.
@@ -354,21 +343,23 @@ def fig_sun_speed(lons) -> str:
 
 
 def fig_parallax_vs_aberration() -> str:
-    """3.3a: a star near the ecliptic pole; what parallax would do versus what aberration does."""
+    """4.4a: picture 2 of section 4.4 (the observer goes round a resting Sun), for a star near the pole of the
+    Sun's path: the shift a changing viewpoint would give versus the tilt of a changing velocity. A prediction,
+    drawn before the data are compared."""
     T = 16.0
     body, css = [], ""
     # left, top: the orbit seen from the star's side (from the north ecliptic pole); lambda = 0 to the right
     cx, cy, R = 150.0, 196.0, 80.0
-    body.append(S.bilabel(24, 42, "Top view, from the star's side", "俯视：从恒星那一侧往下看",
+    body.append(S.bilabel(24, 42, "Picture 2, from the star's side", "图像 2，从恒星那一侧往下看",
                           cls="lb", gap=18))
     body.append(S.circle(cx, cy, R, stroke=S.GUIDE_2, w=S.W_GUIDE, dash=S.DASH_GUIDE))
     body.append(S.sun(cx, cy, 10))
     for m, lam_sun in ((0, 280.0), (3, 11.0), (6, 100.0), (9, 188.0)):  # approx. Sun longitude on the 1st
         ex, ey = S.polar(cx, cy, R + 18, lam_sun - 180)
         body.append(S.text(ex, ey + 4, f"{MONTHS_EN[m]} {MONTHS_ZH[m]}", "nt", "middle"))
-    start = 280.0 - 180.0  # Earth's heliocentric longitude on 1 January
+    start = 280.0 - 180.0  # the observer's longitude seen from the Sun on 1 January (picture 2)
     css += S.spin("orb", T, -1)
-    earth_g = (S.line(-R + 12, 0, -2, 0, S.ALT, w=S.W_LINE, dash=S.DASH_ALT)  # position: Sun -> Earth
+    earth_g = (S.line(-R + 12, 0, -2, 0, S.ALT, w=S.W_LINE, dash=S.DASH_ALT)  # position: Sun -> observer
                + S.line(0, 0, 0, -38, S.ACCENT, w=S.W_EMPH, head="accent")   # velocity: ccw tangent
                + S.earth(0, 0, 7))
     body.append(f'<g transform="translate({cx} {cy})"><g transform="rotate({-start})"><g class="anim orb">'
@@ -385,10 +376,10 @@ def fig_parallax_vs_aberration() -> str:
         body.append(S.earth(ex, oy, 5))
     body.append(S.star_icon(cx, sy, 9))
     body.append(S.inline(cx + 16, sy + 5, "the star", "那颗星", cls="lb"))
-    body.append(S.text(24, oy + 32, "orbit edge-on · 轨道侧面", "nt"))
-    body.append(S.text(24, oy + 52, "The star is near the ecliptic pole, much", "nt"))
-    body.append(S.text(24, oy + 68, "farther away than drawn (not to scale).", "nt"))
-    body.append(S.text(24, oy + 84, "星在黄极附近，实际远得多（未按比例）。", "nt"))
+    body.append(S.text(24, oy + 32, "the path edge-on · 路径侧面", "nt"))
+    body.append(S.text(24, oy + 52, "The star is near the pole of the Sun's path,", "nt"))
+    body.append(S.text(24, oy + 68, "much farther than drawn (not to scale).", "nt"))
+    body.append(S.text(24, oy + 84, "星在太阳路径的极附近，实际远得多（未按比例）。", "nt"))
 
     def loop_panel(px, py, title_en, title_zh, offset_deg, col, dash, note_en, note_zh, cls):
         r = 62
@@ -403,31 +394,30 @@ def fig_parallax_vs_aberration() -> str:
         out.append(S.star_icon(px, py, 8))
         return out
 
-    body += loop_panel(410, 196, "If it were parallax", "假如是视差", 180, S.ALT, S.DASH_ALT,
-                       "shift: away from where Earth is", "与地球位置方向相反", "plx")
-    body += loop_panel(612, 196, "Aberration (observed)", "光行差（实际观测）", 90, S.ACCENT, None,
-                       "shift: where Earth is going", "跟随地球运动的方向", "abr")
+    body += loop_panel(410, 196, "Changing viewpoint: 0°", "视点改变：0°", 180, S.ALT, S.DASH_ALT,
+                       "shift: against where the observer is", "与观测者位置方向相反", "plx")
+    body += loop_panel(612, 196, "Changing velocity: −90°", "速度改变：−90°", 90, S.ACCENT, None,
+                       "shift: where the observer is going", "跟随观测者运动的方向", "abr")
     body.append(S.line(318, 322, 700, 322, S.GUIDE, w=S.W_GUIDE))
     body.append(S.star_icon(328, 341, 7))
     body.append(S.inline(342, 346, "the star's average position", "星的平均位置", cls="nt"))
     body.append(S.circle(328, 363, 5, fill=S.INK_2))
     body.append(S.inline(342, 367, "where the star appears", "它看上去的位置", cls="nt"))
     body.append(S.text(318, 394, "Loops use the top view's orientation;", "nt"))
-    body.append(S.text(318, 410, "looking up from Earth they are mirror-reversed.", "nt"))
-    body.append(S.text(318, 426, "两个圈按俯视图的方向画；从地球仰望时左右相反。", "nt"))
+    body.append(S.text(318, 410, "looking up, they are mirror-reversed.", "nt"))
+    body.append(S.text(318, 426, "两个圈按俯视图的方向画；仰望时左右相反。", "nt"))
     body.append(S.line(318, 450, 340, 450, S.ALT, w=S.W_LINE, dash=S.DASH_ALT))
-    body.append(S.inline(348, 454, "where Earth is", "地球的位置", cls="nt"))
+    body.append(S.inline(348, 454, "where the observer is", "观测者的位置", cls="nt"))
     body.append(S.line(318, 472, 340, 472, S.ACCENT, w=S.W_EMPH, head="accent"))
-    body.append(S.inline(348, 476, "where Earth is going", "地球运动的方向", cls="nt"))
-    body.append(S.text(318, 516, "Same star, same year: the dots stay 90° apart.", "lb"))
-    body.append(S.text(318, 534, "同一颗星、同一年：两个点始终相差 90°，即三个月。", "zh"))
+    body.append(S.inline(348, 476, "where the observer is going", "观测者运动的方向", cls="nt"))
+    body.append(S.text(318, 516, "Same picture, same star: the dots stay 90° apart.", "lb"))
+    body.append(S.text(318, 534, "同一图像、同一颗星：两个点始终相差 90°，即三个月。", "zh"))
     return S.doc(556, "\n".join(body), css=css, defs=S.SUN_DEFS,
-                 title="Parallax versus aberration for a star near the ecliptic pole",
-                 desc=("Animation: a top view of the Earth's orbit, looking down from the side of a star near the "
-                       "ecliptic pole, and a side view showing that star far above the orbit. Two loops show "
-                       "the star's yearly shift around its average position: parallax would follow the Earth's "
-                       "position, while the observed aberration follows the Earth's direction of motion, a "
-                       "quarter of a year ahead."))
+                 title="Picture 2: a changing viewpoint versus a changing velocity",
+                 desc=("Animation of picture 2 of section 4.4: an observer going round a resting Sun, seen from the side "
+                       "of a star near the pole of the Sun's path, and a side view. Two loops show the star's "
+                       "predicted yearly shift: a changing viewpoint (parallax) follows the observer's position, "
+                       "a changing velocity (the tilt) follows its direction of motion, a quarter of a year apart."))
 
 
 def fig_loop_shapes() -> str:
@@ -472,7 +462,7 @@ def main():
         "3-1b-sidereal-vs-solar-day.svg": fig_two_days(),
         "3-2a-sun-drifts-along-ecliptic.svg": fig_sun_drift(lons),
         "3-2b-sun-daily-motion-1900.svg": fig_sun_speed(lons),
-        "3-3a-parallax-vs-aberration.svg": fig_parallax_vs_aberration(),
+        "4-4a-picture-two.svg": fig_parallax_vs_aberration(),
         "3-3b-aberration-loop-shapes.svg": fig_loop_shapes(),
     }
     for name, svg in figs.items():

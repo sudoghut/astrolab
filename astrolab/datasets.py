@@ -22,6 +22,8 @@ Spec module contract (all text fields are ``{"en": ..., "zh": ...}``):
     TABLES    list of {"name", "title", "summary", "used_in", "sources", "preprocessing",
               "columns", "questions", "build"}; ``columns`` is a list of
               (name, dtype, unit, {"en", "zh"}); ``build(results_dir) -> pandas.DataFrame``
+    USES      the steps of the article that use the data (see use_block): each names the tables and columns
+              it uses and says how to reproduce its numbers and what to vary to explore them
     CITATION  BibTeX text for the study itself
 """
 from __future__ import annotations
@@ -357,15 +359,92 @@ def wiki_block(spec, owner: str, tables: dict[str, pd.DataFrame]) -> str:
     return "\n".join(L)
 
 
+# Reproduce-and-explore blocks (user decision 2026-12-26): the data are woven into the article. Each step of
+# the argument that uses the data cites the tables it uses, says how to recompute its numbers from them, and
+# what to change to test the conclusion. The study's spec lists them in USES:
+#     {"id", "tables": {table: [columns used]}, "reproduce": [{"en", "zh"}, ...], "explore": [{"en", "zh"}, ...]}
+# In the article write  <!-- data: <id> -->  and  <!-- /data -->  on the next line; --wiki fills the block.
+INLINE_RE = re.compile(r"<!-- data: ([a-z0-9_-]+) -->\n(.*?)<!-- /data -->", re.S)
+
+
+def uses(spec) -> list[dict]:
+    return list(getattr(spec, "USES", []))
+
+
+def use_block(spec, owner: str, u: dict, tables: dict[str, pd.DataFrame]) -> str:
+    url = f"https://huggingface.co/datasets/{owner}/{spec.REPO}"
+    byname = {t["name"]: t for t in spec.TABLES}
+    cites = []
+    for name, cols in u["tables"].items():
+        used = ", ".join(f"`{c}`" for c in cols)
+        if held_reasons(spec, byname[name]):
+            cites.append(f"`{name}` ({len(tables[name])} rows · 行; not yet published · 暂未公开): {used}")
+        else:
+            cites.append(f"[`{name}`]({url}/viewer/{name}/train) ({len(tables[name])} rows · 行; "
+                         f"[CSV]({url}/resolve/main/data/{name}.csv)): {used}")
+    L = ["**Data · 数据.** " + "; ".join(cites) + ".", "",
+         "<details><summary><b>Reproduce and explore · 复现与探索</b></summary>", "",
+         "*Reproduce · 复现*", ""]
+    L += [f"{i}. {s['en']}<br>{s['zh']}" for i, s in enumerate(u["reproduce"], 1)]
+    L += ["", "*Explore · 探索*", ""]
+    L += [f"- {s['en']}<br>{s['zh']}" for s in u["explore"]]
+    L += ["", "</details>", ""]
+    return "\n".join(L)
+
+
+def inline_problems(spec, text: str) -> list[str]:
+    """Every use is placed in the body once, its tables and columns exist, and every published table is used."""
+    body = text.split(BEGIN, 1)[0]
+    byname = {t["name"]: t for t in spec.TABLES}
+    byid = {u["id"]: u for u in uses(spec)}
+    errs, placed, cited = [], [], set()
+    for u in uses(spec):
+        if not u.get("reproduce") or not u.get("explore"):
+            errs.append(f"use {u['id']}: needs reproduce and explore steps")
+        for name, cols in u["tables"].items():
+            if name not in byname:
+                errs.append(f"use {u['id']}: unknown table {name!r}")
+                continue
+            cited.add(name)
+            have = {c[0] for c in byname[name]["columns"]}
+            errs += [f"use {u['id']}: {name} has no column {c!r}" for c in cols if c not in have]
+            if not cols:
+                errs.append(f"use {u['id']}: no columns named for {name}")
+        for s in u.get("reproduce", []) + u.get("explore", []):
+            if not (s.get("en") and s.get("zh")):
+                errs.append(f"use {u['id']}: a step lacks en or zh")
+    for m in INLINE_RE.finditer(body):
+        if m.group(1) not in byid:
+            errs.append(f"data marker names an unknown use {m.group(1)!r}")
+        placed.append(m.group(1))
+    errs += [f"use {i} is not placed in the article body (<!-- data: {i} -->)" for i in byid if i not in placed]
+    errs += [f"use {i} is placed more than once" for i in set(placed) if placed.count(i) > 1]
+    errs += [f"table {t['name']} is used by no step of the article" for t in published(spec) if t["name"] not in cited]
+    return errs
+
+
+def _fill_inline(spec, owner: str, tables, text: str) -> str:
+    byid = {u["id"]: u for u in uses(spec)}
+
+    def rep(m):
+        u = byid.get(m.group(1))
+        if u is None:
+            return m.group(0)
+        return f"<!-- data: {u['id']} -->\n{use_block(spec, owner, u, tables)}<!-- /data -->"
+    pre, sep, post = text.partition(BEGIN)
+    return INLINE_RE.sub(rep, pre) + sep + post
+
+
 def sync_wiki(spec, owner: str, tables, check: bool = False) -> bool:
-    """Write (or, with check, compare) the Data block between the markers. Returns True if in sync."""
+    """Write (or, with check, compare) the Data block between the markers and the inline data lines in
+    the body. Returns True if in sync."""
     path = ROOT / "docs" / "wiki" / f"{spec.WIKI}.md"
     text = path.read_text(encoding="utf-8")
     if BEGIN not in text or END not in text:
         raise SystemExit(f"{path.name}: add the markers {BEGIN} and {END} where the Data section goes")
     pre, rest = text.split(BEGIN, 1)
     _, post = rest.split(END, 1)
-    new = pre + wiki_block(spec, owner, tables) + post
+    new = _fill_inline(spec, owner, tables, pre + wiki_block(spec, owner, tables) + post)
     if check:
         return new == text
     path.write_text(new, encoding="utf-8")

@@ -1,4 +1,4 @@
-"""Figure for Z11 section 7.5 (amendment 5, S6): the Earth-Sun distance from our own S2 and S3.
+"""Figure 6.5 for Z11 sections 6.3-6.5 (amendment 5, S6): the Earth-Sun distance from our own S2 and S3.
 
 Reads studies/014-z11-sky-geometry-and-time/results/distance_s6.json, aberration_loop.json and
 sun_distance.json (run the study first) and writes z11/7-5-distance-own-data.svg. The interval is
@@ -73,8 +73,8 @@ def fig(mod) -> str:
         b.append(S.line(X(v), T, X(v), T + 170, S.GUIDE, w=S.W_GUIDE) + S.text(X(v), T + 186, f"{v}", "nt", "middle"))
     b.append(S.text(R, T + 202, "million km · 百万千米", "nt", "end"))
     rows = [(T + 22, "S6, 1730s: certain", "S6，18 世纪 30 年代：确定"),
-            (T + 78, "first version, 1900", "第一版，1900 年"),
-            (T + 134, "κ alone, one number", "只用 κ 的一个数")]
+            (T + 78, "programmes ~1900 (§8.4, comparison)", "1900 年前后的观测项目（§8.4，对照）"),
+            (T + 134, "κ = 20.05″, s = 0, w = 0", "κ = 20.05″，s = 0，w = 0")]
     for y, en, zh in rows:
         b.append(S.text(24, y + 4, en, "lb") + S.text(24, y + 20, zh, "zh"))
     y = rows[0][0]
@@ -88,7 +88,7 @@ def fig(mod) -> str:
              f'fill="{S.INK_2}" fill-opacity="0.35" stroke="{S.INK_2}" stroke-width="1"/>')
     b.append(S.text(X(v1lo) - 8, y + 4, f"{v1lo}-{v1hi}", "nt", "end"))
     y = rows[2][0]
-    # the circle of section 7.1: r = v P / 2 pi with v = kappa c and S2's year
+    # the identity of section 6.1 at kappa's centre with s = 0 and w = 0: r = kappa c P / 2 pi
     pm = s3["kappa"] * ARCSEC * C_KMS * load("sun_motion")["interval"]["P_d"] * DAY / (2 * math.pi) / 1e6
     b.append(S.circle(X(pm), y, 4.5, fill=S.ACCENT))
     b.append(S.text(X(pm) - 10, y + 4, f"≈ {pm:.1f} (κ = {s3['kappa']:.2f}″)", "nt", "end"))
@@ -117,8 +117,8 @@ def fig(mod) -> str:
     b.append(S.text(24, H - 16, f"虚线：若开普勒前两定律成立，半长轴（至多 {auhi}）。时代条件给 P 加 0.05 d、给 ρ 加 0.1。", "zh"))
     return S.doc(H, "\n".join(b), title="The Earth-Sun distance from our own data, and where its width comes from",
                  desc="The certain interval for the longitude-averaged Earth-Sun distance in the 1730s from Bradley's "
-                      "kappa and LASCO's year and rho, the first version's narrower interval from literature values, "
-                      "the single number kappa alone gives, today's value as a comparison, and bars showing how far "
+                      "kappa and LASCO's year and rho, the interval the aberration programmes around 1900 would give "
+                      "(comparison), the identity at kappa's centre with s = 0 and w = 0, today's value as a comparison, and bars showing how far "
                       "each input moves each end.")
 
 

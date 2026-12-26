@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d">
+<title id="t">The angle from the Sun to Bradley&#x27;s push through the year</title>
+<desc id="d">The angle from the Sun&#x27;s direction to the push fitted to Bradley&#x27;s readings, date by date through one year, against the changing-viewpoint prediction (0 degrees) and the moving-observer prediction (-90 degrees), with a band of the average plus or minus five standard deviations and the difference between the two Sun sources.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="439" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">Where Bradley&#x27;s push points, measured from the Sun, through the year</text><text x="24" y="46" class="zh" text-anchor="start">一年中布拉德雷的推动指向哪里（从太阳量起）</text>
+<line x1="110" y1="110" x2="690" y2="110" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="102" y="114" class="nt" text-anchor="end">0°</text>
+<line x1="110" y1="170" x2="690" y2="170" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="102" y="174" class="nt" text-anchor="end">−30°</text>
+<line x1="110" y1="230" x2="690" y2="230" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="102" y="234" class="nt" text-anchor="end">−60°</text>
+<line x1="110" y1="290" x2="690" y2="290" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="102" y="294" class="nt" text-anchor="end">−90°</text>
+<text x="110" y="350" class="nt" text-anchor="middle">Jan</text>
+<text x="254.6" y="350" class="nt" text-anchor="middle">Apr</text>
+<text x="399.21" y="350" class="nt" text-anchor="middle">Jul</text>
+<text x="543.81" y="350" class="nt" text-anchor="middle">Oct</text>
+<text x="690" y="350" class="nt" text-anchor="middle">Jan</text>
+<text x="690" y="370" class="nt" text-anchor="end">date in the year · 一年中的日期</text>
+<rect x="110" y="277.52" width="580" height="24.02" fill="#2FD1A4" fill-opacity="0.18"/>
+<line x1="110" y1="110" x2="690" y2="110" stroke="#D68BB8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="686" y="102" class="nt" text-anchor="end">changing viewpoint predicts 0° · 视点改变预言 0°</text>
+<line x1="110" y1="290" x2="690" y2="290" stroke="#E6EBF5" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="686" y="324" class="nt" text-anchor="end">moving observer predicts −90° · 运动的观测者预言 −90°</text>
+<polyline points="110.79,289.69 123.51,290.22 136.22,290.73 148.93,291.23 161.64,291.68 174.36,292.1 187.07,292.47 199.78,292.77 212.49,293.02 225.21,293.2 237.92,293.3 250.63,293.34 263.34,293.3 276.05,293.19 288.77,293.02 301.48,292.77 314.19,292.47 326.9,292.12 339.62,291.71 352.33,291.27 365.04,290.8 377.75,290.3 390.47,289.78 403.18,289.27 415.89,288.75 428.6,288.25 441.32,287.78 454.03,287.33 466.74,286.93 479.45,286.57 492.16,286.27 504.88,286.03 517.59,285.85 530.3,285.75 543.01,285.71 555.73,285.75 568.44,285.86 581.15,286.04 593.86,286.29 606.58,286.6 619.29,286.97 632,287.39 644.71,287.86 657.42,288.35 670.14,288.87 682.85,289.4" fill="none" stroke="#2FD1A4" stroke-width="2"/>
+<circle cx="110.79" cy="289.69" r="2.6" fill="#2FD1A4"/>
+<circle cx="123.51" cy="290.22" r="2.6" fill="#2FD1A4"/>
+<circle cx="136.22" cy="290.73" r="2.6" fill="#2FD1A4"/>
+<circle cx="148.93" cy="291.23" r="2.6" fill="#2FD1A4"/>
+<circle cx="161.64" cy="291.68" r="2.6" fill="#2FD1A4"/>
+<circle cx="174.36" cy="292.1" r="2.6" fill="#2FD1A4"/>
+<circle cx="187.07" cy="292.47" r="2.6" fill="#2FD1A4"/>
+<circle cx="199.78" cy="292.77" r="2.6" fill="#2FD1A4"/>
+<circle cx="212.49" cy="293.02" r="2.6" fill="#2FD1A4"/>
+<circle cx="225.21" cy="293.2" r="2.6" fill="#2FD1A4"/>
+<circle cx="237.92" cy="293.3" r="2.6" fill="#2FD1A4"/>
+<circle cx="250.63" cy="293.34" r="2.6" fill="#2FD1A4"/>
+<circle cx="263.34" cy="293.3" r="2.6" fill="#2FD1A4"/>
+<circle cx="276.05" cy="293.19" r="2.6" fill="#2FD1A4"/>
+<circle cx="288.77" cy="293.02" r="2.6" fill="#2FD1A4"/>
+<circle cx="301.48" cy="292.77" r="2.6" fill="#2FD1A4"/>
+<circle cx="314.19" cy="292.47" r="2.6" fill="#2FD1A4"/>
+<circle cx="326.9" cy="292.12" r="2.6" fill="#2FD1A4"/>
+<circle cx="339.62" cy="291.71" r="2.6" fill="#2FD1A4"/>
+<circle cx="352.33" cy="291.27" r="2.6" fill="#2FD1A4"/>
+<circle cx="365.04" cy="290.8" r="2.6" fill="#2FD1A4"/>
+<circle cx="377.75" cy="290.3" r="2.6" fill="#2FD1A4"/>
+<circle cx="390.47" cy="289.78" r="2.6" fill="#2FD1A4"/>
+<circle cx="403.18" cy="289.27" r="2.6" fill="#2FD1A4"/>
+<circle cx="415.89" cy="288.75" r="2.6" fill="#2FD1A4"/>
+<circle cx="428.6" cy="288.25" r="2.6" fill="#2FD1A4"/>
+<circle cx="441.32" cy="287.78" r="2.6" fill="#2FD1A4"/>
+<circle cx="454.03" cy="287.33" r="2.6" fill="#2FD1A4"/>
+<circle cx="466.74" cy="286.93" r="2.6" fill="#2FD1A4"/>
+<circle cx="479.45" cy="286.57" r="2.6" fill="#2FD1A4"/>
+<circle cx="492.16" cy="286.27" r="2.6" fill="#2FD1A4"/>
+<circle cx="504.88" cy="286.03" r="2.6" fill="#2FD1A4"/>
+<circle cx="517.59" cy="285.85" r="2.6" fill="#2FD1A4"/>
+<circle cx="530.3" cy="285.75" r="2.6" fill="#2FD1A4"/>
+<circle cx="543.01" cy="285.71" r="2.6" fill="#2FD1A4"/>
+<circle cx="555.73" cy="285.75" r="2.6" fill="#2FD1A4"/>
+<circle cx="568.44" cy="285.86" r="2.6" fill="#2FD1A4"/>
+<circle cx="581.15" cy="286.04" r="2.6" fill="#2FD1A4"/>
+<circle cx="593.86" cy="286.29" r="2.6" fill="#2FD1A4"/>
+<circle cx="606.58" cy="286.6" r="2.6" fill="#2FD1A4"/>
+<circle cx="619.29" cy="286.97" r="2.6" fill="#2FD1A4"/>
+<circle cx="632" cy="287.39" r="2.6" fill="#2FD1A4"/>
+<circle cx="644.71" cy="287.86" r="2.6" fill="#2FD1A4"/>
+<circle cx="657.42" cy="288.35" r="2.6" fill="#2FD1A4"/>
+<circle cx="670.14" cy="288.87" r="2.6" fill="#2FD1A4"/>
+<circle cx="682.85" cy="289.4" r="2.6" fill="#2FD1A4"/>
+<text x="24" y="406" class="nt" text-anchor="start">Year average −89.77° ± 0.44°; band: ± (5σ + 3.80°, the difference of the two Sun sources).</text>
+<text x="24" y="424" class="zh" text-anchor="start">一年平均 −89.77° ± 0.44°；带：± (5σ + 3.80°，两个太阳来源之差)。</text>
+</svg>

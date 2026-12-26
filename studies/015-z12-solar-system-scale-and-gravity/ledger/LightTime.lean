@@ -74,7 +74,7 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v :=
-  fun v p => p .math_step (p .der_indexasstated) (p .der_orbitasstated) (p .law_lightdelay) (p .obs_tau_lo) (p .obs_tau_hi)
+  fun _ p => p .math_step (p .der_indexasstated) (p .der_orbitasstated) (p .law_lightdelay) (p .obs_tau_lo) (p .obs_tau_hi)
 
 theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
   simpa [Conclusion] using h ⟨0, 0, False, False, False, False⟩
