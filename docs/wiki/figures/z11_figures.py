@@ -156,141 +156,173 @@ def fig_rain() -> str:
         body.append(_person(px, bot, running=bool(sl)))
         body.append(_umbrella(ux, uy, tilt if sl else 0))
         body.append(S.bilabel(x0, 34, en, zh, cls="lb", gap=18))
-    # what the runner sees, as a vector sum
-    vx, vy = 590.0, 330.0
-    body.append(S.arrow_static(vx, vy, -90, 52, S.INK_2))
-    body.append(S.arrow_static(vx, vy + 52, 180, 26, S.EARTH))
-    ex, ey = vx - 26, vy + 52
-    body.append(S.line(vx, vy, ex + 3, ey - 6, S.ACCENT, w=S.W_EMPH, head="accent"))
-    body.append(S.text(vx + 10, vy + 20, "rain 雨", "nt"))
-    body.append(S.text(vx - 30, vy + 74, "− your velocity 减去你的速度", "nt", "middle"))
-    body.append(S.text(vx - 58, vy + 22, "seen 看到的", "nt", "end"))
-    body.append(S.text(24, 334, "Nothing about the rain changed; your motion changed", "nt"))
-    body.append(S.text(24, 350, "the direction it comes from, relative to you.", "nt"))
-    body.append(S.text(24, 370, "雨本身没变；是你的运动改变了它相对你而来的方向。", "nt"))
-    body.append(S.text(24, 394, "Starlight does the same (§4.2).  星光也一样（§4.2）。", "lb"))
-    return S.doc(412, "\n".join(body), css=css,
+    # the runner's own velocity, under the running panel
+    rx0 = 372 + 324 / 2 + 10
+    body.append(S.arrow_static(rx0 - 26, 318, 0, 52, S.EARTH, w=S.W_EMPH))
+    body.append(S.text(rx0 + 34, 322, "your velocity 你的速度", "nt"))
+    # every arrow is a velocity: the rain's, yours reversed, and the rain's relative to you
+    vx, vy, ur = 590.0, 346.0, 64.0
+    vr = ur * slope
+    body.append(S.arrow_static(vx, vy, -90, ur, S.INK_2))
+    body.append(S.arrow_static(vx, vy + ur, 180, vr, S.EARTH))
+    ex, ey = vx - vr, vy + ur
+    L = math.hypot(vr, ur)
+    body.append(S.line(vx, vy, ex + 3 * vr / L, ey - 3 * ur / L, S.ACCENT, w=S.W_EMPH, head="accent"))
+    body.append(S.text(vx + 10, vy + 26, "rain's velocity", "nt"))
+    body.append(S.text(vx + 10, vy + 42, "雨的速度", "nt"))
+    body.append(S.text(vx - vr / 2, vy + ur + 20, "− your velocity 减去你的速度", "nt", "middle"))
+    body.append(S.text(vx - vr / 2 - 14, vy + 22, "rain relative to you", "nt", "end"))
+    body.append(S.text(vx - vr / 2 - 14, vy + 38, "雨相对于你的速度", "nt", "end"))
+    body.append(S.text(24, 342, "Nothing about the rain changed; your motion changed", "nt"))
+    body.append(S.text(24, 358, "the direction it comes from, relative to you.", "nt"))
+    body.append(S.text(24, 378, "雨本身没变；是你的运动改变了它相对你而来的方向。", "nt"))
+    body.append(S.text(24, 400, "Arrows are velocities: they point the way things move.", "nt"))
+    body.append(S.text(24, 416, "箭头都是速度：指向东西运动的方向。", "nt"))
+    body.append(S.text(24, 442, "Starlight does the same (§4.2).  星光也一样（§4.2）。", "lb"))
+    return S.doc(462, "\n".join(body), css=css,
                  title="Rain seen by someone standing still and by someone running",
                  desc=("Animation in two panels: rain falls straight down on a person standing still with an upright "
                        "umbrella; for a person running to the right the same rain arrives slanting from ahead and the "
-                       "umbrella is tilted forward. A small vector diagram shows the rain's velocity minus the "
-                       "runner's velocity."))
+                       "umbrella is tilted forward. An arrow under the runner shows the runner's velocity. A small "
+                       "vector diagram, in which every arrow is a velocity, shows the rain's velocity plus the runner's "
+                       "velocity reversed, giving the rain's velocity relative to the runner."))
 
 
 # --------------------------------------------------------------------------------------------- 4.2
+def _right_angle(x, y, ux, uy, wx, wy, k=8):
+    """Small square at (x, y) between screen unit directions u and w."""
+    return (f'<path d="M{S.f(x + ux * k)} {S.f(y + uy * k)} L{S.f(x + ux * k + wx * k)} {S.f(y + uy * k + wy * k)} '
+            f'L{S.f(x + wx * k)} {S.f(y + wy * k)}" fill="none" stroke="{S.INK_2}" stroke-width="{S.W_GUIDE}"/>')
+
+
+def _arc(cx, cy, r, a0, a1, col):
+    p0, p1 = S.polar(cx, cy, r, a0), S.polar(cx, cy, r, a1)
+    return (f'<path d="M{S.f(p0[0])} {S.f(p0[1])} A{r} {r} 0 0 0 {S.f(p1[0])} {S.f(p1[1])}" fill="none" '
+            f'stroke="{col}" stroke-width="{S.W_LINE}"/>')
+
+
 def fig_vectors() -> str:
-    """4.2a: velocity arrows O -> A (c n), A -> B (v), O -> B (c n + v); F the foot of the perpendicular from B."""
-    ox, oy, c, v, th = 70.0, 300.0, 210.0, 94.0, 62.0
-    nx, ny = S.polar(ox, oy, c, th)            # A, tip of c n
-    tx, ty = nx + v, ny                        # B, tip of c n + v
-    app = math.degrees(math.atan2(oy - ty, tx - ox))
-    sx, sy = S.polar(ox, oy, 304, th)
-    body = [S.line(ox, oy, sx, sy, S.INK_2, w=S.W_GUIDE, dash=S.DASH_GUIDE), S.star_icon(sx, sy, 9),
-            S.text(sx + 14, sy + 5, "star 恒星", "nt")]
-    # v drawn once from O as well, to show the angle theta between n and v
-    body.append(S.arrow_static(ox, oy, 0, v, S.EARTH, w=S.W_EMPH))
-    body.append(S.text(ox + v + 8, oy + 5, "v", "lb"))
-    body.append(S.line(ox, oy, nx, ny, S.INK, w=S.W_LINE, head="white"))
-    body.append(S.line(nx, ny, tx - 2, ty, S.EARTH, w=S.W_LINE, head="earth"))
-    body.append(S.line(ox, oy, tx, ty, S.ACCENT, w=S.W_EMPH, head="accent"))
-    lx, ly = S.polar(ox, oy, c * 0.55, th)
-    body.append(S.text(lx - 12, ly, "c n", "lb", "end"))
-    body.append(S.text(nx + v / 2, ny - 10, "v", "lb", "middle"))
-    mx, my = S.polar(ox, oy, c * 0.72, app)
-    body.append(S.text(mx + 12, my + 12, "c n + v", "lb"))
-    # points
-    body.append(S.text(ox - 8, oy + 18, "O", "lb", "end"))
-    body.append(S.text(nx - 10, ny - 8, "A", "lb", "end"))
-    body.append(S.text(tx + 8, ty - 8, "B", "lb"))
-    # angles
-    for r, a0, a1, col, lab in ((42, 0, th, S.INK_2, "θ"), (150, app, th, S.ACCENT, "δ")):
-        p0, p1 = S.polar(ox, oy, r, a0), S.polar(ox, oy, r, a1)
-        body.append(f'<path d="M{S.f(p0[0])} {S.f(p0[1])} A{r} {r} 0 0 0 {S.f(p1[0])} {S.f(p1[1])}" fill="none" '
-                    f'stroke="{col}" stroke-width="{S.W_LINE}"/>')
-        qx, qy = S.polar(ox, oy, r + 12, (a0 + a1) / 2)
-        body.append(S.text(qx, qy + 5, lab, "lb", "middle"))
-    # F: foot of the perpendicular from B onto the line OA (extended)
-    fx, fy = S.polar(ox, oy, c + v * math.cos(math.radians(th)), th)
-    body.append(S.line(nx, ny, fx, fy, S.INK_2, w=S.W_GUIDE, dash=S.DASH_GUIDE))
-    body.append(S.line(fx, fy, tx, ty, S.INK_2, w=S.W_GUIDE, dash="3 3"))
-    ux, uy = math.cos(math.radians(th)), -math.sin(math.radians(th))   # screen unit along OA
-    wx, wy = (tx - fx), (ty - fy)
-    wl = math.hypot(wx, wy); wx, wy = wx / wl, wy / wl                   # screen unit along FB
-    k = 8
-    body.append(f'<path d="M{S.f(fx - ux * k)} {S.f(fy - uy * k)} L{S.f(fx - ux * k + wx * k)} {S.f(fy - uy * k + wy * k)} '
-                f'L{S.f(fx + wx * k)} {S.f(fy + wy * k)}" fill="none" stroke="{S.INK_2}" stroke-width="{S.W_GUIDE}"/>')
-    body.append(S.text(fx - 10, fy + 4, "F", "lb", "end"))
-    body.append(S.text((fx + tx) / 2 + 12, (fy + ty) / 2 - 6, "v sin θ", "nt tab"))
-    rx = 400
-    body.append(S.text(rx, 52, "tan δ = v sin θ / (c + v cos θ)", "num"))
-    en = ["Arrows are velocities: length = speed.", "OA = c n: the light's speed c, toward the star.",
-          "AB = v: the observer's velocity.", "OB = c n + v: where the star is seen.",
-          "OF = c + v cos θ, FB = v sin θ; right angle at F."]
-    zh = ["箭头表示速度：长度代表速率。", "OA = c n：大小为光速 c，指向恒星。", "AB = v：观测者的速度。",
-          "OB = c n + v：看到恒星的方向。", "OF = c + v cos θ，FB = v sin θ；F 处是直角。"]
-    y = 86
+    """4.2a: every arrow a velocity. A -> P: the light's velocity -c n; P -> O: the observer's velocity reversed, -v;
+    A -> O: the light relative to the observer, entering the eye at O. The star is seen back along OA."""
+    c, v, th = 210.0, 94.0, 62.0
+    ox, oy = 70.0, 340.0                        # O: the observer's eye
+    px, py = ox + v, oy                         # P = O + v
+    ax, ay = S.polar(px, py, c, th)             # A = P + c n
+    fx, fy = S.polar(px, py, -v * math.cos(math.radians(th)), th)   # F = P - v cos(theta) n
+    app = math.degrees(math.atan2(oy - ay, ax - ox))
+    body = []
+    # where the star is, and where it is seen
+    tx_, ty_ = S.polar(ox, oy, 320, th)
+    gx, gy = S.polar(ox, oy, 330, app)
+    body.append(S.line(ox, oy, tx_, ty_, S.INK_2, w=S.W_GUIDE, dash=S.DASH_GUIDE))
+    body.append(S.line(ax, ay, gx, gy, S.ACCENT, w=S.W_GUIDE, dash=S.DASH_GUIDE))
+    body.append(S.star_icon(tx_, ty_, 9))
+    body.append(S.text(tx_ + 14, ty_ + 5, "the star 恒星", "nt"))
+    body.append(S.star_icon(gx, gy, 9, col=S.ACCENT))
+    body.append(S.text(gx + 14, gy + 1, "seen here", "nt"))
+    body.append(S.text(gx + 14, gy + 17, "看到的位置", "nt"))
+    # the three velocity arrows, head to tail
+    body.append(S.line(ax, ay, px, py, S.INK, w=S.W_LINE, head="white"))
+    body.append(S.line(px, py, ox + 3, oy, S.EARTH, w=S.W_LINE, head="earth"))
+    body.append(S.line(ax, ay, ox, oy, S.ACCENT, w=S.W_EMPH, head="accent"))
+    body.append(S.circle(ox, oy, 4, fill=S.INK))
+    lx, ly = S.polar(px, py, c * 0.5, th)
+    body.append(S.text(lx + 12, ly + 4, "−c n", "lb"))
+    body.append(S.text((ox + px) / 2, oy - 10, "−v", "lb", "middle"))
+    mx, my = S.polar(ox, oy, 130, app)
+    body.append(S.text(mx - 8, my + 2, "−c n − v", "lb", "end"))
+    body.append(S.text(ax + 8, ay - 6, "A", "lb"))
+    body.append(S.text(px + 12, py + 16, "P", "lb"))
+    body.append(S.text(ox - 10, oy - 6, "O", "lb", "end"))
+    body.append(S.text(ox - 10, oy + 20, "eye 眼睛", "nt", "end"))
+    # F and the right angle; theta at P between n and v (v points along +x)
+    body.append(S.line(px, py, fx, fy, S.INK_2, w=S.W_GUIDE, dash=S.DASH_GUIDE))
+    body.append(S.line(fx, fy, ox, oy, S.INK_2, w=S.W_GUIDE, dash="3 3"))
+    nl = (math.cos(math.radians(th)), -math.sin(math.radians(th)))
+    wl = math.hypot(ox - fx, oy - fy)
+    body.append(_right_angle(fx, fy, nl[0], nl[1], (ox - fx) / wl, (oy - fy) / wl))
+    body.append(S.text(fx + 4, fy + 18, "F", "lb", "middle"))
+    body.append(S.text((fx + ox) / 2 + 4, (fy + oy) / 2 + 20, "v sin θ", "nt tab"))
+    body.append(S.line(px, py, px + 44, py, S.INK_2, w=S.W_GUIDE, dash="3 3"))
+    body.append(_arc(px, py, 28, 0, th, S.INK_2))
+    qx, qy = S.polar(px, py, 40, th / 2)
+    body.append(S.text(qx, qy + 5, "θ", "lb", "middle"))
+    body.append(_arc(ox, oy, 70, app, th, S.ACCENT))
+    qx, qy = S.polar(ox, oy, 82, (app + th) / 2)
+    body.append(S.text(qx, qy + 5, "δ", "lb", "middle"))
+    # the observer's own velocity, drawn apart
+    body.append(S.arrow_static(ox, oy + 72, 0, v, S.EARTH, w=S.W_EMPH))
+    body.append(S.text(ox + v + 10, oy + 76, "v: the observer's velocity 观测者的速度", "nt"))
+    rx = 440
+    body.append(S.text(rx, 46, "tan δ = v sin θ / (c + v cos θ)", "num"))
+    en = ["Every arrow is a velocity: it points the", "way something moves; its length is the speed.",
+          "AP = −c n: the light from the star.", "PO = −v: the observer's velocity, reversed.",
+          "AO = −c n − v: the light relative to the", "observer, entering the eye at O. The star",
+          "is seen back along OA, tilted by δ toward v.", "AF = c + v cos θ, FO = v sin θ; right angle F."]
+    zh = ["每支箭头都是速度：指向运动的方向，", "长度是速率。AP = −c n：从恒星射来的光。", "PO = −v：观测者的速度，反过来。",
+          "AO = −c n − v：光相对于观测者的速度，", "在 O 射入眼睛。恒星沿 OA 往回看到，", "向 v 偏转了 δ。",
+          "AF = c + v cos θ，FO = v sin θ；F 处是直角。"]
+    y = 76
     for t in en:
         body.append(S.text(rx, y, t, "nt"))
         y += 16
-    y += 8
+    y += 6
     for t in zh:
         body.append(S.text(rx, y, t, "nt"))
         y += 16
-    y += 14
-    body.append(S.text(rx, y, "Not to scale: v is drawn ≈ 0.45 c; the data", "nt"))
-    body.append(S.text(rx, y + 16, "allow at most 1.2 × 10⁻⁴ c (text): ≥ 3600× shorter.", "nt"))
-    body.append(S.text(rx, y + 32, "不按比例：v 画成约 0.45 c；数据只允许它至多", "nt"))
-    body.append(S.text(rx, y + 48, "1.2 × 10⁻⁴ c（见正文），即 v 画长了至少 3600 倍。", "nt"))
-    return S.doc(360, "\n".join(body),
+    y += 10
+    body.append(S.text(rx, y, "Not to scale: v is drawn ≈ 0.45 c; the", "nt"))
+    body.append(S.text(rx, y + 16, "data allow at most 1.2 × 10⁻⁴ c (text).", "nt"))
+    body.append(S.text(rx, y + 32, "不按比例：v 画成约 0.45 c；数据只允许", "nt"))
+    body.append(S.text(rx, y + 48, "它至多 1.2 × 10⁻⁴ c（见正文）。", "nt"))
+    return S.doc(440, "\n".join(body),
                  title="The apparent direction of a star seen by a moving observer",
-                 desc=("Velocity diagram with points O, A, B, F: OA is c n toward the star, AB is the observer's velocity v "
-                       "at angle theta to n, OB is c n + v, the apparent direction, tilted by delta. F is the foot of the "
-                       "perpendicular from B onto line OA, so OFB is a right triangle with OF = c + v cos theta and "
-                       "FB = v sin theta. Not to scale: v/c is drawn at least 3600 times too large."))
+                 desc=("Velocity diagram in which every arrow is a velocity. From A, the light's velocity minus c n runs to P; "
+                       "from P, the observer's velocity reversed, minus v, runs to O, the eye; their sum, from A to O, is the "
+                       "light's velocity relative to the observer. The star is seen back along OA, tilted by delta from its "
+                       "true direction toward v. F is the foot of the perpendicular from O onto line AP, so AFO is a right "
+                       "triangle with AF = c + v cos theta and FO = v sin theta. Not to scale: v/c is drawn at least 3600 "
+                       "times too large."))
 
 
 def fig_largest_tilt() -> str:
-    """4.2b: B runs on a circle of radius v about A; the tilt is largest when OB touches the circle."""
-    ox, oy, c, v = 50.0, 230.0, 300.0, 135.0
-    ax, ay = ox + c, oy
+    """4.2b: A -> P is the light (fixed); P -> O is -v, so O runs on a circle of radius v about P; the tilt at A is
+    largest when AO touches the circle."""
+    ax, ay, c, v = 50.0, 230.0, 300.0, 135.0
+    px, py = ax + c, ay
     dmax = math.degrees(math.asin(v / c))
     L = math.sqrt(c * c - v * v)
-    bx, by = S.polar(ox, oy, L, dmax)
-    body = [S.circle(ax, ay, v, stroke=S.GUIDE_2, w=S.W_LINE, dash=S.DASH_GUIDE)]
-    body.append(S.text(ax, ay + v + 22, "B can be anywhere on this circle (radius v)", "nt", "middle"))
-    body.append(S.text(ax, ay + v + 38, "B 可以在这个圆上任何位置（半径 v）", "nt", "middle"))
-    # a few other positions of B, with smaller tilts
+    ox, oy = S.polar(ax, ay, L, dmax)
+    body = [S.circle(px, py, v, stroke=S.GUIDE_2, w=S.W_LINE, dash=S.DASH_GUIDE)]
+    body.append(S.text(px, py + v + 22, "O can be anywhere on this circle (radius v)", "nt", "middle"))
+    body.append(S.text(px, py + v + 38, "O 可以在这个圆上任何位置（半径 v）", "nt", "middle"))
     for phi in (200.0, 150.0, 90.0, 35.0):
-        qx, qy = S.polar(ax, ay, v, phi)
-        body.append(S.line(ox, oy, qx, qy, S.INK_2, w=S.W_GUIDE, dash="3 4"))
+        qx, qy = S.polar(px, py, v, phi)
+        body.append(S.line(ax, ay, qx, qy, S.INK_2, w=S.W_GUIDE, dash="3 4"))
         body.append(S.circle(qx, qy, 3, fill=S.INK_2))
-    body.append(S.line(ox, oy, ax, ay, S.INK, w=S.W_LINE, head="white"))
-    body.append(S.line(ax, ay, bx, by, S.EARTH, w=S.W_LINE, head="earth"))
-    body.append(S.line(ox, oy, bx, by, S.ACCENT, w=S.W_EMPH, head="accent"))
-    body.append(S.text(ox - 8, oy + 18, "O", "lb", "end"))
-    body.append(S.text(ax + 6, ay + 20, "A", "lb"))
-    body.append(S.text(bx - 4, by - 12, "B", "lb", "middle"))
-    body.append(S.text((ox + ax) / 2, oy + 20, "c", "lb", "middle"))
-    body.append(S.text((ax + bx) / 2 + 12, (ay + by) / 2 + 4, "v", "lb"))
-    mx, my = S.polar(ox, oy, L * 0.55, dmax)
+    body.append(S.line(ax, ay, px, py, S.INK, w=S.W_LINE, head="white"))
+    body.append(S.line(px, py, ox, oy, S.EARTH, w=S.W_LINE, head="earth"))
+    body.append(S.line(ax, ay, ox, oy, S.ACCENT, w=S.W_EMPH, head="accent"))
+    body.append(S.text(ax - 8, ay + 18, "A", "lb", "end"))
+    body.append(S.text(px + 6, py + 20, "P", "lb"))
+    body.append(S.text(ox - 4, oy - 12, "O", "lb", "middle"))
+    body.append(S.text((ax + px) / 2, ay + 20, "−c n, length c", "nt", "middle"))
+    body.append(S.text(px + 14, py - 30, "−v, length v", "nt"))
+    mx, my = S.polar(ax, ay, L * 0.55, dmax)
     body.append(S.text(mx - 6, my - 10, "√(c² − v²)", "nt", "end"))
-    # right angle at B
-    ux, uy = (ox - bx) / L, (oy - by) / L
-    wx, wy = (ax - bx) / v, (ay - by) / v
-    k = 10
-    body.append(f'<path d="M{S.f(bx + ux * k)} {S.f(by + uy * k)} L{S.f(bx + ux * k + wx * k)} {S.f(by + uy * k + wy * k)} '
-                f'L{S.f(bx + wx * k)} {S.f(by + wy * k)}" fill="none" stroke="{S.INK_2}" stroke-width="{S.W_GUIDE}"/>')
-    r = 70
-    p1 = S.polar(ox, oy, r, dmax)
-    body.append(f'<path d="M{S.f(ox + r)} {S.f(oy)} A{r} {r} 0 0 0 {S.f(p1[0])} {S.f(p1[1])}" fill="none" '
-                f'stroke="{S.ACCENT}" stroke-width="{S.W_LINE}"/>')
-    qx, qy = S.polar(ox, oy, r + 20, dmax / 2)
+    ux, uy = (ax - ox) / L, (ay - oy) / L
+    wx, wy = (px - ox) / v, (py - oy) / v
+    body.append(_right_angle(ox, oy, ux, uy, wx, wy, k=10))
+    body.append(_arc(ax, ay, 70, 0, dmax, S.ACCENT))
+    qx, qy = S.polar(ax, ay, 90, dmax / 2)
     body.append(S.text(qx, qy + 5, "δ_max", "lb", "middle"))
     rx = 500
     body.append(S.text(rx, 52, "sin δ_max = v / c", "num"))
-    en = ["The tilt is largest when OB", "just touches the circle. There", "OB is perpendicular to the", "radius AB: right angle at B,",
-          "hypotenuse OA = c, and AB = v", "is the side opposite δ_max."]
-    zh = ["OB 恰好与圆相切时偏转最大。", "切线垂直于半径 AB：B 处是", "直角，斜边 OA = c，AB = v", "是 δ_max 的对边。"]
+    en = ["The light's arrow AP is fixed;", "the observer's velocity turns,", "so O runs round the circle.",
+          "The tilt is largest when AO", "just touches the circle: right", "angle at O, hypotenuse AP = c,",
+          "and PO = v opposite δ_max."]
+    zh = ["光的箭头 AP 不变；观测者的", "速度在转，所以 O 沿圆周移动。", "AO 恰好与圆相切时偏转最大：", "O 处是直角，斜边 AP = c，",
+          "PO = v 是 δ_max 的对边。"]
     y = 86
     for t in en:
         body.append(S.text(rx, y, t, "nt"))
@@ -302,11 +334,12 @@ def fig_largest_tilt() -> str:
     body.append(S.text(rx, y + 14, "Not to scale (v ≈ 0.45 c).", "nt"))
     body.append(S.text(rx, y + 30, "不按比例（v 约画成 0.45 c）。", "nt"))
     return S.doc(420, "\n".join(body),
-                 title="The largest tilt: the apparent direction touches the circle of possible velocities",
-                 desc=("O, A and a dashed circle of radius v about A. B, the tip of c n + v, can lie anywhere on the circle "
-                       "as the observer's velocity turns; faint lines from O to several such points show smaller tilts. "
-                       "The tilt is largest when OB touches the circle; there the angle at B is a right angle, OA = c is the "
-                       "hypotenuse and AB = v is opposite the angle, so sin of the largest tilt is v / c. Not to scale."))
+                 title="The largest tilt: the light's relative velocity touches the circle of possible velocities",
+                 desc=("Every arrow is a velocity. The light's velocity runs from A to P with length c; the observer's "
+                       "velocity reversed runs from P to O with length v, so as the observer's velocity turns, O runs on a "
+                       "dashed circle of radius v about P. Faint lines from A show smaller tilts. The tilt at A is largest "
+                       "when AO touches the circle; there the angle at O is a right angle, AP = c is the hypotenuse and "
+                       "PO = v is opposite the angle, so sin of the largest tilt is v / c. Not to scale."))
 
 
 # --------------------------------------------------------------------------------------------- 5.3
