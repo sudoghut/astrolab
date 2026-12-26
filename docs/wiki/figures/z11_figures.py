@@ -223,14 +223,15 @@ def fig_vectors() -> str:
         body.append(S.text(rx, y, t, "nt"))
         y += 16
     y += 16
-    body.append(S.text(rx, y, "Exaggerated: drawn v / c ≈ 0.45;", "nt"))
-    body.append(S.text(rx, y + 16, "the Earth's is 10⁻⁴.", "nt"))
-    body.append(S.text(rx, y + 32, "放大：图中 v / c ≈ 0.45，地球实际约 10⁻⁴。", "nt"))
-    return S.doc(344, "\n".join(body),
+    body.append(S.text(rx, y, "Not to scale: v is drawn ≈ 0.45 c;", "nt"))
+    body.append(S.text(rx, y + 16, "the Earth's is 10⁻⁴ c, 4500 times shorter.", "nt"))
+    body.append(S.text(rx, y + 32, "不按比例：v 画成约 0.45 c，地球实际约 10⁻⁴ c，", "nt"))
+    body.append(S.text(rx, y + 48, "即 v 画长了约 4500 倍，δ 也因此被画大。", "nt"))
+    return S.doc(360, "\n".join(body),
                  title="The apparent direction of a star seen by a moving observer",
                  desc=("Vector diagram: the true direction c n toward a star, the observer's velocity v at angle theta, "
                        "and their sum c n + v, the apparent direction, tilted toward v by delta, approximately "
-                       "(v/c) sin theta. The perpendicular part of v is marked. v/c is exaggerated."))
+                       "(v/c) sin theta. The perpendicular part of v is marked. Not to scale: v/c is drawn about 4500 times too large."))
 
 
 # --------------------------------------------------------------------------------------------- 5.3

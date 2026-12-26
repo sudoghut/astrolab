@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" width="720" height="344" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="t d">
 <title id="t">The apparent direction of a star seen by a moving observer</title>
-<desc id="d">Vector diagram: the true direction c n toward a star, the observer&#x27;s velocity v at angle theta, and their sum c n + v, the apparent direction, tilted toward v by delta, approximately (v/c) sin theta. The perpendicular part of v is marked. v/c is exaggerated.</desc>
+<desc id="d">Vector diagram: the true direction c n toward a star, the observer&#x27;s velocity v at angle theta, and their sum c n + v, the apparent direction, tilted toward v by delta, approximately (v/c) sin theta. The perpendicular part of v is marked. Not to scale: v/c is drawn about 4500 times too large.</desc>
 <style>
 text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
 .lb { font-size: 14px; font-weight: 600; }
@@ -12,7 +12,7 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
-<rect x="0.5" y="0.5" width="719" height="343" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<rect x="0.5" y="0.5" width="719" height="359" rx="14" fill="#0B1220" stroke="#1C2840"/>
 <line x1="150" y1="300" x2="275.82" y2="63.37" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
 <polygon points="275.82,54.37 273.44,60.09 267.26,60.59 271.97,64.62 270.53,70.65 275.82,67.42 281.11,70.65 279.67,64.62 284.38,60.59 278.2,60.09" fill="#E9EEF8"/>
 <text x="289.82" y="68.37" class="nt" text-anchor="start">star 恒星</text>
@@ -39,7 +39,8 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <text x="444" y="168" class="nt" text-anchor="start">星光沿 −c n 传来。相对运动的观测者，</text>
 <text x="444" y="184" class="nt" text-anchor="start">它沿 −(c n + v) 运动，所以星看起来在</text>
 <text x="444" y="200" class="nt" text-anchor="start">c n + v 方向：向 v 偏转了 δ。</text>
-<text x="444" y="232" class="nt" text-anchor="start">Exaggerated: drawn v / c ≈ 0.45;</text>
-<text x="444" y="248" class="nt" text-anchor="start">the Earth&#x27;s is 10⁻⁴.</text>
-<text x="444" y="264" class="nt" text-anchor="start">放大：图中 v / c ≈ 0.45，地球实际约 10⁻⁴。</text>
+<text x="444" y="232" class="nt" text-anchor="start">Not to scale: v is drawn ≈ 0.45 c;</text>
+<text x="444" y="248" class="nt" text-anchor="start">the Earth&#x27;s is 10⁻⁴ c, 4500 times shorter.</text>
+<text x="444" y="264" class="nt" text-anchor="start">不按比例：v 画成约 0.45 c，地球实际约 10⁻⁴ c，</text>
+<text x="444" y="280" class="nt" text-anchor="start">即 v 画长了约 4500 倍，δ 也因此被画大。</text>
 </svg>

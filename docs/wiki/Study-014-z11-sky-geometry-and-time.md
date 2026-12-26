@@ -364,8 +364,8 @@ So the apparent direction is the true direction tilted toward **v**. How much? S
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/4-2-aberration-vectors.svg" width="720" alt="The apparent direction of a star seen by a moving observer"></p>
 
-**Figure 4.2.** The derivation as a picture: the star is seen along c n + v, tilted toward the observer's velocity by δ ≈ (v/c) sin θ. Only the part of v perpendicular to n, v⊥, turns the direction. v/c is exaggerated about 4500 times.<br>
-**图 4.2** 推导的图示：星看起来在 c n + v 方向，向观测者速度偏转 δ ≈ (v/c) sin θ。只有 v 垂直于 n 的部分 v⊥ 改变方向。v/c 放大了约 4500 倍。
+**Figure 4.2.** The derivation as a picture: the star is seen along c n + v, tilted toward the observer's velocity by δ ≈ (v/c) sin θ. Only the part of v perpendicular to n, v⊥, turns the direction. Not to scale: v is drawn about 4500 times too long (0.45 c instead of the Earth's 10⁻⁴ c), so δ looks large; in reality it is at most about 20″.<br>
+**图 4.2** 推导的图示：星看起来在 c n + v 方向，向观测者速度偏转 δ ≈ (v/c) sin θ。只有 v 垂直于 n 的部分 v⊥ 改变方向。不按比例：v 画长了约 4500 倍（画成 0.45 c，地球实际约 10⁻⁴ c），所以 δ 看起来很大；实际最多约 20″。
 
 The neglected terms are of order (v/c)²: (10⁻⁴)² = 10⁻⁸ radian, and 10⁻⁸ × 206 265″ = 0.002″, far below anything that matters here. A careful reader will object that adding velocities like this is pre-relativistic, and indeed it gets the light's speed wrong: |c **n** + **v**| is not c. The correct treatment is special relativity, whose foundation is that light reaches every observer at the same speed c from every direction, whichever way the observer moves; that is exactly what the experiments of section 2 test. Relativity gives the exact formula cos θ′ = (cos θ + v/c) / (1 + (v/c) cos θ), where θ′ is the apparent angle. To first order in v/c the right side is cos θ + (v/c) sin²θ, and writing θ′ = θ − δ, cos θ′ ≈ cos θ + δ sin θ, so δ = (v/c) sin θ: the same result. The simple picture is wrong about the speed but right about the direction, to the precision we need.
 
