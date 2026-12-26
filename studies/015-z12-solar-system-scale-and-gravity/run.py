@@ -134,7 +134,6 @@ def entries(r):
     lt_in = {"class": "DER", "ref": "z12.light_time"}
     au_in = {"class": "DER", "ref": "z12.au_km"}
     gm_in = {"class": "DER", "ref": "z12.sun_gm"}
-    sm_in = {"class": "DER", "ref": "z12.sun_mass"}
 
     def frontier_if(e, needs, needs_zh):
         if not e["kind"] == "certain":
@@ -210,29 +209,43 @@ def entries(r):
                                                                "favourable ends of AU, a_E and q",
                                          "what_zh": "GM = μ☉ a_E^(2−q) (AU_km/a_E)³ / 86400²，取 AU、a_E 与 q 的最不利端"}],
         "lean": "ledger/SunGm.lean"}, "a certain z12.au_km", "确定的 z12.au_km")
-    sm = frontier_if({
-        "id": "z12.sun_mass", "kind": "certain" if gm["kind"] == "certain" else "frontier",
+    # amendment 2 (2026-12-26): the laboratory G is measured between kilogram masses over centimetres to metres; using it
+    # for the Sun extrapolates it outside its tested domain (E), as K04 does for decay rates. The entry is an inference
+    # frontier; the planets' ratios stay certain and their masses in kg join this entry.
+    kg_parts = "; ".join(f"{b} {v}" for b, v in s["mass_kg_text"].items())
+    kg_parts_zh = "；".join(f"{b} {v}" for b, v in s["mass_kg_text_zh"].items())
+    sm = {
+        "id": "z12.sun_mass", "kind": "frontier", "frontier": "inference",
         "statement": f"With the laboratory constant of gravitation G (CODATA 2022, cited and not recomputed), the Sun's mass lies "
-                     f"between {s['M_lo_kg']} and {s['M_hi_kg']} kg.",
-        "statement_zh": f"用实验室测得的引力常数 G（CODATA 2022，引用、未复算），太阳质量介于 {s['M_lo_kg']} 与 {s['M_hi_kg']} 千克之间。",
-        "inputs": [gm_in, k03, {"class": "M", "what": "M = GM / G, G at its CODATA value +- 5 sigma", "what_zh": "M = GM/G，G 取 CODATA 值 ± 5σ"}],
-        "lean": "ledger/SunMass.lean"}, "a certain z12.sun_gm", "确定的 z12.sun_gm")
+                     f"between {s['M_lo_kg']} and {s['M_hi_kg']} kg, and the planets' masses (ratio times the Sun's) are: "
+                     f"{kg_parts}.",
+        "statement_zh": f"用实验室测得的引力常数 G（CODATA 2022，引用、未复算），太阳质量介于 {s['M_lo_kg']} 与 {s['M_hi_kg']} 千克之间；"
+                        f"行星质量（质量比乘以太阳质量）为：{kg_parts_zh}。",
+        "inputs": [gm_in, k03,
+                   {"class": "E", "what": "the constant G measured with torsion balances between laboratory masses (kilograms, "
+                                          "centimetres to metres) holds for the Sun and the planets; the fit measures only GM",
+                    "what_zh": "用扭秤在实验室质量（千克量级、厘米到米的距离）之间测得的 G 对太阳与行星也成立；拟合只测得 GM"},
+                   {"class": "M", "what": "M = GM / G, G at its CODATA value +- 5 sigma", "what_zh": "M = GM/G，G 取 CODATA 值 ± 5σ"}],
+        "needs": "a measurement of G, or of a mass in kilograms, at the scale of the Solar System (no gravity-free route to a "
+                 "planet's mass in kg is known)",
+        "needs_zh": "在太阳系尺度上测得的 G，或以千克计的天体质量（目前没有不经引力得到行星千克质量的路线）",
+        "lean": "ledger/SunMass.lean"}
     pm_parts = "; ".join(f"{b} {v}" for b, v in s["mass_ratio_text"].items())
     pm_parts_zh = "；".join(f"{b} {v}" for b, v in s["mass_ratio_text_zh"].items())
     pm = frontier_if({
-        "id": "z12.planet_masses", "kind": "certain" if (sm["kind"] == "certain" and s["mass_ratio_text"]) else "frontier",
+        "id": "z12.planet_masses", "kind": "certain" if (gi["kind"] == "certain" and s["mass_ratio_text"]) else "frontier",
         "statement": f"The ratio of each planet's constant to the Sun's, from the planets' pulls on one another (route a) and, for "
-                     f"Jupiter, Saturn and Uranus, from their moons' orbits (route b), and the mass in kg with G: {pm_parts}.",
+                     f"Jupiter, Saturn and Uranus, from their moons' orbits (route b): {pm_parts}.",
         "statement_zh": f"每颗行星的常数与太阳常数之比，由行星之间的相互牵引（路线 a）以及木星、土星、天王星卫星的轨道"
-                        f"（路线 b）得到，并用 G 给出以千克计的质量：{pm_parts_zh}。",
-        "inputs": [gi_in, sm_in, dict(places, what="route (a): the mass ratios mu_i of the same fit of the USNO places, at 5 "
+                        f"（路线 b）得到：{pm_parts_zh}。",
+        "inputs": [gi_in, dict(places, what="route (a): the mass ratios mu_i of the same fit of the USNO places, at 5 "
                                                     "sigma plus the largest variant",
                                       what_zh="路线 (a)：同一次 USNO 位置拟合中的质量比 μ_i，取 5σ 加最大变体"), {"class": "O", "what": "CMC places of Callisto, Ganymede, Titan, Iapetus and Oberon (CDS I/256), "
                                                        "apparent geocentric places of date",
                                   "what_zh": "CMC 测得的木卫四、木卫三、土卫六、土卫八与天卫四的位置（CDS I/256），当日视地心位置",
                                   "source": "CDS I/256"}, fitm],
-        "lean": "ledger/PlanetMasses.lean"}, "certain S2-S5 entries and overlapping routes (README 4.6)",
-        "确定的 S2–S5 条目以及相互重叠的两条路线（README 4.6）")
+        "lean": "ledger/PlanetMasses.lean"}, "a certain z12.gravity_index and overlapping routes (README 4.6)",
+        "确定的 z12.gravity_index 以及相互重叠的两条路线（README 4.6）")
     beyond = {
         "id": "z12.law_beyond", "kind": "frontier", "frontier": "inference",
         "statement": f"Target beyond the frontier: the same law, with q between {s['q_lo']} and {s['q_hi']}, governs bodies beyond "
@@ -336,7 +349,7 @@ def main(ctx):
 
     # ---- parallel: uniqueness starts, variants, known answer, minor planets (all in the amended configuration)
     O._DATA.update(cfg=cfg, model=model, obs=obs, fit=fit, theta=th)
-    jobs = [("start", tuple(s)) for s in P["starts"]] + [("variant", v) for v in O.VARIANTS] + [("known", 0), ("minor", 0)]
+    jobs = [("start", tuple(s)) for s in P["starts"]] + [("variant", v) for v in O.VARIANTS] + [("known", 0), ("minor", 0), ("qsplit", 0)]
     if ck and Path(ck + ".jobs.pkl").exists():
         outs = pickle.loads(Path(ck + ".jobs.pkl").read_bytes())
     else:
@@ -517,7 +530,7 @@ def main(ctx):
         lo, hi = max(m["lo"] for m in ms), min(m["hi"] for m in ms)
         route_b[pl] = dict(lo=lo, hi=hi, empty=bool(lo > hi), moons=[mn for mn in moons if moons[mn]["planet"] == pl])
     # S6 (a) and the cross-check
-    masses, mtext, mtext_zh = {}, {}, {}
+    masses, mtext, mtext_zh, kgtext, kgtext_zh = {}, {}, {}, {}, {}
     for b in O.PLANETS:
         a_ = par[f"mu.{b}"]
         e = dict(route_a=dict(lo=a_["lo"], hi=a_["hi"], value=a_["value"], sigma=a_["sigma"], delta=a_["delta"],
@@ -533,16 +546,33 @@ def main(ctx):
             if rb and "lo" in rb and not rb["empty"]:
                 txt += f", (b) {lo_s(rb['lo'], sig=6, sci=True)} to {hi_s(rb['hi'], sig=6, sci=True)}"
                 e["kg_b"] = [rb["lo"] * M_lo, rb["hi"] * M_hi]
-            txt += f"; {lo_s(e['kg'][0], sig=4, sci=True)} to {hi_s(e['kg'][1], sig=4, sci=True)} kg"
+            kg = f"{lo_s(e['kg'][0], sig=4, sci=True)} to {hi_s(e['kg'][1], sig=4, sci=True)} kg"
             name = "Earth+Moon" if b == "EMB" else b
-            mtext[name] = txt
-            mtext_zh[{"Mercury": "水星", "Venus": "金星", "EMB": "地球+月球", "Mars": "火星", "Jupiter": "木星",
-                      "Saturn": "土星", "Uranus": "天王星", "Neptune": "海王星"}[b]] = txt
+            zh = {"Mercury": "水星", "Venus": "金星", "EMB": "地球+月球", "Mars": "火星", "Jupiter": "木星",
+                  "Saturn": "土星", "Uranus": "天王星", "Neptune": "海王星"}[b]
+            mtext[name], mtext_zh[zh] = txt, txt
+            kgtext[name], kgtext_zh[zh] = kg, kg
         masses[b] = e
     # ---- comparisons, dialogue, exploration
     x2 = dict(ratio_lo=eo_iv["ratio"]["lo"], ratio_hi=eo_iv["ratio"]["hi"], z11=Z11_ORBIT_SHAPE,
               overlap=bool(eo_iv["ratio"]["lo"] <= Z11_ORBIT_SHAPE[1] and Z11_ORBIT_SHAPE[0] <= eo_iv["ratio"]["hi"]))
     minor = res[("minor", "0")]["result"]
+    # amendment 2, exploration X3 (decided 2026-12-26, after the entries were known): does one power hold inside and
+    # outside? The outer planets (Jupiter-Neptune) feel every pull with q + dq; reported, never an input.
+    qs = res[("qsplit", "0")]
+    if qs["ok"]:
+        qr = qs["result"]
+        qi = qr["names"].index("q")
+        di = qr["names"].index("dq_out")
+        sq = qr["sigma_param"]
+        x3 = dict(q_inner=float(qr["theta"][qi]), sigma_q_inner=float(sq[qi]), dq_out=float(qr["theta"][di]),
+                  sigma_dq_out=float(sq[di]), q_outer=float(qr["theta"][qi] + qr["theta"][di]),
+                  passed_gates=bool(qr["gates"]["pass_"]),
+                  dq_over_5sigma=float(abs(qr["theta"][di]) / (5 * sq[di])) if sq[di] > 0 else None,
+                  same_power=bool(abs(qr["theta"][di]) <= 5 * sq[di]))
+    else:
+        x3 = dict(error=qs["result"].get("error"))
+    ctx.log(f"X3 q split: {x3}")
     d1_in = {"AU": AU_lo <= IAU_AU_KM <= AU_hi, "GM": GM_lo <= DE440_GM <= GM_hi}
     for b, inv in IAU2009_INV.items():
         # every route (a) interval, stated or not, and every route (b) interval (referee finding 8)
@@ -598,7 +628,7 @@ def main(ctx):
         T_lo_s=lo_s(T_lo, 3), T_hi_s=hi_s(T_hi, 3), AU_lo_km=lo_s(AU_lo, 0), AU_hi_km=hi_s(AU_hi, 0),
         GM_lo=lo_s(GM_lo, sig=7, sci=True), GM_hi=hi_s(GM_hi, sig=7, sci=True),
         M_lo_kg=lo_s(M_lo, sig=6, sci=True), M_hi_kg=hi_s(M_hi, sig=6, sci=True),
-        mass_ratio_text=mtext, mass_ratio_text_zh=mtext_zh)
+        mass_ratio_text=mtext, mass_ratio_text_zh=mtext_zh, mass_kg_text=kgtext, mass_kg_text_zh=kgtext_zh)
     r = dict(certain=bool(certain), why_not_certain="; ".join(why), statement=statement,
              z11_comparison=dict(semi_minor_mkm=[b_lo, b_hi], z11=Z11_DIST_MKM, inside=bool(z11_inside)),
              dialogue=dialogue, precision_needs=pn, precision_needs_zh=pn_zh)
@@ -638,7 +668,7 @@ def main(ctx):
         z11_comparison=r["z11_comparison"], certain=bool(certain), why_not_certain=r["why_not_certain"],
         statement=statement)
     ctx.save("orbits", orbits)
-    ctx.save("exploration", dict(x1_minor_planets=minor, x2_orbit_ratio=x2,
+    ctx.save("exploration", dict(x1_minor_planets=minor, x2_orbit_ratio=x2, x3_q_split=x3,
                                  planets_sigma={obs["set_names"][g]: s for g, s in fit["sigma"].items()}))
     ctx.save("dialogue", dialogue)
 

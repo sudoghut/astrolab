@@ -1,7 +1,11 @@
 /-
-Ledger entry z12.sun_mass (Z12 README 2.1 S5).
+Ledger entry z12.sun_mass (Z12 README 2.1 S5; amendment 2 moves it to the inference frontier).
 
-With G from CODATA 2022 (cited, not recomputed), the Sun's mass lies between 1.41177e+30 and 2.12569e+30 kg.
+With G from CODATA 2022 (cited, not recomputed), the Sun's mass lies between 1.41177e+30 and 2.12569e+30 kg,
+and with it each planet's mass is its ratio (z12.planet_masses) times the Sun's. G is measured with torsion
+balances, between masses of kilograms over centimetres to metres; the fit measures only GM. Using the laboratory
+G for the Sun extrapolates it outside its tested domain, as K04 does for decay rates over billions of years.
+certain_insufficient is the machine evidence that the statement lies beyond the inference frontier.
 -/
 
 namespace Ledger
@@ -23,6 +27,8 @@ structure Vocab where
   GmAsStated : Prop
   /-- G lies within 5 sigma of its CODATA 2022 value. -/
   GravConst : Prop
+  /-- The laboratory G holds for the Sun and the planets. -/
+  GUniversal : Prop
   /-- The Sun's mass lies in the stated interval. -/
   MassAsStated : Prop
 
@@ -32,6 +38,8 @@ inductive Field where
   | der_gmasstated
   /-- LAW[K03] G = 6.67430(15) x 10^-11 m^3 kg^-1 s^-2, CODATA 2022, cited and not recomputed -/
   | law_gravconst
+  /-- EXTRAP the constant G measured with torsion balances between laboratory masses holds for the Sun and the planets, laboratory G used outside its tested domain -/
+  | extrap_guniversal
   /-- MATH M = GM / G with G at its CODATA value +- 5 sigma, at the least favourable ends; computed in run.py -/
   | math_step
   deriving DecidableEq, Repr
@@ -39,12 +47,14 @@ inductive Field where
 def cls : Field → Cls
   | .der_gmasstated => .der
   | .law_gravconst => .law
+  | .extrap_guniversal => .extrap
   | .math_step => .math
 
 def prem : Field → Vocab → Prop
   | .der_gmasstated, v => v.GmAsStated
   | .law_gravconst, v => v.GravConst
-  | .math_step, v => v.GmAsStated → v.GravConst → v.MassAsStated
+  | .extrap_guniversal, v => v.GUniversal
+  | .math_step, v => v.GmAsStated → v.GravConst → v.GUniversal → v.MassAsStated
 
 /-- The Sun's mass lies between 1.41177e+30 and 2.12569e+30 kg. -/
 def Conclusion (v : Vocab) : Prop := v.MassAsStated
@@ -56,35 +66,41 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v :=
-  fun _ p => p .math_step (p .der_gmasstated) (p .law_gravconst)
+  fun _ p => p .math_step (p .der_gmasstated) (p .law_gravconst) (p .extrap_guniversal)
 
 theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨False, False, False⟩
+  simpa [Conclusion] using h ⟨False, False, False, False⟩
 
 theorem consistent : ∃ v, Premises v :=
-  ⟨⟨True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
+  ⟨⟨True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
 
 theorem alone_insufficient : ∀ g, ¬ ∀ v, prem g v → Conclusion v := by
   intro g h
   cases g
-  · simpa [Conclusion] using h ⟨True, False, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨False, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨False, False, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨True, False, False, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨False, True, False, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨False, False, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨False, False, False, False⟩ (by simp [prem])
 
 theorem der_gmasstated_needed : ¬ ∀ v, Without .der_gmasstated v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨False, True, False⟩
+  simpa [Conclusion] using h ⟨False, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem law_gravconst_needed : ¬ ∀ v, Without .law_gravconst v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨True, False, False⟩
+  simpa [Conclusion] using h ⟨True, False, True, False⟩
+    (by intro f hf; cases f <;> simp_all [prem])
+
+theorem extrap_guniversal_needed : ¬ ∀ v, Without .extrap_guniversal v → Conclusion v := fun h => by
+  simpa [Conclusion] using h ⟨True, True, False, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_step_needed : ¬ ∀ v, Without .math_step v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨True, True, False⟩
+  simpa [Conclusion] using h ⟨True, True, True, False⟩
     (by intro f hf; cases f <;> simp_all [prem])
 
-/-- Inside the frontier: no EXTRAP or HYPO premise is used. -/
-theorem certain_sufficient : ∀ v, Certain v → Conclusion v :=
-  fun v p => p .math_step (by decide) (by decide) (p .der_gmasstated (by decide) (by decide)) (p .law_gravconst (by decide) (by decide))
+/-- Beyond the frontier: without the EXTRAP premise the conclusion does not follow. -/
+theorem certain_insufficient : ¬ ∀ v, Certain v → Conclusion v := fun h => by
+  simpa [Conclusion] using h ⟨True, True, False, False⟩
+    (by intro f h1 h2; cases f <;> simp_all [prem, cls])
 
 end Ledger

@@ -570,8 +570,13 @@ def test_prune_skips_entry_used_since_snapshot(tmp_cache, monkeypatch):
         cache.read(keys[0], ".bin", lambda p: None)   # used after the snapshot
         return out
 
+    # The limit holds exactly one entry, so removing the unused one is enough and prune makes no second
+    # pass. With a smaller limit the second pass would snapshot again, and snapshot_then_touch would
+    # touch entry 0 again within the same mtime tick: the entry would then look unused since that
+    # snapshot and be deleted (the intermittent failure of T-099).
+    one_entry = sum(f.stat().st_size for f in (old.payload, old.meta_path))
     monkeypatch.setattr(cache, "_entries", snapshot_then_touch)
-    cache.prune(limit_bytes=1)
+    cache.prune(limit_bytes=one_entry)
     assert cache.read(keys[0], ".bin", lambda p: p.read_bytes()) is not None
     assert cache.get(keys[1], ".bin") is None      # the unused entry is still pruned
 

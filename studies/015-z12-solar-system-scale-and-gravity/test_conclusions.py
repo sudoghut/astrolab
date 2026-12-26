@@ -199,6 +199,27 @@ def test_certainty_follows_the_gates():
     assert led["z12.index_precision"]["frontier"] == "measurement"
 
 
+def test_amendment2_masses_in_kg_are_an_inference_frontier():
+    """Amendment 2 (README 4.10): the orbits measure only G M, so the laboratory G applied to the Sun is E;
+    the Sun's mass is an inference frontier whatever the gates, and the certain mass entry carries ratios only."""
+    led = {e["id"]: e for e in load("ledger")["entries"]}
+    sm = led["z12.sun_mass"]
+    assert sm["kind"] == "frontier" and sm["frontier"] == "inference"
+    assert any(i["class"] == "E" for i in sm["inputs"])
+    assert any(i["class"] == "L" for i in sm["inputs"])
+    pm = led["z12.planet_masses"]
+    assert " kg" not in pm["statement"] and "z12.sun_mass" not in str(pm["inputs"])
+    assert "kg" in sm["statement"] and "Jupiter" in sm["statement"]
+    assert "z12.sun_mass" not in str(led["z12.sun_gm"]["inputs"])
+
+
+def test_x3_q_split_is_reported_only():
+    x = load("exploration")["x3_q_split"]
+    assert math.isclose(x["q_outer"], x["q_inner"] + x["dq_out"], rel_tol=1e-15)
+    assert x["same_power"] == (abs(x["dq_out"]) <= 5 * x["sigma_dq_out"])
+    assert math.isclose(x["dq_over_5sigma"], abs(x["dq_out"]) / (5 * x["sigma_dq_out"]), rel_tol=1e-12)
+
+
 def test_gates_recomputed_from_sets():
     r = load("orbits")
     g = r["gates"]

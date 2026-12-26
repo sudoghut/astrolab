@@ -112,7 +112,7 @@ function stats() {
     [i18n.L("light time across a_E (Earth's semi-major axis)", '光走过 a_E（地球轨道半长轴）的时间'), `${s.T_lo_s}–${s.T_hi_s} s`, i18n.L('certain; T = τ × a_E × 86 400 s', '确定；T = τ × a_E × 86 400 秒'), 'ok'],
     [i18n.L('astronomical unit', '天文单位'), `${s.AU_lo_km}–${s.AU_hi_km} km`, i18n.L('AU = c T; IAU 149.60 million km inside (comparison)', 'AU = c T；IAU 的 1.4960 亿千米在区间内（对照）'), 'ok'],
     [i18n.L("Sun's GM", '太阳的 GM'), `${s.GM_lo}–${s.GM_hi} km³/s²`, i18n.L('certain; GM = μ☉ a_E^(2−q) (km per U)³ / 86 400²', '确定；GM = μ☉ a_E^(2−q) (每 U 的千米数)³ / 86 400²'), 'ok'],
-    [i18n.L("Sun's mass (CODATA G)", '太阳质量（CODATA 的 G）'), `${s.M_lo_kg}–${s.M_hi_kg} kg`, i18n.L('certain; M = GM / G', '确定；M = GM / G'), 'ok'],
+    [i18n.L("Sun's mass, if the laboratory G holds for it", '太阳质量，若实验室的 G 对它成立'), `${s.M_lo_kg}–${s.M_hi_kg} kg`, i18n.L('inference frontier (amendment 2): the orbits measure only GM; M = GM / G', '推理边界（修订 2）：轨道只测得 GM；M = GM / G'), 'fr'],
   ];
   document.getElementById('stats').innerHTML = items.map(([t, v, n, c]) =>
     `<div class="stat"><span>${t}</span><b class="${c}">${esc(v)}</b><span class="muted">${n}</span></div>`).join('');
@@ -142,8 +142,8 @@ function worked() {
       `<b>AU = c T。</b>光速 c = ${C} km/s；${C} km/s × ${T[0].toFixed(3)} 秒 = ${AU[0].toFixed(0)} km；${C} × ${T[1].toFixed(3)} = ${AU[1].toFixed(0)} km。向外取整陈述：${s.AU_lo_km}–${s.AU_hi_km} km。`) +
     L(`<b>The Sun's GM.</b> The unit convention μ☉ = (2π / 365.25)² = ${MU.toExponential(6)} U³/d² defines U. The Sun's acceleration at distance a_E is μ☉ a_E^(−q) U/d²; GM is that times a_E², μ☉ a_E^(2−q) U³/d². One U is AU / a_E km and one day is 86 400 s, so GM = μ☉ × a_E^(2−q) × (AU / a_E)³ ÷ 86 400² km³/s² (q the fitted power of the distance). Smallest corner (AU = ${lo.au.toFixed(0)}, a_E = ${lo.aa.toFixed(8)}, q = ${lo.qq.toFixed(8)}): ${e(lo.g)} km³/s². Largest corner (AU = ${hi.au.toFixed(0)}, a_E = ${hi.aa.toFixed(8)}, q = ${hi.qq.toFixed(8)}): ${e(hi.g)} km³/s².`,
       `<b>太阳的 GM。</b>单位约定 μ☉ = (2π / 365.25)² = ${MU.toExponential(6)} U³/天² 定义了 U。太阳在距离 a_E 处的加速度为 μ☉ a_E^(−q) U/天²；GM 是它乘以 a_E²，即 μ☉ a_E^(2−q) U³/天²。一个 U 等于 AU / a_E 千米，一天等于 86 400 秒，所以 GM = μ☉ × a_E^(2−q) × (AU / a_E)³ ÷ 86 400² km³/s²（q 为拟合的距离幂次）。最小的组合（AU = ${lo.au.toFixed(0)}，a_E = ${lo.aa.toFixed(8)}，q = ${lo.qq.toFixed(8)}）：${e(lo.g)} km³/s²。最大的组合（AU = ${hi.au.toFixed(0)}，a_E = ${hi.aa.toFixed(8)}，q = ${hi.qq.toFixed(8)}）：${e(hi.g)} km³/s²。`) +
-    L(`<b>The Sun's mass.</b> M = GM / G, with km³ → m³ a factor 10⁹ and G = (6.67430 ± 5 × 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²: ${e(lo.g)} × 10⁹ ÷ ${e(G[0] + Gk, 5)} = ${e(lo.g * 1e9 / (G[0] + Gk), 5)} kg; ${e(hi.g)} × 10⁹ ÷ ${e(G[0] - Gk, 5)} = ${e(hi.g * 1e9 / (G[0] - Gk), 5)} kg. Stated outward: ${s.M_lo_kg}–${s.M_hi_kg} kg.`,
-      `<b>太阳质量。</b>M = GM / G，km³ 换成 m³ 乘 10⁹，G = (6.67430 ± 5 × 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²：${e(lo.g)} × 10⁹ ÷ ${e(G[0] + Gk, 5)} = ${e(lo.g * 1e9 / (G[0] + Gk), 5)} kg；${e(hi.g)} × 10⁹ ÷ ${e(G[0] - Gk, 5)} = ${e(hi.g * 1e9 / (G[0] - Gk), 5)} kg。向外取整陈述：${s.M_lo_kg}–${s.M_hi_kg} kg。`);
+    L(`<b>The Sun's mass (inference frontier, amendment 2: it needs the laboratory G applied to the Sun).</b> M = GM / G, with km³ → m³ a factor 10⁹ and G = (6.67430 ± 5 × 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²: ${e(lo.g)} × 10⁹ ÷ ${e(G[0] + Gk, 5)} = ${e(lo.g * 1e9 / (G[0] + Gk), 5)} kg; ${e(hi.g)} × 10⁹ ÷ ${e(G[0] - Gk, 5)} = ${e(hi.g * 1e9 / (G[0] - Gk), 5)} kg. Stated outward: ${s.M_lo_kg}–${s.M_hi_kg} kg.`,
+      `<b>太阳质量（推理边界，修订 2：需要把实验室的 G 用到太阳上）。</b>M = GM / G，km³ 换成 m³ 乘 10⁹，G = (6.67430 ± 5 × 0.00015) × 10⁻¹¹ m³ kg⁻¹ s⁻²：${e(lo.g)} × 10⁹ ÷ ${e(G[0] + Gk, 5)} = ${e(lo.g * 1e9 / (G[0] + Gk), 5)} kg；${e(hi.g)} × 10⁹ ÷ ${e(G[0] - Gk, 5)} = ${e(hi.g * 1e9 / (G[0] - Gk), 5)} kg。向外取整陈述：${s.M_lo_kg}–${s.M_hi_kg} kg。`);
 }
 
 function rchart() {
@@ -201,7 +201,7 @@ function masses() {
       <td class="n">${f(ref, 5)} <span class="${ina && (!b2 || inb) ? 'ok' : 'fr'}">${ina && (!b2 || inb) ? '✓' : '✗'}</span></td></tr>`;
   }).join('');
   document.getElementById('masses').innerHTML = `<table><tr><th>${i18n.L('planet', '行星')}</th><th>${i18n.L('(a) mutual pulls', '(a) 相互拉力')}</th>
-    <th>${i18n.L('(b) moons', '(b) 卫星')}</th><th>${i18n.L('mass (kg)', '质量（kg）')}</th><th>${i18n.L('IAU 2009 (comparison)', 'IAU 2009（对照）')}</th></tr>${rows}</table>`;
+    <th>${i18n.L('(b) moons', '(b) 卫星')}</th><th>${i18n.L('mass (kg), if G holds (frontier)', '质量（kg），若 G 成立（边界）')}</th><th>${i18n.L('IAU 2009 (comparison)', 'IAU 2009（对照）')}</th></tr>${rows}</table>`;
 }
 
 const VERDICT = x => ({extended: i18n.L('extended', '扩展'), proved: i18n.L('proved', '证明'), refuted: i18n.L('refuted', '证伪'), beyond_frontier: i18n.L('beyond the frontier', '在边界之外')}[x] || esc(x));
@@ -210,7 +210,7 @@ function dialogue() {
   const v = id => LED.entries.find(e => e.id === id);
   const card = (id, title) => { const e = v(id); return `<div class="card" style="margin:.6em 0"><h3>${title} · <span class="${e.verdict === 'refuted' ? 'fr' : 'ok'}">${VERDICT(e.verdict)}</span></h3>
     <p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
-  const x2 = EXP.x2_orbit_ratio, x1 = EXP.x1_minor_planets;
+  const x2 = EXP.x2_orbit_ratio, x1 = EXP.x1_minor_planets, x3 = EXP.x3_q_split;
   const w2 = Object.entries(x1).filter(([k]) => !k.startsWith('W1.'));
   const lo = Math.min(...w2.map(([, s]) => s.sigma_arcsec)), hi = Math.max(...w2.map(([, s]) => s.sigma_arcsec));
   document.getElementById('dialogue').innerHTML =
@@ -220,7 +220,10 @@ function dialogue() {
       `把定律与行星固定在拟合值上，只拟合小行星的初始状态：它们在 W2J00 中的位置残差为每个坐标 ${lo.toFixed(2)}–${hi.toFixed(2)}″。`)}</p></div>
     <div class="card" style="margin:.6em 0"><h3>${i18n.L('X2 · Z11’s gravity-free orbit shape', 'X2 · Z11 不用引力的轨道形状')}</h3><p>${i18n.L(
       `Largest/smallest Earth–Sun distance from the fitted orbit: ${x2.ratio_lo.toFixed(7)}–${x2.ratio_hi.toFixed(7)}; Z11 found ${x2.z11[0]}–${x2.z11[1]} from the Sun's apparent size. ${x2.overlap ? 'They agree.' : 'They disagree.'}`,
-      `由拟合轨道得到的日地最大/最小距离之比：${x2.ratio_lo.toFixed(7)}–${x2.ratio_hi.toFixed(7)}；Z11 由太阳视大小得到 ${x2.z11[0]}–${x2.z11[1]}。${x2.overlap ? '两者一致。' : '两者不一致。'}`)}</p></div>`;
+      `由拟合轨道得到的日地最大/最小距离之比：${x2.ratio_lo.toFixed(7)}–${x2.ratio_hi.toFixed(7)}；Z11 由太阳视大小得到 ${x2.z11[0]}–${x2.z11[1]}。${x2.overlap ? '两者一致。' : '两者不一致。'}`)}</p></div>
+    ${x3 && !x3.error ? `<div class="card" style="margin:.6em 0"><h3>${i18n.L('X3 · one power inside and outside (amendment 2)', 'X3 · 内外是同一个幂次吗（修订 2）')}</h3><p>${i18n.L(
+      `The outer planets (Jupiter to Neptune) given their own power q + dq: dq = ${x3.dq_out.toExponential(2)} ± ${x3.sigma_dq_out.toExponential(2)}, ${x3.dq_over_5sigma.toFixed(3)} of 5σ. ${x3.same_power ? 'One power serves both.' : 'The outer planets need a different power.'} Reported only.`,
+      `让外行星（木星至海王星）有自己的幂次 q + dq：dq = ${x3.dq_out.toExponential(2)} ± ${x3.sigma_dq_out.toExponential(2)}，是 5σ 的 ${x3.dq_over_5sigma.toFixed(3)}。${x3.same_power ? '一个幂次对两者都成立。' : '外行星需要另一个幂次。'}只报告。`)}</p></div>` : ''}`;
 }
 
 function ledger() {
