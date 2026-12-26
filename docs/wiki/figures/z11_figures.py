@@ -48,11 +48,11 @@ def fig_route(dist) -> str:
 
     lo, hi = dist["statement_lo_mkm"], dist["statement_hi_mkm"]
     body = [
-        node(cols[0], 28, "OBSERVATION · 观测 · §3.3, §5", "Star loops", "恒星小圈", "κ ≈ 20.05″ (telescope 望远镜)"),
+        node(cols[0], 28, "OBSERVATION · 观测 · §3.3, §4.4", "Star loops", "恒星小圈", "κ ≈ 20.05″ (telescope 望远镜)"),
         node(cols[0], 140, "LAB LAW · 实验室定律 · §2", "Speed of light", "光速", "c = 299 792 km/s"),
-        node(cols[0], 252, "OBSERVATION · 观测 · §3", "The year", "恒星年", "P = 365.256 d; ρ = 1.070"),
-        node(cols[1], 84, "MATHEMATICS · 数学 · §4, §6", "Earth's speed", "地球速度", "v = κ · c ≈ 30 km/s"),
-        node(cols[2], 168, "RESULT · 结果 · §7", "Earth–Sun distance", "日地距离",
+        node(cols[0], 252, "OBSERVATION · 观测 · §3.2", "The year", "恒星年", "P = 365.335 d; ρ = 1.069"),
+        node(cols[1], 84, "MATHEMATICS · 数学 · §4, §5", "Earth's velocity", "地球速度", "K = κ · c ≈ 29 km/s"),
+        node(cols[2], 168, "RESULT · 结果 · §6", "Earth–Sun distance", "日地距离",
              f"{lo:.1f}–{hi:.1f} million km 百万千米", stroke=S.ACCENT, sw=S.W_EMPH),
     ]
     # connectors: from the right edge of a box to the left edge of the next
@@ -748,7 +748,7 @@ def main():
     expl = load("exploration.json")
     lons = sun_longitudes()
     figs = {
-        "1-route-to-the-sun.svg": fig_route(dist["distance"]),
+        "1-route-to-the-sun.svg": fig_route(load("distance_s6.json")),
         "2-angles-and-radians.svg": fig_angles(),
         "4-1-running-through-rain.svg": fig_rain(),
         "4-2-aberration-vectors.svg": fig_vectors(),

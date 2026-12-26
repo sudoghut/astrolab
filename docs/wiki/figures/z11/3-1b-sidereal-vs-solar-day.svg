@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t d">
-<title id="t">Why a sidereal day is shorter than a solar day</title>
-<desc id="d">Top-down animation: the Earth orbits the Sun while spinning. In a sped-up year of four solar days the Earth turns five times relative to the distant stars, so each turn against the stars is shorter than the time from noon to noon.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t d">
+<title id="t">Why a stellar day is shorter than the day from noon to noon</title>
+<desc id="d">Animation looking up at the pole of the sky: the sky turns, carrying a star and the Sun, while the Sun drifts east among the stars. In a sped-up year of four noons the star crosses the meridian five times, so each turn against the stars is shorter than the time from noon to noon.</desc>
 <style>
 text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
 .lb { font-size: 14px; font-weight: 600; }
@@ -10,10 +10,10 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 .tab { font-variant-numeric: tabular-nums; }
 .anim { transform-box: view-box; transform-origin: 0 0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-@keyframes orbit { 0% { transform: rotate(0deg); } 90.909% { transform: rotate(-360deg); } 100% { transform: rotate(-360deg); } }
-.orbit { animation: orbit 22s linear infinite; }
-@keyframes earthspin { 0% { transform: rotate(0deg); } 90.909% { transform: rotate(-1440deg); } 100% { transform: rotate(-1440deg); } }
-.earthspin { animation: earthspin 22s linear infinite; }
+@keyframes skyspin { 0% { transform: rotate(0deg); } 90.909% { transform: rotate(-1800deg); } 100% { transform: rotate(-1800deg); } }
+.skyspin { animation: skyspin 22s linear infinite; }
+@keyframes sunspin { 0% { transform: rotate(0deg); } 90.909% { transform: rotate(-1440deg); } 100% { transform: rotate(-1440deg); } }
+.sunspin { animation: sunspin 22s linear infinite; }
 @keyframes cs0 { 0% { opacity: 1; } 18.182% { opacity: 0; } 100% { opacity: 0; } }
 .cs0 { opacity: 0; animation: cs0 22s step-end infinite; }
 @keyframes cs1 { 0% { opacity: 0; } 18.182% { opacity: 1; } 36.364% { opacity: 0; } 100% { opacity: 0; } }
@@ -38,46 +38,39 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 .cn4 { opacity: 1; animation: cn4 22s step-end infinite; }
 </style>
 <defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
-<rect x="0.5" y="0.5" width="719" height="419" rx="14" fill="#0B1220" stroke="#1C2840"/>
-<circle cx="280" cy="222" r="130" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
-<circle cx="280" cy="222" r="28.6" fill="url(#halo)"/><circle cx="280" cy="222" r="13" fill="#F2B53A"/>
-<text x="280" y="262" class="nt" text-anchor="middle">Sun<tspan class="zh" dx="6">太阳</tspan></text>
-<line x1="40" y1="172" x2="96" y2="172" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-ink)"/>
-<line x1="40" y1="222" x2="96" y2="222" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-ink)"/>
-<line x1="40" y1="272" x2="96" y2="272" stroke="#93A1BC" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-ink)"/>
-<text x="36" y="34" class="nt" text-anchor="start">Light from a distant star, far to the left, arrives</text>
-<text x="36" y="50" class="nt" text-anchor="start">from the same direction anywhere on the orbit.</text>
-<text x="36" y="70" class="zh" text-anchor="start">远方恒星（在左边很远处）射来的光，</text>
-<text x="36" y="86" class="zh" text-anchor="start">在轨道上任何位置都从同一方向射来。</text>
-<circle cx="320.17" cy="98.36" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="320.17" y1="98.36" x2="300.17" y2="98.36" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<circle cx="174.83" cy="145.59" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="174.83" y1="145.59" x2="154.83" y2="145.59" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<circle cx="174.83" cy="298.41" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="174.83" y1="298.41" x2="154.83" y2="298.41" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<circle cx="320.17" cy="345.64" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="320.17" y1="345.64" x2="300.17" y2="345.64" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<circle cx="280" cy="92" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="280" y1="92" x2="280" y2="112" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<circle cx="150" cy="222" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="150" y1="222" x2="170" y2="222" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<circle cx="280" cy="352" r="7" fill="none" stroke="#41557C" stroke-width="1.0"/><line x1="280" y1="352" x2="280" y2="332" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<g transform="translate(280.0 222.0)"><g class="anim orbit"><g transform="translate(130.0 0)"><g class="anim earthspin"><circle cx="0" cy="0" r="9" fill="#56B4E9"/><line x1="0" y1="0" x2="-26" y2="0" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round"/><circle cx="-26" cy="0" r="3.2" fill="#2FD1A4"/></g></g></g></g>
-<circle cx="479" cy="52" r="7" fill="#56B4E9"/>
-<text x="500" y="57" class="nt" text-anchor="start">Earth<tspan class="zh" dx="6">地球</tspan></text>
-<line x1="468" y1="92" x2="490" y2="92" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round"/><circle cx="468" cy="92" r="3.2" fill="#2FD1A4"/>
-<text x="500" y="96" class="nt" text-anchor="start">an observer&#x27;s meridian</text><text x="500" y="112" class="zh" text-anchor="start">观测者所在的子午方向</text>
-<line x1="468" y1="132" x2="490" y2="132" stroke="#E9EEF8" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<text x="500" y="136" class="nt" text-anchor="start">faces the star again: 1 sidereal day</text><text x="500" y="152" class="zh" text-anchor="start">再次对准恒星：1 个恒星日</text>
-<line x1="468" y1="172" x2="490" y2="172" stroke="#F2B53A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
-<text x="500" y="176" class="nt" text-anchor="start">faces the Sun again: 1 solar day</text><text x="500" y="192" class="zh" text-anchor="start">再次对准太阳：1 个太阳日</text>
-<text x="468" y="238" class="nt" text-anchor="start">turns against the stars</text><text x="468" y="254" class="zh" text-anchor="start">相对恒星转过的圈数</text>
-<text x="468" y="282" class="num cs0">0</text>
-<text x="468" y="282" class="num cs1">1</text>
-<text x="468" y="282" class="num cs2">2</text>
-<text x="468" y="282" class="num cs3">3</text>
-<text x="468" y="282" class="num cs4">4</text>
-<text x="468" y="282" class="num cs5">5</text>
-<text x="618" y="238" class="nt" text-anchor="start">noons</text><text x="618" y="254" class="zh" text-anchor="start">正午次数</text>
-<text x="618" y="282" class="num cn0">0</text>
-<text x="618" y="282" class="num cn1">1</text>
-<text x="618" y="282" class="num cn2">2</text>
-<text x="618" y="282" class="num cn3">3</text>
-<text x="618" y="282" class="num cn4">4</text>
-<text x="468" y="320" class="nt" text-anchor="start">Sped up: 4 days a year, 5 turns.</text><text x="468" y="336" class="zh" text-anchor="start">加速演示：一年 4 天，转 5 圈。</text>
-<text x="468" y="356" class="nt" text-anchor="start">Real: 365.256 days, 366.256 turns.</text><text x="468" y="372" class="zh" text-anchor="start">真实的一年：365.256 天，366.256 圈。</text>
+<rect x="0.5" y="0.5" width="719" height="439" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<circle cx="230" cy="250" r="150" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
+<line x1="230" y1="250" x2="230" y2="76" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="230" cy="250" r="3.2" fill="#2FD1A4"/>
+<text x="238" y="86" class="nt" text-anchor="start">meridian<tspan class="zh" dx="6">子午线</tspan></text>
+<text x="238" y="268" class="nt" text-anchor="start">pole of the sky<tspan class="zh" dx="6">天极</tspan></text>
+<text x="468" y="22" class="nt" text-anchor="start">Looking up at the pole of the sky. The sky</text>
+<text x="468" y="38" class="nt" text-anchor="start">turns, carrying the star; the Sun turns</text>
+<text x="468" y="54" class="nt" text-anchor="start">with it but drifts east, so it is back later.</text>
+<text x="468" y="74" class="zh" text-anchor="start">仰望天极。天空在转，带着恒星；</text>
+<text x="468" y="90" class="zh" text-anchor="start">太阳也随天空转，但在恒星间往东挪，</text>
+<text x="468" y="106" class="zh" text-anchor="start">所以回到子午线晚一点。</text>
+<g transform="translate(230.0 250.0)"><g class="anim skyspin"><polygon points="0,-159 -2.38,-153.28 -8.56,-152.78 -3.85,-148.75 -5.29,-142.72 0,-145.95 5.29,-142.72 3.85,-148.75 8.56,-152.78 2.38,-153.28" fill="#E9EEF8"/></g></g>
+<g transform="translate(230.0 250.0)"><g class="anim sunspin"><circle cx="0" cy="-120" r="24.2" fill="url(#halo)"/><circle cx="0" cy="-120" r="11" fill="#F2B53A"/></g></g>
+<polygon points="479,124 476.88,129.09 471.39,129.53 475.58,133.11 474.3,138.47 479,135.6 483.7,138.47 482.42,133.11 486.61,129.53 481.12,129.09" fill="#E9EEF8"/>
+<text x="500" y="136" class="nt" text-anchor="start">a star: back on the meridian</text><text x="500" y="152" class="zh" text-anchor="start">恒星：回到子午线</text>
+<text x="500" y="168" class="nt" text-anchor="start">after 1 stellar day</text><text x="500" y="184" class="zh" text-anchor="start">要 1 个恒星日</text>
+<circle cx="479" cy="208" r="19.8" fill="url(#halo)"/><circle cx="479" cy="208" r="9" fill="#F2B53A"/>
+<text x="500" y="212" class="nt" text-anchor="start">the Sun: back on the meridian</text><text x="500" y="228" class="zh" text-anchor="start">太阳：回到子午线</text>
+<text x="500" y="244" class="nt" text-anchor="start">after 1 day from noon to noon</text><text x="500" y="260" class="zh" text-anchor="start">要从正午到正午的 1 天</text>
+<text x="468" y="286" class="nt" text-anchor="start">turns against the stars</text><text x="468" y="302" class="zh" text-anchor="start">相对恒星转过的圈数</text>
+<text x="468" y="330" class="num cs0">0</text>
+<text x="468" y="330" class="num cs1">1</text>
+<text x="468" y="330" class="num cs2">2</text>
+<text x="468" y="330" class="num cs3">3</text>
+<text x="468" y="330" class="num cs4">4</text>
+<text x="468" y="330" class="num cs5">5</text>
+<text x="618" y="286" class="nt" text-anchor="start">noons</text><text x="618" y="302" class="zh" text-anchor="start">正午次数</text>
+<text x="618" y="330" class="num cn0">0</text>
+<text x="618" y="330" class="num cn1">1</text>
+<text x="618" y="330" class="num cn2">2</text>
+<text x="618" y="330" class="num cn3">3</text>
+<text x="618" y="330" class="num cn4">4</text>
+<text x="468" y="368" class="nt" text-anchor="start">Sped up: 4 noons a year, 5 turns.</text><text x="468" y="384" class="zh" text-anchor="start">加速演示：一年 4 次正午，转 5 圈。</text>
+<text x="468" y="404" class="nt" text-anchor="start">Measured: 365.3 noons, 366.3 turns.</text><text x="468" y="420" class="zh" text-anchor="start">实测：365.3 次正午，366.3 圈。</text>
 </svg>

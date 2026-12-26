@@ -1179,8 +1179,107 @@ def aberration_loop(rows, info, P_S2, P_S2_interval):
                      "new_style_chi2": res["fit"]["chi2"]},
         "simulation": sim,
         "s2_year_sensitivity": {"dkappa_by_dP": s2_sens, "max_abs": max(abs(v) for v in s2_sens.values())},
+        "push_vs_sun": push_vs_sun(res),
         "_D": D, "_res": res,
     }
+
+
+# ---------------------------------------------------------------- amendment 5f: the push against the Sun
+
+T0_S3 = dt.datetime(1737, 1, 1)   # t = 0 of the S3 fit (days from 1737-01-01 0h, New Style)
+JULIAN_SHIFT_D = 11               # Old Style dates of the 1730s run 11 days behind New Style (reported alternative)
+PHASE_MC = 2000
+PHASE_SEED = 20261226
+
+
+def sun_place(when):
+    """The Sun's direction in equatorial coordinates of date on a given date (cited: Astronomical Almanac
+    low-precision formula, about 0.01 deg; README 4.7 amendment 5f)."""
+    n = (when - dt.datetime(2000, 1, 1, 12)).total_seconds() / 86400.0
+    L = 280.460 + 0.9856474 * n
+    g = math.radians(357.528 + 0.9856003 * n)
+    lam = math.radians(L + 1.915 * math.sin(g) + 0.020 * math.sin(2 * g))
+    eps = math.radians(23.439 - 0.0000004 * n)
+    return np.array([math.cos(lam), math.cos(eps) * math.sin(lam), math.sin(eps) * math.sin(lam)])
+
+
+def _push_angles(lon, lat, P_Y, A, B, shift_d=0.0, step_d=2):
+    """Angle from the Sun to the fitted push u(t), measured about the plane's pole (positive = the sense in
+    which the Sun moves), every step_d days over one year; and the Sun's largest angle from the plane."""
+    nvec = pole_vec(lon, lat)
+    a, b = plane_basis(nvec)
+    angs, off = [], []
+    for day in np.arange(0.0, 365.0, step_d):
+        t = day + 0.5
+        th = 2 * math.pi * t / P_Y
+        u = (A * math.cos(th) - B * math.sin(th)) * a + (A * math.sin(th) + B * math.cos(th)) * b
+        u /= np.linalg.norm(u)
+        s = sun_place(T0_S3 + dt.timedelta(days=float(t) + shift_d))
+        off.append(math.degrees(math.asin(min(1.0, abs(float(s @ nvec))))))
+        s_in = s - (s @ nvec) * nvec
+        s_in /= np.linalg.norm(s_in)
+        angs.append(math.atan2(float(np.cross(s_in, u) @ nvec), float(s_in @ u)))
+    angs = np.array(angs)
+    mean = math.degrees(math.atan2(np.mean(np.sin(angs)), np.mean(np.cos(angs))))
+    s0, s1 = sun_place(T0_S3), sun_place(T0_S3 + dt.timedelta(days=10))
+    sense = float(np.sign(np.cross(s0, s1) @ nvec))
+    days = np.arange(0.0, 365.0, step_d) + 0.5
+    series = [[float(d), float(math.degrees(x) * sense)] for d, x in zip(days, angs)]
+    return mean * sense, float(np.degrees(np.ptp(np.unwrap(angs)))), max(off), series
+
+
+EQUINOX_DAY = 79.5          # 20.5 March 1737 (New Style), days from 1 January: the March equinox (cited, README 4.7, 5f)
+EQUINOX_RANGE_D = 1.5       # allowed error of that date either way
+
+
+def _push_angle_uniform_sun(lon, lat, P_Y, A, B, t_eq):
+    """The same angle with only the equinox date: the Sun moving uniformly along the fitted plane, starting at
+    the plane's node on the equator (the plane of the sky's turning) at t_eq. No solar formula is used."""
+    nvec = pole_vec(lon, lat)
+    a, b = plane_basis(nvec)
+    e = np.cross(np.array([0.0, 0.0, 1.0]), nvec)
+    e /= np.linalg.norm(e)
+    angs = []
+    for day in np.arange(0.0, 365.0, 5.0):
+        t = day + 0.5
+        th = 2 * math.pi * t / P_Y
+        u = (A * math.cos(th) - B * math.sin(th)) * a + (A * math.sin(th) + B * math.cos(th)) * b
+        ph = 2 * math.pi * (t - t_eq) / P_Y
+        s = e * math.cos(ph) + np.cross(nvec, e) * math.sin(ph)
+        angs.append(math.atan2(float(np.cross(s, u) @ nvec), float(s @ u)))
+    return math.degrees(math.atan2(np.mean(np.sin(angs)), np.mean(np.cos(angs))))
+
+
+def push_vs_sun(res):
+    """README 4.7 amendment 5f (post hoc): which way the fitted push points relative to the Sun on the same dates.
+    Parallax of an observer whose position changes predicts 0 deg (the push along the Sun's direction); an observer
+    whose velocity turns with the Sun's yearly drift predicts -90 deg (90 deg behind the Sun in the sense of its
+    drift, i.e. west of it). The fit's covariance is sampled for the uncertainty."""
+    q, beta, nm, C = res["fit"]["q"], res["fit"]["beta"], res["fit"]["names"], res["cov"]
+    A, B = beta[nm["A"]], beta[nm["B"]]
+    ang, spread, off, series = _push_angles(q[0], q[1], q[2], A, B)
+    ang_j = _push_angles(q[0], q[1], q[2], A, B, shift_d=JULIAN_SHIFT_D)[0]
+    idx = [0, 1, 2, 4 + nm["A"], 4 + nm["B"]]
+    sub = C[np.ix_(idx, idx)]
+    rng = np.random.default_rng(PHASE_SEED)
+    draws = rng.multivariate_normal([q[0], q[1], q[2], A, B], sub, size=PHASE_MC)
+    mc = np.array([_push_angles(*d, step_d=10)[::2] for d in draws])
+    uni = _push_angle_uniform_sun(q[0], q[1], q[2], A, B, EQUINOX_DAY)
+    uni_range = [_push_angle_uniform_sun(q[0], q[1], q[2], A, B, EQUINOX_DAY + k * EQUINOX_RANGE_D) for k in (-1, 1)]
+    mc_uni = np.array([_push_angle_uniform_sun(*d, EQUINOX_DAY) for d in draws[:500]])
+    return {"angle_deg": ang, "sigma_angle_deg": float(np.std(mc[:, 0])), "spread_over_year_deg": spread,
+            "angle_if_julian_deg": ang_j,
+            "per_date_deg": series[::4],
+            "uniform_sun_from_equinox": {"angle_deg": uni, "sigma_angle_deg": float(np.std(mc_uni)),
+                                         "angle_range_for_equinox_error_deg": sorted(uni_range),
+                                         "equinox_day": EQUINOX_DAY, "equinox_error_d": EQUINOX_RANGE_D,
+                                         "note": "no solar formula: the Sun moves uniformly along the fitted plane "
+                                                 "from the plane's node on the equator at the March equinox"},
+            "sun_max_off_plane_deg": off, "sigma_off_plane_deg": float(np.std(mc[:, 1])),
+            "predicted": {"parallax": 0.0, "moving_observer_turning_with_the_sun": -90.0},
+            "sun_source": "Astronomical Almanac low-precision formula, equinox of date (cited, ~0.01 deg)",
+            "note": "amendment 5f, written after kappa and the plane were known; sign: positive = the sense of the "
+                    "Sun's drift among the stars"}
 
 
 # ---------------------------------------------------------------- the study run

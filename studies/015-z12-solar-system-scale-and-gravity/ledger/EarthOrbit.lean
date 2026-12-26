@@ -50,7 +50,7 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v :=
-  fun v p => p .math_step (p .der_indexasstated)
+  fun _ p => p .math_step (p .der_indexasstated)
 
 theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
   simpa [Conclusion] using h ⟨False, False⟩

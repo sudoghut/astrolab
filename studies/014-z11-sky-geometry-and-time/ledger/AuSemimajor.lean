@@ -93,7 +93,7 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v :=
-  fun v p => (p .der_distance).elim
+  fun _ p => (p .der_distance).elim
     (fun hd => (p .der_motion).elim
       (fun hm => Or.inl (p .math_au (p .hypo_kepler) hd hm))
       (fun h => h.elim

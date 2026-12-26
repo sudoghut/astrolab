@@ -259,3 +259,12 @@
   Wiki 3.2：可折叠旁注，太阳星座与星座（岁差、约 24° 偏移、IAU 星座宽窄不一、各星座 29.4–31.4 天 ≈ ρ）。
 - Web page: an interactive "noon to noon" section with a date slider, the facing-south view and the year curve.
   网页：交互的"从正午到正午"一节：日期滑块、面朝正南视图与全年曲线。
+
+## 2026-12-26 · The data choose the moving observer; the article after section 4 rewritten · 由数据选出运动的观测者；第 4 节之后的正文重写
+
+- Amendment 5f (README 4.7): before the loops are read as aberration, a test decides between the candidates. On Bradley's dates the push u(t) lies −89.77° ± 0.44° from the Sun (Almanac formula, cited; −93.6° ± 1.4° with an even-paced Sun from the March equinox). The changing viewpoint (0°) is 203 standard deviations away and excluded; any viewpoint part of the loop is at most 2.1″. Dates read as Julian would give −100.6°, outside the rule. No number of S3 or S6 changes (`results/aberration_loop.json`, key `push_vs_sun`).
+  修订 5f（README 4.7）：在把小圈读作光行差之前，先用检验在候选之间做选择。在布拉德雷的日期上，推动 u(t) 与太阳相差 −89.77° ± 0.44°（引用《天文年历》公式；用从三月分点出发的匀速太阳是 −93.6° ± 1.4°）。视点改变（0°）相差 203 个标准差，被排除；小圈中属于视点的部分至多 2.1″。把日期当儒略历会得到 −100.6°，在规则之外。S3 与 S6 的数都不变。
+- Wiki rewritten after section 4 (user request: by the repo's discipline, without the repetition, ending on the distance, not the speed): 4.3–4.5 new; 5 the Earth's velocity relative to the Sun (K is the hodograph's radius, not the speed); 6 from the velocity to the distance (identity, s bound, result, the average versus the AU, width, pulsar); 7 a table of what is earned in order. The old section 5 (aberration programmes around 1900) moved to the dialogue layer as comparison 8.4; later sections renumbered (8 dialogue, 9 exploration, 10 exercises, 11 ledger with 11.1 the Lean spine, 12 data). PR #158's edits carried over.
+  第 4 节之后的 Wiki 重写（用户要求：按仓库纪律、去掉车轱辘话、以距离而不是速度收尾）：4.3–4.5 新写；第 5 节地球相对太阳的速度（K 是速度图的半径，不是速率）；第 6 节由速度到距离（恒等式、s 的界、结果、平均与天文单位、宽度、脉冲星）；第 7 节按顺序列出已挣得的结论。原第 5 节（1900 年前后的光行差观测项目）移到对话层作为对照 8.4；后面各节重新编号。PR #158 的修改一并保留。
+- Data woven into the body (user decision): six *Reproduce and explore* blocks (3.1, 3.2, 3.3, 4.4, 6.6, 9.3), generated from `USES` in `datasets.py`; the exercises point to the tables. New figure 4.4b; figures 1 and 6.5 updated.
+  数据融入正文（用户决定）：六个*复现与探索*块（3.1、3.2、3.3、4.4、6.6、9.3），由 `datasets.py` 的 `USES` 生成；练习指向这些表。新图 4.4b；图 1 与 6.5 更新。

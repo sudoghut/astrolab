@@ -2,7 +2,7 @@
 
 Run from the repository root:  python docs/wiki/figures/z11_solar_day.py
 The Sun's place comes from the low-precision formula of the Astronomical Almanac (cited, for illustration only; good to
-about 0.01°). It is not an input of the study. Its ellipse term is checked against the study's own measured ρ (section
+about 0.01°). It is not an input of the study. Its uneven-pace term (the equation of centre) is checked against the study's own measured ρ (section
 3.2, results/sun_motion.json): the ratio of the Sun's fastest to slowest daily motion among the stars.
 Writes docs/wiki/figures/z11/3-1e-solar-day-length.svg and 3-1d-facing-south.svg.
 """
@@ -53,7 +53,7 @@ def unwrap(x):
 
 
 def day_length(t_jd, **kw):
-    """True solar day: the Earth turns 360° + Δα at 360° per T★, with Δα the Sun's gain in right ascension."""
+    """True solar day: the sky turns 360° + Δα at 360° per T★, with Δα the Sun's gain in right ascension."""
     h = 0.5
     rate = unwrap(sun(t_jd + h, **kw)[1] - sun(t_jd - h, **kw)[1]) / (2 * h * 86400)    # degrees per second
     return T_STAR / (1 - T_STAR * rate / 360), rate * 86400
@@ -124,7 +124,7 @@ def fig_b(rho_measured):
                     extra=f' style="fill:{S.ACCENT}"'))
     ly = yb + 40
     for col, dash, en, zh in ((S.ACCENT, None, "both causes (the real day)", "两个原因合起来（真实的日）"),
-                              (S.SUN, "5 4", "ellipse only (Earth faster near the Sun in January)", "只有椭圆（一月地球离太阳近、走得快）"),
+                              (S.SUN, "5 4", "uneven pace only (the Sun fastest in early January)", "只有速率不均（一月初太阳走得最快）"),
                               (S.EARTH, "5 4", "tilt only (the Sun's path is inclined 23.44° to the equator)", "只有倾斜（太阳的路径与赤道成 23.44°）")):
         b.append(S.line(30, ly - 4, 60, ly - 4, col, 2.4 if not dash else 1.5, dash=dash))
         b.append(S.inline(68, ly, en, zh, cls="nt"))
@@ -157,10 +157,10 @@ def fig_b(rho_measured):
     yy = by + 44
     for t_, c_ in [
         (f"The Sun gains at least {min(da):.3f}° of right ascension a day (in September) and at most {max(da):.3f}° (in December).", "nt"),
-        (f"The Earth turns 360° in {T_STAR:.1f} s, so 1° takes {T_STAR / 360:.2f} s: the extra turn is {min(da):.3f}° × {T_STAR / 360:.2f} s = "
+        (f"The sky turns 360° in {T_STAR:.1f} s, so 1° takes {T_STAR / 360:.2f} s: the extra turn is {min(da):.3f}° × {T_STAR / 360:.2f} s = "
          f"{min(da) * T_STAR / 360:.1f} s at least,", "nt"),
         ("which is why every real day is longer than the stellar day.", "nt"),
-        (f"太阳的赤经每天至少增加 {min(da):.3f}°（九月），至多 {max(da):.3f}°（十二月）。地球 {T_STAR:.1f} 秒转 360°，转 1° 要 {T_STAR / 360:.2f} 秒：", "zh"),
+        (f"太阳的赤经每天至少增加 {min(da):.3f}°（九月），至多 {max(da):.3f}°（十二月）。天空 {T_STAR:.1f} 秒转 360°，转 1° 要 {T_STAR / 360:.2f} 秒：", "zh"),
         (f"多转的部分至少 {min(da):.3f}° × {T_STAR / 360:.2f} 秒 = {min(da) * T_STAR / 360:.1f} 秒，所以每一个真实的日都比恒星日长。", "zh"),
     ]:
         b.append(S.text(24, yy, t_, c_))
@@ -189,10 +189,10 @@ def fig_b(rho_measured):
     b.append(S.text(X(k2) + 14, EY(eot[k2]) + 4, f"{eot[k2]:.1f} min", "nt", "start", extra=f' style="fill:{S.ACCENT}"'))
     yy = cb + 40
     for t_, c_ in [
-        ("Check against our own data: in this formula the ellipse makes the ratio of the Sun's fastest to slowest daily", "nt"),
+        ("Check against our own data: in this formula the uneven pace makes the ratio of the Sun's fastest to slowest daily", "nt"),
         (f"motion among the stars ρ = {rho_formula:.4f}; section 3.2 measured ρ = {rho_measured:.4f} from the LASCO frames.", "nt"),
         ("The 23.44° tilt is not measured in this chapter: it is cited.", "nt"),
-        (f"与我们自己的数据核对：在这个公式里，椭圆使太阳在恒星间每日移动的最快与最慢之比 ρ = {rho_formula:.4f}；", "zh"),
+        (f"与我们自己的数据核对：在这个公式里，速率不均使太阳在恒星间每日移动的最快与最慢之比 ρ = {rho_formula:.4f}；", "zh"),
         (f"3.2 节由 LASCO 帧测得 ρ = {rho_measured:.4f}。23.44° 的倾角本章没有测，是引用值。", "zh"),
         (f"Sun's place: Astronomical Almanac low-precision formula (about 0.01°), year {YEAR}, at noon UT;", "nt"),
         ("for illustration, not an input. Stellar day against the equinox (IERS), because right ascension counts from it.", "nt"),
@@ -252,11 +252,11 @@ def fig_c():
     yy = top + ph + 74
     for t_, c_ in [
         ("Yesterday at noon the star and the Sun crossed the meridian together. After one stellar day the star is back;", "nt"),
-        (f"the Sun has moved {dα:.3f}° east among the stars, and the Earth needs {dα:.3f}° × {T_STAR / 360:.2f} s/° = {wait:.0f} s", "nt"),
+        (f"the Sun has moved {dα:.3f}° east among the stars, and the sky needs {dα:.3f}° × {T_STAR / 360:.2f} s/° = {wait:.0f} s", "nt"),
         (f"({wait / 60:.1f} min) more to bring it to the meridian. Angles across the sky are drawn 20 times larger.", "nt"),
         ("Near the equinoxes the wait is about 3.6 min; near the December solstice, about 4.4 min.", "nt"),
         (f"昨天正午，这颗星与太阳一起过子午线。一个恒星日之后星回来了；太阳却在恒星间往东挪了 {dα:.3f}°，", "zh"),
-        (f"地球还要多转 {dα:.3f}° × {T_STAR / 360:.2f} 秒/度 = {wait:.0f} 秒（{wait / 60:.1f} 分钟）才把它带到子午线。", "zh"),
+        (f"天空还要多转 {dα:.3f}° × {T_STAR / 360:.2f} 秒/度 = {wait:.0f} 秒（{wait / 60:.1f} 分钟）才把它带到子午线。", "zh"),
         ("天空中的角度放大了 20 倍画。春分、秋分前后要多等约 3.6 分钟；十二月冬至前后约 4.4 分钟。", "zh"),
     ]:
         b.append(S.text(24, yy, t_, c_))

@@ -106,7 +106,7 @@ LRU 指最近最少使用（Least Recently Used）的清理策略。
     3. 本项目可检验或探索的环节：能否检验或探索、怎么做、数据量多大；不能给出判决但可以探索的（例如结论对某个模型假设的敏感度），指向对话探索的入口。
     其他部分（术语表、开放问题、研究进展 changelog 等）按需要添加。为已经实现的研究补写文章时，第三部分标明"实现后补写（事后，post hoc）"，不作为预注册，并手工从模板补上 `argument/`、`README.md` 第 8 节与 `study.yaml` 的 `papers`、`wiki` 字段。
   - **Lean 论证**放在 `studies/<id>/argument/`，格式以模板 `studies/_template/argument/Argument.lean` 为准，`python -m pytest`（`tests/test_lean_arguments.py`）会检查。机器检查针对无心之失和省事的捷径；引文是否真实、编码是否忠实于原文、类型是否标对，由审查（双闸审查与独立审稿）负责。
-    - 只用 Lean 4 核心库：不写 `require`，不引入 Mathlib 等外部包（数 GB，违背第一条）。`argument/` 中只放 `lakefile.toml`、`lean-toolchain`（两者都与模板相同，否则测试失败）和 `Argument.lean`；模板指定的工具链（toolchain）未安装时测试跳过而不是下载。安装或升级 Lean、改动 `lean-toolchain`、运行 `lake update` 或 `lake exe cache get` 都要先征得用户同意。
+    - 只用 Lean 4 核心库：不写 `require`，不引入 Mathlib 等外部包（数 GB，违背第一条；零预设系列的 `spine/` 是唯一例外，见下文"论证主线"）。`argument/` 中只放 `lakefile.toml`、`lean-toolchain`（两者都与模板相同，否则测试失败）和 `Argument.lean`；模板指定的工具链（toolchain）未安装时测试跳过而不是下载。安装或升级 Lean、改动 `lean-toolchain`、运行 `lake update` 或 `lake exe cache get` 都要先征得用户同意。
     - 结构：不写 `axiom`；词项（term）是结构体（structure）`Vocab` 的字段，只能是 `Prop`、`Type`、`Nat`/`Int` 数量、以前面的 `Type` 字段或 `Nat`/`Int` 为参数的谓词（predicate），或前面 `Type` 字段的元素，不能是证明；结论本质上就是一条观测的论文（如上限、未探测）要把这一步拆成计数与统计模型，否则不适用本方法；前提是归纳类型（inductive type）`Field` 的无参数构造子（constructor），内容写在 `prem` 中（每个构造子一条等式）；模板的两段固定代码（`Prov`；`Premises`、`Without`、`Stated`、`Explicit`）不得改动。`prem` 与 `Conclusion` 只能用 `Vocab` 的字段、逻辑联结词、整数字面量与比较（完整清单见 `design/007-plan_*` 第 2.2 节），不能引用自定义的辅助定义；任何前提都不在最外层用 `∧` 合并多条断言。
     - 标注：每个前提注明类型 `OBS`/`MOD`/`STAT`/`NUM`/`LIT`/`GAP` 与出处性质，出处性质相对于被分析的论文：论文明说 `[stated: "引文"]`（多篇论文时写 `[stated <arXiv 编号>: "引文"]`，编号须列在 `study.yaml` 的 `papers:` 中；引文内不能含 `"` 与 `]`）、论文依赖但没写出的标准知识 `[implied]`（须注明来源：文献码 bibcode、arXiv 编号或教科书）、我们补上的 `[reconstructed]`（论文发表之后的文献结论也属此类）。`LIT` 的注释须有文献码或 arXiv 编号。`GAP`（隐含前提，gap premise）当且仅当出处性质为 `reconstructed`。`OBS`/`NUM`/`STAT` 的内容只能是单个原子命题、其否定或数量关系；`NUM` 必须带结果绑定，论文给出而本仓库不复算的数字标 `OBS` 或 `STAT`。`[stated]` 前提的 Lean 内容不得强于引文。`Conclusion` 附上论文结论的原文引文。
     - 必须证明（陈述由测试固定，不能改写）：最终结论 `final`；结论并非恒真 `final_nontrivial`；前提相容 `consistent`；任何单个前提都推不出结论 `alone_insufficient`；每个前提要么必要（`<前提>_needed`，反例模型）要么多余（`<前提>_redundant`）；论文明说的前提是否足以推出结论（`stated_sufficient` 或 `stated_insufficient`：需要论文没写出的背景知识）；加上标准知识后是否足够（`explicit_sufficient` 或 `explicit_insufficient`：存在真正的缺口，即"论证不严密"的机器证据）。
@@ -121,6 +121,7 @@ LRU 指最近最少使用（Least Recently Used）的清理策略。
     - 每个研究在 `studies/<id>/datasets.py` 中登记要公开的表：中英标题与简介、来源（链接、条款、致谢文字、条款核实日期与网址）、逐步的预处理方法（中英，写清阈值与用到的模型）、用在 Wiki 哪一节、构建函数、逐列说明（列名、类型、单位、中英含义），以及可以动手的问题。
     - 表只由 `results/` 构建，不手工编辑；数据文件不进仓库（生成到系统缓存目录）。上游原始文件不再分发，只给出处与 `provenance.csv`（请求与 sha256）；上游条款不允许再分发派生数据的表不发布。派生表用 CC BY 4.0。
     - `python -m astrolab datasets <id>` 生成 Parquet/CSV 与中英数据集卡（概览、来源与致谢、预处理、逐列说明、数据概况、预览、读取示例、动手试试、引用）；`--wiki` 改写 Wiki 文章中 `<!-- datasets:begin -->` 与 `<!-- datasets:end -->` 之间的"数据 · Data"一节（同源生成，两边说法一致）；`--publish` 上传。测试 `tests/test_datasets.py` 核对说明完整、列与登记一致、Wiki 一节与生成结果一致。
+    - **数据融入正文**（用户 2026-12-26 决定）：数据不能只在文末附一坨。正文每个用到数据的推论步骤，在结论之后放一个 `<!-- data: <id> -->…<!-- /data -->` 块，由 `datasets.py` 的 `USES` 同源生成：写明 Hugging Face 上的表与列（带链接），逐步列出怎样从这些列复现正文的数，以及改变什么可以检验结论的稳健性（*复现与探索*）。每张公开的表至少被正文用到一次；`tests/test_datasets.py` 核对。练习也指向这些表。
     - 研究的结果或 `datasets.py` 变了，在同一个 PR 里重新生成 Wiki 一节；合并后重新发布数据集。发布是对外操作，首次发布前把卡片与文件清单交用户过目；登录令牌只由用户自己输入。流程见技能 `open-dataset`。
 - **先写假设与判据，再跑分析**：研究的 `README.md` 第 1–4 节必须在写 `run.py` 之前完成，相当于预注册（pre-registration）。
 - **结论要有公开数据支撑、可以复算**（用户 2026-12-24 决定，T-111）：每个结论（研究结果、结论条目、Wiki 中我们自己得出的数字）都要落到公开可取的数据上，由 `run.py` 经受守卫的通道取数并算出，任何人重跑都能复现。
@@ -137,6 +138,8 @@ LRU 指最近最少使用（Least Recently Used）的清理策略。
   - 已建立的结果只能用作搜索的起点或计数的初值（例如给脉冲编号作起点），而且必须证明结论不随它变化：写明检验方法（例如在一个足够宽的范围内搜索，证明解唯一）。
   - 写法是建立，不是教学（用户 2026-12-24 决定）：零预设手册章节从数据和观察出发，一条一条地建立。每一步先给出我们自己取数、复算并画出来的观测（数据来源、处理中用到的模型、我们算出的数和误差），再给出由这些观测和前面已建立的条目推出的定义、定理或公式（写明用了哪几条），最后给出这一步挣得的结论及其区间，登记进账本供后面引用。不先陈述既有知识再去"印证"；不以历史叙述或权威数值代替数据；一个结论在被推出之前，正文不提前使用它。
   - 对话层（dialogue）引用现代结果来对照，不受此限，但要标明它们不是推导的输入。
+  - 建构，不是模仿（用户 2026-12-26 决定）：不先认定现代的结论（例如地球在动），再倒推出它；遇到可能的原因，先列出候选、推出各自的预言，让数据来选，选定之后才在后文直接使用。一个结论放在它能被挣得的位置，不迁就已有的行文。
+  - 论证主线（argument spine，用户 2026-12-26 决定）：零预设系列每章的推理链按章节顺序写成 Lean 4 + Mathlib 的 `spine/Spine/<章>.lean`，用来保证不跳步、不提前使用尚未推出的结论；最终定理列出全部剩余假设，Wiki 账本附录逐一点名。Mathlib 只用于 `spine/`（论文研究的 `argument/` 与各研究的 `ledger/` 仍只用核心库）。构建只在项目文件夹之外（默认 `~/.cache/astrolab/spine`，可用 `ASTROLAB_SPINE_BUILD` 改），`tests/test_spine.py` 复制源文件过去构建并做公理审计，缺工具链或 Mathlib 缓存时跳过、从不下载；首次安装（elan、`spine/lean-toolchain` 的工具链、`lake exe cache get`）约 2 GB 下载、7.6 GB 磁盘，用户已同意；升级 Mathlib 或工具链仍要先问。
 - **总表保持同步**：根目录 `README.md` 的研究总表（英文"Status"与中文"进展"两处）和 `STATUS.md` 的研究表各有每个研究的一行。新建研究的 PR 在这三处加上它的行；此后研究的任何新结果、判定或状态变化，在同一个 PR 里更新这三处的该行，与研究 README、`log.md`、Wiki 一起改，不留到以后补。
 - **术语括注英文**：设计文献与研究日志用中文书写，任何术语第一次出现时都要在括号中注明英文原文，缩写写出全称。代码与注释用英文。
 - **项目保持中英双语**（见 `design/004-plan_*`）：

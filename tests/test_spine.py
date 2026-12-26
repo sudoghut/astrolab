@@ -1,0 +1,120 @@
+"""Machine checks for the argument spine of the zero-assumption series (`spine/`, Lean 4 + Mathlib).
+
+The spine states each chapter's chain of reasoning in Lean, in the order of the chapter: a step can use only
+what was declared before it, and the final theorem of each chapter lists every hypothesis it still needs.
+These tests:
+1. build `spine/` with `lake build --wfail` in a build directory outside the project (Mathlib's 5-6 GB of
+   compiled files must never sit in a synced folder): ASTROLAB_SPINE_BUILD, default ~/.cache/astrolab/spine;
+2. run `spine/Audit.lean`: every declaration uses only Lean's three standard axioms (so no `sorry`, no new
+   `axiom`), and print the final theorem's hypotheses;
+3. check those hypotheses against the list the wiki's Lean appendix names, and the NUM bounds written in
+   the Lean source against the study's results.
+
+Skipped, never downloaded, when lake, the spine's toolchain or the Mathlib cache is missing in the build
+directory (the user installs them once: see AGENTS.md, the Lean section).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SPINE = ROOT / "spine"
+BUILD = Path(os.environ.get("ASTROLAB_SPINE_BUILD", Path.home() / ".cache" / "astrolab" / "spine"))
+SOURCES = ["lakefile.toml", "lean-toolchain", "lake-manifest.json", "Spine.lean", "Audit.lean"]
+Z11_RESULTS = ROOT / "studies" / "014-z11-sky-geometry-and-time" / "results" / "aberration_loop.json"
+Z11_WIKI = ROOT / "docs" / "wiki" / "Study-014-z11-sky-geometry-and-time.md"
+
+# Hypotheses of Z11.sun_distance, in order; the wiki's appendix names each (section 11.1).
+Z11_HYPS = ["ScaleGood", "InstrumentSteady", "hscale", "hinst", "L", "P", "v", "K", "Pyr", "s", "D",
+            "hrel", "hK", "hP", "hρ", "hid"]
+
+
+def spine_available() -> str | None:
+    if not shutil.which("lake") or not shutil.which("elan"):
+        return "lake/elan not installed"
+    want = (SPINE / "lean-toolchain").read_text(encoding="utf-8").strip()
+    r = subprocess.run(["elan", "toolchain", "list"], capture_output=True, text=True)
+    if want.split(":")[-1] not in r.stdout:
+        return f"Lean toolchain {want} not installed (not downloading it)"
+    if not (BUILD / ".lake" / "packages" / "mathlib" / ".lake" / "build").is_dir():
+        return f"Mathlib cache not present in {BUILD} (not downloading it)"
+    return None
+
+
+def sync_sources() -> None:
+    (BUILD / "Spine").mkdir(parents=True, exist_ok=True)
+    for name in SOURCES:
+        shutil.copy2(SPINE / name, BUILD / name)
+    for f in (SPINE / "Spine").glob("*.lean"):
+        shutil.copy2(f, BUILD / "Spine" / f.name)
+
+
+def test_spine_sources_have_no_escape_hatches():
+    for f in [SPINE / "Spine.lean", *sorted((SPINE / "Spine").glob("*.lean"))]:
+        code = re.sub(r"/-.*?-/", "", f.read_text(encoding="utf-8"), flags=re.S)
+        code = re.sub(r"--[^\n]*", "", code)
+        for bad in ("sorry", "admit", "axiom ", "native_decide", "implemented_by", "extern"):
+            assert bad not in code, f"{f.name} uses {bad.strip()}"
+
+
+@pytest.fixture(scope="module")
+def audit_output():
+    reason = spine_available()
+    if reason:
+        pytest.skip(reason)
+    sync_sources()
+    r = subprocess.run(["lake", "build", "--wfail"], cwd=BUILD, capture_output=True, text=True, timeout=3600)
+    assert r.returncode == 0, f"lake build --wfail failed:\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}"
+    a = subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=BUILD, capture_output=True, text=True,
+                       timeout=1800)
+    assert a.returncode == 0, f"audit failed:\n{a.stdout[-4000:]}\n{a.stderr[-2000:]}"
+    return a.stdout
+
+
+def test_spine_only_standard_axioms(audit_output):
+    assert "AUDIT Spine.Z11:" in audit_output
+    assert "non-standard axiom" not in audit_output
+
+
+def test_z11_final_hypotheses_are_the_named_ones(audit_output):
+    m = re.search(r"HYPS Z11\.sun_distance: \[(.*?)\]", audit_output)
+    assert m, audit_output
+    assert [h.strip() for h in m.group(1).split(",")] == Z11_HYPS
+
+
+def test_z11_wiki_appendix_names_every_hypothesis():
+    text = Z11_WIKI.read_text(encoding="utf-8")
+    sec = text[text.index("## 11. Appendix"):text.index("## 12.")]
+    for h in Z11_HYPS:
+        assert f"`{h}`" in sec, f"wiki section 11 does not name the spine hypothesis {h}"
+    for name in ("sun_distance", "data_choose", "speed_interval", "largest_tilt", "tan_sub_le",
+                 "v_over_c_lt", "velocity_west_of_sun", "viewpoint_shift", "radial_part_averages_out"):
+        assert f"`{name}`" in sec, f"wiki section 11 does not name the theorem {name}"
+        assert re.search(rf"\btheorem {name}\b", (SPINE / "Spine" / "Z11.lean").read_text(encoding="utf-8"))
+
+
+def test_z11_phase_bounds_match_results():
+    """PhaseData in Z11.lean: -89.78 <= a <= -89.75, 0.44 <= sigma <= 0.45, f <= 3.85 (f the difference between
+    the two Sun sources)."""
+    src = (SPINE / "Spine" / "Z11.lean").read_text(encoding="utf-8")
+    for frag in ("ha_lo : -89.78 ≤ a", "ha_hi : a ≤ -89.75", "hσ0 : 0.44 ≤ σ", "hσ : σ ≤ 0.45", "hf : f ≤ 3.85"):
+        assert frag in src, frag
+    p = json.loads(Z11_RESULTS.read_text(encoding="utf-8"))["push_vs_sun"]
+    a, s = p["angle_deg"], p["sigma_angle_deg"]
+    f = abs(p["uniform_sun_from_equinox"]["angle_deg"] - a)
+    assert -89.78 <= a <= -89.75 and 0.44 <= s <= 0.45 and 0 <= f <= 3.85
+
+
+def test_z11_loop_bounds_match_results():
+    """LoopData: kappa between 14.95 and 25.17 arcsec, the S3 statement."""
+    src = (SPINE / "Spine" / "Z11.lean").read_text(encoding="utf-8")
+    assert "arcsec 14.95 ≤ κ ∧ κ ≤ arcsec 25.17" in src
+    r = json.loads(Z11_RESULTS.read_text(encoding="utf-8"))
+    assert r["kappa_lo"] >= 14.95 and r["kappa_hi"] <= 25.17

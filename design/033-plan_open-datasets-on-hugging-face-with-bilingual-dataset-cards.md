@@ -51,3 +51,11 @@ Wiki 文章里同样有一节"数据 · Data"，内容与数据集卡同源生�
 - 2026-12-25：上游条款逐一核实并写入两个研究的 datasets.py（LASCO 致谢须随数据；SDO 为 CC0；Busch 1838 为公有领域；IPTA DR2、IERS、JPL 未写条款，按其要求引用；tempo2 仓库附 GPL v3 文本，只用了台站坐标）。
 - 2026-12-25：用户决定 MASN01 派生的两张表（masn01_frames、masn01_frames_tried）不纳入 CC BY 4.0，另附版权说明：图像版权属马里兰大学、不再分发，测量值我们不主张版权，使用时注明 MASN01 与本研究；Z11 数据集元数据因此标为 license: other（cc-by-4.0-with-exceptions）。
 - 2026-12-25：用户授权后发布 https://huggingface.co/datasets/oopus/astrolab-z11-sky-geometry-and-time （9 表）与 https://huggingface.co/datasets/oopus/astrolab-z12-solar-system-scale-and-gravity （6 表）；数据集查看器能读出每个配置。Wiki 两章新增“本章的数据”一节，由同一份规格生成，测试检查两边一致。
+
+### 2026-12-26 用户决定：数据融入正文
+
+用户指出：数据只放在文末的数据一节是重大问题，应融合在文章里；不只是练习，推论过程本身要能复现与探索。实施：
+- `datasets.py` 规范加 `USES`：每一项是正文中一个用到数据的推论步骤，给出表与列、逐步复现、可改变的选择（中英）。
+- `astrolab/datasets.py` 新增 `use_block`、`inline_problems`、`_fill_inline`；`--wiki` 同时改写正文中的 `<!-- data: <id> -->` 块。
+- 测试 `test_tables_cited_in_the_body`：每项都在正文出现一次、在数据一节之前，表与列存在，每张公开的表都被用到。
+- Z11 首先采用（6 个块：3.1、3.2、3.3、4.4、6.6、9.3）。

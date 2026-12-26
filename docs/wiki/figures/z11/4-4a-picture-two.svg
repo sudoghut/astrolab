@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 556" width="720" height="556" role="img" aria-labelledby="t d">
-<title id="t">Parallax versus aberration for a star near the ecliptic pole</title>
-<desc id="d">Animation: a top view of the Earth&#x27;s orbit, looking down from the side of a star near the ecliptic pole, and a side view showing that star far above the orbit. Two loops show the star&#x27;s yearly shift around its average position: parallax would follow the Earth&#x27;s position, while the observed aberration follows the Earth&#x27;s direction of motion, a quarter of a year ahead.</desc>
+<title id="t">Picture 2: a changing viewpoint versus a changing velocity</title>
+<desc id="d">Animation of picture 2 of section 4.4: an observer going round a resting Sun, seen from the side of a star near the pole of the Sun&#x27;s path, and a side view. Two loops show the star&#x27;s predicted yearly shift: a changing viewpoint (parallax) follows the observer&#x27;s position, a changing velocity (the tilt) follows its direction of motion, a quarter of a year apart.</desc>
 <style>
 text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
 .lb { font-size: 14px; font-weight: 600; }
@@ -19,7 +19,7 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 </style>
 <defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
 <rect x="0.5" y="0.5" width="719" height="555" rx="14" fill="#0B1220" stroke="#1C2840"/>
-<text x="24" y="42" class="lb" text-anchor="start">Top view, from the star&#x27;s side</text><text x="24" y="60" class="zh" text-anchor="start">俯视：从恒星那一侧往下看</text>
+<text x="24" y="42" class="lb" text-anchor="start">Picture 2, from the star&#x27;s side</text><text x="24" y="60" class="zh" text-anchor="start">图像 2，从恒星那一侧往下看</text>
 <circle cx="150" cy="196" r="80" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
 <circle cx="150" cy="196" r="22" fill="url(#halo)"/><circle cx="150" cy="196" r="10" fill="#F2B53A"/>
 <text x="132.98" y="103.49" class="nt" text-anchor="middle">Jan 1月</text>
@@ -37,18 +37,18 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <circle cx="230" cy="452" r="5" fill="#56B4E9"/>
 <polygon points="150,363 147.62,368.72 141.44,369.22 146.15,373.25 144.71,379.28 150,376.05 155.29,379.28 153.85,373.25 158.56,369.22 152.38,368.72" fill="#E9EEF8"/>
 <text x="166" y="377" class="lb" text-anchor="start">the star<tspan class="zh" dx="6">那颗星</tspan></text>
-<text x="24" y="484" class="nt" text-anchor="start">orbit edge-on · 轨道侧面</text>
-<text x="24" y="504" class="nt" text-anchor="start">The star is near the ecliptic pole, much</text>
-<text x="24" y="520" class="nt" text-anchor="start">farther away than drawn (not to scale).</text>
-<text x="24" y="536" class="nt" text-anchor="start">星在黄极附近，实际远得多（未按比例）。</text>
-<text x="318" y="42" class="lb" text-anchor="start">If it were parallax</text><text x="318" y="60" class="zh" text-anchor="start">假如是视差</text>
+<text x="24" y="484" class="nt" text-anchor="start">the path edge-on · 路径侧面</text>
+<text x="24" y="504" class="nt" text-anchor="start">The star is near the pole of the Sun&#x27;s path,</text>
+<text x="24" y="520" class="nt" text-anchor="start">much farther than drawn (not to scale).</text>
+<text x="24" y="536" class="nt" text-anchor="start">星在太阳路径的极附近，实际远得多（未按比例）。</text>
+<text x="318" y="42" class="lb" text-anchor="start">Changing viewpoint: 0°</text><text x="318" y="60" class="zh" text-anchor="start">视点改变：0°</text>
 <circle cx="410" cy="196" r="62" fill="none" stroke="#D68BB8" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="318" y="298" class="nt" text-anchor="start">shift: away from where Earth is</text><text x="318" y="314" class="zh" text-anchor="start">与地球位置方向相反</text>
+<text x="318" y="298" class="nt" text-anchor="start">shift: against where the observer is</text><text x="318" y="314" class="zh" text-anchor="start">与观测者位置方向相反</text>
 <g transform="translate(410 196)"><g transform="rotate(-280.0)"><g class="anim plx"><line x1="10" y1="0" x2="55" y2="0" stroke="#D68BB8" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.6"/><circle cx="62" cy="0" r="6" fill="#D68BB8"/></g></g></g>
 <polygon points="410,188 407.88,193.09 402.39,193.53 406.58,197.11 405.3,202.47 410,199.6 414.7,202.47 413.42,197.11 417.61,193.53 412.12,193.09" fill="#E9EEF8"/>
-<text x="520" y="42" class="lb" text-anchor="start">Aberration (observed)</text><text x="520" y="60" class="zh" text-anchor="start">光行差（实际观测）</text>
+<text x="520" y="42" class="lb" text-anchor="start">Changing velocity: −90°</text><text x="520" y="60" class="zh" text-anchor="start">速度改变：−90°</text>
 <circle cx="612" cy="196" r="62" fill="none" stroke="#2FD1A4" stroke-width="1.5"/>
-<text x="520" y="298" class="nt" text-anchor="start">shift: where Earth is going</text><text x="520" y="314" class="zh" text-anchor="start">跟随地球运动的方向</text>
+<text x="520" y="298" class="nt" text-anchor="start">shift: where the observer is going</text><text x="520" y="314" class="zh" text-anchor="start">跟随观测者运动的方向</text>
 <g transform="translate(612 196)"><g transform="rotate(-190.0)"><g class="anim abr"><line x1="10" y1="0" x2="55" y2="0" stroke="#2FD1A4" stroke-width="1.0" stroke-linecap="round" stroke-opacity="0.6"/><circle cx="62" cy="0" r="6" fill="#2FD1A4"/></g></g></g>
 <polygon points="612,188 609.88,193.09 604.39,193.53 608.58,197.11 607.3,202.47 612,199.6 616.7,202.47 615.42,197.11 619.61,193.53 614.12,193.09" fill="#E9EEF8"/>
 <line x1="318" y1="322" x2="700" y2="322" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/>
@@ -57,12 +57,12 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <circle cx="328" cy="363" r="5" fill="#93A1BC"/>
 <text x="342" y="367" class="nt" text-anchor="start">where the star appears<tspan class="zh" dx="6">它看上去的位置</tspan></text>
 <text x="318" y="394" class="nt" text-anchor="start">Loops use the top view&#x27;s orientation;</text>
-<text x="318" y="410" class="nt" text-anchor="start">looking up from Earth they are mirror-reversed.</text>
-<text x="318" y="426" class="nt" text-anchor="start">两个圈按俯视图的方向画；从地球仰望时左右相反。</text>
+<text x="318" y="410" class="nt" text-anchor="start">looking up, they are mirror-reversed.</text>
+<text x="318" y="426" class="nt" text-anchor="start">两个圈按俯视图的方向画；仰望时左右相反。</text>
 <line x1="318" y1="450" x2="340" y2="450" stroke="#D68BB8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
-<text x="348" y="454" class="nt" text-anchor="start">where Earth is<tspan class="zh" dx="6">地球的位置</tspan></text>
+<text x="348" y="454" class="nt" text-anchor="start">where the observer is<tspan class="zh" dx="6">观测者的位置</tspan></text>
 <line x1="318" y1="472" x2="340" y2="472" stroke="#2FD1A4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<text x="348" y="476" class="nt" text-anchor="start">where Earth is going<tspan class="zh" dx="6">地球运动的方向</tspan></text>
-<text x="318" y="516" class="lb" text-anchor="start">Same star, same year: the dots stay 90° apart.</text>
-<text x="318" y="534" class="zh" text-anchor="start">同一颗星、同一年：两个点始终相差 90°，即三个月。</text>
+<text x="348" y="476" class="nt" text-anchor="start">where the observer is going<tspan class="zh" dx="6">观测者运动的方向</tspan></text>
+<text x="318" y="516" class="lb" text-anchor="start">Same picture, same star: the dots stay 90° apart.</text>
+<text x="318" y="534" class="zh" text-anchor="start">同一图像、同一颗星：两个点始终相差 90°，即三个月。</text>
 </svg>

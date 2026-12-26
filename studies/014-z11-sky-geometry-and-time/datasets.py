@@ -231,7 +231,7 @@ BRADLEY_READINGS = {
         "1 941 个读数（1727–1747），以及在 Kew 对天龙座 γ 的 63 个读数（1726–1727）。每行是某一夜对某颗星的一次"
         "测微器读数，附日期、相对扇形仪所对准的弧上刻点的带符号向南偏移、该星上中天的时刻，以及这一行是怎样读出的。"
         "y_south_arcsec 中约 ±20″ 的周年小圈就是光行差。"),
-    "used_in": _bi("section 3.3", "第 3.3 节"),
+    "used_in": _bi("sections 3.3 and 4.4", "第 3.3、4.4 节"),
     "sources": ["busch1838"],
     "preprocessing": [
         _bi("Raw and derived. The raw measurements are Bradley's: the date and the micrometer reading in divisions "
@@ -1034,7 +1034,7 @@ HMI_DAILY_RADIUS = {
         "smallest distance, without any ephemeris.",
         "2020 年每天一幅 SDO/HMI 连续谱图像（00:00 TAI）中测得的以像素计的太阳半径。最大值（1 月初）与最小值（7 月初）之比 "
         "1.0341，就是太阳最远与最近距离之比，不用任何历表。"),
-    "used_in": _bi("section 10", "第 10 节"),
+    "used_in": _bi("section 9", "第 9 节"),
     "sources": ["sdo_hmi_jsoc"],
     "preprocessing": [
         _bi("One JSOC keyword query (jsoc_info, op=rs_list) for series hmi.Ic_720s, 2020.01.01_00:00:00_TAI, 366 "
@@ -1103,7 +1103,7 @@ PULSAR_RESIDUALS = {
         "毫秒脉冲星 J1730−2304 的 613 个脉冲到达时间（IPTA DR2，1994–2014）在预注册拟合之后的残差。这个拟合中地球的路径只以"
         "自由的周年、月与缓慢项进入，不含任何运动定律。残差均方根 2.57 毫秒，最大 28.2 毫秒（3.5 个脉冲周期），因此这条路线"
         "停止了：一次 5σ 剔除会去掉 2.28 % 的点，超过 2 % 的上限。这张表展示了这样的模型在这种抽样下留下了什么。"),
-    "used_in": _bi("section 7.7", "第 7.7 节"),
+    "used_in": _bi("section 6.6", "第 6.6 节"),
     "sources": ["ipta_dr2", "tempo2", "iers", "jpl_horizons"],
     "preprocessing": [
         _bi("Arrival times: all ten .tim files of IPTA DR2 VersionA for J1730−2304 (Effelsberg ×3, Jodrell Bank ×2, "
@@ -1182,3 +1182,177 @@ PULSAR_RESIDUALS = {
 
 TABLES = [BRADLEY_READINGS, BRADLEY_STARS, LASCO_FRAMES, LASCO_PAIRS, LASCO_YEAR_CLOSURE, MASN01_FRAMES,
           MASN01_FRAMES_TRIED, HMI_DAILY_RADIUS, PULSAR_RESIDUALS]
+
+
+# ---------------------------------------------------------------- the steps of the article that use the data
+# User decision 2026-12-26: the data are woven into the article. Each entry is placed in the Wiki where its
+# step is argued (<!-- data: <id> -->) and says how to recompute the step's numbers from the published tables
+# and what to vary to test them. Numbers quoted here are those of the article; the code is the study's run.py.
+
+def _s(en: str, zh: str) -> dict:
+    return {"en": en, "zh": zh}
+
+
+USES = [
+    {"id": "sky-rotation",
+     "tables": {"masn01_frames": ["label", "dt_s", "exptime_s", "phi_rad", "sigma_phi_rad", "horizon_m_rad",
+                                  "used_in_fit"],
+                "masn01_frames_tried": ["slot", "outcome", "used"]},
+     "reproduce": [
+         _s("Night 1: take the five rows whose label starts with `night1`. `phi_rad` is how far the sky has turned "
+            "since the first frame (negative as time grows). The last row has turned 120.04° in `dt_s` = 28 786.8 s, "
+            "so at face value one turn takes 28 786.8 s × 360° / 120.04° = 86 332 s.",
+            "第 1 夜：取 label 以 `night1` 开头的五行。`phi_rad` 是天空自第一帧以来转过的角（时间增加时为负）。"
+            "最后一行在 `dt_s` = 28 786.8 秒内转了 120.04°，按字面一圈要 28 786.8 秒 × 360° ÷ 120.04° = 86 332 秒。"),
+         _s("Fit −`phi_rad` = 2π (`dt_s` + α × `exptime_s`) / T to those five rows, weighting each by 1/`sigma_phi_rad`². "
+            "You should get T ≈ 86 199 ± 54 s and α ≈ −0.81 ± 0.44 exposures.",
+            "对这五行拟合 −`phi_rad` = 2π (`dt_s` + α × `exptime_s`) / T，每行权重 1/`sigma_phi_rad`²。"
+            "应得 T ≈ 86 199 ± 54 秒，α ≈ −0.81 ± 0.44 个曝光长度。"),
+         _s("All frames: keep the rows with `used_in_fit`, take the sky's own angle −(`phi_rad` − `horizon_m_rad`) "
+            "(the camera's own turning, measured from the horizon, taken out; the whole turns are already counted in "
+            "`phi_rad`) and fit the same line: T★ = 86 164.2 s with α = −1.02 ± 0.22.",
+            "全部帧：保留 `used_in_fit` 为真的行，取天空自己的角 −(`phi_rad` − `horizon_m_rad`)（去掉由地平线测得的"
+            "相机自身转动；整圈数已计入 `phi_rad`），拟合同一条直线：T★ = 86 164.2 秒，α = −1.02 ± 0.22。"),
+         _s("The stated interval, 86 163.11–86 165.33 s, adds to five standard errors (5 × 0.025 s) the three named "
+            "bounds of section 3.1 frame by frame (0.98 s); those bounds are rules of the study, not columns.",
+            "陈述的区间 86 163.11–86 165.33 秒，是在五个标准误差（5 × 0.025 秒）之外，逐帧加上第 3.1 节点名的三个界"
+            "（0.98 秒）；这些界是研究的规则，不是表中的列。")],
+     "explore": [
+         _s("Leave out one used frame at a time and refit. Does T★ stay inside 86 163.11–86 165.33 s?",
+            "每次去掉一帧再拟合。T★ 是否始终在 86 163.11–86 165.33 秒之内？"),
+         _s("Fix α = −0.5 (the middle of each exposure) instead of fitting it. How far does T★ move, and is the fit worse?",
+            "把 α 固定为 −0.5（曝光中点）而不拟合它。T★ 移动多少？拟合变差了吗？"),
+         _s("Drop `horizon_m_rad`. How much of T★ depends on the camera having been moved between months?",
+            "不用 `horizon_m_rad`。T★ 有多少取决于相机在几个月之间被挪动过？"),
+         _s("In `masn01_frames_tried`, which slots failed (`outcome`) and why? Would a different choice of months "
+            "have changed the count of whole turns?",
+            "在 `masn01_frames_tried` 中，哪些时段失败了（`outcome`），为什么？换几个月份，会改变整圈数吗？")]},
+
+    {"id": "sun-motion",
+     "tables": {"lasco_pairs": ["kind", "dt_d", "sun_step_x_px", "sun_step_y_px"],
+                "lasco_year_closure": ["first_frame", "u_px", "P_d"],
+                "lasco_frames": ["t_d", "lambda_deg", "beta_arcsec", "lambda_resid_arcsec"]},
+     "reproduce": [
+         _s("The Sun among the stars: for the `consecutive` rows of `lasco_pairs`, the step length "
+            "√(`sun_step_x_px`² + `sun_step_y_px`²) is about 250 px in four days; divided by `dt_d` and multiplied by "
+            "57.07″ per pixel it gives 0.94° to 1.02° a day.",
+            "太阳在恒星之间：`lasco_pairs` 中 `consecutive` 的行，步长 √(`sun_step_x_px`² + `sun_step_y_px`²) 四天约 250 像素；"
+            "除以 `dt_d`、乘以每像素 57.07″，得每天 0.94° 到 1.02°。"),
+         _s("The year: the mean of `P_d` over the 22 rows of `lasco_year_closure` is 365.335 days; the error of the "
+            "mean is about 0.006 days. The stated 364.78–365.89 days adds 0.52 days for the half-year swing.",
+            "年：`lasco_year_closure` 22 行 `P_d` 的平均是 365.335 天，平均值的误差约 0.006 天。"
+            "陈述的 364.78–365.89 天另加了半年摆动的 0.52 天。"),
+         _s("The great circle: fit `beta_arcsec` against `t_d` with a sine of period free in 150–200 days: about "
+            "±255″ at about 180 days; what remains is below 0.034°.",
+            "大圆：用周期在 150–200 天之间自由的正弦拟合 `beta_arcsec` 对 `t_d`：约 ±255″、周期约 180 天；剩下的小于 0.034°。"),
+         _s("The pace ρ: fit `lambda_deg` = a + b t + a yearly sine and cosine + a half-year sine and cosine (t = `t_d`). "
+            "Differentiate the straight line plus the yearly term: its fastest over its slowest rate is ρ₁ = 1.069. "
+            "`lambda_resid_arcsec` is this fit's residual (47″ rms).",
+            "步调 ρ：拟合 `lambda_deg` = a + b t + 一年项的正弦与余弦 + 半年项的正弦与余弦（t = `t_d`）。"
+            "对直线加一年项求导：最快与最慢之比 ρ₁ = 1.069。`lambda_resid_arcsec` 是这一拟合的残差（均方根 47″）。")],
+     "explore": [
+         _s("Drop the half-year term from the λ fit. How does ρ change, and why does the stated bound (1.122) allow for it?",
+            "λ 的拟合中去掉半年项。ρ 怎样变？陈述的界（1.122）为什么要为它留出余量？"),
+         _s("Fit a straight line to `lambda_deg` over the first 92 frames: how long does 360° take at that rate, "
+            "against the closure value 365.335 days?",
+            "对前 92 帧的 `lambda_deg` 拟合直线：按这个速率走 360° 要多久？与闭合值 365.335 天比较。"),
+         _s("Group `P_d` by `first_frame`, or regress it on `u_px`: is any pairing pulling the year?",
+            "按 `first_frame` 分组看 `P_d`，或者把它对 `u_px` 回归：有没有哪个配对在拉动年的长度？")]},
+
+    {"id": "aberration-loop",
+     "tables": {"bradley_readings": ["star", "site", "date", "t_obs_d_from_1737", "y_south_arcsec", "used_for_kappa"],
+                "bradley_stars": ["star", "kappa_s_arcsec", "sigma_kappa_s_arcsec"]},
+     "reproduce": [
+         _s("Keep the 880 rows with `used_for_kappa` (seven Wanstead stars). For one star, say γ Dra, plot "
+            "`y_south_arcsec` against `t_obs_d_from_1737`: a slow drift with a yearly swing of 10″–20″ on top.",
+            "保留 `used_for_kappa` 为真的 880 行（Wanstead 的七颗星）。取一颗星，比如 γ Dra，画 `y_south_arcsec` 对 "
+            "`t_obs_d_from_1737`：一条缓慢的漂移，上面叠着 10″–20″ 的周年摆动。"),
+         _s("For each star remove a parabola in time, one long wave (period 10–30 years) and one offset for each of "
+            "Bradley's four periods (1727–31, 1732–35, 1736–40, 1741–47). Fit what remains with a sine of one year: "
+            "the amplitudes and phases differ from star to star.",
+            "每颗星去掉时间的抛物线、一个长波（周期 10–30 年），以及布拉德雷四个时期（1727–31、1732–35、1736–40、1741–47）"
+            "各一个偏移。用一年的正弦拟合剩下的部分：振幅与相位因星而异。"),
+         _s("The common law: one unit vector u(t), turning once a year in a plane with a free pole, times κ; at each "
+            "star the sector reads its component toward the star's north (the stars' directions are in Busch, page 6). "
+            "Fitting all seven stars at once gives κ = 20.05″ ± 0.06″, a period of 365.28 ± 0.05 days and 0.73″ rms. "
+            "`bradley_stars` lists each star's own κ with the plane and period held.",
+            "共同的规律：一个在极点自由的平面内一年转一圈的单位矢量 u(t) 乘以 κ；扇形仪在每颗星处读出它朝该星北方的分量"
+            "（星的方向见 Busch 第 6 页）。七颗星一起拟合，得 κ = 20.05″ ± 0.06″、周期 365.28 ± 0.05 天、均方根 0.73″。"
+            "`bradley_stars` 列出平面与周期固定时每颗星自己的 κ。"),
+         _s("The floor: refit the rows dated up to 1737 and those from 1738 separately: 20.095″ and 24.834″. "
+            "Their difference, plus 0.06″ for nutation, is the 4.80″ floor of the stated 14.95″–25.17″.",
+            "下限：把 1737 年及以前与 1738 年起的行分开重新拟合：20.095″ 与 24.834″。"
+            "两者之差加上章动的 0.06″，就是陈述 14.95″–25.17″ 中 4.80″ 的下限。")],
+     "explore": [
+         _s("Move the split between the halves (1735, 1740): how does the floor, and so the interval, change? "
+            "Whether to change the rule is an open question of the study.",
+            "移动前后两半的分界（1735 年、1740 年）：下限以及区间怎样变？是否修改这条规则是研究的开放问题。"),
+         _s("Leave out one star at a time. Does κ stay within 5 standard errors of 20.05″?",
+            "每次去掉一颗星。κ 是否仍在 20.05″ 的五个标准误差之内？"),
+         _s("Fit the Kew series (`site` = K) alone: Molyneux's instrument gives 20.19″ ± 0.21″.",
+            "单独拟合 Kew 的序列（`site` = K）：Molyneux 的仪器给出 20.19″ ± 0.21″。"),
+         _s("Count Old-Style years (move dates from 1 January to 24 March a year later) and refit: the fit should get "
+            "about eleven times worse.",
+            "按旧历计年（把 1 月 1 日到 3 月 24 日的日期推后一年）再拟合：拟合应变差约十一倍。")]},
+
+    {"id": "push-vs-sun",
+     "tables": {"bradley_readings": ["date", "t_obs_d_from_1737", "y_south_arcsec", "used_for_kappa"]},
+     "reproduce": [
+         _s("From the fit of section 3.3 take the loop's plane (its pole) and the push u(t) on every date.",
+            "从第 3.3 节的拟合取小圈的平面（它的极）与每个日期的推动 u(t)。"),
+         _s("For the same dates compute the Sun's direction with the Astronomical Almanac's low-precision formula "
+            "(cited): n = days from 2000-01-01 12h; L = 280.460° + 0.9856474° n; g = 357.528° + 0.9856003° n; "
+            "λ = L + 1.915° sin g + 0.020° sin 2g; obliquity 23.439°. Turn (λ, 0) into equatorial coordinates of date.",
+            "对同样的日期用《天文年历》的低精度公式（引用）算太阳的方向：n = 自 2000-01-01 12 时起的天数；"
+            "L = 280.460° + 0.9856474° n；g = 357.528° + 0.9856003° n；λ = L + 1.915° sin g + 0.020° sin 2g；"
+            "黄赤交角 23.439°。把 (λ, 0) 换成当日的赤道坐标。"),
+         _s("Project the Sun's direction into the loop's plane and measure the angle from it to u(t) about the plane's "
+            "pole, positive in the sense the Sun drifts. Its average over a year is −89.77°; a changing viewpoint "
+            "would give 0°, a moving observer −90°.",
+            "把太阳的方向投影到小圈的平面上，绕平面的极量从它到 u(t) 的角，以太阳漂移的方向为正。一年平均为 −89.77°；"
+            "视点改变会给出 0°，运动的观测者给出 −90°。"),
+         _s("Without any formula: let the Sun start at the plane's crossing of the equator on 20.5 March and move "
+            "evenly along the plane; the average angle comes out a few degrees from −90°.",
+            "完全不用公式：让太阳在 3 月 20.5 日从这个平面与赤道的交点出发，沿平面匀速移动；平均角离 −90° 几度。")],
+     "explore": [
+         _s("Shift every date by 11 days (Old Style): the angle moves to about −100.6°. Which picture does that favour?",
+            "把每个日期挪 11 天（旧历）：角变为约 −100.6°。这更支持哪一种图像？"),
+         _s("Refit u(t) from the first half of the readings only (to 1737). Does the angle stay near −90°?",
+            "只用前一半读数（到 1737 年）重新拟合 u(t)。角仍在 −90° 附近吗？"),
+         _s("Add to the fit a part that follows the Sun's direction (a parallax term, one size for all stars) and "
+            "fit it together with κ. How large can it be?",
+            "在拟合中加一项跟随太阳方向的部分（视差项，所有星一个大小），与 κ 一起拟合。它最大能有多大？")]},
+
+    {"id": "pulsar",
+     "tables": {"pulsar_residuals": ["mjd_tt", "resid_ms", "resid_pulse_periods", "beyond_quarter_pulse"]},
+     "reproduce": [
+         _s("The rms of `resid_ms` is 2.6 ms and the largest |`resid_ms`| is 28 ms, 3.45 pulses (`resid_pulse_periods`).",
+            "`resid_ms` 的均方根是 2.6 ms，最大的 |`resid_ms`| 是 28 ms，即 3.45 个脉冲（`resid_pulse_periods`）。"),
+         _s("The share of rows with `beyond_quarter_pulse` is 14 %. Count the rows beyond five times the rms: 2.3 %, "
+            "above the 2 % the rules allow, which is why the fit stopped.",
+            "`beyond_quarter_pulse` 为真的行占 14 %。数一数超过五倍均方根的行：2.3 %，超过规则允许的 2 %，所以拟合停止。")],
+     "explore": [
+         _s("Compute a periodogram of `resid_ms` against `mjd_tt`. Is there power left near 400 or 220 days, the "
+            "ripples a gravity-free model has to discover?",
+            "对 `resid_ms`（以 `mjd_tt` 为时间）算周期图。400 天或 220 天附近还有功率吗？那是不用引力的模型要自己找出的起伏。"),
+         _s("Plot `resid_ms` against time: are the large residuals at the ends of the span, or where timing is sparse?",
+            "画 `resid_ms` 对时间：大残差在时间跨度的两端，还是在计时稀疏的地方？")]},
+
+    {"id": "orbit-shape",
+     "tables": {"hmi_daily_radius": ["date", "r_px"]},
+     "reproduce": [
+         _s("The largest `r_px` is 1936.68 px on 2020-01-05 and the smallest 1872.88 px on 2020-07-05; their ratio "
+            "is 1936.68 / 1872.88 = 1.03407.",
+            "最大的 `r_px` 是 2020-01-05 的 1936.68 像素，最小的是 2020-07-05 的 1872.88 像素；比值 1936.68 ÷ 1872.88 = 1.03407。"),
+         _s("Take second differences of `r_px` from day to day: their rms gives the scatter of the limb fit, "
+            "about 0.004 px.",
+            "取 `r_px` 逐日的二阶差分：其均方根给出边缘拟合的散布，约 0.004 像素。"),
+         _s("Multiply 1.03407 by 1 ∓ 0.00290 (the allowances of section 9.4) for the interval 1.031–1.0371, and "
+            "e = (Q − 1)/(Q + 1) for 0.0153–0.0182.",
+            "把 1.03407 乘以 1 ∓ 0.00290（第 9.4 节的余量）得区间 1.031–1.0371，再由 e = (Q − 1)/(Q + 1) 得 0.0153–0.0182。")],
+     "explore": [
+         _s("Fit `r_px` with a constant plus a sine and cosine of 365.25 days: the relative amplitude is close to e.",
+            "用常数加 365.25 天的正弦与余弦拟合 `r_px`：相对振幅接近 e。"),
+         _s("Change ε, the allowed drift of the fitted size, to 10⁻⁴: how narrow does Q become?",
+            "把 ε（拟合大小允许的漂移）改为 10⁻⁴：Q 会变得多窄？")]},
+]
