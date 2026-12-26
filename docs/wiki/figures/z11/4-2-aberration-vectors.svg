@@ -40,7 +40,7 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <text x="444" y="184" class="nt" text-anchor="start">它沿 −(c n + v) 运动，所以星看起来在</text>
 <text x="444" y="200" class="nt" text-anchor="start">c n + v 方向：向 v 偏转了 δ。</text>
 <text x="444" y="232" class="nt" text-anchor="start">Not to scale: v is drawn ≈ 0.45 c;</text>
-<text x="444" y="248" class="nt" text-anchor="start">the Earth&#x27;s is 10⁻⁴ c, 4500 times shorter.</text>
-<text x="444" y="264" class="nt" text-anchor="start">不按比例：v 画成约 0.45 c，地球实际约 10⁻⁴ c，</text>
+<text x="444" y="248" class="nt" text-anchor="start">the real v is about 10⁻⁴ c, 4500× shorter.</text>
+<text x="444" y="264" class="nt" text-anchor="start">不按比例：v 画成约 0.45 c，实际约 10⁻⁴ c，</text>
 <text x="444" y="280" class="nt" text-anchor="start">即 v 画长了约 4500 倍，δ 也因此被画大。</text>
 </svg>

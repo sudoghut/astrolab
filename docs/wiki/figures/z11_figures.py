@@ -224,8 +224,8 @@ def fig_vectors() -> str:
         y += 16
     y += 16
     body.append(S.text(rx, y, "Not to scale: v is drawn ≈ 0.45 c;", "nt"))
-    body.append(S.text(rx, y + 16, "the Earth's is 10⁻⁴ c, 4500 times shorter.", "nt"))
-    body.append(S.text(rx, y + 32, "不按比例：v 画成约 0.45 c，地球实际约 10⁻⁴ c，", "nt"))
+    body.append(S.text(rx, y + 16, "the real v is about 10⁻⁴ c, 4500× shorter.", "nt"))
+    body.append(S.text(rx, y + 32, "不按比例：v 画成约 0.45 c，实际约 10⁻⁴ c，", "nt"))
     body.append(S.text(rx, y + 48, "即 v 画长了约 4500 倍，δ 也因此被画大。", "nt"))
     return S.doc(360, "\n".join(body),
                  title="The apparent direction of a star seen by a moving observer",
