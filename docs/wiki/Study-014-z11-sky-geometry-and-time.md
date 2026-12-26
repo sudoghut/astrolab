@@ -364,13 +364,13 @@ So the apparent direction is the true direction tilted toward **v**. How much? L
 
 1. Divide the top and the bottom by c: tan δ = (v/c) sin θ / (1 + (v/c) cos θ).
 2. How large is v/c for the Earth? We already have a measurement of it. Section 3.3 found that every star traces a yearly loop of size κ = 20.05″, and that loop is the push derived here: section 4.3 shows that κ, measured in radians, is v/c. In radians, 20.05″ ÷ 206 265″ ≈ 9.7 × 10⁻⁵, so v/c is about 10⁻⁴, and the bottom, 1 + (v/c) cos θ, lies between 0.9999 and 1.0001. Replacing it by 1 changes tan δ by at most one part in ten thousand: tan δ ≈ (v/c) sin θ. (The paragraph after Figure 4.2 shows exactly what this throws away.)
-3. δ is then at most about 10⁻⁴ radian. For a small angle in radians, tan δ ≈ δ (the difference is about δ³ / 3, here below 10⁻¹²). So
+3. δ is then at most about 10⁻⁴ radian, and for so small an angle tan δ and δ are practically equal. Why: draw a circle of radius 1 and the angle δ at its centre. The arc the angle cuts off has length δ (that is what measuring an angle in radians means), so the sector it encloses has area δ / 2 (the whole circle, angle 2π, has area π, and the sector is the fraction δ / 2π of it). The sector contains the triangle made by the centre and the two ends of the arc, whose base is 1 and height sin δ, so its area is (sin δ) / 2. And the sector lies inside the right triangle with base 1 along one side of the angle and height tan δ, of area (tan δ) / 2. So sin δ < δ < tan δ: δ is trapped between sin δ and tan δ. How far apart are those two? Since sin δ = tan δ cos δ, tan δ − sin δ = tan δ (1 − cos δ). The double-angle formula cos 2x = 1 − 2 sin²x (standard trigonometry), with x = δ / 2, gives 1 − cos δ = 2 sin²(δ / 2), and since sin x < x this is less than 2 (δ / 2)² = δ² / 2. So tan δ − δ is less than tan δ × δ² / 2, at most 10⁻⁴ × (10⁻⁴)² / 2 = 5 × 10⁻¹³ radian, and 5 × 10⁻¹³ × 206 265″ = 10⁻⁷″. So
 
 所以视方向是真方向朝 **v** 倾斜。倾斜多少？设 θ 是恒星方向 **n** 与运动方向 **v** 的夹角，把 **v** 分成两部分（图 4.2）：沿 **n** 的部分，长 v cos θ；垂直于 **n** 的部分，v⊥ = v sin θ。于是 c **n** + **v** 沿 **n** 走了 c + v cos θ，横向走了 v sin θ。这两段是一个直角三角形的两条直角边，斜边就是 c **n** + **v**；δ 是 c **n** + **v** 与 **n** 的夹角，正对着直角边 v sin θ。所以 tan δ = 对边 / 邻边 = v sin θ / (c + v cos θ)。**v** 沿 **n** 的部分只让邻边变长；只有 v⊥ 改变方向。再分三步化简：
 
 1. 分子分母同除以 c：tan δ = (v/c) sin θ / (1 + (v/c) cos θ)。
 2. 对地球，v/c 有多大？我们已经测过它。第 3.3 节发现每颗星一年画一个大小为 κ = 20.05″ 的小圈，而这个小圈正是这里推导的推动：第 4.3 节说明，κ 以弧度计就是 v/c。换成弧度，20.05″ ÷ 206 265″ ≈ 9.7 × 10⁻⁵，所以 v/c 约为 10⁻⁴，分母 1 + (v/c) cos θ 介于 0.9999 与 1.0001 之间。把它换成 1，tan δ 最多改变万分之一：tan δ ≈ (v/c) sin θ。（图 4.2 之后的一段会写出这一步到底扔掉了什么。）
-3. 这样 δ 最多约 10⁻⁴ 弧度。对以弧度计的小角，tan δ ≈ δ（两者之差约为 δ³ / 3，这里小于 10⁻¹²）。所以
+3. 这样 δ 最多约 10⁻⁴ 弧度；这么小的角，tan δ 与 δ 几乎相等。理由如下：画一个半径为 1 的圆，在圆心作角 δ。这个角截出的弧长为 δ（以弧度量角就是这个意思），所以它围成的扇形面积是 δ / 2（整个圆对应角 2π，面积 π，扇形占其中的 δ / 2π）。扇形包含由圆心和弧的两个端点构成的三角形，底为 1、高为 sin δ，面积 (sin δ) / 2；扇形又被包含在一个直角三角形里，它的底是角的一条边上长为 1 的一段，高为 tan δ，面积 (tan δ) / 2。所以 sin δ < δ < tan δ：δ 夹在 sin δ 与 tan δ 之间。这两者相差多少？因为 sin δ = tan δ cos δ，tan δ − sin δ = tan δ (1 − cos δ)。由倍角公式 cos 2x = 1 − 2 sin²x（三角学的标准公式），取 x = δ / 2，得 1 − cos δ = 2 sin²(δ / 2)；又因为 sin x < x，它小于 2 (δ / 2)² = δ² / 2。所以 tan δ − δ 小于 tan δ × δ² / 2，至多 10⁻⁴ × (10⁻⁴)² / 2 = 5 × 10⁻¹³ 弧度，而 5 × 10⁻¹³ × 206 265″ = 10⁻⁷″。所以
 
 `δ = (v / c) sin θ` (in radians) · （以弧度计）
 
@@ -384,7 +384,7 @@ What did replacing the bottom by 1 in step 2 throw away? Use 1 / (1 + x) ≈ 1 �
 1. As above, 1 / (1 + (v/c) cos θ) ≈ 1 − (v/c) cos θ.
 2. So the right side is (cos θ + v/c)(1 − (v/c) cos θ) = cos θ − (v/c) cos²θ + v/c − (v/c)² cos θ.
 3. Drop the last term, which is of order (v/c)²: the right side is cos θ + (v/c)(1 − cos²θ) = cos θ + (v/c) sin²θ, since 1 − cos²θ = sin²θ.
-4. On the left, write θ′ = θ − δ. Then cos θ′ = cos θ cos δ + sin θ sin δ, and for a small angle δ in radians cos δ ≈ 1 and sin δ ≈ δ (the errors are about δ² / 2 and δ³ / 6), so cos θ′ ≈ cos θ + δ sin θ.
+4. On the left, write θ′ = θ − δ. Then cos θ′ = cos θ cos δ + sin θ sin δ, and for a small angle δ in radians cos δ ≈ 1 and sin δ ≈ δ (step 3 above showed that 1 − cos δ < δ² / 2, below 5 × 10⁻⁹ here, and that sin δ and δ both lie between sin δ and tan δ, which differ by less than 5 × 10⁻¹³), so cos θ′ ≈ cos θ + δ sin θ.
 5. Set the two sides equal: cos θ + δ sin θ = cos θ + (v/c) sin²θ, so δ sin θ = (v/c) sin²θ, and dividing by sin θ, δ = (v/c) sin θ: the same result.
 
 The simple picture is wrong about the speed but right about the direction, to the precision we need.
@@ -394,7 +394,7 @@ The simple picture is wrong about the speed but right about the direction, to th
 1. 同上，1 / (1 + (v/c) cos θ) ≈ 1 − (v/c) cos θ。
 2. 所以右边是 (cos θ + v/c)(1 − (v/c) cos θ) = cos θ − (v/c) cos²θ + v/c − (v/c)² cos θ。
 3. 舍去最后一项，它是 (v/c)² 量级：右边成为 cos θ + (v/c)(1 − cos²θ) = cos θ + (v/c) sin²θ，因为 1 − cos²θ = sin²θ。
-4. 左边记 θ′ = θ − δ。则 cos θ′ = cos θ cos δ + sin θ sin δ；对以弧度计的小角 δ，cos δ ≈ 1，sin δ ≈ δ（误差约为 δ² / 2 与 δ³ / 6），所以 cos θ′ ≈ cos θ + δ sin θ。
+4. 左边记 θ′ = θ − δ。则 cos θ′ = cos θ cos δ + sin θ sin δ；对以弧度计的小角 δ，cos δ ≈ 1，sin δ ≈ δ（上面第 3 步已说明 1 − cos δ < δ² / 2，这里小于 5 × 10⁻⁹；而 sin δ 与 δ 都在 sin δ 与 tan δ 之间，这两者相差不到 5 × 10⁻¹³），所以 cos θ′ ≈ cos θ + δ sin θ。
 5. 令两边相等：cos θ + δ sin θ = cos θ + (v/c) sin²θ，所以 δ sin θ = (v/c) sin²θ，两边除以 sin θ，得 δ = (v/c) sin θ：结果相同。
 
 简单的图像在速度上错了，在方向上却对，对我们需要的精度而言已经足够。
@@ -807,9 +807,9 @@ A sphere of radius a seen from distance d has angular radius θ with sin θ = a 
 
 `d₁ / d₂ = sin(p R₂) / sin(p R₁) ≈ R₂ / R₁`
 
-The approximation is good to better than one part in 10⁵ for the Sun, whose radius is only a quarter of a degree: sin x ≈ x (1 − x²/6), and with x = 0.27° = 0.0047 radian, x²/6 = 4 × 10⁻⁶. Neither a nor p needs to be known, only that their ratio a / p stays the same through the year. If on every day it stays within a fraction ε of one fixed value, the distance ratio is known to within about ±2ε (one ε from each of the two days).
+The approximation is good to about one part in 10⁵ for the Sun, whose radius is only a quarter of a degree. Section 4.2 showed that sin x < x < tan x for an angle x in radians; dividing x < tan x = sin x / cos x by x and multiplying by cos x gives sin x / x > cos x, so sin x / x lies between cos x and 1. It showed too that 1 − cos x < x² / 2. With x = 0.27° = 0.27 × π / 180 = 0.0047 radian, x² / 2 = 1.1 × 10⁻⁵, so on each day sin(pR) / (pR) lies between 1 − 1.1 × 10⁻⁵ and 1, and the ratio of two such factors differs from 1 by at most 1.1 × 10⁻⁵. Neither a nor p needs to be known, only that their ratio a / p stays the same through the year. If on every day it stays within a fraction ε of one fixed value, the distance ratio is known to within about ±2ε (one ε from each of the two days).
 
-对太阳来说，这个近似好于 10⁵ 分之一，因为它的半径只有四分之一度：sin x ≈ x (1 − x²/6)，取 x = 0.27° = 0.0047 弧度，x²/6 = 4 × 10⁻⁶。a 与 p 都不必知道，只要它们的比值 a / p 一年中不变。若它每天都保持在某一固定值的 ε 倍以内，距离比就精确到约 ±2ε（两天各贡献一个 ε）。
+对太阳来说，这个近似好到约 10⁵ 分之一，因为它的半径只有四分之一度。第 4.2 节说明了对以弧度计的角 x 有 sin x < x < tan x；把 x < tan x = sin x / cos x 两边除以 x、乘以 cos x，得 sin x / x > cos x，所以 sin x / x 在 cos x 与 1 之间。那里还说明了 1 − cos x < x² / 2。取 x = 0.27° = 0.27 × π / 180 = 0.0047 弧度，x² / 2 = 1.1 × 10⁻⁵，所以每天的 sin(pR) / (pR) 都在 1 − 1.1 × 10⁻⁵ 与 1 之间，两个这样的因子之比与 1 相差至多 1.1 × 10⁻⁵。a 与 p 都不必知道，只要它们的比值 a / p 一年中不变。若它每天都保持在某一固定值的 ε 倍以内，距离比就精确到约 ±2ε（两天各贡献一个 ε）。
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/10-2-apparent-size.svg" width="720" alt="The Sun's apparent size at its nearest and farthest"></p>
 
