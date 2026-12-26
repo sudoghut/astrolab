@@ -337,18 +337,18 @@ Stand still in rain falling straight down and you hold your umbrella upright. St
 
 站在竖直落下的雨中，你把伞竖直撑着。一跑起来，雨好像从前方斜着打过来，于是你把伞向前倾。雨本身没有变；是你的运动改变了它*相对于你*到来的方向。星光也是这样。
 
-How do we find that direction? We need the rain's velocity *relative to you*, and it is the rain's own velocity minus yours. Here is why. Pick a point on the ground as the origin. The arrow from you to a raindrop is the drop's position minus yours, **r**_rain − **r**_you (the arrow from A to B is B − A). Velocity is how position changes with time, so the rain's velocity relative to you is **v**_rain − **v**_you. A check in one dimension: two cars side by side, both at 100 km/h, see each other at rest, 100 − 100 = 0; adding would give 200 km/h, which is wrong.
-
-In two dimensions, subtract direction by direction. Take x forward (the way you run) and y up. Rain falling at speed u has velocity (0, −u); you, running at speed v, have (v, 0). Relative to you the rain moves at (0 − v, −u − 0) = (−v, −u): backward and down, which is the same as coming from ahead and above. Its slant from the vertical, α, satisfies tan α = v / u: the faster you run, the more it slants. Its speed is √(u² + v²), larger than u. Subtracting a vector means reversing it and adding it, so the result need not be shorter; that is also why a runner's front gets wetter. For starlight what matters is the change of direction, not of speed. This rule assumes that you and the ground share the same time and the same lengths. For light that is not exactly true; section 4.2 shows that the direction still comes out right to first order.
-
-这个方向怎样求？需要雨*相对于你*的速度，它等于雨自己的速度减去你的速度。理由如下。在地面上选一点作原点。从你指向一颗雨滴的箭头，等于雨滴的位置减去你的位置：**r**雨 − **r**你（从 A 指向 B 的箭头是 B − A）。速度是位置随时间的变化，所以雨相对于你的速度是 **v**雨 − **v**你。用一维检验一下：两辆车并排、都以 100 km/h 行驶，彼此看对方是静止的，100 − 100 = 0；若是相加，会得到 200 km/h，那显然不对。
-
-在二维中，按方向逐个相减。取 x 轴向前（你跑的方向），y 轴向上。以速率 u 下落的雨，速度是 (0, −u)；以速率 v 奔跑的你，速度是 (v, 0)。相对于你，雨的速度是 (0 − v, −u − 0) = (−v, −u)：向后、向下，也就是从前上方来。它偏离竖直的角度 α 满足 tan α = v / u：跑得越快，雨越斜。它的速率是 √(u² + v²)，比 u 大。减去一个矢量，就是把它反向后再相加，结果不一定更短；这也是奔跑的人前胸淋得更湿的原因。对星光来说，要紧的是方向的改变，而不是速率。这条规则假定你和地面用同样的时间、量出同样的长度；对光它并不严格成立，第 4.2 节说明方向在一阶上仍然是对的。
-
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/4-1-running-through-rain.svg" width="720" alt="Rain seen by someone standing still and by someone running"></p>
 
-**Figure 4.1.** The same rain, seen standing and running. For the runner it arrives slanting from ahead. Vertical side: the rain's velocity; bottom side: minus the runner's velocity, an arrow pointing backward; slanted side: the rain as the runner sees it, its velocity relative to the runner (the rain's velocity minus the runner's).<br>
-**图 4.1** 同样的雨，站着看和跑着看。对奔跑的人，雨斜着从前方来。竖边：雨的速度；底边：减去人的速度，是一支朝后的箭头；斜边：奔跑的人看到的雨，即雨相对于人的速度（雨的速度减去人的速度）。
+**Figure 4.1.** The same rain, seen standing and running. For the runner it arrives slanting from ahead: the slanted arrow, the rain's velocity minus the runner's.<br>
+**图 4.1** 同样的雨，站着看和跑着看。对奔跑的人，雨斜着从前方来：斜的箭头，即雨的速度减去人的速度。
+
+Figure 4.1 shows how that direction is found. In the right panel, the vertical arrow ("rain") is the rain's own velocity; the bottom arrow ("− your velocity") is your velocity reversed, so it points backward; the slanted arrow ("seen") joins the start of the first to the end of the second. It is the rain's velocity *relative to you*: the rain's own velocity minus yours. Why minus? Pick a point on the ground as the origin. The arrow from you to a raindrop is the drop's position minus yours, **r**_rain − **r**_you (the arrow from A to B is B − A). Velocity is how position changes with time, so the rain's velocity relative to you is **v**_rain − **v**_you. A check in one dimension: two cars side by side, both at 100 km/h, see each other at rest, 100 − 100 = 0; adding would give 200 km/h, which is wrong.
+
+In two dimensions, subtract direction by direction. Take x forward (the way you run) and y up. Rain falling at speed u has velocity (0, −u); you, running at speed v, have (v, 0). Relative to you the rain moves at (0 − v, −u − 0) = (−v, −u): backward and down, which is the same as coming from ahead and above. These are the three arrows of Figure 4.1: −v is the bottom side, −u the vertical side, and (−v, −u) the slanted side. Its slant from the vertical, α, satisfies tan α = v / u: the faster you run, the more it slants. Its speed, the length of the slanted side, is √(u² + v²), larger than u. Subtracting a vector means reversing it and adding it, so the result need not be shorter; that is also why a runner's front gets wetter. For starlight what matters is the change of direction, not of speed. This rule assumes that you and the ground share the same time and the same lengths. For light that is not exactly true; section 4.2 shows that the direction still comes out right to first order.
+
+图 4.1 画出了这个方向怎样求。右图中，竖直的箭头（"雨"）是雨自己的速度；底边的箭头（"减去你的速度"）是把你的速度反过来，所以朝后；斜的箭头（"看到的"）从第一支的起点连到第二支的终点。它就是雨*相对于你*的速度：雨自己的速度减去你的速度。为什么是减？在地面上选一点作原点。从你指向一颗雨滴的箭头，等于雨滴的位置减去你的位置：**r**雨 − **r**你（从 A 指向 B 的箭头是 B − A）。速度是位置随时间的变化，所以雨相对于你的速度是 **v**雨 − **v**你。用一维检验一下：两辆车并排、都以 100 km/h 行驶，彼此看对方是静止的，100 − 100 = 0；若是相加，会得到 200 km/h，那显然不对。
+
+在二维中，按方向逐个相减。取 x 轴向前（你跑的方向），y 轴向上。以速率 u 下落的雨，速度是 (0, −u)；以速率 v 奔跑的你，速度是 (v, 0)。相对于你，雨的速度是 (0 − v, −u − 0) = (−v, −u)：向后、向下，也就是从前上方来。这正是图 4.1 的三支箭头：−v 是底边，−u 是竖边，(−v, −u) 是斜边。它偏离竖直的角度 α 满足 tan α = v / u：跑得越快，雨越斜。它的速率，也就是斜边的长度，是 √(u² + v²)，比 u 大。减去一个矢量，就是把它反向后再相加，结果不一定更短；这也是奔跑的人前胸淋得更湿的原因。对星光来说，要紧的是方向的改变，而不是速率。这条规则假定你和地面用同样的时间、量出同样的长度；对光它并不严格成立，第 4.2 节说明方向在一阶上仍然是对的。
 
 ### 4.2 The derivation · 推导
 
