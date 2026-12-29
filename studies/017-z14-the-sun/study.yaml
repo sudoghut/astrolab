@@ -1,0 +1,20 @@
+title: "Zero-assumption Z14 · The Sun"
+title_zh: "零预设 Z14 · 太阳"
+id: "017-z14-the-sun"
+level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
+status: active                # planned | active | reproduced | concluded | paused | abandoned
+created: 2026-12-29
+question: "From the Sun's measured irradiance at the Earth and its measured angular size, the scale of the Solar System and the Sun's GM earned in Z11-Z12, the ages of Z13, and laboratory laws of radiation and of reaction energies, without assuming any model of the Sun: how bright, how large and how hot is the Sun, which sources of its energy can be excluded, and which assumptions does each answer still stand on?"
+question_zh: "只用在地球上测得的太阳辐照度与太阳的视大小、Z11–Z12 挣得的太阳系尺度与太阳的 GM、Z13 的年龄，以及实验室的辐射定律与反应能量，不假定任何太阳模型：太阳有多亮、多大、多热？它的能源可以排除哪些？每个答案还依赖哪些假设？"
+claims: []                    # claim ids in atlas/claims/ this study reproduces or tests
+milestone: null               # roadmap milestone id, e.g. M1
+papers: []                    # paper studies: arXiv ids; otherwise leave empty
+wiki: Study-017-z14-the-sun   # the unit's handbook page (plan 030 section 4.5)
+series: zero-assumption       # plan 030: zero-assumption series (main zNN, dialogue zdNN)
+track: main                   # framework | main | dialogue
+
+# The Sun itself, seen from the Earth's orbit: no sky footprint beyond the Sun.
+footprint:
+  scale: {min_pc: 3.0e-8, max_pc: 4.9e-6, note: "the Sun's radius (about 7 x 10^5 km) to the Earth's distance from it (1 AU); the light measured at 1 AU"}
+  sky: {mode: none}
+  data: ["SORCE TIM and TSIS-1 TIM daily total solar irradiance (LASP LISIRD)", "the Sun's angular radius at 1 AU (cited: Penna et al. 2002; Sigismondi et al., arXiv:1512.08743)", "laboratory radiation law (K05) and reaction energies (K06), cited"]
