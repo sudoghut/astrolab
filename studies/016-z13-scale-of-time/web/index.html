@@ -175,7 +175,7 @@ function dialogue() {
     <p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
   const x1 = EXP.x1_two_clocks, x2 = EXP.x2_patterson;
   document.getElementById('dialogue').innerHTML =
-    card('z13.dlg_ec002_age', i18n.L('D1 · the authors\' age', 'D1 · 作者的年龄')) + card('z13.dlg_leaching', i18n.L('D2 · leaching bias', 'D2 · 淋滤偏差')) +
+    card('z13.dlg_ec002_age', i18n.L('D1 · the published age', 'D1 · 论文给出的年龄')) + card('z13.dlg_leaching', i18n.L('D2 · leaching bias', 'D2 · 淋滤偏差')) +
     card('z13.dlg_time_zero', i18n.L('D3 · time zero', 'D3 · 时间零点')) +
     `<div class="card" style="margin:.6em 0"><h3>${i18n.L('X1 · do the two clocks keep the same rate?', 'X1 · 两只钟快慢一样吗？')}</h3><p>${i18n.L(
       `Over ${x1.n} concordant residues (t₂₃₅ − t₂₃₈)/t₂₃₈ runs from ${x1.min_frac.toFixed(4)} to ${x1.max_frac.toFixed(4)}, weighted mean ${x1.weighted_mean.toFixed(5)}; the decay constants alone allow σ = ${x1.decay_constant_sigma_frac.toFixed(5)}. All positive, as recent lead loss makes them. Reported only.`,
