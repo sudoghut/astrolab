@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 542" width="720" height="542" role="img" aria-labelledby="t d">
+<title id="t">Erg Chech 002 lines by laboratory session</title>
+<desc id="d">The 22 residues of Erg Chech 002 coloured by laboratory session, with each session&#x27;s York line and the line of all residues, and each intercept with its five-sigma interval.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="541" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">One line per laboratory session, and the line of all 22 residues</text><text x="24" y="46" class="zh" text-anchor="start">每个测量时段一条直线，以及 22 份残留物的直线</text>
+<line x1="104" y1="406.63" x2="540" y2="406.63" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="410.63" class="nt tab" text-anchor="end">0.623</text>
+<line x1="104" y1="355.88" x2="540" y2="355.88" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="359.88" class="nt tab" text-anchor="end">0.624</text>
+<line x1="104" y1="305.13" x2="540" y2="305.13" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="309.13" class="nt tab" text-anchor="end">0.625</text>
+<line x1="104" y1="254.39" x2="540" y2="254.39" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="258.39" class="nt tab" text-anchor="end">0.626</text>
+<line x1="104" y1="203.64" x2="540" y2="203.64" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="207.64" class="nt tab" text-anchor="end">0.627</text>
+<line x1="104" y1="152.9" x2="540" y2="152.9" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="156.9" class="nt tab" text-anchor="end">0.628</text>
+<line x1="104" y1="102.15" x2="540" y2="102.15" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="96" y="106.15" class="nt tab" text-anchor="end">0.629</text>
+<line x1="104" y1="432" x2="104" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="104" y="452" class="nt tab" text-anchor="middle">0</text>
+<line x1="311.62" y1="432" x2="311.62" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="311.62" y="452" class="nt tab" text-anchor="middle">0.0005</text>
+<line x1="519.24" y1="432" x2="519.24" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="519.24" y="452" class="nt tab" text-anchor="middle">0.001</text>
+<text x="322" y="472" class="nt" text-anchor="middle">²⁰⁴Pb/²⁰⁶Pb</text>
+<text x="24" y="70" class="nt" text-anchor="start">²⁰⁷Pb/²⁰⁶Pb</text>
+<polyline points="104,324.88 540,113.8" fill="none" stroke="#2FD1A4" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="104,326.45 540,116.88" fill="none" stroke="#56B4E9" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<circle cx="136.61" cy="309.85" r="3.2" fill="#56B4E9"/>
+<circle cx="252.25" cy="254.14" r="3.2" fill="#56B4E9"/>
+<circle cx="112.17" cy="322.8" r="3.2" fill="#56B4E9"/>
+<circle cx="137.82" cy="310.38" r="3.2" fill="#56B4E9"/>
+<circle cx="529.18" cy="122.95" r="3.2" fill="#56B4E9"/>
+<polyline points="104,360.93 348.14,92" fill="none" stroke="#F2B53A" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<circle cx="265.17" cy="237.6" r="3.2" fill="#F2B53A"/>
+<circle cx="227.71" cy="261.85" r="3.2" fill="#F2B53A"/>
+<circle cx="168.4" cy="296.38" r="3.2" fill="#F2B53A"/>
+<circle cx="163.58" cy="292.19" r="3.2" fill="#F2B53A"/>
+<circle cx="204.92" cy="254.9" r="3.2" fill="#F2B53A"/>
+<circle cx="128.68" cy="309.39" r="3.2" fill="#F2B53A"/>
+<circle cx="143.76" cy="311.37" r="3.2" fill="#F2B53A"/>
+<circle cx="132.49" cy="308.91" r="3.2" fill="#F2B53A"/>
+<circle cx="136.48" cy="326.24" r="3.2" fill="#F2B53A"/>
+<circle cx="196.83" cy="279.2" r="3.2" fill="#F2B53A"/>
+<circle cx="142.4" cy="300" r="3.2" fill="#F2B53A"/>
+<circle cx="244.46" cy="254.16" r="3.2" fill="#F2B53A"/>
+<circle cx="109.13" cy="323.08" r="3.2" fill="#F2B53A"/>
+<polyline points="104,333.26 519.15,92" fill="none" stroke="#E9EEF8" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<circle cx="114.8" cy="327.46" r="3.2" fill="#E9EEF8"/>
+<circle cx="150.09" cy="313.05" r="3.2" fill="#E9EEF8"/>
+<circle cx="167.95" cy="293.16" r="3.2" fill="#E9EEF8"/>
+<circle cx="131.82" cy="312.49" r="3.2" fill="#E9EEF8"/>
+<line x1="584" y1="315.45" x2="584" y2="334.31" stroke="#2FD1A4" stroke-width="3.5" stroke-linecap="round"/><circle cx="584" cy="324.88" r="3.6" fill="#2FD1A4"/>
+<text x="584" y="452" class="nt" text-anchor="middle">all</text>
+<line x1="620" y1="312.12" x2="620" y2="340.77" stroke="#56B4E9" stroke-width="3.5" stroke-linecap="round"/><circle cx="620" cy="326.45" r="3.6" fill="#56B4E9"/>
+<text x="620" y="452" class="nt" text-anchor="middle">A167</text>
+<line x1="656" y1="206.53" x2="656" y2="432" stroke="#F2B53A" stroke-width="3.5" stroke-linecap="round"/><circle cx="656" cy="360.93" r="3.6" fill="#F2B53A"/>
+<text x="656" y="452" class="nt" text-anchor="middle">A170</text>
+<text x="656" y="468" class="nt tab" text-anchor="middle">↓0.6209</text>
+<line x1="692" y1="301.02" x2="692" y2="365.51" stroke="#E9EEF8" stroke-width="3.5" stroke-linecap="round"/><circle cx="692" cy="333.26" r="3.6" fill="#E9EEF8"/>
+<text x="692" y="452" class="nt" text-anchor="middle">UCD</text>
+<text x="638" y="70" class="nt" text-anchor="middle">intercept ±5σ</text>
+<text x="638" y="84" class="zh" text-anchor="middle">截距 ±5σ</text>
+<text x="24" y="502" class="nt" text-anchor="start">Slopes: all 3.96; A167 3.93, A170 9.01, UCD 4.76. A170&#x27;s steeper line reaches x = 0 lowest and widest.</text>
+<text x="24" y="518" class="zh" text-anchor="start">A170 的直线更陡，在 x = 0 处最低、最宽；它决定了变体移动。</text>
+<text x="24" y="534" class="nt" text-anchor="start">Dots: residues by session (A167 blue, A170 gold, UCD white); green: all 22 together.</text>
+</svg>

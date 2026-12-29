@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 550" width="720" height="550" role="img" aria-labelledby="t d">
+<title id="t">Jack Hills zircon residues on the concordia diagram</title>
+<desc id="d">The 36 zircon residues in the plane 207Pb/235U against 206Pb/238U, with the curve on which the two uranium clocks read the same age, marked every 200 Myr; twelve residues lie on it.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="549" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">The zircon residues against the curve where both uranium clocks agree</text><text x="24" y="46" class="zh" text-anchor="start">锆石残留物与“两只铀钟一致”的曲线</text>
+<line x1="92" y1="399.1" x2="696" y2="399.1" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="403.1" class="nt tab" text-anchor="end">0.65</text>
+<line x1="92" y1="344.26" x2="696" y2="344.26" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="348.26" class="nt tab" text-anchor="end">0.70</text>
+<line x1="92" y1="289.42" x2="696" y2="289.42" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="293.42" class="nt tab" text-anchor="end">0.75</text>
+<line x1="92" y1="234.58" x2="696" y2="234.58" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="238.58" class="nt tab" text-anchor="end">0.80</text>
+<line x1="92" y1="179.74" x2="696" y2="179.74" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="183.74" class="nt tab" text-anchor="end">0.85</text>
+<line x1="92" y1="124.9" x2="696" y2="124.9" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="84" y="128.9" class="nt tab" text-anchor="end">0.90</text>
+<line x1="92" y1="432" x2="92" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="92" y="452" class="nt tab" text-anchor="middle">20</text>
+<line x1="235.81" y1="432" x2="235.81" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="235.81" y="452" class="nt tab" text-anchor="middle">30</text>
+<line x1="379.62" y1="432" x2="379.62" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="379.62" y="452" class="nt tab" text-anchor="middle">40</text>
+<line x1="523.43" y1="432" x2="523.43" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="523.43" y="452" class="nt tab" text-anchor="middle">50</text>
+<line x1="667.24" y1="432" x2="667.24" y2="437" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="667.24" y="452" class="nt tab" text-anchor="middle">60</text>
+<text x="394" y="472" class="nt" text-anchor="middle">²⁰⁷Pb*/²³⁵U</text>
+<text x="24" y="70" class="nt" text-anchor="start">²⁰⁶Pb*/²³⁸U</text>
+<polyline points="97.92,431.68 99.9,429.88 101.9,428.08 103.92,426.27 105.94,424.47 107.98,422.66 110.03,420.85 112.1,419.03 114.18,417.22 116.27,415.4 118.38,413.58 120.5,411.76 122.63,409.94 124.78,408.12 126.94,406.29 129.11,404.46 131.3,402.64 133.5,400.8 135.72,398.97 137.95,397.14 140.2,395.3 142.46,393.46 144.73,391.62 147.02,389.78 149.33,387.93 151.65,386.09 153.98,384.24 156.33,382.39 158.7,380.54 161.07,378.68 163.47,376.83 165.88,374.97 168.31,373.11 170.75,371.25 173.21,369.39 175.68,367.52 178.17,365.66 180.67,363.79 183.2,361.92 185.73,360.04 188.29,358.17 190.86,356.29 193.45,354.41 196.05,352.53 198.67,350.65 201.31,348.77 203.96,346.88 206.63,345 209.32,343.11 212.03,341.21 214.75,339.32 217.5,337.42 220.26,335.53 223.03,333.63 225.83,331.73 228.64,329.82 231.47,327.92 234.32,326.01 237.19,324.1 240.08,322.19 242.98,320.28 245.9,318.36 248.85,316.45 251.81,314.53 254.79,312.61 257.79,310.69 260.81,308.76 263.85,306.84 266.91,304.91 269.98,302.98 273.08,301.04 276.2,299.11 279.34,297.17 282.5,295.24 285.67,293.3 288.87,291.35 292.09,289.41 295.33,287.46 298.6,285.52 301.88,283.57 305.18,281.61 308.51,279.66 311.85,277.7 315.22,275.75 318.61,273.79 322.03,271.82 325.46,269.86 328.92,267.89 332.39,265.93 335.89,263.96 339.42,261.98 342.96,260.01 346.53,258.03 350.13,256.06 353.74,254.08 357.38,252.1 361.04,250.11 364.73,248.13 368.44,246.14 372.17,244.15 375.93,242.16 379.71,240.16 383.52,238.17 387.35,236.17 391.2,234.17 395.08,232.17 398.99,230.16 402.92,228.16 406.87,226.15 410.86,224.14 414.86,222.13 418.9,220.11 422.96,218.09 427.04,216.08 431.15,214.06 435.29,212.03 439.46,210.01 443.65,207.98 447.87,205.95 452.11,203.92 456.39,201.89 460.69,199.86 465.02,197.82 469.37,195.78 473.76,193.74 478.17,191.7 482.61,189.65 487.08,187.6 491.58,185.55 496.11,183.5 500.67,181.45 505.26,179.39 509.87,177.34 514.52,175.28 519.2,173.22 523.9,171.15 528.64,169.09 533.41,167.02 538.2,164.95 543.03,162.87 547.89,160.8 552.79,158.72 557.71,156.65 562.66,154.56 567.65,152.48 572.67,150.4 577.72,148.31 582.81,146.22 587.92,144.13 593.07,142.04 598.26,139.94 603.47,137.84 608.72,135.74 614.01,133.64 619.33,131.54 624.68,129.43 630.07,127.32 635.49,125.21 640.95,123.1 646.44,120.99 651.97,118.87 657.53,116.75 663.13,114.63 668.77,112.51 674.44,110.38 680.15,108.25 685.89,106.12 691.67,103.99" fill="none" stroke="#41557C" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="126.11" cy="406.99" r="3" fill="#93A1BC"/><text x="118.11" y="400.99" class="nt tab" text-anchor="end">3200</text>
+<circle cx="199.28" cy="350.22" r="3" fill="#93A1BC"/><text x="191.28" y="344.22" class="nt tab" text-anchor="end">3400</text>
+<circle cx="288.38" cy="291.65" r="3" fill="#93A1BC"/><text x="280.38" y="285.65" class="nt tab" text-anchor="end">3600</text>
+<circle cx="396.88" cy="231.24" r="3" fill="#93A1BC"/><text x="388.88" y="225.24" class="nt tab" text-anchor="end">3800</text>
+<circle cx="529" cy="168.93" r="3" fill="#93A1BC"/><text x="521" y="162.93" class="nt tab" text-anchor="end">4000</text>
+<circle cx="689.89" cy="104.65" r="3" fill="#93A1BC"/><text x="681.89" y="98.65" class="nt tab" text-anchor="end">4200</text>
+<circle cx="563.8" cy="157.81" r="3.6" fill="#2FD1A4"/>
+<circle cx="507.73" cy="197.66" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="577.95" cy="150.41" r="3.6" fill="#2FD1A4"/>
+<circle cx="459.18" cy="206.94" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="159.53" cy="386.29" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="535.31" cy="170.84" r="3.6" fill="#2FD1A4"/>
+<circle cx="510.16" cy="187.53" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="657.55" cy="124.75" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="621.89" cy="140.86" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="627.11" cy="143.75" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="579.38" cy="151.44" r="3.6" fill="#2FD1A4"/>
+<circle cx="192.06" cy="356.65" r="3.6" fill="#2FD1A4"/>
+<circle cx="484.99" cy="201.01" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="160.58" cy="384.67" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="227.37" cy="333.17" r="3.6" fill="#2FD1A4"/>
+<circle cx="499.89" cy="196.39" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="547.07" cy="177.24" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="557.12" cy="164.29" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="542.25" cy="172.26" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="570.44" cy="160.45" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="523.95" cy="178.08" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="529.79" cy="174.6" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="436.84" cy="220.1" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="531.36" cy="168.53" r="3.6" fill="#2FD1A4"/>
+<circle cx="507.91" cy="180.82" r="3.6" fill="#2FD1A4"/>
+<circle cx="510.33" cy="187.3" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="558.22" cy="163.52" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="592.62" cy="147.25" r="3.6" fill="#2FD1A4"/>
+<circle cx="589.78" cy="163.53" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="529.61" cy="175.55" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="441.68" cy="221.45" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="508.43" cy="188.89" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="424.68" cy="229.61" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/>
+<circle cx="615.7" cy="133.84" r="3.6" fill="#2FD1A4"/>
+<circle cx="598.71" cy="140.63" r="3.6" fill="#2FD1A4"/>
+<circle cx="639.86" cy="123.8" r="3.6" fill="#2FD1A4"/>
+<line x1="580.95" y1="264.45" x2="641.86" y2="131.8" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="580.95" y="278.45" class="nt" text-anchor="middle">z6.10d: on the curve at 4141 Myr</text>
+<text x="580.95" y="293.45" class="zh" text-anchor="middle">最老的谐和残留物</text>
+<circle cx="32" cy="494" r="3.6" fill="#2FD1A4"/><text x="44" y="498" class="nt" text-anchor="start">concordant<tspan class="zh" dx="6">谐和</tspan></text>
+<circle cx="232" cy="494" r="3.4" fill="#0B1220" stroke="#D68BB8" stroke-width="1.4"/><text x="244" y="498" class="nt" text-anchor="start">discordant<tspan class="zh" dx="6">不谐和</tspan></text>
+<line x1="432" y1="494" x2="456" y2="494" stroke="#41557C" stroke-width="2.5" stroke-linecap="round"/><text x="464" y="498" class="nt" text-anchor="start">equal clocks<tspan class="zh" dx="6">两钟相等</tspan></text>
+<text x="24" y="526" class="nt" text-anchor="start">Recent lead loss pulls a point straight toward the origin, below and left of the curve; 2σ errors are smaller than the dots.</text>
+<text x="24" y="542" class="zh" text-anchor="start">最近的丢铅把点沿直线拉向原点，落到曲线的左下方；2σ 误差比圆点还小。</text>
+</svg>

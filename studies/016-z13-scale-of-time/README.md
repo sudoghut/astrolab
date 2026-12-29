@@ -233,6 +233,8 @@ An independent referee (a separate agent given the code, the data, the results a
    次要措辞：`SolidsAge.lean` 写的是"形成其最早的固体"与"残留物"不封闭；现在与账本一致。`Ec002Line.lean` 的门槛引了 4.3（应为 4.4）。已改。
 8. Note: both bounds' variant shift comes from session A170 alone (section 7).
    注：两个下限的变体移动都只来自 A170 时段（第 7 节）。
+9. Reader review of the chapter (2026-12-29, after the expansion): 4.2's list of disturbances says loss of uranium leaves R unchanged. That holds only for recent loss: uranium lost long ago underweights the later, ²⁰⁷Pb-poor lead, so R rises and t₇₆ reads too old, and long regrowth afterwards can leave a zircon near concordance. No stated number depends on it, because closure is an escape clause of every closed-system entry and S4 assumes no closure; the chapter (sections 4.3, 5 and 9) now says so. The pre-registered text is left as it was.
+   读者审阅（2026-12-29，扩写之后）：4.2 的扰动清单说失去铀不改变 R。这只对最近的丢失成立：很久以前丢失铀，会使后来产生的、²⁰⁷Pb 较少的铅权重偏低，于是 R 升高、t₇₆ 读数偏老；之后长期再生长还可能使锆石接近谐和。没有任何陈述的数值依赖它，因为封闭性是每个封闭体系条目的出口，而 S4 不假定封闭；本章（第 4.3、5、9 节）现已照此写。预注册文本保持原样。
 
 ## 7. Open questions · 开放问题
 

@@ -371,7 +371,11 @@ USES = [
             "把谐和判据从 5σ 改成 3σ（研究的变体 V4）。现在由哪份残留物决定下限？"),
          _s("Plot `delta_myr` / `t238_myr` for the concordant rows: that is exploration X1, the test of whether the two "
             "decay rates kept their ratio.",
-            "对谐和的行画出 `delta_myr` / `t238_myr`：这就是探索 X1，检验两个衰变率是否保持了它们的比。")]},
+            "对谐和的行画出 `delta_myr` / `t238_myr`：这就是探索 X1，检验两个衰变率是否保持了它们的比。"),
+         _s("Plot `pb206_u238` against `pb207_u235` with the curve (e^{λ235 t} − 1, e^{λ238 t} − 1) (Figure 5). For the "
+            "discordant rows, is it always t₂₃₈ < t₂₃₅ < t₇₆, the order lead loss gives?",
+            "以 `pb207_u235` 为横轴、`pb206_u238` 为纵轴作图，并画上曲线 (e^{λ235 t} − 1, e^{λ238 t} − 1)（图 5）。对不谐和的行，"
+            "是不是总有 t₂₃₈ < t₂₃₅ < t₇₆，即丢铅给出的顺序？")]},
     {"id": "line",
      "tables": {"erg_chech_002_fractions": ["fraction", "session", "pb204_pb206", "pb207_pb206", "rho", "in_primary_fit",
                                             "line_pull"],
@@ -389,7 +393,11 @@ USES = [
             "leachates pull it?",
             "加入最终淋滤液（`in_v1_fit`）：MSWD 升到 3.48，直线没有通过门槛。是哪个时段的淋滤液把它拉开？"),
          _s("Drop the one residue with the largest ²⁰⁴Pb/²⁰⁶Pb. How much does the intercept move?",
-            "去掉 ²⁰⁴Pb/²⁰⁶Pb 最大的那份残留物。截距移动多少？")]},
+            "去掉 ²⁰⁴Pb/²⁰⁶Pb 最大的那份残留物。截距移动多少？"),
+         _s("Fit each `session` alone (rows `V2_A167`, `V2_A170`, `V2_UCD`; Figure 6). Why is A170's intercept the lowest "
+            "and the least precise, though its residues look like the others?",
+            "对每个 `session` 单独拟合（`V2_A167`、`V2_A170`、`V2_UCD` 行；图 6）。A170 的残留物看起来和别的一样，为什么它的截距最低、"
+            "精度最差？")]},
     {"id": "made-before",
      "tables": {"erg_chech_002_line_fits": ["fit", "intercept_lo", "u238_u235", "u238_u235_sigma", "free_lower_myr"]},
      "reproduce": [
@@ -404,16 +412,23 @@ USES = [
      "explore": [
          _s("How large would the intercept have to be for s* to reach 4568 Myr? Is any lead on Earth or in a meteorite "
             "that rich in ²⁰⁷Pb?",
-            "截距要多大，s* 才能达到 4568 Myr？地球上或陨石里有没有那么富 ²⁰⁷Pb 的铅？")]},
+            "截距要多大，s* 才能达到 4568 Myr？地球上或陨石里有没有那么富 ²⁰⁷Pb 的铅？"),
+         _s("Compute the ratio of all lead made from 4565.79 Myr ago to now, (e^{λ235 t} − 1)/(U (e^{λ238 t} − 1)), and "
+            "the production ratio p(s) at s = 3142.2 Myr. Why are they equal, and what does the gap between the two times mean?",
+            "计算从 4565.79 Myr 以前到现在产生的全部铅的比值 (e^{λ235 t} − 1)/(U (e^{λ238 t} − 1))，以及 s = 3142.2 Myr 处的产生比 p(s)。"
+            "它们为什么相等？两个时间之差意味着什么？")]},
     {"id": "solid-age",
      "tables": {"erg_chech_002_line_fits": ["fit", "age_nominal_myr", "solid_lower_myr", "passes_gate"]},
      "reproduce": [
          _s("The `primary` row: `age_nominal_myr` = 4565.79 and `solid_lower_myr` = 4527.38. The smallest "
-            "`solid_lower_myr` of a row that passes its gate is 4519.11 (V2_A170); that is T_solid = 4519.1 (section 9).",
-            "`primary` 行：`age_nominal_myr` = 4565.79，`solid_lower_myr` = 4527.38。通过门槛的行中最小的 `solid_lower_myr` 是 "
+            "`solid_lower_myr` over the rows is 4519.11 (V2_A170); that is T_solid = 4519.1 (section 9).",
+            "`primary` 行：`age_nominal_myr` = 4565.79，`solid_lower_myr` = 4527.38。各行中最小的 `solid_lower_myr` 是 "
             "4519.11（V2_A170）；这就是 T_solid = 4519.1（第 9 节）。")],
      "explore": [
-         _s("Replace U with the bulk-meteorite value (row `V3`): the age moves by 0.45 Myr. How large is that next to the "
+         _s("Replace U with the Solar System average of Connelly et al. 2012 (row `V3`): the age moves by 0.45 Myr. How large is that next to the "
             "half-lives' 27.8 Myr?",
-            "把 U 换成陨石整体值（`V3` 行）：年龄移动 0.45 Myr。与半衰期的 27.8 Myr 相比有多大？")]},
+            "把 U 换成 Connelly 等 2012 的太阳系平均值（`V3` 行）：年龄移动 0.45 Myr。与半衰期的 27.8 Myr 相比有多大？"),
+         _s("Keep the `primary` low end and move only the ²³⁵U half-life to 701.41 Myr, then only the ²³⁸U half-life to "
+            "4480.3 Myr (Figure 7). Which costs more, and why?",
+            "保留 `primary` 的下端，只把 ²³⁵U 半衰期移到 701.41 Myr，再只把 ²³⁸U 半衰期移到 4480.3 Myr（图 7）。哪个代价更大？为什么？")]},
 ]

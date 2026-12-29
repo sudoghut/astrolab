@@ -252,11 +252,157 @@ def fig_widths(C):
                       "of the two half-lives, and the largest variant shift.")
 
 
+# ---------------------------------------------------------------------------------------------------
+def fig_concordia(C):
+    """Section 6: the zircon residues in the plane of the two U-Pb ratios, with the curve of equal clocks."""
+    z = load("zircon")
+    hl = z["half_lives"]
+    l5, l8 = C.lam(hl["t235"]), C.lam(hl["t238"])
+    rows = z["primary"]["rows"]
+    best = z["primary"]["best"]
+    L, R, T, B = 92, 696, 92, 432
+    x0, x1, y0, y1 = 20.0, 62.0, 0.62, 0.93
+    X = lambda v: L + (R - L) * (v - x0) / (x1 - x0)
+    Y = lambda v: T + (B - T) * (y1 - v) / (y1 - y0)
+    H = B + 118
+    b = [S.bilabel(24, 30, "The zircon residues against the curve where both uranium clocks agree",
+                   "锆石残留物与“两只铀钟一致”的曲线")]
+    for v in (0.65, 0.70, 0.75, 0.80, 0.85, 0.90):
+        b.append(S.line(L, Y(v), R, Y(v), S.GUIDE, w=S.W_GUIDE) + S.text(L - 8, Y(v) + 4, f"{v:.2f}", "nt tab", "end"))
+    for v in range(20, 61, 10):
+        b.append(S.line(X(v), B, X(v), B + 5, S.GUIDE_2, w=S.W_GUIDE) + S.text(X(v), B + 20, str(v), "nt tab", "middle"))
+    b.append(S.text((L + R) / 2, B + 40, "²⁰⁷Pb*/²³⁵U", "nt", "middle"))
+    b.append(S.text(24, T - 22, "²⁰⁶Pb*/²³⁸U", "nt"))
+    ts = np.linspace(3000, 4300, 200)
+    pts = [(X(math.exp(l5 * t) - 1), Y(math.exp(l8 * t) - 1)) for t in ts
+           if x0 <= math.exp(l5 * t) - 1 <= x1 and y0 <= math.exp(l8 * t) - 1 <= y1]
+    b.append(poly(pts, S.GUIDE_2, w=S.W_EMPH))
+    for t in range(3200, 4201, 200):
+        xx, yy = math.exp(l5 * t) - 1, math.exp(l8 * t) - 1
+        if x0 <= xx <= x1 and y0 <= yy <= y1:
+            b.append(S.circle(X(xx), Y(yy), 3, fill=S.INK_2) + S.text(X(xx) - 8, Y(yy) - 6, str(t), "nt tab", "end"))
+    for r in rows:
+        cx, cy = X(r["pb207_u235"]), Y(r["pb206_u238"])
+        if r["concordant"]:
+            b.append(S.circle(cx, cy, 3.6, fill=S.ACCENT))
+        else:
+            b.append(S.circle(cx, cy, 3.4, fill=S.PLATE, stroke=S.ALT, w=1.4))
+    br = [r for r in rows if r["label"] == best["label"]][0]
+    bx, by = X(br["pb207_u235"]), Y(br["pb206_u238"])
+    ax, ay = X(54), Y(0.76)
+    b.append(S.line(ax, ay - 14, bx + 2, by + 8, S.INK_2, w=S.W_GUIDE, head="ink"))
+    b.append(S.text(ax, ay, f"{best['label']}: on the curve at {br['t238']:.0f} Myr", "nt", "middle"))
+    b.append(S.text(ax, ay + 15, "最老的谐和残留物", "zh", "middle"))
+    yl = H - 52
+    b.append(S.circle(32, yl - 4, 3.6, fill=S.ACCENT) + S.inline(44, yl, "concordant", "谐和", cls="nt"))
+    b.append(S.circle(232, yl - 4, 3.4, fill=S.PLATE, stroke=S.ALT, w=1.4) + S.inline(244, yl, "discordant", "不谐和", cls="nt"))
+    b.append(S.line(432, yl - 4, 456, yl - 4, S.GUIDE_2, w=S.W_EMPH) + S.inline(464, yl, "equal clocks", "两钟相等", cls="nt"))
+    b.append(S.text(24, H - 24, "Recent lead loss pulls a point straight toward the origin, below and left of the curve; 2σ errors are smaller than the dots.", "nt"))
+    b.append(S.text(24, H - 8, "最近的丢铅把点沿直线拉向原点，落到曲线的左下方；2σ 误差比圆点还小。", "zh"))
+    return S.doc(H, "\n".join(b), title="Jack Hills zircon residues on the concordia diagram",
+                 desc="The 36 zircon residues in the plane 207Pb/235U against 206Pb/238U, with the curve on which the "
+                      "two uranium clocks read the same age, marked every 200 Myr; twelve residues lie on it.")
+
+
+def fig_sessions():
+    """Sections 7 and 11: the line of each laboratory session and of all residues, near zero 204Pb."""
+    e = load("ec002")
+    fr = [q for q in e["fractions"] if q["residue"]]
+    v = e["variants"]
+    lines = [("A167", "V2_A167", S.EARTH), ("A170", "V2_A170", S.SUN), ("UCD", "V2_UCD", S.STAR)]
+    p = e["primary"]
+    L, R, T, B = 104, 540, 92, 432
+    x_hi, y_lo, y_hi = 0.00105, 0.6225, 0.6292
+
+    def seg(a_, b_):
+        xe = min(x_hi, (y_hi - a_) / b_) if b_ > 0 else x_hi
+        return [(X(0), Y(a_)), (X(xe), Y(a_ + b_ * xe))]
+    X = lambda x: L + (R - L) * x / x_hi
+    Y = lambda y: T + (B - T) * (y_hi - y) / (y_hi - y_lo)
+    H = B + 110
+    b = [S.bilabel(24, 30, "One line per laboratory session, and the line of all 22 residues",
+                   "每个测量时段一条直线，以及 22 份残留物的直线")]
+    for yv in (0.623, 0.624, 0.625, 0.626, 0.627, 0.628, 0.629):
+        b.append(S.line(L, Y(yv), R, Y(yv), S.GUIDE, w=S.W_GUIDE) + S.text(L - 8, Y(yv) + 4, f"{yv:.3f}", "nt tab", "end"))
+    for xv in (0.0, 0.0005, 0.001):
+        b.append(S.line(X(xv), B, X(xv), B + 5, S.GUIDE_2, w=S.W_GUIDE) + S.text(X(xv), B + 20, f"{xv:g}", "nt tab", "middle"))
+    b.append(S.text((L + R) / 2, B + 40, "²⁰⁴Pb/²⁰⁶Pb", "nt", "middle"))
+    b.append(S.text(24, T - 22, "²⁰⁷Pb/²⁰⁶Pb", "nt"))
+    b.append(poly(seg(p["a"], p["b"]), S.ACCENT, w=S.W_EMPH))
+    for i, (sess, key, col) in enumerate(lines):
+        f = v[key]
+        b.append(poly(seg(f["a"], f["b"]), col, w=S.W_LINE, dash=S.DASH_GUIDE))
+        for q in fr:
+            if q["session"] == sess:
+                b.append(S.circle(X(q["x"]), Y(q["y"]), 3.2, fill=col))
+    # intercepts with 5 sigma, to the right of the plot, as columns
+    cx0 = 584
+    rows = [("all", p, S.ACCENT)] + [(s, v[k], c) for s, k, c in lines]
+    for i, (nm, f, col) in enumerate(rows):
+        xx = cx0 + 36 * i
+        lo, hi = max(f["a"] - 5 * f["sa"], y_lo), min(f["a"] + 5 * f["sa"], y_hi)
+        b.append(S.line(xx, Y(hi), xx, Y(lo), col, w=S.W_EMPH + 1) + S.circle(xx, Y(f["a"]), 3.6, fill=col))
+        b.append(S.text(xx, B + 20, nm, "nt", "middle"))
+        if f["a"] - 5 * f["sa"] < y_lo:
+            b.append(S.text(xx, B + 36, f"↓{f['a'] - 5 * f['sa']:.4f}", "nt tab", "middle"))
+    b.append(S.text(cx0 + 54, T - 22, "intercept ±5σ", "nt", "middle"))
+    b.append(S.text(cx0 + 54, T - 8, "截距 ±5σ", "zh", "middle"))
+    b.append(S.text(24, H - 40, f"Slopes: all {p['b']:.2f}; A167 {v['V2_A167']['b']:.2f}, A170 {v['V2_A170']['b']:.2f}, UCD {v['V2_UCD']['b']:.2f}. "
+                    "A170's steeper line reaches x = 0 lowest and widest.", "nt"))
+    b.append(S.text(24, H - 24, "A170 的直线更陡，在 x = 0 处最低、最宽；它决定了变体移动。", "zh"))
+    b.append(S.text(24, H - 8, "Dots: residues by session (A167 blue, A170 gold, UCD white); green: all 22 together.", "nt"))
+    return S.doc(H, "\n".join(b), title="Erg Chech 002 lines by laboratory session",
+                 desc="The 22 residues of Erg Chech 002 coloured by laboratory session, with each session's York line and "
+                      "the line of all residues, and each intercept with its five-sigma interval.")
+
+
+def fig_corners(C):
+    """Section 11: the four corners of the two half-lives at 5 sigma, read at Erg Chech 002's low end."""
+    e = load("ec002")
+    p = e["primary"]
+    hl = e["half_lives"]
+    k, fl = e["params"]["k"], e["params"]["floor_rel"]
+    r = p["r_lo"] * (1 - fl)
+    u = p["u"] - k * p["su"]
+    t8, s8, t5, s5 = hl["t238"], hl["s238"], hl["t235"], hl["s235"]
+    def age(T8, T5):
+        return C.t_from_ratio(r, C.lam(T5), C.lam(T8), u)
+    base = age(t8, t5)
+    cells = {(i, j): age(t8 + i * k * s8, t5 + j * k * s5) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    L, T, CW, CH = 250, 110, 140, 70
+    H = T + 3 * CH + 120
+    b = [S.bilabel(24, 30, "Moving each half-life to its 5σ ends: the age read from one ratio",
+                   "把每个半衰期移到 5σ 两端：由同一个比值读出的年龄")]
+    for jj, j in enumerate((1, 0, -1)):
+        b.append(S.text(L - 12, T + CH * jj + CH / 2 + 4, f"²³⁵U {t5 + j * k * s5:.2f}", "nt tab", "end"))
+    for ii, i in enumerate((-1, 0, 1)):
+        b.append(S.text(L + CW * ii + CW / 2, T - 12, f"²³⁸U {t8 + i * k * s8:.1f}", "nt tab", "middle"))
+    worst = min(cells.values())
+    for ii, i in enumerate((-1, 0, 1)):
+        for jj, j in enumerate((1, 0, -1)):
+            v = cells[(i, j)]
+            x, y = L + CW * ii, T + CH * jj
+            col = S.SUN if v == worst else (S.ACCENT if (i, j) == (0, 0) else S.GUIDE)
+            op = "0.55" if col != S.GUIDE else "0.35"
+            b.append(f'<rect x="{x + 3}" y="{y + 3}" width="{CW - 6}" height="{CH - 6}" rx="6" fill="{col}" fill-opacity="{op}"/>')
+            b.append(S.text(x + CW / 2, y + CH / 2, f"{v:.1f}", "lb tab", "middle"))
+            b.append(S.text(x + CW / 2, y + CH / 2 + 17, f"{v - base:+.1f}", "nt tab", "middle"))
+    b.append(S.text(24, T + CH / 2, "half-life", "nt") + S.text(24, T + CH / 2 + 15, "半衰期（Myr）", "zh"))
+    b.append(S.text(24, H - 56, f"Ratio fixed at r = {r:.6f}, U = {u:.4f} (low ends with the floor). Centre: central half-lives.", "nt"))
+    b.append(S.text(24, H - 40, f"²³⁸U alone moves the age by {cells[(1, 0)] - base:+.1f} Myr, ²³⁵U alone by {cells[(0, -1)] - base:+.1f}: the shorter half-life dominates.", "nt"))
+    b.append(S.text(24, H - 24, "比值固定在低端（含下限）。单是 ²³⁸U 使年龄移动约 5 Myr，单是 ²³⁵U 约 22 Myr：短的那个半衰期起主导。", "zh"))
+    b.append(S.text(24, H - 8, f"Gold: the worst corner, {worst:.1f} Myr, used for the bound.", "nt"))
+    return S.doc(H, "\n".join(b), title="The half-life corners for Erg Chech 002",
+                 desc="A three by three grid of the age read from Erg Chech 002's low-end lead ratio with each half-life "
+                      "at its central value or five-sigma ends; the worst corner sets the bound.")
+
+
 def main():
     C = clocks()
     OUT.mkdir(exist_ok=True)
     figs = {"1-two-clocks.svg": fig_two_clocks(), "2-isochron.svg": fig_isochron(),
-            "3-production-ratio.svg": fig_production(C), "4-widths.svg": fig_widths(C)}
+            "3-production-ratio.svg": fig_production(C), "4-widths.svg": fig_widths(C),
+            "5-concordia.svg": fig_concordia(C), "6-sessions.svg": fig_sessions(), "7-corners.svg": fig_corners(C)}
     for name, svg in figs.items():
         (OUT / name).write_text(svg, encoding="utf-8")
         print("wrote", OUT / name, len(svg))
