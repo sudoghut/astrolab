@@ -301,9 +301,9 @@ Not known from this chapter: the same ages without the escape clauses (`z13.age_
 
 ## 13. Dialogue with research · 与研究的对话
 
-**D1 · The authors' age (Krestianinov et al. 2023). Verdict: proved.** From 25 final leachates and residues the authors give Erg Chech 002 a Pb–Pb age of 4565.56 ± 0.12 Ma. Under the same decay constants our fit of the residues gives 4565.79 Myr, with 5σ interval 4565.21–4566.36 Myr; their age lies inside it. Their interval is narrower because they quote 2σ and use more fractions; ours is 5σ.
+**D1 · The meteorite's age as published (Krestianinov et al. 2023). Verdict: proved.** From 25 final leachates and residues the authors give Erg Chech 002 a Pb–Pb age of 4565.56 ± 0.12 Ma. Under the same decay constants our fit of the residues gives 4565.79 Myr, with 5σ interval 4565.21–4566.36 Myr; their age lies inside it. Their interval is narrower because they quote 2σ and use more fractions; ours is 5σ.
 
-**D1 · 作者的年龄（Krestianinov 等 2023）。结论：证明。** 作者由 25 份最终淋滤液与残留物给出 Erg Chech 002 的 Pb–Pb 年龄 4565.56 ± 0.12 Ma。在相同的衰变常数下，我们对残留物的拟合给出 4565.79 Myr，5σ 区间 4565.21–4566.36 Myr；他们的年龄在区间之内。他们的区间更窄，因为他们给的是 2σ，并用了更多组分；我们的是 5σ。
+**D1 · 论文给出的陨石年龄（Krestianinov 等 2023）。结论：证明。** 作者由 25 份最终淋滤液与残留物给出 Erg Chech 002 的 Pb–Pb 年龄 4565.56 ± 0.12 Ma。在相同的衰变常数下，我们对残留物的拟合给出 4565.79 Myr，5σ 区间 4565.21–4566.36 Myr；他们的年龄在区间之内。他们的区间更窄，因为他们给的是 2σ，并用了更多组分；我们的是 5σ。
 
 **D2 · Leaching bias (Amelin et al. 2025). Verdict: extended.** Amelin et al. report that acid leaching can fractionate radiogenic lead isotopes, biasing ages by 1–2 Myr between leachates and residues, and irregularly between the leaching steps of Erg Chech 002. Our variant V1 measures the same effect in the same data: adding the final leachates to the residues moves the central age by 0.17 Myr and raises MSWD from 1.49 to 3.48, so the leachates do not share the residues' line. The floor, 10.0 Myr at this age, covers the shift.
 
