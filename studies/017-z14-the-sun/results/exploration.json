@@ -1,0 +1,63 @@
+{
+ "x1_isotropy": {
+  "SORCE": {
+   "n": 5882,
+   "b1": -0.12114036749927545,
+   "s_b1": 0.0884160434860262,
+   "b2": 0.3500397214696341,
+   "s_b2": 1.400314089824393,
+   "corr_days": 5,
+   "resid_rms": 0.2704795312638276,
+   "ns_diff_5s_wm2": 0.14215571442834032,
+   "pole_ward_5s_wm2": 0.11708306547682203,
+   "ns_diff_rel_5s": 0.0001044402542062212
+  },
+  "TSIS-1": {
+   "n": 2798,
+   "b1": 0.014609525243015509,
+   "s_b1": 0.14115938675829062,
+   "b2": 0.8200991581083781,
+   "s_b2": 2.2773649602036556,
+   "corr_days": 5,
+   "resid_rms": 0.304502176547414,
+   "ns_diff_5s_wm2": 0.18182910497788662,
+   "pole_ward_5s_wm2": 0.19440966591159733,
+   "ns_diff_rel_5s": 0.00013349449521804087
+  }
+ },
+ "x2_records": {
+  "t_chem_yr": 222930.27624545386,
+  "t_chem_h2_yr": 47780.398060597814,
+  "t_kh_yr": 38247227.307986684,
+  "polytrope_n": 3.0,
+  "records": [
+   {
+    "name": "spacecraft radiometers (S1)",
+    "name_zh": "航天器辐射计（S1）",
+    "years": 23.81930184804928,
+    "needs": "nothing beyond S1 while it lasts",
+    "needs_zh": "在其期间不需要 S1 之外的东西",
+    "frac_of_t_chem": 0.0001068464196483721,
+    "frac_of_t_kh": 6.227719896201574e-07
+   },
+   {
+    "name": "ground-based pyrheliometry, Smithsonian, 1902-1962 (cited)",
+    "name_zh": "地面日射测量，史密森学会，1902–1962（引用）",
+    "years": 123,
+    "needs": "its absolute scale (about 1 % from the spacecraft's) and the gaps 1962-1978 bridged",
+    "needs_zh": "其绝对刻度（与航天器的相差约 1 %）以及 1962–1978 年的空缺被衔接",
+    "frac_of_t_chem": 0.0005517420158066497,
+    "frac_of_t_kh": 3.2159193922618145e-06
+   },
+   {
+    "name": "tree rings, continuous yearly chronology (cited, about 12 000 yr)",
+    "name_zh": "树轮，连续的逐年年表（引用，约 12 000 年）",
+    "years": 12000,
+    "needs": "how much sunlight reached the trees: the Earth's distance then (E) and the air's transparency (H)",
+    "needs_zh": "到达树木的阳光有多少：当时地球的距离（E）与大气的透明度（H）",
+    "frac_of_t_chem": 0.053828489346990215,
+    "frac_of_t_kh": 0.0003137482333913965
+   }
+  ]
+ }
+}

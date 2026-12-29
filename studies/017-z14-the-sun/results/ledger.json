@@ -1,0 +1,375 @@
+{
+ "track": "main",
+ "framework_version": "v2",
+ "entries": [
+  {
+   "id": "z14.tsi",
+   "kind": "certain",
+   "statement": "On each of 8036 valid days from 2003-02-25 to 2026-12-21 (23.8 years), the total solar irradiance at the Earth's mean distance lay between 1349.8 and 1370.5 W m^-2.",
+   "statement_zh": "在 2003-02-25 至 2026-12-21 的 8036 个有效日（23.8 年）中的每一天，地球平均距离处的太阳总辐照度介于 1349.8 与 1370.5 W m⁻² 之间。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "daily total solar irradiance reduced to 1 au, SORCE TIM 2003-2020 and TSIS-1 TIM 2018-, electrical-substitution radiometry; uncertainty columns taken as 1 sigma",
+     "what_zh": "归算到 1 au 的逐日太阳总辐照度，SORCE TIM 2003–2020 与 TSIS-1 TIM 2018 起，电替代辐射测量；误差列按 1σ",
+     "source": "LASP LISIRD sorce_tsi_24hr_l3, tsis_tsi_24hr"
+    },
+    {
+     "class": "M",
+     "what": "interval arithmetic at value +- (5 sigma + floor), rounded outward",
+     "what_zh": "在 值 ± (5σ + 下限) 处做区间算术，向外取整"
+    }
+   ],
+   "lean": "ledger/Tsi.lean"
+  },
+  {
+   "id": "z14.angular_radius",
+   "kind": "certain",
+   "statement": "The angular radius of the Sun's visible disc at the Earth's mean distance lies between 958.41 and 960.44 arcsec.",
+   "statement_zh": "在地球的平均距离上，太阳可见圆面的角半径介于 958.41 与 960.44 角秒之间。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "the Sun's angular radius at 1 au: 959.01 +- 0.02 (astrolabe), 959.63 (heliometer), 959.94 (eclipses and transits) arcsec; cited, not recomputed",
+     "what_zh": "1 au 处太阳的角半径：959.01 ± 0.02（等高仪）、959.63（量日仪）、959.94（日食与凌日）角秒；引用、未复算",
+     "source": "Penna et al. 2002, A&A 384, 650; Sigismondi et al., arXiv:1512.08743"
+    },
+    {
+     "class": "M",
+     "what": "interval arithmetic at value +- (5 sigma + floor), rounded outward",
+     "what_zh": "在 值 ± (5σ + 下限) 处做区间算术，向外取整"
+    }
+   ],
+   "lean": "ledger/AngularRadius.lean"
+  },
+  {
+   "id": "z14.hotter_than_lab",
+   "kind": "certain",
+   "statement": "The Sun's visible disc sends on average at least 1.98e+07 W m^-2 sr^-1, 323 times the most a thermal emitter at 1357.77 K can send (6.14e+04 W m^-2 sr^-1); so part of the layers the Sun's light leaves from is hotter than 1357.77 K, the top of the laboratory's tested domain, or the Sun's light is not thermal emission.",
+   "statement_zh": "太阳可见圆面平均至少送出 1.98e+07 W m⁻² sr⁻¹，是 1357.77 K 的热辐射体至多能送出的（6.14e+04 W m⁻² sr⁻¹）的 323 倍；所以太阳的光所离开的那些层中有一部分比 1357.77 K（实验室适用域的上端）更热，或者太阳的光不是热辐射。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.tsi"
+    },
+    {
+     "class": "DER",
+     "ref": "z14.angular_radius"
+    },
+    {
+     "class": "L",
+     "block": "K05",
+     "what": "thermal emission at temperature T has intensity at most sigma T^4 / pi (Planck's law integrated, Kirchhoff), tested up to 1357.77 K; the disc integral pi sin^2(alpha); the inverse-square dilution",
+     "what_zh": "温度为 T 的热发射强度至多为 σT⁴/π（普朗克定律积分，基尔霍夫），检验到 1357.77 K；圆面积分 π sin²α；平方反比稀释",
+     "source": "Fischer et al. 2011, Int. J. Thermophys. 32, 12; BIPM Guide to ITS-90 ch. 6 (2018); SI value of sigma"
+    }
+   ],
+   "lean": "ledger/HotterThanLab.lean"
+  },
+  {
+   "id": "z14.brightness_temperature",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: a perfect thermal emitter as bright as the Sun's disc on average has a temperature between 5756 and 5785 K.",
+   "statement_zh": "边界之外的目标：与太阳圆面平均一样亮的理想热辐射体，温度介于 5756 与 5785 K 之间。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.tsi"
+    },
+    {
+     "class": "DER",
+     "ref": "z14.angular_radius"
+    },
+    {
+     "class": "L",
+     "block": "K05",
+     "what": "thermal emission at temperature T has intensity at most sigma T^4 / pi (Planck's law integrated, Kirchhoff), tested up to 1357.77 K; the disc integral pi sin^2(alpha); the inverse-square dilution",
+     "what_zh": "温度为 T 的热发射强度至多为 σT⁴/π（普朗克定律积分，基尔霍夫），检验到 1357.77 K；圆面积分 π sin²α；平方反比稀释",
+     "source": "Fischer et al. 2011, Int. J. Thermophys. 32, 12; BIPM Guide to ITS-90 ch. 6 (2018); SI value of sigma"
+    },
+    {
+     "class": "E",
+     "what": "Planck's law (sigma T^4) holds up to about 5800 K, above its tested domain (1357.77 K)",
+     "what_zh": "普朗克定律（σT⁴）在约 5800 K 仍成立，高于其检验过的适用域（1357.77 K）"
+    }
+   ],
+   "needs": "a laboratory test of thermal emission against an independent thermodynamic temperature near 5800 K, or a temperature of the photosphere measured without Planck's law (e.g. from line widths, Z23)",
+   "needs_zh": "在约 5800 K 处用独立的热力学温度检验热发射的实验，或者不用普朗克定律测得的光球温度（例如由谱线宽度，Z23）"
+  },
+  {
+   "id": "z14.radius",
+   "kind": "certain",
+   "statement": "The radius of the Sun's visible disc lies between 620100 and 712300 km, or the Earth's mean distance from the Sun at the epochs of these measurements (1891-2025) lay outside Z12's interval for 1977-1995.",
+   "statement_zh": "太阳可见圆面的半径介于 620100 与 712300 km 之间，或者在这些测量的年代（1891–2025）地球到太阳的平均距离落在 Z12 对 1977–1995 年给出的区间之外。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.angular_radius"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.au_km"
+    },
+    {
+     "class": "M",
+     "what": "R = a sin(alpha); L_iso = 4 pi a^2 F; t = eps M / L; mdot = L R / GM",
+     "what_zh": "R = a sin α；L_iso = 4π a² F；t = ε M / L；ṁ = L R / GM"
+    }
+   ],
+   "lean": "ledger/Radius.lean"
+  },
+  {
+   "id": "z14.luminosity_iso",
+   "kind": "certain",
+   "statement": "The Sun's isotropic-equivalent luminosity 4 pi a^2 F lies between 3.02e+26 and 4.03e+26 W, or the Earth's mean distance from the Sun at the epochs of these measurements (1891-2025) lay outside Z12's interval for 1977-1995.",
+   "statement_zh": "太阳的各向同性等效光度 4π a² F 介于 3.02e+26 与 4.03e+26 W 之间，或者在这些测量的年代（1891–2025）地球到太阳的平均距离落在 Z12 对 1977–1995 年给出的区间之外。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.tsi"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.au_km"
+    },
+    {
+     "class": "L",
+     "block": "K05",
+     "what": "thermal emission at temperature T has intensity at most sigma T^4 / pi (Planck's law integrated, Kirchhoff), tested up to 1357.77 K; the disc integral pi sin^2(alpha); the inverse-square dilution",
+     "what_zh": "温度为 T 的热发射强度至多为 σT⁴/π（普朗克定律积分，基尔霍夫），检验到 1357.77 K；圆面积分 π sin²α；平方反比稀释",
+     "source": "Fischer et al. 2011, Int. J. Thermophys. 32, 12; BIPM Guide to ITS-90 ch. 6 (2018); SI value of sigma"
+    },
+    {
+     "class": "M",
+     "what": "R = a sin(alpha); L_iso = 4 pi a^2 F; t = eps M / L; mdot = L R / GM",
+     "what_zh": "R = a sin α；L_iso = 4π a² F；t = ε M / L；ṁ = L R / GM"
+    }
+   ],
+   "lean": "ledger/LuminosityIso.lean"
+  },
+  {
+   "id": "z14.luminosity",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: the Sun's total power lies between 3.02e+26 and 4.03e+26 W.",
+   "statement_zh": "边界之外的目标：太阳的总功率介于 3.02e+26 与 4.03e+26 W 之间。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.luminosity_iso"
+    },
+    {
+     "class": "H",
+     "what": "the Sun emits per unit solid angle as much in every direction as towards the plane of the Earth's orbit",
+     "what_zh": "太阳在每个方向上单位立体角的发射都与朝向地球轨道平面的一样多"
+    }
+   ],
+   "needs": "the Sun's irradiance measured from well outside the plane of the Earth's orbit (a radiometer on a high-latitude spacecraft), or the emission of each part of the surface measured at all angles",
+   "needs_zh": "在远离地球轨道平面处测得的太阳辐照度（高纬度航天器上的辐射计），或者在所有角度上测得的表面每一部分的发射"
+  },
+  {
+   "id": "z14.chemical_limit",
+   "kind": "certain",
+   "statement": "Chemistry among neutral atoms could keep the Sun shining at 3.02e+26 W for at most 223000 years, or the laboratory G does not hold for the Sun (its mass exceeds 2.12569e+30 kg), or the Sun's total power is below 3.02e+26 W, or the Earth's mean distance at the epochs used lay outside Z12's interval.",
+   "statement_zh": "中性原子之间的化学反应至多能让太阳以 3.02e+26 W 发光 223000 年，或者实验室的 G 对太阳不成立（它的质量超过 2.12569e+30 kg），或者太阳的总功率低于 3.02e+26 W，或者所用年代中地球的平均距离落在 Z12 的区间之外。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.luminosity_iso"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.sun_gm"
+    },
+    {
+     "class": "L",
+     "block": "K06",
+     "what": "forming chemical bonds among neutral atoms releases at most 1e9 J/kg (H2: 2.14e8 J/kg, the largest per unit mass)",
+     "what_zh": "中性原子之间形成化学键每千克至多释放 10⁹ J（H₂：2.14 × 10⁸ J/kg，每单位质量最大）",
+     "source": "NIST Chemistry WebBook (H2 dissociation energy 4.478 eV)"
+    },
+    {
+     "class": "L",
+     "block": "K03",
+     "what": "the laboratory G (CODATA), used to turn GM into kg",
+     "what_zh": "实验室的 G（CODATA），用来把 GM 换成千克",
+     "source": "CODATA 2022"
+    },
+    {
+     "class": "M",
+     "what": "R = a sin(alpha); L_iso = 4 pi a^2 F; t = eps M / L; mdot = L R / GM",
+     "what_zh": "R = a sin α；L_iso = 4π a² F；t = ε M / L；ṁ = L R / GM"
+    }
+   ],
+   "lean": "ledger/ChemicalLimit.lean"
+  },
+  {
+   "id": "z14.infall_rate",
+   "kind": "certain",
+   "statement": "If matter falling onto the Sun from outside supplied its power, at least 1.32e+15 kg would have to fall onto it every second (4.16e+22 kg a year), or the Sun's total power is below 3.02e+26 W, or the Earth's mean distance at the epochs used lay outside Z12's interval.",
+   "statement_zh": "如果太阳的功率由从外面落到它上面的物质提供，每秒至少要有 1.32e+15 kg 落到它上面（每年 4.16e+22 kg），或者太阳的总功率低于 3.02e+26 W，或者所用年代中地球的平均距离落在 Z12 的区间之外。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.luminosity_iso"
+    },
+    {
+     "class": "DER",
+     "ref": "z14.radius"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.sun_gm"
+    },
+    {
+     "class": "M",
+     "what": "R = a sin(alpha); L_iso = 4 pi a^2 F; t = eps M / L; mdot = L R / GM",
+     "what_zh": "R = a sin α；L_iso = 4π a² F；t = ε M / L；ṁ = L R / GM"
+    }
+   ],
+   "lean": "ledger/InfallRate.lean"
+  },
+  {
+   "id": "z14.energy_source",
+   "kind": "in_resolution",
+   "statement": "Target being resolved by elimination (method v1): the Sun's emission is powered by nuclear reactions in its own matter. C1 chemical: not excluded; it would need a certain mass in kg (the laboratory G for the Sun is E) and a certain record longer than 223000 years (the record is 23.8 years). C2 gravitational and stored heat: not excluded; without the interior (H) its yield has no upper bound, and with a structure it would still need the Sun's age (E). C3 brought from outside: not excluded; it needs at least 1.32e+15 kg/s falling in, and no certain entry bounds that. C5 residual: characterised by z14.specific_energy, which is beyond the frontier.",
+   "statement_zh": "以排除法（方法 v1）消解中的目标：太阳的发射由它自身物质中的核反应供能。C1 化学：未排除；需要确定的以千克计的质量（实验室的 G 对太阳成立是 E）以及长于 223000 年的确定记录（记录为 23.8 年）。C2 引力与储热：未排除；不知道内部（H）其产能没有上限，有了结构仍需要太阳的年龄（E）。C3 从外面带来：未排除；需要每秒至少 1.32e+15 kg 落入，而没有确定条目界定它。C5 残余：由 z14.specific_energy 刻画，它在边界之外。",
+   "resolution": {
+    "route": "eliminate",
+    "method_version": "v1",
+    "status": "in_resolution",
+    "cells": [
+     {
+      "cell": "C1 chemical",
+      "excluded": false,
+      "missing": "the chemical capacity needs the mass in kg, which rests on the laboratory G applied to the Sun (E, z12.sun_mass); and the certain record of the Sun's power (8036 days) is 1.0e+04 times shorter than the chemical lifetime"
+     },
+     {
+      "cell": "C2 gravitational and stored heat",
+      "excluded": false,
+      "missing": "no upper bound without an interior structure (H): contraction onto a small dense core releases without limit"
+     },
+     {
+      "cell": "C3 brought from outside",
+      "excluded": false,
+      "missing": "no certain bound on infall (at least 1.32e+15 kg/s needed) or on incoming radiation"
+     },
+     {
+      "cell": "C5 residual",
+      "excluded": false,
+      "missing": "characterised only by z14.specific_energy, a frontier entry"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.chemical_limit"
+    },
+    {
+     "class": "DER",
+     "ref": "z14.infall_rate"
+    },
+    {
+     "class": "DER",
+     "ref": "z14.luminosity_iso"
+    },
+    {
+     "class": "L",
+     "block": "K06",
+     "what": "4 H -> He releases 0.71186 % of the mass, 6.40e14 J per kg of hydrogen",
+     "what_zh": "4 H → He 释放质量的 0.71186 %，每千克氢 6.40 × 10¹⁴ J",
+     "source": "Wang et al. 2021, Chin. Phys. C 45, 030003 (AME2020); Rainville et al. 2005, Nature 438, 1096"
+    }
+   ],
+   "needs": "C1: a certain mass in kg (the laboratory G for the Sun) and a certain record longer than the chemical lifetime; C2: the interior structure (H) and the Sun's age (E); C3: a certain bound on infall and incoming radiation; C5: the residual treated by z14.specific_energy",
+   "needs_zh": "C1：确定的以千克计的质量（实验室的 G 对太阳成立）以及长于化学寿命的确定记录；C2：内部结构（H）与太阳的年龄（E）；C3：对下落与入射辐射的确定界限；C5：残余由 z14.specific_energy 处理"
+  },
+  {
+   "id": "z14.specific_energy",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: whatever powers the Sun has released at least 2.02e+13 J per kg of its mass, 20271 times what chemistry can and 118 times what contraction of a polytrope of index 3 can, and 3.1 % of what fusing all of it from hydrogen into helium would release.",
+   "statement_zh": "边界之外的目标：给太阳供能的东西每千克太阳质量至少已经释放 2.02e+13 J，是化学能的 20271 倍、指数为 3 的多方球收缩能的 118 倍，是把它全部由氢聚变为氦所释放能量的 3.1 %。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.luminosity_iso"
+    },
+    {
+     "class": "DER",
+     "ref": "z13.solids_age"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.sun_mass"
+    },
+    {
+     "class": "L",
+     "block": "K06",
+     "what": "forming chemical bonds among neutral atoms releases at most 1e9 J/kg (H2: 2.14e8 J/kg, the largest per unit mass)",
+     "what_zh": "中性原子之间形成化学键每千克至多释放 10⁹ J（H₂：2.14 × 10⁸ J/kg，每单位质量最大）",
+     "source": "NIST Chemistry WebBook (H2 dissociation energy 4.478 eV)"
+    },
+    {
+     "class": "L",
+     "block": "K06",
+     "what": "4 H -> He releases 0.71186 % of the mass, 6.40e14 J per kg of hydrogen",
+     "what_zh": "4 H → He 释放质量的 0.71186 %，每千克氢 6.40 × 10¹⁴ J",
+     "source": "Wang et al. 2021, Chin. Phys. C 45, 030003 (AME2020); Rainville et al. 2005, Nature 438, 1096"
+    },
+    {
+     "class": "H",
+     "what": "the Sun emits per unit solid angle as much in every direction as towards the plane of the Earth's orbit",
+     "what_zh": "太阳在每个方向上单位立体角的发射都与朝向地球轨道平面的一样多"
+    },
+    {
+     "class": "E",
+     "what": "the Sun has shone at no less than its present isotropic-equivalent luminosity for at least as long as Erg Chech 002 has existed",
+     "what_zh": "太阳以不低于现在各向同性等效光度的功率发光的时间，至少与 Erg Chech 002 存在的时间一样长"
+    },
+    {
+     "class": "H",
+     "what": "for the comparison with contraction only: the Sun is a polytrope of index 3",
+     "what_zh": "仅用于与收缩比较：太阳是指数为 3 的多方球"
+    }
+   ],
+   "needs": "the Sun's age without assuming it formed with the meteorites; its luminosity history; its mass in kg; equal emission in all directions",
+   "needs_zh": "不预设与陨石同时形成的太阳年龄；它的光度历史；以千克计的质量；各方向发射相同"
+  },
+  {
+   "id": "z14.dlg_radio_radius",
+   "kind": "dialogue_verdict",
+   "verdict": "extended",
+   "claim": "Marongiu et al. 2024, A&A 684, A122 (arXiv:2401.13198): the Sun's radius at 18.1-26.1 GHz, from single-dish maps by the Medicina and Sardinia radio telescopes 2018-2023, lies between 959 and 994 arcsec at 1 AU.",
+   "statement": "Their radio radii, 959-994 arcsec, reach above our interval for the visible limb (958.41-960.44 arcsec): at 1.3 cm the Sun's edge lies higher than the visible limb, a quantity our entry does not cover; their lowest value lies inside it.",
+   "statement_zh": "他们的射电半径 959–994 角秒高出我们对可见边缘的区间（958.41–960.44 角秒）：在 1.3 cm 波长，太阳的边缘比可见边缘更高，这是我们的条目不涉及的量；他们的最低值在区间之内。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.angular_radius"
+    }
+   ]
+  },
+  {
+   "id": "z14.dlg_neutrino_luminosity",
+   "kind": "dialogue_verdict",
+   "verdict": "beyond_frontier",
+   "claim": "Gonzalez-Garcia et al. 2024, JHEP 02, 064 (arXiv:2311.16226): from solar neutrino fluxes including the final Borexino results, without the luminosity constraint, L(neutrino-inferred)/L(photons) = 1.038 +0.069 -0.060 (1 sigma), with L/(4 pi AU^2) = 8.4984e11 MeV cm^-2 s^-1.",
+   "statement": "The neutrino-inferred irradiance at 1 AU, at 5 sigma, is 1005-1883 W m^-2; it overlaps our certain 1349.8-1370.5 W m^-2. Their photon value, 1361.6 W m^-2, lies inside it. Reading neutrinos as power needs weak-interaction physics and a model of the interior, not earned here.",
+   "statement_zh": "由中微子推断的 1 AU 处辐照度在 5σ 下为 1005–1883 W m⁻²，与我们确定的 1349.8–1370.5 W m⁻² 重叠。他们的光子值 1361.6 W m⁻² 在区间之内。把中微子读成功率需要弱相互作用物理与内部模型，这里都没有挣得。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z14.tsi"
+    },
+    {
+     "class": "H",
+     "what": "weak-interaction physics and the nuclear reaction network of the Sun's interior, used to turn neutrino fluxes into a power",
+     "what_zh": "弱相互作用物理与太阳内部的核反应网络，用来把中微子通量换成功率"
+    }
+   ]
+  }
+ ]
+}

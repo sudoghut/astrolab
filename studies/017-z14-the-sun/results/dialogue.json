@@ -1,0 +1,13 @@
+{
+ "d1_verdict": "extended",
+ "d1_text": "Their radio radii, 959-994 arcsec, reach above our interval for the visible limb (958.41-960.44 arcsec): at 1.3 cm the Sun's edge lies higher than the visible limb, a quantity our entry does not cover; their lowest value lies inside it.",
+ "d1_text_zh": "他们的射电半径 959–994 角秒高出我们对可见边缘的区间（958.41–960.44 角秒）：在 1.3 cm 波长，太阳的边缘比可见边缘更高，这是我们的条目不涉及的量；他们的最低值在区间之内。",
+ "d2_overlap": true,
+ "d2_nu_flux_5s": [
+  1004.8562174912572,
+  1883.0842124531284
+ ],
+ "d2_photon_flux": 1361.59379063856,
+ "d2_text": "The neutrino-inferred irradiance at 1 AU, at 5 sigma, is 1005-1883 W m^-2; it overlaps our certain 1349.8-1370.5 W m^-2. Their photon value, 1361.6 W m^-2, lies inside it. Reading neutrinos as power needs weak-interaction physics and a model of the interior, not earned here.",
+ "d2_text_zh": "由中微子推断的 1 AU 处辐照度在 5σ 下为 1005–1883 W m⁻²，与我们确定的 1349.8–1370.5 W m⁻² 重叠。他们的光子值 1361.6 W m⁻² 在区间之内。把中微子读成功率需要弱相互作用物理与内部模型，这里都没有挣得。"
+}

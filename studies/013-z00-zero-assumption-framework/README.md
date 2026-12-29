@@ -12,6 +12,10 @@
 
 > **修订 1 → 总纲 v2（2026-12-12，T-103；用户决定）。** 每个主线单元既是一章教材也是一项研究，分三层：（1）推导层，写成教程，从前面单元已经建立的结论出发，一步一步建立每个定理；（2）对话层，在定理与观测相遇的地方，在单元内部与近五年的研究对话；（3）探索层，由对话引出、事先预注册的新问题，尝试越过当前研究的边界。单向规则改为按条目执行。手册各章遵守教材标准，审查增加两道闸（读者闸与文献闸）。改动见下文 2.6（`dialogue_verdict` 一行）、2.7、2.9（新增）、4.3 与 5；全文见计划 030 第 3.6 节。第 2.1–2.5 与 2.8 节不变；F1–F2 现在对照 v2 检查。研究的 `framework_version` 记录其账本按哪一版规则检查，本身并不表示该研究已达到 v2 的章节标准。
 
+> **Amendment 2 (2026-12-29, T-119; user decision).** The elimination method of 2.5 is settled as it stands: the six steps are unchanged, the tag becomes `v1` instead of `provisional-v1`, and entries made by elimination need no second review on that account. Settled at Z14 (study 017), the first unit with a physical partition. In the same change, knowledge block K05 gets its laboratory evidence and tested domain (Planck's law up to 1357.77 K, the copper point; above the silver point ITS-90 *defines* temperature through Planck's law, so it is not a test there), and K06 is widened from "mass–energy and fusion" to *reaction energies measured in the laboratory: chemical (bond energies) and nuclear (mass defects)*, because Z14 needs the chemical bound and a unit may bring in only two blocks. The framework stays v2: no rule of sections 2.1–2.9 changes (2.5 itself provided for settling), and the block table has been edited in place before (Z12, Z13).
+
+> **修订 2（2026-12-29，T-119；用户决定）。** 2.5 的排除法原样定稿：六步不变，标记由 `provisional-v1` 改为 `v1`，用排除法得到的条目不再因此需要第二次复核。在 Z14（研究 017）定稿，它是第一个使用物理划分的单元。在同一改动中，知识块 K05 补上实验证据与适用域（普朗克定律到 1357.77 K，即铜点；在银点以上 ITS-90 用普朗克定律*定义*温度，所以那里不是检验），K06 由"质能关系与核聚变"放宽为*实验室测得的反应能量：化学（键能）与核（质量亏损）*，因为 Z14 需要化学能的界限，而一个单元只能引入两个知识块。总纲仍为 v2：2.1–2.9 节的规则没有改变（2.5 本身规定了定稿），知识块表此前也就地修改过（Z12、Z13）。
+
 ## 1. Question · 问题
 
 Starting from direct observations, laboratory-tested laws and mathematics only, what can be established about space, celestial bodies, energy and time, where does that certainty end, and how far can the frontier be pushed by resolving the assumptions that stand at it?
@@ -94,6 +98,8 @@ If none succeeds, A stays on the frontier as a ledger entry with what it has bee
 都不成功时，A 作为账本条目留在边界上，记下它被压缩到的范围以及消解它需要的数据。
 
 ### 2.5 Elimination: provisional working method (v1) · 排除法：暂行工作方法（v1）
+
+> Settled as `v1` on 2026-12-29 (amendment 2, user decision at Z14); the text below is unchanged. · 2026-12-29 定稿为 `v1`（修订 2，用户在 Z14 时决定）；下文不变。
 
 This method is provisional (`provisional-v1`). It is applied and settled with the user in the first units that need it (for example Z14, the Sun's energy source); until then, an attempt by elimination is recorded as `in_resolution` with `resolution.method_version: provisional-v1`, even when step 5 would give *eliminated*; it becomes `certain` only after the method is settled and the entry is reviewed again.
 
@@ -250,8 +256,8 @@ A block enters at the first unit that needs it, with its laboratory evidence and
 | K02 | finite, constant speed of light · 光速有限且恒定 | L | Z11 | laboratory constancy and isotropy tests: Herrmann et al. 2009, Tobar et al. 2010 (the exact SI value is a definition, not a test) · 实验室对光速恒定与各向同性的检验：Herrmann 等 2009、Tobar 等 2010（SI 精确值是定义，不是检验） [V] |
 | K03 | law of gravitation, entered as a measurement · 引力定律（以测量引入） | L | Z12 | Solar-System orbits; CODATA 2022 G; Lee et al. 2020 PRL 124, 101101 (separations down to 52 μm · 间距小至 52 μm) [V] |
 | K04 | radioactive decay and dating · 放射性衰变与定年 | L (over Gyr E · 数十亿年尺度为 E) | Z13 | Jaffey et al. 1971 [V] |
-| K05 | radiation: inverse square, blackbody · 辐射：平方反比与黑体 | L | Z14 | laboratory blackbody measurements (the exact SI constant is not a test) · 实验室黑体测量（SI 精确常数不是检验） [U] |
-| K06 | mass–energy and fusion · 质能关系与核聚变 | L | Z14 | Rainville et al. 2005, Nature 438, 1096 [V] |
+| K05 | radiation: inverse square, blackbody · 辐射：平方反比与黑体 | L | Z14 | energy conservation and geometry; Planck's law tested up to 1357.77 K (Cu point), where radiometric and thermodynamic temperatures agree (Fischer et al. 2011, Int. J. Thermophys. 32, 12; BIPM Guide to ITS-90 ch. 6); the exact SI constant is not a test · 能量守恒与几何；普朗克定律检验到 1357.77 K（铜点），在那里辐射温度与热力学温度一致（Fischer 等 2011；BIPM ITS-90 指南第 6 章）；SI 精确常数不是检验 [V] |
+| K06 | reaction energies: chemical and nuclear (widened, amendment 2) · 反应能量：化学与核（放宽，修订 2） | L | Z14 | H₂ atomization energy 4.478 eV (NIST); atomic masses AME2020; Rainville et al. 2005, Nature 438, 1096 · H₂ 原子化能 4.478 eV（NIST）；原子质量 AME2020；Rainville 等 2005 [V] |
 | K07 | photometry and colour · 测光与颜色 | O, L | Z22 | instrument calibration · 仪器定标 [U] |
 | K08 | atomic spectra and Doppler effect · 原子光谱与多普勒效应 | L | Z23 | laboratory wavelengths · 实验室波长 [U] |
 | K09 | degenerate matter · 简并物质 | L | Z25 | laboratory physics · 实验室物理 [U] |

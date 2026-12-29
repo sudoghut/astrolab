@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-29T11:03:46+00:00",
+  "inputs": [
+    {
+      "source": "http",
+      "request": "https://lasp.colorado.edu/lisird/latis/dap/sorce_tsi_24hr_l3.csv",
+      "retrieved_at": "2026-12-29T11:03:40+00:00",
+      "sha256": "a908af6f968986da5195944dde3a2d72b8df726cff17261a8f18913ed9981706",
+      "bytes": 657490,
+      "cache_key": "b31dc8ce964dca041c009977",
+      "label": "SORCE TIM daily TSI (LASP LISIRD)"
+    },
+    {
+      "source": "http",
+      "request": "https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv",
+      "retrieved_at": "2026-12-29T11:03:44+00:00",
+      "sha256": "e39c47988c5977aa96b20db78d0735cbdf81f6b05f7c8444575e4375c32776ff",
+      "bytes": 340044,
+      "cache_key": "a85c8a5ba888baf550929707",
+      "label": "TSIS-1 TIM daily TSI (LASP LISIRD)"
+    },
+    {
+      "source": "http",
+      "request": "https://arxiv.org/abs/1512.08743",
+      "retrieved_at": "2026-12-29T11:03:45+00:00",
+      "sha256": "441c9d8b1ba3e249f0a767ed81b711dcf2dc3a20e5325b021330f8cb2459b860",
+      "bytes": 42270,
+      "cache_key": "a835d90c5711503f2707db1e",
+      "label": "Sigismondi et al. arXiv:1512.08743 abstract (cited solar radii)"
+    }
+  ]
+}

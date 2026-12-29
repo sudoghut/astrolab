@@ -1,0 +1,8 @@
+{
+ "disc_integral_max_rel_err": 2.220446049250313e-16,
+ "disc_pass": true,
+ "monotone": true,
+ "overlap_days": 644,
+ "overlap_mean_diff": -0.6129141304347818,
+ "overlap_frac_within_5s": 1.0
+}

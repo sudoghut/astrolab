@@ -1,0 +1,135 @@
+{
+ "params": {
+  "k": 5,
+  "floor_tsi": 5.0,
+  "floor_alpha": 0.5,
+  "t_lab": 1357.77,
+  "eps_chem": 1000000000.0,
+  "polytrope_n": 3.0,
+  "tsis_provisional": false,
+  "median_days": 81
+ },
+ "F": [
+  1349.8715,
+  1370.4189999999999
+ ],
+ "F_primary": [
+  1349.8715,
+  1370.4189999999999
+ ],
+ "F_variants": {
+  "V1_provisional": [
+   1349.8715,
+   1370.4189999999999
+  ],
+  "V2_sorce": [
+   1349.8715,
+   1370.4189999999999
+  ],
+  "V2_tsis": [
+   1353.6190000000001,
+   1370.1056
+  ]
+ },
+ "variant_widening": [
+  0.0,
+  0.0
+ ],
+ "n_days": 8036,
+ "first": "2003-02-25",
+ "last": "2026-12-21",
+ "span_yr": 23.81930184804928,
+ "n_sorce": 5882,
+ "n_tsis": 2798,
+ "n_tsis_with_provisional": 2798,
+ "radii_cited": [
+  {
+   "value": 959.01,
+   "sigma": 0.02,
+   "method": "CCD solar astrolabe, drift-scan timing, Rio de Janeiro 1999-2000",
+   "source": "Penna et al. 2002, A&A 384, 650",
+   "check": null
+  },
+  {
+   "value": 959.63,
+   "sigma": 0.0,
+   "method": "heliometer (Auwers 1891)",
+   "source": "Sigismondi et al., arXiv:1512.08743 (abstract)",
+   "check": "959.63"
+  },
+  {
+   "value": 959.94,
+   "sigma": 0.0,
+   "method": "eclipses and Venus transits (2015)",
+   "source": "Sigismondi et al., arXiv:1512.08743 (abstract)",
+   "check": "959.94"
+  }
+ ],
+ "alpha_arcsec": [
+  958.41,
+  960.44
+ ],
+ "intensity_lo": 19817801.877234444,
+ "intensity_lab": 61343.2383112604,
+ "hotter": true,
+ "T_b": [
+  5756.366069576218,
+  5784.263759784885
+ ],
+ "au_m": [
+  133463438000.0,
+  152958584000.0
+ ],
+ "gm": [
+  9.423684e+19,
+  1.418589e+20
+ ],
+ "m_kg": [
+  1.41177e+30,
+  2.12569e+30
+ ],
+ "R_m": [
+  620136007.0538847,
+  712225290.5220112
+ ],
+ "L_iso": [
+  3.0215299832687856e+26,
+  4.0291268839215765e+26
+ ],
+ "t_chem_s": 7035144485643.535,
+ "mdot": 1320861460943159.5,
+ "e_spec": 20271360517331.957,
+ "grav_per_kg": 171565872308.32288,
+ "fusion_per_kg": 639780213784661.2,
+ "h2_chem_per_kg": 214328887.3333201,
+ "t_solid_s": 1.4261195016e+17,
+ "statement": {
+  "n_days": 8036,
+  "first": "2003-02-25",
+  "last": "2026-12-21",
+  "span_yr": "23.8",
+  "F_lo": "1349.8",
+  "F_hi": "1370.5",
+  "a_lo": "958.41",
+  "a_hi": "960.44",
+  "I_lo": "1.98e+07",
+  "I_lab": "6.14e+04",
+  "I_ratio": "323",
+  "t_lab": "1357.77",
+  "T_lo": "5756",
+  "T_hi": "5785",
+  "R_lo": "620100",
+  "R_hi": "712300",
+  "L_lo": "3.02e+26",
+  "L_hi": "4.03e+26",
+  "M_hi": "2.12569e+30",
+  "t_chem": "223000",
+  "mdot": "1.32e+15",
+  "mdot_yr": "4.16e+22",
+  "e_spec": "2.02e+13",
+  "x_chem": "20271",
+  "x_grav": "118",
+  "n": "3",
+  "frac_fusion": "3.1 %"
+ }
+}
