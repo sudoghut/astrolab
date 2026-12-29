@@ -201,6 +201,16 @@ def _cell(x) -> str:
 LIST_BREAK = "<!-- -->"
 
 
+def _prose(spec, text: str) -> str:
+    """Math symbols in the prose as real subscripts (mathsub); column names, code and the YAML header untouched."""
+    from .mathsub import subscript_markdown
+    keep = {c[0] for t in spec.TABLES for c in t["columns"]}
+    if text.startswith("---\n"):
+        i = text.index("\n---\n", 4) + 5
+        return text[:i] + subscript_markdown(text[i:], keep)
+    return subscript_markdown(text, keep)
+
+
 def _md_table(header: list[str], rows: list[list]) -> str:
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(_cell(c) for c in r) + " |" for r in rows]
@@ -324,7 +334,7 @@ def card(spec, owner: str, tables: dict[str, pd.DataFrame], commit: str) -> str:
            " are not under CC BY 4.0; see the licence note in each table's section. · 这些表不以 CC BY 4.0 发布，见各表一节中的许可说明。", ""]
           if any(licence_notes(spec, t) for t in pub) else []) + ["",
           "## Citation · 引用", "", "```bibtex", spec.CITATION.strip(), "```", ""]
-    return "\n".join(L)
+    return _prose(spec, "\n".join(L))
 
 
 # ---------------------------------------------------------------- wiki block
@@ -361,7 +371,7 @@ def wiki_block(spec, owner: str, tables: dict[str, pd.DataFrame]) -> str:
                         [[f"`{c[0]}`", c[2], c[3]["en"], c[3]["zh"], _overview(prof[c[0]])] for c in t["columns"]]),
               "", "</details>", ""]
     L.append(END)
-    return "\n".join(L)
+    return _prose(spec, "\n".join(L))
 
 
 # Reproduce-and-explore blocks (user decision 2026-12-26): the data are woven into the article. Each step of
@@ -394,7 +404,7 @@ def use_block(spec, owner: str, u: dict, tables: dict[str, pd.DataFrame]) -> str
     L += ["", "*Explore · 探索*", ""]
     L += [f"- {s['en']}<br>{s['zh']}" for s in u["explore"]]
     L += ["", "</details>", ""]
-    return "\n".join(L)
+    return _prose(spec, "\n".join(L))
 
 
 def inline_problems(spec, text: str) -> list[str]:

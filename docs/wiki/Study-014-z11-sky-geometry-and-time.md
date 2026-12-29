@@ -1249,29 +1249,29 @@ Busch 1838 年对布拉德雷观测的归算中表 V 的全部读数：布拉德
 
 </details>
 
-### `bradley_stars` · Each star's own constant of aberration κ_s (Wanstead) · 每颗星自己的光行差常数 κ_s（Wanstead）
+### `bradley_stars` · Each star's own constant of aberration κ<sub>s</sub> (Wanstead) · 每颗星自己的光行差常数 κ<sub>s</sub>（Wanstead）
 
-For the seven Wanstead stars of the κ fit, the radius of the yearly aberration loop fitted to that star alone (κ_s), with the common law held at the joint fit of all 880 readings (κ = 20.053″ ± 0.057″). The test that one law fits every star is that each κ_s lies within its limit 5σ_s + δ_κ of κ. Used in section 3.3; 7 rows.
+For the seven Wanstead stars of the κ fit, the radius of the yearly aberration loop fitted to that star alone (κ<sub>s</sub>), with the common law held at the joint fit of all 880 readings (κ = 20.053″ ± 0.057″). The test that one law fits every star is that each κ<sub>s</sub> lies within its limit 5σ_s + δ<sub>κ</sub> of κ. Used in section 3.3; 7 rows.
 
-对进入 κ 拟合的七颗 Wanstead 星，只用该星拟合得到的周年光行差小圈半径（κ_s），共同规律固定在全部 880 个读数的联合拟合（κ = 20.053″ ± 0.057″）。“同一个规律适用于每颗星”的检验是：每个 κ_s 离 κ 不超过其界限 5σ_s + δ_κ。用于第 3.3 节；共 7 行。
+对进入 κ 拟合的七颗 Wanstead 星，只用该星拟合得到的周年光行差小圈半径（κ<sub>s</sub>），共同规律固定在全部 880 个读数的联合拟合（κ = 20.053″ ± 0.057″）。“同一个规律适用于每颗星”的检验是：每个 κ<sub>s</sub> 离 κ 不超过其界限 5σ_s + δ<sub>κ</sub>。用于第 3.3 节；共 7 行。
 
 **Source · 来源.** [Busch 1838, Reduction of the Observations made by Bradley at Kew and Wansted (Oxford), Table V: two Internet Archive scans of the same edition (University of California copy reductionofobser00buscrich, Oxford copy reductionobserv00buscgoog) with their OCR, and the distantreader.org text of the HathiTrust scan (uc2 ark:/13960/t7dr2r44m)](https://archive.org/details/reductionofobser00buscrich) · Busch 1838，《布拉德雷在 Kew 与 Wansted 的观测的归算》（牛津），表 V：Internet Archive 上同一版本的两份扫描（加州大学藏本 reductionofobser00buscrich、牛津藏本 reductionobserv00buscgoog）及其 OCR，以及 HathiTrust 扫描本的 distantreader.org 文本（uc2 ark:/13960/t7dr2r44m）
 
 <details><summary><b>Preprocessing · 预处理</b></summary>
 
 1. Input: the 880 rows of bradley_readings with used_for_kappa = True (y_south_arcsec against t_obs_d_from_1737). Every number in this table is our fit, not a measurement.
-2. Common fit (model, README 4.7 S3 with amendment 5d). For star s: y = c_s + Δ_p + a_s t + b_s t² + N_s(t) + H_s(t) + κ ê_s·u(t) + τ_s J(t). Δ_p is one collimation offset per Busch period (1727–1731, 1732–1735, 1736–1740, 1741–1747; the first is 0); N_s is a long-period sinusoid with one period common to all stars, free between 10 and 30 years (fitted 5 915.6 d); H_s a free half-year sinusoid; u(t) a unit circle of free period P_Y in a plane whose pole is free (two angles); ê_s the northward unit vector at the star from its 1730 position (Busch p. 6); τ_s = tan z_s and J(t) a yearly sinusoid of free amplitude and phase (refraction). A yearly instrument term common to all stars was dropped before any reading was fitted, because the identifiability test on the dates alone failed (worst σ(κ) = 0.261″ > 0.2″ and |corr| = 0.931 > 0.9).
-3. Weights and clipping: an unweighted fit, weights from each period's scatter, a refit, one clip of points beyond 5 × 1.4826 × the median absolute deviation (none clipped), weights again, final fit. Result: κ = 20.053″ ± 0.057″, P_Y = 365.278 ± 0.051 d, χ²_ν = 1.07.
-4. Per star: κ_s is fitted with that star's own terms (mean, a, b, the long-period and half-year sine and cosine) refitted and every common parameter (pole, P_Y, long period, collimation offsets, refraction) held at the common fit. σ_s is from the covariance, scaled by √χ²_ν when χ²_ν > 1.
-5. Limit: 5σ_s + δ_κ with the floor δ_κ = 4.798″ (the difference of the two halves 1727–1737 and 1738–1747, 4.738″, plus 0.06″ for annual nutation not modelled; the star-to-star scatter and the right-ascension shift terms are zero). passes = |κ_s − κ| ≤ limit.
+2. Common fit (model, README 4.7 S3 with amendment 5d). For star s: y = c<sub>s</sub> + Δ<sub>p</sub> + a<sub>s</sub> t + b<sub>s</sub> t² + N<sub>s</sub>(t) + H<sub>s</sub>(t) + κ ê<sub>s</sub>·u(t) + τ<sub>s</sub> J(t). Δ<sub>p</sub> is one collimation offset per Busch period (1727–1731, 1732–1735, 1736–1740, 1741–1747; the first is 0); N<sub>s</sub> is a long-period sinusoid with one period common to all stars, free between 10 and 30 years (fitted 5 915.6 d); H<sub>s</sub> a free half-year sinusoid; u(t) a unit circle of free period P<sub>Y</sub> in a plane whose pole is free (two angles); ê<sub>s</sub> the northward unit vector at the star from its 1730 position (Busch p. 6); τ<sub>s</sub> = tan z<sub>s</sub> and J(t) a yearly sinusoid of free amplitude and phase (refraction). A yearly instrument term common to all stars was dropped before any reading was fitted, because the identifiability test on the dates alone failed (worst σ(κ) = 0.261″ > 0.2″ and |corr| = 0.931 > 0.9).
+3. Weights and clipping: an unweighted fit, weights from each period's scatter, a refit, one clip of points beyond 5 × 1.4826 × the median absolute deviation (none clipped), weights again, final fit. Result: κ = 20.053″ ± 0.057″, P<sub>Y</sub> = 365.278 ± 0.051 d, χ²<sub>ν</sub> = 1.07.
+4. Per star: κ<sub>s</sub> is fitted with that star's own terms (mean, a, b, the long-period and half-year sine and cosine) refitted and every common parameter (pole, P<sub>Y</sub>, long period, collimation offsets, refraction) held at the common fit. σ<sub>s</sub> is from the covariance, scaled by √χ²<sub>ν</sub> when χ²<sub>ν</sub> > 1.
+5. Limit: 5σ_s + δ<sub>κ</sub> with the floor δ<sub>κ</sub> = 4.798″ (the difference of the two halves 1727–1737 and 1738–1747, 4.738″, plus 0.06″ for annual nutation not modelled; the star-to-star scatter and the right-ascension shift terms are zero). passes = |κ<sub>s</sub> − κ| ≤ limit.
 
 <!-- -->
 
 1. 输入：bradley_readings 中 used_for_kappa = True 的 880 行（y_south_arcsec 对 t_obs_d_from_1737）。本表每个数都是我们的拟合结果，不是测量值。
-2. 共同拟合（模型，README 4.7 S3 与修订 5d）。对星 s：y = c_s + Δ_p + a_s t + b_s t² + N_s(t) + H_s(t) + κ ê_s·u(t) + τ_s J(t)。Δ_p 是按 Busch 时期（1727–1731、1732–1735、1736–1740、1741–1747；第一期为 0）各一个的准直偏移；N_s 是长周期正弦，周期为各星共用、在 10 到 30 年之间自由（拟合得 5 915.6 天）；H_s 是自由的半年正弦；u(t) 是周期 P_Y 自由的单位圆，所在平面的极自由（两个角）；ê_s 是由星的 1730 年位置（Busch 第 6 页）得到的向北单位矢量；τ_s = tan z_s，J(t) 是振幅与相位自由的周年正弦（大气折射）。所有星共有的周年仪器项在拟合任何读数之前就去掉了，因为只用日期做的可辨识性检验未通过（最坏 σ(κ) = 0.261″ > 0.2″，|相关| = 0.931 > 0.9）。
-3. 权重与剔除：先做不加权拟合，再由每个时期的离散定权、重拟合，剔除一次超过 5 × 1.4826 × 中位绝对偏差的点（无一被剔除），再次定权，最终拟合。结果：κ = 20.053″ ± 0.057″，P_Y = 365.278 ± 0.051 天，χ²_ν = 1.07。
-4. 逐星：拟合 κ_s 时重新拟合该星自己的各项（均值、a、b、长周期与半年项的正弦和余弦），所有共同参数（极、P_Y、长周期、准直偏移、折射）固定在共同拟合的值。σ_s 取自协方差，χ²_ν > 1 时乘以 √χ²_ν。
-5. 界限：5σ_s + δ_κ，下限 δ_κ = 4.798″（前后两半 1727–1737 与 1738–1747 之差 4.738″，加上未建模的周年章动 0.06″；星与星之间的散布项与赤经平移项都为零）。passes = |κ_s − κ| ≤ 界限。
+2. 共同拟合（模型，README 4.7 S3 与修订 5d）。对星 s：y = c<sub>s</sub> + Δ<sub>p</sub> + a<sub>s</sub> t + b<sub>s</sub> t² + N<sub>s</sub>(t) + H<sub>s</sub>(t) + κ ê<sub>s</sub>·u(t) + τ<sub>s</sub> J(t)。Δ<sub>p</sub> 是按 Busch 时期（1727–1731、1732–1735、1736–1740、1741–1747；第一期为 0）各一个的准直偏移；N<sub>s</sub> 是长周期正弦，周期为各星共用、在 10 到 30 年之间自由（拟合得 5 915.6 天）；H<sub>s</sub> 是自由的半年正弦；u(t) 是周期 P<sub>Y</sub> 自由的单位圆，所在平面的极自由（两个角）；ê<sub>s</sub> 是由星的 1730 年位置（Busch 第 6 页）得到的向北单位矢量；τ<sub>s</sub> = tan z<sub>s</sub>，J(t) 是振幅与相位自由的周年正弦（大气折射）。所有星共有的周年仪器项在拟合任何读数之前就去掉了，因为只用日期做的可辨识性检验未通过（最坏 σ(κ) = 0.261″ > 0.2″，|相关| = 0.931 > 0.9）。
+3. 权重与剔除：先做不加权拟合，再由每个时期的离散定权、重拟合，剔除一次超过 5 × 1.4826 × 中位绝对偏差的点（无一被剔除），再次定权，最终拟合。结果：κ = 20.053″ ± 0.057″，P<sub>Y</sub> = 365.278 ± 0.051 天，χ²<sub>ν</sub> = 1.07。
+4. 逐星：拟合 κ<sub>s</sub> 时重新拟合该星自己的各项（均值、a、b、长周期与半年项的正弦和余弦），所有共同参数（极、P<sub>Y</sub>、长周期、准直偏移、折射）固定在共同拟合的值。σ<sub>s</sub> 取自协方差，χ²<sub>ν</sub> > 1 时乘以 √χ²<sub>ν</sub>。
+5. 界限：5σ_s + δ<sub>κ</sub>，下限 δ<sub>κ</sub> = 4.798″（前后两半 1727–1737 与 1738–1747 之差 4.738″，加上未建模的周年章动 0.06″；星与星之间的散布项与赤经平移项都为零）。passes = |κ<sub>s</sub> − κ| ≤ 界限。
 
 </details>
 
@@ -1282,12 +1282,12 @@ For the seven Wanstead stars of the κ fit, the radius of the yearly aberration 
 | `star` | — | Star name, as in bradley_readings. | 星名，与 bradley_readings 相同。 | 7 distinct; most common: tau Per (1), alpha Per (1), gamma Per (1), 35 Cam (1) |
 | `busch_table_index` | — | Position of the star's table in Busch's Table V, counted from 0. | 该星之表在 Busch 表 V 中的位置，从 0 数起。 | 2 … 10 … 21 |
 | `n_readings` | — | Number of readings of the star in the fit. | 该星进入拟合的读数个数。 | 40 … 64 … 288 |
-| `kappa_s_arcsec` | arcsec | κ_s: the star's own constant of aberration (fit). | κ_s：该星自己的光行差常数（拟合值）。 | 19.1966 … 20.0254 … 20.4469 |
-| `sigma_kappa_s_arcsec` | arcsec | 1σ uncertainty of κ_s. | κ_s 的 1σ 不确定度。 | 0.0728609 … 0.204288 … 0.630472 |
+| `kappa_s_arcsec` | arcsec | κ<sub>s</sub>: the star's own constant of aberration (fit). | κ<sub>s</sub>：该星自己的光行差常数（拟合值）。 | 19.1966 … 20.0254 … 20.4469 |
+| `sigma_kappa_s_arcsec` | arcsec | 1σ uncertainty of κ<sub>s</sub>. | κ<sub>s</sub> 的 1σ 不确定度。 | 0.0728609 … 0.204288 … 0.630472 |
 | `chi2_nu` | — | Reduced χ² of the star's own fit. | 该星自身拟合的约化 χ²。 | 0.909025 … 1.12288 … 1.44011 |
-| `kappa_s_minus_kappa_arcsec` | arcsec | κ_s minus the common κ = 20.053″. | κ_s 减去共同的 κ = 20.053″。 | -0.856369 … -0.0276271 … 0.393943 |
-| `limit_arcsec` | arcsec | Allowed distance from κ: 5σ_s + δ_κ (δ_κ = 4.798″). | 允许离 κ 的距离：5σ_s + δ_κ（δ_κ = 4.798″）。 | 5.16278 … 5.81992 … 7.95083 |
-| `passes` | — | True if \|κ_s − κ\| ≤ limit. | \|κ_s − κ\| ≤ 界限时为 True。 | 1 distinct; most common: True (7) |
+| `kappa_s_minus_kappa_arcsec` | arcsec | κ<sub>s</sub> minus the common κ = 20.053″. | κ<sub>s</sub> 减去共同的 κ = 20.053″。 | -0.856369 … -0.0276271 … 0.393943 |
+| `limit_arcsec` | arcsec | Allowed distance from κ: 5σ_s + δ<sub>κ</sub> (δ<sub>κ</sub> = 4.798″). | 允许离 κ 的距离：5σ_s + δ<sub>κ</sub>（δ<sub>κ</sub> = 4.798″）。 | 5.16278 … 5.81992 … 7.95083 |
+| `passes` | — | True if \|κ<sub>s</sub> − κ\| ≤ limit. | \|κ<sub>s</sub> − κ\| ≤ 界限时为 True。 | 1 distinct; most common: True (7) |
 
 </details>
 
@@ -1307,7 +1307,7 @@ One hundred SOHO/LASCO C3 frames, one every four days from 2020-01-01 to 2021-01
 4. Roll state. pylon_deg is the direction of the occulter's pylon (the zero-valued arm that turns with the spacecraft): the peak of the angular histogram (72 bins) of pixels ≤ 2 between 1.3 × the occulter radius and 400 px, refined by a circular mean. flipped = the pylon differs from frame 0's by more than 90°.
 5. Tying frames together (our fit). Stars are matched between frames (table lasco_pairs). Then the attitudes of all 100 frames, one radial distortion (centre and k₁) and the pixel scale are fitted in one bundle adjustment to 7 501 matched star pairs (75 clipped at 5σ; rms 0.236 px): a star's direction in frame a, turned by the two attitudes, must land on the same star in frame b (gnomonic projection). Frame 0 fixes the gauge; the scale, 57.0685″ per px, is fixed by the path closing on itself after a year, not by the header.
 6. λ and β (our fit). The occulter centre of each frame is carried through the fitted distortion and scale and turned by the frame's attitude. One great circle is fitted (least squares on the latitudes) to frames 0–91 (one turn); beta_arcsec is each frame's latitude from it, before any half-year term; lambda_deg is the longitude along it from frame 0, unwrapped and signed so that it increases.
-7. Residual (our fit). lambda_resid_arcsec is the residual of λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P_sa + φ) fitted to all 100 frames with P free (365.280 ± 0.016 d) and P_sa free between 150 and 200 d (179.6 d; this term stands for both the Sun's own half-year term and SOHO's halo orbit, which one year cannot separate); rms 47″. geometry_group is the quarter of 2020 (t_d ÷ 91.5 d, the last 8 frames of 2021 forming group 4) used in the test that the scale and distortion stay steady.
+7. Residual (our fit). lambda_resid_arcsec is the residual of λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P<sub>sa</sub> + φ) fitted to all 100 frames with P free (365.280 ± 0.016 d) and P<sub>sa</sub> free between 150 and 200 d (179.6 d; this term stands for both the Sun's own half-year term and SOHO's halo orbit, which one year cannot separate); rms 47″. geometry_group is the quarter of 2020 (t_d ÷ 91.5 d, the last 8 frames of 2021 forming group 4) used in the test that the scale and distortion stay steady.
 
 <!-- -->
 
@@ -1317,7 +1317,7 @@ One hundred SOHO/LASCO C3 frames, one every four days from 2020-01-01 to 2021-01
 4. 滚转状态。pylon_deg 是遮光板支架（随航天器转动、像素值为零的臂）的方向：在遮光板半径的 1.3 倍到 400 像素之间，像素值 ≤ 2 的像素的角度直方图（72 格）的峰，再用圆周平均细化。flipped 表示支架方向与第 0 帧相差超过 90°。
 5. 把各帧连在一起（我们的拟合）。在帧与帧之间匹配恒星（表 lasco_pairs）。然后在一次整体平差中，对 7 501 个匹配的星对（5σ 剔除 75 个；均方根 0.236 像素）同时拟合 100 幅图像的姿态、一个径向畸变（中心与 k₁）和像元角尺度：一颗星在 a 帧中的方向，经两帧的姿态转换后，必须落在 b 帧中同一颗星上（心射投影）。第 0 帧固定规范；尺度每像素 57.0685″ 由路径在一年后自行闭合来确定，而不是取自头部。
 6. λ 与 β（我们的拟合）。每帧的遮光板中心经拟合的畸变与尺度换成方向，再按该帧的姿态转动。对第 0–91 帧（一圈）拟合一个大圆（对纬度做最小二乘）；beta_arcsec 是每帧离这个大圆的纬度，未扣除任何半年项；lambda_deg 是沿大圆从第 0 帧起的经度，已展开，并取使其增加的符号。
-7. 残差（我们的拟合）。lambda_resid_arcsec 是 λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P_sa + φ) 对全部 100 帧拟合的残差，P 自由（365.280 ± 0.016 天），P_sa 在 150 到 200 天之间自由（179.6 天；这一项同时代表太阳自身的半年项与 SOHO 的晕轨道，一年的数据无法把两者分开）；均方根 47″。geometry_group 是 2020 年的季度（t_d ÷ 91.5 天，2021 年最后 8 帧为第 4 组），用于检验尺度与畸变是否稳定。
+7. 残差（我们的拟合）。lambda_resid_arcsec 是 λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P<sub>sa</sub> + φ) 对全部 100 帧拟合的残差，P 自由（365.280 ± 0.016 天），P<sub>sa</sub> 在 150 到 200 天之间自由（179.6 天；这一项同时代表太阳自身的半年项与 SOHO 的晕轨道，一年的数据无法把两者分开）；均方根 47″。geometry_group 是 2020 年的季度（t_d ÷ 91.5 天，2021 年最后 8 帧为第 4 组），用于检验尺度与畸变是否稳定。
 
 </details>
 
@@ -1405,14 +1405,14 @@ Frames from January 2020 matched directly with frames about a year later on the 
 
 1. First frames E: frames 0–7 (2020-01-01 to 2020-01-29) that are not flipped. Later frames L: frames 330 to 400 days after frame 0 that are not flipped. Each (E, L) is matched directly on the distortion-corrected star positions (6 px bins, 1.5 px tolerance) and kept with at least 10 stars.
 2. Offset: the Sun of L (its occulter centre) is mapped into E's star frame; its offset from E's Sun is resolved along the direction of the Sun's step from E to E+1 (u_px) and across it (cross_px).
-3. P_d = t_L − u / v − t_E, with v the Sun's speed in the step E → E+1 (px per day): the Sun was at E's place u / v days before t_L. Pairings with |u| / v > 8 d are dropped. P = mean of the 22 values; σ = their standard deviation ÷ √7, the number of distinct first frames.
+3. P_d = t<sub>L</sub> − u / v − t<sub>E</sub>, with v the Sun's speed in the step E → E+1 (px per day): the Sun was at E's place u / v days before t<sub>L</sub>. Pairings with |u| / v > 8 d are dropped. P = mean of the 22 values; σ = their standard deviation ÷ √7, the number of distinct first frames.
 4. These values use the similarity-level distortion (k₁ = −0.0287), not the bundle's. The interval stated for P (364.78–365.89 d) adds a floor of 0.52 d for the half-year term; it is not in this table.
 
 <!-- -->
 
 1. 首批帧 E：第 0–7 帧（2020-01-01 至 2020-01-29）中未翻转的。后来帧 L：第 0 帧之后 330 到 400 天、未翻转的帧。每个（E, L）在畸变改正后的恒星位置上直接匹配（6 像素分格，1.5 像素容差），至少 10 颗星才保留。
 2. 偏移：把 L 帧的太阳（遮光板中心）映射到 E 帧的星场中；它相对 E 帧太阳的偏移分解为沿太阳从 E 到 E+1 那一步的方向（u_px）与垂直于它的方向（cross_px）。
-3. P_d = t_L − u / v − t_E，v 是太阳在 E → E+1 那一步中的速度（像素/天）：太阳在 t_L 之前 u / v 天位于 E 帧的位置。|u| / v > 8 天的配对舍去。P = 22 个值的平均；σ = 它们的标准差 ÷ √7（不同首批帧的个数）。
+3. P_d = t<sub>L</sub> − u / v − t<sub>E</sub>，v 是太阳在 E → E+1 那一步中的速度（像素/天）：太阳在 t<sub>L</sub> 之前 u / v 天位于 E 帧的位置。|u| / v > 8 天的配对舍去。P = 22 个值的平均；σ = 它们的标准差 ÷ √7（不同首批帧的个数）。
 4. 这些值用的是相似变换层面的畸变（k₁ = −0.0287），不是整体平差的。P 的陈述区间（364.78–365.89 天）另加了半年项的下限 0.52 天，不在本表中。
 
 </details>
@@ -1449,7 +1449,7 @@ The eleven all-sky frames (five on the night of 2024-01-10/11, six on later date
 4. Night 1 (our fit; the sky as a rigid sphere). A grid search seeded only by the clock's day, 86 400 s, finds a rough start (zenith pixel within 20 px of the image centre, focal length 0.91, 0.95 or 1 × the value for a 180° field across the short side, pole 10–80° from the optical axis; 48 matches). The five frames are then fitted together: camera model (zenith pixel, focal length, radial lens terms), the rotation axis (two angles), one rotation angle per frame (frame 0 = 0) and each star's position on the sphere: 129 stars, rms 0.28 px. phi_rad of the night-1 rows comes from this fit.
 5. Later frames (our fit). With the camera model, the axis and the star positions of night 1 held, the rotation angle and a small camera tilt are searched in a window of ±(5σ of the prediction + 3°) around the angle predicted from all earlier frames, then refined with one 5σ clip (n_matched, n_clipped, rms_px). A frame is accepted only if the prediction's 5σ is below 0.2 turns (so the whole number of turns is certain) and at least 30 stars match. phi_rad is the accumulated angle (it does not wrap at 2π).
 6. The camera's own turning (measured from the horizon). Strong edges in the horizon band (78–92° from the zenith) of night 1's first frame are registered in 3-D against each later frame. The component of that rotation along the pole axis gives horizon_m_rad (= −along, the correction to φ); the component across the axis is compared with what the stars show (horizon_across_deg). A frame whose across-axis disagreement exceeds 5 × the median (0.93°) is dropped: 2025-01-10 (1.22°).
-7. Fit of the stellar day (our fit). φ = −2π (dt + α (E − E₁)) / T + 2π n + m, with E the exposure time and E₁ that of the first frame; T and α by weighted least squares, n the nearest whole number of turns. Each later frame's σ is √(σ_φ² + σ_m²), σ_m = 0.178° (the larger of two estimates of the horizon's error along the axis). Result: T★ = 86 164.219 s, α = −1.02 ± 0.22, χ² = 8 for 8 degrees of freedom. norm_resid = (φ − model) / σ.
+7. Fit of the stellar day (our fit). φ = −2π (dt + α (E − E₁)) / T + 2π n + m, with E the exposure time and E₁ that of the first frame; T and α by weighted least squares, n the nearest whole number of turns. Each later frame's σ is √(σ<sub>φ</sub>² + σ<sub>m</sub>²), σ<sub>m</sub> = 0.178° (the larger of two estimates of the horizon's error along the axis). Result: T★ = 86 164.219 s, α = −1.02 ± 0.22, χ² = 8 for 8 degrees of freedom. norm_resid = (φ − model) / σ.
 
 <!-- -->
 
@@ -1459,7 +1459,7 @@ The eleven all-sky frames (five on the night of 2024-01-10/11, six on later date
 4. 第 1 夜（我们的拟合；把天空当作刚性球）。只以钟表的一天 86 400 秒为起点的网格搜索给出粗略起点（天顶像素离图像中心 20 像素以内，焦距为横跨短边 180° 视场之值的 0.91、0.95 或 1 倍，天极离光轴 10–80°；48 个匹配）。然后五帧一起拟合：相机模型（天顶像素、焦距、径向镜头项）、转轴（两个角）、每帧一个转角（第 0 帧为 0）以及每颗星在球面上的位置：129 颗星，均方根 0.28 像素。第 1 夜各行的 phi_rad 来自这个拟合。
 5. 后来的帧（我们的拟合）。固定第 1 夜的相机模型、转轴与恒星位置，在由此前所有帧预测的转角附近 ±（预测的 5σ + 3°）的窗口内搜索转角与相机的小倾斜，再剔除一次 5σ 后细化（n_matched、n_clipped、rms_px）。只有预测的 5σ 小于 0.2 圈（整圈数因而确定）且匹配星至少 30 颗时才接受该帧。phi_rad 是累计转角（不在 2π 处折回）。
 6. 相机自身的转动（由地平线测得）。把第 1 夜第一帧地平线带（离天顶 78–92°）中的强边缘与每个后来的帧做三维配准。这个转动沿极轴的分量给出 horizon_m_rad（= −沿轴分量，对 φ 的改正）；垂直于极轴的分量与恒星所示的比较（horizon_across_deg）。垂直方向的不一致超过其中位数 5 倍（0.93°）的帧被剔除：2025-01-10（1.22°）。
-7. 恒星日的拟合（我们的拟合）。φ = −2π (dt + α (E − E₁)) / T + 2π n + m，E 为曝光时间，E₁ 为第一帧的曝光时间；T 与 α 用加权最小二乘，n 取最近的整圈数。每个后来帧的 σ 为 √(σ_φ² + σ_m²)，σ_m = 0.178°（地平线沿轴误差两种估计中较大的）。结果：T★ = 86 164.219 秒，α = −1.02 ± 0.22，自由度 8 时 χ² = 8。norm_resid = (φ − 模型) / σ。
+7. 恒星日的拟合（我们的拟合）。φ = −2π (dt + α (E − E₁)) / T + 2π n + m，E 为曝光时间，E₁ 为第一帧的曝光时间；T 与 α 用加权最小二乘，n 取最近的整圈数。每个后来帧的 σ 为 √(σ<sub>φ</sub>² + σ<sub>m</sub>²)，σ<sub>m</sub> = 0.178°（地平线沿轴误差两种估计中较大的）。结果：T★ = 86 164.219 秒，α = −1.02 ± 0.22，自由度 8 时 χ² = 8。norm_resid = (φ − 模型) / σ。
 
 </details>
 

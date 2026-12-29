@@ -43,7 +43,7 @@ uniform) must pass for a data product, and every posterior must be finite and no
 edge rule applies to log10 A in R1, to log10 A and γ in R2, the same in R3, and to log10 A only in R4: less than 1% of
 the posterior mass may lie in the outermost 1% of the prior range of each of these parameters
 (otherwise the grid or prior edge is driving the result). In R4, mass at the prior edges of κ
-and f_b is expected (κ → 0 and f_b below f₁ make the turnover inert) and is reported, not a
+and f<sub>b</sub> is expected (κ → 0 and f<sub>b</sub> below f₁ make the turnover inert) and is reported, not a
 reason for "not evaluable". If a check fails, every criterion that depends on it
 is reported as **not evaluable**, with the reason.
 
@@ -51,8 +51,8 @@ Amplitudes: Ã, A₅ and A₉₅ are 10^x of the median and 5/95% quantiles of x
 
 **R1 (amplitude, γ = 13/3; v2.0.0, 14 frequencies).** Reference distribution q(x) for
 x = log10 A: the median-pinned two-piece half-normal with m = log10(2.4e-15),
-σ_lo = (m − log10(1.8e-15))/1.645, σ_hi = (log10(3.1e-15) − m)/1.645, density
-φ((x − m)/σ_lo)/σ_lo for x < m and φ((x − m)/σ_hi)/σ_hi for x ≥ m (each side holds probability
+σ<sub>lo</sub> = (m − log10(1.8e-15))/1.645, σ<sub>hi</sub> = (log10(3.1e-15) − m)/1.645, density
+φ((x − m)/σ<sub>lo</sub>)/σ<sub>lo</sub> for x < m and φ((x − m)/σ<sub>hi</sub>)/σ<sub>hi</sub> for x ≥ m (each side holds probability
 0.5, so its 5/50/95% quantiles are L8's by construction). Hellinger distance
 H = sqrt(1 − ∫ sqrt(p q) dx) between our posterior p and q on the R1 grid (both normalised on
 the grid). **Consistent with L8's interval** if H < 0.15; otherwise **differs**. The threshold is
@@ -89,18 +89,18 @@ against the γ = 13/3 power law, both by grid integration over their priors. Pri
 |---|---|---|---|
 | NANOGrav 15-yr KDE free spectra v2.0.0 (primary) | Zenodo record 21844115, `ceffyl_data.zip` via `ctx.http` | the HD-correlated 30-frequency free spectrum (`30f_fs{hd}_ceffyl`: `freqs.npy`, `log10rhogrid.npy`, `density.npy`) | 3.0 MB zip; arrays ~30 × (grid ≲ 10³) floats |
 | NANOGrav 15-yr KDE free spectra v1.1.0 (R3 only) | Zenodo record 10344086, `NANOGrav15yr_KDE-FreeSpectra_v1.1.0.zip` via `ctx.http` | same directory | 5.3 MB zip |
-| L37 Table A1 (16th/84th percentiles of A_yr) | arXiv:2306.16220, App. A, transcribed by hand into `table_a1.py` (below) | all 24 rows | ~1 KB |
+| L37 Table A1 (16th/84th percentiles of A<sub>yr</sub>) | arXiv:2306.16220, App. A, transcribed by hand into `table_a1.py` (below) | all 24 rows | ~1 KB |
 
 Total under 9 MB, cached; read in memory with `zipfile` and `numpy.load(..., allow_pickle=False)`
 (the archives are treated as untrusted data); nothing is extracted into the project folder.
 No ENTERPRISE, ceffyl or PTArcade install.
 
 **L37 Table A1** (transcribed 2026-11-14 from the arXiv v2 HTML and ar5iv, read twice; units of
-A_yr). The 2026 erratum (ApJL 1006, L67) fixes a galaxy-mass-function error, a sampler error and
+A<sub>yr</sub>). The 2026 erratum (ApJL 1006, L67) fixes a galaxy-mass-function error, a sampler error and
 a typo in L37's own population analysis; its full text could not be read, so whether it touches
 Table A1 (literature values) was not checked; the transcription source is arXiv v2.
 
-| # | Model (reference years from L37's list) | A_yr 16th | A_yr 84th |
+| # | Model (reference years from L37's list) | A<sub>yr</sub> 16th | A<sub>yr</sub> 84th |
 |---|---|---|---|
 | 1 | Rajagopal & Romani 1995 | 9.32e-17 | 2.41e-16 |
 | 2 | Jaffe & Backer 2003 | 8.10e-17 | 1.50e-16 |
@@ -127,7 +127,7 @@ Table A1 (literature values) was not checked; the transcription source is arXiv 
 | 23 | Siwek et al. 2020 | 2.50e-16 | 1.00e-15 |
 | 24 | Simon 2023 | 1.46e-15 | 2.26e-15 |
 
-Rows 15 and 16 are identical in all four printed columns (also the A_10yr columns), probably a copy error in L37; they are counted as listed and the merged count is reported alongside (section 2). Table A1 also lists A_10yr percentiles, which this study does not use. The same numbers go into `table_a1.py`; a test checks that file against this table.
+Rows 15 and 16 are identical in all four printed columns (also the A<sub>10yr</sub> columns), probably a copy error in L37; they are counted as listed and the merged count is reported alongside (section 2). Table A1 also lists A<sub>10yr</sub> percentiles, which this study does not use. The same numbers go into `table_a1.py`; a test checks that file against this table.
 
 ## 4. Method
 
@@ -141,34 +141,34 @@ Rows 15 and 16 are identical in all four printed columns (also the A_10yr column
    `file_size` is not trusted); only the three needed members are read (at most 150 MB in
    total), and an archive listing more than 10,000 members is rejected; and member names containing
    ".." or starting with "/" are rejected.
-2. **Likelihood** (Lamb+2023 eq. 8–11; ceffyl `ln_likelihood`). For a model PSD S(f), ρ_k² =
-   S(f_k)/T with T = 1/f₁ from the file (seconds), log10 ρ_k = ½ log10 ρ_k². Bin index
-   idx_k = searchsorted(binedges, log10 ρ_k, side="left") − 1 with binedges = grid − db/2 plus a
+2. **Likelihood** (Lamb+2023 eq. 8–11; ceffyl `ln_likelihood`). For a model PSD S(f), ρ<sub>k</sub>² =
+   S(f<sub>k</sub>)/T with T = 1/f₁ from the file (seconds), log10 ρ<sub>k</sub> = ½ log10 ρ<sub>k</sub>². Bin index
+   idx_k = searchsorted(binedges, log10 ρ<sub>k</sub>, side="left") − 1 with binedges = grid − db/2 plus a
    top edge equal to grid[G−1] (as in ceffyl, so the top cell is half-width and anything above
    grid[G−1] gives −∞); idx < 0 is set to 0 (below the grid: the bottom cell's density);
    idx ≥ G gives ln L = −∞.
    ln L = Σ_{k < K} density[k, idx_k] (the constant K·ln db is dropped). K = 14.
-   Power law: S(f) = A²/(12π²) f_yr⁻³ (f/f_yr)^(−γ), f_yr = 1/(365.25 × 86400 s).
+   Power law: S(f) = A²/(12π²) f<sub>yr</sub>⁻³ (f/f_yr)^(−γ), f<sub>yr</sub> = 1/(365.25 × 86400 s).
 3. **R1.** Grid x = log10 A on [−18, −14], 4001 points (step 0.001); uniform prior; posterior
    p ∝ exp(ln L − max); normalised by the trapezoid rule. Median and 5/95% from the cumulative
    trapezoid integral with linear interpolation. Reference q as in section 2, evaluated on the
    same grid and renormalised there; H by the trapezoid rule.
 4. **R2.** Grid log10 A on [−18, −11] (1401 points, step 0.005) × γ on [0, 7] (1401 points,
-   step 0.005); uniform priors (L8 Appendix B). Posterior on the grid, node masses w_ij =
-   p_ij t_i t_j ΔxΔγ normalised to 1, with trapezoid weights t = ½ on the first and last node
+   step 0.005); uniform priors (L8 Appendix B). Posterior on the grid, node masses w<sub>ij</sub> =
+   p<sub>ij</sub> t<sub>i</sub> t<sub>j</sub> ΔxΔγ normalised to 1, with trapezoid weights t = ½ on the first and last node
    of each axis and 1 elsewhere (the same weights for normalisation, q and the marginals). Line density: p along γ = 13/3 evaluated directly at the
-   log10 A grid points, with the same normalising constant as p_ij; p* = its maximum.
-   q = Σ w_ij over cells with p_ij > p* (strict, as intended; "≥" is reported descriptively).
+   log10 A grid points, with the same normalising constant as p<sub>ij</sub>; p* = its maximum.
+   q = Σ w<sub>ij</sub> over cells with p<sub>ij</sub> > p* (strict, as intended; "≥" is reported descriptively).
    Evaluated in chunks over the γ axis (memory). Marginals by
    summing; medians/quantiles as in step 3; 1-D HPD level of 13/3: mass of the γ marginal where
    it exceeds its value at 13/3 (linear interpolation).
 5. **R2b.** Section 2 rules with A₅, Ã, A₉₅ from R1.
 6. **R4.** Turnover model (Sampson, Cornish & McWilliams 2015, arXiv:1503.02662):
-   S(f) = S_PL(f; A, 13/3) / (1 + (f_b/f)^κ). Priors: log10 A ~ U(−18, −11), log10 f_b ~
+   S(f) = S<sub>PL</sub>(f; A, 13/3) / (1 + (f<sub>b</sub>/f)^κ). Priors: log10 A ~ U(−18, −11), log10 f<sub>b</sub> ~
    U(−9.0, −7.5) [Hz], κ ~ U(0, 7); grid 701 × 61 × 71 (steps 0.01, 0.025, 0.1), prior
    densities 1/7, 1/1.5, 1/7. Evidence Z = ∫ L π by the trapezoid rule, evaluated with
    log-sum-exp, in chunks over κ, with the same constant (K ln db) dropped in both models;
-   ln BF = ln Z_turn − ln Z_PL, where Z_PL integrates the γ = 13/3 power law over log10 A ~
+   ln BF = ln Z<sub>turn</sub> − ln Z<sub>PL</sub>, where Z<sub>PL</sub> integrates the γ = 13/3 power law over log10 A ~
    U(−18, −11) (prior density 1/7) on a grid of step 0.01, matching the turnover A axis.
 7. **R3.** Steps 1–4 on v1.1.0.
 
@@ -193,7 +193,7 @@ log10 ρ grid −9.00 … −4.00 (10,000 points), T = 16.03 yr from the file.
 | R2 free fit (descriptive) | A = 6.33 [3.46, 10.79] × 10⁻¹⁵; γ = 3.25 [2.65, 3.89]; 1-D HPD level of 13/3 = 0.993 | A = 6.4 [3.7, 10.6] × 10⁻¹⁵; γ = 3.2 [2.6, 3.8] | – |
 | R2b Table A1 (Lean `NUM`) | 8 of 24 rows overlap our 90% interval (8 of 23 after merging the identical rows); 5 contain our median | "within the range of some of these model predictions" | binding `n_models_overlap_ci90 >= 1` **holds** |
 | R3 v1.1.0 vs v2.0.0 | **not evaluable** under the pre-registered rule: the v1.1.0 archive has two directories containing `30f_fs{hd}` (`30f_fs{hd}_ceffyl` and `30f_fs{hd}_100fDMGP_ceffyl`) | – | – |
-| R4 turnover vs γ = 13/3 power law | ln BF = 2.37 (ln Z_turn = −4.93, ln Z_PL = −7.30); edge mass f_b 0.008, κ 0.004 | – | descriptive (prior-dependent) |
+| R4 turnover vs γ = 13/3 power law | ln BF = 2.37 (ln Z<sub>turn</sub> = −4.93, ln Z<sub>PL</sub> = −7.30); edge mass f<sub>b</sub> 0.008, κ 0.004 | – | descriptive (prior-dependent) |
 
 Every edge mass is negligible (log10 A and γ below 10⁻¹⁰). The overlapping Table A1 rows: Sesana
 et al. 2008, McWilliams et al. 2014, Ravi et al. 2014, Kulier et al. 2015, Ravi et al. 2015, Rosado et
@@ -240,7 +240,7 @@ reading). It found no code bugs and reproduced every number from the cached inpu
    must allow for.
 4. **R4 is mostly a γ preference (accepted, verified).** Free-γ vs 13/3: ln BF 1.76; turnover vs
    free-γ: 0.61 (`explore/r4_gamma_free.py`). L8 App. E: turnover BF 1.46 under CURN, "inconclusive".
-   The f_b edge mass (0.008) is close to 0.01 (not a criterion).
+   The f<sub>b</sub> edge mass (0.008) is close to 0.01 (not a criterion).
 5. **Grid range and off-grid rule (no effect).** Truncating v1.1.0 to v2.0.0's grid range or using
    −∞ below the grid changes R1, R2, R4 only in the 3rd–4th decimal; R2 step 0.0025 gives q = 0.9787.
 6. **Number of frequencies (reported above).** K = 14 follows L8.
@@ -277,7 +277,7 @@ How a coding agent answers "what if" questions about this study without touching
 | `below_grid` | `"clip"` (bottom-cell density, ceffyl) or `"neg_inf"` | either | cache only |
 | `r1_step`, `r2_step` | grid steps for R1 (log10 A) and R2 (both axes) | 0.0005–0.01 | cache only (smaller steps are slower) |
 | `gamma_fixed` | γ for R1 | 2–6 | cache only |
-| `r4_steps` | R4 grid steps (log10 A, log10 f_b, κ) | (0.005–0.02, 0.0125–0.05, 0.05–0.2) | cache only (smallest steps: minutes) |
+| `r4_steps` | R4 grid steps (log10 A, log10 f<sub>b</sub>, κ) | (0.005–0.02, 0.0125–0.05, 0.05–0.2) | cache only (smallest steps: minutes) |
 | `versions` | data products to analyse | `["v2.0.0"]`, `["v2.0.0", "v1.1.0"]` | cache after first run (5.3 MB for v1.1.0) |
 
 - Rerun with an override: `python -m astrolab explore 005-m09-nanograv-gwb-power-law --tag <topic> --set KEY=VALUE`

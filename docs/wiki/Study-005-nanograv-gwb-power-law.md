@@ -47,7 +47,7 @@ Bank and VLA telescopes for up to 16 years. A passing gravitational wave stretch
 the space between Earth and each pulsar, so pulses arrive slightly early or late: the "timing
 residuals", of order hundreds of nanoseconds. Over the dataset span T = 16.03 years
 (L8 §II, footnote 2), the lowest frequency one can resolve is f₁ = 1/T ≈ 1.98 nHz; L8 models the
-signal with the 14 lowest frequencies, f_k = k/T for k = 1…14 (about 2–28 nHz).
+signal with the 14 lowest frequencies, f<sub>k</sub> = k/T for k = 1…14 (about 2–28 nHz).
 
 The key extra: a background from many sources leaves a specific pattern in how the residuals of
 different pulsars correlate with each other as a function of their angular separation on the sky,
@@ -56,9 +56,9 @@ clock error. Measuring the HD significance needs the full timing data and heavy 
 study does not attempt it.
 
 What this repo uses instead is a compressed product (Lamb, Taylor & van Haasteren 2023). NANOGrav
-first fits a "free spectrum": at each frequency f_k, an independent power ρ_k (the root of the
+first fits a "free spectrum": at each frequency f<sub>k</sub>, an independent power ρ<sub>k</sub> (the root of the
 timing-residual power at that frequency, in seconds), with every pulsar's own noise marginalised.
-For each k the posterior of log10 ρ_k is stored as a kernel density estimate (KDE) evaluated on a
+For each k the posterior of log10 ρ<sub>k</sub> is stored as a kernel density estimate (KDE) evaluated on a
 fixed grid. Multiplying these one-dimensional densities approximates the likelihood of any
 spectral model (the "factorised likelihood"), so a power law can be refitted in seconds. The
 product is on Zenodo: v2.0.0 (record 21844115, 2026, `ceffyl_data.zip`, 3.0 MB; fixes a
@@ -67,8 +67,8 @@ parallel-tempering sampler bug that biased the posteriors) and v1.1.0 (record 10
 #### 1.3 Step by step: how the authors got from data to conclusion
 
 **(a) The power-law model.** The residual power at frequency f is
-S(f) = A²/(12π²) · f_yr⁻³ · (f/f_yr)^(−γ), with f_yr = 1/yr. In free-spectrum terms
-ρ_k² = S(f_k)/T (Lamb+2023, eq. 8–9). A is the strain amplitude at the reference frequency 1/yr.
+S(f) = A²/(12π²) · f<sub>yr</sub>⁻³ · (f/f_yr)^(−γ), with f<sub>yr</sub> = 1/yr. In free-spectrum terms
+ρ<sub>k</sub>² = S(f<sub>k</sub>)/T (Lamb+2023, eq. 8–9). A is the strain amplitude at the reference frequency 1/yr.
 
 *Back of the envelope.* For A = 2.4 × 10⁻¹⁵, γ = 13/3 and T = 16.03 yr,
 ρ₁ ≈ 0.7 μs at 2 nHz, falling to ρ₁₄ ≈ 2 ns at 28 nHz: the signal is a slow wander of a few
@@ -90,7 +90,7 @@ with astrophysical expectations of a GWB from inspiraling SMBHBs", and points to
 L37 for the detail. L37 compares the amplitude with its own population simulations
 (the `holodeck` libraries, shown only as figures) and, in its Appendix A (Table A1, Fig. A1), with
 published predictions from the literature (24 rows), each given as the 16th and 84th
-percentiles of A_yr. Examples: Kulier et al. 1.58–2.51 × 10⁻¹⁵, McWilliams et al.
+percentiles of A<sub>yr</sub>. Examples: Kulier et al. 1.58–2.51 × 10⁻¹⁵, McWilliams et al.
 1.07–15.1 × 10⁻¹⁵ and Sesana et al. [171] 0.115–2.88 × 10⁻¹⁵ contain 2.4 × 10⁻¹⁵;
 Simon 1.46–2.26 × 10⁻¹⁵ does not. In L37's words the amplitudes are within the range of some of
 these model predictions but lie at the high-amplitude end. With its own populations L37 (§V)
@@ -362,7 +362,7 @@ L8 uses 14. The KDE grid range and the off-grid rule make no difference (checked
 | GWB (gravitational-wave background) | the summed, random signal of many unresolved sources |
 | SMBHB | supermassive black-hole binary |
 | Hellings–Downs curve | the expected correlation of two pulsars' residuals versus their angular separation |
-| free spectrum | an independent power ρ_k at each frequency, with no assumed shape |
+| free spectrum | an independent power ρ<sub>k</sub> at each frequency, with no assumed shape |
 | KDE (kernel density estimate) | a smooth density built from samples; here tabulated on a grid of log10 ρ |
 | factorised likelihood | the product of per-frequency KDE densities, approximating the full likelihood |
 | Hellinger distance | a 0–1 measure of how different two probability distributions are |
@@ -409,15 +409,15 @@ Newest first.
 
 #### 1.2 数据
 
-毫秒脉冲星是旋转的中子星，射电脉冲到达的规律性堪比时钟。NANOGrav 用 Arecibo、Green Bank 与 VLA 望远镜对其中 68 颗（引力波背景搜索用了 67 颗）计时，最长 16 年。经过的引力波会拉伸、压缩地球与每颗脉冲星之间的空间，使脉冲略早或略晚到达，即"计时残差"（timing residuals），量级为数百纳秒。数据跨度 T = 16.03 年（L8 第 II 节脚注 2），能分辨的最低频率为 f₁ = 1/T ≈ 1.98 nHz；L8 用最低的 14 个频率 f_k = k/T（k = 1…14，约 2–28 nHz）描述信号。
+毫秒脉冲星是旋转的中子星，射电脉冲到达的规律性堪比时钟。NANOGrav 用 Arecibo、Green Bank 与 VLA 望远镜对其中 68 颗（引力波背景搜索用了 67 颗）计时，最长 16 年。经过的引力波会拉伸、压缩地球与每颗脉冲星之间的空间，使脉冲略早或略晚到达，即"计时残差"（timing residuals），量级为数百纳秒。数据跨度 T = 16.03 年（L8 第 II 节脚注 2），能分辨的最低频率为 f₁ = 1/T ≈ 1.98 nHz；L8 用最低的 14 个频率 f<sub>k</sub> = k/T（k = 1…14，约 2–28 nHz）描述信号。
 
 关键的一点：许多来源叠加的背景，会让不同脉冲星的残差之间的相关性随它们在天空中的角距离呈现特定的形状，即 Hellings–Downs（HD）曲线。探测到这种形状，才能把引力波背景与比如时钟误差区分开。测量 HD 显著性需要完整的计时数据和大型软件，本研究不做。
 
-本项目用的是一个压缩产品（Lamb, Taylor & van Haasteren 2023）。NANOGrav 先拟合"自由谱"（free spectrum）：在每个频率 f_k 上有一个独立的功率 ρ_k（该频率上计时残差功率的平方根，单位为秒），每颗脉冲星自身的噪声都已边缘化。每个 k 的 log10 ρ_k 后验以核密度估计（KDE, kernel density estimate）的形式在固定网格上保存。把这些一维密度相乘，就近似得到任意谱模型的似然（"分解似然"，factorised likelihood），幂律可以在几秒内重拟。产品在 Zenodo 上：v2.0.0（记录 21844115，2026，`ceffyl_data.zip`，3.0 MB；修正了使后验产生偏差的平行回火（parallel tempering）采样器错误）与 v1.1.0（记录 10344086，5.3 MB）。
+本项目用的是一个压缩产品（Lamb, Taylor & van Haasteren 2023）。NANOGrav 先拟合"自由谱"（free spectrum）：在每个频率 f<sub>k</sub> 上有一个独立的功率 ρ<sub>k</sub>（该频率上计时残差功率的平方根，单位为秒），每颗脉冲星自身的噪声都已边缘化。每个 k 的 log10 ρ<sub>k</sub> 后验以核密度估计（KDE, kernel density estimate）的形式在固定网格上保存。把这些一维密度相乘，就近似得到任意谱模型的似然（"分解似然"，factorised likelihood），幂律可以在几秒内重拟。产品在 Zenodo 上：v2.0.0（记录 21844115，2026，`ceffyl_data.zip`，3.0 MB；修正了使后验产生偏差的平行回火（parallel tempering）采样器错误）与 v1.1.0（记录 10344086，5.3 MB）。
 
 #### 1.3 一步一步：作者如何从数据走到结论
 
-**(a) 幂律模型。** 频率 f 处的残差功率为 S(f) = A²/(12π²) · f_yr⁻³ · (f/f_yr)^(−γ)，f_yr = 1/年。用自由谱的语言，ρ_k² = S(f_k)/T（Lamb+2023 式 8–9）。A 是参考频率 1/年处的应变振幅。
+**(a) 幂律模型。** 频率 f 处的残差功率为 S(f) = A²/(12π²) · f<sub>yr</sub>⁻³ · (f/f_yr)^(−γ)，f<sub>yr</sub> = 1/年。用自由谱的语言，ρ<sub>k</sub>² = S(f<sub>k</sub>)/T（Lamb+2023 式 8–9）。A 是参考频率 1/年处的应变振幅。
 
 *粗略估算。* A = 2.4 × 10⁻¹⁵、γ = 13/3、T = 16.03 年时，2 nHz 处 ρ₁ ≈ 0.7 μs，28 nHz 处降到 ρ₁₄ ≈ 2 ns：信号是数百纳秒量级的缓慢漂移，在最长周期上最强，所以需要十年以上的数据。
 
@@ -425,7 +425,7 @@ Newest first.
 
 **(c) 自由谱指数。** 让 γ 自由变化（先验在 [0, 7] 上均匀；log10 A 在 [−18, −11] 上均匀），L8 得到 A = 6.4（+4.2/−2.7）× 10⁻¹⁵、γ = 3.2 ± 0.6（中位数与 5%–95% 分位数）。A 与 γ 强相关（较平的斜率配上 1/年处较大的振幅，可以描述同样的低频功率）。L8 称 γ 的后验与 13/3 "中等张力"（moderate tension）；图 1 的说明写 γ = 13/3 "包含在 99% 可信区域内"。
 
-**(d) 与天体物理的比较。** L8 在第 III 节说"These amplitudes are compatible with astrophysical expectations of a GWB from inspiraling SMBHBs"，并把细节交给姊妹论文 L37。L37 把振幅与自己的群体模拟（`holodeck` 群体库，只有图）比较，并在附录 A（表 A1、图 A1）中与文献中已发表的预言（24 行）比较，每个预言给出 A_yr 的第 16 与第 84 百分位。例如：Kulier 等 1.58–2.51 × 10⁻¹⁵、McWilliams 等 1.07–15.1 × 10⁻¹⁵ 与 Sesana 等 [171] 0.115–2.88 × 10⁻¹⁵ 包含 2.4 × 10⁻¹⁵；Simon 1.46–2.26 × 10⁻¹⁵ 不包含。按 L37 的说法，振幅在一些模型预测的范围内，但位于高振幅一端。用自己的群体，L37（第 V 节）报告"we are able to reproduce the inferred GWB amplitude and spectral shape"，而它的摘要说，这需要许多参数处在预期值的边缘，或少数参数与标准预期明显不同。L37 的 2026 年勘误修正了星系质量函数的错误与采样器错误，并说结论不变。
+**(d) 与天体物理的比较。** L8 在第 III 节说"These amplitudes are compatible with astrophysical expectations of a GWB from inspiraling SMBHBs"，并把细节交给姊妹论文 L37。L37 把振幅与自己的群体模拟（`holodeck` 群体库，只有图）比较，并在附录 A（表 A1、图 A1）中与文献中已发表的预言（24 行）比较，每个预言给出 A<sub>yr</sub> 的第 16 与第 84 百分位。例如：Kulier 等 1.58–2.51 × 10⁻¹⁵、McWilliams 等 1.07–15.1 × 10⁻¹⁵ 与 Sesana 等 [171] 0.115–2.88 × 10⁻¹⁵ 包含 2.4 × 10⁻¹⁵；Simon 1.46–2.26 × 10⁻¹⁵ 不包含。按 L37 的说法，振幅在一些模型预测的范围内，但位于高振幅一端。用自己的群体，L37（第 V 节）报告"we are able to reproduce the inferred GWB amplitude and spectral shape"，而它的摘要说，这需要许多参数处在预期值的边缘，或少数参数与标准预期明显不同。L37 的 2026 年勘误修正了星系质量函数的错误与采样器错误，并说结论不变。
 
 #### 1.4 结论与把握程度
 
@@ -597,7 +597,7 @@ theorem explicit_insufficient : ¬ ∀ v, Explicit v → Conclusion v := fun h =
 | GWB（gravitational-wave background，引力波背景） | 许多无法分辨的来源叠加成的随机信号 |
 | SMBHB（supermassive black-hole binary） | 超大质量黑洞双星 |
 | Hellings–Downs 曲线 | 两颗脉冲星残差的预期相关性随角距离的变化 |
-| 自由谱（free spectrum） | 每个频率上独立的功率 ρ_k，不假定形状 |
+| 自由谱（free spectrum） | 每个频率上独立的功率 ρ<sub>k</sub>，不假定形状 |
 | KDE（kernel density estimate，核密度估计） | 由样本构造的平滑密度，这里在 log10 ρ 的网格上列表 |
 | 分解似然（factorised likelihood） | 各频率 KDE 密度之积，近似完整似然 |
 | Hellinger 距离（Hellinger distance） | 0 到 1 之间、衡量两个概率分布差异的量 |

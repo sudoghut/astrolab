@@ -183,18 +183,18 @@ DR4 solution has M2 > 3 Msun with its published M1 on its primary solution; a mi
 listed as "not evaluable" for this part. At least 2 of the 3 targets must be evaluable for this
 part to pass; with fewer, S1-DR4 is "not evaluable" (never a pass for lack of data).
 
-**S2-DR4.** Of the 21 El-Badry et al. (2024) candidates, N_eval are those that resolve and have a
+**S2-DR4.** Of the 21 El-Badry et al. (2024) candidates, N<sub>eval</sub> are those that resolve and have a
 DR4 solution of astrometric type; a candidate passes if its primary solution meets the screen
 cuts (astrometric type, parallax S/N > 5, f_M > 0.25 Msun; the same meaning as `in_screen` on DR3),
 evaluated on the fetched solution, so S2-DR4 does not depend on fetching the screen.
-Pass: N_eval >= 15 and passed >= ceil(0.9 N_eval). N_eval < 15: "not evaluable". The catalogue
+Pass: N<sub>eval</sub> >= 15 and passed >= ceil(0.9 N<sub>eval</sub>). N<sub>eval</sub> < 15: "not evaluable". The catalogue
 recall (how many of the 21 have any DR4 solution) is reported separately. As on DR3, this test is
 weak (the weakest DR3 f_M was 0.41 against a 0.25 cut).
 
 **V-DR4 (vetoes on controls).** Controls: BH1, BH2, BH3 and the 21 NS candidates. A control is
 vetoed if its primary solution is vetoed by (i) or (ii). Controls without a DR4 solution or
-unresolved are listed and not counted; N_ctrl is the number counted. Pass: N_ctrl >= 15 and no
-counted control is vetoed; N_ctrl < 15: "not evaluable". The number of counted controls to which
+unresolved are listed and not counted; N<sub>ctrl</sub> is the number counted. Pass: N<sub>ctrl</sub> >= 15 and no
+counted control is vetoed; N<sub>ctrl</sub> < 15: "not evaluable". The number of counted controls to which
 the RV veto applies is reported with it (on DR3 it was 4 of 23): below 5 the RV half of the test
 is reported as weak. A vetoed control means the veto rules fail on DR4; they are reported and not
 retuned.
@@ -248,7 +248,7 @@ columns added to `survivors_dr4.json`. Knobs: `PARAMS["post_hoc"]`.
   Readouts: the number of matched survivors and of F-DR4 `persists` with M2 > 3 under each shift;
   the central M2 of BH1, BH2, BH3 under each shift and, for BH1 and BH2, with the DR3 parallax.
 - *(c) External M1 arm*: for matched survivors flagged as giants by the study's existing rule
-  (DR4 FLAME radius > 3 Rsun, or M_G < 3 and BP-RP > 0.9), M1 set to each value of `giant_m1`
+  (DR4 FLAME radius > 3 Rsun, or M<sub>G</sub> < 3 and BP-RP > 0.9), M1 set to each value of `giant_m1`
   (1.0 and 1.5 Msun) with the DR4 orbit. Readout: the number of F-DR4 `persists` with M2 > 3 for
   each value; also the number of `persists` with M2 > M1 (DR4 orbit and M1).
 - *(d) RV informativeness*: a control or survivor whose RV veto is applicable is "RV-informative"
@@ -384,10 +384,10 @@ quantities with their uncertainties. For every AstroSpectroSB1 survivor with a b
 - *Dark-consistent (rule fixed now, from the referee):* (i) the 2.3-97.7% interval of rho contains 1; (ii) the
   parallax-free median M2 exceeds M1 for every M1 available; (iii) per draw and for every M1 available, the luminous
   fraction beta = B (1 − rho) with B = M2 / (M1 + M2) is below the fraction an inner pair of two M2/2 main-sequence
-  stars would give, beta_pair = L_pair / (L_pair + L_giant) with L_pair = 2 (M2/2)^4 Lsun (bolometric, a crude
-  main-sequence relation; conservative against the G band for cool giants) and L_giant = `ap_xp.lum_flame`, in at
+  stars would give, beta_pair = L<sub>pair</sub> / (L<sub>pair</sub> + L<sub>giant</sub>) with L<sub>pair</sub> = 2 (M2/2)^4 Lsun (bolometric, a crude
+  main-sequence relation; conservative against the G band for cool giants) and L<sub>giant</sub> = `ap_xp.lum_flame`, in at
   least 97.725% of the draws. All three must hold. (Revised the same day after the dual gate, before the run: the
-  first draft used the median M2 and the FLAME M1 only.) L_giant depends on the distance, so (iii) is not
+  first draft used the median M2 and the FLAME M1 only.) L<sub>giant</sub> depends on the distance, so (iii) is not
   parallax-free, and its uncertainty is not propagated. Draws with a non-finite rho or a parallax ≤ 0 are dropped
   and their number recorded (`n_ok`); in (iii) a dropped draw counts as not excluded (the fraction is over all
   draws); a source with no valid draw is "not evaluable"; a source without `lum_flame` cannot satisfy (iii).
@@ -485,8 +485,8 @@ instead of from the coeval age.)
   the catalogue `lum_flame`, the same four M1) and `dark_consistency`, exactly as the data.
 - *Sizes.* 200 mocks per survivor, model and sigma_sys (`PARAMS["post_hoc"]["t084_n_mocks"]`): 39,600 rule
   evaluations (a few minutes), cache only, no new query.
-- *Readouts.* Per model and sigma_sys: per-source fraction p_s of the evaluable mocks called dark-consistent (the
-  not-evaluable count is reported), the expected count lambda = sum p_s, and P(N >= 1) = 1 − prod (1 − p_s), against
+- *Readouts.* Per model and sigma_sys: per-source fraction p<sub>s</sub> of the evaluable mocks called dark-consistent (the
+  not-evaluable count is reported), the expected count lambda = sum p<sub>s</sub>, and P(N >= 1) = 1 − prod (1 − p<sub>s</sub>), against
   the 1 source observed.
 - *The two luminous models bracket the plausible luminous companions* (luminous_max the bright end, luminous_equal
   the faint end among the fewest members; more members or white dwarfs are fainter still). Every luminous_max
@@ -499,18 +499,18 @@ instead of from the coeval age.)
   evaluable" if no source is evaluable. The dark model can produce the observed count as well, so neither outcome
   is evidence for a dark companion. luminous_max and sigma_sys = 0 are reported without a threshold. Given T-083
   (the equal triple at about 0.42 of the pair's light sits below the x0.5 point, 0.11), "cannot exclude" is near
-  certain before the run; the survey null adds the numbers: lambda and the other survivors' p_s, robustness to
+  certain before the run; the survey null adds the numbers: lambda and the other survivors' p<sub>s</sub>, robustness to
   sigma_sys and to posterior-drawn truth, and the luminous_max end of the bracket. P(N >= 1) is also reported with each
-  p_s moved by its binomial error (± sqrt(p (1 − p) / n)), so a reading near the threshold can be seen to be fragile.
+  p<sub>s</sub> moved by its binomial error (± sqrt(p (1 − p) / n)), so a reading near the threshold can be seen to be fragile.
 - *Seen before writing this.* T-082 (one source dark-consistent: 5296919570584886016, M2 3.34 Msun, M1 1.54 Msun) and
   T-083 (its equal triple of 1.11 Msun stars passes in 0.49 of the mocks; a pair with half the rule's light in 0.11,
   with the rule's light in 0.005). 25 of 33 survivors pass (ii) in the data.
 - *Expected (stated now).* For survivors with M2 up to 2 M1 luminous_max is one star (M2 <= M1) or a star of M1 plus
-  a remainder, at least as bright as the rule's pair, so p_s is about 0. For 5296919570584886016, luminous_max is two
-  stars of 1.54 Msun (c = 2) plus one of 0.26 Msun, about 1.44 times the pair's light, so p_s is below T-083's 0.005
+  a remainder, at least as bright as the rule's pair, so p<sub>s</sub> is about 0. For 5296919570584886016, luminous_max is two
+  stars of 1.54 Msun (c = 2) plus one of 0.26 Msun, about 1.44 times the pair's light, so p<sub>s</sub> is below T-083's 0.005
   at 1x; P(N >= 1) for luminous_max is expected below 0.05 ("unlikely"), though posterior draws with a smaller M2 or a
   brighter giant could raise it. luminous_equal: three stars of 1.11 Msun at c about 1.44, about 0.42 of the pair's
-  light, so p_s about 0.1-0.3 for that source and P(N >= 1) above 0.05.
+  light, so p<sub>s</sub> about 0.1-0.3 for that source and P(N >= 1) above 0.05.
 - *Not modelled.* M1 errors (M1 is held at its base value in the truth); the G-band light (for a cool giant and a hotter
   main-sequence companion the G-band light ratio exceeds the bolometric one, so the bolometric null is too faint and
   favours "cannot exclude"); a red-clump giant may have had a higher initial mass than its current M1 (mass lost on the
@@ -528,7 +528,7 @@ Not a criterion; nothing pre-registered changes. It answers the T-084 referee (6
 the parallax-correction error (sigma_sys = 0.02 mas, independent per source); here the rule's error model is measured.
 
 - *Reference sample (new query, counted first).* DR4 AstroSpectroSB1 giants whose companion light is negligible, so
-  rho should be 1: `parallax / parallax_error > 10`, `bp_rp > 0.9`, M_G < 2 with the corrected parallax, the
+  rho should be 1: `parallax / parallax_error > 10`, `bp_rp > 0.9`, M<sub>G</sub> < 2 with the corrected parallax, the
   mass function with the astrometric inclination f / sin³ i = FSPEC (1 − e²)^1.5 |K|³ P / |sin i|³ < 0.02 Msun (so
   M2³ / (M1 + M2)² < 0.02: for M1 about 1.5 Msun the companion is below about 0.5 Msun and beta / B below about 0.005),
   eccentricity fitted (non-NULL), and a fixed 1-in-11 subsample `MOD(source_id, 11) = 0`. Server counts (2026-12-03,
@@ -540,7 +540,7 @@ the parallax-correction error (sigma_sys = 0.02 mas, independent per source); he
   rho and sigma_rho = half the 16-84% width; z = (rho − 1) / sigma_rho. A weighted least-squares fit of rho − 1 = s +
   delta / parallax_c (weights 1 / sigma_rho², rows with |z| > 5 about the median excluded, the excluded fraction
   reported) measures a scale offset s (of K or a0) and a common parallax error delta = parallax_true − parallax_c; the
-  excess scatter is s_z = 1.4826 MAD of the residual z. 95% intervals from 200 bootstrap resamples of the rows (the
+  excess scatter is s<sub>z</sub> = 1.4826 MAD of the residual z. 95% intervals from 200 bootstrap resamples of the rows (the
   clipping mask of the full sample is reused). The median rho − 1 is also reported in tertiles of a0 / sigma_a0, since
   a selection on significance or on K near the f cut can bias rho.
 - *Readings fixed now.*
@@ -558,7 +558,7 @@ the parallax-correction error (sigma_sys = 0.02 mas, independent per source); he
      certain given T-083. The observed count is given both as T-082's (1) and as reading 2's.
 - *Also reported, without thresholds.* luminous_max and dark; a giant luminosity rescaled to the corrected distance,
   lum x (parallax_raw / parallax_c)², in both truth and rule (if FLAME used the uncorrected parallax), for the data and
-  the mocks; P(N >= 1) with p_s = 0 replaced by its 95% upper limit 1 − 0.05^(1/n); the per-source product as in T-084.
+  the mocks; P(N >= 1) with p<sub>s</sub> = 0 replaced by its 95% upper limit 1 − 0.05^(1/n); the per-source product as in T-084.
   The models are paired (the same truth and noise draws for every model of a source).
 - *Sizes.* 2,738 rows (about 3 MB), 2,738 rule evaluations for the measurement, 3 models x 2 luminosities x 33 x 200
   = 39,600 for the survey (a few minutes).
@@ -566,12 +566,12 @@ the parallax-correction error (sigma_sys = 0.02 mas, independent per source); he
   5296919570584886016 is 1.13 raw and 0.965 corrected), and the server counts above; no row of the reference sample.
 - *Expected (stated now).* If the survivors' low rho is a systematic, the reference sample shows s below 0 (a few
   percent) and the model is "not adequate"; then correcting for s raises the data's rho and 5296919570584886016
-  likely stays dark-consistent, unless s_z is well above 1. The survey reading stays "cannot exclude".
+  likely stays dark-consistent, unless s<sub>z</sub> is well above 1. The survey reading stays "cannot exclude".
 - *Not modelled.* The reference sample differs from the survivors (smaller a0, so larger relative errors; a giant cut
-  by colour and M_G, not FLAME); hierarchical triples in it would pull s below 0 (light, not error), while selection on
+  by colour and M<sub>G</sub>, not FLAME); hierarchical triples in it would pull s below 0 (light, not error), while selection on
   K near the cut and on a0 significance pushes rho up; any trend of rho with distance is read as a parallax error;
   delta is one number for the whole sky; only delta's bootstrap spread is propagated (not s's, nor their covariance);
-  a per-source parallax error is assumed to be absorbed in s_z, which scales every parameter; the G-band and
+  a per-source parallax error is assumed to be absorbed in s<sub>z</sub>, which scales every parameter; the G-band and
   line-blending caveats of T-084 stand.
 - Output: `summary.json` `post_hoc_dr4.t085` (error model, data re-evaluation, survey).
 
@@ -587,9 +587,9 @@ the T-085 reference sample (2,738 rows) is reused, no new query.
   evaluable" and readings 2 and 3 use T-085's all-row (s, delta). The interval widths are reported next to reading 1.
 - *Error model* (`error_model` as in T-085) on the matched rows, with the catalogue correlations and with them set to
   zero; also on all rows with them set to zero.
-- *Primary model for readings 2 and 3:* the matched (s, delta), no noise scaling (s_z = 1: the scatter is not
-  rescaled, since s_z < 1 rests on the unexplained catalogue correlations and was measured on rho only; s_z = 1 stays
-  primary even if the matched s_z comes out above 1, which then understates the scatter and is reported), the common
+- *Primary model for readings 2 and 3:* the matched (s, delta), no noise scaling (s<sub>z</sub> = 1: the scatter is not
+  rescaled, since s<sub>z</sub> < 1 rests on the unexplained catalogue correlations and was measured on rho only; s<sub>z</sub> = 1 stays
+  primary even if the matched s<sub>z</sub> comes out above 1, which then understates the scatter and is reported), the common
   delta_k ~ N(delta, its bootstrap spread) as in T-085, plus a per-source parallax zero-point term N(0, sigma_ps) drawn
   independently for each source and mock, sigma_ps = 0.015 mas (`PARAMS["post_hoc"]["t086_ps_sd_mas"]`; an assumed
   scale of zero-point variation with position, magnitude and colour, from the literature the T-085 referee cited,
@@ -606,8 +606,8 @@ the T-085 reference sample (2,738 rows) is reused, no new query.
 - *Sizes.* About 2,738 x 3 rule evaluations for the error models, 2 variants x 3 models x 33 x 200 = 39,600 for the
   survey; cache only.
 - *Seen before writing this.* T-085's results and its referee's numbers (on K S/N > 15, 1,186 rows: s = −0.0027,
-  delta = +0.0022 mas, s_z = 0.82; s_z 0.95 with the correlations zeroed on all rows).
-- *Expected (stated now).* Matched reading 1 "adequate" (close to the referee's K S/N > 15 numbers); s_z with the
+  delta = +0.0022 mas, s<sub>z</sub> = 0.82; s<sub>z</sub> 0.95 with the correlations zeroed on all rows).
+- *Expected (stated now).* Matched reading 1 "adequate" (close to the referee's K S/N > 15 numbers); s<sub>z</sub> with the
   correlations zeroed near 1; 5296919570584886016 probably stays dark-consistent, though the added parallax variance
   (0.015 mas on a corrected parallax of about 0.41 mas) widens its rho and may push condition (iii) below 97.7%; the
   survey reads "cannot exclude", with a dark mean count back near T-084's 2.7.
@@ -741,8 +741,8 @@ test is empirical: the NUV − G of field stars in the same sky region and at th
 atmospheres and for an ultraviolet extinction law, which are not among this project's verified inputs.
 
 *Revised at gate 1, before any query (2026-12-04; review of the plan and code, no data seen):* a failed query is not
-frozen (Freeze); a missing e_NUV makes (b) "not evaluable (no NUV error)"; (b) adds an evolved template variant and
-no longer claims the pair is faint "on every side"; DM_far uses the smaller of the raw and the bias-corrected DR4
+frozen (Freeze); a missing e<sub>NUV</sub> makes (b) "not evaluable (no NUV error)"; (b) adds an evolved template variant and
+no longer claims the pair is faint "on every side"; DM<sub>far</sub> uses the smaller of the raw and the bias-corrected DR4
 parallax; (a) is decided with non-detections both excluded and ranked redder; GUVcat matches must be one-to-one; the
 M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 mag.
 
@@ -756,12 +756,12 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   ag_gspphot, ebpminrp_gspphot, teff_gspphot, logg_gspphot, mh_gspphot, ruwe; `gaiadr3.astrophysical_parameters` has
   teff_gspspec, logg_gspspec, mh_gspspec, flags_gspspec); and Mamajek's online dwarf sequence
   `https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt` (read through a web reader: "Version
-  2022.04.16", columns SpT, Teff, ..., Bp-Rp, ..., M_G, ..., Msun, missing values "...", and the Teff, Bp-Rp and Msun
+  2022.04.16", columns SpT, Teff, ..., Bp-Rp, ..., M<sub>G</sub>, ..., Msun, missing values "...", and the Teff, Bp-Rp and Msun
   of A5V-K0V, e.g. F0V 7220 K, 0.377, 1.61 Msun; Msun is not monotonic in Teff there: A7V 1.77, A8V 1.81). The table
   accompanies Pecaut & Mamajek 2013 (ApJS 208, 9; arXiv:1307.2657, from a search result only, [S]); the file is [V] for
   its version line and columns, its rows are fetched by the run (below), not transcribed. The source's numbers used
   below come from committed results: DR4 parallax 0.3527 mas and tentative bias −0.0612 mas, so the bias-corrected
-  parallax ϖ_s = 0.4139 mas (T-081), distance modulus 11.92; parallax-free M2 (T-082 medians) 3.34 (FLAME), 3.63
+  parallax ϖ<sub>s</sub> = 0.4139 mas (T-081), distance modulus 11.92; parallax-free M2 (T-082 medians) 3.34 (FLAME), 3.63
   (FLAME-spec), 2.93 (0.7 x FLAME) and 3.71 Msun (1.3 x FLAME), so each member of an equal pair has 1.46-1.85 Msun;
   DR3 position, G = 11.485 and BP − RP = 1.592 (T-088).
 - *Data (new queries, sent once, then frozen).*
@@ -788,23 +788,23 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   5. Mamajek's dwarf table (the URL above, by `ctx.http`, under 1 MB); its version line is recorded.
   In all about 5-10 MB, within the study budget. RAVE DR6 is not queried: its column names are not verified here, its
   few epochs cannot constrain a 1,125-day orbit's inner pair, and item 4 gives the star's spectroscopic parameters.
-- *Matching and coverage (fixed now).* M_G,obs = G + 5 log10(ϖ / mas) − 10 with each star's raw DR3 parallax (for the
-  source: its ϖ_s, M_G,obs = −0.43); M_G,obs and BP − RP are observed, reddened quantities. A Gaia star's GALEX match
+- *Matching and coverage (fixed now).* M<sub>G,obs</sub> = G + 5 log10(ϖ / mas) − 10 with each star's raw DR3 parallax (for the
+  source: its ϖ<sub>s</sub>, M<sub>G,obs</sub> = −0.43); M<sub>G,obs</sub> and BP − RP are observed, reddened quantities. A Gaia star's GALEX match
   is the nearest GUVcat row within 3 arcsec. A star is *covered* if at least 5 GUVcat rows (any flags) lie within
   3 arcmin of it and it lies at least 3 arcmin inside the analysis radius (GUVcat lists detections only; this is how
   coverage is told from non-detection). A covered star without a match is a *non-detection* and counts as fainter in
   NUV than every detection (NUV − G = +infinity in all ranks and quantiles). A match is *clean* if Nafl = 0 and Nexf
   is 0 or 1 (Nexf read as SExtractor's FLAGS, 1 = neighbours or bad pixels, 2 = deblended, higher bits worse; this
   reading of the column is ours, [U]); a covered star whose match is not clean is dropped. The source's own GALEX row
-  is the nearest GUVcat row within 3 arcsec of its DR3 position in the cone; its NUV and e_NUV are the observed
-  values (if it has no NUV, every reading is "not evaluable"; if it has an NUV but no e_NUV, (b) is "not evaluable
+  is the nearest GUVcat row within 3 arcsec of its DR3 position in the cone; its NUV and e<sub>NUV</sub> are the observed
+  values (if it has no NUV, every reading is "not evaluable"; if it has an NUV but no e<sub>NUV</sub>, (b) is "not evaluable
   (no NUV error)"). Matches are one-to-one (gate 1): a GUVcat row that is the match of more than one window star is
   flagged, those stars are dropped from the locus and the templates, and their number is reported (stars outside the
   downloaded window cannot be checked this way).
 - *(a) Giant alone.* Locus giants: window stars other than the source with |BP − RP − 1.592| ≤ 0.15 and
-  |M_G,obs − (−0.43)| ≤ 1.0, covered, clean or non-detected. p is computed two ways (gate 1): p_red = the fraction of
+  |M<sub>G,obs</sub> − (−0.43)| ≤ 1.0, covered, clean or non-detected. p is computed two ways (gate 1): p<sub>red</sub> = the fraction of
   them with NUV − G smaller (bluer) than the source's NUV − G (19.22 − 11.485 = 7.73), non-detections ranked redder
-  than every detection; p_det = the same fraction among the detected ones only. Fewer than 10 such giants, or no
+  than every detection; p<sub>det</sub> = the same fraction among the detected ones only. Fewer than 10 such giants, or no
   detection among them: "not evaluable". Readings (exact): "NUV excess relative to the single-giant locus" if
   p < 0.05 both ways; "NUV deficit relative to the single-giant locus" if p > 0.95 both ways; otherwise "consistent
   with the single-giant locus". Also stored: n, the number of non-detections, both p, the locus median and
@@ -813,31 +813,31 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   flame_x0.7, flame_x1.3, or dr3_m1, flame_spec, dr3_m1_x0.7, dr3_m1_x1.3 under T-082's FLAME fallback; the keys used
   are recorded) the members have m = M2 / 2 (an equal split: for a fixed total mass it gives the least main-sequence
   light, since luminosity rises much faster than linearly with mass ([implied], standard stellar structure), so it is
-  the pair hardest to exclude). From Mamajek's table (rows with Teff 5,000-10,000 K and finite Msun, M_G and Bp-Rp,
-  sorted by Msun, equal masses averaged): M_G(m) and (BP − RP)_0(m) by linear interpolation in Msun, and
-  M_G,faint(m) = the largest M_G among rows with |Msun − m| ≤ 0.1 (the interpolated value if there is none).
+  the pair hardest to exclude). From Mamajek's table (rows with Teff 5,000-10,000 K and finite Msun, M<sub>G</sub> and Bp-Rp,
+  sorted by Msun, equal masses averaged): M<sub>G</sub>(m) and (BP − RP)_0(m) by linear interpolation in Msun, and
+  M<sub>G,faint</sub>(m) = the largest M<sub>G</sub> among rows with |Msun − m| ≤ 0.1 (the interpolated value if there is none).
   Extinction, two variants: *window* = the medians of ag_gspphot and ebpminrp_gspphot over the window stars other
-  than the source (finite values only); *source* = the source's own GSP-Phot A_G and E(BP − RP) (variant "not
+  than the source (finite values only); *source* = the source's own GSP-Phot A<sub>G</sub> and E(BP − RP) (variant "not
   evaluable" if missing). Two template kinds per m (gate 1): *dwarf* = Mamajek's mean dwarf, colour (BP − RP)_0(m),
-  template window centred on M_G(m), pair magnitude M_G,faint(m); *evolved* = near the end of the main sequence,
-  colour (BP − RP)_0(m) + 0.15 (cooler) and M_G = M_G,faint(m) − 0.75 (brighter) for both the template window and the
-  pair (the offsets +0.15 and −0.75 are [reconstructed], ours (typical of 1.5–1.9 Msun stars near the end of the main sequence; not from a verified isochrone)). Templates: window stars with |BP − RP − (colour + E)| ≤ 0.10 and |M_G,obs − (window M_G + A_G)| ≤ 0.5,
+  template window centred on M<sub>G</sub>(m), pair magnitude M<sub>G,faint</sub>(m); *evolved* = near the end of the main sequence,
+  colour (BP − RP)_0(m) + 0.15 (cooler) and M<sub>G</sub> = M<sub>G,faint</sub>(m) − 0.75 (brighter) for both the template window and the
+  pair (the offsets +0.15 and −0.75 are [reconstructed], ours (typical of 1.5–1.9 Msun stars near the end of the main sequence; not from a verified isochrone)). Templates: window stars with |BP − RP − (colour + E)| ≤ 0.10 and |M<sub>G,obs</sub> − (window M<sub>G</sub> + A<sub>G</sub>)| ≤ 0.5,
   covered, clean or non-detected. Because they lie at the source's distance, their observed NUV − G carries about the
-  source's reddening, so no ultraviolet extinction coefficient is needed. With σ_ϖ = the source's DR4 parallax error
-  combined with the 0.007 mas floor (T-081) and DM_far = 5 log10(100 / (min(ϖ_raw, ϖ_s) − 2 σ_ϖ)) (ϖ_raw = the DR4
-  parallax before the bias correction, 0.3527 mas; gate 1): G_pair = pair M_G + A_G + DM_far − 2.5 log10 2;
-  NUV_pair = G_pair + the 97.7th percentile of the templates' NUV − G (linear interpolation, a non-detection entering
+  source's reddening, so no ultraviolet extinction coefficient is needed. With σ<sub>ϖ</sub> = the source's DR4 parallax error
+  combined with the 0.007 mas floor (T-081) and DM<sub>far</sub> = 5 log10(100 / (min(ϖ<sub>raw</sub>, ϖ<sub>s</sub>) − 2 σ<sub>ϖ</sub>)) (ϖ<sub>raw</sub> = the DR4
+  parallax before the bias correction, 0.3527 mas; gate 1): G<sub>pair</sub> = pair M<sub>G</sub> + A<sub>G</sub> + DM<sub>far</sub> − 2.5 log10 2;
+  NUV_pair = G<sub>pair</sub> + the 97.7th percentile of the templates' NUV − G (linear interpolation, a non-detection entering
   as +infinity; if the interpolation touches a non-detection, so that a few non-detections at the faint end suffice,
-  the kind is "not evaluable"). A kind excludes if NUV_pair < NUV_obs − 2 e_NUV. Conservative sides: the distance
-  (DM_far), the dwarf's magnitude (M_G,faint), the template percentile (97.7th) and the giant's own NUV, which is
+  the kind is "not evaluable"). A kind excludes if NUV_pair < NUV_obs − 2 e<sub>NUV</sub>. Conservative sides: the distance
+  (DM<sub>far</sub>), the dwarf's magnitude (M<sub>G,faint</sub>), the template percentile (97.7th) and the giant's own NUV, which is
   ignored; age and colour within the main sequence are covered only approximately, by the two template kinds.
   Reading per M2 key and extinction variant (exact): "excluded at the registered threshold" if both template kinds
   exclude; "not excluded" if either kind does not exclude; otherwise "not evaluable" (fewer than 10 templates of a
-  kind, or a percentile that is a non-detection; or no extinction, or no e_NUV). Also stored per kind: the central
-  prediction (window M_G, DM from ϖ_s, the templates' median) and NUV_obs minus it, the template counts and A_G, E
+  kind, or a percentile that is a non-detection; or no extinction, or no e<sub>NUV</sub>). Also stored per kind: the central
+  prediction (window M<sub>G</sub>, DM from ϖ<sub>s</sub>, the templates' median) and NUV_obs minus it, the template counts and A<sub>G</sub>, E
   used. Summary (exact): "excluded at every M2 value under every evaluable extinction variant" (the window variant
   must be evaluable); "not excluded at some M2 value or extinction variant"; "not evaluable" (window variant not
-  evaluable; "not evaluable (no NUV error)" if the source has no e_NUV).
+  evaluable; "not evaluable (no NUV error)" if the source has no e<sub>NUV</sub>).
 - *(c) Blending (referee 6p item 2).* Readings (exact): "no other Gaia DR3 source within 6 arcsec"; "Gaia DR3
   neighbours within 6 arcsec, none with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour"; "a Gaia DR3
   neighbour within 6 arcsec with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour: the NUV may be blended";
@@ -846,7 +846,7 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   flagged (values recorded)" or "not evaluable"; NUVexp, FUVexp, r.fov and E(B-V) are stored (an FUVexp of 0 would
   explain the missing FUV magnitude). A flagged row does not change readings (a)-(b); it is reported with them.
 - *(e) Parameters (reported only).* The source's GSP-Spec Teff, log g, [M/H] and flags and GSP-Phot Teff, log g,
-  [M/H], A_G, E(BP − RP); no reading.
+  [M/H], A<sub>G</sub>, E(BP − RP); no reading.
 - *Failures.* Any query failure is recorded and the readings that need it are "not evaluable"; the download-limit
   errors stop the run as everywhere in this project.
 - *Freeze.* The run writes `results/nuv_record.json`: the query metadata (endpoints, row counts, truncation, analysis
@@ -873,7 +873,7 @@ M2 keys follow T-082's key family; the referee's estimate is quoted as 1–2.4 m
   compact object. The test assumes that field stars in the ±25% parallax window share the source's extinction
   (b = −10.9 deg, about 0.46 kpc below the plane: most of the dust column is in front of all of them; assumed, not
   tested), that the templates' metallicity and age are those of a possible pair, and that the GSP-Phot medians are
-  adequate for the pair's A_G; non-detections are handled through ranks and quantiles, not by modelling the GALEX
+  adequate for the pair's A<sub>G</sub>; non-detections are handled through ranks and quantiles, not by modelling the GALEX
   depth. A "consistent" (a) does not by itself exclude a pair, and a "not excluded" (b) is not evidence for one.
 - Output: `summary.json` `post_hoc_dr4.t094`; `results/nuv_record.json`.
 
@@ -890,7 +890,7 @@ new data, e.g. an ultraviolet spectrum).
 *Revised at gate 1, before any query (2026-12-04; review of the plan and code; no new queries, the frozen T-094 rows were examined):* the known-answer
 sample is a bluer, brighter box (BP − RP < 0.8, G < 14.5, at least 20 stars, at most max(1, floor(0.05 n)) unmatched),
 chosen after seeing T-094's matched NUV of the old box (disclosed below); T-094's box is kept as a descriptive sample;
-R_cut is a robust value (the 99.9th percentile snapped to 0.50 or 0.55 deg), the r.fov check uses 0.02 deg and stores
+R<sub>cut</sub> is a robust value (the 99.9th percentile snapped to 0.50 or 0.55 deg), the r.fov check uses 0.02 deg and stores
 the median and 99th percentile of the differences; the activity reference adds a log g window and a histogram over the
 row cap is "not evaluable (reference too large)"; the order of the checks before the (b) summaries is stated; the
 activity percentiles are stored as q50, q84 and q97_7; the Mamajek members and the effect of the alternative rule are
@@ -903,13 +903,13 @@ the GUVcat-row counts of the unmatched stars.
 
 - *Seen before writing this (2026-12-04; this is a post-hoc test).* Everything in 5o and 6q: (a) "NUV excess relative
   to the single-giant locus" (n = 20 covered giants, 17 non-detections, 3 detections with NUV − G 9.07, 9.57 and 9.96;
-  p = p_det = 0; the source's NUV − G 7.73; two shared-match giants and one flagged detection dropped); (b) per cell as
+  p = p<sub>det</sub> = 0; the source's NUV − G 7.73; two shared-match giants and one flagged detection dropped); (b) per cell as
   in 5o, the one evaluable cell window:flame_x0.7 (dwarf kind: 12 templates, median NUV − G 4.138, 97.7th percentile
   4.346) with the central prediction 18.46, the faint-side prediction 19.35 and the threshold 19.035 (NUV_obs
-  19.218 ± 0.092), DM 11.916 (from ϖ_s) and DM_far 12.380 (from ϖ_raw − 2σ_ϖ, σ_ϖ = 0.00926 mas); with the bias
-  correction (DM_far 12.015) the faint-side NUV would be 18.99 (6q item 5, our arithmetic); the summary "not
+  19.218 ± 0.092), DM 11.916 (from ϖ<sub>s</sub>) and DM<sub>far</sub> 12.380 (from ϖ<sub>raw</sub> − 2σ_ϖ, σ<sub>ϖ</sub> = 0.00926 mas); with the bias
+  correction (DM<sub>far</sub> 12.015) the faint-side NUV would be 18.99 (6q item 5, our arithmetic); the summary "not
   evaluable"; (c) no Gaia neighbour within 6 arcsec; (d) Nafl = 1, r.fov 0.46 deg, FUVexp = NUVexp = 189 s; (e)
-  GSP-Spec 4366 K, log g 1.63, [M/H] −0.17 and GSP-Phot 4340 K, 1.69, −0.47; the window extinction medians A_G 0.280,
+  GSP-Spec 4366 K, log g 1.63, [M/H] −0.17 and GSP-Phot 4340 K, 1.69, −0.47; the window extinction medians A<sub>G</sub> 0.280,
   E(BP − RP) 0.152 and the source's 0.445, 0.235; the referee's counts (18 of 129 covered stars with BP − RP < 1.0 and
   G < 15 unmatched; 96 of 234 covered matches with Nafl ≠ 0) and Mamajek's non-monotonic rows. At gate 1 (S1) the
   reviewer reported, and we checked in the frozen T-094 per-star rows (the stars in T-094's windows only, not the whole
@@ -923,10 +923,10 @@ the GUVcat-row counts of the unmatched stars.
   ones with NUV ≤ 18.96 and NUV − G ≤ 4.89; BP − RP < 0.7 and G < 14.5 would hold 14 (1 unmatched). The new box was
   chosen after seeing these numbers. From the frozen `mamajek_rows` (no new data), the monotonic rule below drops
   A7V (7760 K, 1.77 Msun) and A3V (8600 K, 1.86 Msun): the members of flame_x0.7 (1.46 Msun), flame (1.67 Msun) and
-  flame_spec (1.81 Msun) are unchanged; flame_x1.3 (1.85 Msun) changes from M_G 1.78, (BP − RP)_0 0.135 to 2.04,
-  0.209 (M_G,faint 2.27 both). The alternative choice, dropping the cooler row of each pair (A8V, 7590 K, 1.81 Msun,
-  and A4V, 8250 K, 1.93 Msun, instead of A7V and A3V), would give flame_spec M_G 2.12 and (BP − RP)_0 0.234 instead
-  of 2.24 and 0.305, and would put flame_x1.3 back at T-094's M_G 1.78 and (BP − RP)_0 0.135 (M_G,faint 2.19 instead
+  flame_spec (1.81 Msun) are unchanged; flame_x1.3 (1.85 Msun) changes from M<sub>G</sub> 1.78, (BP − RP)_0 0.135 to 2.04,
+  0.209 (M<sub>G,faint</sub> 2.27 both). The alternative choice, dropping the cooler row of each pair (A8V, 7590 K, 1.81 Msun,
+  and A4V, 8250 K, 1.93 Msun, instead of A7V and A3V), would give flame_spec M<sub>G</sub> 2.12 and (BP − RP)_0 0.234 instead
+  of 2.24 and 0.305, and would put flame_x1.3 back at T-094's M<sub>G</sub> 1.78 and (BP − RP)_0 0.135 (M<sub>G,faint</sub> 2.19 instead
   of 2.27): flame_x1.3's change is entirely due to which row of the pair is dropped. It is not used. Documentation only, no new catalogue row: the VizieR column list of
   `II/335/galex_ais` (CfA mirror, read 2026-12-04): RAfdeg and DEfdeg, "RA/DE of center of field (avaspra/avaspdec)",
   deg; tile, "Tile number (tilenum)"; img, "Image number"; r.fov, "Distance of the source from the center of the field
@@ -941,7 +941,7 @@ the GUVcat-row counts of the unmatched stars.
   index is expected to be empty and (f) is expected to be a formality ("not evaluable (no ESP-CS index for the
   source)"); it is kept because it costs one row and would be informative if the expectation is wrong.
 - *Source inputs.* Taken from the frozen `nuv_record.json` (`source_inputs`, not recomputed): the DR3 position, G and
-  BP − RP, ϖ_raw = 0.35268 mas (the DR4 parallax), ϖ_s = 0.41389 mas (bias-corrected), σ_ϖ = 0.00926 mas, M_G,obs and
+  BP − RP, ϖ<sub>raw</sub> = 0.35268 mas (the DR4 parallax), ϖ<sub>s</sub> = 0.41389 mas (bias-corrected), σ<sub>ϖ</sub> = 0.00926 mas, M<sub>G,obs</sub> and
   the four M2 keys; and the GSP-Spec [M/H] from its `gspspec`. If that file is not a frozen record, T-096 reads "not
   evaluable (no frozen T-094 record)" and nothing is queried.
 - *Data (new queries, sent once, then frozen in a new file).*
@@ -968,18 +968,18 @@ the GUVcat-row counts of the unmatched stars.
   the blue end of BP, and reading the 330-400 nm region would need model spectra outside this project's verified
   inputs.
 - *Coverage (replaces T-094's; 6q item 1).* Field centres: the distinct (RAfdeg, DEfdeg) of the cone's rows, rounded
-  to 0.0001 deg. R_cut (gate 1, robust to a stray row): the 99.9th percentile of the cone's r.fov, snapped to 0.50 deg
+  to 0.0001 deg. R<sub>cut</sub> (gate 1, robust to a stray row): the 99.9th percentile of the cone's r.fov, snapped to 0.50 deg
   if it is at most 0.505, else to 0.55 deg if at most 0.555, else the percentile itself (GUVcat's versions cut at 0.50
-  or 0.55 deg); stored with the r.fov summary (number, median, 99th and 99.9th percentiles, maximum, rows above R_cut).
+  or 0.55 deg); stored with the r.fov summary (number, median, 99th and 99.9th percentiles, maximum, rows above R<sub>cut</sub>).
   Consistency check: for at least 99% of the rows with finite values, |r.fov − the row's separation from its own field
   centre| ≤ 0.02 deg (gate 1: the field centre is the aspect-solution pointing, which may differ slightly from the
   detector centre; the median and 99th percentile of the differences are stored); otherwise the known-answer check reads "not evaluable (field centres inconsistent with
   r.fov)" and (a) and (b) are "not evaluable (coverage)". Edge margin (gate 2): m = max(0.02 deg, the measured 99th
   percentile of those differences); with the 0.02 deg check passed, m can exceed 0.02 deg only marginally; stored. A
-  Gaia star is *covered* if it lies within R_cut − m of at least one field centre and at least 3 arcmin inside the
+  Gaia star is *covered* if it lies within R<sub>cut</sub> − m of at least one field centre and at least 3 arcmin inside the
   analysis radius (as T-094). Fallback (field columns unavailable, so no differences are measured and m = 0.02 deg):
-  covered if some GUVcat row j within 3 arcmin of the star has r.fov_j + sep_j ≤ R_cut − m (by the triangle
-  inequality the star then lies within R_cut − m of row j's field centre). The rule does not
+  covered if some GUVcat row j within 3 arcmin of the star has r.fov_j + sep_j ≤ R<sub>cut</sub> − m (by the triangle
+  inequality the star then lies within R<sub>cut</sub> − m of row j's field centre). The rule does not
   depend on whether the star itself is detected. Matching, cleanliness, the one-to-one rule and non-detections are
   T-094's (nearest GUVcat row within 3 arcsec; clean = Nafl 0 and Nexf 0 or 1; stars sharing a match dropped; a
   covered star without a match is a non-detection, NUV − G = +infinity). T-094's coverage is also stored per star
@@ -995,14 +995,14 @@ the GUVcat-row counts of the unmatched stars.
   evaluable (coverage)": (b)'s template quantiles and (a)'s ranks both use non-detections, and a giant
   non-detection that is a tile gap would move the source's rank, so neither is read without a working coverage. The
   activity reading does not depend on the check.
-- *(a) Giant alone.* T-094's (a) unchanged (locus giants with |BP − RP − 1.592| ≤ 0.15 and |M_G,obs + 0.43| ≤ 1.0;
-  p_red and p_det; the readings "consistent with the single-giant locus", "NUV excess relative to the single-giant
+- *(a) Giant alone.* T-094's (a) unchanged (locus giants with |BP − RP − 1.592| ≤ 0.15 and |M<sub>G,obs</sub> + 0.43| ≤ 1.0;
+  p<sub>red</sub> and p<sub>det</sub>; the readings "consistent with the single-giant locus", "NUV excess relative to the single-giant
   locus" (p < 0.05 both ways), "NUV deficit relative to the single-giant locus" (p > 0.95 both ways); fewer than 10
   giants or no detection: "not evaluable"), with the new coverage. Descriptive only (6q item 7): the comparison
   giants' GSP-Phot [M/H] (number with a value, median, 16th and 84th percentiles) beside the source's (GSP-Phot −0.47,
   GSP-Spec −0.17), and p with flagged detections kept.
 - *(b) Inner pair.*
-  - Members (6q item 4): Mamajek's rows with Teff 5,000-10,000 K and finite Msun, M_G and Bp-Rp, sorted by Teff
+  - Members (6q item 4): Mamajek's rows with Teff 5,000-10,000 K and finite Msun, M<sub>G</sub> and Bp-Rp, sorted by Teff
     (ascending); a row is kept only if its Msun is at least the largest Msun of the cooler rows kept before it
     (otherwise dropped and listed); equal masses averaged; M_G(m) and (BP − RP)_0(m) by linear interpolation in Msun on
     the kept rows; M_G,faint(m) = the largest M_G among the kept rows within 0.1 Msun of m. The kept sequence is
@@ -1012,14 +1012,14 @@ the GUVcat-row counts of the unmatched stars.
     extinction coefficient, not among this project's verified inputs). The source's own A_G (0.445) is larger than the
     window's (0.280); this would make a pair fainter, i.e. it works toward "not excluded", and is reported as a limit.
   - Template kinds (dwarf, evolved), their windows and the M2 keys: T-094's.
-  - Four predictions per M2 key and template kind, NUV_pair = G_pair + a template quantile of NUV − G, G_pair =
+  - Four predictions per M2 key and template kind, NUV_pair = G<sub>pair</sub> + a template quantile of NUV − G, G<sub>pair</sub> =
     M_G + A_G + DM − 2.5 log10 2:
-    - *central, bias-corrected*: M_G = the template-window M_G (dwarf: M_G(m); evolved: M_G,faint(m) − 0.75),
+    - *central, bias-corrected*: M<sub>G</sub> = the template-window M<sub>G</sub> (dwarf: M<sub>G</sub>(m); evolved: M<sub>G,faint</sub>(m) − 0.75),
       DM = 5 log10(100 / ϖ_s), the templates' median;
-    - *central, raw parallax*: the same with DM = 5 log10(100 / ϖ_raw);
-    - *conservative, bias-corrected*: M_G = the pair magnitude (dwarf: M_G,faint(m); evolved: M_G,faint(m) − 0.75),
+    - *central, raw parallax*: the same with DM = 5 log10(100 / ϖ<sub>raw</sub>);
+    - *conservative, bias-corrected*: M<sub>G</sub> = the pair magnitude (dwarf: M<sub>G,faint</sub>(m); evolved: M<sub>G,faint</sub>(m) − 0.75),
       DM = 5 log10(100 / (ϖ_s − 2σ_ϖ)), the templates' 97.7th percentile;
-    - *conservative, raw parallax*: the same with DM = 5 log10(100 / (ϖ_raw − 2σ_ϖ)) (T-094's choice, since
+    - *conservative, raw parallax*: the same with DM = 5 log10(100 / (ϖ<sub>raw</sub> − 2σ_ϖ)) (T-094's choice, since
       ϖ_raw < ϖ_s).
     For a prediction, a kind is "not evaluable" if it has fewer than 10 templates or its quantile touches a
     non-detection (T-094's rule); otherwise it excludes if NUV_pair < NUV_obs − 2 e_NUV (one threshold for all four,
@@ -1055,7 +1055,7 @@ the GUVcat-row counts of the unmatched stars.
   the record "not frozen (query failed: <which>)" and the next run queries again (reusing the cache); a reply that
   arrived but cannot be used (a VizieR error line on the fallback request, no table, missing columns, an unsorted
   truncated reply, a dwarf table without its header) is an outcome and is frozen, with the readings that need it "not
-  evaluable (<reason>)". The run writes `results/nuv2_record.json` (query metadata, R_cut, the field centres and the
+  evaluable (<reason>)". The run writes `results/nuv2_record.json` (query metadata, R<sub>cut</sub>, the field centres and the
   consistency check, the source's GALEX row, the window extinction, the kept and dropped Mamajek rows and the members,
   the activity row and reference histogram, and the per-star rows the readings use: the giant window, every template
   window and the known-answer sample, with both coverages, the match, the one-to-one flag and [M/H]) with the date,
@@ -1073,19 +1073,19 @@ the GUVcat-row counts of the unmatched stars.
   from non-detections, T-094's frozen readings stand as they are, and the line stops anyway. If it passes: (a) stays "NUV
   excess relative to the single-giant locus" (the source is bluer than every detected giant; dropping gap stars
   removes non-detections, which never rank bluer). (b): more cells evaluable; both central summaries "excluded at every
-  M2 key" or "... every evaluable M2 key" (the 1.46 Msun central prediction is 0.76 mag brighter than observed with ϖ_s
-  and about 0.41 mag with ϖ_raw); conservative with the bias correction excluded (by about 0.05 mag for flame_x0.7,
+  M2 key" or "... every evaluable M2 key" (the 1.46 Msun central prediction is 0.76 mag brighter than observed with ϖ<sub>s</sub>
+  and about 0.41 mag with ϖ<sub>raw</sub>); conservative with the bias correction excluded (by about 0.05 mag for flame_x0.7,
   more for the heavier keys), without it "not excluded at some evaluable M2 key (flame_x0.7)"; so the conservative
   bias reading "depends on the DR4 parallax-bias correction" and the central one "same with and without the DR4
   parallax-bias correction". A conservative, bias-corrected exclusion margin of about 0.05 mag is far smaller than the
-  source-versus-window difference in A_G (0.445 − 0.280 ≈ 0.16 mag, more in NUV), so such an "excluded" hinges on the
+  source-versus-window difference in A<sub>G</sub> (0.445 − 0.280 ≈ 0.16 mag, more in NUV), so such an "excluded" hinges on the
   extinction choice (window medians) as much as on the bias. (f) "not evaluable (no ESP-CS index for the source)"; combined "the cause of the NUV
   excess is not determined by this test".
 - *Scope and limits.* As T-094 (an equal main-sequence pair only; field stars in the ±25% parallax window assumed to
   share the source's extinction; templates assumed to share a possible pair's metallicity and age; non-detections
   handled by ranks and quantiles). A covered star may still fall in a masked region of its image; the known-answer
   check measures this only for bright blue stars. The window extinction is used for the pair while the source's own
-  A_G is about 0.16 mag larger: any bias-corrected exclusion with a margin below that is extinction-dependent. Exclusion of the pair removes this alternative only and does not
+  A<sub>G</sub> is about 0.16 mag larger: any bias-corrected exclusion with a margin below that is extinction-dependent. Exclusion of the pair removes this alternative only and does not
   establish a compact object; "not excluded" is not evidence for a pair; no black-hole claim follows either way.
 - Output: `summary.json` `post_hoc_dr4.t096`; `results/nuv2_record.json`.
 
@@ -1138,7 +1138,7 @@ does not depend on the type-rule amendment.
 
 - a0 from Thiele-Innes constants (DR3 doc eq. 7.15); for pseudo-circular solutions
   without G, use G = -AF/B (DR3 doc) via COALESCE in the screen query.
-- f_M = (a0 / parallax)^3 / P_yr^2 assumes the companion is dark (photocentre =
+- f_M = (a0 / parallax)^3 / P<sub>yr</sub>^2 assumes the companion is dark (photocentre =
   primary). A luminous companion shrinks the photocentre orbit, so this M2 is a
   lower bound in that case; a triple can mimic a massive dark companion.
 - M2 solves M2^3 = f_M (M1 + M2)^2.
@@ -1418,7 +1418,7 @@ The plan of section 2 (T-084); `summary.json` `post_hoc_dr4.t084`. The pre-regis
 post-hoc readouts are unchanged (checked: the summary is identical apart from `t084` and its parameters). 33
 survivors, 200 mocks each per model and sigma_sys, none not evaluable.
 
-| Model | sigma_sys (mas) | lambda | P(N >= 1) (binomial band) | p_s of 5296919570584886016 |
+| Model | sigma_sys (mas) | lambda | P(N >= 1) (binomial band) | p<sub>s</sub> of 5296919570584886016 |
 |---|---|---|---|---|
 | luminous_max | 0 | 0.025 | 0.025 (0.000-0.049) | 0.005 |
 | luminous_max | 0.02 | 0.125 | 0.118 (0.046-0.186) | 0.02 |
@@ -1429,7 +1429,7 @@ survivors, 200 mocks each per model and sigma_sys, none not evaluable.
 
 Reading fixed before the run (luminous_equal, sigma_sys 0.02 mas): **"the rule cannot exclude a coeval equal-split
 luminous companion across the survivors"** (P(N >= 1) = 0.39), as expected. Against the other expectations: the
-luminous_equal p_s for 5296919570584886016 (0.175-0.23) held; the luminous_max p_s for that source failed at both sigma_sys
+luminous_equal p<sub>s</sub> for 5296919570584886016 (0.175-0.23) held; the luminous_max p<sub>s</sub> for that source failed at both sigma_sys
 (0.005 at 0 and 0.02 at 0.02 mas, not below 0.005), and P(N >= 1) for luminous_max held at 0 (0.025) but failed at
 0.02 mas (0.118, not below 0.05; 11 sources nonzero), and the plan's
 argument that luminous_max would fall below 0.05 "from the rule's construction" was wrong: condition (iii) bounds each
@@ -1440,9 +1440,9 @@ the rule's error model (referee).
 pair of equal stars, the rule calls one or more survivors dark-consistent with probability 0.26-0.39, so the one
 observed is not unusual; under the dark model about 2.7 would be expected. The observed count of 1 discriminates
 neither way (Poisson-binomial P(N = 1) 0.15 all dark against 0.33 all luminous_equal at sigma_sys 0.02, referee).
-The null rests mostly on one source (5296919570584886016 gives half to five-eighths of lambda; the rule has power, dark p_s > 0.25, on
+The null rests mostly on one source (5296919570584886016 gives half to five-eighths of lambda; the rule has power, dark p<sub>s</sub> > 0.25, on
 4 of 33) and on an assumed sigma_sys: from 0 to 0.02 mas P(N >= 1) for luminous_max grows about fivefold. The binomial
-band ignores the 19-28 sources at p_s = 0 (with their 95% upper limits P(N >= 1) would reach 0.36-0.54, referee). The
+band ignores the 19-28 sources at p<sub>s</sub> = 0 (with their 95% upper limits P(N >= 1) would reach 0.36-0.54, referee). The
 truth is drawn from posteriors centred on selected data, so the dark power for the persisting source falls from 0.94
 (T-083, centred) to 0.62-0.69. No black-hole or discovery claim. Follow-up: measure the rule's error model on DR4
 AstroSpectroSB1 giants with a negligible companion light (rho should be 1), then rerun with that offset and scatter,
@@ -1454,18 +1454,18 @@ The plan of section 2 (T-085); `summary.json` `post_hoc_dr4.t085`. The pre-regis
 post-hoc readouts are unchanged (checked: the summary is identical apart from `t085` and its parameters).
 
 *Error model* (2,738 reference rows, all evaluated; 0.07% clipped from the fit): median rho − 1 = +0.017; s = −0.0066 (95%
-−0.0107 to −0.0024); delta = +0.0078 mas (0.0049 to 0.0108); s_z = 0.78 (0.74 to 0.81). Median rho − 1 by a0 S/N
+−0.0107 to −0.0024); delta = +0.0078 mas (0.0049 to 0.0108); s<sub>z</sub> = 0.78 (0.74 to 0.81). Median rho − 1 by a0 S/N
 tertile: +0.036, +0.018, +0.009. Reading 1: **"the rule's error model is not adequate (common parallax error
-delta)"** (delta above the 0.005 mas tolerance; s passes only by the tolerance on its point value; s_z passes).
+delta)"** (delta above the 0.005 mas tolerance; s passes only by the tolerance on its point value; s<sub>z</sub> passes).
 
 *Data* (reading 2): **"5296919570584886016 stays dark-consistent under the measured error model"**; it is the only
 dark-consistent survivor of 33, with the catalogue luminosity and with the luminosity rescaled to the corrected
 distance.
 
 *Survey* (reading 3, luminous_equal, catalogue luminosity): common-mode P(N >= 1) = 0.32 (per-source product 0.31;
-with the p_s = 0 upper limits 0.51): **"the rule cannot exclude a coeval equal-split luminous companion across the
+with the p<sub>s</sub> = 0 upper limits 0.51): **"the rule cannot exclude a coeval equal-split luminous companion across the
 survivors"**. Reported without a threshold: luminous_max 0.09 (rescaled luminosity 0.03); dark mean count 3.5
-(rescaled 4.5) against 1 observed; p_s of 5296919570584886016 0.175 (luminous_equal), 0.025 (luminous_max), 0.775
+(rescaled 4.5) against 1 observed; p<sub>s</sub> of 5296919570584886016 0.175 (luminous_equal), 0.025 (luminous_max), 0.775
 (dark).
 
 *Against the expectations stated before the run:* the source staying dark-consistent and the survey reading held; the
@@ -1477,16 +1477,16 @@ opposite of the survivors' median 0.946.
 The referee suggests the measured delta is a selection effect of the reference sample, not a parallax error (to be
 tested in T-086): rho − 1 falls with the K signal-to-noise ratio (+0.075, +0.046, +0.006 below 8, 8-15, above 15,
 referee) and falls towards the f cut (the proposed mechanism is not confirmed), and on the 1,186 rows with K S/N > 15
-(the survivors' regime) the fit gives s = −0.0027, delta = +0.0022 mas, s_z = 0.82, which would read "adequate"
-(referee). s_z < 1 depends on DR4's catalogue correlations (0.95 with them set to zero,
+(the survivors' regime) the fit gives s = −0.0027, delta = +0.0022 mas, s<sub>z</sub> = 0.82, which would read "adequate"
+(referee). s<sub>z</sub> < 1 depends on DR4's catalogue correlations (0.95 with them set to zero,
 referee), whose order T-083 checked against the data model but whose positive parallax-K correlation is unexplained; an
-s_z below 1 shrinks the survivors' errors and likely makes the rule more decisive (dark mean count 3.5-4.5 against
+s<sub>z</sub> below 1 shrinks the survivors' errors and likely makes the rule more decisive (dark mean count 3.5-4.5 against
 2.7-2.8 in T-084, which also used an independent 0.02 mas parallax error), so the survey numbers here are likely
-optimistic. 5296919570584886016's status does not hinge on s_z (its inner pair
+optimistic. 5296919570584886016's status does not hinge on s<sub>z</sub> (its inner pair
 is excluded in 99.8-100% of the T-082 draws). The common-mode term used only the bootstrap error of delta (0.0016
 mas), not a position-dependent zero-point scatter, so the clustering concern of 6k item 2 is still untested. No
 black-hole or discovery claim. Follow-up: the error model in the survivors' regime, with and without the
-correlations, with a separate per-source zero-point term, and readings 2 and 3 rerun with it and with s_z = 1 (T-086).
+correlations, with a separate per-source zero-point term, and readings 2 and 3 rerun with it and with s<sub>z</sub> = 1 (T-086).
 
 ### 5k. Post-hoc error model in the survivors' regime and rerun (2026-12-03, T-086)
 
@@ -1494,22 +1494,22 @@ The plan of section 2 (T-086); `summary.json` `post_hoc_dr4.t086`. The pre-regis
 post-hoc readouts are unchanged (checked: the summary is identical apart from `t086` and its parameters).
 
 *Matched rows:* 308 of 2,738 at the 16th percentile (K S/N >= 18.6, a0 S/N >= 40.7). Error model with the
-correlations: s = −0.0100 (95% −0.0171 to −0.0028), delta = +0.0178 mas (0.0070 to 0.0298), s_z = 0.80; without the
-correlations: s = −0.0097, delta = +0.0177 mas, s_z = 0.98; all rows without the correlations: s = −0.0059, delta =
-+0.0074 mas, s_z = 0.95. Reading 1: **"the rule's error model is not adequate (common parallax error delta)"** (s
+correlations: s = −0.0100 (95% −0.0171 to −0.0028), delta = +0.0178 mas (0.0070 to 0.0298), s<sub>z</sub> = 0.80; without the
+correlations: s = −0.0097, delta = +0.0177 mas, s<sub>z</sub> = 0.98; all rows without the correlations: s = −0.0059, delta =
++0.0074 mas, s<sub>z</sub> = 0.95. Reading 1: **"the rule's error model is not adequate (common parallax error delta)"** (s
 passes its 0.01 tolerance only on its point value, |s| = 0.00999; its interval excludes 0).
 
 *Data* (reading 2, primary model): **"5296919570584886016 does not stay dark-consistent under the matched error
 model"**; 0 of 33 survivors are dark-consistent, also without the per-source term (sigma_ps = 0).
 
-*Survey* (reading 3, luminous_equal, primary model): common-mode P(N >= 1) = 0.16 (product 0.17, with the p_s = 0
+*Survey* (reading 3, luminous_equal, primary model): common-mode P(N >= 1) = 0.16 (product 0.17, with the p<sub>s</sub> = 0
 upper limits 0.42): **"the rule cannot exclude a coeval equal-split luminous companion across the survivors"**.
-Without thresholds: luminous_max 0.045 (sigma_ps = 0: 0.03); dark mean count 2.09 (2.63); p_s of 5296919570584886016
+Without thresholds: luminous_max 0.045 (sigma_ps = 0: 0.03); dark mean count 2.09 (2.63); p<sub>s</sub> of 5296919570584886016
 0.105 (luminous_equal), 0.005 (luminous_max), 0.61 (dark). The survey still compares with T-082's observed 1, while the
 same model gives 0 on the data (`n_observed_t086_data`); under the dark model P(N >= 1) = 0.91, so 0 would be about a
 9% outcome (referee).
 
-*Against the expectations stated before the run:* s_z near 1 without the correlations (0.98) and the survey reading
+*Against the expectations stated before the run:* s<sub>z</sub> near 1 without the correlations (0.98) and the survey reading
 held; reading 1 ("adequate" expected), the source staying dark-consistent, and the dark mean count back near 2.7 (2.09
 with sigma_ps, 2.63 without) failed.
 
@@ -1633,7 +1633,7 @@ One run (`python -m astrolab run 001`, 570.6 s, commit 664c84b); each of the fiv
 VizieR `II/335/galex_ais`, 1.5 deg): 6,947 rows, 684,213 bytes, not truncated, all 13 columns. The plan expected
 20,000-45,000 rows: GALEX AIS coverage of this field is sparse. Gaia DR3 window: counted 15,051 rows (15,052 returned
 with the source); 6 arcsec neighbour cone: 0 rows; GSP-Spec: 1 row; Mamajek's table: 55,680 bytes, "Version
-2022.04.16". Window extinction medians (14,237 stars): A_G 0.280, E(BP − RP) 0.152; the source's own: 0.445, 0.235.
+2022.04.16". Window extinction medians (14,237 stars): A<sub>G</sub> 0.280, E(BP − RP) 0.152; the source's own: 0.445, 0.235.
 The earlier post-hoc readouts are unchanged, and so are the other result files except the run records: `run_info.json`
 and `provenance.json` changed; `provenance.json` gained the T-094 query entries and lost T-089's GALEX and SIMBAD query
 entries, because the frozen `catalogue_record.json` is now read instead of queried (that file keeps its own endpoints,
@@ -1641,7 +1641,7 @@ row counts and reply lines, not the request URLs). `catalogue_record.json` is no
 
 *Readings (as registered, mechanical).*
 - (a) **"NUV excess relative to the single-giant locus"**: the source's NUV − G is 7.73; n = 20 comparison giants
-  (covered; 17 non-detections, 3 clean detections), p = 0 and p_det = 0. The three detections have NUV − G 9.07, 9.57
+  (covered; 17 non-detections, 3 clean detections), p = 0 and p<sub>det</sub> = 0. The three detections have NUV − G 9.07, 9.57
   and 9.96 (from the frozen per-star rows), so the source is at least 1.3 mag bluer; with 17 of 20 non-detected the
   locus median and percentiles are not defined (stored as null). Two giants sharing a GUVcat match (NUV − G 8.1 and 8.6)
   and one flagged detection were dropped as registered.
@@ -1650,7 +1650,7 @@ row counts and reply lines, not the request URLs). `catalogue_record.json` is no
   flame_x1.3 "not evaluable" (0 and 1 templates); *source*: all four "not evaluable" (fewer than 10 templates, or the
   percentile a non-detection). In the one evaluable cell (window, flame_x0.7, m = 1.46 Msun per member) the dwarf kind
   (12 templates, none non-detected) gives a faint-side pair NUV of 19.35 against the threshold 19.03
-  (NUV_obs − 2 e_NUV), so it does not exclude; its central prediction is 18.46, 0.76 mag brighter than the observed
+  (NUV_obs − 2 e<sub>NUV</sub>), so it does not exclude; its central prediction is 18.46, 0.76 mag brighter than the observed
   19.22; the evolved kind is "not evaluable" (percentile a non-detection). Summary: **"not evaluable"** (the registered
   rule: any non-evaluable window cell makes the summary "not evaluable"; see 6q item 2).
 - (c) **"no other Gaia DR3 source within 6 arcsec"**.
@@ -1671,18 +1671,18 @@ exposure; read flagged, FUV exposed for 189 s).
   (a) are coverage artefacts. The frozen readings are left as computed.
 - (a)'s excess is large in size (the source is at least 1.3 mag bluer than every detected locus giant, whose NUV of
   21.3-21.8 lies beyond the AIS depth of about 20.8 and is therefore biased bright) but weak in probability: the source
-  ranks first of 21 (about 0.048), and p_det rests on 3 detections. GALEX artifact flags are common in this field
+  ranks first of 21 (about 0.048), and p<sub>det</sub> rests on 3 detections. GALEX artifact flags are common in this field
   (96 of 234 covered matches have Nafl ≠ 0: 30 with Nafl = 1, 51 with Nafl = 17, 15 with other values) and flagged stars' NUV − G look like clean ones, but flagged comparison stars are dropped while
-  the source is kept. Working against an excess: the source's larger A_G (0.445 against the window's 0.28). Working
+  the source is kept. Working against an excess: the source's larger A<sub>G</sub> (0.445 against the window's 0.28). Working
   for it: the source's lower metallicity ([M/H] −0.17 / −0.47; the comparison giants' [M/H] are not stored).
 - The excess has the size of the hypothesised pair: removing a giant at NUV ≳ 21 leaves about 19.3-19.5, near the
   faint-side pair prediction of 19.35. That match holds only for the faint-side prediction of the lightest key pair
   (2 × 1.46 Msun); its central prediction (18.46) and the heavier keys would over-produce the NUV. Competing explanations are chromospheric Mg II emission (an active giant) and
   metallicity; neither is tested here.
-- (b)'s "not excluded" rests on stacked conservative choices (6q item 5): DM_far ignores the −0.061 mas DR4 parallax
-  bias and subtracts 2σ (+0.46 mag, about 0.35 of it from ignoring the bias), M_G,faint adds +0.22 and the 97.7th percentile
+- (b)'s "not excluded" rests on stacked conservative choices (6q item 5): DM<sub>far</sub> ignores the −0.061 mas DR4 parallax
+  bias and subtracts 2σ (+0.46 mag, about 0.35 of it from ignoring the bias), M<sub>G,faint</sub> adds +0.22 and the 97.7th percentile
   +0.21. Centrally the 2 × 1.46 Msun pair would be at NUV 18.46, 0.76 mag brighter than observed, i.e. excluded; so
-  whether it is excluded rests mainly on whether DR4's tentative parallax bias is real. The margin is thin: with the bias correction applied (DM_far from ϖ_s − 2σ_ϖ, 12.01 instead of 12.38) the faint-side pair NUV becomes 18.99 against the threshold 19.035, excluded by only about 0.05 mag (post hoc, our arithmetic from the stored numbers). The heavier M2 keys could not
+  whether it is excluded rests mainly on whether DR4's tentative parallax bias is real. The margin is thin: with the bias correction applied (DM<sub>far</sub> from ϖ<sub>s</sub> − 2σ_ϖ, 12.01 instead of 12.38) the faint-side pair NUV becomes 18.99 against the threshold 19.035, excluded by only about 0.05 mag (post hoc, our arithmetic from the stored numbers). The heavier M2 keys could not
   be evaluated, partly because Mamajek's masses are not monotonic in Teff (6q item 4).
 - Honest summary (post hoc): in this record the source shows an NUV excess of at least 1.3 mag over the single-giant
   locus, comparable to the faint-side prediction (19.35) for the lightest key pair (2 × 1.46 Msun; the central prediction
@@ -1701,7 +1701,7 @@ from the cache (the same requests); the ESP-CS activity row was queried (1 row);
 T-094's (their record stays in commit e05105d and in `nuv_record.json`).
 
 *Coverage.* Three GALEX fields; all 6,947 rows' r.fov agree with the distance to their field centre (median |Δ| 3 ×
-10⁻⁷ deg, 99th percentile 9 × 10⁻⁷ deg); the 99.9th percentile of r.fov is 0.5496, so R_cut = 0.55 deg and R_edge =
+10⁻⁷ deg, 99th percentile 9 × 10⁻⁷ deg); the 99.9th percentile of r.fov is 0.5496, so R<sub>cut</sub> = 0.55 deg and R<sub>edge</sub> =
 0.53 deg (margin 0.02 deg). Mamajek version 2022.04.16; A7V and A3V dropped by the monotonic rule.
 
 *Known-answer check:* **"failed (2 of 29 unmatched)"** (allowance max(1, floor(0.05 × 29)) = 1). The two unmatched
@@ -1988,7 +1988,7 @@ sample (T-079).
 2. *delta is independent per mock and per source*, while a bias-model error is common-mode (all corrections about
    −0.06 mas) and would cluster false positives. **Accepted**: T-085 (common-mode case).
 3. *The rho offset is not modelled* (median rho of the 33 is 0.946, 28 below 1). **Accepted**: T-085.
-4. *Effectively a one-source test*: dark p_s > 0.25 on 4 of 33; 5296919570584886016 gives 0.23 of lambda 0.46; without
+4. *Effectively a one-source test*: dark p<sub>s</sub> > 0.25 on 4 of 33; 5296919570584886016 gives 0.23 of lambda 0.46; without
    it P(N >= 1) for luminous_equal is 0.21 (0.02 mas) and 0.10 (0). **Noted** (5i).
 5. *The count of 1 does not discriminate*: P(N = 1) 0.148 all dark against 0.327 all luminous_equal (sigma_sys 0.02),
    P(N <= 1) 0.18 against 0.94. **Noted** (5i: not evidence either way).
@@ -1996,14 +1996,14 @@ sample (T-079).
    observed a0: the dark power for the persisting source falls to 0.62-0.69; net direction not established. **Accepted
    as a limitation.**
 7. *lum_flame's distance*: if FLAME used the uncorrected parallax, L for 5296919570584886016 is high by about 1.38
-   (0.14 dex, above the assumed 0.1 dex), biasing p_s up. **Accepted**: T-085 (giant luminosity consistent with the
+   (0.14 dex, above the assumed 0.1 dex), biasing p<sub>s</sub> up. **Accepted**: T-085 (giant luminosity consistent with the
    corrected distance).
 8. *Code*: no sign or formula bug; seeds distinct; but the models are unpaired (no common random numbers: luminous_max
    above luminous_equal for 5272116340604356736 and 5616598899870232704 at the 1-2/200 level, noise); the binomial band
-   gives zero width at p_s = 0 (19-28 sources; with 95% upper limits P(N >= 1) 0.36-0.54); lg does not scale with the
+   gives zero width at p<sub>s</sub> = 0 (19-28 sources; with 95% upper limits P(N >= 1) 0.36-0.54); lg does not scale with the
    drawn parallax or delta; the truth keeps the unclipped eccentricity draw; a coeval member at M1 would itself be
    evolving, so luminous_max is not strictly the brightest. **Noted**; pairing and the band in T-085.
-9. *Expectations*: luminous_equal held; luminous_max's p_s for 5296919570584886016 failed at both sigma_sys and its
+9. *Expectations*: luminous_equal held; luminous_max's p<sub>s</sub> for 5296919570584886016 failed at both sigma_sys and its
    P(N >= 1) at 0.02 mas, and the "from the rule's construction"
    argument was wrong (2.3% per source, not over 33; sigma_sys outside the rule's model). **Accepted** (5i).
 10. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742 (zero-point residuals about 0.015 mas);
@@ -2017,12 +2017,12 @@ sample (T-079).
 
 ### 6l. Referee of the measured error model (independent subagent, 2026-12-03, T-085)
 
-1. *s_z = 0.78 comes from the catalogue correlations*: sigma_rho is a median 1.18 times larger with `corr_vec` than
-   with it zeroed, and s_z is 0.95 with the correlations zeroed (s, delta barely move); the parallax-K correlation
-   (median +0.24) drives it. If the order were wrong, s_z < 1 would be an artefact that makes the rule about 22% more
+1. *s<sub>z</sub> = 0.78 comes from the catalogue correlations*: sigma_rho is a median 1.18 times larger with `corr_vec` than
+   with it zeroed, and s<sub>z</sub> is 0.95 with the correlations zeroed (s, delta barely move); the parallax-K correlation
+   (median +0.24) drives it. If the order were wrong, s<sub>z</sub> < 1 would be an artefact that makes the rule about 22% more
    decisive. **Accepted as a limitation**: the order was checked against the DR4 data model in T-083 (verbatim), but
-   the positive parallax-K correlation is unexplained; s_z = 1 and zeroed correlations in T-086.
-2. *s_z is measured on rho but applied to all parameters* (it also narrows the parallax-free M2 posterior).
+   the positive parallax-K correlation is unexplained; s<sub>z</sub> = 1 and zeroed correlations in T-086.
+2. *s<sub>z</sub> is measured on rho but applied to all parameters* (it also narrows the parallax-free M2 posterior).
    **Accepted**: T-086.
 3. *The common-mode term is not common-mode in practice*: delta_sd_boot (0.0016 mas) is the error of the mean, not a
    zero-point variation with position, magnitude and colour (about 0.01-0.02 mas); P(N >= 1) common (0.32) is about the
@@ -2032,7 +2032,7 @@ sample (T-079).
 5. *Reading 1's tolerance uses the point value of s* (its interval reaches −0.0107). **Noted** (5j states it).
 6. *delta is most likely a K-noise selection effect*: rho − 1 by K S/N +0.075, +0.046, +0.006 and falling towards the
    f cut (an Eddington-type bias through K in rho's denominator); f < 0.01 gives s = −0.021, delta = +0.023 mas;
-   K S/N > 15 (1,186 rows) gives s = −0.0027 [−0.0070, +0.0011], delta = +0.0022 [−0.0024, +0.0066] mas, s_z = 0.82,
+   K S/N > 15 (1,186 rows) gives s = −0.0027 [−0.0070, +0.0011], delta = +0.0022 [−0.0024, +0.0066] mas, s<sub>z</sub> = 0.82,
    "adequate". **Accepted** (5j); the matched regime in T-086.
 7. *The reference sample is not representative* (small a0 and K, low S/N, selected on rho's denominator). **Accepted**:
    T-086.
@@ -2040,7 +2040,7 @@ sample (T-079).
    M2 > 3 Msun survivors with luminous inner companions. **Accepted** (5j).
 9. *5296919570584886016 is robust to this* (inner pair excluded in 99.8-100% of T-082 draws for all four M1).
    **Noted** (5j).
-10. *Minor*: M_G without extinction; the eccentricity cut implicit through NULL arithmetic; seeds could collide in
+10. *Minor*: M<sub>G</sub> without extinction; the eccentricity cut implicit through NULL arithmetic; seeds could collide in
     principle (not among the 33); mock truth from the unscaled block while the noise is scaled. **Noted.**
 11. *Expectations*: the source and the survey reading held; s's size, the failing part, the direction of the correction
     and the sign of the reference rho failed. **Accepted** (5j).
@@ -2073,7 +2073,7 @@ sample (T-079).
    against 0.010 with it; pushes towards failing (iii), small next to the shift); reading 1's s passes by 3e-6 under the
    tolerance; `n_observed` reports T-082's 1 while reading 2 gives 0; matching on a0 S/N does not control parallax
    (design flaw). **Accepted** (5k states the tolerance edge and both counts; the design in T-087).
-6. *Expectations*: s_z without correlations and the survey reading held; reading 1, the source and the dark count
+6. *Expectations*: s<sub>z</sub> without correlations and the survey reading held; reading 1, the source and the dark count
    failed; the stated risk was the added variance, but the shift alone also breaks (iii). **Accepted** (5k).
 7. *Reading 3 is nearly moot*: the same model observes 0; under the dark null 0 is about a 9% outcome. **Noted** (5k).
 8. *Literature* (from memory, unverified): Lindegren et al. arXiv:2012.01742; Riess et al. 2012.08534; Zinn 2101.07252;
@@ -2192,18 +2192,18 @@ We verified items 1, 2, 4 and 5 against the code and the frozen record.
 4. *Mamajek's mass interpolation is non-monotonic* (verified: Msun 1.75 at 7400 K, 1.77 at 7760 K, 1.81 at 7590 K;
    1.86 at 8600 K, 1.88 at 8100 K), producing jumps ((BP − RP)_0 0.305 at m = 1.813 against 0.135 at m = 1.853), which
    is why the flame_x1.3 cells have few templates. **Accepted**: fixed in T-096.
-5. *(b)'s threshold stacks conservative choices*: DM_far ignores the −0.061 mas DR4 parallax-bias correction and
-   subtracts 2σ (+0.46 mag, about 0.35 of it from ignoring the bias), M_G,faint (+0.22), the 97.7th percentile (+0.21).
+5. *(b)'s threshold stacks conservative choices*: DM<sub>far</sub> ignores the −0.061 mas DR4 parallax-bias correction and
+   subtracts 2σ (+0.46 mag, about 0.35 of it from ignoring the bias), M<sub>G,faint</sub> (+0.22), the 97.7th percentile (+0.21).
    Centrally the 1.46 Msun pair would be at NUV 18.46, 0.76 mag brighter than observed: excluded centrally. "Not
-   excluded" rests mainly on whether the tentative DR4 parallax bias is real. The margin is thin: with the bias correction applied (DM_far from ϖ_s − 2σ_ϖ, 12.01 instead of 12.38) the faint-side pair NUV becomes 18.99 against the threshold 19.035, excluded by only about 0.05 mag (post hoc, our arithmetic from the stored numbers). **Accepted**, reported post hoc (5o).
-6. *Minor*: template M_G from raw DR3 parallaxes (zero-point about −0.02 mas, about 0.1 mag); no AB/Vega issue (the
+   excluded" rests mainly on whether the tentative DR4 parallax bias is real. The margin is thin: with the bias correction applied (DM<sub>far</sub> from ϖ<sub>s</sub> − 2σ_ϖ, 12.01 instead of 12.38) the faint-side pair NUV becomes 18.99 against the threshold 19.035, excluded by only about 0.05 mag (post hoc, our arithmetic from the stored numbers). **Accepted**, reported post hoc (5o).
+6. *Minor*: template M<sub>G</sub> from raw DR3 parallaxes (zero-point about −0.02 mas, about 0.1 mag); no AB/Vega issue (the
    comparison is empirical NUV − G); the shared-match logic is correct. **Noted**.
 7. *Systematics*: (a)'s excess is large in size (the source at least 1.3 mag bluer than the giant locus; the 3
-   detections at the survey limit, Eddington-biased bright) but weak in probability (rank 1 of 21, about 0.048; p_det
+   detections at the survey limit, Eddington-biased bright) but weak in probability (rank 1 of 21, about 0.048; p<sub>det</sub>
    from 3 detections). Artifact flags are common in this field (96 of 234 covered matches have Nafl ≠ 0: 30 with Nafl = 1, 51 with Nafl = 17, 15 with other values) and flagged
    stars' NUV − G look like clean ones, though flagged comparison stars are dropped while the source is kept (an asymmetry); the source lies
    near the r.fov edge (0.46 deg). Metallicity: the source's [M/H] is −0.17 / −0.47 and more metal-poor giants are
-   brighter in NUV; the comparison giants' [M/H] are not stored. The source's higher A_G (0.445 against the window's
+   brighter in NUV; the comparison giants' [M/H] are not stored. The source's higher A<sub>G</sub> (0.445 against the window's
    0.28) works against the excess. The excess has the size of the hypothesised pair: subtracting a giant at NUV ≳ 21
    leaves about 19.3-19.5, near the faint-side pair prediction 19.35; competing explanations: chromospheric Mg II
    emission, metallicity. **Accepted** (5o).
@@ -2303,13 +2303,13 @@ and 4 against the record and the cached reply.
 - *2026-12-03 (T-084 referee):* measure the rule's error model (rho offset and scatter beyond the formal errors,
   including a common-mode parallax-bias error) on DR4 AstroSpectroSB1 giants with a small mass function by a
   server-side query, then rerun the survey null with that error model, paired models (common random numbers), upper
-  limits for p_s = 0 and a giant luminosity consistent with the corrected distance (T-085). *Done 2026-12-03 (5j): the
+  limits for p<sub>s</sub> = 0 and a giant luminosity consistent with the corrected distance (T-085). *Done 2026-12-03 (5j): the
   model is "not adequate" on delta, most likely a selection effect of the reference sample; 5296919570584886016 stays
   dark-consistent; the survey still "cannot exclude".*
 
 - *2026-12-03 (T-085 referee):* the error model on reference rows matched to the survivors' K and a0 S/N, with and
   without the catalogue correlations, rho-only scaling instead of all parameters, a separate per-source
-  (position-dependent) zero-point scatter, and readings 2 and 3 rerun with it and with s_z = 1 (T-086). *Done
+  (position-dependent) zero-point scatter, and readings 2 and 3 rerun with it and with s<sub>z</sub> = 1 (T-086). *Done
   2026-12-03 (5k): 5296919570584886016 does not stay dark-consistent under the matched model, but the change is not
   robust (a delta extrapolated beyond the matched parallaxes, probably a selection effect).*
 

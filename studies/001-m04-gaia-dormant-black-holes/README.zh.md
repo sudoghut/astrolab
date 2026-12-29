@@ -170,18 +170,18 @@ f_M = (a0/parallax)^3 / P^2 与他们基于 a1 的 f_M 是同一个量（该解�
 DR4 解的目标，用其发表的 M1 在主解上得到 M2 > 3 Msun；缺失的目标在这一部分中
 列为"无法评估"。这一部分要通过，3 个目标中至少 2 个必须可评估；少于 2 个时，S1-DR4 为"无法评估"（绝不因缺数据而算通过）。
 
-**S2-DR4。** 在 El-Badry et al. (2024) 的 21 个候选体中，N_eval 是可解析且有
+**S2-DR4。** 在 El-Badry et al. (2024) 的 21 个候选体中，N<sub>eval</sub> 是可解析且有
 天体测量类型 DR4 解的那些；候选体的主解满足筛选
 切割（天体测量类型、视差信噪比（S/N, signal-to-noise ratio）> 5、f_M > 0.25 Msun；含义与 DR3 上的 `in_screen` 相同）即算通过，
 在获取的解上评估，因此 S2-DR4 不依赖于获取筛选结果。
-通过：N_eval >= 15 且通过数 >= ceil(0.9 N_eval)。N_eval < 15："无法评估"。星表
+通过：N<sub>eval</sub> >= 15 且通过数 >= ceil(0.9 N<sub>eval</sub>)。N<sub>eval</sub> < 15："无法评估"。星表
 召回率（21 个中有多少有任何 DR4 解）单独报告。与 DR3 一样，这项检验
 很弱（DR3 上最弱的 f_M 为 0.41，切割为 0.25）。
 
 **V-DR4（对照上的否决）。** 对照（controls）：BH1、BH2、BH3 与 21 个中子星候选体。对照的主解
 被 (i) 或 (ii) 否决时，该对照即被否决。没有 DR4 解或
-未解析的对照列出但不计数；N_ctrl 是计入的数目。通过：N_ctrl >= 15 且计入的对照
-无一被否决；N_ctrl < 15："无法评估"。同时报告视向速度否决适用的计入对照数目
+未解析的对照列出但不计数；N<sub>ctrl</sub> 是计入的数目。通过：N<sub>ctrl</sub> >= 15 且计入的对照
+无一被否决；N<sub>ctrl</sub> < 15："无法评估"。同时报告视向速度否决适用的计入对照数目
 （DR3 上为 23 个中的 4 个）：少于 5 时，检验的视向速度部分
 报告为弱。对照被否决意味着否决规则在 DR4 上失效；予以报告，不
 重新调参。
@@ -228,7 +228,7 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - *(b) 视差分支*：DR4 轨道与 DR4 M1，视差分别加 +delta 与 -delta（`plx_shift_mas` = 0.03 mas：DR4 视差比 DR3 中位小 0.03 mas，
   所以 +delta 朝 DR3 方向移动；两个符号都计算；f_M 与视差的 -3 次方成正比）。读数：每种偏移下 M2 > 3 的匹配幸存候选数与 F-DR4 `persists` 数；BH1、BH2、BH3
   在每种偏移下的中心值 M2，以及 BH1、BH2 用 DR3 视差时的中心值 M2。
-- *(c) 外部 M1 分支*：对按本研究现有规则标为巨星的匹配幸存候选（DR4 FLAME 半径 > 3 Rsun，或 M_G < 3 且 BP-RP > 0.9），
+- *(c) 外部 M1 分支*：对按本研究现有规则标为巨星的匹配幸存候选（DR4 FLAME 半径 > 3 Rsun，或 M<sub>G</sub> < 3 且 BP-RP > 0.9），
   M1 分别取 `giant_m1` 中的每个值（1.0 与 1.5 Msun），用 DR4 轨道。读数：每个取值下 M2 > 3 的 F-DR4 `persists` 数；
   以及 M2 > M1（DR4 轨道与 M1）的 `persists` 数。
 - *(d) 视向速度的信息量*：视向速度否决适用的对照或幸存候选，若其 `all_source_rvs.grvs_mag` <= `rv_grvs_max`（12.0，
@@ -327,8 +327,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   或论文的 M1（BH3）。
 - *与暗伴星相容（现在固定的规则，来自审稿）：* (i) rho 的 2.3-97.7% 区间包含 1；(ii) 对每个可用的 M1，不依赖视差的 M2 中位数都大于 M1；
   (iii) 逐次抽样、对每个可用的 M1，发光成分比例 beta = B (1 − rho)（B = M2 / (M1 + M2)）小于由两颗 M2/2 主序星组成的内层双星会给出的比例
-  beta_pair = L_pair / (L_pair + L_giant)（L_pair = 2 (M2/2)^4 Lsun，热光度，粗略的主序关系；对冷巨星而言相对 G 波段是保守的；L_giant = `ap_xp.lum_flame`）的
-  抽样至少占 97.725%。三条都须成立。（同日按双闸审查修订，仍在运行之前：初稿只用中位数 M2 与 FLAME 的 M1。）L_giant 依赖距离，所以 (iii) 不是不依赖视差的，
+  beta_pair = L<sub>pair</sub> / (L<sub>pair</sub> + L<sub>giant</sub>)（L<sub>pair</sub> = 2 (M2/2)^4 Lsun，热光度，粗略的主序关系；对冷巨星而言相对 G 波段是保守的；L<sub>giant</sub> = `ap_xp.lum_flame`）的
+  抽样至少占 97.725%。三条都须成立。（同日按双闸审查修订，仍在运行之前：初稿只用中位数 M2 与 FLAME 的 M1。）L<sub>giant</sub> 依赖距离，所以 (iii) 不是不依赖视差的，
   其不确定度也没有传播。rho 非有限或视差 ≤ 0 的抽样会被去掉并记录数目（`n_ok`）；在 (iii) 中被去掉的抽样算作未排除（比例对全部抽样计算）；
   没有有效抽样的源为"不可评估"；没有 `lum_flame` 的源不能满足 (iii)。
 - *已知答案（BH3）。* 用论文的 M1（0.76）：若 rho 的区间包含 1，且不依赖视差的 M2 与 32.70 相差在 2 sigma_paper 之内，则通过（32.70 是原论文的值，与 R3 相同；DR4 论文的 31.11
@@ -386,18 +386,18 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   真实的 a0 = a (B − beta) 乘以真实视差，K 由开普勒定律得到（与 T-083 相同）。观测值是真值加上从带下限的协方差子块中抽的一次噪声，再加一个视差系统项
   delta ~ N(0, sigma_sys)（偏差改正误差），sigma_sys 取 {0, 0.02} mas。每个模拟像数据一样经过 `rho_mc`（4,000 次抽样、星表的 `lum_flame`、同样的四个 M1）与 `dark_consistency`。
 - *规模。* 每个幸存候选、每种模型、每个 sigma_sys 取 200 个模拟（`PARAMS["post_hoc"]["t084_n_mocks"]`）：共 39,600 次规则评估（几分钟），只用缓存，没有新查询。
-- *读数。* 对每种模型与 sigma_sys：可评估模拟中被判为相容的比例 p_s（报告不可评估的个数），期望个数 lambda = sum p_s，以及 P(N >= 1) = 1 − prod (1 − p_s)，与观测到的 1 个比较。
+- *读数。* 对每种模型与 sigma_sys：可评估模拟中被判为相容的比例 p<sub>s</sub>（报告不可评估的个数），期望个数 lambda = sum p<sub>s</sub>，以及 P(N >= 1) = 1 − prod (1 − p<sub>s</sub>)，与观测到的 1 个比较。
 - *两种发光模型给出合理发光伴星的范围*（luminous_max 是亮端，luminous_equal 是成员最少时的暗端；成员更多或含白矮星时还会更暗）。每个 luminous_max 配置都至少与规则自身所设的双星一样亮，
   所以按规则的构造（条件 (iii)），预期它的 P(N >= 1) 低于 0.05，这对一般的发光伴星说明不了什么；它只报告，不设门槛。
 - *现在固定解读*（luminous_equal，sigma_sys = 0.02 mas；运行之前按第一闸第 3 轮意见修订）：若 P(N >= 1) >= 0.05，则"在全部幸存候选上，规则不能排除同龄、等质量拆分的发光伴星"；否则
   "即使是同龄、等质量拆分的发光伴星，也不太可能产生这个相容源（P < 0.05）"；没有可评估的源时为"不可评估"。暗模型同样能产生观测到的个数，所以两种结果都不是暗伴星的证据。
   luminous_max 与 sigma_sys = 0 只报告，不设门槛。鉴于 T-083（光度约为双星 0.42 的等质量三星低于 ×0.5 那一点的 0.11），"不能排除"在运行之前几乎是确定的；全样本零假设增加的是数字：
-  lambda 与其他幸存候选的 p_s、对 sigma_sys 与后验抽取真值的稳健性，以及范围的 luminous_max 一端。P(N >= 1) 还会在每个 p_s 移动其二项误差（± sqrt(p (1 − p) / n)）后再报告一次，
+  lambda 与其他幸存候选的 p<sub>s</sub>、对 sigma_sys 与后验抽取真值的稳健性，以及范围的 luminous_max 一端。P(N >= 1) 还会在每个 p<sub>s</sub> 移动其二项误差（± sqrt(p (1 − p) / n)）后再报告一次，
   以便看出接近门槛的读数是否脆弱。
 - *写作之前已看到的。* T-082（一个相容源：5296919570584886016，M2 3.34 M☉，M1 1.54 M☉）与 T-083（它的 1.11 M☉ 等质量三星有 0.49 的模拟通过；光度为规则所设一半的双星 0.11，与规则所设相同的 0.005）。数据中 33 个幸存候选有 25 个满足 (ii)。
-- *预期（现在写明）。* 对 M2 不超过 2 M1 的幸存候选，luminous_max 是一颗星（M2 <= M1）或一颗 M1 的星加余量，至少与规则所设双星一样亮，p_s 约为 0。对 5296919570584886016，
-  luminous_max 是两颗 1.54 M☉（c = 2）加一颗 0.26 M☉，光度约为双星的 1.44 倍，所以 p_s 低于 T-083 在 ×1 处的 0.005；预期 luminous_max 的 P(N >= 1) 低于 0.05（"不太可能"），
-  不过 M2 较小或巨星较亮的后验抽样可能使它升高。luminous_equal：三颗 1.11 M☉，c 约 1.44，光度约为双星的 0.42，所以该源 p_s 约 0.1–0.3，P(N >= 1) 高于 0.05。
+- *预期（现在写明）。* 对 M2 不超过 2 M1 的幸存候选，luminous_max 是一颗星（M2 <= M1）或一颗 M1 的星加余量，至少与规则所设双星一样亮，p<sub>s</sub> 约为 0。对 5296919570584886016，
+  luminous_max 是两颗 1.54 M☉（c = 2）加一颗 0.26 M☉，光度约为双星的 1.44 倍，所以 p<sub>s</sub> 低于 T-083 在 ×1 处的 0.005；预期 luminous_max 的 P(N >= 1) 低于 0.05（"不太可能"），
+  不过 M2 较小或巨星较亮的后验抽样可能使它升高。luminous_equal：三颗 1.11 M☉，c 约 1.44，光度约为双星的 0.42，所以该源 p<sub>s</sub> 约 0.1–0.3，P(N >= 1) 高于 0.05。
 - *没有模拟的。* M1 的误差（真值中 M1 固定为基准值）；G 波段光度（对冷巨星与更热的主序伴星，G 波段光度比大于热光度比，所以用热光度的零假设偏暗，偏向"不能排除"）；红团簇（red clump）巨星的初始质量可能高于现在的 M1（在红巨星支上损失了质量），
   这会允许稍重、更亮的成员（同样偏向"不能排除"）；
   谱线混合（K 被压低）；含白矮星的内层伴星与更高的重数（更暗）；巨星的年龄比 tau(M1) 多出主序后的时间，且 1–1.5 M☉ 的 L_TAMS / L_ZAMS 约为 2–2.5，所以接近 M1 的成员（以及 luminous_equal 中 1.11 M☉ 的成员）比模型略亮（对两种发光模型都偏向"不太可能"）；
@@ -408,30 +408,30 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 
 不是判据；预注册的内容都不变。它回应 T-084 的审稿意见（6k 第 1–3、7、8、11 条）：T-084 假定了视差改正误差（sigma_sys = 0.02 mas，各源独立）；这里实测规则的误差模型。
 
-- *参考样本（新查询，先计数）。* 伴星光可忽略、因而 rho 应为 1 的 DR4 AstroSpectroSB1 巨星：`parallax / parallax_error > 10`、`bp_rp > 0.9`、用改正后视差算出的 M_G < 2、
+- *参考样本（新查询，先计数）。* 伴星光可忽略、因而 rho 应为 1 的 DR4 AstroSpectroSB1 巨星：`parallax / parallax_error > 10`、`bp_rp > 0.9`、用改正后视差算出的 M<sub>G</sub> < 2、
   用天体测量倾角的质量函数 f / sin³ i = FSPEC (1 − e²)^1.5 |K|³ P / |sin i|³ < 0.02 M☉（即 M2³ / (M1 + M2)² < 0.02：M1 约 1.5 M☉ 时伴星低于约 0.5 M☉，beta / B 低于约 0.005）、
   偏心率有拟合值（非 NULL），并取固定的 1/11 子样本 `MOD(source_id, 11) = 0`。服务器计数（2026-12-03，异步）：不取子样本 29,315 行，取子样本 **2,738** 行（含相关向量约 3 MB；见第 3 节表）。
   （在取任何一行之前按第一闸意见修订：初稿对 f 的截断没有除以 sin³ i，限制不了 M2，会放进带 1 M☉ 发光伴星的近正向系统；当时计数为 48,335 行，1/23 子样本 2,080 行。）列：AstroSpectroSB1 的 14 个参数及其误差、
   `bit_index`、`correlations`、`tentative_parallax_bias`、G、BP − RP。
 - *测量。* 对每一行，`rho_mc`（1,000 次抽样，同样的偏差改正与 0.007 mas 下限）给出 rho 的中位数与 sigma_rho（16–84% 宽度的一半）；z = (rho − 1) / sigma_rho。
   用加权最小二乘拟合 rho − 1 = s + delta / parallax_c（权重 1 / sigma_rho²，排除相对中位数 |z| > 5 的行并报告排除比例），测出尺度偏移 s（K 或 a0 的）与共同的视差误差
-  delta = parallax_true − parallax_c；超出的散布为残差 z 的 s_z = 1.4826 MAD。95% 区间来自对行的 200 次自助重抽样（bootstrap）（沿用全样本的剔除掩码）。
+  delta = parallax_true − parallax_c；超出的散布为残差 z 的 s<sub>z</sub> = 1.4826 MAD。95% 区间来自对行的 200 次自助重抽样（bootstrap）（沿用全样本的剔除掩码）。
   另按 a0 / sigma_a0 的三分位报告 rho − 1 的中位数，因为按显著性或在 f 截断附近按 K 的选择可能使 rho 有偏。
 - *现在固定的解读。*
-  1. 误差模型：每一部分若其 95% 区间包含 0，或在实用容差内（|s| <= 0.01，|delta| <= 0.005 mas），即为通过，另须 s_z <= 1.2；全部通过则"规则的误差模型是充分的"，否则"规则的误差模型不充分"，并指出哪些部分不满足。
-  2. 数据：用测得的模型（含下限的子块乘以 s_z²，改正后视差的均值移动 delta 并加入 delta 的自助散布，rho 除以 1 + s）、星表的 `lum_flame`，对 33 个幸存候选重新套用 T-082 规则：
+  1. 误差模型：每一部分若其 95% 区间包含 0，或在实用容差内（|s| <= 0.01，|delta| <= 0.005 mas），即为通过，另须 s<sub>z</sub> <= 1.2；全部通过则"规则的误差模型是充分的"，否则"规则的误差模型不充分"，并指出哪些部分不满足。
+  2. 数据：用测得的模型（含下限的子块乘以 s<sub>z</sub>²，改正后视差的均值移动 delta 并加入 delta 的自助散布，rho 除以 1 + s）、星表的 `lum_flame`，对 33 个幸存候选重新套用 T-082 规则：
      "在测得的误差模型下，5296919570584886016 仍与暗伴星相容"、"不再相容"或"不可评估"；并报告相容的幸存候选个数。
-  3. 全样本：T-084 的 luminous_equal 零假设，模拟中加入测得的模型（观测 a0 乘以 (1 + s)，含下限的噪声乘以 s_z，第 k 个模拟中所有源共享一个 delta_k ~ N(delta, 其自助散布)），
+  3. 全样本：T-084 的 luminous_equal 零假设，模拟中加入测得的模型（观测 a0 乘以 (1 + s)，含下限的噪声乘以 s<sub>z</sub>，第 k 个模拟中所有源共享一个 delta_k ~ N(delta, 其自助散布)），
      每个模拟都用与读数 2 中数据相同的改正后规则分析：在各次模拟实现上计算 P(N >= 1)（共模，不是各源乘积），沿用 T-084 的表述与门槛（0.05）。与 T-084 一样，鉴于 T-083，"不能排除"几乎是确定的。
      观测个数同时给出 T-082 的（1 个）与读数 2 的。
 - *另外报告，不设门槛。* luminous_max 与暗模型；把巨星光度换算到改正后距离，lum × (parallax_raw / parallax_c)²，同时用于真值与规则（若 FLAME 用的是未改正视差），对数据与模拟都做；
-  把 p_s = 0 换成其 95% 上限 1 − 0.05^(1/n) 后的 P(N >= 1)；以及与 T-084 相同的各源乘积。各模型是配对的（同一源的每种模型用同样的真值与噪声抽样）。
+  把 p<sub>s</sub> = 0 换成其 95% 上限 1 − 0.05^(1/n) 后的 P(N >= 1)；以及与 T-084 相同的各源乘积。各模型是配对的（同一源的每种模型用同样的真值与噪声抽样）。
 - *规模。* 2,738 行（约 3 MB），测量用 2,738 次规则评估，全样本 3 种模型 × 2 种光度 × 33 × 200 = 39,600 次（几分钟）。
 - *写作之前已看到的。* T-082–T-084（幸存候选的 rho 中位数 0.946，33 个中 28 个低于 1；5296919570584886016 的 rho 原始 1.13、改正后 0.965），以及上面的服务器计数；参考样本的任何一行都没有看过。
-- *预期（现在写明）。* 若幸存候选 rho 偏低是系统项，参考样本会给出低于 0 的 s（几个百分点），模型"不充分"；那么改正 s 会提高数据的 rho，5296919570584886016 很可能仍然相容，除非 s_z 明显大于 1。全样本读数仍是"不能排除"。
-- *没有模拟的。* 参考样本与幸存候选不同（a0 更小，相对误差更大；巨星按颜色与 M_G 而不是 FLAME 选取）；其中的层级三星会把 s 拉到 0 以下（是光而不是误差），而在截断附近按 K
+- *预期（现在写明）。* 若幸存候选 rho 偏低是系统项，参考样本会给出低于 0 的 s（几个百分点），模型"不充分"；那么改正 s 会提高数据的 rho，5296919570584886016 很可能仍然相容，除非 s<sub>z</sub> 明显大于 1。全样本读数仍是"不能排除"。
+- *没有模拟的。* 参考样本与幸存候选不同（a0 更小，相对误差更大；巨星按颜色与 M<sub>G</sub> 而不是 FLAME 选取）；其中的层级三星会把 s 拉到 0 以下（是光而不是误差），而在截断附近按 K
   与按 a0 显著性的选择会把 rho 推高；rho 随距离的任何趋势都被当作视差误差；delta 是全天一个数；只传播了 delta 的自助散布（没有传播 s 的，也没有它们的协方差）；
-  单个源的视差误差假定已被 s_z 吸收，而 s_z 缩放的是所有参数；T-084 关于 G 波段与谱线混合的告诫仍然成立。
+  单个源的视差误差假定已被 s<sub>z</sub> 吸收，而 s<sub>z</sub> 缩放的是所有参数；T-084 关于 G 波段与谱线混合的告诫仍然成立。
 - 输出：`summary.json` 的 `post_hoc_dr4.t085`（误差模型、数据重评、全样本）。
 
 ### 幸存候选所在区间的事后误差模型与重跑（T-086；写于 2026-12-03，在 T-085 之后、运行之前）
@@ -441,7 +441,7 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 - *匹配的参考行。* K 信噪比（|K| / sigma_K）与 a0 信噪比（a0 / sigma_a0）都不低于 33 个 AstroSpectroSB1 幸存候选中同一量的第 16 百分位的行（在 `run.py` 中由幸存候选的 DR4 解计算；报告截断值）。若匹配行少于 100，则把百分位依次降到 10、5、0，直到至少有 100 行（报告所用百分位）；
   降到 0 仍少于 100 时，读数 1 为"不可评估"，读数 2 与 3 改用 T-085 全部行的 (s, delta)。读数 1 旁报告区间宽度。
 - *误差模型*（与 T-085 相同的 `error_model`）在匹配行上计算，分别含星表相关系数与把它们设为零；另在全部行上把相关系数设为零计算一次。
-- *读数 2 与 3 的主模型：* 匹配行的 (s, delta)，不缩放噪声（s_z = 1：不重新缩放散布，因为 s_z < 1 依赖未解释的星表相关系数，且只在 rho 上测得；即使匹配行的 s_z 大于 1，主模型仍取 s_z = 1，这时会低估散布，并予以报告），与 T-085 相同的共模 delta_k ~ N(delta, 其自助散布)，
+- *读数 2 与 3 的主模型：* 匹配行的 (s, delta)，不缩放噪声（s<sub>z</sub> = 1：不重新缩放散布，因为 s<sub>z</sub> < 1 依赖未解释的星表相关系数，且只在 rho 上测得；即使匹配行的 s<sub>z</sub> 大于 1，主模型仍取 s<sub>z</sub> = 1，这时会低估散布，并予以报告），与 T-085 相同的共模 delta_k ~ N(delta, 其自助散布)，
   再加单个源的视差零点项 N(0, sigma_ps)，每个源、每个模拟独立抽取，sigma_ps = 0.015 mas（`PARAMS["post_hoc"]["t086_ps_sd_mas"]`；零点随位置、星等与颜色变化的假定尺度，取自 T-085 审稿人所引文献，未核实）。
   规则把 sigma_ps² 与 delta 的自助方差加到视差方差上，把视差移动 delta，并把 rho 除以 1 + s；模拟用同一模型生成并分析（与 T-085 相同）。
 - *现在固定的解读。*
@@ -450,8 +450,8 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   3. 全样本：luminous_equal、主模型，共模 P(N >= 1) 与 0.05 比较，沿用 T-084 的表述（鉴于 T-083，"不能排除"几乎是确定的）。
 - *另外报告，不设门槛。* luminous_max 与暗模型；sigma_ps = 0 时的同样结果；匹配行不含相关系数的误差模型，以及全部行不含相关系数的误差模型。
 - *规模。* 误差模型约 2,738 × 3 次规则评估，全样本 2 种变体 × 3 种模型 × 33 × 200 = 39,600 次；只用缓存。
-- *写作之前已看到的。* T-085 的结果与其审稿人的数字（K 信噪比 > 15 的 1,186 行：s = −0.0027，delta = +0.0022 mas，s_z = 0.82；全部行把相关系数设为零时 s_z 为 0.95）。
-- *预期（现在写明）。* 匹配行的读数 1 为"充分"（接近审稿人在 K 信噪比 > 15 上的数字）；相关系数设为零时 s_z 接近 1；5296919570584886016 很可能仍然相容，不过加上的视差方差
+- *写作之前已看到的。* T-085 的结果与其审稿人的数字（K 信噪比 > 15 的 1,186 行：s = −0.0027，delta = +0.0022 mas，s<sub>z</sub> = 0.82；全部行把相关系数设为零时 s<sub>z</sub> 为 0.95）。
+- *预期（现在写明）。* 匹配行的读数 1 为"充分"（接近审稿人在 K 信噪比 > 15 上的数字）；相关系数设为零时 s<sub>z</sub> 接近 1；5296919570584886016 很可能仍然相容，不过加上的视差方差
   （改正后视差约 0.41 mas，加 0.015 mas）会使其 rho 变宽，可能使条件 (iii) 低于 97.7%；全样本读数为"不能排除"，暗模型平均个数回到 T-084 的 2.7 附近。
 - *没有模拟的。* sigma_ps 是假定的，不是测得的，而且部分重复计算了参考样本残差中已有的零点散布（保守：使 rho 变宽）；匹配行在 a0 与 K 本身上仍与幸存候选不同；T-084、T-085 的告诫（G 波段、谱线混合、光度）仍然成立。
 - 输出：`summary.json` 的 `post_hoc_dr4.t086`。
@@ -525,61 +525,61 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
 不是判据；预注册的内容都不变，冻结的 `catalogue_record.json` 也不改动。它回应 T-089 的审稿（6p 第 1、2、9 点）：5296919570584886016 的 GALEX 近紫外（NUV, near-ultraviolet）探测（NUV = 19.22 ± 0.09 AB，角距 0.24 角秒，5n）是否与单颗巨星相容，它是否排除总质量为 M2 的主序内层双星（main-sequence inner pair）？
 检验是经验的（empirical）：用同一天区、同一距离的场星的 NUV − G 代替恒星大气模型（model atmospheres）与紫外消光定律（ultraviolet extinction law），后两者不在本项目已核实的输入之中。
 
-*第一闸修订，在任何查询之前（2026-12-04；审查计划与代码，未看任何数据）：* 失败的查询不冻结（冻结）；缺少 e_NUV 时 (b) 为"not evaluable (no NUV error)"；(b) 增加演化模板变体，不再声称双星"在各方面都取偏暗"；DM_far 取 DR4 原始视差与偏差改正后视差中较小者；(a) 在排除未探测与把未探测排为更红两种方式下判定；GUVcat 匹配必须一一对应；M2 键沿用 T-082 的键族；审稿人的估计改为引作 1–2.4 星等。
+*第一闸修订，在任何查询之前（2026-12-04；审查计划与代码，未看任何数据）：* 失败的查询不冻结（冻结）；缺少 e<sub>NUV</sub> 时 (b) 为"not evaluable (no NUV error)"；(b) 增加演化模板变体，不再声称双星"在各方面都取偏暗"；DM<sub>far</sub> 取 DR4 原始视差与偏差改正后视差中较小者；(a) 在排除未探测与把未探测排为更红两种方式下判定；GUVcat 匹配必须一一对应；M2 键沿用 T-082 的键族；审稿人的估计改为引作 1–2.4 星等。
 
 - *写这一节之前已看过的内容（2026-12-04）。* 冻结的 T-089 记录（一行 GUVcat_AIS，NUV 19.22 ± 0.09，没有 FUV 星等）与审稿人未经核实的估计（6p 第 1 点）。只看了文档，没有看过该天区星表的任何行：
   VizieR 对 `II/335/galex_ais` 的说明（在 `vizier.cfa.harvard.edu` 上阅读：存在 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag、Nafl 与 Fafl（伪迹标记，artifact flags）、Nexf 与 Fexf（提取标记，extraction flags）、NUVexp 与 FUVexp（曝光时间，秒）、r.fov（到视场中心的距离，度）与 E(B-V)（Schlegel 等人的红化）这些列）；
   GUVcat 论文的摘要（Bianchi, Shiao & Thilker 2017, ApJS 230, 24, arXiv:1704.05903，已读：AIS 深度 NUV 约 20.8 AB，重复测量已去除）；Gaia 存档的 `TAP_SCHEMA`（元数据：`gaiadr3.gaia_source` 有 ag_gspphot、ebpminrp_gspphot、teff_gspphot、logg_gspphot、mh_gspphot、ruwe；`gaiadr3.astrophysical_parameters` 有 teff_gspspec、logg_gspspec、mh_gspspec、flags_gspspec）；
-  以及 Mamajek 的在线矮星序列（dwarf sequence）`https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt`（通过网页读取工具阅读："Version 2022.04.16"，列 SpT、Teff、……、Bp-Rp、……、M_G、……、Msun，缺失值记为"..."，以及 A5V–K0V 的 Teff、Bp-Rp 与 Msun，例如 F0V 7220 K、0.377、1.61 Msun；表中 Msun 随 Teff 不单调：A7V 1.77，A8V 1.81）。
+  以及 Mamajek 的在线矮星序列（dwarf sequence）`https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt`（通过网页读取工具阅读："Version 2022.04.16"，列 SpT、Teff、……、Bp-Rp、……、M<sub>G</sub>、……、Msun，缺失值记为"..."，以及 A5V–K0V 的 Teff、Bp-Rp 与 Msun，例如 F0V 7220 K、0.377、1.61 Msun；表中 Msun 随 Teff 不单调：A7V 1.77，A8V 1.81）。
   该表配合 Pecaut & Mamajek 2013（ApJS 208, 9；arXiv:1307.2657，只来自搜索结果，[S]）；文件的版本行与列为 [V]，表行由运行取得（见下），不手工转录。
-  下面用到的该源数值来自已提交的结果：DR4 视差 0.3527 mas，暂定偏差（tentative bias）−0.0612 mas，所以偏差改正后的视差 ϖ_s = 0.4139 mas（T-081），距离模数（distance modulus）11.92；不依赖视差的 M2（T-082 中位数）3.34（FLAME）、3.63（FLAME-spec）、2.93（0.7 x FLAME）与 3.71 Msun（1.3 x FLAME），所以等质量双星的每个成员为 1.46–1.85 Msun；DR3 位置、G = 11.485 与 BP − RP = 1.592（T-088）。
+  下面用到的该源数值来自已提交的结果：DR4 视差 0.3527 mas，暂定偏差（tentative bias）−0.0612 mas，所以偏差改正后的视差 ϖ<sub>s</sub> = 0.4139 mas（T-081），距离模数（distance modulus）11.92；不依赖视差的 M2（T-082 中位数）3.34（FLAME）、3.63（FLAME-spec）、2.93（0.7 x FLAME）与 3.71 Msun（1.3 x FLAME），所以等质量双星的每个成员为 1.46–1.85 Msun；DR3 位置、G = 11.485 与 BP − RP = 1.592（T-088）。
 - *数据（新查询，各发送一次，然后冻结）。*
   1. GALEX：在 CfA 镜像（T-089 的途径，用 `ctx.http`）取该源 DR3 位置 1.5 度内 `II/335/galex_ais` 的 ASU TSV（`-c.rd=1.5`、`-sort=_r`、`-out.max=100000`），列 RAJ2000、DEJ2000、NUVmag、e_NUVmag、FUVmag、e_FUVmag、Nafl、Nexf、Fafl、NUVexp、FUVexp、r.fov、E(B-V)。若 VizieR 返回错误，去掉最后两列（可选、仅作描述）再发送一次。
      VizieR 的 ASU 没有行数统计，所以回复改为设上限而不是先计数：至多 100,000 行，`max_bytes` 20 MB（低于 50 MB 的上限）。预计约 20,000–45,000 行（GUVcat_AIS 平均每平方度约 3,300 个源；7.1 平方度），3–6 MB。
      若回复恰好 100,000 行，则视为被截断：此时各行必须按距离递增排列（用我们自己算的角距检查；否则"not evaluable"），分析半径变为返回的最大角距。
-  2. Gaia DR3 窗口（Gaia 存档 TAP，异步）：`gaiadr3.gaia_source` 中 1.5 度以内、`phot_g_mean_mag < 17`、`parallax_over_error > 5`、`ruwe < 1.4`、`parallax` 在 0.75 ϖ_s 与 1.25 ϖ_s 之间（0.310–0.517 mas）的行，另加按 source_id 取该源本身；列 source_id、ra、dec、phot_g_mean_mag、bp_rp、parallax、parallax_error、ruwe、ag_gspphot、ebpminrp_gspphot、teff_gspphot、logg_gspphot、mh_gspphot。
+  2. Gaia DR3 窗口（Gaia 存档 TAP，异步）：`gaiadr3.gaia_source` 中 1.5 度以内、`phot_g_mean_mag < 17`、`parallax_over_error > 5`、`ruwe < 1.4`、`parallax` 在 0.75 ϖ<sub>s</sub> 与 1.25 ϖ<sub>s</sub> 之间（0.310–0.517 mas）的行，另加按 source_id 取该源本身；列 source_id、ra、dec、phot_g_mean_mag、bp_rp、parallax、parallax_error、ruwe、ag_gspphot、ebpminrp_gspphot、teff_gspphot、logg_gspphot、mh_gspphot。
      先在服务器端计数（`ctx.count`）；超过 50,000 行则整个检验为"not evaluable"，什么也不取（不收窄）。预计 2,000–15,000 行，2 MB 以下。DR3 视差直接使用（不做零点改正：DR3 的偏移约 −0.02 mas（Lindegren et al. 2021，[U]），不到窗口中心的 5%，也小于 ±25% 的窗口宽度）。
   3. 邻星（neighbours）：该源 6 角秒内 `gaiadr3.gaia_source` 的所有行（不设星等限制；source_id、ra、dec、phot_g_mean_mag、bp_rp、parallax），至多 50 行。
   4. 该源在 `gaiadr3.astrophysical_parameters` 中的行：teff_gspspec、logg_gspspec、mh_gspspec、flags_gspspec（一行；Gaia RVS 光谱参数，只报告）。
   5. Mamajek 的矮星表（上面的网址，用 `ctx.http`，1 MB 以下）；记录其版本行。
   合计约 5–10 MB，在研究预算之内。不查询 RAVE DR6：其列名在这里没有核实，少数几个历元无法约束 1,125 天轨道的内层双星，而第 4 项已给出该星的光谱参数。
-- *匹配与覆盖（现在固定）。* M_G,obs = G + 5 log10(ϖ / mas) − 10，用每颗星的 DR3 原始视差（该源用 ϖ_s，M_G,obs = −0.43）；M_G,obs 与 BP − RP 都是观测的、含红化的量。Gaia 星的 GALEX 匹配是 3 角秒内最近的 GUVcat 行。
+- *匹配与覆盖（现在固定）。* M<sub>G,obs</sub> = G + 5 log10(ϖ / mas) − 10，用每颗星的 DR3 原始视差（该源用 ϖ<sub>s</sub>，M<sub>G,obs</sub> = −0.43）；M<sub>G,obs</sub> 与 BP − RP 都是观测的、含红化的量。Gaia 星的 GALEX 匹配是 3 角秒内最近的 GUVcat 行。
   若一颗星 3 角分内至少有 5 个 GUVcat 行（任何标记），且它在分析半径以内至少 3 角分处，则它是*被覆盖的*（covered）（GUVcat 只列探测到的源；以此区分未观测与未探测）。被覆盖而没有匹配的星是*未探测*（non-detection），在 NUV 上算作比所有探测都暗（在所有排序与分位数中 NUV − G = +无穷大）。
   若 Nafl = 0 且 Nexf 为 0 或 1，则匹配是*干净的*（clean）（Nexf 按 SExtractor 的 FLAGS 理解，1 = 有邻近源或坏像素，2 = 经过去混合（deblended），更高位更差；这一理解是我们的，[U]）；被覆盖但匹配不干净的星被剔除。
-  该源自己的 GALEX 行是锥形查询中离其 DR3 位置 3 角秒内最近的 GUVcat 行；它的 NUV 与 e_NUV 即观测值（若没有 NUV，所有读数为"not evaluable"；若有 NUV 而没有 e_NUV，(b) 为"not evaluable (no NUV error)"）。
+  该源自己的 GALEX 行是锥形查询中离其 DR3 位置 3 角秒内最近的 GUVcat 行；它的 NUV 与 e<sub>NUV</sub> 即观测值（若没有 NUV，所有读数为"not evaluable"；若有 NUV 而没有 e<sub>NUV</sub>，(b) 为"not evaluable (no NUV error)"）。
   匹配必须一一对应（one-to-one，第一闸）：同时是多颗窗口星之匹配的 GUVcat 行被标记，这些星从轨迹与模板中剔除，并报告其数目（下载窗口之外的星无法这样检查）。
-- *(a) 单颗巨星。* 轨迹巨星（locus giants）：除该源外、满足 |BP − RP − 1.592| ≤ 0.15 与 |M_G,obs − (−0.43)| ≤ 1.0、被覆盖、干净或未探测的窗口星。p 以两种方式计算（第一闸）：p_red = 其中 NUV − G 小于（更蓝于）该源 NUV − G（19.22 − 11.485 = 7.73）的比例，未探测排为比所有探测都红；p_det = 只在探测到的星中的同一比例。这样的巨星少于 10 颗、或其中没有探测时为"not evaluable"。
+- *(a) 单颗巨星。* 轨迹巨星（locus giants）：除该源外、满足 |BP − RP − 1.592| ≤ 0.15 与 |M<sub>G,obs</sub> − (−0.43)| ≤ 1.0、被覆盖、干净或未探测的窗口星。p 以两种方式计算（第一闸）：p<sub>red</sub> = 其中 NUV − G 小于（更蓝于）该源 NUV − G（19.22 − 11.485 = 7.73）的比例，未探测排为比所有探测都红；p<sub>det</sub> = 只在探测到的星中的同一比例。这样的巨星少于 10 颗、或其中没有探测时为"not evaluable"。
   读数（原文）：两种方式下都 p < 0.05 时为"NUV excess relative to the single-giant locus"；两种方式下都 p > 0.95 时为"NUV deficit relative to the single-giant locus"；否则为"consistent with the single-giant locus"。另外保存：n、未探测数、两个 p、轨迹 NUV − G 的中位数与第 16/84 百分位数。
 - *(b) 内层双星。* 对每个 M2 键（T-082 不依赖视差的中位数，用 T-082 保存的键：flame、flame_spec、flame_x0.7、flame_x1.3，或在 T-082 的 FLAME 回退下为 dr3_m1、flame_spec、dr3_m1_x0.7、dr3_m1_x1.3；所用的键会记录），成员质量 m = M2 / 2（等分：总质量固定时它给出最少的主序光，因为光度随质量的增长远快于线性（[implied]，标准的恒星结构理论），所以是最难排除的双星）。
-  由 Mamajek 的表（Teff 5,000–10,000 K 且 Msun、M_G 与 Bp-Rp 有限的行，按 Msun 排序，相同质量取平均）：M_G(m) 与 (BP − RP)_0(m) 按 Msun 线性插值，M_G,faint(m) = |Msun − m| ≤ 0.1 的各行中最大的 M_G（没有这样的行时用插值）。
-  消光，两种变体：*窗口*（window）= 除该源外窗口星的 ag_gspphot 与 ebpminrp_gspphot 的中位数（只用有限值）；*源*（source）= 该源自己的 GSP-Phot A_G 与 E(BP − RP)（缺失时该变体为"not evaluable"）。
-  每个 m 有两种模板（第一闸）：*矮星*（dwarf）= Mamajek 的平均矮星，颜色 (BP − RP)_0(m)，模板窗口以 M_G(m) 为中心，双星星等用 M_G,faint(m)；*演化*（evolved）= 接近主序末端，颜色 (BP − RP)_0(m) + 0.15（更冷）、M_G = M_G,faint(m) − 0.75（更亮），模板窗口与双星都用它（偏移 +0.15 与 −0.75 为[reconstructed]，我们自定（是 1.5–1.9 Msun 恒星接近主序末端时的典型值；不来自核实过的等时线（isochrone）））。
-  模板星（templates）：满足 |BP − RP − (颜色 + E)| ≤ 0.10 与 |M_G,obs − (窗口 M_G + A_G)| ≤ 0.5、被覆盖、干净或未探测的窗口星。它们与该源距离相同，所以观测的 NUV − G 带有与该源相近的红化，不需要紫外消光系数。
-  令 σ_ϖ = 该源 DR4 视差误差与 0.007 mas 下限（floor，T-081）的合成，DM_far = 5 log10(100 / (min(ϖ_raw, ϖ_s) − 2 σ_ϖ))（ϖ_raw = 偏差改正之前的 DR4 视差，0.3527 mas；第一闸）：G_pair = 双星成员 M_G + A_G + DM_far − 2.5 log10 2；NUV_pair = G_pair + 模板星 NUV − G 的第 97.7 百分位数（线性插值，未探测以 +无穷大进入；插值触及未探测时——暗端少数几颗未探测就足以如此——该模板种类为"not evaluable"）。
-  若 NUV_pair < NUV_obs − 2 e_NUV，则该模板种类排除。保守的方面：距离（DM_far）、矮星的星等（M_G,faint）、模板分位数（第 97.7）以及被忽略的巨星自身 NUV；主序内的年龄与颜色只由两种模板近似覆盖。
-  每个 M2 键与消光变体的读数（原文）：两种模板都排除时为"excluded at the registered threshold"；任一种不排除时为"not excluded"；否则为"not evaluable"（某种模板少于 10 颗、或分位数是未探测；或没有消光、没有 e_NUV）。
-  另外按模板种类保存：中心预测（窗口 M_G、由 ϖ_s 得的 DM、模板星的中位数）与 NUV_obs 减去它的差、模板星数目以及所用的 A_G 与 E。
-  汇总（原文）："excluded at every M2 value under every evaluable extinction variant"（窗口变体必须可评估）；"not excluded at some M2 value or extinction variant"；"not evaluable"（窗口变体不可评估；该源没有 e_NUV 时为"not evaluable (no NUV error)"）。
+  由 Mamajek 的表（Teff 5,000–10,000 K 且 Msun、M<sub>G</sub> 与 Bp-Rp 有限的行，按 Msun 排序，相同质量取平均）：M<sub>G</sub>(m) 与 (BP − RP)_0(m) 按 Msun 线性插值，M<sub>G,faint</sub>(m) = |Msun − m| ≤ 0.1 的各行中最大的 M<sub>G</sub>（没有这样的行时用插值）。
+  消光，两种变体：*窗口*（window）= 除该源外窗口星的 ag_gspphot 与 ebpminrp_gspphot 的中位数（只用有限值）；*源*（source）= 该源自己的 GSP-Phot A<sub>G</sub> 与 E(BP − RP)（缺失时该变体为"not evaluable"）。
+  每个 m 有两种模板（第一闸）：*矮星*（dwarf）= Mamajek 的平均矮星，颜色 (BP − RP)_0(m)，模板窗口以 M<sub>G</sub>(m) 为中心，双星星等用 M<sub>G,faint</sub>(m)；*演化*（evolved）= 接近主序末端，颜色 (BP − RP)_0(m) + 0.15（更冷）、M<sub>G</sub> = M<sub>G,faint</sub>(m) − 0.75（更亮），模板窗口与双星都用它（偏移 +0.15 与 −0.75 为[reconstructed]，我们自定（是 1.5–1.9 Msun 恒星接近主序末端时的典型值；不来自核实过的等时线（isochrone）））。
+  模板星（templates）：满足 |BP − RP − (颜色 + E)| ≤ 0.10 与 |M<sub>G,obs</sub> − (窗口 M<sub>G</sub> + A<sub>G</sub>)| ≤ 0.5、被覆盖、干净或未探测的窗口星。它们与该源距离相同，所以观测的 NUV − G 带有与该源相近的红化，不需要紫外消光系数。
+  令 σ<sub>ϖ</sub> = 该源 DR4 视差误差与 0.007 mas 下限（floor，T-081）的合成，DM<sub>far</sub> = 5 log10(100 / (min(ϖ<sub>raw</sub>, ϖ<sub>s</sub>) − 2 σ<sub>ϖ</sub>))（ϖ<sub>raw</sub> = 偏差改正之前的 DR4 视差，0.3527 mas；第一闸）：G<sub>pair</sub> = 双星成员 M<sub>G</sub> + A<sub>G</sub> + DM<sub>far</sub> − 2.5 log10 2；NUV_pair = G<sub>pair</sub> + 模板星 NUV − G 的第 97.7 百分位数（线性插值，未探测以 +无穷大进入；插值触及未探测时——暗端少数几颗未探测就足以如此——该模板种类为"not evaluable"）。
+  若 NUV_pair < NUV_obs − 2 e<sub>NUV</sub>，则该模板种类排除。保守的方面：距离（DM<sub>far</sub>）、矮星的星等（M<sub>G,faint</sub>）、模板分位数（第 97.7）以及被忽略的巨星自身 NUV；主序内的年龄与颜色只由两种模板近似覆盖。
+  每个 M2 键与消光变体的读数（原文）：两种模板都排除时为"excluded at the registered threshold"；任一种不排除时为"not excluded"；否则为"not evaluable"（某种模板少于 10 颗、或分位数是未探测；或没有消光、没有 e<sub>NUV</sub>）。
+  另外按模板种类保存：中心预测（窗口 M<sub>G</sub>、由 ϖ<sub>s</sub> 得的 DM、模板星的中位数）与 NUV_obs 减去它的差、模板星数目以及所用的 A<sub>G</sub> 与 E。
+  汇总（原文）："excluded at every M2 value under every evaluable extinction variant"（窗口变体必须可评估）；"not excluded at some M2 value or extinction variant"；"not evaluable"（窗口变体不可评估；该源没有 e<sub>NUV</sub> 时为"not evaluable (no NUV error)"）。
 - *(c) 混合（blending，审稿 6p 第 2 点）。* 读数（原文）："no other Gaia DR3 source within 6 arcsec"；"Gaia DR3 neighbours within 6 arcsec, none with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour"；"a Gaia DR3 neighbour within 6 arcsec with G < 20.5 that is blue (BP − RP < 1.0) or lacks a colour: the NUV may be blended"；"not evaluable"（查询失败）。保存邻星（G、BP − RP、视差、角距）。
 - *(d) 该源的 GALEX 行。* "the source's GALEX row is clean (Nafl = 0, Nexf 0 or 1)"、"the source's GALEX row is flagged (values recorded)" 或 "not evaluable"；保存 NUVexp、FUVexp、r.fov 与 E(B-V)（FUVexp 为 0 可以解释没有 FUV 星等）。行被标记不改变读数 (a)–(b)；与它们一起报告。
-- *(e) 参数（只报告）。* 该源的 GSP-Spec Teff、log g、[M/H] 与标记，以及 GSP-Phot 的 Teff、log g、[M/H]、A_G、E(BP − RP)；没有读数。
+- *(e) 参数（只报告）。* 该源的 GSP-Spec Teff、log g、[M/H] 与标记，以及 GSP-Phot 的 Teff、log g、[M/H]、A<sub>G</sub>、E(BP − RP)；没有读数。
 - *失败。* 任何查询失败都会记录，需要它的读数为"not evaluable"；下载上限的错误像本项目各处一样会停止运行。
 - *冻结。* 运行写出 `results/nuv_record.json`：查询元数据（端点、行数、截断、分析半径、Mamajek 的版本行）、该源的 GALEX 行、邻星、该源的 Gaia 参数、窗口消光中位数、所用的 Mamajek 表行、上面的该源输入，以及读数用到的逐星行（位于巨星窗口或任一模板窗口内的窗口星，连同其匹配、一一对应标记与覆盖），并记日期。
   只有完整的记录才冻结（第一闸）：若五个查询中任何一个失败（下载上限以外的错误：超时、HTTP 错误、主机不可用），文件以状态"not frozen (query failed: <哪个>)"写出，下一次运行会再次查询（重用 `astrolab.fetch` 已缓存的内容）；登记的 Gaia 计数停止规则（超过 50,000 行）是结果而不是失败，会被冻结。同样（第二闸），回复已收到但内容不可用（回退请求上的"#INFO Error"行、ASU 回复中没有表、缺列、未按距离排序的截断回复、没有表头的矮星表）也是结果：会被冻结，需要它的读数为"not evaluable (<原因>)"。
   它与其他结果文件一起在整次运行成功后才写出；无法读取的冻结文件会在写出任何内容之前停止运行。之后的每次运行都读取冻结的文件、不发送这些查询，并由它重算读数；`summary.json` 增加 `post_hoc_dr4.t094`（读数及其数值）。修改冻结文件需要新的待办条目。
 - *预期（现在写明）。* (a) "consistent with the single-giant locus"；(b) "excluded at every M2 value under every evaluable extinction variant"，双星在 NUV 上比观测亮约 1–2.4 星等（审稿人的估计，6p 第 1 点）；(c) 没有蓝色邻星；(d) 干净，没有或只有很短的 FUV 曝光。
 - *范围与局限。* (b) 只检验由两颗等质量、所述质量的主序星组成的内层双星；含演化成员或致密成员的不等质量双星不在检验之内，而比巨星更重的同龄（coeval）双星会先于巨星演化（这里不使用这一点）。排除只去掉这一种替代解释，不能确立致密天体。
-  检验假设 ±25% 视差窗口内的场星与该源消光相同（b = −10.9 度，在银盘下约 0.46 kpc：大部分尘埃柱都在它们前方；是假设，未检验），模板星的金属丰度与年龄同可能的双星一致，GSP-Phot 中位数对双星的 A_G 足够；未探测通过排序与分位数处理，不对 GALEX 深度建模。(a) 为"consistent"本身并不排除双星，(b) 为"not excluded"也不是双星的证据。
+  检验假设 ±25% 视差窗口内的场星与该源消光相同（b = −10.9 度，在银盘下约 0.46 kpc：大部分尘埃柱都在它们前方；是假设，未检验），模板星的金属丰度与年龄同可能的双星一致，GSP-Phot 中位数对双星的 A<sub>G</sub> 足够；未探测通过排序与分位数处理，不对 GALEX 深度建模。(a) 为"consistent"本身并不排除双星，(b) 为"not excluded"也不是双星的证据。
 - 输出：`summary.json` `post_hoc_dr4.t094`；`results/nuv_record.json`。
 
 ### 近紫外检验的事后重导出与活动检查（T-096；写于 2026-12-04，在 T-094 之后、运行之前）
 
 不是判据；预注册的内容都不变。冻结的 `nuv_record.json` 与 `catalogue_record.json` 不改动，T-094 的读数（5o）按原样保留。它回应 T-094 的审稿（6q 第 1–5、7、10 点）：对 T-094 的 (a) 与 (b) 做一次范围很窄的重导出——用能把 GALEX 拼块空隙（tile gap）与未探测区分开的覆盖规则、单调的质量序列、明确的 (b) 汇总规则，并列中心预测与保守预测且各自给出有无 DR4 视差偏差改正的版本——再加一个色球活动（chromospheric activity）判别量。之后这条线停止：无论 T-096 读出什么，都不再登记对这些数据的重新分析（新的待办条目必须带来新数据，例如紫外光谱）。
 
-*第一闸修订，在任何查询之前（2026-12-04；审查计划与代码；没有新查询，查看了冻结的 T-094 行）：* 已知答案样本改为更蓝、更亮的框（BP − RP < 0.8、G < 14.5，至少 20 颗，无匹配者至多 max(1, floor(0.05 n)) 颗），这是在看到 T-094 旧框中已匹配星的 NUV 之后选的（见下文的披露）；T-094 的框保留为描述性样本；R_cut 改为稳健值（第 99.9 百分位靠到 0.50 或 0.55 度），r.fov 检查用 0.02 度并保存差值的中位数与第 99 百分位；活动参考样本加上 log g 窗口，直方图超过行数上限时为"not evaluable (reference too large)"；写明 (b) 汇总之前各项检查的顺序；活动百分位保存为 q50、q84 与 q97_7；更正 Mamajek 成员的说法并写明另一种剔除选择的影响；预期改为说明检查可能不通过，以及偏差改正下的排除取决于消光的选择。`nuv_record.json` 的哈希比对改为先统一行尾。*第二闸修订，在任何查询之前（2026-12-04；没有新查询）：* 边缘余量取 max(0.02 度, 实测 r.fov 差值的第 99 百分位)；另一种 Mamajek 剔除选择对两对行都给出结果；已知答案检查的预期重新表述，并写出无匹配星的 GUVcat 行数。
+*第一闸修订，在任何查询之前（2026-12-04；审查计划与代码；没有新查询，查看了冻结的 T-094 行）：* 已知答案样本改为更蓝、更亮的框（BP − RP < 0.8、G < 14.5，至少 20 颗，无匹配者至多 max(1, floor(0.05 n)) 颗），这是在看到 T-094 旧框中已匹配星的 NUV 之后选的（见下文的披露）；T-094 的框保留为描述性样本；R<sub>cut</sub> 改为稳健值（第 99.9 百分位靠到 0.50 或 0.55 度），r.fov 检查用 0.02 度并保存差值的中位数与第 99 百分位；活动参考样本加上 log g 窗口，直方图超过行数上限时为"not evaluable (reference too large)"；写明 (b) 汇总之前各项检查的顺序；活动百分位保存为 q50、q84 与 q97_7；更正 Mamajek 成员的说法并写明另一种剔除选择的影响；预期改为说明检查可能不通过，以及偏差改正下的排除取决于消光的选择。`nuv_record.json` 的哈希比对改为先统一行尾。*第二闸修订，在任何查询之前（2026-12-04；没有新查询）：* 边缘余量取 max(0.02 度, 实测 r.fov 差值的第 99 百分位)；另一种 Mamajek 剔除选择对两对行都给出结果；已知答案检查的预期重新表述，并写出无匹配星的 GUVcat 行数。
 
-- *写这一节之前已经看到的（2026-12-04；这是事后检验，post hoc）。* 5o 与 6q 中的全部内容：(a) "NUV excess relative to the single-giant locus"（n = 20 颗已覆盖巨星，17 颗未探测，3 颗探测到，NUV − G 为 9.07、9.57、9.96；p = p_det = 0；该源 NUV − G 7.73；两颗共享匹配的巨星与一颗带标记的探测被剔除）；(b) 各格子如 5o，唯一可评估的格子 window:flame_x0.7（矮星类：12 颗模板，NUV − G 中位数 4.138，第 97.7 百分位 4.346），中心预测 18.46、暗端预测 19.35、阈值 19.035（NUV_obs 19.218 ± 0.092），DM 11.916（来自 ϖ_s），DM_far 12.380（来自 ϖ_raw − 2σ_ϖ，σ_ϖ = 0.00926 mas）；应用偏差改正（DM_far 12.015）时暗端 NUV 为 18.99（6q 第 5 点，我们的算术）；汇总"not evaluable"；(c) 6 角秒内没有 Gaia 邻星；(d) Nafl = 1，r.fov 0.46 度，FUVexp = NUVexp = 189 秒；(e) GSP-Spec 4366 K、log g 1.63、[M/H] −0.17，GSP-Phot 4340 K、1.69、−0.47；窗口消光中位数 A_G 0.280、E(BP − RP) 0.152，该源自己的 0.445、0.235；审稿人的计数（129 颗 BP − RP < 1.0、G < 15 的已覆盖星中 18 颗无匹配；234 个已覆盖匹配中 96 个 Nafl ≠ 0）以及 Mamajek 表中不单调的行。第一闸（S1）时审查者报告、我们在冻结的 T-094 逐星行（只含 T-094 各窗口中的星，不是整个 Gaia 窗口）中核对了旧的已知答案框中已匹配星的 NUV：129 颗已覆盖、不共享匹配的星中 18 颗无匹配；111 颗已匹配的星中 13 颗 NUV > 20（最暗 20.99；NUV − G 5.1–6.3，BP − RP 0.85–0.97，G 14.4–15，曝光 189 秒）；18 颗无匹配的星中 14 颗 G > 14.4 且 BP − RP > 0.75，它们 3 角分内都至少有 6 个 GUVcat 行；按审查者的颜色拟合预测比 NUV ≈ 19 亮的星中约 48 颗有 4 颗无匹配（审查者的数字，我们没有重算）。所以旧框已触及 AIS 深度，检验的是深度而不是覆盖。在同样的行中，新框（BP − RP < 0.8、G < 14.5）有 26 颗按 T-094 规则已覆盖的星，其中 3 颗无匹配（G 13.55–14.47，BP − RP 0.63–0.75，3 角分内有 11–30 个 GUVcat 行），已匹配者 NUV ≤ 18.96、NUV − G ≤ 4.89；BP − RP < 0.7 且 G < 14.5 则只有 14 颗（1 颗无匹配）。新框是在看到这些数字之后选的。由冻结的 `mamajek_rows`（没有新数据）可知，下面的单调规则剔除 A7V（7760 K，1.77 Msun）与 A3V（8600 K，1.86 Msun）：flame_x0.7（1.46 Msun）、flame（1.67 Msun）与 flame_spec（1.81 Msun）的成员不变；flame_x1.3（1.85 Msun）由 M_G 1.78、(BP − RP)_0 0.135 变为 2.04、0.209（M_G,faint 都是 2.27）。另一种选择，即每一对中剔除较冷的那一行（A8V，7590 K，1.81 Msun；A4V，8250 K，1.93 Msun；而不是 A7V 与 A3V），会使 flame_spec 的 M_G 与 (BP − RP)_0 为 2.12 与 0.234（而不是 2.24 与 0.305），并使 flame_x1.3 回到 T-094 的 M_G 1.78 与 (BP − RP)_0 0.135（M_G,faint 为 2.19 而不是 2.27）：flame_x1.3 的变化完全取决于每对中剔除哪一行。不采用。只读了文档，没有新的星表行：VizieR 对 `II/335/galex_ais` 的列说明（CfA 镜像，2026-12-04 读）：RAfdeg 与 DEfdeg，"RA/DE of center of field (avaspra/avaspdec)"，度；tile，"Tile number (tilenum)"；img，"Image number"；r.fov，"Distance of the source from the center of the field (fov_radius)"，度，列出的取值范围上限 0.6；GUVcat 摘要（arXiv:1704.05903：有 GUVcat_AIS_fov055 与 GUVcat_AIS_fov050 两个版本；摘要没有说 VizieR 收录的是哪一个）；Gaia DR3 `astrophysical_parameters` 的数据模型（2026-12-04 读）：`activityindex_espcs` [nm]，"the excess equivalent width factor in the cores of the Ca II infrared triplet lines with respect to the template inactive spectrum"，`activityindex_espcs_uncertainty` [nm]，`activityindex_espcs_input`（"M1" 为 GSP-Spec 参数，"M2" 为 GSP-Phot 参数）；以及 Gaia DR3 对 ESP-CS 的文档（2026-12-04 读：处理的星为 G ≲ 13、Teff 3000–7000 K、log g 3.0–5.0、[M/H] −0.5 到 1.0，约 200 万颗；取值约 −0.1 到 1.0 nm；名义不确定度约 0.001 nm，只含像素噪声）。该源的 log g（GSP-Spec 1.63，GSP-Phot 1.69）在 ESP-CS 的范围之外，所以预计它的指数为空，(f) 预计只是走个形式（"not evaluable (no ESP-CS index for the source)"）；保留它是因为只花一行，而且若预期错了会有信息量。
-- *该源的输入。* 取自冻结的 `nuv_record.json`（`source_inputs`，不重算）：DR3 位置、G 与 BP − RP，ϖ_raw = 0.35268 mas（DR4 视差），ϖ_s = 0.41389 mas（偏差改正后），σ_ϖ = 0.00926 mas，M_G,obs 与四个 M2 键；以及它的 `gspspec` 中的 GSP-Spec [M/H]。若该文件不是冻结的记录，T-096 读作"not evaluable (no frozen T-094 record)"，不发送任何查询。
+- *写这一节之前已经看到的（2026-12-04；这是事后检验，post hoc）。* 5o 与 6q 中的全部内容：(a) "NUV excess relative to the single-giant locus"（n = 20 颗已覆盖巨星，17 颗未探测，3 颗探测到，NUV − G 为 9.07、9.57、9.96；p = p<sub>det</sub> = 0；该源 NUV − G 7.73；两颗共享匹配的巨星与一颗带标记的探测被剔除）；(b) 各格子如 5o，唯一可评估的格子 window:flame_x0.7（矮星类：12 颗模板，NUV − G 中位数 4.138，第 97.7 百分位 4.346），中心预测 18.46、暗端预测 19.35、阈值 19.035（NUV_obs 19.218 ± 0.092），DM 11.916（来自 ϖ<sub>s</sub>），DM<sub>far</sub> 12.380（来自 ϖ<sub>raw</sub> − 2σ_ϖ，σ<sub>ϖ</sub> = 0.00926 mas）；应用偏差改正（DM<sub>far</sub> 12.015）时暗端 NUV 为 18.99（6q 第 5 点，我们的算术）；汇总"not evaluable"；(c) 6 角秒内没有 Gaia 邻星；(d) Nafl = 1，r.fov 0.46 度，FUVexp = NUVexp = 189 秒；(e) GSP-Spec 4366 K、log g 1.63、[M/H] −0.17，GSP-Phot 4340 K、1.69、−0.47；窗口消光中位数 A<sub>G</sub> 0.280、E(BP − RP) 0.152，该源自己的 0.445、0.235；审稿人的计数（129 颗 BP − RP < 1.0、G < 15 的已覆盖星中 18 颗无匹配；234 个已覆盖匹配中 96 个 Nafl ≠ 0）以及 Mamajek 表中不单调的行。第一闸（S1）时审查者报告、我们在冻结的 T-094 逐星行（只含 T-094 各窗口中的星，不是整个 Gaia 窗口）中核对了旧的已知答案框中已匹配星的 NUV：129 颗已覆盖、不共享匹配的星中 18 颗无匹配；111 颗已匹配的星中 13 颗 NUV > 20（最暗 20.99；NUV − G 5.1–6.3，BP − RP 0.85–0.97，G 14.4–15，曝光 189 秒）；18 颗无匹配的星中 14 颗 G > 14.4 且 BP − RP > 0.75，它们 3 角分内都至少有 6 个 GUVcat 行；按审查者的颜色拟合预测比 NUV ≈ 19 亮的星中约 48 颗有 4 颗无匹配（审查者的数字，我们没有重算）。所以旧框已触及 AIS 深度，检验的是深度而不是覆盖。在同样的行中，新框（BP − RP < 0.8、G < 14.5）有 26 颗按 T-094 规则已覆盖的星，其中 3 颗无匹配（G 13.55–14.47，BP − RP 0.63–0.75，3 角分内有 11–30 个 GUVcat 行），已匹配者 NUV ≤ 18.96、NUV − G ≤ 4.89；BP − RP < 0.7 且 G < 14.5 则只有 14 颗（1 颗无匹配）。新框是在看到这些数字之后选的。由冻结的 `mamajek_rows`（没有新数据）可知，下面的单调规则剔除 A7V（7760 K，1.77 Msun）与 A3V（8600 K，1.86 Msun）：flame_x0.7（1.46 Msun）、flame（1.67 Msun）与 flame_spec（1.81 Msun）的成员不变；flame_x1.3（1.85 Msun）由 M<sub>G</sub> 1.78、(BP − RP)_0 0.135 变为 2.04、0.209（M<sub>G,faint</sub> 都是 2.27）。另一种选择，即每一对中剔除较冷的那一行（A8V，7590 K，1.81 Msun；A4V，8250 K，1.93 Msun；而不是 A7V 与 A3V），会使 flame_spec 的 M<sub>G</sub> 与 (BP − RP)_0 为 2.12 与 0.234（而不是 2.24 与 0.305），并使 flame_x1.3 回到 T-094 的 M<sub>G</sub> 1.78 与 (BP − RP)_0 0.135（M<sub>G,faint</sub> 为 2.19 而不是 2.27）：flame_x1.3 的变化完全取决于每对中剔除哪一行。不采用。只读了文档，没有新的星表行：VizieR 对 `II/335/galex_ais` 的列说明（CfA 镜像，2026-12-04 读）：RAfdeg 与 DEfdeg，"RA/DE of center of field (avaspra/avaspdec)"，度；tile，"Tile number (tilenum)"；img，"Image number"；r.fov，"Distance of the source from the center of the field (fov_radius)"，度，列出的取值范围上限 0.6；GUVcat 摘要（arXiv:1704.05903：有 GUVcat_AIS_fov055 与 GUVcat_AIS_fov050 两个版本；摘要没有说 VizieR 收录的是哪一个）；Gaia DR3 `astrophysical_parameters` 的数据模型（2026-12-04 读）：`activityindex_espcs` [nm]，"the excess equivalent width factor in the cores of the Ca II infrared triplet lines with respect to the template inactive spectrum"，`activityindex_espcs_uncertainty` [nm]，`activityindex_espcs_input`（"M1" 为 GSP-Spec 参数，"M2" 为 GSP-Phot 参数）；以及 Gaia DR3 对 ESP-CS 的文档（2026-12-04 读：处理的星为 G ≲ 13、Teff 3000–7000 K、log g 3.0–5.0、[M/H] −0.5 到 1.0，约 200 万颗；取值约 −0.1 到 1.0 nm；名义不确定度约 0.001 nm，只含像素噪声）。该源的 log g（GSP-Spec 1.63，GSP-Phot 1.69）在 ESP-CS 的范围之外，所以预计它的指数为空，(f) 预计只是走个形式（"not evaluable (no ESP-CS index for the source)"）；保留它是因为只花一行，而且若预期错了会有信息量。
+- *该源的输入。* 取自冻结的 `nuv_record.json`（`source_inputs`，不重算）：DR3 位置、G 与 BP − RP，ϖ<sub>raw</sub> = 0.35268 mas（DR4 视差），ϖ<sub>s</sub> = 0.41389 mas（偏差改正后），σ<sub>ϖ</sub> = 0.00926 mas，M<sub>G,obs</sub> 与四个 M2 键；以及它的 `gspspec` 中的 GSP-Spec [M/H]。若该文件不是冻结的记录，T-096 读作"not evaluable (no frozen T-094 record)"，不发送任何查询。
 - *数据（新查询，各发送一次，然后冻结在一个新文件中）。*
   1. GALEX：T-094 的 CfA ASU 请求（`II/335/galex_ais`，1.5 度，`-sort=_r`，`-out.max=100000`，至多 20 MB），加上四列：RAfdeg、DEfdeg、tile、img（共 17 列）。这是新网址，因此是一次新的下载，约 0.9 MB（T-094 的 13 列为 684,213 字节、6,947 行）。若 VizieR 回复错误行，就去掉这四列再发送一次（正是 T-094 的网址，`astrolab.fetch` 可能直接从缓存提供），覆盖改用下面的后备规则（fallback rule）。r.fov 是必需的（没有它的回复为"not evaluable"）。
   2. Gaia DR3 窗口：T-094 的计数与查询不变（相同的 ADQL，缓存可能直接提供；15,052 行，若重新获取约 1–2 MB）。这一次为比较巨星保存它的 mh_gspphot。
@@ -587,28 +587,28 @@ DR3 之后发表的文献（包括 Gaia DR4 发布论文）核查它们。没有
   4. 该源的 `gaiadr3.astrophysical_parameters` 行：activityindex_espcs、activityindex_espcs_uncertainty、activityindex_espcs_input（一行，不到 1 kB）。
   5. 只有当该源的指数不为空时：在服务器端计算一个参考分布：`gaiadr3.astrophysical_parameters` JOIN `gaiadr3.gaia_source` 中 activityindex_espcs 不为空、teff_gspphot 在该源 GSP-Phot Teff ±250 K 之内、logg_gspphot 在该源 GSP-Phot log g ±0.5 之内（两者都来自第 2 项；第一闸：参考样本必须是与该源相似的巨星，因为 ESP-CS 只处理 log g 3.0–5.0，它很可能为空）、G 在 10.5 与 12.5 之间的星；先计数（`ctx.count`），再取 0.005 nm 一格的直方图（服务器端 GROUP BY，至多 2,000 行，几 kB）。直方图超过行数上限时为"not evaluable (reference too large)"，不使运行停止。
   合计约 1 MB 新数据（若缓存已不再保存 T-094 的回复，至多约 3 MB），在研究预算之内。XP 光谱不用：Ca II H 与 K 发射（393–397 nm）远比 BP 蓝端的 XP 分辨率窄，解读 330–400 nm 区域需要本项目已核实输入之外的模型光谱。
-- *覆盖（取代 T-094 的规则；6q 第 1 点）。* 视场中心（field centre）：锥形查询各行的不同 (RAfdeg, DEfdeg)，四舍五入到 0.0001 度。R_cut（第一闸，对个别异常行稳健）：锥形查询 r.fov 的第 99.9 百分位，若不超过 0.505 则取 0.50 度，否则若不超过 0.555 则取 0.55 度，否则取该百分位本身（GUVcat 的两个版本在 0.50 或 0.55 度截断）；连同 r.fov 的概况（行数、中位数、第 99 与第 99.9 百分位、最大值、超过 R_cut 的行数）一起保存。一致性检查：在取值有限的行中，至少 99% 满足 |r.fov − 该行到自身视场中心的角距| ≤ 0.02 度（第一闸：视场中心是姿态解的指向，可能与探测器中心略有差别；差值的中位数与第 99 百分位也保存）；否则已知答案检查读作"not evaluable (field centres inconsistent with r.fov)"，(a) 与 (b) 为"not evaluable (coverage)"。边缘余量（第二闸）：m = max(0.02 度, 这些差值实测的第 99 百分位)；在 0.02 度的检查通过时，m 只可能略大于 0.02 度；予以保存。一颗 Gaia 星*已覆盖*，当它距至少一个视场中心不超过 R_cut − m，并且位于分析半径以内至少 3 角分处（同 T-094）。后备规则（没有视场列时，无法测量差值，m = 0.02 度）：若在该星 3 角分之内有某个 GUVcat 行 j 满足 r.fov_j + sep_j ≤ R_cut − m，则已覆盖（由三角不等式，该星距行 j 的视场中心不超过 R_cut − m）。规则不取决于该星本身是否被探测到。匹配、干净与否、一一对应规则与未探测都沿用 T-094（3 角秒内最近的 GUVcat 行；干净 = Nafl 0 且 Nexf 为 0 或 1；共享匹配的星剔除；已覆盖而无匹配的星为未探测，NUV − G = +无穷）。每颗星也保存 T-094 规则下的覆盖（只作描述）。
+- *覆盖（取代 T-094 的规则；6q 第 1 点）。* 视场中心（field centre）：锥形查询各行的不同 (RAfdeg, DEfdeg)，四舍五入到 0.0001 度。R<sub>cut</sub>（第一闸，对个别异常行稳健）：锥形查询 r.fov 的第 99.9 百分位，若不超过 0.505 则取 0.50 度，否则若不超过 0.555 则取 0.55 度，否则取该百分位本身（GUVcat 的两个版本在 0.50 或 0.55 度截断）；连同 r.fov 的概况（行数、中位数、第 99 与第 99.9 百分位、最大值、超过 R<sub>cut</sub> 的行数）一起保存。一致性检查：在取值有限的行中，至少 99% 满足 |r.fov − 该行到自身视场中心的角距| ≤ 0.02 度（第一闸：视场中心是姿态解的指向，可能与探测器中心略有差别；差值的中位数与第 99 百分位也保存）；否则已知答案检查读作"not evaluable (field centres inconsistent with r.fov)"，(a) 与 (b) 为"not evaluable (coverage)"。边缘余量（第二闸）：m = max(0.02 度, 这些差值实测的第 99 百分位)；在 0.02 度的检查通过时，m 只可能略大于 0.02 度；予以保存。一颗 Gaia 星*已覆盖*，当它距至少一个视场中心不超过 R<sub>cut</sub> − m，并且位于分析半径以内至少 3 角分处（同 T-094）。后备规则（没有视场列时，无法测量差值，m = 0.02 度）：若在该星 3 角分之内有某个 GUVcat 行 j 满足 r.fov_j + sep_j ≤ R<sub>cut</sub> − m，则已覆盖（由三角不等式，该星距行 j 的视场中心不超过 R<sub>cut</sub> − m）。规则不取决于该星本身是否被探测到。匹配、干净与否、一一对应规则与未探测都沿用 T-094（3 角秒内最近的 GUVcat 行；干净 = Nafl 0 且 Nexf 为 0 或 1；共享匹配的星剔除；已覆盖而无匹配的星为未探测，NUV − G = +无穷）。每颗星也保存 T-094 规则下的覆盖（只作描述）。
 - *已知答案检查（known-answer check；已登记，附通过判据；第一闸修订）。* KA 星：窗口中除该源外 BP − RP < 0.8 且 G < 14.5 的星（在冻结的 T-094 行中，它们已匹配的 NUV 至多 18.96，比 AIS 约 20.8 的深度亮约 1.8 星等；这个框是看到这些行之后选的，见上文），在新规则下已覆盖，且不共享匹配。读数（原文）："passed"，若至少有 20 颗且其中无匹配的不超过 max(1, floor(0.05 n)) 颗；否则"failed (k of n unmatched)"；"not evaluable (fewer than 20 stars)"。保存（只作描述）：新框在 T-094 覆盖下的同样计数，以及 T-094 的框（BP − RP < 1.0、G < 15）在两种覆盖下的计数（T-094 覆盖下预计如审稿人所得为 129 颗中 18 颗；新覆盖下受深度限制的红星仍无匹配）。除非检查读作"passed"，(a) 与 (b) 的每个汇总都是"not evaluable (coverage)"：(b) 的模板分位数与 (a) 的秩都用到未探测，一颗处于拼块空隙中的巨星"未探测"会改变该源的秩，所以覆盖不可靠时两者都不读。活动读数不依赖这项检查。
-- *(a) 单颗巨星。* T-094 的 (a) 不变（轨迹巨星 |BP − RP − 1.592| ≤ 0.15 且 |M_G,obs + 0.43| ≤ 1.0；p_red 与 p_det；读数"consistent with the single-giant locus"、"NUV excess relative to the single-giant locus"（两种方式都 p < 0.05）、"NUV deficit relative to the single-giant locus"（两种方式都 p > 0.95）；少于 10 颗巨星或没有探测："not evaluable"），只是改用新的覆盖。只作描述（6q 第 7 点）：比较巨星的 GSP-Phot [M/H]（有值的颗数、中位数、第 16 与第 84 百分位）与该源的值（GSP-Phot −0.47，GSP-Spec −0.17）并列，以及保留带标记探测时的 p。
+- *(a) 单颗巨星。* T-094 的 (a) 不变（轨迹巨星 |BP − RP − 1.592| ≤ 0.15 且 |M<sub>G,obs</sub> + 0.43| ≤ 1.0；p<sub>red</sub> 与 p<sub>det</sub>；读数"consistent with the single-giant locus"、"NUV excess relative to the single-giant locus"（两种方式都 p < 0.05）、"NUV deficit relative to the single-giant locus"（两种方式都 p > 0.95）；少于 10 颗巨星或没有探测："not evaluable"），只是改用新的覆盖。只作描述（6q 第 7 点）：比较巨星的 GSP-Phot [M/H]（有值的颗数、中位数、第 16 与第 84 百分位）与该源的值（GSP-Phot −0.47，GSP-Spec −0.17）并列，以及保留带标记探测时的 p。
 - *(b) 内层双星。*
-  - 成员（6q 第 4 点）：Mamajek 表中 Teff 5,000–10,000 K、Msun、M_G 与 Bp-Rp 都有限的行，按 Teff 升序排列；一行只有在其 Msun 不小于此前保留的更冷各行的最大 Msun 时才保留（否则剔除并列出）；相同质量取平均；在保留的行上按 Msun 线性插值得到 M_G(m) 与 (BP − RP)_0(m)；M_G,faint(m) = 保留行中与 m 相差不超过 0.1 Msun 者的最大 M_G。保留下来的序列对 Msun 与 Teff 都单调。
-  - 消光：只用窗口变体（窗口星的 GSP-Phot 中位数，同 T-094）。去掉该源变体（6q 第 3 点：它的模板选择挑到本征更冷的星；正确的变体需要紫外消光系数，不在本项目已核实的输入之中）。该源自己的 A_G（0.445）大于窗口的（0.280）；这会让双星更暗，即朝"not excluded"的方向起作用，作为局限报告。
+  - 成员（6q 第 4 点）：Mamajek 表中 Teff 5,000–10,000 K、Msun、M<sub>G</sub> 与 Bp-Rp 都有限的行，按 Teff 升序排列；一行只有在其 Msun 不小于此前保留的更冷各行的最大 Msun 时才保留（否则剔除并列出）；相同质量取平均；在保留的行上按 Msun 线性插值得到 M<sub>G</sub>(m) 与 (BP − RP)_0(m)；M<sub>G,faint</sub>(m) = 保留行中与 m 相差不超过 0.1 Msun 者的最大 M<sub>G</sub>。保留下来的序列对 Msun 与 Teff 都单调。
+  - 消光：只用窗口变体（窗口星的 GSP-Phot 中位数，同 T-094）。去掉该源变体（6q 第 3 点：它的模板选择挑到本征更冷的星；正确的变体需要紫外消光系数，不在本项目已核实的输入之中）。该源自己的 A<sub>G</sub>（0.445）大于窗口的（0.280）；这会让双星更暗，即朝"not excluded"的方向起作用，作为局限报告。
   - 模板类别（矮星、演化）、各自的窗口与 M2 键：沿用 T-094。
-  - 每个 M2 键与模板类别有四种预测，NUV_pair = G_pair + 模板 NUV − G 的一个分位数，G_pair = M_G + A_G + DM − 2.5 log10 2：
-    - *中心，偏差改正（central, bias-corrected）*：M_G = 模板窗口的 M_G（矮星：M_G(m)；演化：M_G,faint(m) − 0.75），DM = 5 log10(100 / ϖ_s)，模板的中位数；
-    - *中心，原始视差（central, raw parallax）*：同上，DM = 5 log10(100 / ϖ_raw)；
-    - *保守，偏差改正（conservative, bias-corrected）*：M_G = 双星成员的星等（矮星：M_G,faint(m)；演化：M_G,faint(m) − 0.75），DM = 5 log10(100 / (ϖ_s − 2σ_ϖ))，模板的第 97.7 百分位；
-    - *保守，原始视差（conservative, raw parallax）*：同上，DM = 5 log10(100 / (ϖ_raw − 2σ_ϖ))（T-094 的选择，因为 ϖ_raw < ϖ_s）。
+  - 每个 M2 键与模板类别有四种预测，NUV_pair = G<sub>pair</sub> + 模板 NUV − G 的一个分位数，G<sub>pair</sub> = M<sub>G</sub> + A<sub>G</sub> + DM − 2.5 log10 2：
+    - *中心，偏差改正（central, bias-corrected）*：M<sub>G</sub> = 模板窗口的 M<sub>G</sub>（矮星：M<sub>G</sub>(m)；演化：M<sub>G,faint</sub>(m) − 0.75），DM = 5 log10(100 / ϖ<sub>s</sub>)，模板的中位数；
+    - *中心，原始视差（central, raw parallax）*：同上，DM = 5 log10(100 / ϖ<sub>raw</sub>)；
+    - *保守，偏差改正（conservative, bias-corrected）*：M<sub>G</sub> = 双星成员的星等（矮星：M<sub>G,faint</sub>(m)；演化：M<sub>G,faint</sub>(m) − 0.75），DM = 5 log10(100 / (ϖ<sub>s</sub> − 2σ_ϖ))，模板的第 97.7 百分位；
+    - *保守，原始视差（conservative, raw parallax）*：同上，DM = 5 log10(100 / (ϖ<sub>raw</sub> − 2σ_ϖ))（T-094 的选择，因为 ϖ<sub>raw</sub> < ϖ<sub>s</sub>）。
     对某一预测，若一个类别的模板少于 10 颗，或其分位数触及未探测，该类别为"not evaluable"（T-094 的规则）；否则若 NUV_pair < NUV_obs − 2 e_NUV 则排除（四种预测共用一个阈值 19.035）。
   - 每个 M2 键与预测的读数（T-094 的规则）：两个类别都排除则为"excluded at the registered threshold"；任一类别不排除则为"not excluded"；否则"not evaluable"。
-  - 每种预测的汇总（明确规则；取代 T-094 的）：令 E 为读数不是"not evaluable"的键：每个键都被排除时为"excluded at every M2 key"；E 既非空也非全部键、且 E 中每个键都被排除时为"excluded at every evaluable M2 key (k of 4; not evaluable: <keys>)"；E 中有键未被排除时为"not excluded at some evaluable M2 key (<keys>)"；E 为空时为"not evaluable (no evaluable M2 key)"。在这些之前，按以下顺序检查：没有 e_NUV 时为"not evaluable (no NUV error)"，然后已知答案检查未通过时为"not evaluable (coverage)"（(a) 不需要 e_NUV，所以只要检查未通过，(a) 就是"not evaluable (coverage)"）。
+  - 每种预测的汇总（明确规则；取代 T-094 的）：令 E 为读数不是"not evaluable"的键：每个键都被排除时为"excluded at every M2 key"；E 既非空也非全部键、且 E 中每个键都被排除时为"excluded at every evaluable M2 key (k of 4; not evaluable: <keys>)"；E 中有键未被排除时为"not excluded at some evaluable M2 key (<keys>)"；E 为空时为"not evaluable (no evaluable M2 key)"。在这些之前，按以下顺序检查：没有 e<sub>NUV</sub> 时为"not evaluable (no NUV error)"，然后已知答案检查未通过时为"not evaluable (coverage)"（(a) 不需要 e<sub>NUV</sub>，所以只要检查未通过，(a) 就是"not evaluable (coverage)"）。
   - 对偏差的依赖（中心与保守两组汇总各一个读数，原文）：两个汇总落在上面四类中的同一类时为"same with and without the DR4 parallax-bias correction"；否则为"depends on the DR4 parallax-bias correction"；任一不在这四类之中时为"not evaluable"。
   - 每个键、类别与预测保存：预测的 NUV、NUV_obs 减去它、DM、模板计数与分位数。
 - *(f) 活动。* A = activityindex_espcs，s = 其不确定度（为空时取 0）；参考分布的 q50、q84 与 q97.7 取自直方图（格内线性插值；保存为 q50、q84 与 q97_7）。读数（原文）：A − 2s > q97.7 时为"active (Ca II IRT index above the 97.7th percentile of similar stars)"；A + 2s ≤ q84 时为"inactive (Ca II IRT index at or below the 84th percentile of similar stars)"；其余为"intermediate"；A 为空（或该源没有这一行）时为"not evaluable (no ESP-CS index for the source)"；"not evaluable (fewer than 100 reference stars)"；"not evaluable (reference too large)"；查询失败或回复无法读取时为"not evaluable (<error>)"。保存：A、s、输入标志、参考星数与百分位。注意：F 型伴星在 RVS 波段的光可能相对单颗巨星模板填充 Ca II 线心，所以"active"并不排除双星；它只是使双星不再是必需的解释。
 - *组合读数（原文；T-096 的 (a) 与 (f)）。* (a)"excess"且 (f)"active"："the NUV excess has a chromospheric explanation (Ca II IRT active); it does not require an inner pair"；(a)"excess"且 (f)"inactive"："the NUV excess is not accompanied by Ca II IRT activity; an inner pair and metallicity remain"；(a)"excess"且 (f) 为 intermediate 或不可评估："the cause of the NUV excess is not determined by this test"；(a)"consistent"或"deficit"："no NUV excess to explain"；(a) 不可评估："not evaluable"。
-- *失败与冻结。* 同 T-094：下载上限错误使运行停止；查询失败（网络、HTTP、超时）使记录为"not frozen (query failed: <which>)"，下次运行再查询（复用缓存）；回复到达但无法使用（后备请求上的 VizieR 错误行、没有表、缺列、未排序的截断回复、没有表头的矮星表）属于结果，予以冻结，需要它的读数为"not evaluable (<reason>)"。运行写出 `results/nuv2_record.json`（查询元数据、R_cut、视场中心与一致性检查、该源的 GALEX 行、窗口消光、保留与剔除的 Mamajek 行及成员、活动行与参考直方图，以及读数用到的逐星行：巨星窗口、每个模板窗口与已知答案样本，含两种覆盖、匹配、一一对应标志与 [M/H]）并注明日期，只在整个运行成功后写出；无法读取的冻结文件使运行在写出任何东西之前停止。之后每次运行都读取它，不发送这些查询，并重算读数；`summary.json` 增加 `post_hoc_dr4.t096`。它在常规的 `python -m astrolab run 001` 路径中、T-094 之后运行（不需要临时开关）。修改冻结文件需要新的待办条目。
-- *预期（现在写明；第一、二闸修订）。* 已知答案检查：不确定。只有在新覆盖下至少 20 颗框内星中至多剩 1 颗无匹配时才通过（新规则也可能加入 T-094 规则漏掉的星，n 也可能降到 20 以下，那时读作"not evaluable (fewer than 20 stars)"）。冻结的行中新框的 26 颗星有 3 颗在 T-094 覆盖下无匹配；其中两颗在 26 颗中 3 角分内 GUVcat 行数最少与第三少（11 与 18，中位数为 31），符合靠近拼块边缘的情形，第三颗为 30（旧框中预测比 NUV ≈ 19 亮的星也有相近的比例，48 颗中 4 颗）。若不通过，(a) 与 (b) 为"not evaluable (coverage)"：那时 T-096 无法区分拼块空隙与未探测，T-094 冻结的读数保持原样，这条线照样停止。若通过：(a) 仍为"NUV excess relative to the single-giant locus"（该源比每颗探测到的巨星都蓝；剔除空隙中的星只去掉未探测，而未探测从不排在更蓝的位置）。(b)：可评估的格子增多；两个中心汇总都为"excluded at every M2 key"或"... every evaluable M2 key"（1.46 Msun 的中心预测用 ϖ_s 时比观测亮 0.76 星等，用 ϖ_raw 时约亮 0.41 星等）；保守预测在偏差改正下被排除（flame_x0.7 约差 0.05 星等，更重的键差得更多），不改正时为"not excluded at some evaluable M2 key (flame_x0.7)"；因此保守的偏差读数为"depends on the DR4 parallax-bias correction"，中心的为"same with and without the DR4 parallax-bias correction"。保守、偏差改正下约 0.05 星等的排除余量远小于该源与窗口的 A_G 之差（0.445 − 0.280 ≈ 0.16 星等，在 NUV 中更大），所以这样的"excluded"既取决于偏差，也取决于消光的选择（窗口中位数）。(f)"not evaluable (no ESP-CS index for the source)"；组合读数"the cause of the NUV excess is not determined by this test"。
-- *范围与局限。* 同 T-094（只检验等质量的主序双星；假设 ±25% 视差窗口中的场星与该源有相同消光；假设模板与可能的双星有相同的金属丰度与年龄；未探测通过秩与分位数处理）。已覆盖的星仍可能落在其图像的掩蔽区域；已知答案检查只对亮蓝星测量这一点。双星用的是窗口消光，而该源自己的 A_G 约大 0.16 星等：任何余量小于此的偏差改正排除都依赖消光。排除双星只排除这一种替代解释，不能确立致密天体；"not excluded"也不是双星的证据；无论哪种结果都不作黑洞声明。
+- *失败与冻结。* 同 T-094：下载上限错误使运行停止；查询失败（网络、HTTP、超时）使记录为"not frozen (query failed: <which>)"，下次运行再查询（复用缓存）；回复到达但无法使用（后备请求上的 VizieR 错误行、没有表、缺列、未排序的截断回复、没有表头的矮星表）属于结果，予以冻结，需要它的读数为"not evaluable (<reason>)"。运行写出 `results/nuv2_record.json`（查询元数据、R<sub>cut</sub>、视场中心与一致性检查、该源的 GALEX 行、窗口消光、保留与剔除的 Mamajek 行及成员、活动行与参考直方图，以及读数用到的逐星行：巨星窗口、每个模板窗口与已知答案样本，含两种覆盖、匹配、一一对应标志与 [M/H]）并注明日期，只在整个运行成功后写出；无法读取的冻结文件使运行在写出任何东西之前停止。之后每次运行都读取它，不发送这些查询，并重算读数；`summary.json` 增加 `post_hoc_dr4.t096`。它在常规的 `python -m astrolab run 001` 路径中、T-094 之后运行（不需要临时开关）。修改冻结文件需要新的待办条目。
+- *预期（现在写明；第一、二闸修订）。* 已知答案检查：不确定。只有在新覆盖下至少 20 颗框内星中至多剩 1 颗无匹配时才通过（新规则也可能加入 T-094 规则漏掉的星，n 也可能降到 20 以下，那时读作"not evaluable (fewer than 20 stars)"）。冻结的行中新框的 26 颗星有 3 颗在 T-094 覆盖下无匹配；其中两颗在 26 颗中 3 角分内 GUVcat 行数最少与第三少（11 与 18，中位数为 31），符合靠近拼块边缘的情形，第三颗为 30（旧框中预测比 NUV ≈ 19 亮的星也有相近的比例，48 颗中 4 颗）。若不通过，(a) 与 (b) 为"not evaluable (coverage)"：那时 T-096 无法区分拼块空隙与未探测，T-094 冻结的读数保持原样，这条线照样停止。若通过：(a) 仍为"NUV excess relative to the single-giant locus"（该源比每颗探测到的巨星都蓝；剔除空隙中的星只去掉未探测，而未探测从不排在更蓝的位置）。(b)：可评估的格子增多；两个中心汇总都为"excluded at every M2 key"或"... every evaluable M2 key"（1.46 Msun 的中心预测用 ϖ<sub>s</sub> 时比观测亮 0.76 星等，用 ϖ<sub>raw</sub> 时约亮 0.41 星等）；保守预测在偏差改正下被排除（flame_x0.7 约差 0.05 星等，更重的键差得更多），不改正时为"not excluded at some evaluable M2 key (flame_x0.7)"；因此保守的偏差读数为"depends on the DR4 parallax-bias correction"，中心的为"same with and without the DR4 parallax-bias correction"。保守、偏差改正下约 0.05 星等的排除余量远小于该源与窗口的 A<sub>G</sub> 之差（0.445 − 0.280 ≈ 0.16 星等，在 NUV 中更大），所以这样的"excluded"既取决于偏差，也取决于消光的选择（窗口中位数）。(f)"not evaluable (no ESP-CS index for the source)"；组合读数"the cause of the NUV excess is not determined by this test"。
+- *范围与局限。* 同 T-094（只检验等质量的主序双星；假设 ±25% 视差窗口中的场星与该源有相同消光；假设模板与可能的双星有相同的金属丰度与年龄；未探测通过秩与分位数处理）。已覆盖的星仍可能落在其图像的掩蔽区域；已知答案检查只对亮蓝星测量这一点。双星用的是窗口消光，而该源自己的 A<sub>G</sub> 约大 0.16 星等：任何余量小于此的偏差改正排除都依赖消光。排除双星只排除这一种替代解释，不能确立致密天体；"not excluded"也不是双星的证据；无论哪种结果都不作黑洞声明。
 - 输出：`summary.json` `post_hoc_dr4.t096`；`results/nuv2_record.json`。
 
 ## 3. 数据（附大小估计）
@@ -658,7 +658,7 @@ OrbitalAlternative 2,242、VIMO 27、AstroSpectroSB2 1。去掉两个被否决�
 
 - 由 Thiele-Innes 常数求 a0（DR3 文档式 7.15）；对于没有 G 的伪圆解，
   在筛选查询中通过 COALESCE 使用 G = -AF/B（DR3 文档）。
-- f_M = (a0 / parallax)^3 / P_yr^2 假定伴星是暗的（光心（photocentre）=
+- f_M = (a0 / parallax)^3 / P<sub>yr</sub>^2 假定伴星是暗的（光心（photocentre）=
   主星）。发光的伴星会缩小光心轨道，因此在那种情况下这个 M2 是
   下限；三体系统（triple）可以伪装成大质量暗伴星。
 - M2 由 M2^3 = f_M (M1 + M2)^2 求解。
@@ -886,7 +886,7 @@ DR4 休眠黑洞论文 5 Msun 的门槛（该源不在这篇论文中）。不�
 按第 2 节（T-084）的计划；`summary.json` 的 `post_hoc_dr4.t084`。预注册的 DR4 判定与其他事后读数都不变（已核对：除 `t084` 及其参数外，summary 完全相同）。
 33 个幸存候选，每种模型、每个 sigma_sys 各 200 个模拟，没有不可评估的模拟。
 
-| 模型 | sigma_sys（mas） | lambda | P(N >= 1)（二项误差范围，binomial band） | 5296919570584886016 的 p_s |
+| 模型 | sigma_sys（mas） | lambda | P(N >= 1)（二项误差范围，binomial band） | 5296919570584886016 的 p<sub>s</sub> |
 |---|---|---|---|---|
 | luminous_max | 0 | 0.025 | 0.025（0.000-0.049） | 0.005 |
 | luminous_max | 0.02 | 0.125 | 0.118（0.046-0.186） | 0.02 |
@@ -896,14 +896,14 @@ DR4 休眠黑洞论文 5 Msun 的门槛（该源不在这篇论文中）。不�
 | 暗 | 0.02 | 2.70 | 0.969 | 0.62 |
 
 运行前固定的解读（luminous_equal，sigma_sys 0.02 mas）：**"在全部幸存候选上，规则不能排除同龄、等质量拆分的发光伴星"**（P(N >= 1) = 0.39），与预期一致。与其他预期相比：
-5296919570584886016 在 luminous_equal 下的 p_s（0.175–0.23）符合预期；该源在 luminous_max 下的 p_s 在两个 sigma_sys 下都不符合预期（0 时 0.005，0.02 mas 时 0.02，都没有低于 0.005）；luminous_max 的 P(N >= 1) 在 0 时符合（0.025），
+5296919570584886016 在 luminous_equal 下的 p<sub>s</sub>（0.175–0.23）符合预期；该源在 luminous_max 下的 p<sub>s</sub> 在两个 sigma_sys 下都不符合预期（0 时 0.005，0.02 mas 时 0.02，都没有低于 0.005）；luminous_max 的 P(N >= 1) 在 0 时符合（0.025），
 在 0.02 mas 时不成立（0.118，没有低于 0.05；11 个源非零）；而且计划中"按规则的构造" luminous_max 会低于 0.05 的论证是错的：条件 (iii) 只把每个源限制在约 2.3%，而不是 33 个源的并集（最高约 0.53），
 也不涉及 sigma_sys，后者在规则的误差模型之外（审稿）。
 
 *解读（结合审稿 6k；事后）。* 在"每个幸存候选都有一个同龄的、等质量主序三星或双星"的零假设下，规则把至少一个幸存候选判为相容的概率为 0.26–0.39，所以观测到的 1 个并不罕见；
 在暗模型下预期约 2.7 个。观测到的 1 个在两个方向上都没有判别力（sigma_sys 0.02 时泊松二项（Poisson-binomial）P(N = 1)：全暗 0.15，全 luminous_equal 0.33，审稿）。
-零假设主要取决于一个源（5296919570584886016 占 lambda 的一半到八分之五；规则有功效（暗 p_s > 0.25）的只有 33 个中的 4 个），也取决于假定的 sigma_sys：从 0 到 0.02 mas，luminous_max 的 P(N >= 1) 增大约五倍。
-二项误差范围忽略了 p_s = 0 的 19–28 个源（取它们的 95% 上限，P(N >= 1) 会达到 0.36–0.54，审稿）。真值从以被选数据为中心的后验抽取，所以这个仍在的源的暗功效从 0.94（T-083，以观测值为中心）降到 0.62–0.69。
+零假设主要取决于一个源（5296919570584886016 占 lambda 的一半到八分之五；规则有功效（暗 p<sub>s</sub> > 0.25）的只有 33 个中的 4 个），也取决于假定的 sigma_sys：从 0 到 0.02 mas，luminous_max 的 P(N >= 1) 增大约五倍。
+二项误差范围忽略了 p<sub>s</sub> = 0 的 19–28 个源（取它们的 95% 上限，P(N >= 1) 会达到 0.36–0.54，审稿）。真值从以被选数据为中心的后验抽取，所以这个仍在的源的暗功效从 0.94（T-083，以观测值为中心）降到 0.62–0.69。
 不作黑洞或发现声明。后续：在伴星光可忽略（rho 应为 1）的 DR4 AstroSpectroSB1 巨星上测量规则的误差模型，再以测得的偏移与散布（共模（common-mode）与独立）、配对的模型重跑（T-085）。
 
 ### 5j. 事后实测的误差模型与全样本重跑（2026-12-03，T-085）
@@ -911,39 +911,39 @@ DR4 休眠黑洞论文 5 Msun 的门槛（该源不在这篇论文中）。不�
 按第 2 节（T-085）的计划；`summary.json` 的 `post_hoc_dr4.t085`。预注册的 DR4 判定与其他事后读数都不变（已核对：除 `t085` 及其参数外，summary 完全相同）。
 
 *误差模型*（2,738 行参考样本，全部可评估；拟合时剔除 0.07%）：rho − 1 中位数 +0.017；s = −0.0066（95% 区间 −0.0107 至 −0.0024）；delta = +0.0078 mas（0.0049 至 0.0108）；
-s_z = 0.78（0.74 至 0.81）。按 a0 信噪比三分位的 rho − 1 中位数：+0.036、+0.018、+0.009。读数 1：**"规则的误差模型不充分（共同的视差误差 delta）"**
-（delta 超过 0.005 mas 的容差；s 只是凭其点值落在容差内才通过；s_z 通过）。
+s<sub>z</sub> = 0.78（0.74 至 0.81）。按 a0 信噪比三分位的 rho − 1 中位数：+0.036、+0.018、+0.009。读数 1：**"规则的误差模型不充分（共同的视差误差 delta）"**
+（delta 超过 0.005 mas 的容差；s 只是凭其点值落在容差内才通过；s<sub>z</sub> 通过）。
 
 *数据*（读数 2）：**"在测得的误差模型下，5296919570584886016 仍与暗伴星相容"**；无论用星表光度还是换算到改正后距离的光度，它都是 33 个幸存候选中唯一相容的。
 
-*全样本*（读数 3，luminous_equal，星表光度）：共模 P(N >= 1) = 0.32（各源乘积 0.31；p_s = 0 取上限时 0.51）：**"在全部幸存候选上，规则不能排除同龄、等质量拆分的发光伴星"**。
-不设门槛的报告：luminous_max 0.09（换算光度时 0.03）；暗模型平均个数 3.5（换算光度时 4.5），观测为 1；5296919570584886016 的 p_s 为 0.175（luminous_equal）、0.025（luminous_max）、0.775（暗）。
+*全样本*（读数 3，luminous_equal，星表光度）：共模 P(N >= 1) = 0.32（各源乘积 0.31；p<sub>s</sub> = 0 取上限时 0.51）：**"在全部幸存候选上，规则不能排除同龄、等质量拆分的发光伴星"**。
+不设门槛的报告：luminous_max 0.09（换算光度时 0.03）；暗模型平均个数 3.5（换算光度时 4.5），观测为 1；5296919570584886016 的 p<sub>s</sub> 为 0.175（luminous_equal）、0.025（luminous_max）、0.775（暗）。
 
 *与运行前写明的预期相比：* 该源仍相容与全样本读数符合预期；其余都不符合：s 为 −0.7%，不是几个百分点；模型不通过的是 delta 而不是 s；在约 1 mas 处合并的改正并没有提高数据的 rho
 （s 使它升高约 0.7%，delta 使它降低约 0.8%；为算术估计，未存入结果）；参考样本的 rho 高于 1，与幸存候选的中位数 0.946 方向相反。
 
 *解读（结合审稿 6l；事后）。* 参考样本没有重现幸存候选偏低的 rho，所以那个偏移不能用在这个参考样本上测得的规则定标误差来解释：它指向伴星的光，或幸存候选特有的效应。审稿人认为测得的 delta 是参考样本的选择效应，
 而不是视差误差（待 T-086 检验）：rho − 1 随 K 的信噪比下降（低于 8、8–15、高于 15 时分别为 +0.075、+0.046、+0.006，审稿），越靠近 f 截断越低（所提的机制未经证实）；在 K 信噪比 > 15 的 1,186 行（幸存候选所处的区间）上，
-拟合给出 s = −0.0027、delta = +0.0022 mas、s_z = 0.82，读数会是"充分"（审稿）。s_z < 1 取决于 DR4 星表的相关系数（把它们设为零时为 0.95，审稿）；T-083 已按数据模型核对了其顺序，
-但视差与 K 的正相关仍未解释；s_z 小于 1 会缩小幸存候选的误差，很可能使规则更果断（暗模型平均个数 3.5–4.5，T-084 为 2.7–2.8，而 T-084 还用了独立的 0.02 mas 视差误差），所以这里的全样本数字很可能偏乐观。
-5296919570584886016 的状态不依赖 s_z（在 T-082 的抽样中，它的内层双星在 99.8–100% 的抽样里被排除）。共模项只用了 delta 的自助误差（0.0016 mas），而不是随位置变化的零点散布，
-所以 6k 第 2 条关于假阳性成簇的担忧仍未检验。不作黑洞或发现声明。后续：在幸存候选所处的区间测量误差模型，分别含与不含相关系数，另加单个源的零点项，并用它以及 s_z = 1 重跑读数 2 与 3（T-086）。
+拟合给出 s = −0.0027、delta = +0.0022 mas、s<sub>z</sub> = 0.82，读数会是"充分"（审稿）。s<sub>z</sub> < 1 取决于 DR4 星表的相关系数（把它们设为零时为 0.95，审稿）；T-083 已按数据模型核对了其顺序，
+但视差与 K 的正相关仍未解释；s<sub>z</sub> 小于 1 会缩小幸存候选的误差，很可能使规则更果断（暗模型平均个数 3.5–4.5，T-084 为 2.7–2.8，而 T-084 还用了独立的 0.02 mas 视差误差），所以这里的全样本数字很可能偏乐观。
+5296919570584886016 的状态不依赖 s<sub>z</sub>（在 T-082 的抽样中，它的内层双星在 99.8–100% 的抽样里被排除）。共模项只用了 delta 的自助误差（0.0016 mas），而不是随位置变化的零点散布，
+所以 6k 第 2 条关于假阳性成簇的担忧仍未检验。不作黑洞或发现声明。后续：在幸存候选所处的区间测量误差模型，分别含与不含相关系数，另加单个源的零点项，并用它以及 s<sub>z</sub> = 1 重跑读数 2 与 3（T-086）。
 
 ### 5k. 幸存候选所在区间的事后误差模型与重跑（2026-12-03，T-086）
 
 按第 2 节（T-086）的计划；`summary.json` 的 `post_hoc_dr4.t086`。预注册的 DR4 判定与其他事后读数都不变（已核对：除 `t086` 及其参数外，summary 完全相同）。
 
-*匹配行：* 2,738 行中 308 行，取第 16 百分位（K 信噪比 >= 18.6，a0 信噪比 >= 40.7）。含相关系数的误差模型：s = −0.0100（95% 区间 −0.0171 至 −0.0028），delta = +0.0178 mas（0.0070 至 0.0298），s_z = 0.80；
-不含相关系数：s = −0.0097，delta = +0.0177 mas，s_z = 0.98；全部行不含相关系数：s = −0.0059，delta = +0.0074 mas，s_z = 0.95。读数 1：**"规则的误差模型不充分（共同的视差误差 delta）"**
+*匹配行：* 2,738 行中 308 行，取第 16 百分位（K 信噪比 >= 18.6，a0 信噪比 >= 40.7）。含相关系数的误差模型：s = −0.0100（95% 区间 −0.0171 至 −0.0028），delta = +0.0178 mas（0.0070 至 0.0298），s<sub>z</sub> = 0.80；
+不含相关系数：s = −0.0097，delta = +0.0177 mas，s<sub>z</sub> = 0.98；全部行不含相关系数：s = −0.0059，delta = +0.0074 mas，s<sub>z</sub> = 0.95。读数 1：**"规则的误差模型不充分（共同的视差误差 delta）"**
 （s 只凭其点值通过 0.01 的容差，|s| = 0.00999；其区间不含 0）。
 
 *数据*（读数 2，主模型）：**"在匹配的误差模型下，5296919570584886016 不再与暗伴星相容"**；33 个幸存候选中相容的为 0，不加单个源零点项（sigma_ps = 0）时也是如此。
 
-*全样本*（读数 3，luminous_equal，主模型）：共模 P(N >= 1) = 0.16（乘积 0.17，p_s = 0 取上限时 0.42）：**"在全部幸存候选上，规则不能排除同龄、等质量拆分的发光伴星"**。
-不设门槛：luminous_max 0.045（sigma_ps = 0 时 0.03）；暗模型平均个数 2.09（2.63）；5296919570584886016 的 p_s 为 0.105（luminous_equal）、0.005（luminous_max）、0.61（暗）。
+*全样本*（读数 3，luminous_equal，主模型）：共模 P(N >= 1) = 0.16（乘积 0.17，p<sub>s</sub> = 0 取上限时 0.42）：**"在全部幸存候选上，规则不能排除同龄、等质量拆分的发光伴星"**。
+不设门槛：luminous_max 0.045（sigma_ps = 0 时 0.03）；暗模型平均个数 2.09（2.63）；5296919570584886016 的 p<sub>s</sub> 为 0.105（luminous_equal）、0.005（luminous_max）、0.61（暗）。
 全样本仍与 T-082 观测到的 1 个比较，而同一模型在数据上给出 0 个（`n_observed_t086_data`）；在暗模型下 P(N >= 1) = 0.91，所以 0 个大约是 9% 的结果（审稿）。
 
-*与运行前写明的预期相比：* 不含相关系数时 s_z 接近 1（0.98）与全样本读数符合预期；读数 1（预期"充分"）、该源仍相容、暗模型平均个数回到 2.7 附近（含 sigma_ps 时 2.09，不含时 2.63）都不符合。
+*与运行前写明的预期相比：* 不含相关系数时 s<sub>z</sub> 接近 1（0.98）与全样本读数符合预期；读数 1（预期"充分"）、该源仍相容、暗模型平均个数回到 2.7 附近（含 sigma_ps 时 2.09，不含时 2.63）都不符合。
 
 *解读（结合审稿 6m；事后）。* 读数 2 的变化并不稳健。只有条件 (iii) 不通过，且只在 M1 = 0.7 × FLAME（1.08 M☉）时：其内层双星排除比例从 0.998（T-082）降到不含 sigma_ps 时的 0.914、含时的 0.822，
 门槛为 0.977；条件 (i) 与 (ii) 在所有变体中都成立（审稿）。只有平移（s、delta）时为 0.931，只有 sigma_ps 时为 0.940，只有 s 时为 0.999（审稿）。匹配行只在信噪比上匹配，视差上不匹配
@@ -1006,11 +1006,11 @@ T-088 在运行之前已把内层三星问题划出范围，它仍未得到处�
 
 ### 5o. 内层双星替代解释的事后近紫外检验（2026-12-04，T-094）
 
-第 2 节的计划（T-094）；`results/nuv_record.json`（2026-12-04 冻结）与 `summary.json` `post_hoc_dr4.t094`。运行一次（`python -m astrolab run 001`，570.6 秒，提交 664c84b）；五个查询各发送一次。GALEX（CfA VizieR `II/335/galex_ais`，1.5 度）：6,947 行，684,213 字节，没有截断，13 列齐全。计划预估 20,000–45,000 行：这一天区的 GALEX AIS 覆盖稀疏。Gaia DR3 窗口：计数 15,051 行（连同该源返回 15,052 行）；6 角秒邻星锥形查询：0 行；GSP-Spec：1 行；Mamajek 表：55,680 字节，"Version 2022.04.16"。窗口消光中位数（14,237 颗星）：A_G 0.280，E(BP − RP) 0.152；该源自己的：0.445、0.235。此前的事后读数不变，其他结果文件除运行记录外也不变：`run_info.json` 与 `provenance.json` 有改动；`provenance.json` 增加了 T-094 的查询条目，去掉了 T-089 的 GALEX 与 SIMBAD 查询条目，因为现在读取冻结的 `catalogue_record.json` 而不再查询（该文件自带端点、行数与回复行，不含请求网址）。`catalogue_record.json` 没有改动。
+第 2 节的计划（T-094）；`results/nuv_record.json`（2026-12-04 冻结）与 `summary.json` `post_hoc_dr4.t094`。运行一次（`python -m astrolab run 001`，570.6 秒，提交 664c84b）；五个查询各发送一次。GALEX（CfA VizieR `II/335/galex_ais`，1.5 度）：6,947 行，684,213 字节，没有截断，13 列齐全。计划预估 20,000–45,000 行：这一天区的 GALEX AIS 覆盖稀疏。Gaia DR3 窗口：计数 15,051 行（连同该源返回 15,052 行）；6 角秒邻星锥形查询：0 行；GSP-Spec：1 行；Mamajek 表：55,680 字节，"Version 2022.04.16"。窗口消光中位数（14,237 颗星）：A<sub>G</sub> 0.280，E(BP − RP) 0.152；该源自己的：0.445、0.235。此前的事后读数不变，其他结果文件除运行记录外也不变：`run_info.json` 与 `provenance.json` 有改动；`provenance.json` 增加了 T-094 的查询条目，去掉了 T-089 的 GALEX 与 SIMBAD 查询条目，因为现在读取冻结的 `catalogue_record.json` 而不再查询（该文件自带端点、行数与回复行，不含请求网址）。`catalogue_record.json` 没有改动。
 
 *读数（按登记，机械执行）。*
-- (a) **"NUV excess relative to the single-giant locus"**：该源的 NUV − G 为 7.73；n = 20 颗比较巨星（已覆盖；17 颗未探测、3 颗干净探测），p = 0，p_det = 0。三颗探测的 NUV − G 为 9.07、9.57 与 9.96（取自冻结的逐星行），所以该源至少蓝 1.3 星等；20 颗中 17 颗未探测，轨迹的中位数与百分位没有定义（存为 null）。两颗共用同一 GUVcat 匹配的巨星（NUV − G 8.1 与 8.6）与一颗带标记的探测按登记剔除。
-- (b) 按 M2 键与消光变体：*window*：flame 为"not evaluable"（矮星：2 个模板；演化：模板百分位是未探测），flame_spec 为"not evaluable"（1 与 9 个模板），**flame_x0.7 为"not excluded"**，flame_x1.3 为"not evaluable"（0 与 1 个模板）；*source*：四个都是"not evaluable"（模板少于 10 个，或百分位是未探测）。在唯一可评估的格子（window、flame_x0.7，每个成员 m = 1.46 Msun）中，矮星模板（12 个，没有未探测）给出的暗端双星 NUV 为 19.35，阈值为 19.03（NUV_obs − 2 e_NUV），所以不排除；它的中心预测为 18.46，比观测的 19.22 亮 0.76 星等；演化模板为"not evaluable"（百分位是未探测）。汇总：**"not evaluable"**（登记的规则：任何一个不可评估的 window 格子都使汇总为"not evaluable"；见 6q 第 2 点）。
+- (a) **"NUV excess relative to the single-giant locus"**：该源的 NUV − G 为 7.73；n = 20 颗比较巨星（已覆盖；17 颗未探测、3 颗干净探测），p = 0，p<sub>det</sub> = 0。三颗探测的 NUV − G 为 9.07、9.57 与 9.96（取自冻结的逐星行），所以该源至少蓝 1.3 星等；20 颗中 17 颗未探测，轨迹的中位数与百分位没有定义（存为 null）。两颗共用同一 GUVcat 匹配的巨星（NUV − G 8.1 与 8.6）与一颗带标记的探测按登记剔除。
+- (b) 按 M2 键与消光变体：*window*：flame 为"not evaluable"（矮星：2 个模板；演化：模板百分位是未探测），flame_spec 为"not evaluable"（1 与 9 个模板），**flame_x0.7 为"not excluded"**，flame_x1.3 为"not evaluable"（0 与 1 个模板）；*source*：四个都是"not evaluable"（模板少于 10 个，或百分位是未探测）。在唯一可评估的格子（window、flame_x0.7，每个成员 m = 1.46 Msun）中，矮星模板（12 个，没有未探测）给出的暗端双星 NUV 为 19.35，阈值为 19.03（NUV_obs − 2 e<sub>NUV</sub>），所以不排除；它的中心预测为 18.46，比观测的 19.22 亮 0.76 星等；演化模板为"not evaluable"（百分位是未探测）。汇总：**"not evaluable"**（登记的规则：任何一个不可评估的 window 格子都使汇总为"not evaluable"；见 6q 第 2 点）。
 - (c) **"no other Gaia DR3 source within 6 arcsec"**。
 - (d) **"the source's GALEX row is flagged (values recorded)"**：Nafl = 1（Nexf 0，Fafl 0），NUV 19.218 ± 0.092，角距 0.24 角秒，r.fov 0.46 度，E(B-V) 0.20，没有 FUV 星等而 FUVexp = NUVexp = 189 秒：FUV 波段有曝光，所以缺少 FUV 是未探测，不是缺少曝光（5n 留下的问题）。
 - (e) GSP-Spec Teff 4366 K、log g 1.63、[M/H] −0.17（GSP-Phot 4340 K、1.69、−0.47）；只报告。
@@ -1019,9 +1019,9 @@ T-088 在运行之前已把内层三星问题划出范围，它仍未得到处�
 
 *解读（结合审稿，6q；事后，2026-12-04）。*
 - 覆盖规则把 GALEX 拼块之间的空隙（tile gaps）算作未探测（6q 第 1 点，已核实：129 颗已覆盖、BP − RP < 1.0 且 G < 15 的星本应远亮于 AIS 深度，其中 18 颗没有匹配）。所以 (b) 中多数"模板百分位是未探测"的判定（8 个格子中的 5 个）以及 (a) 的 17 颗巨星未探测中大概 2–3 颗是覆盖的假象。冻结的读数保持计算结果不变。
-- (a) 的超出在幅度上很大（该源比每颗探测到的轨迹巨星至少蓝 1.3 星等，而后者的 NUV 21.3–21.8 超出约 20.8 的 AIS 深度，因而偏亮），但在概率上很弱：该源在 21 颗中排第一（约 0.048），p_det 只依赖 3 颗探测。GALEX 伪影标记在这一天区很常见（234 个已覆盖匹配中 96 个 Nafl ≠ 0：Nafl = 1 的 30 个、Nafl = 17 的 51 个、其他值 15 个），带标记的星的 NUV − G 看起来与干净的一样，但带标记的比较星被剔除而该源保留。不利于超出的：该源较大的 A_G（0.445，窗口为 0.28）。有利于超出的：该源较低的金属丰度（[M/H] −0.17 / −0.47；比较巨星的 [M/H] 没有保存）。
+- (a) 的超出在幅度上很大（该源比每颗探测到的轨迹巨星至少蓝 1.3 星等，而后者的 NUV 21.3–21.8 超出约 20.8 的 AIS 深度，因而偏亮），但在概率上很弱：该源在 21 颗中排第一（约 0.048），p<sub>det</sub> 只依赖 3 颗探测。GALEX 伪影标记在这一天区很常见（234 个已覆盖匹配中 96 个 Nafl ≠ 0：Nafl = 1 的 30 个、Nafl = 17 的 51 个、其他值 15 个），带标记的星的 NUV − G 看起来与干净的一样，但带标记的比较星被剔除而该源保留。不利于超出的：该源较大的 A<sub>G</sub>（0.445，窗口为 0.28）。有利于超出的：该源较低的金属丰度（[M/H] −0.17 / −0.47；比较巨星的 [M/H] 没有保存）。
 - 这一超出的大小与假设的双星相当：减去一颗 NUV ≳ 21 的巨星后剩下约 19.3–19.5，接近暗端双星预测 19.35。这一吻合只对最轻键双星（2 × 1.46 Msun）的暗端预测成立；它的中心预测（18.46）与更重的键都会给出过多的 NUV。竞争解释是色球层 Mg II 发射（活跃巨星）与金属丰度；这里都没有检验。
-- (b) 的"not excluded"建立在叠加的保守选择上（6q 第 5 点）：DM_far 忽略 −0.061 mas 的 DR4 视差偏差并减去 2σ（+0.46 星等，其中约 0.35 来自忽略偏差），M_G,faint 加 +0.22，第 97.7 百分位加 +0.21。按中心值，2 × 1.46 Msun 的双星应在 NUV 18.46，比观测亮 0.76 星等，即被排除；所以是否排除主要取决于 DR4 的暂定视差偏差（tentative parallax bias）是否真实。余量很薄：应用偏差改正后（DM_far 由 ϖ_s − 2σ_ϖ 算出，为 12.01 而不是 12.38），暗端双星 NUV 变为 18.99，阈值为 19.035，只以约 0.05 星等被排除（事后，由保存的数值算出）。较重的 M2 键无法评估，部分原因是 Mamajek 表中的质量随 Teff 不单调（6q 第 4 点）。
+- (b) 的"not excluded"建立在叠加的保守选择上（6q 第 5 点）：DM<sub>far</sub> 忽略 −0.061 mas 的 DR4 视差偏差并减去 2σ（+0.46 星等，其中约 0.35 来自忽略偏差），M<sub>G,faint</sub> 加 +0.22，第 97.7 百分位加 +0.21。按中心值，2 × 1.46 Msun 的双星应在 NUV 18.46，比观测亮 0.76 星等，即被排除；所以是否排除主要取决于 DR4 的暂定视差偏差（tentative parallax bias）是否真实。余量很薄：应用偏差改正后（DM<sub>far</sub> 由 ϖ<sub>s</sub> − 2σ_ϖ 算出，为 12.01 而不是 12.38），暗端双星 NUV 变为 18.99，阈值为 19.035，只以约 0.05 星等被排除（事后，由保存的数值算出）。较重的 M2 键无法评估，部分原因是 Mamajek 表中的质量随 Teff 不单调（6q 第 4 点）。
 - 如实的总结（事后）：在这份记录中，该源相对单颗巨星轨迹有至少 1.3 星等的 NUV 超出，与最轻键双星（2 × 1.46 Msun）的暗端预测（19.35）相当（中心预测 18.46 与更重的键会给出过多 NUV）；内层双星替代解释没有被排除（按中心值会被排除，按保守值不会）。无论哪一方向都不得出黑洞声明，此前"按规则与暗伴星相容"的读数（5g、5m）维持原状。登记一次范围很窄、带色球活动判别的重导出为 T-096，之后这条线停止。
 
 ### 5p. 事后近紫外重导出与活动性检验（2026-12-04，T-096）
@@ -1033,7 +1033,7 @@ T-088 在运行之前已把内层三星问题划出范围，它仍未得到处�
 提交 e05105d 与 `nuv_record.json` 中）。
 
 *覆盖。* 三个 GALEX 视场；全部 6,947 行的 r.fov 都与到其视场中心的距离一致（|Δ| 中位数 3 × 10⁻⁷ 度，第 99 百分位 9 × 10⁻⁷ 度）；
-r.fov 的第 99.9 百分位为 0.5496，所以 R_cut = 0.55 度、R_edge = 0.53 度（余量 0.02 度）。Mamajek 版本 2022.04.16；单调规则去掉了
+r.fov 的第 99.9 百分位为 0.5496，所以 R<sub>cut</sub> = 0.55 度、R<sub>edge</sub> = 0.53 度（余量 0.02 度）。Mamajek 版本 2022.04.16；单调规则去掉了
 A7V 与 A3V。
 
 *已知答案检验：* **"failed (2 of 29 unmatched)"**（允许 max(1, floor(0.05 × 29)) = 1）。两颗未匹配的星是 5296497564275129600
@@ -1229,30 +1229,30 @@ M1 分支（T-078）。
 1. *sigma_sys 是假定的，却左右结果*：暂定偏差改正为 −0.046 至 −0.067 mas（对 5296919570584886016 是视差的 17%，原始视差下 rho 1.13，改正后 0.97）；从 0 到 0.02 mas，luminous_max 的 P(N >= 1) 增大约 5 倍，luminous_equal 的 lambda 增大 1.6 倍。**接受为局限**；需测量（T-085）。
 2. *delta 在每个模拟、每个源之间独立*，而偏差模型的误差是共模的（所有改正都约为 −0.06 mas），会使假阳性成簇出现。**接受**：T-085（共模情形）。
 3. *没有模拟 rho 的偏移*（33 个的 rho 中位数 0.946，28 个低于 1）。**接受**：T-085。
-4. *实际上是单源检验*：暗 p_s > 0.25 的只有 33 个中的 4 个；5296919570584886016 占 lambda 0.46 中的 0.23；去掉它，luminous_equal 的 P(N >= 1) 为 0.21（0.02 mas）与 0.10（0）。**已注明**（5i）。
+4. *实际上是单源检验*：暗 p<sub>s</sub> > 0.25 的只有 33 个中的 4 个；5296919570584886016 占 lambda 0.46 中的 0.23；去掉它，luminous_equal 的 P(N >= 1) 为 0.21（0.02 mas）与 0.10（0）。**已注明**（5i）。
 5. *观测到的 1 个没有判别力*：sigma_sys 0.02 时 P(N = 1) 全暗 0.148、全 luminous_equal 0.327，P(N <= 1) 0.18 与 0.94。**已注明**（5i：哪个方向都不是证据）。
 6. *真值从以被选数据为中心的后验抽取*，再加一次噪声（后验预测（posterior predictive）），且没有以观测到的 a0 为条件：这个仍在的源的暗功效降到 0.62–0.69；净方向未定。**接受为局限。**
-7. *lum_flame 的距离*：若 FLAME 用的是未改正的视差，5296919570584886016 的 L 偏高约 1.38 倍（0.14 dex，大于假定的 0.1 dex），使 p_s 偏高。**接受**：T-085（巨星光度与改正后距离一致）。
-8. *代码*：没有符号或公式错误；种子互不相同；但各模型没有配对（没有公共随机数：5272116340604356736 与 5616598899870232704 的 luminous_max 高于 luminous_equal，差 1–2/200，属噪声）；二项误差范围在 p_s = 0 时宽度为零（19–28 个源；取 95% 上限时 P(N >= 1) 为 0.36–0.54）；lg 不随抽到的视差或 delta 缩放；真值保留了未截断的偏心率抽样；质量为 M1 的同龄成员本身也会在演化，所以 luminous_max 并非严格最亮。**已注明**；配对与误差范围在 T-085 中处理。
-9. *预期*：luminous_equal 的符合；luminous_max 下该源的 p_s 在两个 sigma_sys 下都不成立，P(N >= 1) 在 0.02 mas 时不成立，"按规则的构造"的论证是错的（每个源 2.3%，不是 33 个源合起来；sigma_sys 在规则的误差模型之外）。**接受**（5i）。
+7. *lum_flame 的距离*：若 FLAME 用的是未改正的视差，5296919570584886016 的 L 偏高约 1.38 倍（0.14 dex，大于假定的 0.1 dex），使 p<sub>s</sub> 偏高。**接受**：T-085（巨星光度与改正后距离一致）。
+8. *代码*：没有符号或公式错误；种子互不相同；但各模型没有配对（没有公共随机数：5272116340604356736 与 5616598899870232704 的 luminous_max 高于 luminous_equal，差 1–2/200，属噪声）；二项误差范围在 p<sub>s</sub> = 0 时宽度为零（19–28 个源；取 95% 上限时 P(N >= 1) 为 0.36–0.54）；lg 不随抽到的视差或 delta 缩放；真值保留了未截断的偏心率抽样；质量为 M1 的同龄成员本身也会在演化，所以 luminous_max 并非严格最亮。**已注明**；配对与误差范围在 T-085 中处理。
+9. *预期*：luminous_equal 的符合；luminous_max 下该源的 p<sub>s</sub> 在两个 sigma_sys 下都不成立，P(N >= 1) 在 0.02 mas 时不成立，"按规则的构造"的论证是错的（每个源 2.3%，不是 33 个源合起来；sigma_sys 在规则的误差模型之外）。**接受**（5i）。
 10. *文献*（凭记忆，未核实）：Lindegren 等 arXiv:2012.01742（零点残差约 0.015 mas）；Shahaf 等 2209.00828；Arenou 等 2206.05595；El-Badry 等 2402.06722；Eker 等 1807.02059（1–2.4 M☉ 时 L 约正比于 M^4.3）；5296919570584886016 的 evolstage_flame 1080 可能表示核心氦燃烧。**已注明**（引用前核实）。
 11. *最重要的补充检验*：用服务器端查询、同样的偏差改正，在质量函数小（rho 应为 1）的 AstroSpectroSB1 巨星上测量误差模型，再以测得的偏移与散布（共模与独立）、与改正后距离一致的巨星光度重跑 T-084。**接受**：T-085。
 
 ### 6l. 实测误差模型的审稿（独立子智能体，2026-12-03，T-085）
 
-1. *s_z = 0.78 来自星表的相关系数*：用 `corr_vec` 时 sigma_rho 的中位数比把它设为零时大 1.18 倍，设为零时 s_z 为 0.95（s、delta 几乎不变）；起主导作用的是视差与 K 的相关（中位数 +0.24）。若顺序有误，s_z < 1 就是人为结果，会使规则约 22% 更果断。**接受为局限**：T-083 已按 DR4 数据模型逐字核对了顺序，但视差与 K 的正相关仍未解释；s_z = 1 与相关系数设为零的情形在 T-086 中处理。
-2. *s_z 是在 rho 上测得的，却被施加到所有参数上*（它还会使不依赖视差的 M2 后验变窄）。**接受**：T-086。
+1. *s<sub>z</sub> = 0.78 来自星表的相关系数*：用 `corr_vec` 时 sigma_rho 的中位数比把它设为零时大 1.18 倍，设为零时 s<sub>z</sub> 为 0.95（s、delta 几乎不变）；起主导作用的是视差与 K 的相关（中位数 +0.24）。若顺序有误，s<sub>z</sub> < 1 就是人为结果，会使规则约 22% 更果断。**接受为局限**：T-083 已按 DR4 数据模型逐字核对了顺序，但视差与 K 的正相关仍未解释；s<sub>z</sub> = 1 与相关系数设为零的情形在 T-086 中处理。
+2. *s<sub>z</sub> 是在 rho 上测得的，却被施加到所有参数上*（它还会使不依赖视差的 M2 后验变窄）。**接受**：T-086。
 3. *共模项实际上不是共模的*：delta_sd_boot（0.0016 mas）是均值的误差，而不是零点随位置、星等与颜色的变化（约 0.01–0.02 mas）；共模 P(N >= 1)（0.32）与乘积（0.31）几乎相同。**接受**：在 T-086 中另加单个源的、随位置变化的项。
 4. *s 与 delta 反相关*（自助重抽样 −0.81），约束集中在 1/视差约 1 mas⁻¹ 附近；视差更小的幸存候选处在外推上。**已注明**（作为没有模拟的项写明；大小未量化）。
 5. *读数 1 的容差用的是 s 的点值*（其区间延伸到 −0.0107）。**已注明**（5j 已写明）。
-6. *delta 很可能是 K 噪声造成的选择效应*：按 K 信噪比 rho − 1 为 +0.075、+0.046、+0.006，且越靠近 f 截断越低（K 在 rho 的分母中，属爱丁顿型偏差（Eddington bias））；f < 0.01 时 s = −0.021、delta = +0.023 mas；K 信噪比 > 15（1,186 行）时 s = −0.0027 [−0.0070, +0.0011]、delta = +0.0022 [−0.0024, +0.0066] mas、s_z = 0.82，读数为"充分"。**接受**（5j）；匹配区间在 T-086 中处理。
+6. *delta 很可能是 K 噪声造成的选择效应*：按 K 信噪比 rho − 1 为 +0.075、+0.046、+0.006，且越靠近 f 截断越低（K 在 rho 的分母中，属爱丁顿型偏差（Eddington bias））；f < 0.01 时 s = −0.021、delta = +0.023 mas；K 信噪比 > 15（1,186 行）时 s = −0.0027 [−0.0070, +0.0011]、delta = +0.0022 [−0.0024, +0.0066] mas、s<sub>z</sub> = 0.82，读数为"充分"。**接受**（5j）；匹配区间在 T-086 中处理。
 7. *参考样本不具代表性*（a0 与 K 小、信噪比低、按 rho 的分母选取）。**接受**：T-086。
 8. *没有重现幸存候选偏低的 rho*（参考样本 +0.017）：这指向伴星的光，对带发光内层伴星、M2 > 3 M☉ 的幸存候选是预料之中的。**接受**（5j）。
 9. *5296919570584886016 对此稳健*（在 T-082 的抽样中，四个 M1 下内层双星都在 99.8–100% 的抽样里被排除）。**已注明**（5j）。
-10. *次要*：M_G 没有改正消光；偏心率截断经由 NULL 运算隐式实现；种子原则上可能碰撞（33 个源中没有）；模拟真值取自未缩放的子块而噪声是缩放过的。**已注明。**
+10. *次要*：M<sub>G</sub> 没有改正消光；偏心率截断经由 NULL 运算隐式实现；种子原则上可能碰撞（33 个源中没有）；模拟真值取自未缩放的子块而噪声是缩放过的。**已注明。**
 11. *预期*：该源与全样本读数符合；s 的大小、不通过的部分、改正的方向与参考样本 rho 的符号都不符合。**接受**（5j）。
 12. *文献*（凭记忆，未核实）：Lindegren 等 arXiv:2012.01742 与 2012.03380；Zinn 2101.07252；Riess 等 2012.08534；Huang 等 2101.09691；Maíz Apellániz 2110.01475（视差误差被低估，k 约 1.1–1.4，空间下限约 10 µas）；Arenou 等 2206.05595、Babusiaux 等 2206.05989、Holl 等 2206.05439、Halbwachs 等 2206.05726（NSS 验证：不确定度被低估）；Shahaf 等 2209.00828；Lucy & Sweeney 1971, AJ 76, 544。**已注明**（引用前核实）。
-13. *最重要的补充检验*：在与幸存候选的 K 与 a0 信噪比匹配的参考行上测误差模型，分别含与不含相关系数，再以 s_z = 1 与匹配的 (s, delta) 重跑读数 2 与 3，另加约 0.01–0.02 mas 的单个源零点散布。**接受**：T-086。
+13. *最重要的补充检验*：在与幸存候选的 K 与 a0 信噪比匹配的参考行上测误差模型，分别含与不含相关系数，再以 s<sub>z</sub> = 1 与匹配的 (s, delta) 重跑读数 2 与 3，另加约 0.01–0.02 mas 的单个源零点散布。**接受**：T-086。
 
 ### 6m. 匹配误差模型的审稿（独立子智能体，2026-12-03，T-086）
 
@@ -1261,7 +1261,7 @@ M1 分支（T-078）。
 3. *该源为何翻转*：只有 (iii)，只在 0.7 × FLAME 时；比例为 0.998（T-082）、只平移 0.931、只 delta 0.869、只 s 0.999、只自助方差 0.991、只加 sigma_ps 0.940、ps0 0.914、主模型 0.822；s = −0.010 时在 delta 约 0.012–0.013 mas 处翻转，s = 0 时在约 0.007 mas 处翻转；它取决于函数形式（functional form）（只拟合 s、只拟合 delta（+0.0048 mas）与直接窗口都保持相容）。**接受**（5k：不稳健；对该 M1，(iii) 处在边缘）。
 4. *文献方向相反*：据报道 DR3 的改正对亮星过度改正（真值 − 改正值 < 0），与 delta > 0 相反。**已注明**（未核实；没有查阅 DR4 的偏差文档）。
 5. *代码*：只传播了 delta 的自助散布，s 固定，忽略了 s 与 delta 的协方差（rho 散布 0.0138，含协方差时 0.010；偏向使 (iii) 不通过，与平移相比很小）；读数 1 的 s 只以 3e-6 之差落在容差内；`n_observed` 报告的是 T-082 的 1，而读数 2 给出 0；按 a0 信噪比匹配控制不了视差（设计缺陷）。**接受**（5k 写明了容差边缘与两个个数；设计在 T-087 中改进）。
-6. *预期*：不含相关系数的 s_z 与全样本读数符合；读数 1、该源与暗模型个数不符合；写明的风险是增加的方差，但只有平移也会使 (iii) 不通过。**接受**（5k）。
+6. *预期*：不含相关系数的 s<sub>z</sub> 与全样本读数符合；读数 1、该源与暗模型个数不符合；写明的风险是增加的方差，但只有平移也会使 (iii) 不通过。**接受**（5k）。
 7. *读数 3 几乎失去意义*：同一模型在数据上观测到 0 个；在暗零假设下 0 个约为 9% 的结果。**已注明**（5k）。
 8. *文献*（凭记忆，未核实）：Lindegren 等 arXiv:2012.01742；Riess 等 2012.08534；Zinn 2101.07252；Huang 等 2101.09691；Maíz Apellániz 2110.01475；Groenewegen 2106.08128；Arenou 等 2206.05595；Halbwachs 等 2206.05726。**已注明**（引用前核实）。
 9. *最重要的补充检验*：在每个幸存候选的视差窗口内直接测量偏移（匹配 K 信噪比，不加 a0 信噪比截断，或用注入模拟截断的相互作用），并模拟参考样本的选择（f / sin³ i < 0.02 加 a0 信噪比截断），确认 +delta / 视差 的特征，重跑前先预注册。**接受**：T-087。
@@ -1311,9 +1311,9 @@ M1 分支（T-078）。
 2. *(b) 的汇总*：window flame_x0.7 格子可评估且为"not excluded"，但汇总为"not evaluable"，因为任何一个不可评估的 window 格子都会覆盖它（`nuv.py` 第 571–574 行）。登记的文字（"not evaluable (window variant not evaluable)"）在"任何一个"与"全部" window 格子之间有歧义；经审查的代码按"任何一个"读。**接受**：登记的汇总按计算结果保留；事后报告唯一可评估的 window 格子读为"not excluded"（5o）；T-096 明确写出汇总规则。
 3. *"source" 消光变体*按以 (BP − RP)_0 + E_source 为中心的观测颜色选模板，所以在窗口水平的消光下选到的是本征更冷的模板，而不是更热、更红化的模板；这使预测偏暗（偏向"not excluded"）。**接受**为设计局限；并入 T-096。
 4. *Mamajek 质量插值不单调*（已核实：7400 K 为 1.75 Msun，7760 K 为 1.77，7590 K 为 1.81；8600 K 为 1.86，8100 K 为 1.88），造成跳变（m = 1.813 时 (BP − RP)_0 为 0.305，m = 1.853 时为 0.135），这就是 flame_x1.3 格子模板很少的原因。**接受**：在 T-096 中修正。
-5. *(b) 的阈值叠加了保守选择*：DM_far 忽略 −0.061 mas 的 DR4 视差偏差改正并减去 2σ（+0.46 星等，其中约 0.35 来自忽略偏差），M_G,faint（+0.22），第 97.7 百分位（+0.21）。按中心值，1.46 Msun 的双星应在 NUV 18.46，比观测亮 0.76 星等：按中心值被排除。"not excluded"主要取决于 DR4 的暂定视差偏差是否真实。余量很薄：应用偏差改正后（DM_far 由 ϖ_s − 2σ_ϖ 算出，为 12.01 而不是 12.38），暗端双星 NUV 变为 18.99，阈值为 19.035，只以约 0.05 星等被排除（事后，由保存的数值算出）。**接受**，事后报告（5o）。
-6. *次要*：模板的 M_G 用原始 DR3 视差（零点约 −0.02 mas，约 0.1 星等）；没有 AB/Vega 问题（比较是经验的 NUV − G）；共用匹配的逻辑正确。**已注明**。
-7. *系统误差*：(a) 的超出幅度大（该源比巨星轨迹至少蓝 1.3 星等；3 颗探测在巡天极限处，受埃丁顿偏差（Eddington bias）影响偏亮），但概率上弱（21 颗中排第一，约 0.048；p_det 来自 3 颗探测）。伪影标记在这一天区很常见（234 个已覆盖匹配中 96 个 Nafl ≠ 0：Nafl = 1 的 30 个、Nafl = 17 的 51 个、其他值 15 个），带标记的星的 NUV − G 看起来与干净的一样，但带标记的比较星被剔除而该源保留（不对称）；该源靠近 r.fov 边缘（0.46 度）。金属丰度：该源 [M/H] 为 −0.17 / −0.47，更贫金属的巨星在 NUV 更亮；比较巨星的 [M/H] 没有保存。该源较高的 A_G（0.445，窗口为 0.28）不利于超出。超出的大小与假设的双星相当：减去一颗 NUV ≳ 21 的巨星后剩下约 19.3–19.5，接近暗端双星预测 19.35；竞争解释：色球层 Mg II 发射、金属丰度。**接受**（5o）。
+5. *(b) 的阈值叠加了保守选择*：DM<sub>far</sub> 忽略 −0.061 mas 的 DR4 视差偏差改正并减去 2σ（+0.46 星等，其中约 0.35 来自忽略偏差），M<sub>G,faint</sub>（+0.22），第 97.7 百分位（+0.21）。按中心值，1.46 Msun 的双星应在 NUV 18.46，比观测亮 0.76 星等：按中心值被排除。"not excluded"主要取决于 DR4 的暂定视差偏差是否真实。余量很薄：应用偏差改正后（DM<sub>far</sub> 由 ϖ<sub>s</sub> − 2σ_ϖ 算出，为 12.01 而不是 12.38），暗端双星 NUV 变为 18.99，阈值为 19.035，只以约 0.05 星等被排除（事后，由保存的数值算出）。**接受**，事后报告（5o）。
+6. *次要*：模板的 M<sub>G</sub> 用原始 DR3 视差（零点约 −0.02 mas，约 0.1 星等）；没有 AB/Vega 问题（比较是经验的 NUV − G）；共用匹配的逻辑正确。**已注明**。
+7. *系统误差*：(a) 的超出幅度大（该源比巨星轨迹至少蓝 1.3 星等；3 颗探测在巡天极限处，受埃丁顿偏差（Eddington bias）影响偏亮），但概率上弱（21 颗中排第一，约 0.048；p<sub>det</sub> 来自 3 颗探测）。伪影标记在这一天区很常见（234 个已覆盖匹配中 96 个 Nafl ≠ 0：Nafl = 1 的 30 个、Nafl = 17 的 51 个、其他值 15 个），带标记的星的 NUV − G 看起来与干净的一样，但带标记的比较星被剔除而该源保留（不对称）；该源靠近 r.fov 边缘（0.46 度）。金属丰度：该源 [M/H] 为 −0.17 / −0.47，更贫金属的巨星在 NUV 更亮；比较巨星的 [M/H] 没有保存。该源较高的 A<sub>G</sub>（0.445，窗口为 0.28）不利于超出。超出的大小与假设的双星相当：减去一颗 NUV ≳ 21 的巨星后剩下约 19.3–19.5，接近暗端双星预测 19.35；竞争解释：色球层 Mg II 发射、金属丰度。**接受**（5o）。
 8. *如实的总结*（审稿人，事后）：相对巨星轨迹至少 1.3 星等的 NUV 超出，与最轻键双星（2 × 1.46 Msun）的暗端预测相当（中心预测与更重的键会给出过多）；内层双星替代解释没有被排除（按中心值会被排除，按保守值不会）；无论哪一方向都没有黑洞声明；此前"按规则与暗伴星相容"的读数维持原状。**接受**（5o）。
 9. *文献*：Bianchi、Shiao 与 Thilker 2017，arXiv:1704.05903（第 2 节已核实）；未核实：Anguiano 等 2022（编号未核对）、El-Badry 等 2023（Gaia BH1）arXiv:2209.06833、GALEX GR6/7 伪影标记文档、RS CVn 型星色球 Mg II 文献。**已注明**（引用前核实）。
 10. *最重要的检验*：一次范围很窄的重导出，然后停止：用邻近 GUVcat 行的 r.fov 定义覆盖（已知答案检查：亮 F 星的未探测消失），单调的 Mamajek 质量序列，明确的 (b) 汇总规则，中心预测与保守预测并列并写明它们对 DR4 视差偏差的依赖；再加一个独立判别：该源的 Gaia DR3 `activityindex_espcs`（Ca II 红外三重线色球指数，一行）和/或它在 330–400 nm 附近的 XP 光谱。**接受**：按用户 2026-11-29 授权，依其判断习惯代为决定：登记审稿人建议的最重要检验为 T-096（一次范围很窄的重导出加活动指数判别，之后该线停止）。
@@ -1376,11 +1376,11 @@ M1 分支（T-078）。
   规则不能排除同龄、等质量拆分的发光伴星；观测到的 1 个在两个方向上都没有判别力。*
 
 - *2026-12-03（T-084 审稿）：* 用服务器端查询，在质量函数小的 DR4 AstroSpectroSB1 巨星上测量规则的误差模型（rho 的偏移与超出形式误差的散布，包括共模的视差偏差误差），
-  再以该误差模型、配对的模型（公共随机数）、p_s = 0 的上限与和改正后距离一致的巨星光度重跑全样本零假设（T-085）。*2026-12-03 已完成（5j）：模型在 delta 上"不充分"，
+  再以该误差模型、配对的模型（公共随机数）、p<sub>s</sub> = 0 的上限与和改正后距离一致的巨星光度重跑全样本零假设（T-085）。*2026-12-03 已完成（5j）：模型在 delta 上"不充分"，
   这很可能是参考样本的选择效应；5296919570584886016 仍然相容；全样本仍"不能排除"。*
 
 - *2026-12-03（T-085 审稿）：* 在与幸存候选的 K 与 a0 信噪比匹配的参考行上测误差模型，分别含与不含星表相关系数，只缩放 rho 而不是所有参数，另加单个源的（随位置变化的）零点散布，
-  并用它以及 s_z = 1 重跑读数 2 与 3（T-086）。*2026-12-03 已完成（5k）：在匹配模型下 5296919570584886016 不再相容，但这一变化不稳健（delta 是外推到匹配行视差范围之外的，很可能是选择效应）。*
+  并用它以及 s<sub>z</sub> = 1 重跑读数 2 与 3（T-086）。*2026-12-03 已完成（5k）：在匹配模型下 5296919570584886016 不再相容，但这一变化不稳健（delta 是外推到匹配行视差范围之外的，很可能是选择效应）。*
 
 - *2026-12-03（T-086 审稿）：* 在每个幸存候选的视差窗口内直接测量规则的偏移（匹配 K 信噪比，不加 a0 信噪比截断），并模拟参考样本的选择（f / sin³ i < 0.02 加 a0 信噪比截断），
   检验截断本身是否产生 +delta / 视差 的特征；先预注册，再重跑读数 2（T-087）。*2026-12-03 已完成（5l）：用视差窗口偏移，该源仍相容；选择只重现了 T-086 delta 的一部分；

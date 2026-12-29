@@ -39,8 +39,8 @@ chemistry give a precise age. They combined:
   a spectroscopic absolute magnitude in the near-infrared K band;
 - Gaia eDR3 parallaxes and proper motions, giving distances, a geometric absolute magnitude and,
   with LAMOST radial velocities, orbits. The orbits are summarised by **actions**; the azimuthal
-  action J_φ is the angular momentum about the Galactic axis (disc stars on near-circular orbits
-  near the Sun have J_φ ≈ 1800–2000 kpc km/s; halo stars have J_φ near zero or negative).
+  action J<sub>φ</sub> is the angular momentum about the Galactic axis (disc stars on near-circular orbits
+  near the Sun have J<sub>φ</sub> ≈ 1800–2000 kpc km/s; halo stars have J<sub>φ</sub> near zero or negative).
 
 After cleaning (binary test, Gaia astrometric quality, variability, LAMOST signal-to-noise above
 20, temperature below 6800 K, and cuts removing horizontal-branch stars, which also remove nearly all
@@ -54,7 +54,7 @@ analysis keeps stars with relative age errors below 15%. The catalogue is public
 
 1. **The age–metallicity plane is messy until it is split.** Plotting all stars by age and [Fe/H]
    gives a complex distribution. XR22 split the sample with quantities that are neither age nor
-   [Fe/H] (their eq. 1): stars with J_φ > 1500 kpc km/s **and** low [α/Fe] (below 0.16 for
+   [Fe/H] (their eq. 1): stars with J<sub>φ</sub> > 1500 kpc km/s **and** low [α/Fe] (below 0.16 for
    [Fe/H] < −0.5, below −0.16[Fe/H] + 0.08 above) are the "late phase" (the thin disc); all others are
    the "early phase".
 2. **Two regimes, split at 8 Gyr.** In the late phase almost all stars are younger than about 8 Gyr
@@ -63,15 +63,15 @@ analysis keeps stars with relative age errors below 15%. The catalogue is public
    separated at 8 Gyr".
 3. **The early phase contains two sequences.** A metal-poor sequence (−2.5 < [Fe/H] < −1) is the
    halo; a metal-rich sequence ([Fe/H] ≳ −1) is the old, high-α (thick) disc. Splitting the early
-   phase at J_φ = 500 kpc km/s separates them (their Fig. 3).
-4. **The old disc began about 13 Gyr ago.** For early-phase stars with J_φ > 500 and
+   phase at J<sub>φ</sub> = 500 kpc km/s separates them (their Fig. 3).
+4. **The old disc began about 13 Gyr ago.** For early-phase stars with J<sub>φ</sub> > 500 and
    −1.05 < [Fe/H] < −0.95 ("presumably the oldest thick disk stars"), a Gaussian fit to the age
    histogram gives a mean of 13 Gyr (the figure inset prints 13.03 Gyr, width 1.81 Gyr; Extended Data Fig. 1). With a
    13.8 Gyr old universe, this is "only 0.8 Gyr after the Big Bang".
 5. **Continuous enrichment over 5–6 Gyr with a tight sequence.** Along the old-disc sequence, [Fe/H]
    rises from about −1 at 13 Gyr to +0.5 at about 7 Gyr. A model in which age at fixed [Fe/H] is a
    Gaussian around a straight line τ̄0 + a·[Fe/H] (fitted τ̄0 = 9.38 Gyr, a = −3.8 Gyr/dex), broadened
-   by each star's age error and an intrinsic scatter σ_int, gives σ_int = 0.82 ± 0.01 Gyr, which XR22
+   by each star's age error and an intrinsic scatter σ<sub>int</sub>, gives σ<sub>int</sub> = 0.82 ± 0.01 Gyr, which XR22
    call an upper limit. With the slope, this means the [Fe/H] spread of stars born at one time is
    below 0.22 dex: the star-forming gas was well mixed.
 6. **The GSE merger and a star-formation peak.** Early-phase stars with low angular momentum but
@@ -127,7 +127,7 @@ Other work frames the result (checked against the arXiv abstracts and full texts
 
 We encode one claim in Lean: **the old disc started forming about 13 Gyr ago, about 0.8 Gyr after the
 Big Bang.** It is the headline of the paper and of the atlas entry, and unlike the 8 Gyr split or the
-σ_int bound it is an inference from survivors' ages to an event, which is where hidden steps hide.
+σ<sub>int</sub> bound it is an inference from survivors' ages to an event, which is where hidden steps hide.
 
 ```
  YY α-enhanced isochrone ages (mod_ages) ─┐
@@ -166,7 +166,7 @@ as uncertain as the age scale.
 #### 2.2 Stage B · From a mean age to an onset
 
 *Summary.* The 13 Gyr is the mean of a Gaussian fitted to stars in one narrow metallicity bin
-(−1.05 to −0.95) of the early phase with J_φ > 500. The fitted width is 1.81 Gyr, wider than the
+(−1.05 to −0.95) of the early phase with J<sub>φ</sub> > 500. The fitted width is 1.81 Gyr, wider than the
 typical age error at this age (about 1 Gyr), so the bin spans several Gyr of real ages, or contains
 stars with larger errors, or both. The main text supports the onset qualitatively with Fig. 2 (the
 panel-e sequence reaches [Fe/H] ≲ −1 at about 13 Gyr); Extended Data Fig. 1 is the quantitative route,
@@ -192,8 +192,8 @@ and it is the one encoded.
 2. **Survivors and migration.** Stars seen today within a few kpc of the Sun are survivors, some of
    which migrated outward or inward, so their ages describe where stars now are, not where the disc
    first formed.
-3. **The J_φ cut does not cleanly separate components** (our reasoning): halo stars on prograde
-   orbits can pass J_φ > 500 and are about 2 Gyr *younger* at this metallicity, pulling the mean
+3. **The J<sub>φ</sub> cut does not cleanly separate components** (our reasoning): halo stars on prograde
+   orbits can pass J<sub>φ</sub> > 500 and are about 2 Gyr *younger* at this metallicity, pulling the mean
    down; old "splashed" disc stars, which XR22's Extended Data Fig. 2 shows as a low-J_φ tail at
    −1 ≲ [Fe/H] ≲ −0.4, are removed by the cut, which also pulls the mean down; the size of either effect is unknown.
 4. **The observed-age mean can be biased.** The 15% relative-error cut, the faintness of old
@@ -210,7 +210,7 @@ and it is the one encoded.
 - **The 0.82 Gyr intrinsic scatter.** XR22's model adds only the age error in quadrature. Ages and
   [Fe/H] errors are correlated (the age fit uses [Fe/H]), and the sample definition of "the old
   high-α sequence" (in panel e of their Fig. 2) shapes the result: a cut on [α/Fe], which correlates
-  with age at fixed [Fe/H], trims the young side and lowers σ_int. These are our R3/R4.
+  with age at fixed [Fe/H], trims the young side and lowers σ<sub>int</sub>. These are our R3/R4.
 - **11 Gyr and the GSE.** The 11.2 Gyr peak needs the volume correction for selection, which the
   public catalogue does not carry; we can describe, not test, it.
 
@@ -242,23 +242,23 @@ English/Chinese switch; updated when the site is republished).
 
 The catalogue (VizieR J/other/Nat/603.599/table1, 247,104 rows) is fetched once through the guarded
 `ctx.http` channel from the CfA VizieR mirror (the CDS TAP host is unreachable from this machine),
-only the needed columns (Id, Age, e_Age, [Fe/H], e_[Fe/H], [alpha/Fe], e_[alpha/Fe], JPHI, MKcomb):
+only the needed columns (Id, Age, e<sub>Age</sub>, [Fe/H], e_[Fe/H], [alpha/Fe], e_[alpha/Fe], JPHI, MKcomb):
 65 bytes per row measured on a 5-row trial, about 16 MB in total. The design is in
 [`design/019-plan_*`](https://github.com/sudoghut/astrolab/blob/main/design/019-plan_m05-thick-disc-early-formation-subgiant-age-metallicity-sequence.md);
 the decision rules are frozen in the study README sections 2–4 before any data are fetched in full.
 All age fits use one observation model (M0): latent ages on the YY grid [0, 20] Gyr, each star's
-measured age Gaussian around the true one with its e_Age, truncated to the grid, and, on the
+measured age Gaussian around the true one with its e<sub>Age</sub>, truncated to the grid, and, on the
 15%-precision sample S15, a likelihood conditioned on selection.
 
 | Stage / claim | Can we test or explore it? | How | Data (size) | Decision criterion | Result |
 |---|---|---|---|---|---|
-| Stage B: onset at 13 Gyr (R2) | testable now | Gaussian fit to observed ages in XR22's Extended Data Fig. 1 selection (early phase, J_φ > 500, −1.05 < [Fe/H] < −0.95), and the same without the early-phase filter; also the deconvolved mean (M0), the fraction of ages above 13.8 Gyr and near the 20 Gyr grid edge, and sensitivity to the J_φ cut and the error cut | catalogue (16 MB) | reproduced if the observed-age Gaussian mean is 12.5–13.5 Gyr (a tolerance for the rounded "13 Gyr") | **reproduced**: 12.93 ± 0.06 Gyr (σ 2.40); deconvolved 12.19–12.59 |
+| Stage B: onset at 13 Gyr (R2) | testable now | Gaussian fit to observed ages in XR22's Extended Data Fig. 1 selection (early phase, J<sub>φ</sub> > 500, −1.05 < [Fe/H] < −0.95), and the same without the early-phase filter; also the deconvolved mean (M0), the fraction of ages above 13.8 Gyr and near the 20 Gyr grid edge, and sensitivity to the J<sub>φ</sub> cut and the error cut | catalogue (16 MB) | reproduced if the observed-age Gaussian mean is 12.5–13.5 Gyr (a tolerance for the rounded "13 Gyr") | **reproduced**: 12.93 ± 0.06 Gyr (σ 2.40); deconvolved 12.19–12.59 |
 | Stage A: absolute scale (`gap_scale`) | explorable (not decisive) | envelope from literature magnitudes: MIST +0.5 Gyr, [α/Fe] error and LAMOST–APOGEE α offset through XR22's age–α sensitivity, LAMOST [Fe/H]/Teff offsets, parallax zero point | – | none - exploration only | envelope 0.7–1.1 Gyr; re-analysis −1.7 Gyr; margin to the Big Bang 0.87 Gyr |
 | 8 Gyr split (R1) | testable now | without the chemical split: in five 0.2 dex [Fe/H] bins (−0.7 to +0.3), deconvolved latent age density (Gaussian mixture, K = 1–4 by the Bayesian information criterion, BIC, in M0); valley depth d between 5 and 11 Gyr; threshold d* = min(0.25, 3rd smallest null d) over two log-concave null families (skew-normal and split normal; a parametric stand-in for plan 019's non-parametric log-concave check, a labelled deviation) and two error mechanisms, 50 mocks each; power from XR22-like two-component mocks; young-side 97.5th percentile compared with 8 Gyr | catalogue (16 MB) | a bin is "almost disjoint" if a valley exists and d < d* (at most 2 of 50 null mocks pass); reproduced if ≥ 3 resolvable bins (power ≥ 80%), ≥ 3 almost disjoint, median young-side edge 6.5–9.5 Gyr; robust only if S15 and Full agree | **undetermined** (2 of 5 bins resolvable; none almost disjoint, d = 0.29–0.58) |
-| Old-disc sequence: slope, 5–6 Gyr span, σ_int (R3/R4) | testable now | XR22's linear-plus-scatter model in M0 on sample A (S15, above the α line, J_φ > 500, −1.2 < [Fe/H] < 0.5): σ_sel is the scatter of this α-selected sample, a like-for-like reproduction of XR22's number, not the intrinsic-scatter test; recovery mocks under two error mechanisms; intrinsic scatter from sample B (no α cut) with a background component whose mean is linear in [Fe/H], checked with identifiability and misspecification mocks; error-scale factor f = 0.8, 1 and an upper bound from the data | catalogue | R4: \|σ_sel − 0.82\| ≤ 0.1 Gyr; R3: span \|a\| × 1.5 dex in 4.5–6.5 Gyr; robust only if each sensitivity fit passes; intrinsic: σ_int + 1.645 SE < 0.82 Gyr confirms, σ_int − 1.645 SE ≥ 0.82 does not, otherwise (or if a mock-set bias exceeds 0.1 Gyr) "cannot determine" | **cannot determine** (recovery σ bias +0.25–0.28 Gyr; span 6.0, σ_sel 2.67, σ_int 0.79) |
+| Old-disc sequence: slope, 5–6 Gyr span, σ<sub>int</sub> (R3/R4) | testable now | XR22's linear-plus-scatter model in M0 on sample A (S15, above the α line, J<sub>φ</sub> > 500, −1.2 < [Fe/H] < 0.5): σ<sub>sel</sub> is the scatter of this α-selected sample, a like-for-like reproduction of XR22's number, not the intrinsic-scatter test; recovery mocks under two error mechanisms; intrinsic scatter from sample B (no α cut) with a background component whose mean is linear in [Fe/H], checked with identifiability and misspecification mocks; error-scale factor f = 0.8, 1 and an upper bound from the data | catalogue | R4: \|σ<sub>sel</sub> − 0.82\| ≤ 0.1 Gyr; R3: span \|a\| × 1.5 dex in 4.5–6.5 Gyr; robust only if each sensitivity fit passes; intrinsic: σ<sub>int</sub> + 1.645 SE < 0.82 Gyr confirms, σ<sub>int</sub> − 1.645 SE ≥ 0.82 does not, otherwise (or if a mock-set bias exceeds 0.1 Gyr) "cannot determine" | **cannot determine** (recovery σ bias +0.25–0.28 Gyr; span 6.0, σ<sub>sel</sub> 2.67, σ<sub>int</sub> 0.79) |
 | Tension with Miglio et al. 2021 (R7) | explorable (qualified comparison) | deconvolved total age spread of the high-α disc: central 95% width and the largest fraction in any 1.5 Gyr window, for XR22's sample and an APOGEE-like high-α cut | catalogue | none - comparison across tracers | broad: 95% width 12.6–13.0 Gyr at f = 1 |
-| Halo–disc offset at [Fe/H] ≈ −1 (R5) | explorable (plots only) | age–[Fe/H] density split by J_φ | catalogue | none | plots on the study page |
-| 11 Gyr / GSE (R6) | describable, not testable | 5th and 10th percentiles of ages of low-J_φ old-disc stars; age peak without volume correction | catalogue | none - the volume correction is not public | observed-age peak 11.1 Gyr (J_φ > 500) |
+| Halo–disc offset at [Fe/H] ≈ −1 (R5) | explorable (plots only) | age–[Fe/H] density split by J<sub>φ</sub> | catalogue | none | plots on the study page |
+| 11 Gyr / GSE (R6) | describable, not testable | 5th and 10th percentiles of ages of low-J_φ old-disc stars; age peak without volume correction | catalogue | none - the volume correction is not public | observed-age peak 11.1 Gyr (J<sub>φ</sub> > 500) |
 | `gap_onset` itself (survivors, migration) | out of scope | needs chemical-evolution and migration models | – | – | – |
 
 **What we found (2026-11-16).** On the published table, the 13 Gyr mean of the oldest disc bin is
@@ -442,7 +442,7 @@ simulation checks (README sections 2.11 and 5.7), about 4.3 h.
   here: the data require a dip in this bin, and its depth is left undetermined.
 
 Exploring via chat: `python -m astrolab explore 010 --tag <topic> --set key=value`
-reruns any fit with changed parameters (for example the J_φ cut, the error cut or the high-α
+reruns any fit with changed parameters (for example the J<sub>φ</sub> cut, the error cut or the high-α
 threshold) without touching the formal results; see the study README section 8.
 
 ### Glossary
@@ -452,11 +452,11 @@ threshold) without touching the formal results; see the study README section 8.
 | subgiant | star just past core-hydrogen exhaustion, between the main sequence and the red-giant branch; its luminosity is a sensitive age indicator |
 | isochrone | model curve of stars of one age (and composition) in temperature–luminosity space |
 | [Fe/H], [α/Fe] | logarithmic iron abundance relative to the Sun; α-element-to-iron ratio relative to the Sun |
-| action J_φ | azimuthal action: angular momentum about the Galactic rotation axis |
+| action J<sub>φ</sub> | azimuthal action: angular momentum about the Galactic rotation axis |
 | thick / old disc | the high-[α/Fe], kinematically hotter, older disc population |
 | Gaia-Sausage-Enceladus (GSE) | dwarf galaxy that merged with the Milky Way roughly 8–11 Gyr ago, building much of the inner halo |
 | radial migration | stars moving to other Galactocentric radii over time while keeping near-circular orbits |
-| intrinsic scatter σ_int | spread of true ages at fixed [Fe/H], after removing measurement errors |
+| intrinsic scatter σ<sub>int</sub> | spread of true ages at fixed [Fe/H], after removing measurement errors |
 | deconvolution | inferring a true distribution from measurements blurred by known errors |
 
 ### Open questions
@@ -555,17 +555,17 @@ Newest first.
 Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽核心氢、正从主序走向红巨星支的恒星。在这一短暂阶段，光度对质量、从而对年龄非常敏感，所以光度加上温度与化学组成就能给出精确的年龄。他们结合了：
 
 - LAMOST 巡天（大天区面积多目标光纤光谱天文望远镜，Large Sky Area Multi-Object Fiber Spectroscopic Telescope）第 7 次数据发布的光谱：温度、金属丰度 [Fe/H]、[α/Fe]，以及近红外 K 波段的光谱绝对星等；
-- Gaia eDR3 的视差与自行：距离、几何绝对星等，以及（加上 LAMOST 视向速度的）轨道。轨道用**作用量**（action）概括；方位作用量 J_φ 就是绕银河系转轴的角动量（太阳附近近圆轨道的盘星 J_φ ≈ 1800–2000 kpc km/s，晕星的 J_φ 接近零或为负）。
+- Gaia eDR3 的视差与自行：距离、几何绝对星等，以及（加上 LAMOST 视向速度的）轨道。轨道用**作用量**（action）概括；方位作用量 J<sub>φ</sub> 就是绕银河系转轴的角动量（太阳附近近圆轨道的盘星 J<sub>φ</sub> ≈ 1800–2000 kpc km/s，晕星的 J<sub>φ</sub> 接近零或为负）。
 
 清洗之后（双星检验、Gaia 天体测量质量、光变、LAMOST 信噪比大于 20、温度低于 6800 K，以及去除水平支（horizontal branch）星的截断——它同时去掉了几乎所有约 1.5 Gyr 以下的星），剩下 **247,104 颗亚巨星**。年龄由**延世–耶鲁（Yonsei-Yale, YY）等年龄线**（isochrone，同一年龄的恒星模型曲线）的贝叶斯拟合得到，并按 [α/Fe] = 0、0.2、0.4 的等年龄线加权以匹配每颗星的 α 增丰。年龄误差的中位数为 7.5%；分析只用相对年龄误差低于 15% 的星。星表公开在 VizieR（J/other/Nat/603.599）。
 
 #### 1.3 一步一步：作者如何从数据走到结论
 
-1. **年龄–金属丰度平面在分开之前很杂乱。** 把全部恒星按年龄与 [Fe/H] 作图，分布很复杂。XR22 用既不是年龄也不是 [Fe/H] 的量分开样本（式 1）：J_φ > 1500 kpc km/s **且** [α/Fe] 低（[Fe/H] < −0.5 时低于 0.16，否则低于 −0.16[Fe/H] + 0.08）的星为"晚期"（薄盘），其余为"早期"。
+1. **年龄–金属丰度平面在分开之前很杂乱。** 把全部恒星按年龄与 [Fe/H] 作图，分布很复杂。XR22 用既不是年龄也不是 [Fe/H] 的量分开样本（式 1）：J<sub>φ</sub> > 1500 kpc km/s **且** [α/Fe] 低（[Fe/H] < −0.5 时低于 0.16，否则低于 −0.16[Fe/H] + 0.08）的星为"晚期"（薄盘），其余为"早期"。
 2. **两个区间，在 8 Gyr 处分开。** 晚期的星几乎都年轻于约 8 Gyr，在年龄–[Fe/H] 图上呈"V 形"（由径向迁移（radial migration）解释）；早期的星几乎都更老。摘要说这个平面"splits into two almost disjoint parts, separated at 8 Gyr"。
-3. **早期包含两条序列。** 贫金属序列（−2.5 < [Fe/H] < −1）是晕；富金属序列（[Fe/H] ≳ −1）是老的高 α（厚）盘。以 J_φ = 500 kpc km/s 分开早期星就能把它们分开（图 3）。
-4. **老盘约 13 Gyr 前开始形成。** 对早期中 J_φ > 500、−1.05 < [Fe/H] < −0.95 的星（"presumably the oldest thick disk stars"），年龄直方图的高斯拟合给出均值 13 Gyr（图中插图印的是 13.03 Gyr、宽度 1.81 Gyr；扩展数据图 1）。宇宙年龄 13.8 Gyr，所以这是"大爆炸之后仅 0.8 Gyr"。
-5. **5–6 Gyr 的持续增丰，且序列很紧。** 沿老盘序列，[Fe/H] 从 13 Gyr 时的约 −1 升到约 7 Gyr 时的 +0.5。一个模型假设给定 [Fe/H] 时年龄是围绕直线 τ̄0 + a·[Fe/H]（拟合值 τ̄0 = 9.38 Gyr、a = −3.8 Gyr/dex）的高斯，并按每颗星的年龄误差与本征弥散（intrinsic scatter）σ_int 展宽；它给出 σ_int = 0.82 ± 0.01 Gyr，XR22 称之为上限。结合斜率，同一时间诞生的恒星的 [Fe/H] 弥散小于 0.22 dex：形成恒星的气体混合得很好。
+3. **早期包含两条序列。** 贫金属序列（−2.5 < [Fe/H] < −1）是晕；富金属序列（[Fe/H] ≳ −1）是老的高 α（厚）盘。以 J<sub>φ</sub> = 500 kpc km/s 分开早期星就能把它们分开（图 3）。
+4. **老盘约 13 Gyr 前开始形成。** 对早期中 J<sub>φ</sub> > 500、−1.05 < [Fe/H] < −0.95 的星（"presumably the oldest thick disk stars"），年龄直方图的高斯拟合给出均值 13 Gyr（图中插图印的是 13.03 Gyr、宽度 1.81 Gyr；扩展数据图 1）。宇宙年龄 13.8 Gyr，所以这是"大爆炸之后仅 0.8 Gyr"。
+5. **5–6 Gyr 的持续增丰，且序列很紧。** 沿老盘序列，[Fe/H] 从 13 Gyr 时的约 −1 升到约 7 Gyr 时的 +0.5。一个模型假设给定 [Fe/H] 时年龄是围绕直线 τ̄0 + a·[Fe/H]（拟合值 τ̄0 = 9.38 Gyr、a = −3.8 Gyr/dex）的高斯，并按每颗星的年龄误差与本征弥散（intrinsic scatter）σ<sub>int</sub> 展宽；它给出 σ<sub>int</sub> = 0.82 ± 0.01 Gyr，XR22 称之为上限。结合斜率，同一时间诞生的恒星的 [Fe/H] 弥散小于 0.22 dex：形成恒星的气体混合得很好。
 6. **GSE 并合与恒星形成峰。** 角动量低但具有老盘化学的早期星（被并合加热的"溅出"盘星）只出现在约 11 Gyr 以上；老盘的恒星形成率（经体积改正后）在约 11.2 Gyr 达到峰值。XR22 由此认为 GSE 并合约在 11 Gyr 前基本完成。
 7. **同一金属丰度下盘比晕老。** 在 [Fe/H] ≈ −1，老盘序列比晕序列老约 2 Gyr（"Z 形"）。
 
@@ -589,7 +589,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 #### 2.0 论证地图
 
-我们在 Lean 中编码一个结论：**老盘约 13 Gyr 前、即大爆炸之后约 0.8 Gyr 开始形成。** 它是论文和 Atlas 条目的标题结论；与 8 Gyr 分界或 σ_int 上限不同，它是从幸存恒星的年龄推断一个事件，隐含的步骤正藏在这里。
+我们在 Lean 中编码一个结论：**老盘约 13 Gyr 前、即大爆炸之后约 0.8 Gyr 开始形成。** 它是论文和 Atlas 条目的标题结论；与 8 Gyr 分界或 σ<sub>int</sub> 上限不同，它是从幸存恒星的年龄推断一个事件，隐含的步骤正藏在这里。
 
 ```
  YY α 增丰等年龄线的年龄 (mod_ages) ─────┐
@@ -613,7 +613,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 #### 2.2 环节 B · 从平均年龄到起点
 
-*概述。* 13 Gyr 是对早期中 J_φ > 500、一个很窄的金属丰度箱（−1.05 到 −0.95）的星拟合高斯所得的均值。拟合宽度为 1.81 Gyr，大于这个年龄上典型的年龄误差（约 1 Gyr），所以该箱跨越数 Gyr 的真实年龄，或含有误差更大的星，或两者兼有。正文用图 2 定性地支持这个起点（e 面板的序列在约 13 Gyr 处达到 [Fe/H] ≲ −1）；扩展数据图 1 是定量的途径，编码的是它。
+*概述。* 13 Gyr 是对早期中 J<sub>φ</sub> > 500、一个很窄的金属丰度箱（−1.05 到 −0.95）的星拟合高斯所得的均值。拟合宽度为 1.81 Gyr，大于这个年龄上典型的年龄误差（约 1 Gyr），所以该箱跨越数 Gyr 的真实年龄，或含有误差更大的星，或两者兼有。正文用图 2 定性地支持这个起点（e 面板的序列在约 13 Gyr 处达到 [Fe/H] ≲ −1）；扩展数据图 1 是定量的途径，编码的是它。
 
 *前提。*
 - `gap_bin`（GAP，我们补上的）：该箱是最老的厚盘星。XR22 只写了 "presumably the oldest thick disk stars"，把它断言下来是我们的一步（2026-11-16 按独立审稿修改：原来按 MOD、论文明说编码，强于引文）。
@@ -625,13 +625,13 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 1. **均值不是起点。** 如果盘在 13 Gyr 前开始形成，该箱约一半的星更年轻，所以均值标定的是该箱的典型星；把它读作起点会晚于最早的星，这对"早"的结论是保守的。反过来，以 13.03 Gyr 为中心、宽 1.81 Gyr、误差约 1 Gyr 的分布意味着一些真实年龄超过 13.8 Gyr，这又指回年龄标尺（`gap_scale`）。
 2. **幸存者与迁移。** 今天在太阳附近几 kpc 内看到的星是幸存者，其中一些向外或向内迁移过，它们的年龄描述的是恒星现在在哪里，而不是盘最先在哪里形成。
-3. **J_φ 截断不能干净地分开各成分**（我们的推理）：顺行轨道的晕星可以通过 J_φ > 500，它们在这个金属丰度下约*年轻* 2 Gyr，会把均值拉低；而老的"溅出"盘星（XR22 扩展数据图 2 显示为 −1 ≲ [Fe/H] ≲ −0.4 的低 J_φ 尾巴）被截断去掉，这同样把均值拉低；两种效应的大小都不清楚。
+3. **J<sub>φ</sub> 截断不能干净地分开各成分**（我们的推理）：顺行轨道的晕星可以通过 J<sub>φ</sub> > 500，它们在这个金属丰度下约*年轻* 2 Gyr，会把均值拉低；而老的"溅出"盘星（XR22 扩展数据图 2 显示为 −1 ≲ [Fe/H] ≲ −0.4 的低 J<sub>φ</sub> 尾巴）被截断去掉，这同样把均值拉低；两种效应的大小都不清楚。
 4. **观测年龄的均值可能有偏。** 15% 相对误差截断、老亚巨星更暗（体积效应）以及 20 Gyr 网格边缘附近不对称的误差（没有年龄先验）都会移动观测年龄的均值；年龄误差会使截断后的分布向更老偏移，即类似爱丁顿偏差（Eddington-like bias）的效应（Lu et al. 2026，arXiv:2607.02940）。我们的 R2 检验其中误差截断的部分。
 
 #### 2.3 其他结论（只讨论，不编码）
 
 - **8 Gyr 分界。** 分群用了与年龄相关的 [α/Fe]，所以"晚期老星少、早期年轻星少"部分是化学截断的结果。要说明*年龄–金属丰度平面本身*分成两个几乎不相交的部分，需要不用分群、直接检验密度。这是我们的 R1。
-- **0.82 Gyr 的本征弥散。** XR22 的模型只把年龄误差按平方和加入。年龄与 [Fe/H] 的误差相关（年龄拟合用到 [Fe/H]），而"老的高 α 序列"（其图 2 的 e 面板）的样本定义会影响结果：给定 [Fe/H] 时 [α/Fe] 与年龄相关，按 [α/Fe] 截断会削去年轻一侧、降低 σ_int。这是我们的 R3/R4。
+- **0.82 Gyr 的本征弥散。** XR22 的模型只把年龄误差按平方和加入。年龄与 [Fe/H] 的误差相关（年龄拟合用到 [Fe/H]），而"老的高 α 序列"（其图 2 的 e 面板）的样本定义会影响结果：给定 [Fe/H] 时 [α/Fe] 与年龄相关，按 [α/Fe] 截断会削去年轻一侧、降低 σ<sub>int</sub>。这是我们的 R3/R4。
 - **11 Gyr 与 GSE。** 11.2 Gyr 的峰需要选择效应的体积改正，公开星表没有它；我们只能描述，不能检验。
 
 #### 2.4 Lean 检查发现的问题
@@ -648,17 +648,17 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 
 **交互网页：**[打开本研究的网页](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)（结果、图与表，可切换中英文；网站重新发布时更新）。
 
-星表（VizieR J/other/Nat/603.599/table1，247,104 行）经受守卫的 `ctx.http` 通道从 CfA 的 VizieR 镜像取一次（本机连不上 CDS 的 TAP 主机），只取所需的列（Id、Age、e_Age、[Fe/H]、e_[Fe/H]、[alpha/Fe]、e_[alpha/Fe]、JPHI、MKcomb）：5 行试取实测每行 65 字节，合计约 16 MB。设计见 [`design/019-plan_*`](https://github.com/sudoghut/astrolab/blob/main/design/019-plan_m05-thick-disc-early-formation-subgiant-age-metallicity-sequence.md)；判决规则在完整取数之前冻结于研究 README 第 2–4 节。所有年龄拟合用同一个观测模型（M0）：潜在年龄在 YY 网格 [0, 20] Gyr 上，每颗星的测量年龄以真实年龄为中心、宽度为其 e_Age 的高斯并截断到网格，在 15% 精度的样本 S15 上用以入选为条件的似然。
+星表（VizieR J/other/Nat/603.599/table1，247,104 行）经受守卫的 `ctx.http` 通道从 CfA 的 VizieR 镜像取一次（本机连不上 CDS 的 TAP 主机），只取所需的列（Id、Age、e<sub>Age</sub>、[Fe/H]、e_[Fe/H]、[alpha/Fe]、e_[alpha/Fe]、JPHI、MKcomb）：5 行试取实测每行 65 字节，合计约 16 MB。设计见 [`design/019-plan_*`](https://github.com/sudoghut/astrolab/blob/main/design/019-plan_m05-thick-disc-early-formation-subgiant-age-metallicity-sequence.md)；判决规则在完整取数之前冻结于研究 README 第 2–4 节。所有年龄拟合用同一个观测模型（M0）：潜在年龄在 YY 网格 [0, 20] Gyr 上，每颗星的测量年龄以真实年龄为中心、宽度为其 e<sub>Age</sub> 的高斯并截断到网格，在 15% 精度的样本 S15 上用以入选为条件的似然。
 
 | 环节 / 结论 | 能否检验或探索 | 怎么做 | 数据（大小） | 判据 | 结果 |
 |---|---|---|---|---|---|
-| 环节 B：13 Gyr 的起点（R2） | 现在可检验 | 在 XR22 扩展数据图 1 的选择（早期、J_φ > 500、−1.05 < [Fe/H] < −0.95）以及不加早期过滤的选择中对观测年龄拟合高斯；另报告去卷积的均值（M0）、年龄超过 13.8 Gyr 与靠近 20 Gyr 网格边缘的比例，以及对 J_φ 截断与误差截断的敏感度 | 星表（16 MB） | 观测年龄的高斯均值在 12.5–13.5 Gyr 即复现（对取整的"13 Gyr"的容差） | **复现**：12.93 ± 0.06 Gyr（σ 2.40）；去卷积 12.19–12.59 |
+| 环节 B：13 Gyr 的起点（R2） | 现在可检验 | 在 XR22 扩展数据图 1 的选择（早期、J<sub>φ</sub> > 500、−1.05 < [Fe/H] < −0.95）以及不加早期过滤的选择中对观测年龄拟合高斯；另报告去卷积的均值（M0）、年龄超过 13.8 Gyr 与靠近 20 Gyr 网格边缘的比例，以及对 J<sub>φ</sub> 截断与误差截断的敏感度 | 星表（16 MB） | 观测年龄的高斯均值在 12.5–13.5 Gyr 即复现（对取整的"13 Gyr"的容差） | **复现**：12.93 ± 0.06 Gyr（σ 2.40）；去卷积 12.19–12.59 |
 | 环节 A：绝对标尺（`gap_scale`） | 可探索（不能判决） | 由文献幅度构成的包络：MIST +0.5 Gyr，[α/Fe] 误差与 LAMOST–APOGEE 的 α 偏移经 XR22 的年龄–α 敏感度传播，LAMOST [Fe/H]/Teff 偏移，视差零点 | – | 无，只作探索 | 包络 0.7–1.1 Gyr；重新分析 −1.7 Gyr；距大爆炸余量 0.87 Gyr |
 | 8 Gyr 分界（R1） | 现在可检验 | 不用化学分群：在五个 0.2 dex 的 [Fe/H] 箱（−0.7 到 +0.3）中，用 M0 去卷积潜在年龄密度（高斯混合（Gaussian mixture），K = 1–4 按贝叶斯信息准则（Bayesian information criterion, BIC）选取）；5–11 Gyr 之间的谷深（valley depth）d；阈值 d* = min(0.25, 零模型第 3 小的 d)，取自两个对数凹（log-concave）零模型族（偏斜正态（skew-normal）与两段正态（split normal）；代替计划 019 的非参数对数凹检查，标为偏离）与两种误差机制，各 50 个模拟；检出率来自类 XR22 的两分量模拟；年轻一侧的 97.5% 分位数与 8 Gyr 比较 | 星表（16 MB） | 有谷且 d < d* 的箱为"几乎不相交"（每组零模拟至多 2/50 通过）；可分辨的箱（检出率 ≥ 80%）≥ 3 个、其中几乎不相交的 ≥ 3 个、年轻一侧上缘中位数在 6.5–9.5 Gyr 即复现；S15 与全样本一致才算稳健 | **无法判定**（5 个箱中 2 个可分辨；没有几乎不相交的箱，d = 0.29–0.58） |
-| 老盘序列：斜率、5–6 Gyr 跨度、σ_int（R3/R4） | 现在可检验 | 在 M0 中对样本 A（S15、高于 α 线、J_φ > 500、−1.2 < [Fe/H] < 0.5）拟合 XR22 的线性加弥散模型：σ_sel 是这一 α 选择样本的弥散，与 XR22 的数字同类比较，不是本征弥散的检验；两种误差机制的恢复模拟；本征弥散由样本 B（不加 α 截断）与均值随 [Fe/H] 线性变化的背景分量判定，用可辨识性与误设模拟检查；误差标尺因子 f = 0.8、1 与由数据得到的上限 | 星表 | R4：\|σ_sel − 0.82\| ≤ 0.1 Gyr；R3：跨度 \|a\| × 1.5 dex 在 4.5–6.5 Gyr；每个敏感度拟合都通过才算稳健；本征：σ_int + 1.645 SE < 0.82 Gyr 为确认，σ_int − 1.645 SE ≥ 0.82 为不确认，其余（或任一组模拟偏差超过 0.1 Gyr）为"无法判定" | **无法判定**（恢复检验 σ 偏差 +0.25–0.28 Gyr；跨度 6.0，σ_sel 2.67，σ_int 0.79） |
+| 老盘序列：斜率、5–6 Gyr 跨度、σ<sub>int</sub>（R3/R4） | 现在可检验 | 在 M0 中对样本 A（S15、高于 α 线、J<sub>φ</sub> > 500、−1.2 < [Fe/H] < 0.5）拟合 XR22 的线性加弥散模型：σ<sub>sel</sub> 是这一 α 选择样本的弥散，与 XR22 的数字同类比较，不是本征弥散的检验；两种误差机制的恢复模拟；本征弥散由样本 B（不加 α 截断）与均值随 [Fe/H] 线性变化的背景分量判定，用可辨识性与误设模拟检查；误差标尺因子 f = 0.8、1 与由数据得到的上限 | 星表 | R4：\|σ<sub>sel</sub> − 0.82\| ≤ 0.1 Gyr；R3：跨度 \|a\| × 1.5 dex 在 4.5–6.5 Gyr；每个敏感度拟合都通过才算稳健；本征：σ<sub>int</sub> + 1.645 SE < 0.82 Gyr 为确认，σ<sub>int</sub> − 1.645 SE ≥ 0.82 为不确认，其余（或任一组模拟偏差超过 0.1 Gyr）为"无法判定" | **无法判定**（恢复检验 σ 偏差 +0.25–0.28 Gyr；跨度 6.0，σ<sub>sel</sub> 2.67，σ<sub>int</sub> 0.79） |
 | 与 Miglio et al. 2021 的张力（R7） | 可探索（有限定的比较） | 高 α 盘去卷积的总年龄跨度：中心 95% 宽度与任一 1.5 Gyr 窗口内的最大比例，分别用 XR22 的样本与类 APOGEE 的高 α 截断 | 星表 | 无，跨示踪体（tracer）的比较 | 很宽：f = 1 时 95% 宽度 12.6–13.0 Gyr |
-| [Fe/H] ≈ −1 处晕与盘的偏移（R5） | 可探索（只作图） | 按 J_φ 分面的年龄–[Fe/H] 密度 | 星表 | 无 | 见研究网页的图 |
-| 11 Gyr / GSE（R6） | 可描述，不能检验 | 低 J_φ 老盘星年龄的 5% 与 10% 分位数；未做体积改正的年龄峰 | 星表 | 无，体积改正未公开 | 观测年龄峰 11.1 Gyr（J_φ > 500） |
+| [Fe/H] ≈ −1 处晕与盘的偏移（R5） | 可探索（只作图） | 按 J<sub>φ</sub> 分面的年龄–[Fe/H] 密度 | 星表 | 无 | 见研究网页的图 |
+| 11 Gyr / GSE（R6） | 可描述，不能检验 | 低 J<sub>φ</sub> 老盘星年龄的 5% 与 10% 分位数；未做体积改正的年龄峰 | 星表 | 无，体积改正未公开 | 观测年龄峰 11.1 Gyr（J<sub>φ</sub> > 500） |
 | `gap_onset` 本身（幸存者、迁移） | 不在范围内 | 需要化学演化与迁移模型 | – | – | – |
 
 **我们的发现（2026-11-16）。** 在已发表的星表上，最老盘箱的 13 Gyr 均值在星表自己的年龄标尺上复现（12.93 Gyr），但它随等年龄线与 α 标尺变化约 1 Gyr、随去卷积变化 0.3–0.7 Gyr，而距大爆炸只有 0.87 Gyr 的余量，所以 `gap_scale` 是关键的一步。8 Gyr 分界无法判定：在数据能分辨的箱里，潜在年龄密度在两个阶段之间下凹，但没有到"几乎不相交"（而且功效模型（power model）的下限使一个富金属箱按构造无法分辨）。老盘序列也无法判定，因为我们去卷积中 15% 误差截断的选择项（selection term）在两种模拟误差机制下都设定错误（独立审稿（referee）发现，事后（post hoc））；非正式地看，跨度（约 6 Gyr）一致，α 选择样本的离散（2.4–2.7 Gyr）约为 XR22 的 0.82 Gyr 的三倍，可能不是同类比较。已登记重新检验（T-031）。数字与网页见研究 README 第 5 节与[网页（在线版）](https://sudoghut.github.io/astrolab/studies/010-m05-thick-disc-subgiant-ages/web/)。
@@ -714,7 +714,7 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 - **2026-12-05 更新（T-093，事后）。** 面对与数据同样复杂的零假设模型，没有下凹的年龄分布在给出误差的 2.4 倍与 2.81 倍时都被明确拒绝：数据需要 5–11 Gyr 之间的一个下凹。但下凹刚好浅到不算"几乎不相交"的分布，用同样方式重拟合，得到的下凹比数据的还深，因为拟合会使峰变尖。用这些模型校准阈值后，该箱在两个尺度、两个变体下都读作"not almost disjoint"，此前 2.81 倍下的"almost disjoint"依赖的是未校准的阈值。检验还没有对真正几乎不相交的下凹做过（审稿）；登记了一次跨边界的注入与恢复扫描（T-097），之后这条线停止。
 - **2026-12-05 更新（T-097，事后）。** 注入与恢复扫描放入下凹深度固定的年龄分布（从几乎不相交到较浅），按数据的方式重拟合。每个几乎不相交的输入（下凹比 0.10–0.20）恢复出的下凹都比数据的深，所以登记的标签是：在给出误差的 2.4 倍与 2.81 倍下"D ≤ 0.20 excluded"。但位于或紧邻数据自身最佳拟合的输入也是如此：由它们生成的模拟从来没有像数据那样浅。因此模拟星表的表现与真实星表不同（它们需要的成分也更少），扫描说不出下凹实际有多深（审稿）。这条线到此停止：该箱的数据要求一个下凹，深度未定。
 
-对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J_φ 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
+对话探索：`python -m astrolab explore 010 --tag <主题> --set 键=值` 可用改变的参数（例如 J<sub>φ</sub> 截断、误差截断或高 α 阈值）重跑任一拟合，不影响正式结果；见研究 README 第 8 节。
 
 ### 术语表
 
@@ -723,11 +723,11 @@ Xiang 与 Rix（下称 XR22）用的是**亚巨星**（subgiant）：刚耗尽�
 | 亚巨星（subgiant） | 刚耗尽核心氢、位于主序与红巨星支之间的恒星；其光度是灵敏的年龄指标 |
 | 等年龄线（isochrone） | 同一年龄（与组成）的恒星在温度–光度空间中的模型曲线 |
 | [Fe/H]、[α/Fe] | 相对太阳的铁丰度（对数）；相对太阳的 α 元素与铁之比 |
-| 作用量 J_φ（action） | 方位作用量：绕银河系转轴的角动量 |
+| 作用量 J<sub>φ</sub>（action） | 方位作用量：绕银河系转轴的角动量 |
 | 厚盘 / 老盘（thick / old disc） | 高 [α/Fe]、运动学上更热、更老的盘族群 |
 | 盖亚–香肠–恩克拉多斯（GSE） | 约 8–11 Gyr 前与银河系并合的矮星系，构成了内晕的大部分 |
 | 径向迁移（radial migration） | 恒星在保持近圆轨道的同时随时间移到其他银心距 |
-| 本征弥散 σ_int（intrinsic scatter） | 去掉测量误差后，给定 [Fe/H] 时真实年龄的弥散 |
+| 本征弥散 σ<sub>int</sub>（intrinsic scatter） | 去掉测量误差后，给定 [Fe/H] 时真实年龄的弥散 |
 | 去卷积（deconvolution） | 由被已知误差模糊的测量推断真实分布 |
 
 ### 开放问题

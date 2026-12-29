@@ -43,7 +43,7 @@ the Thiele-Innes constants. With the star's distance (from its parallax ϖ) the 
 physical size in astronomical units.
 
 From the orbit's size and period alone, Kepler's third law gives the *astrometric mass function*,
-f_M = (a0/ϖ)³ / P², in solar masses (with P in years). If the companion is dark, f_M equals
+f<sub>M</sub> = (a0/ϖ)³ / P², in solar masses (with P in years). If the companion is dark, f<sub>M</sub> equals
 M2³ / (M1 + M2)², where M1 is the visible star's mass and M2 the companion's. With M1 known from the star's
 colour and brightness, M2 follows.
 
@@ -83,7 +83,7 @@ would add its own lines, or dilute the visible star's lines.
    containing one.
 
 *Back of the envelope.* a0 = 3.0 mas at ϖ = 2.08 mas gives a1 ≈ 1.44 au; P = 0.509 yr gives
-f_M ≈ 1.44³/0.509² ≈ 11.6 Msun. With M1 ≈ 1 Msun, M2³ = 11.6 (1 + M2)² gives M2 ≈ 13 Msun: of order ten
+f<sub>M</sub> ≈ 1.44³/0.509² ≈ 11.6 Msun. With M1 ≈ 1 Msun, M2³ = 11.6 (1 + M2)² gives M2 ≈ 13 Msun: of order ten
 solar masses, in an object that gives no light.
 
 ##### 1.3b Gaia BH2 (El-Badry et al. 2023b)
@@ -399,7 +399,7 @@ its [README](https://github.com/sudoghut/astrolab/blob/main/studies/001-m04-gaia
 | B: BH1 mass from Gaia DR3 alone | testable now | Monte Carlo over the full DR3 covariance, M1 = 0.93 | 2 NSS rows, < 10 kB | within 2σ of the published mass | reproduced: 13.3 (+2.9/−2.3) Msun, +1.4σ from 9.62; +0.23σ from the paper's astrometry-only 12.8 |
 | B: BH2 mass from Gaia DR3 alone | testable now | same, M1 = 1.07 | as above | within 2σ | reproduced: 8.52 (+0.61/−0.56) Msun, −0.6σ |
 | A: is the orbit real? (RV prediction) | testable now (partial) | predicted RV range from the astrometric orbit vs Gaia's `rv_amplitude_robust` | in the vetting query | matches the published RV ranges | reproduced for the six sources in El-Badry et al. 2023a Table E1 |
-| Recovery of known dark companions | testable now | server-side screen of all DR3 astrometric orbits (f_M > 0.25 Msun) | 3,343 rows, 0.4 MB | ≥ 19 of the 21 neutron-star candidates recovered | 21/21 (weak test) |
+| Recovery of known dark companions | testable now | server-side screen of all DR3 astrometric orbits (f<sub>M</sub> > 0.25 Msun) | 3,343 rows, 0.4 MB | ≥ 19 of the 21 neutron-star candidates recovered | 21/21 (weak test) |
 | B for BH3 | testable after Gaia DR4 (2026-12-02) | pre-registered R3 | DR4 query, counted first | within 2σ of 32.70 Msun | not evaluable on DR4 (2026-12-03): the DR4 covariance (Campbell elements) is not yet propagated; central value 34.5 Msun |
 | C: luminosity limits | out of scope | needs spectra | — | — | — |
 | D: stability of three or more compact objects | explorable (not decisive) | n-body integrations or literature | — | none - exploration only | not started |
@@ -453,7 +453,7 @@ stand; the NUV line stops here, and only new ultraviolet data could take it furt
 | Term | Meaning |
 |---|---|
 | Astrometry | Measuring positions of stars on the sky. |
-| Astrometric mass function f_M | (a0/ϖ)³/P²: what Kepler's law gives from the visible star's orbit alone. |
+| Astrometric mass function f<sub>M</sub> | (a0/ϖ)³/P²: what Kepler's law gives from the visible star's orbit alone. |
 | Spectroscopic mass function | The same from the RV orbit; a lower limit on the companion mass for any inclination. |
 | Radial velocity (RV) | A star's speed along the line of sight, from the Doppler shift of its lines. |
 | SED | Spectral energy distribution: brightness across wavelengths. |
@@ -581,7 +581,7 @@ Newest first.
 
 欧洲空间局的 Gaia 卫星多年来反复测量约二十亿颗恒星的位置。双星中的一颗星在天空上不走直线，而是绕着双星的质心画一个小椭圆。Gaia 第三次数据发布（DR3，2022 年 6 月）首次给出约 44 万个双星的拟合轨道（"非单星"星表，NSS）。对天体测量轨道，拟合给出恒星在天空上的椭圆大小（半长轴 a0，单位毫角秒）、周期 P、形状（偏心率 e）和方向，方向由四个称为 Thiele-Innes 常数的数表示。再结合由视差 ϖ 得到的距离，角大小就变成以天文单位计的实际大小。
 
-只凭轨道大小和周期，开普勒第三定律就给出天体测量质量函数 f_M = (a0/ϖ)³ / P²（P 以年计，结果以太阳质量计）。如果伴星不发光，f_M 等于 M2³ / (M1 + M2)²，M1 是可见星的质量，M2 是伴星的质量。由恒星的颜色和亮度知道 M1，就能求出 M2。
+只凭轨道大小和周期，开普勒第三定律就给出天体测量质量函数 f<sub>M</sub> = (a0/ϖ)³ / P²（P 以年计，结果以太阳质量计）。如果伴星不发光，f<sub>M</sub> 等于 M2³ / (M1 + M2)²，M1 是可见星的质量，M2 是伴星的质量。由恒星的颜色和亮度知道 M1，就能求出 M2。
 
 论文接着用光谱观测。光谱仪通过吸收线的多普勒位移测量恒星的视向速度（radial velocity, RV），即朝向或离开我们的速度。视向速度从另一个角度看同一个轨道；单独使用时给出光谱质量函数（spectroscopic mass function），无论轨道倾角如何都给出伴星质量的下限。光谱还能看出有没有第二颗星在发光：第二颗星会带来自己的谱线，或者冲淡可见星的谱线。
 
@@ -595,7 +595,7 @@ Newest first.
 4. **伴星不发光。** 光谱里"没有另一颗发光恒星的迹象"。只贡献连续谱的伴星最多提供约 10% 的光；论文所用的光谱匹配方法对贡献超过约 3% 光的伴星有 90% 的探测率。任何质量超过约 0.4 M☉ 的普通恒星都会在光谱中轻易被看到；从紫外到红外的光谱，加上 GALEX 与 WISE 的测光，排除了"热而小或冷而大"的异常伴星。一颗 5 M☉ 的恒星会比整个系统亮约 500 倍。
 5. **还可能是什么？** 不是普通恒星（太暗）。不是白矮星或中子星（太重）。不是一群致密天体：轨道内有两个以上天体的情形难以形成，也不太可能动力学稳定。一两个不含黑洞的致密天体到不了几个太阳质量。剩下的只有单个黑洞，或含有黑洞的一对天体。
 
-*粗略估算。* a0 = 3.0 毫角秒、ϖ = 2.08 毫角秒，得 a1 ≈ 1.44 au；P = 0.509 年，得 f_M ≈ 1.44³/0.509² ≈ 11.6 M☉。取 M1 ≈ 1 M☉，解 M2³ = 11.6 (1 + M2)² 得 M2 ≈ 13 M☉：一个不发光的天体，质量在十倍太阳质量的量级。
+*粗略估算。* a0 = 3.0 毫角秒、ϖ = 2.08 毫角秒，得 a1 ≈ 1.44 au；P = 0.509 年，得 f<sub>M</sub> ≈ 1.44³/0.509² ≈ 11.6 M☉。取 M1 ≈ 1 M☉，解 M2³ = 11.6 (1 + M2)² 得 M2 ≈ 13 M☉：一个不发光的天体，质量在十倍太阳质量的量级。
 
 ##### 1.3b Gaia BH2（El-Badry 等 2023b）
 
@@ -807,7 +807,7 @@ exact ⟨b1, b2, b3⟩
 | B：只用 Gaia DR3 求 BH1 质量 | 现在可检验 | 对 DR3 完整协方差做蒙特卡罗，M1 = 0.93 | 2 行 NSS，< 10 kB | 与已发表质量相差 2σ 以内 | 已复现：13.3 (+2.9/−2.3) M☉，与 9.62 相差 +1.4σ；与论文只用天体测量的 12.8 相差 +0.23σ |
 | B：只用 Gaia DR3 求 BH2 质量 | 现在可检验 | 同上，M1 = 1.07 | 同上 | 2σ 以内 | 已复现：8.52 (+0.61/−0.56) M☉，−0.6σ |
 | A：轨道是否真实（视向速度预测） | 现在可检验（部分） | 由天体测量轨道预测视向速度变化幅度，与 Gaia 的 `rv_amplitude_robust` 比较 | 在否决规则的查询中 | 与已发表的视向速度幅度一致 | El-Badry 等 2023a 表 E1 中的六个源全部复现 |
-| 找回已知暗伴星 | 现在可检验 | 在服务器端筛选全部 DR3 天体测量轨道（f_M > 0.25 M☉） | 3,343 行，0.4 MB | 21 个中子星候选中至少找回 19 个 | 21/21（检验偏弱） |
+| 找回已知暗伴星 | 现在可检验 | 在服务器端筛选全部 DR3 天体测量轨道（f<sub>M</sub> > 0.25 M☉） | 3,343 行，0.4 MB | 21 个中子星候选中至少找回 19 个 | 21/21（检验偏弱） |
 | BH3 的 B | 待 Gaia DR4（2026-12-02） | 预注册的 R3 | DR4 查询，先计数 | 与 32.70 M☉ 相差 2σ 以内 | DR4 上不可评估（2026-12-03）：DR4 协方差（坎贝尔根数）尚未传播；中心值 34.5 M☉ |
 | C：光度限制 | 不在范围内 | 需要光谱 | — | — | — |
 | D：三个以上致密天体的稳定性 | 可探索（不能判决） | n 体模拟或文献 | — | 无——仅供探索 | 尚未开始 |
@@ -830,7 +830,7 @@ Thiele-Innes 常数）之前，质量检验都是"不可评估"。预注册的 D
 | 术语 | 含义 |
 |---|---|
 | 天体测量（astrometry） | 测量恒星在天空上的位置。 |
-| 天体测量质量函数 f_M（astrometric mass function） | (a0/ϖ)³/P²：只凭可见星的轨道由开普勒定律得到的量。 |
+| 天体测量质量函数 f<sub>M</sub>（astrometric mass function） | (a0/ϖ)³/P²：只凭可见星的轨道由开普勒定律得到的量。 |
 | 光谱质量函数（spectroscopic mass function） | 由视向速度轨道得到的同类量；在任何倾角下都是伴星质量的下限。 |
 | 视向速度（radial velocity, RV） | 恒星沿视线方向的速度，由谱线的多普勒位移测得。 |
 | 光谱能量分布（SED） | 恒星在各波段的亮度。 |

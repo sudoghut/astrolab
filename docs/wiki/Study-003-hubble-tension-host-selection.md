@@ -40,13 +40,13 @@ expansion rate.
 The SH0ES team (Supernovae and H0 for the Equation of State of dark energy; Riess et al. 2022, "R22") used Cepheids in 37 galaxies that hosted 42 SNe Ia, three
 anchors, and 277 SNe Ia in the Hubble flow (0.0233 < z < 0.15). All of it fits into one system of
 linear equations y = L q: about 3500 magnitudes y, a design matrix L, a covariance matrix C, and 47
-unknowns q (the distance of each host, Cepheid calibration terms, the SN Ia luminosity M_B, and
+unknowns q (the distance of each host, Cepheid calibration terms, the SN Ia luminosity M<sub>B</sub>, and
 5 log H0 as the last entry). R22 published y, L and C; this repo can refit them.
 
 The Chicago-Carnegie Hubble Program (CCHP; Freedman et al. 2025) uses other stars as rung 2: the
 tip of the red giant branch (TRGB) and carbon stars (JAGB). With the James Webb Space Telescope
 (JWST) it observed 10 of the SN hosts (11 SNe Ia) and found lower values, 70.39 ± 1.22 (stat) ±
-1.33 (sys) ± 0.70 (σ_SN, supernova sample) from 24 calibrators in total (HST and JWST data), and, from the JWST TRGB distances to the 11 JWST-observed calibrators alone, 68.81 (with CSP
+1.33 (sys) ± 0.70 (σ<sub>SN</sub>, supernova sample) from 24 calibrators in total (HST and JWST data), and, from the JWST TRGB distances to the 11 JWST-observed calibrators alone, 68.81 (with CSP
 Hubble-flow SNe) or 69.29 (with Pantheon+ SNe).
 
 #### 1.3 Step by step
@@ -59,7 +59,7 @@ sample (42 SNe Ia, now 4 anchors): 73.2 ± 0.9. Then they asked what the same HS
 gives if one keeps only the 10 hosts CCHP chose for JWST and only NGC 4258 as anchor: 71.2, "2.0
 km/s/Mpc lower than the full HST sample — simply due to the choice of SN hosts and anchor". From the rows of the paper's Table 4 (73.17 → 72.54 → 71.2; our arithmetic) this is about −0.6
 from the anchor and about −1.3 from the hosts; the text itself quotes ≈ 0.7 for the anchor. The 71.2
-comes from M_B = −19.32 ± 0.05 through a simple scaling formula, which the paper says is accurate to
+comes from M<sub>B</sub> = −19.32 ± 0.05 through a simple scaling formula, which the paper says is accurate to
 ~0.01 mag compared with the full fit.
 
 **Step 3 — same hosts, different stars.** On the CCHP hosts, JWST and HST distances to the same
@@ -139,7 +139,7 @@ H0 values are whole numbers in tenths of km/s/Mpc (73.2 → 732).
 -- stat_full, stat_sel, stat_drop are atoms; they are combined only in gap_rule (2.3)
 ```
 
-**Critique.** The 71.2 comes from M_B = −19.32 ± 0.05 and the paper's scaling formula on 2024 data,
+**Critique.** The 71.2 comes from M<sub>B</sub> = −19.32 ± 0.05 and the paper's scaling formula on 2024 data,
 not from a full refit; it mixes an anchor change (~−0.6) with a host change (~−1.3). This is exactly
 what this repo can recompute with R22's matrices (part 3, R2).
 
@@ -396,7 +396,7 @@ section were added after the run (study README section 5; [web page](https://sud
 - 2026-11-29: R2-RE-SN (T-066): the joint calibrator/Hubble-flow scatter test is not determinable by this method (power 0.22); post hoc, D comes from N5584 and depends on C's relative normalisation (T-073); part 3 updated; independent referee done.
 - 2026-11-24: R2-RE-NU (T-062): no excess scatter in the Hubble flow beyond C, so ν not evaluable; post hoc, a Hubble-flow scatter of the calibrators' size is disfavoured (about 3.5σ); part 3 updated; independent referee done; like-for-like check registered (T-066).
 - 2026-11-22: R2-RE-GTP (T-060): profile of R2-RE-GT over the tail weight and scale; model-limited; calibrated p ≤ 0.031 for ν ≥ 6, 0.051 at ν = 4 (Monte Carlo-undetermined), 0.08 at ν = 3; part 3 updated; independent referee done.
-- 2026-11-22: R2-RE-GT (T-057): G under a Student-t (ν = 4) diffuse null with τ refitted; power 0.32 fixed before the p value, so "undetermined (underpowered)"; p_T,obs = 0.052 (Monte Carlo interval contains 0.05), sub-label "t₄ diffuse undetermined (Monte Carlo)"; part 3 updated. Independent referee done.
+- 2026-11-22: R2-RE-GT (T-057): G under a Student-t (ν = 4) diffuse null with τ refitted; power 0.32 fixed before the p value, so "undetermined (underpowered)"; p<sub>T,obs</sub> = 0.052 (Monte Carlo interval contains 0.05), sub-label "t₄ diffuse undetermined (Monte Carlo)"; part 3 updated. Independent referee done.
 - 2026-11-21: R2-RE-G (T-055): composite shape test G with τ refitted, power fixed before reading G: 0.49, so "undetermined (underpowered)"; G = 0.305 at N5584, Gaussian diffuse scatter excluded (p 0.016), not independently of R2-RE-D; referee: no bug, heavy-tailed diffuse null registered as T-057; headline unchanged (part 3 updated).
 - 2026-11-21: R2-RE-D (T-048): C, diffuse host scatter V(τ) and a single N5584 offset compared with
   the spread drop D and a calibrated joint statistic J; V(0.05) excluded, V(0.077) and V(0.105) not
@@ -437,15 +437,15 @@ section were added after the run (study README section 5; [web page](https://sud
 
 #### 1.2 数据
 
-SH0ES（Supernovae and H0 for the Equation of State of dark energy）团队（Riess 等 2022，"R22"）用了 37 个曾出现 42 颗 Ia 型超新星的星系中的造父变星、三个锚点，以及哈勃流中 277 颗 Ia 型超新星（0.0233 < z < 0.15）。全部数据可以写成一个线性方程组 y = L q：约 3500 个星等 y、方程矩阵（design matrix）L、协方差矩阵（covariance matrix）C 与 47 个未知数 q（每个宿主星系（host galaxy）的距离、造父变星的标定项、超新星光度 M_B，以及最后一个 5 log H0）。R22 公开了 y、L 和 C，本项目可以重新拟合。
+SH0ES（Supernovae and H0 for the Equation of State of dark energy）团队（Riess 等 2022，"R22"）用了 37 个曾出现 42 颗 Ia 型超新星的星系中的造父变星、三个锚点，以及哈勃流中 277 颗 Ia 型超新星（0.0233 < z < 0.15）。全部数据可以写成一个线性方程组 y = L q：约 3500 个星等 y、方程矩阵（design matrix）L、协方差矩阵（covariance matrix）C 与 47 个未知数 q（每个宿主星系（host galaxy）的距离、造父变星的标定项、超新星光度 M<sub>B</sub>，以及最后一个 5 log H0）。R22 公开了 y、L 和 C，本项目可以重新拟合。
 
-芝加哥—卡内基哈勃计划（CCHP, Chicago-Carnegie Hubble Program；Freedman 等 2025）在第二级用别的恒星：红巨星支顶端（TRGB, tip of the red giant branch）与碳星（JAGB, J-region asymptotic giant branch）。它用詹姆斯·韦布空间望远镜（JWST）观测了 10 个超新星宿主星系（11 颗 Ia 型超新星），得到较低的数值：全部 24 颗校准超新星给出 70.39 ± 1.22（统计）± 1.33（系统）± 0.70（σ_SN，超新星样本），24 颗校准超新星包括 HST 与 JWST 的数据；只用 JWST 观测的 11 颗校准超新星的 TRGB 距离给出 68.81（哈勃流用 CSP 超新星）或 69.29（用 Pantheon+ 超新星）。
+芝加哥—卡内基哈勃计划（CCHP, Chicago-Carnegie Hubble Program；Freedman 等 2025）在第二级用别的恒星：红巨星支顶端（TRGB, tip of the red giant branch）与碳星（JAGB, J-region asymptotic giant branch）。它用詹姆斯·韦布空间望远镜（JWST）观测了 10 个超新星宿主星系（11 颗 Ia 型超新星），得到较低的数值：全部 24 颗校准超新星给出 70.39 ± 1.22（统计）± 1.33（系统）± 0.70（σ<sub>SN</sub>，超新星样本），24 颗校准超新星包括 HST 与 JWST 的数据；只用 JWST 观测的 11 颗校准超新星的 TRGB 距离给出 68.81（哈勃流用 CSP 超新星）或 69.29（用 Pantheon+ 超新星）。
 
 #### 1.3 逐步讲解
 
 **第 1 步——SH0ES 的基线。** R22 的拟合给出 H0 = 73.04 ± 1.01，加上 67 个分析变体（analysis variants）的离散后为 ± 1.04（式 10）。只用 NGC 4258 一个锚点给出 72.51 ± 1.54。
 
-**第 2 步——2024 年的更新与 CCHP 子样本（subsample）。** Riess 等 2024 重新推导了 HST 全样本（42 颗超新星，现在有 4 个锚点）：73.2 ± 0.9。然后他们问：如果只保留 CCHP 为 JWST 选的 10 个宿主、只用 NGC 4258 作锚点，同样的 HST 造父变星阶梯给出多少？答案是 71.2，"比 HST 全样本低 2.0 km/s/Mpc——仅仅是由于超新星宿主与锚点的选择"。按论文表 4 的各行（73.17 → 72.54 → 71.2；我们的算术）可以拆成锚点约 −0.6、宿主约 −1.3；正文给出锚点约 0.7。71.2 由 M_B = −19.32 ± 0.05 经一个简单的换算公式得到，论文说它与完整拟合相比准确到约 0.01 mag。
+**第 2 步——2024 年的更新与 CCHP 子样本（subsample）。** Riess 等 2024 重新推导了 HST 全样本（42 颗超新星，现在有 4 个锚点）：73.2 ± 0.9。然后他们问：如果只保留 CCHP 为 JWST 选的 10 个宿主、只用 NGC 4258 作锚点，同样的 HST 造父变星阶梯给出多少？答案是 71.2，"比 HST 全样本低 2.0 km/s/Mpc——仅仅是由于超新星宿主与锚点的选择"。按论文表 4 的各行（73.17 → 72.54 → 71.2；我们的算术）可以拆成锚点约 −0.6、宿主约 −1.3；正文给出锚点约 0.7。71.2 由 M<sub>B</sub> = −19.32 ± 0.05 经一个简单的换算公式得到，论文说它与完整拟合相比准确到约 0.01 mag。
 
 **第 3 步——同样的宿主、不同的恒星。** 在 CCHP 的宿主上，JWST 与 HST 对同一批星系的距离一致：JWST 近红外（near-infrared, NIR）TRGB 减 HST 造父变星 0.032 ± 0.056 mag（10 个宿主），JAGB 减造父变星 0.047 ± 0.066 mag（7 个宿主），JWST 减 HST 造父变星 −0.027 ± 0.10 mag（10 个宿主）；"HST 造父变星与 JWST 的距离测量本身良好一致"（图 5 说明）。
 
@@ -493,7 +493,7 @@ F. （我们补上的 GAP：推理规则）⇒ 约 2.5 的差异完全与样本�
 -- stat_full, stat_sel, stat_drop are atoms; they are combined only in gap_rule (2.3)
 ```
 
-**评析。** 71.2 来自 M_B = −19.32 ± 0.05 与论文在 2024 年数据上的换算公式，不是完整的重新拟合；它混合了锚点的改变（约 −0.6）与宿主的改变（约 −1.3）。这正是本项目能用 R22 的矩阵重新计算的（第三部分 R2）。
+**评析。** 71.2 来自 M<sub>B</sub> = −19.32 ± 0.05 与论文在 2024 年数据上的换算公式，不是完整的重新拟合；它混合了锚点的改变（约 −0.6）与宿主的改变（约 −1.3）。这正是本项目能用 R22 的矩阵重新计算的（第三部分 R2）。
 
 #### 2.2 环节 C · 同样的宿主、不同的距离指示器
 
@@ -593,7 +593,7 @@ exact p .gap_rule (p .stat_full) (p .stat_sel) (p .stat_drop) (p .stat_agree) (p
 - 2026-11-29：R2-RE-SN（T-066）：校准星与哈勃流散布的联合检验此方法无法判定（功效 0.22）；事后看，D 来自 N5584，并取决于 C 的相对归一化（T-073）；更新第三部分；独立审稿已做。
 - 2026-11-24：R2-RE-NU（T-062）：哈勃流在 C 之外没有额外散布，ν 不可评估；事后看，与校准星同样大小的哈勃流散布不受支持（约 3.5σ）；更新第三部分；独立审稿已做；同类比较登记为 T-066。
 - 2026-11-22：R2-RE-GTP（T-060）：R2-RE-GT 在尾部权重与尺度上的剖面；受模型限制；校准 p 在 ν ≥ 6 时 ≤ 0.031，ν = 4 时 0.051（蒙特卡洛无法判定），ν = 3 时 0.08；更新第三部分；独立审稿已做。
-- 2026-11-22：R2-RE-GT（T-057）：G 在 Student-t（ν = 4）分散零假设下校准，重新拟合 τ；功效 0.32 在 p 值之前固定，所以"无法判定（功效不足）"；p_T,obs = 0.052（蒙特卡洛区间包含 0.05），子标签"t₄ 分散：无法判定（蒙特卡洛）"；更新第三部分。独立审稿已做。
+- 2026-11-22：R2-RE-GT（T-057）：G 在 Student-t（ν = 4）分散零假设下校准，重新拟合 τ；功效 0.32 在 p 值之前固定，所以"无法判定（功效不足）"；p<sub>T,obs</sub> = 0.052（蒙特卡洛区间包含 0.05），子标签"t₄ 分散：无法判定（蒙特卡洛）"；更新第三部分。独立审稿已做。
 - 2026-11-21：R2-RE-G（T-055）：重新拟合 τ 的复合形状检验 G，功效在读取 G 前固定：0.49，所以"无法判定（功效不足）"；G = 0.305（N5584），高斯分散离散被排除（p 0.016），但不独立于 R2-RE-D；审稿：没有错误，重尾分散零假设登记为 T-057；标题判定不变（第三部分更新）。
 - 2026-11-21：R2-RE-D（T-048）：用离散下降量 D 与校准后的联合统计量 J 比较 C、分散的宿主离散 V(τ) 与单独 N5584 偏移；V(0.05) 被排除，V(0.077) 与 V(0.105) 未被 J 排除（p 0.080、0.068），单宿主模型未被排除（p 0.68，构造使然）：无法区分一个离群宿主与分散离散；审稿（事后）：功效不足（对单个偏移宿主约 50%），J 对 V(0.05) 的排除不牢靠，登记复合形状检验 T-055；标题判定不变（第三部分更新）。
 - 2026-11-20：R2-RE-SEL（T-042）：考虑选择的零假设；把选出最极端宿主这一步放进模拟后，36 个宿主的离散仍是普通的（p 0.24、0.24、0.14）：计入选择后与一个离群宿主相容；审稿（事后）：对分散离散功效低，事后的离散下降统计量指向一个宿主（未模拟单个离群者的模型），登记 T-048（第三部分更新）。
