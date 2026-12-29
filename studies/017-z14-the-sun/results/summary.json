@@ -1,0 +1,35 @@
+{
+ "framework_version": "v2",
+ "certain": true,
+ "F": [
+  "1349.8",
+  "1370.5"
+ ],
+ "alpha_arcsec": [
+  "958.41",
+  "960.44"
+ ],
+ "T_b": [
+  "5756",
+  "5785"
+ ],
+ "R_km": [
+  "620100",
+  "712300"
+ ],
+ "L_iso": [
+  "3.02e+26",
+  "4.03e+26"
+ ],
+ "t_chem_yr": "223000",
+ "mdot": "1.32e+15",
+ "e_spec": "2.02e+13",
+ "energy_source": "in_resolution",
+ "dialogue": {
+  "d1": "extended",
+  "d2": "beyond_frontier"
+ },
+ "checks_pass": true,
+ "ledger_ok": true,
+ "errors": []
+}

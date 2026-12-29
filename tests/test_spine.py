@@ -44,6 +44,15 @@ Z13_HYPS = ["a", "b", "U", "r", "rlo", "s₁", "s₂", "t", "t₀", "hb", "hab",
 Z13_THEOREMS = ("scale_of_time", "clock", "slope_up", "slope_down", "newer_poorer", "older_richer", "made_before",
                 "clock_strictMono", "age_from_clock")
 
+Z14_WIKI = ROOT / "docs" / "wiki" / "Study-017-z14-the-sun.md"
+Z14_DIR = ROOT / "studies" / "017-z14-the-sun"
+# Hypotheses of Z14.sun, in order; the wiki's appendix names each (section 15.1).
+Z14_HYPS = ["F", "Flo", "α", "shi", "Imax", "σ", "T", "Tlab", "ε", "M", "Mhi", "L", "Llo", "E", "t", "GM", "GMhi", "R",
+            "Rlo", "mdot", "hpos", "hF", "hshi", "hL", "hR", "hGM", "hM", "hdisc", "hthermal", "hgap", "hstore",
+            "hfeed"]
+Z14_THEOREMS = ("sun", "disc_integral", "mean_le_max", "mean_lower", "hotter", "store_lifetime", "infall_release_le",
+                "infall_rate", "contraction_unbounded")
+
 # Hypotheses of Z11.sun_distance, in order; the wiki's appendix names each (section 11.1).
 Z11_HYPS = ["ScaleGood", "InstrumentSteady", "hscale", "hinst", "L", "P", "v", "K", "Pyr", "s", "D",
             "hrel", "hK", "hP", "hρ", "hid"]
@@ -95,6 +104,7 @@ def test_spine_only_standard_axioms(audit_output):
     assert "AUDIT Spine.Z11:" in audit_output
     assert "AUDIT Spine.Z12:" in audit_output
     assert "AUDIT Spine.Z13:" in audit_output
+    assert "AUDIT Spine.Z14:" in audit_output
     assert "non-standard axiom" not in audit_output
 
 
@@ -203,3 +213,38 @@ def test_z13_spine_formulas_are_the_studys():
         assert math.isclose(C.radiogenic_ratio(t, a, b, U) * U, clock, rel_tol=1e-12)
     src = (SPINE / "Spine" / "Z13.lean").read_text(encoding="utf-8")
     assert "log (rlo * U * b / a) / (a - b) ≤ s₂ ∧ t₀ ≤ t" in src
+
+
+def test_z14_final_hypotheses_are_the_named_ones(audit_output):
+    m = re.search(r"HYPS Z14\.sun: \[(.*?)\]", audit_output, flags=re.S)
+    assert m, audit_output
+    assert [h.strip() for h in m.group(1).split(",")] == Z14_HYPS
+
+
+def test_z14_wiki_appendix_names_every_hypothesis():
+    text = Z14_WIKI.read_text(encoding="utf-8")
+    sec = text[text.index("### 15.1"):text.index("## 16.")]
+    for h in Z14_HYPS[20:]:
+        assert f"`{h}`" in sec, f"wiki section 15.1 does not name the spine hypothesis {h}"
+    src = (SPINE / "Spine" / "Z14.lean").read_text(encoding="utf-8")
+    for name in Z14_THEOREMS:
+        assert f"`{name}`" in sec, f"wiki section 15.1 does not name the theorem {name}"
+        assert re.search(rf"\btheorem {name}\b", src)
+
+
+def test_z14_spine_formulas_are_the_studys():
+    """The bounds Z14.sun proves (mean intensity Flo / (pi shi^2) against sigma Tlab^4 / pi, eps Mhi / Llo,
+    Llo Rlo / GMhi) are the ones run.py states, and the measured gap hgap holds for the study's numbers."""
+    import math
+    r = json.loads((Z14_DIR / "results" / "sun.json").read_text(encoding="utf-8"))
+    sigma = 5.670374419e-8
+    shi = math.sin(math.radians(r["alpha_arcsec"][1] / 3600))
+    i_lo = r["F"][0] / (math.pi * shi ** 2)
+    assert math.isclose(i_lo, r["intensity_lo"], rel_tol=1e-9)
+    i_lab = sigma * r["params"]["t_lab"] ** 4 / math.pi
+    assert math.isclose(i_lab, r["intensity_lab"], rel_tol=1e-9)
+    assert i_lab < i_lo and r["hotter"] is True
+    assert math.isclose(r["params"]["eps_chem"] * r["m_kg"][1] / r["L_iso"][0], r["t_chem_s"], rel_tol=1e-9)
+    assert math.isclose(r["L_iso"][0] * r["R_m"][0] / r["gm"][1], r["mdot"], rel_tol=1e-9)
+    src = (SPINE / "Spine" / "Z14.lean").read_text(encoding="utf-8")
+    assert "Tlab < T ∧ t ≤ ε * Mhi / Llo ∧ Llo * Rlo / GMhi ≤ mdot" in src

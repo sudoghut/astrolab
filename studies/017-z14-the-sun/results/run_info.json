@@ -1,0 +1,19 @@
+{
+ "study": "017-z14-the-sun",
+ "finished_at": "2026-12-29T11:03:46+00:00",
+ "seconds": 11.89,
+ "outputs": [
+  "sun.json",
+  "tsi_daily.json",
+  "lean.json",
+  "checks.json",
+  "exploration.json",
+  "dialogue.json",
+  "ledger.json",
+  "summary.json"
+ ],
+ "bytes_charged": 1039804,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}
