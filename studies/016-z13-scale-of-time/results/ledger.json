@@ -1,0 +1,257 @@
+{
+ "track": "main",
+ "framework_version": "v2",
+ "entries": [
+  {
+   "id": "z13.zircon_age",
+   "kind": "certain",
+   "statement": "A fragment of zircon now in a metasedimentary rock of the Jack Hills, Western Australia (RSES58 z6.10d), formed (its U-Pb system closed) at least 4103.5 Myr ago, or the uranium decay rates were not constant over that time, or its U-Pb system was not closed. Its two uranium clocks agree (t235 - t238 = 0.85 Myr, 0.23 sigma).",
+   "statement_zh": "现在位于西澳大利亚杰克山一块变质沉积岩中的一个锆石碎片（RSES58 z6.10d），形成（其 U–Pb 体系封闭）于至少 4103.5 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者它的 U–Pb 体系并不封闭。它的两只铀钟一致（t₂₃₅ − t₂₃₈ = 0.85 Myr，0.23σ）。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "U-Pb isotope ratios (206Pb*/238U, 207Pb*/235U, 207Pb*/206Pb*, errors and correlation) of chemically abraded zircon residues from the Jack Hills, CA-ID-TIMS with the EARTHTIME tracer; 238U/235U = 137.818 +- 0.045 assumed in the reduction, taken at its 5 sigma low end",
+     "what_zh": "杰克山化学研磨锆石残留物的 U–Pb 同位素比（²⁰⁶Pb\\*/²³⁸U、²⁰⁷Pb\\*/²³⁵U、²⁰⁷Pb\\*/²⁰⁶Pb\\*、误差与相关系数），EARTHTIME 稀释剂的 CA-ID-TIMS；归算中假定 ²³⁸U/²³⁵U = 137.818 ± 0.045，取 5σ 低端",
+     "source": "Keller et al. 2019, Geochronology 1, 85 (GitHub brenhinkeller/JackHillsTIMS-TEA)"
+    },
+    {
+     "class": "L",
+     "block": "K04",
+     "what": "U-238 and U-235 decay to Pb-206 and Pb-207 at the laboratory rates (half-lives 4468.3 +- 2.4 and 703.81 +- 0.48 Myr, 1 sigma), taken at their 5 sigma ends; Pb-204 is made by no decay",
+     "what_zh": "U-238 与 U-235 按实验室速率衰变为 Pb-206 与 Pb-207（半衰期 4468.3 ± 2.4 与 703.81 ± 0.48 Myr，1σ），取其 5σ 端点；Pb-204 不由任何衰变产生",
+     "source": "Jaffey et al. 1971, Phys. Rev. C 4, 1889"
+    },
+    {
+     "class": "M",
+     "what": "concordance |t235 - t238| <= 5 sigma (ratio errors, assumed U and decay constants); t76 lower end as for R(t); the largest over concordant residues, minus the largest variant shift",
+     "what_zh": "谐和性 |t235 − t238| ≤ 5σ（比值误差、假定的 U 与衰变常数）；t₇₆ 下端同 R(t)；取谐和残留物中的最大值，再减去变体的最大移动"
+    }
+   ],
+   "lean": "ledger/ZirconAge.lean"
+  },
+  {
+   "id": "z13.ec002_line",
+   "kind": "certain",
+   "statement": "The 22 acid-leached residues of the achondrite Erg Chech 002 lie on one straight line in the plane 204Pb/206Pb, 207Pb/206Pb within their errors (MSWD 1.49, gate 2.26); its intercept at 204Pb/206Pb = 0, the 207Pb/206Pb of lead containing no 204Pb, lies between 0.624425 and 0.624797.",
+   "statement_zh": "无球粒陨石 Erg Chech 002 的 22 份酸淋滤残留物，在 ²⁰⁴Pb/²⁰⁶Pb、²⁰⁷Pb/²⁰⁶Pb 平面上落在一条直线上，偏离在误差以内（MSWD 1.49，门槛 2.26）；它在 ²⁰⁴Pb/²⁰⁶Pb = 0 处的截距，即不含 ²⁰⁴Pb 的铅的 ²⁰⁷Pb/²⁰⁶Pb，介于 0.624425 与 0.624797 之间。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Pb isotope ratios (204Pb/206Pb, 207Pb/206Pb, errors and correlations) of the acid-leached residues of Erg Chech 002, TIMS with double spike, blank subtracted",
+     "what_zh": "Erg Chech 002 酸淋滤残留物的铅同位素比（²⁰⁴Pb/²⁰⁶Pb、²⁰⁷Pb/²⁰⁶Pb、误差与相关系数），双稀释剂 TIMS，已扣除本底",
+     "source": "Krestianinov et al. 2023, Nat. Commun. 14, 4940, Supplementary Data"
+    },
+    {
+     "class": "M",
+     "what": "York regression with correlated errors; sigma times sqrt(MSWD) when MSWD > 1; gate MSWD <= 1 + 4 sqrt(2/nu)",
+     "what_zh": "考虑相关误差的 York 回归；MSWD > 1 时 σ 乘以 √MSWD；门槛 MSWD ≤ 1 + 4√(2/ν)"
+    }
+   ],
+   "lean": "ledger/Ec002Line.lean"
+  },
+  {
+   "id": "z13.lead_made_before",
+   "kind": "certain",
+   "statement": "Some of the lead in Erg Chech 002 was made by uranium decay at least 3104.8 Myr ago, or the uranium decay rates were not constant over that time, or the uranium that made that lead had a 238U/235U today more than 0.69 % below the rock's measured value. (No closure of the rock is assumed: the lead may have been made elsewhere, moved, mixed or partly lost; amendment 1, README 4.9.)",
+   "statement_zh": "Erg Chech 002 中的一部分铅由铀衰变产生于至少 3104.8 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者产生这些铅的铀今天的 ²³⁸U/²³⁵U 比岩石的测量值低 0.69 % 以上。（不假定岩石封闭：铅可以在别处产生、被迁移、混合或部分丢失；修订 1，README 4.9。）",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.ec002_line"
+    },
+    {
+     "class": "O",
+     "what": "238U/235U of Erg Chech 002, 137.8288 +- 0.0054 (2 sigma), taken at its 5 sigma low end; cited",
+     "what_zh": "Erg Chech 002 的 ²³⁸U/²³⁵U，137.8288 ± 0.0054（2σ），取 5σ 低端；引用",
+     "source": "Krestianinov et al. 2023, Nat. Commun. 14, 4940"
+    },
+    {
+     "class": "L",
+     "block": "K04",
+     "what": "U-238 and U-235 decay to Pb-206 and Pb-207 at the laboratory rates (half-lives 4468.3 +- 2.4 and 703.81 +- 0.48 Myr, 1 sigma), taken at their 5 sigma ends; Pb-204 is made by no decay",
+     "what_zh": "U-238 与 U-235 按实验室速率衰变为 Pb-206 与 Pb-207（半衰期 4468.3 ± 2.4 与 703.81 ± 0.48 Myr，1σ），取其 5σ 端点；Pb-204 不由任何衰变产生",
+     "source": "Jaffey et al. 1971, Phys. Rev. C 4, 1889"
+    },
+    {
+     "class": "M",
+     "what": "lead made by uranium over any history has 207Pb/206Pb at most the production ratio (l235/l238) e^((l235 - l238) s)/U at its earliest time s (spine/Spine/Z13.lean); s* at the lower ends, worst corner, 0.69 % floor, minus the largest variant shift; only the 238U and 235U chains make 206Pb and 207Pb in amounts that matter (K04), and the 204Pb-free intercept removes primordial lead",
+     "what_zh": "铀以任何历史产生的铅，其 ²⁰⁷Pb/²⁰⁶Pb 至多为最早时刻 s 的产生比 (λ235/λ238) e^((λ235 − λ238) s)/U（spine/Spine/Z13.lean）；s* 取低端、最坏的角、0.69 % 下限，再减去变体的最大移动；只有 ²³⁸U 与 ²³⁵U 衰变链以有影响的数量产生 ²⁰⁶Pb 与 ²⁰⁷Pb（K04），不含 ²⁰⁴Pb 的截距去掉了原始铅"
+    }
+   ],
+   "lean": "ledger/LeadMadeBefore.lean"
+  },
+  {
+   "id": "z13.solids_age",
+   "kind": "certain",
+   "statement": "The achondrite Erg Chech 002 formed (its U-Pb system closed) at least 4519.1 Myr ago, or the uranium decay rates were not constant over that time, or its U-Pb system was not closed.",
+   "statement_zh": "无球粒陨石 Erg Chech 002 形成（其 U–Pb 体系封闭）于至少 4519.1 Myr 之前，或者铀的衰变率在这段时间里并不恒定，或者它的 U–Pb 体系并不封闭。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.ec002_line"
+    },
+    {
+     "class": "O",
+     "what": "238U/235U of Erg Chech 002, 137.8288 +- 0.0054 (2 sigma), taken at its 5 sigma low end; cited",
+     "what_zh": "Erg Chech 002 的 ²³⁸U/²³⁵U，137.8288 ± 0.0054（2σ），取 5σ 低端；引用",
+     "source": "Krestianinov et al. 2023, Nat. Commun. 14, 4940"
+    },
+    {
+     "class": "L",
+     "block": "K04",
+     "what": "U-238 and U-235 decay to Pb-206 and Pb-207 at the laboratory rates (half-lives 4468.3 +- 2.4 and 703.81 +- 0.48 Myr, 1 sigma), taken at their 5 sigma ends; Pb-204 is made by no decay",
+     "what_zh": "U-238 与 U-235 按实验室速率衰变为 Pb-206 与 Pb-207（半衰期 4468.3 ± 2.4 与 703.81 ± 0.48 Myr，1σ），取其 5σ 端点；Pb-204 不由任何衰变产生",
+     "source": "Jaffey et al. 1971, Phys. Rev. C 4, 1889"
+    },
+    {
+     "class": "M",
+     "what": "closed-system ratio R(t) = (e^(l235 t) - 1)/(U (e^(l238 t) - 1)), increasing in t; inverted at the lower ends of R and U, worst of four decay-constant corners, R lowered by the 0.69 % floor, minus the largest variant shift",
+     "what_zh": "封闭体系比值 R(t) = (e^(λ235 t) − 1)/(U (e^(λ238 t) − 1))，随 t 增大；在 R 与 U 的低端反解，取衰变常数四角中最坏者，R 先按 0.69 % 下限降低，再减去变体的最大移动"
+    }
+   ],
+   "lean": "ledger/SolidsAge.lean"
+  },
+  {
+   "id": "z13.age_plain",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: Erg Chech 002 formed at least 4519.1 Myr ago, with neither disjunct.",
+   "statement_zh": "边界之外的目标：Erg Chech 002 形成于至少 4519.1 Myr 之前，不带析取支。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.solids_age"
+    },
+    {
+     "class": "E",
+     "what": "the U-238 and U-235 decay rates were those measured in the laboratory over the whole time (half-lives measured over decades, used over billions of years)",
+     "what_zh": "U-238 与 U-235 的衰变率在整段时间里都等于实验室测得的值（半衰期在几十年上测得，用到数十亿年上）"
+    },
+    {
+     "class": "H",
+     "what": "Erg Chech 002 stayed closed to uranium and lead since it last melted (isochron linearity checks mixing, not a uniform disturbance; README 4.3)",
+     "what_zh": "Erg Chech 002 自上次熔融以来对铀和铅保持封闭（等时线的线性检验混合，检验不了均匀的扰动；README 4.3）"
+    }
+   ],
+   "needs": "decay rates shown constant over Gyr by a route that does not itself assume it (e.g. clocks with different decay modes agreeing on one object, each with laboratory constants); closure of a meteorite shown by two clocks",
+   "needs_zh": "用本身不预设它的途径证明衰变率在数十亿年间恒定（例如不同衰变方式、各用实验室常数的时钟在同一对象上一致）；由两只钟证明陨石的封闭性"
+  },
+  {
+   "id": "z13.sun_age",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: the Sun is at least 4519.1 Myr old.",
+   "statement_zh": "边界之外的目标：太阳至少 4519.1 Myr 老。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.solids_age"
+    },
+    {
+     "class": "E",
+     "what": "the U-238 and U-235 decay rates were those measured in the laboratory over the whole time (half-lives measured over decades, used over billions of years)",
+     "what_zh": "U-238 与 U-235 的衰变率在整段时间里都等于实验室测得的值（半衰期在几十年上测得，用到数十亿年上）"
+    },
+    {
+     "class": "H",
+     "what": "Erg Chech 002 stayed closed",
+     "what_zh": "Erg Chech 002 保持封闭"
+    },
+    {
+     "class": "E",
+     "what": "the Sun formed no later than the oldest solids that orbit it",
+     "what_zh": "太阳不晚于绕它运行的最老固体形成"
+    }
+   ],
+   "needs": "a measure of the Sun's own age (Z14: an energy budget, or solar oscillations) that does not assume it formed with the meteorites",
+   "needs_zh": "不预设太阳与陨石同时形成的太阳自身年龄的测量（Z14：能量账，或太阳振荡）"
+  },
+  {
+   "id": "z13.earth_crust_age",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: the Earth had solid crust at least 4103.5 Myr ago.",
+   "statement_zh": "边界之外的目标：地球至少在 4103.5 Myr 之前已经有固态地壳。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.zircon_age"
+    },
+    {
+     "class": "E",
+     "what": "the U-238 and U-235 decay rates were those measured in the laboratory over the whole time (half-lives measured over decades, used over billions of years)",
+     "what_zh": "U-238 与 U-235 的衰变率在整段时间里都等于实验室测得的值（半衰期在几十年上测得，用到数十亿年上）"
+    },
+    {
+     "class": "H",
+     "what": "the zircon stayed closed",
+     "what_zh": "锆石保持封闭"
+    },
+    {
+     "class": "H",
+     "what": "the zircon grew in the Earth's crust (it is found in a sedimentary rock on Earth; where it grew is inferred from its chemistry, not measured here)",
+     "what_zh": "锆石生长于地壳之中（它是在地球上的一块沉积岩中找到的；在哪里生长由其化学成分推断，这里没有测量）"
+    }
+   ],
+   "needs": "the setting in which the zircon crystallised (its trace elements and oxygen isotopes, Z2x) and the same resolution of decay-rate constancy as z13.age_plain",
+   "needs_zh": "锆石结晶的环境（其微量元素与氧同位素，见后续单元），以及与 z13.age_plain 相同的衰变率恒定的消解"
+  },
+  {
+   "id": "z13.dlg_ec002_age",
+   "kind": "dialogue_verdict",
+   "verdict": "proved",
+   "claim": "Krestianinov et al. 2023, Nat. Commun. 14, 4940: Erg Chech 002 has a Pb-Pb isochron age of 4565.56 +- 0.12 Ma (25 final leachates and residues, 238U/235U = 137.8288).",
+   "statement": "Under Jaffey's constants our fit of the residues gives 4565.79 Myr, interval at 5 sigma 4565.21-4566.36 Myr; Krestianinov et al.'s 4565.56 +- 0.12 Ma lies inside it.",
+   "statement_zh": "在 Jaffey 常数下，我们对残留物的拟合给出 4565.79 Myr，5σ 区间 4565.21–4566.36 Myr；Krestianinov 等的 4565.56 ± 0.12 Ma 在区间内。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.solids_age"
+    },
+    {
+     "class": "E",
+     "what": "the U-238 and U-235 decay rates were those measured in the laboratory over the whole time (half-lives measured over decades, used over billions of years)",
+     "what_zh": "U-238 与 U-235 的衰变率在整段时间里都等于实验室测得的值（半衰期在几十年上测得，用到数十亿年上）"
+    }
+   ]
+  },
+  {
+   "id": "z13.dlg_leaching",
+   "kind": "dialogue_verdict",
+   "verdict": "extended",
+   "claim": "Amelin et al. 2025, GCA 392, 52: acid leaching fractionates radiogenic Pb isotopes, biasing Pb-Pb ages of leachates against residues by about 1-2 Myr, irregularly between the steps of Erg Chech 002.",
+   "statement": "Adding the final leachates to the residues (V1) moves the nominal age by 0.17 Myr (MSWD 3.48 against 1.49); the 0.69 % floor is 10.0 Myr at this age, so it covers the shift. Same effect, measured in the same data.",
+   "statement_zh": "在残留物之外加入最终淋滤液（V1）使名义年龄移动 0.17 Myr（MSWD 3.48，主分析 1.49）；0.69 % 的下限在这个年龄处是 10.0 Myr，覆盖这一移动。同一效应，在同一份数据中测得。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.ec002_line"
+    }
+   ]
+  },
+  {
+   "id": "z13.dlg_time_zero",
+   "kind": "dialogue_verdict",
+   "verdict": "beyond_frontier",
+   "claim": "Desch et al. 2023, Icarus 402, 115607 (arXiv:2212.00390): the Solar System's time zero, the formation of the first solids, is 4568.7 Myr ago, from Pb-Pb ages of achondrites tied by 26Al decay under the assumption that 26Al was spread evenly.",
+   "statement": "Their time zero, 4568.7 Myr, lies above our lower bound for Erg Chech 002 (4519.1 Myr), as it must if both are right; it rests on 26Al homogeneity and on dating the first solids, neither earned here.",
+   "statement_zh": "他们的时间零点 4568.7 Myr 高于我们对 Erg Chech 002 的下限（4519.1 Myr），两者都对的话必然如此；它依赖 ²⁶Al 的均匀性与对最初固体的定年，这里都没有挣得。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z13.solids_age"
+    },
+    {
+     "class": "E",
+     "what": "the U-238 and U-235 decay rates were those measured in the laboratory over the whole time (half-lives measured over decades, used over billions of years)",
+     "what_zh": "U-238 与 U-235 的衰变率在整段时间里都等于实验室测得的值（半衰期在几十年上测得，用到数十亿年上）"
+    },
+    {
+     "class": "H",
+     "what": "26Al was distributed homogeneously in the early Solar System",
+     "what_zh": "早期太阳系中 ²⁶Al 分布均匀"
+    }
+   ]
+  }
+ ]
+}

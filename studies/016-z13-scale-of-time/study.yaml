@@ -1,0 +1,20 @@
+title: "Zero-assumption Z13 · The scale of time"
+title_zh: "零预设 Z13 · 时间的刻度"
+id: "016-z13-scale-of-time"
+level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
+status: concluded              # planned | active | reproduced | concluded | paused | abandoned
+created: 2026-12-29
+question: "From measured isotope ratios of uranium and lead in crystals found on Earth and in meteorites, and the laboratory law of radioactive decay, without assuming any age, any model of the Earth or of the Solar System, and without assuming that decay rates never changed: how long ago did the oldest of these solids form, and which assumptions does each answer still stand on?"
+question_zh: "只用地球上与陨石中晶体测得的铀、铅同位素比，以及实验室的放射性衰变定律，不假定任何年龄、任何地球或太阳系的模型，也不假定衰变率从未变过：这些固体中最老的形成于多久以前？每个答案还依赖哪些假设？"
+claims: []                    # claim ids in atlas/claims/ this study reproduces or tests
+milestone: null               # roadmap milestone id, e.g. M1
+papers: []                    # paper studies: arXiv ids, e.g. ["2209.06833"]; otherwise leave empty
+wiki: Study-016-z13-scale-of-time   # the unit's handbook page (plan 030 section 4.5)
+series: zero-assumption       # plan 030: zero-assumption series (main zNN, dialogue zdNN)
+track: main                   # framework | main | dialogue
+
+# Laboratory samples: no sky footprint. The scale is the Earth and the Solar System's solids.
+footprint:
+  scale: {min_pc: 2.0e-10, max_pc: 1.5e-5, note: "a crystal from the Jack Hills of Western Australia (Earth's radius) and meteorites from the asteroid belt (about 2-3.3 AU); the result is a time, not a distance"}
+  sky: {mode: none}
+  data: ["Keller et al. 2019 CA-ID-TIMS U-Pb isotope ratios of Jack Hills zircon fragments (GitHub brenhinkeller/JackHillsTIMS-TEA, MIT licence)", "Jaffey et al. 1971 laboratory half-lives of U-238 and U-235 (cited)"]

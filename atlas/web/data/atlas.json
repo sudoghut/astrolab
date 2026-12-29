@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T18:27:59+00:00",
+ "generated_at": "2026-12-29T07:45:47+00:00",
  "levels": [
   "L0",
   "L1",
@@ -2161,6 +2161,33 @@
       "name": "ecliptic band",
       "note": "the paths of the Sun and the planets among the stars, 1977–1996 (USNO transit circles), and of five moons, 1984–1996 (Carlsberg Meridian Circle)"
      },
+     "targets": []
+    }
+   }
+  },
+  {
+   "id": "016-z13-scale-of-time",
+   "title": "Zero-assumption Z13 · The scale of time",
+   "title_zh": "零预设 Z13 · 时间的刻度",
+   "level": "L4",
+   "status": "concluded",
+   "question": "From measured isotope ratios of uranium and lead in crystals found on Earth and in meteorites, and the laboratory law of radioactive decay, without assuming any age, any model of the Earth or of the Solar System, and without assuming that decay rates never changed: how long ago did the oldest of these solids form, and which assumptions does each answer still stand on?",
+   "question_zh": "只用地球上与陨石中晶体测得的铀、铅同位素比，以及实验室的放射性衰变定律，不假定任何年龄、任何地球或太阳系的模型，也不假定衰变率从未变过：这些固体中最老的形成于多久以前？每个答案还依赖哪些假设？",
+   "claims": [],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": -9.698970004336019,
+     "log10_max": -4.823908740944319,
+     "note": "a crystal from the Jack Hills of Western Australia (Earth's radius) and meteorites from the asteroid belt (about 2-3.3 AU); the result is a time, not a distance",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "none"
+     ],
+     "survey": null,
      "targets": []
     }
    }

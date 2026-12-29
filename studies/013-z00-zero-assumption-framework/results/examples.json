@@ -2,16 +2,16 @@
  "x1": {
   "ratio_at_lower_age": 86.1316962881534,
   "ratio_age_lower_myr": 4566.5,
-  "decay_shift_myr": 27.840061786888327,
+  "decay_shift_myr": 27.84006178688651,
   "corner_ages_myr": {
    "t238-_t235-": 4549.46434419588,
    "t238-_t235+": 4594.451789103134,
-   "t238+_t235-": 4538.659938213112,
+   "t238+_t235-": 4538.6599382131135,
    "t238+_t235+": 4583.537233828118
   },
   "worst_corner": "t238+_t235-",
-  "lower_before_floor_myr": 4538.659938213112,
-  "lower_myr": 4528.659938213112,
+  "lower_before_floor_myr": 4538.6599382131135,
+  "lower_myr": 4528.6599382131135,
   "k": 5,
   "floor_myr": 10.0,
   "threshold_myr": 4500,
@@ -36,8 +36,8 @@
     137.885
    ],
    "cai_range_frac": 0.0034641107933250305,
-   "floor_absorbs_frac": 0.006877899498937579,
-   "margin_absorbs_frac": 0.02631003113690944
+   "floor_absorbs_frac": 0.0068778994989374675,
+   "margin_absorbs_frac": 0.02631003113691155
   }
  },
  "x2": {

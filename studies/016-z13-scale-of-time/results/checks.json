@@ -1,0 +1,10 @@
+{
+ "york_mean_pull": 0.058350135011553124,
+ "york_sd_pull": 1.1219744171924946,
+ "york_mean_mswd": 0.9959775865444958,
+ "york_pass": true,
+ "clock_inversion_max_err_myr": 2.9045781957393046e-07,
+ "pbu_inversion_max_err_myr": 4.547473508864641e-13,
+ "interval_over_production_max": 0.999931580520903,
+ "sstar_pass": true
+}

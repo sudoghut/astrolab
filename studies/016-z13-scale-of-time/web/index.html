@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-title-zh="零预设 Z13 · 时间的刻度">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-assumption Z13 · The scale of time</title>
+<!-- Bilingual rule (AGENTS.md): keep this script, write text as <span class="en">…</span><span class="zh">…</span>,
+     use i18n.L(en, zh) for generated HTML and i18n.t(en, zh) + i18n.onLangChange for plain text / charts. -->
+<script src="../../../atlas/web/i18n.js"></script>
+<link rel="stylesheet" href="../../../atlas/web/base.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+  .stat { border: 1px solid #ccc4; border-radius: 6px; padding: .5rem .7rem; }
+  .stat b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .ok { color: #2a9d55; } .fr { color: #d9822b; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid #ccc4; vertical-align: top; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: .75rem; border-radius: 3px; padding: 0 .3rem; border: 1px solid #8886; }
+  .cls-M, .cls-O, .cls-L, .cls-DER { background: #2a9d5522; }
+  .cls-E, .cls-H { background: #d9822b33; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .ctl label { display: block; font-size: .88rem; margin: .35rem 0; }
+  .ctl input[type=range] { width: 220px; vertical-align: middle; }
+  svg text { font-size: 11px; fill: currentColor; }
+  ol.chain li { margin-bottom: .45rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / <a href="../../013-z00-zero-assumption-framework/web/">Z00</a> / <a href="../../015-z12-solar-system-scale-and-gravity/web/">Z12</a> / 016-z13-scale-of-time</p>
+  <h1><span class="en">Zero-assumption Z13 · The scale of time</span><span class="zh">零预设 Z13 · 时间的刻度</span></h1>
+  <p><span class="en">Published uranium and lead isotope ratios of zircon fragments from the Jack Hills (Western Australia) and of the meteorite Erg Chech 002, read as clocks with the laboratory half-lives of ²³⁸U and ²³⁵U. No age, no model of the Earth or the Solar System, and no assumption that decay rates stayed constant: every result carries "or the decay rates were not constant" as an escape clause, and the one that also needs the rock to have stayed closed says so.</span><span class="zh">把杰克山（西澳大利亚）锆石碎片与陨石 Erg Chech 002 已发表的铀、铅同位素比，用 ²³⁸U 与 ²³⁵U 的实验室半衰期当作时钟来读。不假定任何年龄、任何地球或太阳系的模型，也不假定衰变率一直恒定：每个结果都带着"或者衰变率不恒定"这个出口，还需要岩石一直封闭的那一个也明说。</span></p>
+
+  <p class="muted"><span class="en"><b>Units.</b> Myr is a million years; the year is 365.25 days of 86 400 SI seconds. λ = ln 2 / half-life. U = ²³⁸U/²³⁵U today. A star (²⁰⁶Pb*) marks lead made by decay.</span><span class="zh"><b>单位。</b>Myr 为百万年；年为 365.25 天，每天 86 400 个国际单位制秒。λ = ln 2 / 半衰期。U = 今天的 ²³⁸U/²³⁵U。星号（²⁰⁶Pb*）表示衰变产生的铅。</span></p>
+
+  <section class="card">
+    <h2><span class="en">Result</span><span class="zh">结果</span></h2>
+    <div class="stats" id="stats"><span class="en">loading…</span><span class="zh">加载中……</span></div>
+    <p class="muted" id="gates"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">The chain</span><span class="zh">推理链</span></h2>
+    <ol class="chain">
+      <li><span class="en"><b>Decay</b> (law K04, <span class="tag cls-L">L</span>): N(t) = N(0) e^(−λt); half-lives 4468.3 ± 2.4 Myr (²³⁸U → ²⁰⁶Pb) and 703.81 ± 0.48 Myr (²³⁵U → ²⁰⁷Pb), Jaffey et al. 1971. Over billions of years this is an extrapolation (<span class="tag cls-E">E</span>), so it appears as a disjunct.</span><span class="zh"><b>衰变</b>（定律 K04，<span class="tag cls-L">L</span>）：N(t) = N(0) e^(−λt)；半衰期 4468.3 ± 2.4 Myr（²³⁸U → ²⁰⁶Pb）与 703.81 ± 0.48 Myr（²³⁵U → ²⁰⁷Pb），Jaffey 等 1971。用到几十亿年上是外推（<span class="tag cls-E">E</span>），所以作为析取支出现。</span></li>
+      <li><span class="en"><b>Zircon</b> (<span class="tag cls-O">O</span> Keller et al. 2019): ²⁰⁶Pb*/²³⁸U = e^(λ238 t) − 1 and ²⁰⁷Pb*/²³⁵U = e^(λ235 t) − 1 are two clocks; where they agree within 5σ, the lead clock ²⁰⁷Pb*/²⁰⁶Pb* gives a lower bound.</span><span class="zh"><b>锆石</b>（<span class="tag cls-O">O</span> Keller 等 2019）：²⁰⁶Pb*/²³⁸U = e^(λ238 t) − 1 与 ²⁰⁷Pb*/²³⁵U = e^(λ235 t) − 1 是两只钟；两者在 5σ 内一致时，铅钟 ²⁰⁷Pb*/²⁰⁶Pb* 给出下限。</span></li>
+      <li><span class="en"><b>The line</b> (<span class="tag cls-O">O</span> Krestianinov et al. 2023, <span class="tag cls-M">M</span> York fit): the 22 residues of Erg Chech 002 lie on one line in ²⁰⁴Pb/²⁰⁶Pb, ²⁰⁷Pb/²⁰⁶Pb; its intercept r is the ²⁰⁷Pb/²⁰⁶Pb of lead with no ²⁰⁴Pb, lead made by decay.</span><span class="zh"><b>直线</b>（<span class="tag cls-O">O</span> Krestianinov 等 2023，<span class="tag cls-M">M</span> York 拟合）：Erg Chech 002 的 22 份残留物在 ²⁰⁴Pb/²⁰⁶Pb、²⁰⁷Pb/²⁰⁶Pb 平面上落在一条直线上；截距 r 是不含 ²⁰⁴Pb 的铅（衰变产生的铅）的 ²⁰⁷Pb/²⁰⁶Pb。</span></li>
+      <li><span class="en"><b>Made before</b> (<span class="tag cls-DER">DER</span>, <span class="tag cls-M">M</span> proved in Lean): any lead made by uranium has ²⁰⁷Pb/²⁰⁶Pb at most the production ratio p(s) = (λ235/λ238) e^((λ235−λ238)s) / U at its oldest moment s, so s ≥ s* = ln(r U λ238/λ235)/(λ235 − λ238). No closure.</span><span class="zh"><b>产生于此前</b>（<span class="tag cls-DER">DER</span>，<span class="tag cls-M">M</span> 在 Lean 中证明）：铀产生的任何铅，其 ²⁰⁷Pb/²⁰⁶Pb 不超过它最早时刻 s 的产生比 p(s) = (λ235/λ238) e^((λ235−λ238)s) / U，所以 s ≥ s* = ln(r U λ238/λ235)/(λ235 − λ238)。不需要封闭性。</span></li>
+      <li><span class="en"><b>Formed</b> (closure, <span class="tag cls-H">H</span>, as a disjunct): if the rock stayed closed since t ago, r U = (e^(λ235 t) − 1)/(e^(λ238 t) − 1), which grows with t; the low end of r gives the low end of t.</span><span class="zh"><b>形成</b>（封闭性，<span class="tag cls-H">H</span>，作为析取支）：若岩石自 t 以前起一直封闭，r U = (e^(λ235 t) − 1)/(e^(λ238 t) − 1)，它随 t 增大；r 的低端给出 t 的低端。</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Two clocks in each zircon residue</span><span class="zh">每份锆石残留物里的两只钟</span></h2>
+    <svg id="zchart" width="100%" height="260" viewBox="0 0 720 260" role="img"></svg>
+    <p class="muted"><span class="en">t₂₃₅ − t₂₃₈ against t₂₃₈ for the 36 residues, with 5σ bars (decay constants included). Filled: concordant (the bar reaches 0). Hover a point for its readings.</span><span class="zh">36 份残留物的 t₂₃₅ − t₂₃₈ 对 t₂₃₈，附 5σ 误差棒（含衰变常数）。实心：谐和（误差棒碰到 0）。把鼠标放在点上看读数。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Read the lead yourself (exploration, does not change the results)</span><span class="zh">自己读这些铅（探索，不改变结果）</span></h2>
+    <div class="row">
+      <div class="ctl">
+        <label><span class="en">intercept r</span><span class="zh">截距 r</span> <input type="range" id="r" min="0.40" max="0.75" step="0.00001"> <b id="rv"></b></label>
+        <label><span class="en">U = ²³⁸U/²³⁵U</span><span class="zh">U = ²³⁸U/²³⁵U</span> <input type="range" id="u" min="137.70" max="137.90" step="0.002"> <b id="uv"></b></label>
+        <label><span class="en">k, the multiple of σ for the half-lives</span><span class="zh">k，半衰期取几倍 σ</span> <input type="range" id="kl" min="0" max="10" step="0.5"> <b id="klv"></b></label>
+        <label><button id="reset" type="button"><span class="en">back to Erg Chech 002</span><span class="zh">回到 Erg Chech 002</span></button></label>
+      </div>
+      <div id="reader" style="min-width:300px"></div>
+    </div>
+    <p class="muted"><span class="en">s* needs no closure; t needs the rock closed. Both shown at the central half-lives and at the worst corner of the two half-lives at ±kσ. The intercept here is taken as exact; the stated bounds also lower it by 5σ and by the 0.69 % floor.</span><span class="zh">s* 不需要封闭性；t 需要岩石封闭。两者都给出中心半衰期时的值，以及两个半衰期取 ±kσ 中最坏的角时的值。这里把截距当作精确的；陈述的下限还会把它降低 5σ 与 0.69 % 的下限。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Erg Chech 002: the six line fits</span><span class="zh">Erg Chech 002：六个直线拟合</span></h2>
+    <div id="fits"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Dialogue and exploration</span><span class="zh">对话与探索</span></h2>
+    <div id="dialogue"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Ledger</span><span class="zh">账本</span></h2>
+    <div id="ledger"></div>
+  </section>
+
+  <section id="skylinks" class="card" hidden></section>
+</main>
+<script src="../../../atlas/web/skylinks.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let SUM, EC, ZR, LED, EXP;
+const lam = h => Math.LN2 / h;
+const clock = (t, l5, l8, u) => Math.expm1(l5 * t) / (u * Math.expm1(l8 * t));
+function tFromRatio(r, l5, l8, u) {
+  let lo = 1e-6, hi = 20000;
+  if (clock(hi, l5, l8, u) < r) return NaN;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (clock(m, l5, l8, u) < r) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+const sStar = (r, l5, l8, u) => { const x = r * u * l8 / l5; return x > 1 ? Math.log(x) / (l5 - l8) : 0; };
+function corners(hl, k) {
+  const out = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) out.push([lam(hl.t235 + b * k * hl.s235), lam(hl.t238 + a * k * hl.s238)]);
+  return out;
+}
+
+function stats() {
+  const p = EC.primary;
+  const items = [
+    [i18n.L('lead made by uranium at least', '铀产生铅至少在'), `${SUM.T_free_myr} Myr ${i18n.L('ago', '以前')}`, i18n.L('or rates not constant, or that uranium was not the rock\'s; no closure assumed', '或者衰变率不恒定，或者那些铀不是岩石的铀；不假定封闭'), 'ok'],
+    [i18n.L('Erg Chech 002 formed at least', 'Erg Chech 002 形成至少在'), `${SUM.T_solid_myr} Myr ${i18n.L('ago', '以前')}`, i18n.L('or rates not constant, or not closed', '或者衰变率不恒定，或者不封闭'), 'ok'],
+    [i18n.L('a Jack Hills zircon fragment formed at least', '一块杰克山锆石碎片形成至少在'), `${SUM.T_zircon_myr} Myr ${i18n.L('ago', '以前')}`, i18n.L(`${SUM.zircon}; same two escape clauses`, `${SUM.zircon}；带同样两个出口`), 'ok'],
+    [i18n.L('the residues\' line, intercept', '残留物直线的截距'), `${SUM.r_interval[0]}–${SUM.r_interval[1]}`, i18n.L(`MSWD ${p.mswd.toFixed(2)} (gate ${p.gate.toFixed(2)})`, `MSWD ${p.mswd.toFixed(2)}（门槛 ${p.gate.toFixed(2)}）`), 'ok'],
+    [i18n.L('the age without escape clauses', '不带出口的年龄'), i18n.L('frontier', '边界'), i18n.L('needs constant rates (E) and closure (H)', '需要衰变率恒定（E）与封闭（H）'), 'fr'],
+  ];
+  document.getElementById('stats').innerHTML = items.map(([a, b, c, cl]) =>
+    `<div class="stat">${a}<b class="${cl}">${b}</b><span class="muted">${c}</span></div>`).join('');
+  document.getElementById('gates').innerHTML = i18n.L(
+    `Central age of Erg Chech 002 ${p.age_nominal.toFixed(2)} Myr (5σ, central half-lives: ${p.age_5s[0].toFixed(2)}–${p.age_5s[1].toFixed(2)}). Method checks ${SUM.checks_pass ? 'pass' : 'FAIL'}; ledger ${SUM.ledger_ok ? 'consistent' : 'has problems'}.`,
+    `Erg Chech 002 的中心年龄 ${p.age_nominal.toFixed(2)} Myr（5σ、中心半衰期：${p.age_5s[0].toFixed(2)}–${p.age_5s[1].toFixed(2)}）。方法核查${SUM.checks_pass ? '通过' : '未通过'}；账本${SUM.ledger_ok ? '一致' : '有问题'}。`);
+}
+
+function zchart() {
+  const rows = ZR.primary.rows, L = 60, R = 710, T = 14, B = 220, lo = -25, hi = 85;
+  const X = t => L + (R - L) * (t - 3200) / 1000, Y = v => T + (B - T) * (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo);
+  let g = '';
+  for (const v of [-20, 0, 20, 40, 60, 80]) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#8884" stroke-width="${v ? 0.6 : 1.2}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let t = 3200; t <= 4200; t += 200) g += `<text x="${X(t)}" y="${B + 16}" text-anchor="middle">${t}</text>`;
+  g += `<text x="${(L + R) / 2}" y="${B + 34}" text-anchor="middle">${i18n.t('t₂₃₈ (Myr ago)', 't₂₃₈（百万年前）')}</text>`;
+  for (const r of rows) {
+    const x = X(r.t238), e = 5 * r.sigma_delta, col = r.concordant ? '#2a9d55' : '#c0679b';
+    const tip = esc(`${r.set} ${r.label}: t238 ${r.t238.toFixed(1)}, t235 ${r.t235.toFixed(1)}, t76 ${r.t76.toFixed(1)} Myr; Δ ${r.delta.toFixed(2)} ± ${r.sigma_delta.toFixed(2)} (${r.z_delta.toFixed(2)}σ)`);
+    g += `<g><title>${tip}</title><line x1="${x}" x2="${x}" y1="${Y(r.delta + e)}" y2="${Y(r.delta - e)}" stroke="${col}" stroke-width="1.2"/>
+      <circle cx="${x}" cy="${Y(r.delta)}" r="4" fill="${r.concordant ? col : 'none'}" stroke="${col}" stroke-width="1.4"/></g>`;
+  }
+  document.getElementById('zchart').innerHTML = g;
+}
+
+function reader() {
+  const r = +document.getElementById('r').value, u = +document.getElementById('u').value, k = +document.getElementById('kl').value;
+  document.getElementById('rv').textContent = r.toFixed(4);
+  document.getElementById('uv').textContent = u.toFixed(3);
+  document.getElementById('klv').textContent = k;
+  const hl = EC.half_lives, l5 = lam(hl.t235), l8 = lam(hl.t238);
+  const cs = corners(hl, k);
+  const s0 = sStar(r, l5, l8, u), t0 = tFromRatio(r * u, l5, l8, 1);
+  const sw = Math.min(...cs.map(([a, b]) => sStar(r, a, b, u))), tw = Math.min(...cs.map(([a, b]) => tFromRatio(r * u, a, b, 1)));
+  const f = x => isFinite(x) ? x.toFixed(1) : '—';
+  document.getElementById('reader').innerHTML = `<table>
+    <tr><th></th><th>${i18n.L('central half-lives', '中心半衰期')}</th><th>${i18n.L(`worst corner, ±${k}σ`, `最坏的角，±${k}σ`)}</th></tr>
+    <tr><td>${i18n.L('s*, made at least … ago (no closure)', 's*，至少在…以前产生（不需封闭）')}</td><td class="n">${f(s0)}</td><td class="n">${f(sw)}</td></tr>
+    <tr><td>${i18n.L('t, formed … ago (closed)', 't，形成于…以前（封闭）')}</td><td class="n">${f(t0)}</td><td class="n">${f(tw)}</td></tr>
+    <tr><td>${i18n.L('production ratio today, p(0)', '今天的产生比 p(0)')}</td><td class="n" colspan="2">${(l5 / l8 / u).toFixed(5)}</td></tr></table>`;
+}
+
+function fits() {
+  const all = [['primary', EC.primary], ...Object.entries(EC.variants)];
+  const rows = all.map(([n, f]) => `<tr><td><code>${esc(n)}</code></td><td class="n">${f.n}</td><td class="n">${f.a.toFixed(6)} ± ${f.sa.toExponential(1)}</td>
+    <td class="n">${f.mswd.toFixed(2)} / ${f.gate.toFixed(2)} <span class="${f.gate_pass ? 'ok' : 'fr'}">${f.gate_pass ? '✓' : '✗'}</span></td>
+    <td class="n">${f.age_nominal.toFixed(2)}</td><td class="n">${f.solid_lower.toFixed(1)}</td><td class="n">${f.free_lower.toFixed(1)}</td></tr>`).join('');
+  document.getElementById('fits').innerHTML = `<table><tr><th>${i18n.L('fit', '拟合')}</th><th>n</th><th>${i18n.L('intercept ± σ', '截距 ± σ')}</th><th>MSWD / ${i18n.L('gate', '门槛')}</th>
+    <th>${i18n.L('central age', '中心年龄')}</th><th>${i18n.L('closed bound', '封闭下限')}</th><th>${i18n.L('s* bound', 's* 下限')}</th></tr>${rows}</table>
+    <p class="muted">${i18n.L('V1 adds the final leachates; V2 is one session at a time; V3 uses the Solar System average U. Bounds in Myr before the variant shift; the stated bound takes the lowest that passes its gate.',
+      'V1 加入最终淋滤液；V2 一次一个时段；V3 用太阳系平均的 U。下限以 Myr 计，未减变体移动；陈述的下限取通过门槛者中最低的一个。')}</p>`;
+}
+
+const VERDICT = x => ({extended: i18n.L('extended', '扩展'), proved: i18n.L('proved', '证明'), refuted: i18n.L('refuted', '证伪'), beyond_frontier: i18n.L('beyond the frontier', '在边界之外')}[x] || esc(x));
+
+function dialogue() {
+  const v = id => LED.entries.find(e => e.id === id);
+  const card = (id, title) => { const e = v(id); return `<div class="card" style="margin:.6em 0"><h3>${title} · <span class="${e.verdict === 'refuted' ? 'fr' : 'ok'}">${VERDICT(e.verdict)}</span></h3>
+    <p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
+  const x1 = EXP.x1_two_clocks, x2 = EXP.x2_patterson;
+  document.getElementById('dialogue').innerHTML =
+    card('z13.dlg_ec002_age', i18n.L('D1 · the authors\' age', 'D1 · 作者的年龄')) + card('z13.dlg_leaching', i18n.L('D2 · leaching bias', 'D2 · 淋滤偏差')) +
+    card('z13.dlg_time_zero', i18n.L('D3 · time zero', 'D3 · 时间零点')) +
+    `<div class="card" style="margin:.6em 0"><h3>${i18n.L('X1 · do the two clocks keep the same rate?', 'X1 · 两只钟快慢一样吗？')}</h3><p>${i18n.L(
+      `Over ${x1.n} concordant residues (t₂₃₅ − t₂₃₈)/t₂₃₈ runs from ${x1.min_frac.toFixed(4)} to ${x1.max_frac.toFixed(4)}, weighted mean ${x1.weighted_mean.toFixed(5)}; the decay constants alone allow σ = ${x1.decay_constant_sigma_frac.toFixed(5)}. All positive, as recent lead loss makes them. Reported only.`,
+      `${x1.n} 份谐和残留物的 (t₂₃₅ − t₂₃₈)/t₂₃₈ 在 ${x1.min_frac.toFixed(4)} 到 ${x1.max_frac.toFixed(4)} 之间，加权平均 ${x1.weighted_mean.toFixed(5)}；单是衰变常数就允许 σ = ${x1.decay_constant_sigma_frac.toFixed(5)}。全部为正，最近的丢铅就会如此。只报告。`)}</p></div>
+    <div class="card" style="margin:.6em 0"><h3>${i18n.L('X2 · the first line (Patterson 1956)', 'X2 · 第一条直线（Patterson 1956）')}</h3><p>${i18n.L(
+      `Five meteorites, equal weights: slope ${x2.slope.toFixed(4)} ± ${x2.slope_sigma.toFixed(4)}, age ${x2.age_myr.toFixed(1)} Myr (2σ ${x2.age_range_2sigma[0].toFixed(0)}–${x2.age_range_2sigma[1].toFixed(0)}).`,
+      `五块陨石，等权：斜率 ${x2.slope.toFixed(4)} ± ${x2.slope_sigma.toFixed(4)}，年龄 ${x2.age_myr.toFixed(1)} Myr（2σ ${x2.age_range_2sigma[0].toFixed(0)}–${x2.age_range_2sigma[1].toFixed(0)}）。`)}</p></div>`;
+}
+
+function ledger() {
+  const rows = LED.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td>
+    <td>${e.kind === 'certain' ? `<b class="ok">${i18n.L('certain', '确定')}</b>` : e.kind === 'dialogue_verdict' ? `<span class="muted">${i18n.L('dialogue', '对话')} · ${VERDICT(e.verdict)}</span>` : `<span class="fr">${esc(e.kind)}${e.frontier ? ' · ' + esc(e.frontier) : ''}</span>`}</td>
+    <td>${i18n.L(esc(e.statement), esc(e.statement_zh))}</td>
+    <td>${e.inputs.map(x => `<span class="tag cls-${esc(x.class)}" title="${esc(x.what || x.ref || '')}">${esc(x.class)}</span>`).join(' ')}</td>
+    <td>${e.lean ? `<code>${esc(e.lean)}</code>` : ''}</td></tr>`).join('');
+  document.getElementById('ledger').innerHTML = `<table><tr><th>${i18n.L('entry', '条目')}</th><th>${i18n.L('kind', '类型')}</th>
+    <th>${i18n.L('statement', '陈述')}</th><th>${i18n.L('inputs', '输入')}</th><th>Lean</th></tr>${rows}</table>`;
+}
+
+function setDefaults() {
+  document.getElementById('r').value = EC.primary.a;
+  document.getElementById('u').value = EC.primary.u;
+  document.getElementById('kl').value = EC.params.k;
+}
+
+function render() { if (!SUM) return; stats(); zchart(); reader(); fits(); dialogue(); ledger(); }
+
+Promise.all(['summary', 'ec002', 'zircon', 'ledger', 'exploration'].map(n => fetch(`../results/${n}.json`).then(r => {
+  if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); })))
+  .then(([s, e, z, l, x]) => {
+    SUM = s; EC = e; ZR = z; LED = l; EXP = x;
+    setDefaults();
+    for (const id of ['r', 'u', 'kl']) document.getElementById(id).addEventListener('input', reader);
+    document.getElementById('reset').addEventListener('click', () => { setDefaults(); reader(); });
+    render();
+    i18n.onLangChange(render);
+  })
+  .catch(e => {
+    document.getElementById('stats').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + esc(e);
+  });
+</script>
+</body>
+</html>

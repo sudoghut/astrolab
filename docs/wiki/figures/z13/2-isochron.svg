@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-labelledby="t d">
+<title id="t">Lead isotope ratios of Erg Chech 002 and the residues&#x27; line</title>
+<desc id="d">Left: all 55 fractions of Erg Chech 002 in the plane 204Pb/206Pb against 207Pb/206Pb, with the line through the residues extended. Right: the 22 residues enlarged with two-sigma bars, and the five-sigma interval of the line&#x27;s intercept at zero 204Pb.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="559" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">Erg Chech 002: lead from each acid step, and the line through the residues</text><text x="24" y="46" class="zh" text-anchor="start">Erg Chech 002：每一步酸溶的铅，以及过残留物的直线</text>
+<line x1="74" y1="440" x2="330" y2="440" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="68" y="444" class="nt tab" text-anchor="end">0.60</text>
+<line x1="74" y1="344.44" x2="330" y2="344.44" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="68" y="348.44" class="nt tab" text-anchor="end">0.65</text>
+<line x1="74" y1="248.89" x2="330" y2="248.89" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="68" y="252.89" class="nt tab" text-anchor="end">0.70</text>
+<line x1="74" y1="153.33" x2="330" y2="153.33" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="68" y="157.33" class="nt tab" text-anchor="end">0.75</text>
+<line x1="74" y1="440" x2="74" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="74" y="459" class="nt tab" text-anchor="middle">0</text>
+<line x1="145.11" y1="440" x2="145.11" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="145.11" y="459" class="nt tab" text-anchor="middle">0.01</text>
+<line x1="216.22" y1="440" x2="216.22" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="216.22" y="459" class="nt tab" text-anchor="middle">0.02</text>
+<line x1="287.33" y1="440" x2="287.33" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="287.33" y="459" class="nt tab" text-anchor="middle">0.03</text>
+<line x1="74" y1="392.97" x2="330" y2="120.41" stroke="#2FD1A4" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="192.51" cy="261.3" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="195.48" cy="259.57" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="221.06" cy="235.83" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="236.77" cy="219.09" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="275.42" cy="169.81" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="315.53" cy="123.87" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="153.76" cy="304.06" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="276.43" cy="163.01" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="196.12" cy="263.38" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="216.43" cy="240.99" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="222.83" cy="228.13" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="192.51" cy="264.91" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="119.53" cy="345.88" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="131.33" cy="334.17" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/>
+<circle cx="76.97" cy="389.47" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="77.92" cy="388.28" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="94.15" cy="366.89" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="75.99" cy="388.68" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="84.6" cy="379.71" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="76.8" cy="390.65" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="74.56" cy="392.4" r="3.4" fill="#2FD1A4"/>
+<circle cx="76.54" cy="390.3" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.14" cy="392.89" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.58" cy="392.42" r="3.4" fill="#2FD1A4"/>
+<circle cx="81.28" cy="385.36" r="3.4" fill="#2FD1A4"/>
+<circle cx="102.65" cy="358.48" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="130.01" cy="324.72" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="88.6" cy="375.15" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="103.6" cy="357.5" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="78.98" cy="386.64" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="78.44" cy="386.41" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="81.43" cy="382.73" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="95.03" cy="367.04" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="145.86" cy="308.14" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="82.69" cy="382.15" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="79.16" cy="388.02" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="87.16" cy="377.81" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="98.68" cy="360.59" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/>
+<circle cx="76.76" cy="389.68" r="3.4" fill="#2FD1A4"/>
+<circle cx="76.12" cy="390.59" r="3.4" fill="#2FD1A4"/>
+<circle cx="75.1" cy="391.89" r="3.4" fill="#2FD1A4"/>
+<circle cx="75.02" cy="391.73" r="3.4" fill="#2FD1A4"/>
+<circle cx="75.73" cy="390.33" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.42" cy="392.38" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.68" cy="392.46" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.49" cy="392.36" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.56" cy="393.02" r="3.4" fill="#2FD1A4"/>
+<circle cx="75.59" cy="391.25" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.66" cy="392.03" r="3.4" fill="#2FD1A4"/>
+<circle cx="76.41" cy="390.3" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.09" cy="392.9" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.18" cy="393.06" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.79" cy="392.52" r="3.4" fill="#2FD1A4"/>
+<circle cx="75.1" cy="391.77" r="3.4" fill="#2FD1A4"/>
+<circle cx="74.48" cy="392.5" r="3.4" fill="#2FD1A4"/>
+<text x="74" y="78" class="nt" text-anchor="start">all 55 fractions · 全部 55 份</text>
+<text x="202" y="478" class="nt" text-anchor="middle">²⁰⁴Pb/²⁰⁶Pb</text>
+<text x="24" y="102" class="nt" text-anchor="start">²⁰⁷Pb</text><text x="24" y="116" class="nt" text-anchor="start">/²⁰⁶Pb</text>
+<rect x="74" y="382.67" width="8.53" height="12.42" fill="none" stroke="#93A1BC" stroke-width="1"/>
+<line x1="418" y1="440" x2="696" y2="440" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="412" y="444" class="nt tab" text-anchor="end">0.624</text>
+<line x1="418" y1="373.85" x2="696" y2="373.85" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="412" y="377.85" class="nt tab" text-anchor="end">0.625</text>
+<line x1="418" y1="307.69" x2="696" y2="307.69" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="412" y="311.69" class="nt tab" text-anchor="end">0.626</text>
+<line x1="418" y1="241.54" x2="696" y2="241.54" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="412" y="245.54" class="nt tab" text-anchor="end">0.627</text>
+<line x1="418" y1="175.38" x2="696" y2="175.38" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="412" y="179.38" class="nt tab" text-anchor="end">0.628</text>
+<line x1="418" y1="109.23" x2="696" y2="109.23" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="412" y="113.23" class="nt tab" text-anchor="end">0.629</text>
+<line x1="418" y1="440" x2="418" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="418" y="459" class="nt tab" text-anchor="middle">0</text>
+<line x1="544.36" y1="440" x2="544.36" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="544.36" y="459" class="nt tab" text-anchor="middle">0.0005</text>
+<line x1="670.73" y1="440" x2="670.73" y2="445" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="670.73" y="459" class="nt tab" text-anchor="middle">0.001</text>
+<text x="418" y="78" class="nt" text-anchor="start">22 residues, 2σ bars · 22 份残留物，2σ</text>
+<polyline points="418,399.59 696,111.31" fill="none" stroke="#2FD1A4" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="437.85" y1="358.79" x2="437.85" y2="401.19" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="430.35" y1="379.99" x2="445.35" y2="379.99" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="437.85" cy="379.99" r="3" fill="#2FD1A4"/>
+<line x1="508.23" y1="284.33" x2="508.23" y2="330.39" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="498.94" y1="307.36" x2="517.52" y2="307.36" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="508.23" cy="307.36" r="3" fill="#2FD1A4"/>
+<line x1="422.97" y1="382.73" x2="422.97" y2="411.03" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="396.88" x2="430.72" y2="396.88" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="422.97" cy="396.88" r="3" fill="#2FD1A4"/>
+<line x1="438.58" y1="345.14" x2="438.58" y2="416.22" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="380.68" x2="467.1" y2="380.68" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="438.58" cy="380.68" r="3" fill="#2FD1A4"/>
+<line x1="676.78" y1="96" x2="676.78" y2="225.33" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="606.92" y1="136.34" x2="696" y2="136.34" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="676.78" cy="136.34" r="3" fill="#2FD1A4"/>
+<line x1="516.09" y1="229.93" x2="516.09" y2="341.68" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="469.19" y1="285.81" x2="562.99" y2="285.81" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="516.09" cy="285.81" r="3" fill="#2FD1A4"/>
+<line x1="493.29" y1="259.35" x2="493.29" y2="375.5" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="451.62" y1="317.42" x2="534.97" y2="317.42" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="493.29" cy="317.42" r="3" fill="#2FD1A4"/>
+<line x1="457.2" y1="325.62" x2="457.2" y2="399.26" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="426.65" y1="362.44" x2="487.75" y2="362.44" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="457.2" cy="362.44" r="3" fill="#2FD1A4"/>
+<line x1="454.26" y1="294.63" x2="454.26" y2="419.32" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="356.98" x2="506.54" y2="356.98" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="454.26" cy="356.98" r="3" fill="#2FD1A4"/>
+<line x1="479.42" y1="251.73" x2="479.42" y2="365" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="434.89" y1="308.36" x2="523.95" y2="308.36" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="479.42" cy="308.36" r="3" fill="#2FD1A4"/>
+<line x1="433.02" y1="344.21" x2="433.02" y2="414.57" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="379.39" x2="462.25" y2="379.39" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="433.02" cy="379.39" r="3" fill="#2FD1A4"/>
+<line x1="442.2" y1="340.15" x2="442.2" y2="423.8" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="381.98" x2="476.88" y2="381.98" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="442.2" cy="381.98" r="3" fill="#2FD1A4"/>
+<line x1="435.34" y1="340.67" x2="435.34" y2="416.87" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="378.77" x2="466.66" y2="378.77" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="435.34" cy="378.77" r="3" fill="#2FD1A4"/>
+<line x1="437.77" y1="352.87" x2="437.77" y2="440" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="401.36" x2="474.28" y2="401.36" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="437.77" cy="401.36" r="3" fill="#2FD1A4"/>
+<line x1="474.5" y1="256.64" x2="474.5" y2="423.42" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="340.03" x2="543.63" y2="340.03" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="474.5" cy="340.03" r="3" fill="#2FD1A4"/>
+<line x1="441.37" y1="241.79" x2="441.37" y2="440" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="367.15" x2="545.6" y2="367.15" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="441.37" cy="367.15" r="3" fill="#2FD1A4"/>
+<line x1="503.49" y1="201.93" x2="503.49" y2="412.86" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="307.4" x2="591.65" y2="307.4" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="503.49" cy="307.4" r="3" fill="#2FD1A4"/>
+<line x1="421.12" y1="292.01" x2="421.12" y2="440" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="397.24" x2="506.5" y2="397.24" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="421.12" cy="397.24" r="3" fill="#2FD1A4"/>
+<line x1="424.57" y1="381.88" x2="424.57" y2="424.03" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="418" y1="402.95" x2="438.15" y2="402.95" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="424.57" cy="402.95" r="3" fill="#2FD1A4"/>
+<line x1="446.05" y1="363.91" x2="446.05" y2="404.42" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="433.38" y1="384.17" x2="458.73" y2="384.17" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="446.05" cy="384.17" r="3" fill="#2FD1A4"/>
+<line x1="456.92" y1="331.76" x2="456.92" y2="384.71" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="437.29" y1="358.23" x2="476.55" y2="358.23" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="456.92" cy="358.23" r="3" fill="#2FD1A4"/>
+<line x1="434.93" y1="365.66" x2="434.93" y2="401.21" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<line x1="426.65" y1="383.44" x2="443.22" y2="383.44" stroke="#2FD1A4" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="434.93" cy="383.44" r="3" fill="#2FD1A4"/>
+<line x1="418" y1="387.3" x2="418" y2="411.88" stroke="#F2B53A" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="499.93" y1="405.6" x2="426" y2="399.59" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="503.93" y="405.6" class="nt tab" text-anchor="start">intercept 0.624425–0.624797 (5σ)</text>
+<text x="503.93" y="420.6" class="zh" text-anchor="start">截距（x = 0 处，5σ）</text>
+<text x="557" y="478" class="nt" text-anchor="middle">²⁰⁴Pb/²⁰⁶Pb</text>
+<circle cx="32" cy="510" r="3.4" fill="#2FD1A4"/><text x="42" y="514" class="nt" text-anchor="start">residues<tspan class="zh" dx="6">残留物</tspan></text>
+<circle cx="182" cy="510" r="3.2" fill="#0B1220" stroke="#F2B53A" stroke-width="1.3"/><text x="192" y="514" class="nt" text-anchor="start">final leachates (V1)<tspan class="zh" dx="6">最终淋滤液</tspan></text>
+<circle cx="420" cy="510" r="3" fill="#0B1220" stroke="#93A1BC" stroke-width="1.1"/><text x="430" y="514" class="nt" text-anchor="start">earlier leachates<tspan class="zh" dx="6">较早的淋滤液</tspan></text>
+<text x="24" y="544" class="nt" text-anchor="start">York line through the residues: MSWD 1.49, gate 2.26. Lead with no ²⁰⁴Pb sits at x = 0.</text>
+</svg>

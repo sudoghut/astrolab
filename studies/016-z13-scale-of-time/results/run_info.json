@@ -1,0 +1,19 @@
+{
+ "study": "016-z13-scale-of-time",
+ "finished_at": "2026-12-29T07:45:45+00:00",
+ "seconds": 0.75,
+ "outputs": [
+  "zircon.json",
+  "ec002.json",
+  "checks.json",
+  "lean.json",
+  "exploration.json",
+  "dialogue.json",
+  "ledger.json",
+  "summary.json"
+ ],
+ "bytes_charged": 810226,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}

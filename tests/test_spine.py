@@ -36,6 +36,14 @@ Z12_WIKI = ROOT / "docs" / "wiki" / "Study-015-z12-solar-system-scale-and-gravit
 # Hypotheses of Z12.scale, in order; the wiki's appendix names each (section 15.1).
 Z12_HYPS = ["τ", "aE", "e", "T", "AU", "b", "GM", "hτ", "haE", "he", "hT", "hAU", "hb", "hGM"]
 
+Z13_WIKI = ROOT / "docs" / "wiki" / "Study-016-z13-scale-of-time.md"
+Z13_DIR = ROOT / "studies" / "016-z13-scale-of-time"
+# Hypotheses of Z13.scale_of_time, in order; the wiki's appendix names each (section 15.1).
+Z13_HYPS = ["a", "b", "U", "r", "rlo", "s₁", "s₂", "t", "t₀", "hb", "hab", "hU", "hrlo", "hlo", "hfree", "hclosed",
+            "ht₀"]
+Z13_THEOREMS = ("scale_of_time", "clock", "slope_up", "slope_down", "newer_poorer", "older_richer", "made_before",
+                "clock_strictMono", "age_from_clock")
+
 # Hypotheses of Z11.sun_distance, in order; the wiki's appendix names each (section 11.1).
 Z11_HYPS = ["ScaleGood", "InstrumentSteady", "hscale", "hinst", "L", "P", "v", "K", "Pyr", "s", "D",
             "hrel", "hK", "hP", "hρ", "hid"]
@@ -86,6 +94,7 @@ def audit_output():
 def test_spine_only_standard_axioms(audit_output):
     assert "AUDIT Spine.Z11:" in audit_output
     assert "AUDIT Spine.Z12:" in audit_output
+    assert "AUDIT Spine.Z13:" in audit_output
     assert "non-standard axiom" not in audit_output
 
 
@@ -160,3 +169,37 @@ def test_z12_bounds_match_results():
     assert 445.186 <= r["S4"]["T_lo_s"] and r["S4"]["T_hi_s"] <= 510.216
     assert 133.4e6 <= r["S4"]["AU_lo_km"] and r["S4"]["AU_hi_km"] <= 153.0e6
     assert 9.4e10 <= r["S5"]["GM_lo"] and r["S5"]["GM_hi"] <= 1.42e11
+
+
+def test_z13_final_hypotheses_are_the_named_ones(audit_output):
+    m = re.search(r"HYPS Z13\.scale_of_time: \[(.*?)\]", audit_output)
+    assert m, audit_output
+    assert [h.strip() for h in m.group(1).split(",")] == Z13_HYPS
+
+
+def test_z13_wiki_appendix_names_every_hypothesis():
+    text = Z13_WIKI.read_text(encoding="utf-8")
+    sec = text[text.index("### 15.1"):text.index("## 16.")]
+    for h in Z13_HYPS[9:]:
+        assert f"`{h}`" in sec, f"wiki section 15.1 does not name the spine hypothesis {h}"
+    src = (SPINE / "Spine" / "Z13.lean").read_text(encoding="utf-8")
+    for name in Z13_THEOREMS:
+        assert f"`{name}`" in sec, f"wiki section 15.1 does not name the theorem {name}"
+        assert re.search(rf"\b(theorem|def) {name}\b", src)
+
+
+def test_z13_spine_formulas_are_the_studys():
+    """The s* and the clock that Z13.lean proves things about are the ones run.py computes with."""
+    import importlib.util
+    import math
+    spec = importlib.util.spec_from_file_location("z13_clocks_spine", Z13_DIR / "z13_clocks.py")
+    C = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(C)
+    a, b, U = C.lam(703.81), C.lam(4468.3), 137.8288
+    for r in (0.5, 0.6246, 0.62):
+        assert math.isclose(C.s_star(r, a, b, U), math.log(r * U * b / a) / (a - b), rel_tol=1e-12)
+    for t in (100.0, 4565.0):
+        clock = math.expm1(a * t) / math.expm1(b * t)
+        assert math.isclose(C.radiogenic_ratio(t, a, b, U) * U, clock, rel_tol=1e-12)
+    src = (SPINE / "Spine" / "Z13.lean").read_text(encoding="utf-8")
+    assert "log (rlo * U * b / a) / (a - b) ≤ s₂ ∧ t₀ ≤ t" in src
