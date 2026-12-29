@@ -519,6 +519,8 @@ One row per transit-circle observation of the Sun or a planet (8251 rows, 1977-0
 7. Columns added for convenience: datetime_tt is t converted to a calendar date-time in TT (rounded to the second; TT runs ahead of UTC by 48.184 s in 1977 to 61.184 s in 1995); epoch_offset_s is the amendment-1 offset of the row's group in seconds (dt × 86 400: W1 0, W6 +39.18 s, B7 −121.29 s), which the model added to t (t_tt_d itself does not include it); geocentric_distance_u is the model's distance from the geocentre to the body at the retarded time (for the Sun, the geocentre's distance from the Sun), rounded to 10⁻⁵ U; light_time_min = geocentric_distance_u × τ × 1440 min/d with the fitted τ = 0.0055289 d/U.
 8. What is observation and what is ours: the places and epochs are USNO's observations, already processed by USNO (rotation to the equator and equinox of date with IAU 1976 precession and IAU 1980 nutation, annual aberration from an ephemeris Earth velocity, diurnal parallax and aberration, limb and phase reductions to the centre); the study undoes the rotation, fits the aberration freely as τ_ab, and bounds the rest by variants V1, V3 and V5. Everything else in this table comes from our fit. The start values of the orbits (Standish's approximate J2000 elements, typed into s12_orbits.py) served only as a search start.
 
+<!-- -->
+
 1. 按星表 ReadMe 的字节位置读取 USNO 文件 w1j00sol.dat 与 w2j00sol.dat（CDS I/334）：天体名、赤经（时、分、秒 → 度）、赤纬（度、′、″）、以儒略日表示的历元，以及每个坐标的边缘代码。W2J00 中的望远镜从第 62–63 字节读出：以“6”开头的是华盛顿六英寸（组 W6），其他的是 Black Birch 七英寸（组 B7）；W1J00 的每一行都是华盛顿六英寸（组 W1）。秒字段为空的坐标没有观测，记为缺失。
 2. 保留太阳、水星、金星、火星、木星、土星、天王星、海王星的每一条记录，不抽样、不截取时间：共 8251 个位置（W1 3203、W6 3305、B7 1743），15 804 个观测坐标。同一文件中的小行星不进入本拟合（只用于变体 V6 与探索 X1）。
 3. 把以 UT1 儒略日给出的星表历元换成 TT：TT − UT1 = (TAI − UTC) − (UT1 − UTC) + 32.184 秒，UT1 − UTC 取自 IERS EOP 20 C04 每日序列，TAI − UTC 取自 IERS 闰秒表；TAI − UT1 在每日值之间线性插值（它在闰秒处是平滑的，UT1 − UTC 则不是）。然后 t = JD(TT) − 2 446 800.5，即从 t₀ = 1987-01-23 00:00 TT 起的天数。不使用 TDB。变体 V2 跳过这一步，直接用 UT1。
@@ -567,6 +569,8 @@ The heliocentric position of the Earth–Moon barycentre (EMB) from the fitted m
 4. Frame: heliocentric, with the axes of the catalogue star frame at t₀ (equatorial: x toward the equinox, z toward the celestial pole); the fitted frame rotation ω turns observed directions only, not the integration. Positions rounded to 10⁻⁷ U, r = |position| to 10⁻⁸ U, h = |r × v| to 10⁻¹⁰ U²/d (h/2 is the areal rate).
 5. Everything in this table is a model output of our fit, not an observation. It is the barycentre of the Earth and Moon, not the Earth's centre (the geocentre adds the fitted monthly wobble). The best-fit ellipse itself (results/earth_path.json, key 'ellipse') is a single row of five numbers and is not tabulated here.
 
+<!-- -->
+
 1. 输入与 transit_circle_residuals 表相同的子午环位置、时间换算与拟合（按字节读取 USNO W1J00/W2J00；用 IERS C04 与闰秒表把 UT1 换成 TT；太阳与七颗行星的 8251 个位置；σ_g 权重与 5σ_g 剔除）。
 2. 拟合（README 4.2–4.4，4.9 的修订配置）：太阳在原点，八个天体（水星、金星、地月质心 EMB、火星、木星、土星、天王星、海王星）在成对吸引 μ_j d^−q 下运动，所有成对作用共用一个自由的幂次 q；长度单位 U 由约定 μ☉ = (2π/365.25)² U³ d⁻² 定义；用定步长八阶龙格–库塔法（Dormand–Prince 8(5,3) 系数）积分，步长 1 天，从 t₀ 向前、向后，步间用五次埃尔米特插值。观测者在地心 = EMB + 一个逐月晃动，其周期从数据中搜索（找到恒星月 27.3172 天与交点月 27.2116 天；近点月不唯一，不放进模型）。一个位置是指向天体在推迟时刻 t − τ|r − G| 的方向（迭代三次，τ 自由，以天/U 计），加上自由的光行差冗余项 τ_ab，再按自由的恒星参考架转动 ω (t − t₀) 旋转。修订 1：W6 与 B7 两组使用的时刻是星表历元加上每组一个自由偏移 dt(W6)、dt(B7)；W1 是时间参照。共 102 个自由参数，用列文伯格–马夸特法拟合，雅可比矩阵用前向差分，χ² 的相对变化小于 10⁻⁴ 即收敛。
 3. 用拟合出的参数再积分一次，在 TT 的逐日网格（t = −3401 天（1977-10-01）到 +3193 天（1995-10-21），即观测时间范围内的整天）上，用同样的五次埃尔米特插值取 EMB 的日心位置与速度；每五天保留一点（1319 行；最后一点是 1995-10-17）。研究拟合椭圆用的是完整的逐日路径。
@@ -607,6 +611,8 @@ Every parameter of the amended primary fit: starting positions and velocities of
 6. Held parameters: the anomalistic-month frequency moon.w_a and the 12 amplitudes of the terms at ω_s ± ω_a (moon.p.*, moon.m.*) were not fitted, because that frequency was not unique in the data; they are 0 with σ = 0 (held = true). 115 − 13 = 102 free parameters.
 7. Intervals (README 4.5), for q, τ, τ_ab, ω, dt and the eight μᵢ only: value ± (5σ + δ), where δ is the largest |x_V − x| over the eight variants V0–V7 (each a complete refit from this solution; see variant_shifts) and delta_variant names the variant that sets it. Other rows leave these columns empty.
 8. All values here are our fit, not observations. The kind, body, group, component and unit columns are decoded from the parameter names in results/orbits.json.
+
+<!-- -->
 
 1. 输入与数据处理同 transit_circle_residuals：按字节读取 USNO W1J00/W2J00 位置，用 IERS C04 与闰秒表把 UT1 换成 TT，太阳与七颗行星的 8251 个位置，在当日坐标系中形成残差（撤销 IAU 1976/1980 旋转）。
 2. 拟合（README 4.2–4.4，4.9 的修订配置）：太阳在原点，八个天体（水星、金星、地月质心 EMB、火星、木星、土星、天王星、海王星）在成对吸引 μ_j d^−q 下运动，所有成对作用共用一个自由的幂次 q；长度单位 U 由约定 μ☉ = (2π/365.25)² U³ d⁻² 定义；用定步长八阶龙格–库塔法（Dormand–Prince 8(5,3) 系数）积分，步长 1 天，从 t₀ 向前、向后，步间用五次埃尔米特插值。观测者在地心 = EMB + 一个逐月晃动，其周期从数据中搜索（找到恒星月 27.3172 天与交点月 27.2116 天；近点月不唯一，不放进模型）。一个位置是指向天体在推迟时刻 t − τ|r − G| 的方向（迭代三次，τ 自由，以天/U 计），加上自由的光行差冗余项 τ_ab，再按自由的恒星参考架转动 ω (t − t₀) 旋转。修订 1：W6 与 B7 两组使用的时刻是星表历元加上每组一个自由偏移 dt(W6)、dt(B7)；W1 是时间参照。共 102 个自由参数，用列文伯格–马夸特法拟合，雅可比矩阵用前向差分，χ² 的相对变化小于 10⁻⁴ 即收敛。
@@ -654,6 +660,8 @@ Each variant V0–V7 changes one analysis choice (step size, precession model, t
 3. Each variant is a complete weighted, clipped refit started from the primary solution, judged by the same gates; all eight converged and passed. shift = variant value − primary value; shift_sigma = shift / σ of the primary (σ includes F = 1.4756).
 4. All numbers are our fits. Only the 16 headline parameters were stored per variant; the variants' other parameters (orbits, Moon, offsets, V3's phase terms, V6's minor-planet masses) are not tabulated.
 
+<!-- -->
+
 1. 主解是 transit_circle_residuals 与 fit_parameters 中描述的修订拟合（USNO W1J00/W2J00 位置，用 IERS 把 UT1 换成 TT，幂律 N 体模型，σ_g 权重，5σ_g 剔除）。
 2. 每个变体只改一处并重新构建观测（README 4.5）：V0 步长 0.5 天；V1 用 IAU 2006/2000A 岁差章动（ERFA pnm06a）而不是 IAU 1976/1980；V2 不做 UT1 → TT 换算；V3 每颗有圆面的行星加一个朝太阳方向、∝ (1 − cos i)/Δ 的自由位相项，再加一个 ∝ cot(E/2) 的共同项；V4 只保留太阳的偏移；V5 去掉金星单边缘（P、F、N、S）与土星光环（R）坐标；V6 把谷神星、智神星、灶神星作为有质量天体加入，初值取 JPL Horizons 在 t₀ 的状态（只作搜索起点），先单独用它们自己的 W1J00/W2J00 位置拟合；V7 按 4σ_g 剔除。
 3. 每个变体都是从主解出发的完整加权、剔除重拟合，按同样的检验评判；八个全部收敛并通过。shift = 变体值 − 主值；shift_sigma = shift / 主拟合的 σ（σ 含 F = 1.4756）。
@@ -695,6 +703,8 @@ One row per moon (Callisto, Ganymede, Titan, Iapetus, Oberon) observed by the Ca
 4. Fit by nonlinear least squares with σ = 1.4826 × median |residual| and 5σ clipping, repeated until the clipped set is stable (at most 6 rounds); no moon had any coordinate clipped. The σ of μ_p/μ☉ from the covariance is multiplied by a per-moon inflation factor F for time-correlated errors (10-day bins, one set per coordinate, as in README 4.5).
 5. Interval: μ_p/μ☉ ± (5σ + δ + floor), where δ is the largest change of μ_p/μ☉ when the planet comes from each S2 variant V0–V7 instead of the primary, and floor = 10⁻⁴ × μ_p/μ☉ for the moon's own mass and the planet's flattening.
 6. The CMC places and epochs are observations (Carlsberg's own reductions: apparent geocentric places in the IAU 1976 system); everything else in this table is our fit.
+
+<!-- -->
 
 1. 按字节位置读取 CDS I/256 planet.dat（卡尔斯伯格子午环星表 1–11）：天体名（第 19–30 字节）、以 TT 儒略日表示的历元（33–46）、赤经（51–62）与赤纬（65–76）。保留木卫四、木卫三、土卫六、土卫八与天卫四中历元落在行星拟合时间范围内（从 t₀ 起 t = −3401.37 到 +3193.32 天）的行。不需要时间尺度换算（已是 TT）；不加历元偏移。
 2. 行星取自我们自己的 S2 解（fit_parameters），不是历表：行星在推迟时刻的位置（用拟合的 τ 迭代三次）、带拟合月球项的地心、拟合的光行差项 τ_ab 与参考架转动 ω 都固定。卫星位置 = 行星 + 卫星的行星心位置，像行星一样用 IAU 1976/1980（ERFA pnm80）转到当日坐标系；残差为 (α_obs − α) cos δ 与 δ_obs − δ，以角秒计。
@@ -744,6 +754,8 @@ The fit judges itself set by set: each of the 36 instrument × body × coordinat
 3. Per set, from the final fit: n_coords = observed coordinates (clipped included); clipped_fraction = share beyond 5σ_g; sigma_g_arcsec = 1.4826 × median |residual| of the coordinates in use. Gate per set (README 4.4 a–b): a set with at least 20 coordinates fails if clipped_fraction > 0.05 or σ_g > 1.5″. passes_set_gate is recomputed here from these numbers and the thresholds in results/orbits.json; it agrees with the run's own list of failing sets (only prereg B7.Mars.ra).
 4. For amend1 only: rms_arcsec = root mean square of the used residuals; binned_chi2_10d = Σ n_b m_b² / (σ_g² N_bins) with residuals averaged in 10-day bins (sets with at least 10 bins); F = max over sets of √max(1, binned_chi2_10d) = 1.4756. These were not stored for prereg and are left empty there.
 5. All numbers are our fit's diagnostics, computed from the USNO observations.
+
+<!-- -->
 
 1. 两种配置使用与 transit_circle_residuals 相同的输入（按字节读取 USNO W1J00/W2J00 位置，用 IERS C04 与闰秒表把 UT1 换成 TT，8251 个位置）以及相同的模型与拟合方法，在同一次运行中从同一个起点拟合；prereg 没有历元偏移，amend1 加上 dt(W6) 与 dt(B7)（README 4.9）。
 2. 权重与剔除（README 4.4）：36 个集合 = 组 × 天体 × 坐标。每个集合的离散 σ_g = 1.4826 × 仍在使用的坐标残差绝对值的中位数，每个坐标的权重为 1/σ_g。超过 5σ_g 的残差剔除；重新估计 σ_g、权重与剔除并重新拟合，直到被剔除的集合不再变化（最多五轮；修订拟合用了两轮）。15 804 个坐标中剔除了 5 个（赤经 4 个、赤纬 1 个）。
