@@ -20,6 +20,10 @@ Z12 求出了太阳有多远、引力有多强；Z13 求出了绕它运行的最
 
 ## 2. Hypothesis and decision criteria · 假设与判据
 
+> **Amendment 1 (4.8).** After the independent review, K05's tested domain is 933.473 K (not 1357.77 K), S1 and S3 carry the escape clause "or the Earth's orbit at the epochs used was not the one Z12 measured" (the 1 au reduction is checked against Z12's orbit), S4–S7 state that assumption in the same words, and S7 is for matter falling from rest. The text below is the pre-registration as written.
+>
+> **修订 1（4.8）。** 独立审稿之后，K05 的检验范围为 933.473 K（不是 1357.77 K），S1 与 S3 带上出口"或者所用年代地球的轨道不是 Z12 测得的那一条"（1 au 归算与 Z12 的轨道比对），S4–S7 用同样的话陈述这一假设，S7 针对从静止落下的物质。下面的文字是预注册原文。
+
 ### 2.1 The chain of steps · 推导链
 
 Each step is written as observation → derivation → result; each result is a ledger entry, and later steps cite it only by its id. An interval is taken at the conservative end, every input at value ± (5σ + δ<sub>sys</sub>), with interval arithmetic (Z00 C2). Where an input is a cited number without a stated uncertainty, only its δ<sub>sys</sub> applies, and that is said where it happens.
@@ -188,23 +192,97 @@ Before the real data: the disc integral π sin²α is checked numerically for α
 
 在真实数据之前：对 α 从 10⁻³ 到 1 rad 数值核对圆面积分 π sin²α（相对误差 < 10⁻⁹）；核对区间函数在任一输入向外移动时使每个界限向外移动（网格上的单调性）。之后：两台仪器在重叠日上的一致性在各自 5σ 误差之和以内（报告，不作门槛；刻度偏移由下限覆盖）。
 
+### 4.8 Amendment 1 (2026-12-29, after the independent review) · 修订 1（2026-12-29，独立审稿之后）
+
+The referee and the reader review (6) found three faults in the registered chain. Sections 2–4 above stay as registered; this section says what changed, and the results (5) and the ledger follow it.
+
+审稿人与读者审阅（第 6 节）在预注册的推导链中发现三处问题。上面第 2–4 节保持预注册原样；本节说明改了什么，结果（第 5 节）与账本按本节执行。
+
+1. **K05's tested domain is lowered from 1357.77 K to 933.473 K** (the freezing point of aluminium). Above the silver point (1234.93 K) ITS-90 *defines* temperature through Planck's law, and the temperatures of the gold and copper points were assigned by radiometry that uses that law; agreement there is not a test of it. An independent thermometer reaches 933 K: NIST's constant-volume gas thermometry over 505–933 K (Edsinger & Schooley 1989, Metrologia 26, 95; corrected by Harvey 2023, Metrologia 60, 065005), with which radiometric thermodynamic temperatures agree in the overlap (Fischer et al. 2011). `t_lab` = 933.473 K. S3 stays certain: the disc outshines a thermal emitter at 933.473 K by a factor 1445.
+   **K05 的检验范围从 1357.77 K 降到 933.473 K**（铝的凝固点）。在银点（1234.93 K）以上，ITS-90 用普朗克定律*定义*温度，金点与铜点的温度是用这条定律的辐射测温指定的；在那里一致不是对它的检验。独立温度计到达 933 K：NIST 的定容气体测温，505–933 K（Edsinger 与 Schooley 1989，Metrologia 26, 95；Harvey 2023 修正，Metrologia 60, 065005），辐射测得的热力学温度在重叠区与之一致（Fischer 等 2011）。`t_lab` = 933.473 K。S3 仍为确定：日面比 933.473 K 的热发射体亮 1445 倍。
+2. **The reduction to 1 au is checked against Z12's orbit, and S1 gains an escape clause.** The providers scale each day by (r/1 au)², r from an ephemeris that this series has not earned; the check that 3 promised was not run. Now `run.py` reads each day's distance from the ratio of the two columns, r/1 au = √(`tsi_1au` / `tsi_true_earth`), and fits it with a fixed ellipse of Z12's earned eccentricity (`z12.earth_orbit`, 0.016711–0.016713), phase and period free. The largest relative difference over 8680 rows is 1.76 × 10⁻⁴ (rms 3.7 × 10⁻⁵ with the eccentricity free; the rest is the Moon's pull on the Earth and the planets' perturbations, absent from a fixed ellipse). It is added to S1 as a relative widening of 2 × 1.76 × 10⁻⁴ = 3.5 × 10⁻⁴ on each side. Because Z12's orbit is that of 1977–1995, `z14.tsi` now carries the disjunct "or the Earth's orbit at the epochs used was not the one Z12 measured", and so does `z14.hotter_than_lab`. The same assumption, stated as one atom (`OrbitSame`) covering every epoch used, replaces "the Earth's mean distance … lay outside Z12's interval" in S4–S7; the epochs are now stated correctly (S5–S7: 2003–2026; S4: the nineteenth century to 2015).
+   **归算到 1 au 的处理与 Z12 的轨道比对，S1 增加一个出口。** 提供方把每天的值乘以 (r/1 au)²，r 来自本系列没有挣得的历表；第 3 节承诺的核查没有执行。现在 `run.py` 由两列之比读出每天的距离 r/1 au = √(`tsi_1au` / `tsi_true_earth`)，用一个偏心率取 Z12 挣得值（`z12.earth_orbit`，0.016711–0.016713）、相位与周期自由的固定椭圆拟合。8680 行中最大的相对差为 1.76 × 10⁻⁴（偏心率自由时 rms 3.7 × 10⁻⁵；其余是月球对地球的拉动与行星摄动，固定椭圆里没有）。它作为两侧各 2 × 1.76 × 10⁻⁴ = 3.5 × 10⁻⁴ 的相对加宽加到 S1 上。由于 Z12 的轨道是 1977–1995 年的，`z14.tsi` 现在带析取支"或者所用年代地球的轨道不是 Z12 测得的那一条"，`z14.hotter_than_lab` 也是。同一个假设写成覆盖所用全部年代的一个原子（`OrbitSame`），在 S4–S7 中取代"地球的平均距离……落在 Z12 的区间之外"；年代现在写对了（S5–S7：2003–2026；S4：19 世纪至 2015 年）。
+3. **S7 is stated for matter falling from rest and stopping at the visible surface.** GM/R per kg is the most such matter can release; matter arriving with its own speed, or sinking below the surface, releases more. The statement now says so; C3's status does not change.
+   **S7 改为对从静止落下、停在可见表面的物质陈述。** 每千克 GM/R 是这样的物质能释放的最多能量；带着自身速度到来、或沉到表面之下的物质释放得更多。陈述现在照此写；C3 的状态不变。
+
+Smaller changes in the same pass: the monotonicity check of 4.7 now runs on a grid over every output (before: two outputs at one point); the elimination's cells carry the class of their missing bound and their status is computed, not fixed; the D1 verdict is `refuted` only if the radio range lies wholly below ours (as registered); the Smithsonian record in X2 is 60 years (1902–1962), not 123; the specific-energy statement says "at least"; S3's ratio is stated from the rounded numbers (1434), so that the statement is consistent with itself.
+
+同一轮中的较小改动：4.7 的单调性核查现在在网格上对每个输出进行（之前：一个点上的两个输出）；排除法的各格带上所缺界限的类别，状态由计算得出而不是写死；D1 只有在射电范围完全低于我们的区间时才判 `refuted`（与预注册一致）；X2 中史密森学会的记录为 60 年（1902–1962），不是 123 年；比能量的陈述写明"至少"；S3 的比值按取整后的数陈述（1434），使陈述自身一致。
+
 ## 5. Results · 结果
 
-(After the run.)
+Official run 2026-12-29, after amendment 1 (4.8) ([web page](web/index.html); numbers in `results/sun.json`, `results/exploration.json`, `results/dialogue.json`, `results/checks.json`; ledger in `results/ledger.json`; Lean in `results/lean.json`). The ledger has no issues; every check of 4.7 and 4.8 passed.
 
-（运行之后填写。）
+2026-12-29 正式运行，按修订 1（4.8）执行（[网页](web/index.html)；数值见 `results/sun.json`、`results/exploration.json`、`results/dialogue.json`、`results/checks.json`；账本见 `results/ledger.json`；Lean 见 `results/lean.json`）。账本没有问题；4.7 与 4.8 的核查全部通过。
+
+- **Checks (4.7, 4.8).** Disc integral against quadrature for α from 10⁻³ to 1 rad: largest relative error 2.2 × 10⁻¹⁶. Monotonicity on a grid of 400 input points, every output: passes. SORCE and TSIS-1 overlap on 644 days, mean difference SORCE − TSIS-1 = −0.61 W m⁻², every day within the sum of the two 5σ uncertainties. The 1 au reduction against Z12's ellipse: eccentricity fitted freely 0.016703 (rms 3.7 × 10⁻⁵); with Z12's 0.016711–0.016713, largest difference 1.76 × 10⁻⁴ in distance. Raw rows 6210 (SORCE) and 3271 (TSIS-1), none flagged provisional, so V1 is the primary set; V2 cannot widen the union by construction (the variants were vacuous in this run).
+  **核查（4.7、4.8）。** 圆面积分与数值积分对比，α 从 10⁻³ 到 1 rad：最大相对误差 2.2 × 10⁻¹⁶。400 个输入点的网格上对每个输出的单调性：通过。SORCE 与 TSIS-1 重叠 644 天，平均差 SORCE − TSIS-1 = −0.61 W m⁻²，每天都在两者 5σ 误差之和以内。1 au 归算与 Z12 的椭圆比对：偏心率自由拟合为 0.016703（rms 3.7 × 10⁻⁵）；取 Z12 的 0.016711–0.016713，距离的最大差为 1.76 × 10⁻⁴。原始行数 6210（SORCE）与 3271（TSIS-1），没有标为暂定的行，所以 V1 就是主数据集；V2 按构造不会加宽并集（本次运行中变体是空的）。
+- **S1, the record.** 8036 valid days, 2003-02-25 to 2026-12-21 (23.8 yr; 5882 SORCE, 2798 TSIS-1). Lowest lower end 2003-10-29 (SORCE, 1357.268 ± 0.479): 1349.87, times (1 − 3.5 × 10⁻⁴): 1349.40; highest upper end 2015-02-06 (SORCE, 1362.508 ± 0.582): 1370.42, times (1 + 3.5 × 10⁻⁴): 1370.90. V2 TSIS-1 alone 1353.62–1370.11 before the widening, inside. **Stated: 1349.3–1371.0 W m⁻², or the Earth's orbit then was not Z12's.**
+  **S1，记录。** 8036 个有效日，2003-02-25 至 2026-12-21（23.8 年；SORCE 5882 天，TSIS-1 2798 天）。最低下端 2003-10-29（SORCE，1357.268 ± 0.479）：1349.87，乘以 (1 − 3.5 × 10⁻⁴)：1349.40；最高上端 2015-02-06（SORCE，1362.508 ± 0.582）：1370.42，乘以 (1 + 3.5 × 10⁻⁴)：1370.90。V2 单用 TSIS-1 在加宽前为 1353.62–1370.11，在区间内。**陈述：1349.3–1371.0 W m⁻²，或者当时地球的轨道不是 Z12 的。**
+- **S2, angular radius (cited).** 959.01 ± 0.02 (Penna et al. 2002), 959.63 and 959.94 (both found in the abstract of arXiv:1512.08743). **Stated: 958.41–960.44″.**
+  **S2，角半径（引用）。** 959.01 ± 0.02（Penna 等 2002），959.63 与 959.94（均在 arXiv:1512.08743 的摘要中找到）。**陈述：958.41–960.44″。**
+- **S3, hotter than the laboratory.** Mean intensity at least 1.9811 × 10⁷ W m⁻² sr⁻¹ against σT<sub>lab</sub>⁴/π = 1.3705 × 10⁴ at 933.473 K: ratio 1445 (1434 from the stated, rounded numbers). Beyond the frontier, brightness temperature 5755–5785 K.
+  **S3，比实验室热。** 平均强度至少 1.9811 × 10⁷ W m⁻² sr⁻¹，933.473 K 下 σT<sub>lab</sub>⁴/π = 1.3705 × 10⁴：比值 1445（按陈述中取整后的数为 1434）。边界之外，亮温度 5755–5785 K。
+- **S4–S5, radius and power.** R = 620 136–712 225 km, stated 620 100–712 300 km; L<sub>iso</sub> = 3.0205–4.0305 × 10²⁶ W, stated 3.02–4.04 × 10²⁶ W.
+  **S4–S5，半径与功率。** R = 620 136–712 225 km，陈述为 620 100–712 300 km；L<sub>iso</sub> = 3.0205–4.0305 × 10²⁶ W，陈述为 3.02–4.04 × 10²⁶ W。
+- **S6–S7, chemistry and infall.** t<sub>chem</sub> ≤ 7.038 × 10¹² s = 223 010 yr (with hydrogen's own bond energy 47 800 yr), stated 224 000 yr; ṁ ≥ 1.3204 × 10¹⁵ kg s⁻¹ (4.16 × 10²² kg yr⁻¹) for matter falling from rest to the visible surface.
+  **S6–S7，化学与下落。** t<sub>chem</sub> ≤ 7.038 × 10¹² s = 223 010 年（用氢本身的键能为 47 800 年），陈述为 224 000 年；对从静止落到可见表面的物质，ṁ ≥ 1.3204 × 10¹⁵ kg s⁻¹（每年 4.16 × 10²² kg）。
+- **Elimination (2.2).** C1, C2, C3 not excluded; C5 characterised by the frontier entry `z14.specific_energy`: e ≥ 2.0264 × 10¹³ J/kg, at least 20 264 × ε<sub>chem</sub> and 118 × the n = 3 contraction yield (1.7157 × 10¹¹ J/kg; t<sub>KH</sub> 38.3 Myr), at least 3.1 % of the fusion yield (6.3978 × 10¹⁴ J/kg). **Status: in resolution.**
+  **排除法（2.2）。** C1、C2、C3 未排除；C5 由边界条目 `z14.specific_energy` 刻画：e ≥ 2.0264 × 10¹³ J/kg，至少是 ε<sub>chem</sub> 的 20 264 倍、n = 3 收缩产出（1.7157 × 10¹¹ J/kg；t<sub>KH</sub> 38.3 Myr）的 118 倍，至少是聚变产出（6.3978 × 10¹⁴ J/kg）的 3.1 %。**状态：解析中。**
+- **Dialogue (2.4).** D1 extended: radio radii 959–994″ reach above our visible-limb interval; their lowest lies inside. D2 beyond the frontier: neutrino-inferred irradiance at 5σ 1005–1883 W m⁻² overlaps 1349.3–1371.0; their photon value 1361.6 lies inside.
+  **对话（2.4）。** D1 扩展：射电半径 959–994″ 高出我们的可见边缘区间；其最低值在区间内。D2 在边界之外：由中微子推断的辐照度在 5σ 下为 1005–1883 W m⁻²，与 1349.3–1371.0 重叠；他们的光子值 1361.6 在区间内。
+- **Exploration (2.5).** X1: b₁ = −0.121 ± 0.088 (SORCE) and +0.015 ± 0.141 W m⁻² (TSIS-1), σ inflated by √5 because the residuals stay correlated for 5 days (not registered; it only widens); north–south difference at 5σ ≤ 0.14 and ≤ 0.18 W m⁻² (≈ 1 × 10⁻⁴). X2: as fractions of t<sub>chem</sub>, spacecraft 1.07 × 10⁻⁴, Smithsonian (60 yr) 2.7 × 10⁻⁴, tree rings 0.054.
+  **探索（2.5）。** X1：b₁ = −0.121 ± 0.088（SORCE）与 +0.015 ± 0.141 W m⁻²（TSIS-1），因残差在 5 天内保持相关，σ 乘以 √5（预注册中没有；只会加宽）；南北差在 5σ 下 ≤ 0.14 与 ≤ 0.18 W m⁻²（≈ 1 × 10⁻⁴）。X2：占 t<sub>chem</sub> 的比例，航天器 1.07 × 10⁻⁴，史密森学会（60 年）2.7 × 10⁻⁴，树轮 0.054。
 
 ## 6. Referee notes · 审稿意见
 
-(After the independent review.)
+An independent referee (a separate agent given the code, the data, the results and README sections 1–4 and 8, not our conclusions) recomputed every number of the run with its own code (F, α, I, T<sub>b</sub>, R, L<sub>iso</sub>, M<sub>hi</sub>, t<sub>chem</sub>, ṁ, e, the contraction yield; all to full precision, all rounded outward) and checked the ledger's classes. A reader review of the Wiki chapter recomputed its worked examples and checked the cited literature (Penna et al., Sigismondi et al., Marongiu et al., Gonzalez-Garcia et al., the H₂ bond and the mass defect confirmed; Kopp & Lean give 4.6, not 4.5, W m⁻²; Fischer et al. not confirmed as first worded). Their findings and what was done:
 
-（独立审稿之后填写。）
+独立审稿人（另一个 agent，拿到代码、数据、结果以及 README 第 1–4 节与第 8 节，没有拿到我们的结论）用自己的代码重算了运行中的每个数（F、α、I、T<sub>b</sub>、R、L<sub>iso</sub>、M<sub>hi</sub>、t<sub>chem</sub>、ṁ、e、收缩产出；全部到完整精度，全部向外取整），并核查了账本的类别。对 Wiki 章节的读者审阅重算了其中的算例并核对了引用文献（Penna 等、Sigismondi 等、Marongiu 等、Gonzalez-Garcia 等、H₂ 键能与质量亏损得到确认；Kopp 与 Lean 给的是 4.6 而不是 4.5 W m⁻²；Fischer 等按最初的写法没有得到确认）。他们的意见与处理：
+
+1. **Serious (both reviews): K05's tested domain.** Above the silver point ITS-90 defines temperature through Planck's law, and the gold and copper points were assigned by radiometry; agreement there does not test the law, and gas thermometry does not reach 1357.77 K. Fixed by amendment 1 (4.8): 933.473 K, the top of NIST gas thermometry. S3 stays certain (ratio 1445).
+   **严重（两份审阅）：K05 的检验范围。** 银点以上 ITS-90 用普朗克定律定义温度，金点与铜点由辐射测温指定；在那里一致并不检验这条定律，而气体测温到不了 1357.77 K。由修订 1（4.8）改正：933.473 K，NIST 气体测温的上端。S3 仍为确定（比值 1445）。
+2. **Serious (both reviews): S7 assumed infall from rest, stopping at the surface.** Matter arriving with its own speed or sinking deeper releases more. Fixed: the statement is now for that case (4.8); C3 stays not excluded.
+   **严重（两份审阅）：S7 假定了从静止落下、停在表面。** 带着速度到来或沉得更深的物质释放更多。已改正：陈述现在针对这种情形（4.8）；C3 仍未排除。
+3. **Serious (referee): the 1 au reduction was not earned, and the check 3 promised was not run.** Fixed by amendment 1: the provider's distances are checked against Z12's ellipse, the largest difference (1.76 × 10⁻⁴) widens S1, and S1 and S3 carry the escape clause on the Earth's orbit.
+   **严重（审稿人）：1 au 归算没有挣得，第 3 节承诺的核查也没有执行。** 由修订 1 改正：提供方的距离与 Z12 的椭圆比对，最大差（1.76 × 10⁻⁴）加宽 S1，S1 与 S3 带上关于地球轨道的出口。
+4. Minor (referee): the monotonicity check covered two outputs at one point. Now a grid over every output (4.8).
+   次要（审稿人）：单调性核查只覆盖一个点上的两个输出。现在在网格上覆盖每个输出（4.8）。
+5. Minor (referee): only some numbers are bound to `results/lean.json` by NUM; R, L, t<sub>chem</sub> and ṁ appear in docstrings only. Not changed here; registered as a backlog task (T-121) for all zero-assumption modules, since Z12 and Z13 follow the same pattern.
+   次要（审稿人）：只有部分数值用 NUM 绑定到 `results/lean.json`；R、L、t<sub>chem</sub> 与 ṁ 只出现在说明文字中。这里不改；作为待办（T-121）登记，覆盖所有零预设模块，因为 Z12、Z13 也是同样的写法。
+6. Minor (both): the epochs in S4–S7 were wrong (1891–2025; 2003–2025). Fixed (4.8).
+   次要（两份）：S4–S7 中的年代写错了（1891–2025；2003–2025）。已改正（4.8）。
+7. Minor (referee): one atom stood for the distance at two sets of epochs. Now `OrbitSame`, defined as the Earth's orbit at every epoch used being Z12's.
+   次要（审稿人）：一个原子代表了两组年代的距离。现在是 `OrbitSame`，定义为所用的每个年代地球的轨道都是 Z12 的那一条。
+8. Minor (referee): the cells' missing bounds had no class, and the status was fixed in code. Both fixed (4.8); the status, in resolution, is unchanged.
+   次要（审稿人）：各格所缺界限没有类别，状态在代码中写死。两者都已改正（4.8）；状态"解析中"不变。
+9. Minor (referee): the variants could not widen anything in this run. Said so in 5; raw provisional rows are now counted (none).
+   次要（审稿人）：本次运行中变体不可能加宽任何东西。已在第 5 节写明；现在统计原始的暂定行数（为零）。
+10. Minor (both): X2's Smithsonian record was given 123 years. Now 60 (1902–1962), with what bridging would need.
+    次要（两份）：X2 中史密森学会的记录给了 123 年。现为 60 年（1902–1962），并写明衔接需要什么。
+11. Minor (referee): S3 read "not thermal" where the registration says "not (only) thermal"; the specific energy lacked "at least"; S3's ratio did not follow from its own rounded numbers. All fixed.
+    次要（审稿人）：S3 写的是"不是热辐射"，预注册写的是"不（只）是热辐射"；比能量缺"至少"；S3 的比值不能由它自己取整后的数推出。都已改正。
+12. Note (referee): D1's verdict logic would have called a range straddling our lower end `refuted`. Fixed to the registered rule; the verdict here is unchanged (`extended`).
+    注（审稿人）：D1 的判定逻辑会把跨过我们下端的范围判为 `refuted`。已改为预注册的规则；这里的结论不变（`extended`）。
+13. Note (referee): X1's √5 inflation for correlated residuals was not registered. It only widens; said so in 5.
+    注（审稿人）：X1 对相关残差乘 √5 不在预注册中。它只会加宽；已在第 5 节写明。
+14. Note (referee): two cited radii are taken with σ = 0, and the reduction of historical radii to 1 au is not listed in 3. The 0.50″ floor (5 × 10⁻⁴) covers both; recomputing S2 from the astrolabe table is T-120.
+    注（审稿人）：两个引用的半径按 σ = 0 取，历史半径归算到 1 au 的处理也没有列在第 3 节。0.50″ 的下限（5 × 10⁻⁴）覆盖两者；由等高仪表复算 S2 是 T-120。
+15. Reader review, wording: "eliminated" read as "ruled out" in English (now "established by elimination"); the mass defect is 0.71186 % of four hydrogen atoms, not "4 H weigh 0.71186 % more"; the floor covers the 4.6 W m⁻² offset of the 1990s radiometers rather than "the largest disagreement there has been"; WC–C, not "W–C"; the cycle maximum was 2001, not 2003; the chapter's section numbers and its account of which steps `sun` chains. All fixed in the chapter.
+    读者审阅，措辞："eliminated"在英文里读作"被排除"（现为"由排除法确立"）；质量亏损是四个氢原子质量的 0.71186 %，不是"4 个 H 重 0.71186 %"；下限覆盖的是 20 世纪 90 年代辐射计 4.6 W m⁻² 的偏差，而不是"出现过的最大分歧"；碳化钨–碳点写作 WC–C 而不是"W–C"；周期极大在 2001 年而不是 2003 年；章节号与 `sun` 串起了哪些步骤的说法。都已在章节中改正。
 
 ## 7. Open questions · 开放问题
 
-(After the run.)
-
-（运行之后填写。）
+- **The angular radius is cited, not recomputed.** The astrolabe's daily table (CDS J/A+A/384/650) could not be reached at the run; recomputing S2 from it is a backlog task. The floor δ<sub>α</sub> covers the methods' spread, but the entry is only as good as the citations.
+  **角半径是引用的，不是复算的。** 运行时连不上等高仪的逐日表（CDS J/A+A/384/650）；由它复算 S2 是待办任务。下限 δ<sub>α</sub> 覆盖了方法之间的离散，但这个条目只和引用一样好。
+- **The distance sets the width.** Z12's ±6.8 % on a passes into R and, squared, into L<sub>iso</sub> (±14 %); F and α add under 1 %. A narrower certain a would narrow S4–S7 at once.
+  **宽度由距离决定。** Z12 的 a 的 ±6.8 % 传到 R，平方后传到 L<sub>iso</sub>（±14 %）；F 与 α 增加不到 1 %。更窄的确定 a 会同时使 S4–S7 变窄。
+- **What would move the target.** C1 needs a certain mass in kg (G at astronomical scale) and a certain record 10⁴ times longer; C2 needs the interior; C3 needs a bound on infall (planetary orbits under a growing Sun are a candidate for a later unit), and of radiation absorbed from outside. Neutrino detection (D2) would be the natural knowledge block.
+  **什么能推动目标。** C1 需要以千克计的确定质量（天文尺度上的 G）和长 10⁴ 倍的确定记录；C2 需要内部；C3 需要一个下落的界限（太阳变重时的行星轨道可作为后续单元的候选），以及从外面吸收的辐射的界限。中微子探测（D2）会是自然的知识块。
+- **The tested domain of Planck's law stops at 933 K.** A test against an independent thermometer at higher temperatures (Johnson-noise or acoustic thermometry beyond the aluminium point) would move `z14.brightness_temperature` towards the frontier's edge; the Sun's 5755 K is six times higher.
+  **普朗克定律的检验范围止于 933 K。** 在更高温度上用独立温度计（铝点以上的约翰逊噪声或声学测温）做的检验，会把 `z14.brightness_temperature` 推向边界；太阳的 5755 K 是它的六倍。
+- **X1 sees only ±7.25°.** The poles are out of reach from the ecliptic; isotropy stays `H`.
+  **X1 只看到 ±7.25°。** 从黄道上看不到两极；各向同性仍是 `H`。
 
 ## 8. Exploring via chat · 对话探索
 

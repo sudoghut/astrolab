@@ -2,6 +2,42 @@
  "disc_integral_max_rel_err": 2.220446049250313e-16,
  "disc_pass": true,
  "monotone": true,
+ "orbit": {
+  "e_free": 0.016703216144244654,
+  "A_free_au": 0.9999998921333558,
+  "period_free_d": 365.26256313400194,
+  "rms_free": 3.670609871032027e-05,
+  "z12_e": [
+   0.016711,
+   0.016713
+  ],
+  "fits": {
+   "0.016711": {
+    "A_au": 0.9999995611426961,
+    "tau_jd": 2451547.460800138,
+    "period_d": 365.26251837300964,
+    "max_rel_dev": 0.0001752969645653694
+   },
+   "0.016713": {
+    "A_au": 0.9999994760775219,
+    "tau_jd": 2451547.460911202,
+    "period_d": 365.2625068786882,
+    "max_rel_dev": 0.00017554926414922148
+   }
+  },
+  "max_rel_dev": 0.00017554926414922148
+ },
+ "orbit_widening_rel": 0.00035109852829844296,
+ "raw_rows": {
+  "SORCE": {
+   "raw": 6210,
+   "provisional_raw": 0
+  },
+  "TSIS1": {
+   "raw": 3271,
+   "provisional_raw": 0
+  }
+ },
  "overlap_days": 644,
  "overlap_mean_diff": -0.6129141304347818,
  "overlap_frac_within_5s": 1.0

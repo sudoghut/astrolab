@@ -1,10 +1,11 @@
 /-
 Ledger entry z14.infall_rate (Z14 README 2.1 S7).
 
-A kilogram falling from far away onto the Sun's visible surface releases at most GM/R. To supply the power
+A kilogram falling from rest far away and stopping at the Sun's visible surface releases at most GM/R (matter arriving
+with its own speed, or sinking below the surface, could release more: the statement is about this case). To supply the power
 L_iso (z14.luminosity_iso) with R from z14.radius and GM from z12.sun_gm, at least L R / GM = 1.32e15 kg would
-have to fall every second; or the Sun's total power is below 3.02e26 W, or the Earth's mean distance at the
-epochs used lay outside Z12's interval. No G enters. Numbers in run.py (results/lean.json: mdot_e12).
+have to fall every second; or the Sun's total power is below 3.02e26 W, or the Earth's orbit at the
+epochs used was not the one Z12 measured. No G enters. Numbers in run.py (results/lean.json: mdot_e12).
 -/
 
 namespace Ledger
@@ -22,24 +23,24 @@ inductive Cls where
 
 /-- The atoms of entry z14.infall_rate. -/
 structure Vocab where
-  /-- The Sun's isotropic-equivalent luminosity lies between 3.02e26 and 4.03e26 W. -/
+  /-- The Sun's isotropic-equivalent luminosity lies between 3.02e26 and 4.04e26 W. -/
   LumAsStated : Prop
   /-- The radius of the Sun's visible disc lies between 620100 and 712300 km. -/
   RadiusAsStated : Prop
-  /-- The Earth's mean distance at the epochs of the measurements lay in Z12's interval. -/
-  DistSame : Prop
+  /-- The Earth's orbit at the epochs of the measurements used (the irradiance 2003-2026, the angular radii back to the nineteenth century) was the one Z12 measured for 1977-1995: the same semi-major axis and ellipse. -/
+  OrbitSame : Prop
   /-- The Sun's GM lies in the interval of z12.sun_gm. -/
   GmAsStated : Prop
   /-- The Sun sends per unit solid angle as much in every direction as towards the Earth's orbit, or more. -/
   Isotropic : Prop
-  /-- Infall powering the Sun needs at least 1.32e15 kg per second. -/
+  /-- Infall from rest, stopping at the visible surface, powering the Sun needs at least 1.32e15 kg per second. -/
   Result : Prop
 
 /-- The premises of entry z14.infall_rate. -/
 inductive Field where
-  /-- DER[z14.luminosity_iso] the isotropic-equivalent luminosity lies between 3.02e26 and 4.03e26 W, or the distance lay outside Z12's interval -/
+  /-- DER[z14.luminosity_iso] the isotropic-equivalent luminosity lies between 3.02e26 and 4.04e26 W, or the Earth's orbit then was not Z12's -/
   | der_lum
-  /-- DER[z14.radius] the radius lies between 620100 and 712300 km, or the distance lay outside Z12's interval -/
+  /-- DER[z14.radius] the radius lies between 620100 and 712300 km, or the Earth's orbit then was not Z12's -/
   | der_radius
   /-- DER[z12.sun_gm] the Sun's GM lies in Z12's interval -/
   | der_gm
@@ -54,13 +55,13 @@ def cls : Field → Cls
   | .math_step => .math
 
 def prem : Field → Vocab → Prop
-  | .der_lum, v => v.LumAsStated ∨ ¬ v.DistSame
-  | .der_radius, v => v.RadiusAsStated ∨ ¬ v.DistSame
+  | .der_lum, v => v.LumAsStated ∨ ¬ v.OrbitSame
+  | .der_radius, v => v.RadiusAsStated ∨ ¬ v.OrbitSame
   | .der_gm, v => v.GmAsStated
   | .math_step, v => v.LumAsStated → v.RadiusAsStated → v.GmAsStated → v.Isotropic → v.Result
 
-/-- Infall powering the Sun needs at least 1.32e15 kg per second, or the Sun's total power is below 3.02e26 W, or the distance lay outside Z12's interval. -/
-def Conclusion (v : Vocab) : Prop := v.Result ∨ ¬ v.Isotropic ∨ ¬ v.DistSame
+/-- Infall powering the Sun needs at least 1.32e15 kg per second, or the Sun's total power is below 3.02e26 W, or the Earth's orbit then was not Z12's. -/
+def Conclusion (v : Vocab) : Prop := v.Result ∨ ¬ v.Isotropic ∨ ¬ v.OrbitSame
 
 -- FIXED BLOCK B (identical in every ledger module)
 def Premises (v : Vocab) : Prop := ∀ f, prem f v
@@ -69,7 +70,7 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v := fun v p =>
-  (Classical.em v.DistSame).elim
+  (Classical.em v.OrbitSame).elim
     (fun hd => (Classical.em v.Isotropic).elim
       (fun hi => Or.inl (p .math_step (Or.resolve_right (p .der_lum) (fun h => h hd))
         (Or.resolve_right (p .der_radius) (fun h => h hd)) (p .der_gm) hi))

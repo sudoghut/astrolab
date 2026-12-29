@@ -38,8 +38,8 @@
   "floors": "registered per input in the unit's pre-registration (README section 3), with a source"
  },
  "elimination": {
-  "method_version": "provisional-v1",
-  "note": "provisional working method (README 2.5); settled in the first units that need it, with the user"
+  "method_version": "v1",
+  "note": "README 2.5, settled as it stands with the user at Z14 (amendment 2, 2026-12-29, T-119)"
  },
  "parts": [
   {
@@ -154,25 +154,28 @@
     "L"
    ],
    "unit": "Z14",
-   "evidence": "energy conservation plus geometry; laboratory blackbody measurements (to be cited at Z14); the exact SI value of the Stefan-Boltzmann constant follows from h, k, c and is not a test",
-   "evidence_zh": "能量守恒加几何；实验室黑体测量（在 Z14 引用）；斯特藩–玻尔兹曼常数的 SI 精确值由 h、k、c 导出，不是检验",
+   "evidence": "energy conservation plus geometry; Planck's law (thermal emission at most the blackbody intensity, Kirchhoff) tested up to 933.473 K, the aluminium freezing point and the top of NIST constant-volume gas thermometry, with which radiometric thermodynamic temperatures agree; above the silver point ITS-90 defines temperature through Planck's law and the gold and copper points were assigned by radiometry, so they are no test (Z14, 2026-12-29, after its independent review); the exact SI value of the Stefan-Boltzmann constant follows from h, k, c and is not a test",
+   "evidence_zh": "能量守恒加几何；普朗克定律（热发射至多等于黑体强度，基尔霍夫）检验到铝的凝固点 933.473 K，即 NIST 定容气体测温的上端，辐射测得的热力学温度与之一致；在银点以上 ITS-90 用普朗克定律定义温度，金点与铜点由辐射测温指定，所以不是检验（Z14，2026-12-29，独立审稿之后）；斯特藩–玻尔兹曼常数的 SI 精确值由 h、k、c 导出，不是检验",
    "sources": [
     "CODATA 2022 (Stefan-Boltzmann constant)",
-    "laboratory blackbody measurements [U]"
+    "Fischer et al. 2011, Int. J. Thermophys. 32, 12 (T - T90 estimates)",
+    "BIPM Guide to the Realization of the ITS-90, ch. 6 Radiation thermometry (2018)"
    ],
-   "marker": "U"
+   "marker": "V"
   },
   {
    "id": "K06",
-   "name": "mass-energy equivalence and nuclear fusion",
-   "name_zh": "质能关系与核聚变",
+   "name": "reaction energies measured in the laboratory, chemical (bond energies) and nuclear (mass defects, mass-energy equivalence); widened at Z14 (Z00 amendment 2, 2026-12-29)",
+   "name_zh": "实验室测得的反应能量：化学（键能）与核（质量亏损、质能关系）；在 Z14 放宽（Z00 修订 2，2026-12-29）",
    "classes": [
     "L"
    ],
    "unit": "Z14",
-   "evidence": "mass defects measured in nuclear physics; direct test 1 - Delta(mc^2)/E = (-1.4 +/- 4.4) x 10^-7",
-   "evidence_zh": "核物理中测得的质量亏损；直接检验 1 - Δ(mc²)/E = (-1.4 ± 4.4) × 10⁻⁷",
+   "evidence": "chemical bond energies (the largest per unit mass, H2 atomization 4.478 eV per 2.016 u = 2.14e8 J/kg); mass defects measured in nuclear physics (4 H -> He releases 0.71186 % of the mass); direct test 1 - Delta(mc^2)/E = (-1.4 +/- 4.4) x 10^-7",
+   "evidence_zh": "化学键能（每单位质量最大的是 H₂ 原子化能，4.478 eV / 2.016 u = 2.14 × 10⁸ J/kg）；核物理中测得的质量亏损（4 H → He 释放质量的 0.71186 %）；直接检验 1 - Δ(mc²)/E = (-1.4 ± 4.4) × 10⁻⁷",
    "sources": [
+    "NIST Chemistry WebBook (H2 dissociation energy)",
+    "Wang et al. 2021, Chin. Phys. C 45, 030003 (AME2020)",
     "Rainville et al. 2005, Nature 438, 1096"
    ],
    "marker": "V"
@@ -397,7 +400,9 @@
     "Z12",
     "Z13"
    ],
-   "status": "planned",
+   "status": "done",
+   "narrowed": "done 2026-12-29 (study 017): from 8036 days of SORCE and TSIS-1 irradiance (2003-2026) and three cited angular radii, with Z12's distance and GM; certain, unless the Earth's orbit then was not Z12's, are the irradiance at 1 au on every day (1349.3-1371.0 W/m2), that part of the Sun is hotter than 933.473 K (the top of gas thermometry) or not all its light is thermal, the visible radius (620 100-712 300 km) and the isotropic-equivalent power (3.02-4.04e26 W); chemistry could last at most 224 000 yr (or G fails for the Sun, or the total power is lower) and infall from rest would need at least 1.32e15 kg/s; the temperature as a number, the total power and the energy source stay open: the elimination (method v1, settled here) excludes no cell, so 'nuclear' is in resolution",
+   "narrowed_zh": "2026-12-29 完成（研究 017）：由 SORCE 与 TSIS-1 的 8036 天辐照度（2003–2026）与三个引用的角半径，加上 Z12 的距离与 GM；除非当时地球的轨道不是 Z12 的，确定的有：每一天 1 au 处的辐照度（1349.3–1371.0 W/m²），太阳的一部分比 933.473 K（气体测温的上端）热或者它的光并不都是热辐射，可见半径（620 100–712 300 km）与各向同性等效功率（3.02–4.04e26 W）；化学至多维持 224 000 年（或者 G 对太阳不成立，或者总功率更低），从静止下落每秒至少需要 1.32e15 kg；作为数的温度、总功率与能源仍未定：排除法（方法 v1，在此定稿）没有排除任何一格，所以\"核能\"在解析之中",
    "goal": "luminosity, radius and surface temperature; attempt the energy budget by elimination: excluding chemical energy needs a certain lower bound on how long the Sun has shone (a short one; candidate terrestrial records to be examined at Z14); excluding gravitational contraction needs a lower bound on the Sun's own age, which X2 shows needs E; naming nuclear energy is a separate step",
    "goal_zh": "光度、半径、表面温度；用排除法尝试能量账：排除化学能需要太阳发光时长的确定下限（较短即可；候选的地球记录在 Z14 中检查）；排除引力收缩需要太阳自身年龄的下限，X2 表明这需要 E；指出核能是另一步",
    "frontier": "the Sun's age (E, see X2); the solar interior (H); neutrino detection needs weak-interaction physics, not yet a block",

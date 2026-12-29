@@ -3,9 +3,9 @@ Ledger entry z14.chemical_limit (Z14 README 2.1 S6).
 
 Chemistry among neutral atoms releases at most 1e9 J per kg (K06). With the Sun's mass from z12.sun_gm and the
 laboratory G (at most 2.12569e30 kg) and its power at least L_iso (z14.luminosity_iso), chemistry could keep the
-Sun shining for at most eps M / L = 223000 years; or the laboratory G does not hold for the Sun, or the Sun's total
-power is below 3.02e26 W (it sends less in other directions), or the Earth's mean distance at the epochs used lay
-outside Z12's interval. Numbers in run.py (results/lean.json: t_chem_kyr).
+Sun shining for at most eps M / L = 224000 years; or the laboratory G does not hold for the Sun, or the Sun's total
+power is below 3.02e26 W (it sends less in other directions), or the Earth's orbit at the epochs used
+was not the one Z12 measured. Numbers in run.py (results/lean.json: t_chem_kyr).
 -/
 
 namespace Ledger
@@ -23,10 +23,10 @@ inductive Cls where
 
 /-- The atoms of entry z14.chemical_limit. -/
 structure Vocab where
-  /-- The Sun's isotropic-equivalent luminosity lies between 3.02e26 and 4.03e26 W. -/
+  /-- The Sun's isotropic-equivalent luminosity lies between 3.02e26 and 4.04e26 W. -/
   LumAsStated : Prop
-  /-- The Earth's mean distance at the epochs of the measurements lay in Z12's interval. -/
-  DistSame : Prop
+  /-- The Earth's orbit at the epochs of the measurements used (the irradiance 2003-2026, the angular radii back to the nineteenth century) was the one Z12 measured for 1977-1995: the same semi-major axis and ellipse. -/
+  OrbitSame : Prop
   /-- The Sun's GM lies in the interval of z12.sun_gm. -/
   GmAsStated : Prop
   /-- Forming chemical bonds among neutral atoms releases at most 1e9 J/kg. -/
@@ -37,12 +37,12 @@ structure Vocab where
   GUniversal : Prop
   /-- The Sun sends per unit solid angle as much in every direction as towards the Earth's orbit, or more. -/
   Isotropic : Prop
-  /-- Chemistry could keep the Sun shining at its power for at most 223000 years. -/
+  /-- Chemistry could keep the Sun shining at its power for at most 224000 years. -/
   Result : Prop
 
 /-- The premises of entry z14.chemical_limit. -/
 inductive Field where
-  /-- DER[z14.luminosity_iso] the isotropic-equivalent luminosity lies between 3.02e26 and 4.03e26 W, or the distance lay outside Z12's interval -/
+  /-- DER[z14.luminosity_iso] the isotropic-equivalent luminosity lies between 3.02e26 and 4.04e26 W, or the Earth's orbit then was not Z12's -/
   | der_lum
   /-- DER[z12.sun_gm] the Sun's GM lies in Z12's interval -/
   | der_gm
@@ -50,7 +50,7 @@ inductive Field where
   | law_chem
   /-- LAW[K03] G = 6.67430(15) x 10^-11 m^3 kg^-1 s^-2, CODATA 2022, cited and not recomputed -/
   | law_grav
-  /-- MATH t = eps M_hi / L_lo with M_hi = GM_hi / G_lo: 1e9 x 2.12569e30 / 3.02e26 s, at most 223 kyr -/
+  /-- MATH t = eps M_hi / L_lo with M_hi = GM_hi / G_lo: 1e9 x 2.12569e30 / 3.02e26 s, at most 224 kyr -/
   | math_step
   deriving DecidableEq, Repr
 
@@ -62,14 +62,14 @@ def cls : Field → Cls
   | .math_step => .math
 
 def prem : Field → Vocab → Prop
-  | .der_lum, v => v.LumAsStated ∨ ¬ v.DistSame
+  | .der_lum, v => v.LumAsStated ∨ ¬ v.OrbitSame
   | .der_gm, v => v.GmAsStated
   | .law_chem, v => v.ChemBound
   | .law_grav, v => v.GravConst
   | .math_step, v => v.LumAsStated → v.GmAsStated → v.ChemBound → v.GravConst → v.GUniversal → v.Isotropic → v.Result
 
-/-- Chemistry could keep the Sun shining for at most 223000 years, or the laboratory G does not hold for the Sun, or the Sun's total power is below 3.02e26 W, or the distance lay outside Z12's interval. -/
-def Conclusion (v : Vocab) : Prop := v.Result ∨ ¬ v.GUniversal ∨ ¬ v.Isotropic ∨ ¬ v.DistSame
+/-- Chemistry could keep the Sun shining for at most 224000 years, or the laboratory G does not hold for the Sun, or the Sun's total power is below 3.02e26 W, or the Earth's orbit then was not Z12's. -/
+def Conclusion (v : Vocab) : Prop := v.Result ∨ ¬ v.GUniversal ∨ ¬ v.Isotropic ∨ ¬ v.OrbitSame
 
 -- FIXED BLOCK B (identical in every ledger module)
 def Premises (v : Vocab) : Prop := ∀ f, prem f v
@@ -78,7 +78,7 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v := fun v p =>
-  (Classical.em v.DistSame).elim
+  (Classical.em v.OrbitSame).elim
     (fun hd => (Classical.em v.Isotropic).elim
       (fun hi => (Classical.em v.GUniversal).elim
         (fun hg => Or.inl (p .math_step (Or.resolve_right (p .der_lum) (fun h => h hd)) (p .der_gm)
