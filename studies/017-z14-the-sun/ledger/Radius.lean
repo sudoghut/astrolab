@@ -2,8 +2,8 @@
 Ledger entry z14.radius (Z14 README 2.1 S4).
 
 R = a sin(alpha) with alpha from z14.angular_radius and a from z12.au_km at the least favourable ends: the radius of
-the Sun's visible disc lies between 620100 and 712300 km, or the Earth's mean distance at the epochs of the
-measurements (1891-2025) lay outside Z12's interval for 1977-1995. Numbers in run.py (results/lean.json).
+the Sun's visible disc lies between 620100 and 712300 km, or the Earth's orbit at the epochs of the angular radii (the nineteenth century to 2015) was not the one Z12
+measured for 1977-1995. Numbers in run.py (results/lean.json).
 -/
 
 namespace Ledger
@@ -25,8 +25,8 @@ structure Vocab where
   AlphaAsStated : Prop
   /-- Earth's semi-major axis lies in the interval of z12.au_km. -/
   AuAsStated : Prop
-  /-- The Earth's mean distance at the epochs of the measurements lay in Z12's interval. -/
-  DistSame : Prop
+  /-- The Earth's orbit at the epochs of the measurements used (the irradiance 2003-2026, the angular radii back to the nineteenth century) was the one Z12 measured for 1977-1995: the same semi-major axis and ellipse. -/
+  OrbitSame : Prop
   /-- The radius of the Sun's visible disc lies between 620100 and 712300 km. -/
   RadiusAsStated : Prop
 
@@ -48,10 +48,10 @@ def cls : Field → Cls
 def prem : Field → Vocab → Prop
   | .der_alpha, v => v.AlphaAsStated
   | .der_au, v => v.AuAsStated
-  | .math_step, v => v.AlphaAsStated → v.AuAsStated → v.DistSame → v.RadiusAsStated
+  | .math_step, v => v.AlphaAsStated → v.AuAsStated → v.OrbitSame → v.RadiusAsStated
 
-/-- The radius of the Sun's visible disc lies between 620100 and 712300 km, or the Earth's mean distance at the epochs used lay outside Z12's interval. -/
-def Conclusion (v : Vocab) : Prop := v.RadiusAsStated ∨ ¬ v.DistSame
+/-- The radius of the Sun's visible disc lies between 620100 and 712300 km, or the Earth's orbit at the epochs used was not Z12's. -/
+def Conclusion (v : Vocab) : Prop := v.RadiusAsStated ∨ ¬ v.OrbitSame
 
 -- FIXED BLOCK B (identical in every ledger module)
 def Premises (v : Vocab) : Prop := ∀ f, prem f v
@@ -60,7 +60,7 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v := fun v p =>
-  (Classical.em v.DistSame).elim
+  (Classical.em v.OrbitSame).elim
     (fun hd => Or.inl (p .math_step (p .der_alpha) (p .der_au) hd))
     (fun hd => Or.inr hd)
 

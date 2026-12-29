@@ -26,9 +26,9 @@
   }
  },
  "x2_records": {
-  "t_chem_yr": 222930.27624545386,
-  "t_chem_h2_yr": 47780.398060597814,
-  "t_kh_yr": 38247227.307986684,
+  "t_chem_yr": 223008.5742276631,
+  "t_chem_h2_yr": 47797.17958000516,
+  "t_kh_yr": 38260660.5696044,
   "polytrope_n": 3.0,
   "records": [
    {
@@ -37,17 +37,17 @@
     "years": 23.81930184804928,
     "needs": "nothing beyond S1 while it lasts",
     "needs_zh": "在其期间不需要 S1 之外的东西",
-    "frac_of_t_chem": 0.0001068464196483721,
-    "frac_of_t_kh": 6.227719896201574e-07
+    "frac_of_t_chem": 0.00010680890602767961,
+    "frac_of_t_kh": 6.225533352911362e-07
    },
    {
     "name": "ground-based pyrheliometry, Smithsonian, 1902-1962 (cited)",
     "name_zh": "地面日射测量，史密森学会，1902–1962（引用）",
-    "years": 123,
-    "needs": "its absolute scale (about 1 % from the spacecraft's) and the gaps 1962-1978 bridged",
-    "needs_zh": "其绝对刻度（与航天器的相差约 1 %）以及 1962–1978 年的空缺被衔接",
-    "frac_of_t_chem": 0.0005517420158066497,
-    "frac_of_t_kh": 3.2159193922618145e-06
+    "years": 60,
+    "needs": "its absolute scale (about 1 % from the spacecraft's); even bridged to 2026 across the gap 1962-2003 it would span 124 years",
+    "needs_zh": "其绝对刻度（与航天器的相差约 1 %）；即使跨过 1962–2003 年的空缺衔接到 2026 年，也只有 124 年",
+    "frac_of_t_chem": 0.00026904795121799984,
+    "frac_of_t_kh": 1.5681903842419828e-06
    },
    {
     "name": "tree rings, continuous yearly chronology (cited, about 12 000 yr)",
@@ -55,8 +55,8 @@
     "years": 12000,
     "needs": "how much sunlight reached the trees: the Earth's distance then (E) and the air's transparency (H)",
     "needs_zh": "到达树木的阳光有多少：当时地球的距离（E）与大气的透明度（H）",
-    "frac_of_t_chem": 0.053828489346990215,
-    "frac_of_t_kh": 0.0003137482333913965
+    "frac_of_t_chem": 0.053809590243599964,
+    "frac_of_t_kh": 0.00031363807684839655
    }
   ]
  }

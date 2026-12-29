@@ -89,12 +89,12 @@ def fig_series():
     yl2 = H - 64
     b.append(S.circle(32, yl2 - 4, 3.5, fill=S.EARTH) + S.inline(42, yl2, f"SORCE TIM ({s['n_sorce']} days)", "SORCE TIM", cls="nt"))
     b.append(S.circle(292, yl2 - 4, 3.5, fill=S.SUN) + S.inline(302, yl2, f"TSIS-1 TIM ({s['n_tsis']} days)", "TSIS-1 TIM", cls="nt"))
-    b.append(S.text(24, H - 38, "Band: every day's value ± (5σ + 5.0 W m⁻²) lies inside it. The Sun varies by about 0.1 %; the floor", "nt"))
-    b.append(S.text(24, H - 23, "for the radiometers' absolute scale makes most of the width.", "nt"))
-    b.append(S.text(24, H - 8, "阴影带：每天的值 ± (5σ + 5.0 W m⁻²) 都在其中。太阳本身只变化约 0.1 %；宽度大多来自辐射计绝对刻度的下限。", "zh"))
+    b.append(S.text(24, H - 38, "Band: every day's value ± (5σ + 5.0 W m⁻²), widened by 3.5 × 10⁻⁴ for the 1 au reduction, lies inside it.", "nt"))
+    b.append(S.text(24, H - 23, "The Sun varies by about 0.1 %; the floor for the radiometers' absolute scale makes most of the width.", "nt"))
+    b.append(S.text(24, H - 8, "阴影带：每天的值 ± (5σ + 5.0 W m⁻²)，再按 1 au 归算核查加宽 3.5 × 10⁻⁴，都在其中。太阳本身只变化约 0.1 %。", "zh"))
     return S.doc(H, "\n".join(b), title="Daily total solar irradiance, 2003 to 2026",
                  desc="Daily total solar irradiance at one astronomical unit from SORCE and TSIS-1, about 1361 watts "
-                      "per square metre, inside the certain band from 1349.8 to 1370.5.")
+                      "per square metre, inside the certain band from 1349.3 to 1371.0.")
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -126,23 +126,26 @@ def fig_disc():
         b.append(S.line(L, Y(10 ** e), R, Y(10 ** e), S.GUIDE, w=S.W_GUIDE) + S.text(L - 6, Y(10 ** e) + 4, f"10{sup(e)}", "nt tab", "end"))
     b.append(S.text(L - 40, T - 20, "W m⁻² sr⁻¹ (log)", "nt"))
     i_lo, i_lab = s["intensity_lo"], s["intensity_lab"]
+    t_lab = s["params"]["t_lab"]
+    i_cu = SIGMA * 1357.77 ** 4 / math.pi
     i_wc = SIGMA * 3021 ** 4 / math.pi
-    rows = [(i_lab, S.ALT, "1357.77 K, copper point", "铜点"),
-            (i_wc, S.GUIDE_2, "3021 K, W–C point", "钨–碳点"),
+    rows = [(i_lab, S.ALT, f"{t_lab} K, aluminium point", "铝点，气体测温"),
+            (i_cu, S.GUIDE_2, "1357.77 K, copper point", "铜点，辐射测温"),
+            (i_wc, S.GUIDE_2, "3021 K, WC–C point", "碳化钨–碳点，辐射测温"),
             (i_lo, S.SUN, "the Sun's disc, at least", "日面，至少")]
     for v, col, en, zh in rows:
         b.append(S.line(L + 10, Y(v), L + 70, Y(v), col, w=4))
         b.append(S.text(L + 78, Y(v) - 8, f"{sci(v)}", "nt tab") + S.text(L + 78, Y(v) + 7, en, "nt")
                  + S.text(L + 78, Y(v) + 21, zh, "zh"))
     b.append(S.line(L + 40, Y(i_lab) - 6, L + 40, Y(i_lo) + 8, S.ACCENT, w=1.4, head="accent"))
-    b.append(S.text(L + 34, (Y(i_lab) + Y(i_lo)) / 2 + 30, f"× {i_lo / i_lab:.0f}", "lb tab", "end"))
-    b.append(S.text(24, H - 38, "The most a thermal emitter at T sends per steradian is σT⁴/π (K05, tested up to 1357.77 K). The disc", "nt"))
-    b.append(S.text(24, H - 23, f"outshines it {i_lo / i_lab:.0f} times: part of the Sun is hotter than 1357.77 K, or its light is not thermal.", "nt"))
-    b.append(S.text(24, H - 8, "热发射体每球面度至多发出 σT⁴/π。日面比 1357.77 K 的它亮 323 倍：太阳有一部分更热，或者光不是热辐射。", "zh"))
+    b.append(S.text(L + 34, (Y(i_lab) + Y(i_lo)) / 2 + 30, f"× {math.floor(i_lo / i_lab)}", "lb tab", "end"))
+    b.append(S.text(24, H - 38, f"The most a thermal emitter at T sends per steradian is σT⁴/π (K05, tested up to {t_lab} K). The disc", "nt"))
+    b.append(S.text(24, H - 23, f"outshines it {math.floor(i_lo / i_lab)} times: part of the Sun is hotter than {t_lab} K, or not all its light is thermal.", "nt"))
+    b.append(S.text(24, H - 8, f"热发射体每球面度至多发出 σT⁴/π。日面比 {t_lab} K 的它亮 {math.floor(i_lo / i_lab)} 倍：太阳有一部分更热，或者光并不都是热辐射。", "zh"))
     return S.doc(H, "\n".join(b), title="The disc integral and the laboratory comparison",
                  desc="Left, a detector sees the Sun's disc within angular radius alpha; the flux is at most the peak "
-                      "intensity times pi sine squared alpha. Right, on a log scale, the disc's mean intensity is 323 "
-                      "times what a thermal emitter at 1357.77 kelvin can send.", defs=S.SUN_DEFS)
+                      "intensity times pi sine squared alpha. Right, on a log scale, the disc's mean intensity is over "
+                      "1400 times what a thermal emitter at 933.473 kelvin can send.", defs=S.SUN_DEFS)
 
 
 # ---------------------------------------------------------------------------------------------------

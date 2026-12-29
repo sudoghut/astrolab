@@ -111,12 +111,14 @@ def build_daily(results: Path) -> pd.DataFrame:
     d = _load(str(results), "tsi_daily")
     s = _load(str(results), "sun")
     k, floor = s["params"]["k"], s["params"]["floor_tsi"]
+    w = _load(str(results), "checks")["orbit_widening_rel"]       # amendment 1 (README 4.8)
     prov = set(d["provisional_jd"])
     rows = []
     for jd, inst, f, u, ft, sb in d["rows"]:
         rows.append({
             "date": _date(jd), "jd": jd, "instrument": inst, "tsi_1au_wm2": f, "u_1au_wm2": u,
-            "tsi_true_earth_wm2": ft, "lo_wm2": round(f - k * u - floor, 4), "hi_wm2": round(f + k * u + floor, 4),
+            "tsi_true_earth_wm2": ft, "lo_wm2": round((f - k * u - floor) * (1 - w), 4),
+            "hi_wm2": round((f + k * u + floor) * (1 + w), 4),
             "sin_b0": sb, "provisional": jd in prov,
         })
     return pd.DataFrame(rows)
@@ -127,16 +129,18 @@ def build_quantities(results: Path) -> pd.DataFrame:
     st = s["statement"]
     rows = [
         ("F", "tsi", "z14.tsi", "certain", s["F"][0], s["F"][1], "W m^-2",
-         "lowest day − 5σ − 5.0 W m⁻² to highest day + 5σ + 5.0 W m⁻²", "最低日 − 5σ − 5.0 W m⁻² 至最高日 + 5σ + 5.0 W m⁻²"),
+         "lowest day − 5σ − 5.0 W m⁻² to highest day + 5σ + 5.0 W m⁻², each widened by 3.5 × 10⁻⁴ (the 1 au reduction check)",
+         "最低日 − 5σ − 5.0 W m⁻² 至最高日 + 5σ + 5.0 W m⁻²，各再加宽 3.5 × 10⁻⁴（1 au 归算核查）"),
         ("α", "angular_radius", "z14.angular_radius", "certain", s["alpha_arcsec"][0], s["alpha_arcsec"][1], "arcsec",
          "the three cited values, lowest − 5σ − 0.50″ to highest + 5σ + 0.50″", "三个引用值，最低 − 5σ − 0.50″ 至最高 + 5σ + 0.50″"),
         ("I_mean", "mean_disc_intensity", "z14.hotter_than_lab", "certain", s["intensity_lo"], None, "W m^-2 sr^-1",
          "F_lo / (π sin²α_hi); no distance", "F_lo / (π sin²α_hi)；不需要距离"),
         ("I_lab", "lab_thermal_ceiling", "z14.hotter_than_lab", "certain", None, s["intensity_lab"], "W m^-2 sr^-1",
-         "σ T_lab⁴ / π at T_lab = 1357.77 K (K05's tested domain)", "σ T_lab⁴ / π，T_lab = 1357.77 K（K05 检验过的适用域）"),
+         "σ T_lab⁴ / π at T_lab = 933.473 K (K05's tested domain, the aluminium point)",
+         "σ T_lab⁴ / π，T_lab = 933.473 K（K05 的检验范围，铝点）"),
         ("T_b", "brightness_temperature", "z14.brightness_temperature", "frontier", s["T_b"][0], s["T_b"][1], "K",
          "(π I / σ)^(1/4) at the two ends of I; Planck's law beyond its tested domain (E)",
-         "在 I 的两端取 (π I / σ)^(1/4)；普朗克定律用在检验过的适用域之外（E）"),
+         "在 I 的两端取 (π I / σ)^(1/4)；普朗克定律用在检验范围之外（E）"),
         ("a", "earth_sun_distance", "z12.au_km", "certain", s["au_m"][0], s["au_m"][1], "m",
          "Z12's interval for the semi-major axis", "Z12 的半长轴区间"),
         ("R", "radius", "z14.radius", "certain", s["R_m"][0], s["R_m"][1], "m",
@@ -151,7 +155,8 @@ def build_quantities(results: Path) -> pd.DataFrame:
         ("t_chem", "chemical_lifetime", "z14.chemical_limit", "certain", None, s["t_chem_s"] / JYEAR, "yr",
          "10⁹ J/kg × M_hi / L_lo", "10⁹ J/kg × M_hi / L_lo"),
         ("ṁ", "infall_rate", "z14.infall_rate", "certain", s["mdot"], None, "kg s^-1",
-         "L_lo R_lo / GM_hi; no G", "L_lo R_lo / GM_hi；不需要 G"),
+         "L_lo R_lo / GM_hi, for matter falling from rest and stopping at the visible surface; no G",
+         "L_lo R_lo / GM_hi，对从静止落下、停在可见表面的物质；不需要 G"),
         ("e", "specific_energy", "z14.specific_energy", "frontier", s["e_spec"], None, "J kg^-1",
          "L_lo × T_solid / M_hi; needs isotropy (H), the Sun's age (E) and the mass (E)",
          "L_lo × T_solid / M_hi；需要各向同性（H）、太阳的年龄（E）与质量（E）"),
@@ -202,11 +207,14 @@ _READ_EN = ("Read the LISIRD daily files (CSV through the LaTiS API: sorce_tsi_2
             "uncertainty column is taken as 1σ.")
 _READ_ZH = ("读取 LISIRD 的逐日文件（经 LaTiS 接口取 CSV：sorce_tsi_24hr_l3 与 tsis_tsi_24hr）。1 au 处辐照度与其误差都存在且为正"
             "的日子保留（填充值 −99 与 0 去掉）；TSIS-1 标为暂定的日子不进入主区间（运行时没有这样的日子）。误差列按 1σ。")
-_MODEL_EN = ("What the instrument team already applied: the irradiance is reduced to 1 au with the ephemeris distance and "
-             "corrected for the spacecraft's Doppler velocity (below 10⁻³ in total, covered by the 5.0 W m⁻² floor). "
-             "tsi_true_earth is their value at the Earth's actual distance, kept for comparison only.")
-_MODEL_ZH = ("仪器组已经做的处理：辐照度用历表距离归算到 1 au，并改正航天器的多普勒速度（合计低于 10⁻³，由 5.0 W m⁻² 的下限覆盖）。"
-             "tsi_true_earth 是他们给出的地球实际距离处的值，只作对照。")
+_MODEL_EN = ("What the instrument team already applied: the irradiance is reduced to 1 au with an ephemeris distance and "
+             "corrected for the spacecraft's Doppler velocity (about 10⁻⁴, covered by the 5.0 W m⁻² floor). tsi_true_earth "
+             "is their value at the Earth's actual distance; the ratio of the two columns gives their daily Earth–Sun "
+             "distance, which the study checks against Z12's earned orbit (README 4.8): the largest difference, 1.76 × 10⁻⁴ "
+             "in distance, widens every interval by 3.5 × 10⁻⁴.")
+_MODEL_ZH = ("仪器组已经做的处理：辐照度用历表距离归算到 1 au，并改正航天器的多普勒速度（约 10⁻⁴，由 5.0 W m⁻² 的下限覆盖）。"
+             "tsi_true_earth 是他们给出的地球实际距离处的值；两列之比给出他们的逐日日地距离，本研究把它与 Z12 挣得的轨道比对"
+             "（README 4.8）：最大差值为距离的 1.76 × 10⁻⁴，使每个区间加宽 3.5 × 10⁻⁴。")
 
 TABLES = [
     {
@@ -215,23 +223,24 @@ TABLES = [
                   "zh": "1 au 处的逐日太阳总辐照度，SORCE TIM 与 TSIS-1 TIM，2003–2026"},
         "summary": {
             "en": "One row per valid day per instrument: the irradiance at the Earth's mean distance with its 1σ "
-                  "uncertainty, the day's interval at 5σ plus the 5.0 W m⁻² floor, the value at the Earth's true distance, "
+                  "uncertainty, the day's interval at 5σ plus the 5.0 W m⁻² floor (and the reduction check), the value at the Earth's true distance, "
                   "and sin B₀ (the Earth's heliographic latitude) for the isotropy exploration X1. The lowest lo_wm2 and "
                   "highest hi_wm2 over all rows are the stated interval of z14.tsi. Figure 1 of the article.",
-            "zh": "每台仪器每个有效日一行：地球平均距离处的辐照度及其 1σ 误差、该日在 5σ 加 5.0 W m⁻² 下限时的区间、地球实际距离处的值，"
+            "zh": "每台仪器每个有效日一行：地球平均距离处的辐照度及其 1σ 误差、该日在 5σ 加 5.0 W m⁻² 下限（及归算核查）时的区间、地球实际距离处的值，"
                   "以及供各向同性探索 X1 用的 sin B₀（地球的日面纬度）。所有行中最小的 lo_wm2 与最大的 hi_wm2 就是 z14.tsi 陈述的区间。"
                   "文章图 1。",
         },
-        "used_in": {"en": "sections 4, 5 and 13 (Figures 1 and 5)", "zh": "第 4、5、13 节（图 1、图 5）"},
+        "used_in": {"en": "sections 4, 5 and 14 (Figures 1 and 5)", "zh": "第 4、5、14 节（图 1、图 5）"},
         "sources": ["sorce_tim", "tsis_tim"],
         "preprocessing": [
             {"en": _READ_EN, "zh": _READ_ZH},
             {"en": _MODEL_EN, "zh": _MODEL_ZH},
-            {"en": "lo_wm2 = tsi_1au_wm2 − 5 u_1au_wm2 − 5.0 and hi_wm2 = tsi_1au_wm2 + 5 u_1au_wm2 + 5.0 (README 4.3–4.4). "
-                   "The floor is the largest disagreement between the absolute scales of spacecraft radiometers "
-                   "(Kopp & Lean 2011).",
-             "zh": "lo_wm2 = tsi_1au_wm2 − 5 u_1au_wm2 − 5.0，hi_wm2 = tsi_1au_wm2 + 5 u_1au_wm2 + 5.0（README 4.3–4.4）。"
-                   "下限是航天器辐射计绝对刻度之间最大的分歧（Kopp 与 Lean 2011）。"},
+            {"en": "lo_wm2 = (tsi_1au_wm2 − 5 u_1au_wm2 − 5.0)(1 − 3.5 × 10⁻⁴) and hi_wm2 = (tsi_1au_wm2 + 5 u_1au_wm2 + "
+                   "5.0)(1 + 3.5 × 10⁻⁴) (README 4.3–4.4, 4.8). The floor covers the 4.6 W m⁻² offset between the TIM and the "
+                   "radiometers of the 1990s, traced to scattered light (Kopp & Lean 2011).",
+             "zh": "lo_wm2 = (tsi_1au_wm2 − 5 u_1au_wm2 − 5.0)(1 − 3.5 × 10⁻⁴)，hi_wm2 = (tsi_1au_wm2 + 5 u_1au_wm2 + 5.0)"
+                   "(1 + 3.5 × 10⁻⁴)（README 4.3–4.4、4.8）。下限覆盖 TIM 与 20 世纪 90 年代辐射计之间 4.6 W m⁻² 的偏差，"
+                   "查明为杂散光（Kopp 与 Lean 2011）。"},
             {"en": "sin_b0: B₀ from the low-precision formula of Meeus (ch. 29) with the solar equator inclined 7.25° to the "
                    "ecliptic; an input of the exploration only (H), not of any ledger entry.",
              "zh": "sin_b0：B₀ 用 Meeus（第 29 章）的低精度公式，太阳赤道与黄道成 7.25°；只是探索的输入（H），不是任何账本条目的输入。"},
@@ -266,7 +275,7 @@ TABLES = [
             "en": "One row per quantity: its symbol, the ledger entry that states it, whether it is certain or beyond the "
                   "inference frontier, its lower and upper ends (one may be empty for a one-sided bound), its unit, and how "
                   "it is computed from the others. Z12's distance, GM and mass are repeated for convenience.",
-            "zh": "每个量一行：符号、陈述它的账本条目、它是确定的还是在推断边界之外、它的下端与上端（单边界限只有一端）、单位，以及怎样由别的量算出。"
+            "zh": "每个量一行：符号、陈述它的账本条目、它是确定的还是在推理边界之外、它的下端与上端（单边界限只有一端）、单位，以及怎样由别的量算出。"
                   "为方便起见，重复列出 Z12 的距离、GM 与质量。",
         },
         "used_in": {"en": "sections 5–11", "zh": "第 5–11 节"},
@@ -354,43 +363,44 @@ USES = [
     {"id": "tsi",
      "tables": {"tsi_daily": ["date", "instrument", "tsi_1au_wm2", "u_1au_wm2", "lo_wm2", "hi_wm2", "provisional"]},
      "reproduce": [
-         _s("Take the smallest `lo_wm2` over all rows with `provisional` false: 1349.87 W m⁻², on 2003-10-29 (SORCE, "
-            "`tsi_1au_wm2` 1357.268, `u_1au_wm2` 0.479). Round down: 1349.8.",
-            "在 `provisional` 为假的所有行中取最小的 `lo_wm2`：1349.87 W m⁻²，2003-10-29（SORCE，`tsi_1au_wm2` 1357.268，"
-            "`u_1au_wm2` 0.479）。向下取整：1349.8。"),
-         _s("Take the largest `hi_wm2`: 1370.42 W m⁻²; round up: 1370.5. That is z14.tsi over 8036 days.",
-            "取最大的 `hi_wm2`：1370.42 W m⁻²；向上取整：1370.5。这就是 8036 天上的 z14.tsi。")],
+         _s("Take the smallest `lo_wm2` over all rows with `provisional` false: 1349.40 W m⁻², on 2003-10-29 (SORCE, "
+            "`tsi_1au_wm2` 1357.268, `u_1au_wm2` 0.479: (1357.268 − 5 × 0.479 − 5.0)(1 − 3.5 × 10⁻⁴)). Round down: 1349.3.",
+            "在 `provisional` 为假的所有行中取最小的 `lo_wm2`：1349.40 W m⁻²，2003-10-29（SORCE，`tsi_1au_wm2` 1357.268，"
+            "`u_1au_wm2` 0.479：(1357.268 − 5 × 0.479 − 5.0)(1 − 3.5 × 10⁻⁴)）。向下取整：1349.3。"),
+         _s("Take the largest `hi_wm2`: 1370.90 W m⁻², on 2015-02-06; round up: 1371.0. That is z14.tsi over 8036 days.",
+            "取最大的 `hi_wm2`：1370.90 W m⁻²，2015-02-06；向上取整：1371.0。这就是 8036 天上的 z14.tsi。")],
      "explore": [
          _s("Use one `instrument` at a time (variant V2). Does either alone widen the interval?",
             "每次只用一台 `instrument`（变体 V2）。单用哪一台会使区间变宽吗？"),
-         _s("Drop the floor (`lo_wm2` + 5.0). How much of the interval is the floor and how much is the Sun's variation?",
+         _s("Drop the floor and the reduction check. How much of the interval is the floor and how much is the Sun's variation?",
             "去掉下限（`lo_wm2` + 5.0）。区间里有多少是下限、多少是太阳自己的变化？"),
          _s("Plot `tsi_1au_wm2` by `date` (Figure 1): find the two solar minima and the drop of October 2003.",
             "按 `date` 画出 `tsi_1au_wm2`（图 1）：找出两个太阳活动极小期和 2003 年 10 月的下降。")]},
     {"id": "brightness",
      "tables": {"sun_quantities": ["symbol", "entry", "status", "lo", "hi", "unit"]},
      "reproduce": [
-         _s("With F_lo = 1349.87 W m⁻² (row `F`) and α_hi = 960.44″ (row `α`): sin α_hi = 4.6563 × 10⁻³, and the mean "
-            "intensity F_lo / (π sin²α_hi) = 1.982 × 10⁷ W m⁻² sr⁻¹ (row `I_mean`).",
-            "取 F_lo = 1349.87 W m⁻²（`F` 行）与 α_hi = 960.44″（`α` 行）：sin α_hi = 4.6563 × 10⁻³，平均强度 "
-            "F_lo / (π sin²α_hi) = 1.982 × 10⁷ W m⁻² sr⁻¹（`I_mean` 行）。"),
-         _s("σ (1357.77 K)⁴ / π = 6.134 × 10⁴ W m⁻² sr⁻¹ (row `I_lab`); the ratio is 323.",
-            "σ (1357.77 K)⁴ / π = 6.134 × 10⁴ W m⁻² sr⁻¹（`I_lab` 行）；比值为 323。")],
+         _s("With F_lo = 1349.40 W m⁻² (row `F`) and α_hi = 960.44″ (row `α`): sin α_hi = 4.6563 × 10⁻³, and the mean "
+            "intensity F_lo / (π sin²α_hi) = 1.981 × 10⁷ W m⁻² sr⁻¹ (row `I_mean`).",
+            "取 F_lo = 1349.40 W m⁻²（`F` 行）与 α_hi = 960.44″（`α` 行）：sin α_hi = 4.6563 × 10⁻³，平均强度 "
+            "F_lo / (π sin²α_hi) = 1.981 × 10⁷ W m⁻² sr⁻¹（`I_mean` 行）。"),
+         _s("σ (933.473 K)⁴ / π = 1.370 × 10⁴ W m⁻² sr⁻¹ (row `I_lab`); the ratio is 1445 (1434 from the rounded numbers).",
+            "σ (933.473 K)⁴ / π = 1.370 × 10⁴ W m⁻² sr⁻¹（`I_lab` 行）；比值为 1445（按取整后的数为 1434）。")],
      "explore": [
          _s("How hot would the laboratory's tested domain have to reach before `I_lab` passes `I_mean`? That temperature is "
-            "the `T_b` row's lower end, 5756 K.",
-            "实验室检验过的适用域要高到多少，`I_lab` 才会超过 `I_mean`？这个温度就是 `T_b` 行的下端 5756 K。"),
-         _s("Use the tungsten–carbon fixed point, 3021 K, as T_lab instead. Does the conclusion change?",
-            "改用钨–碳固定点 3021 K 作为 T_lab。结论会变吗？")]},
+            "the `T_b` row's lower end, 5755 K.",
+            "实验室的检验范围要高到多少，`I_lab` 才会超过 `I_mean`？这个温度就是 `T_b` 行的下端 5755 K。"),
+         _s("Use the copper point, 1357.77 K, or the tungsten carbide–carbon point, 3021 K (both assigned by radiometry "
+            "with Planck's law), as T_lab instead. Does the conclusion change?",
+            "改用铜点 1357.77 K 或碳化钨–碳点 3021 K（两者的温度都由辐射测温用普朗克定律指定）作为 T_lab。结论会变吗？")]},
     {"id": "size-power",
      "tables": {"sun_quantities": ["symbol", "lo", "hi", "unit", "how"]},
      "reproduce": [
          _s("R_lo = a_lo sin α_lo = 1.33463 × 10¹¹ m × sin 958.41″ = 6.2014 × 10⁸ m; R_hi = a_hi sin α_hi = 7.1223 × 10⁸ m "
             "(row `R`).",
             "R_lo = a_lo sin α_lo = 1.33463 × 10¹¹ m × sin 958.41″ = 6.2014 × 10⁸ m；R_hi = a_hi sin α_hi = 7.1223 × 10⁸ m（`R` 行）。"),
-         _s("L_iso = 4π a² F: 4π (1.33463 × 10¹¹)² × 1349.87 = 3.0215 × 10²⁶ W and 4π (1.52959 × 10¹¹)² × 1370.42 = "
-            "4.0291 × 10²⁶ W (row `L_iso`).",
-            "L_iso = 4π a² F：4π (1.33463 × 10¹¹)² × 1349.87 = 3.0215 × 10²⁶ W，4π (1.52959 × 10¹¹)² × 1370.42 = 4.0291 × 10²⁶ W"
+         _s("L_iso = 4π a² F: 4π (1.33463 × 10¹¹)² × 1349.40 = 3.0205 × 10²⁶ W and 4π (1.52959 × 10¹¹)² × 1370.90 = "
+            "4.0305 × 10²⁶ W (row `L_iso`).",
+            "L_iso = 4π a² F：4π (1.33463 × 10¹¹)² × 1349.40 = 3.0205 × 10²⁶ W，4π (1.52959 × 10¹¹)² × 1370.90 = 4.0305 × 10²⁶ W"
             "（`L_iso` 行）。")],
      "explore": [
          _s("Most of the width of `R` and `L_iso` comes from Z12's distance. Replace `a` by the IAU's 1.495978707 × 10¹¹ m "
@@ -403,12 +413,14 @@ USES = [
                                    "why_not_excluded"],
                 "sun_quantities": ["symbol", "lo", "hi"]},
      "reproduce": [
-         _s("Chemistry: 10⁹ J/kg × 2.12569 × 10³⁰ kg / 3.0215 × 10²⁶ W = 7.035 × 10¹² s = 222 930 years; stated as at most "
-            "223 000 years (row `t_chem`, first row of `energy_sources`).",
-            "化学：10⁹ J/kg × 2.12569 × 10³⁰ kg / 3.0215 × 10²⁶ W = 7.035 × 10¹² s = 222 930 年；陈述为至多 223 000 年"
+         _s("Chemistry: 10⁹ J/kg × 2.12569 × 10³⁰ kg / 3.0205 × 10²⁶ W = 7.038 × 10¹² s = 223 010 years; stated as at most "
+            "224 000 years (row `t_chem`, first row of `energy_sources`).",
+            "化学：10⁹ J/kg × 2.12569 × 10³⁰ kg / 3.0205 × 10²⁶ W = 7.038 × 10¹² s = 223 010 年；陈述为至多 224 000 年"
             "（`t_chem` 行，`energy_sources` 第一行）。"),
-         _s("Infall: L_lo R_lo / GM_hi = 3.0215 × 10²⁶ × 6.2014 × 10⁸ / 1.418589 × 10²⁰ = 1.32 × 10¹⁵ kg s⁻¹ (row `ṁ`).",
-            "下落：L_lo R_lo / GM_hi = 3.0215 × 10²⁶ × 6.2014 × 10⁸ / 1.418589 × 10²⁰ = 1.32 × 10¹⁵ kg s⁻¹（`ṁ` 行）。"),
+         _s("Infall: L_lo R_lo / GM_hi = 3.0205 × 10²⁶ × 6.2014 × 10⁸ / 1.418589 × 10²⁰ = 1.32 × 10¹⁵ kg s⁻¹ (row `ṁ`), for "
+            "matter falling from rest and stopping at the visible surface.",
+            "下落：L_lo R_lo / GM_hi = 3.0205 × 10²⁶ × 6.2014 × 10⁸ / 1.418589 × 10²⁰ = 1.32 × 10¹⁵ kg s⁻¹（`ṁ` 行），"
+            "对从静止落下、停在可见表面的物质。"),
          _s("Needed per kilogram since the oldest solids: L_lo × 4519.1 Myr / M_hi = 2.02 × 10¹³ J/kg (row `e`); only "
             "fusion's `share_of_needed` exceeds 1.",
             "自最老的固体以来每千克所需：L_lo × 4519.1 Myr / M_hi = 2.02 × 10¹³ J/kg（`e` 行）；只有聚变的 `share_of_needed` 超过 1。")],

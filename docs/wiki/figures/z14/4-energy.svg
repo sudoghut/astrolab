@@ -38,9 +38,9 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <text x="24" y="302" class="nt" text-anchor="start">C4 fusion, H → He</text><text x="24" y="317" class="zh" text-anchor="start">聚变，氢 → 氦</text>
 <rect x="280" y="292" width="306.27" height="16" rx="3" fill="#F2B53A" fill-opacity="0.9"/>
 <text x="592.27" y="305" class="nt tab" text-anchor="start">6.4 × 10¹⁴</text>
-<line x1="518.81" y1="98" x2="518.81" y2="332" stroke="#2FD1A4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 4"/>
-<text x="512.81" y="82" class="nt tab" text-anchor="end">needed since the oldest solids ≥ 2.0 × 10¹³ (frontier)</text>
-<text x="512.81" y="96" class="zh" text-anchor="end">自最老的固体以来所需（边界之外）</text>
+<line x1="518.8" y1="98" x2="518.8" y2="332" stroke="#2FD1A4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="512.8" y="82" class="nt tab" text-anchor="end">needed since the oldest solids ≥ 2.0 × 10¹³ (frontier)</text>
+<text x="512.8" y="96" class="zh" text-anchor="end">自最老的固体以来所需（边界之外）</text>
 <text x="24" y="392" class="nt" text-anchor="start">Only fusion reaches the dashed line. The line is not certain: it needs the Sun&#x27;s mass (laboratory G, E),</text>
 <text x="24" y="407" class="nt" text-anchor="start">its age (Z13&#x27;s solids, E) and isotropy (H). So elimination v1 excludes nothing yet, and the target stays open.</text>
 <text x="24" y="422" class="zh" text-anchor="start">只有聚变能到达虚线。虚线不是确定的：它需要太阳的质量（实验室的 G，E）、年龄（Z13，E）</text>

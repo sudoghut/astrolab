@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T07:45:47+00:00",
+ "generated_at": "2026-12-29T11:53:23+00:00",
  "levels": [
   "L0",
   "L1",
@@ -2181,6 +2181,33 @@
      "log10_min": -9.698970004336019,
      "log10_max": -4.823908740944319,
      "note": "a crystal from the Jack Hills of Western Australia (Earth's radius) and meteorites from the asteroid belt (about 2-3.3 AU); the result is a time, not a distance",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "none"
+     ],
+     "survey": null,
+     "targets": []
+    }
+   }
+  },
+  {
+   "id": "017-z14-the-sun",
+   "title": "Zero-assumption Z14 · The Sun",
+   "title_zh": "零预设 Z14 · 太阳",
+   "level": "L4",
+   "status": "active",
+   "question": "From the Sun's measured irradiance at the Earth and its measured angular size, the scale of the Solar System and the Sun's GM earned in Z11-Z12, the ages of Z13, and laboratory laws of radiation and of reaction energies, without assuming any model of the Sun: how bright, how large and how hot is the Sun, which sources of its energy can be excluded, and which assumptions does each answer still stand on?",
+   "question_zh": "只用在地球上测得的太阳辐照度与太阳的视大小、Z11–Z12 挣得的太阳系尺度与太阳的 GM、Z13 的年龄，以及实验室的辐射定律与反应能量，不假定任何太阳模型：太阳有多亮、多大、多热？它的能源可以排除哪些？每个答案还依赖哪些假设？",
+   "claims": [],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": -7.522878745280337,
+     "log10_max": -5.309803919971486,
+     "note": "the Sun's radius (about 7 x 10^5 km) to the Earth's distance from it (1 AU); the light measured at 1 AU",
      "default": false
     },
     "sky": {
