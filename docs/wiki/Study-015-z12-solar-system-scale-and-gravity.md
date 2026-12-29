@@ -418,9 +418,9 @@ Not known from this chapter: the masses in kilograms, which need the laboratory 
 
 ## 13. Dialogue with research · 与研究的对话
 
-**D1 · Modern ephemerides (Park et al. 2021, DE440; IAU 2012 B2; IAU 2009 mass ratios). Verdict: proved.** Modern ephemerides fit relativistic dynamics to radar and spacecraft ranging, VLBI and lunar laser ranging, and give the AU as 149 597 870.7 km (now a defined constant) and GM☉ = 1.32712440041 × 10¹¹ km³ s⁻². Every one of these values, and the IAU 2009 mass ratios of all eight planets by both routes, lies inside our intervals. Our intervals are wide; theirs rest on ranging and relativity, which this chapter does not use.
+**D1 · Modern ephemerides (Park et al. 2021, DE440; IAU 2012 B2; IAU 2009 mass ratios). Verdict: proved.** Modern ephemerides fit relativistic dynamics to radar and spacecraft ranging, VLBI and lunar laser ranging, and give the AU as 149 597 870.7 km (now a defined constant) and GM☉ = 1.32712440041 × 10¹¹ km³ s⁻² (DE442, the 2024 update described in [Z11 section 8.1](Study-014-z11-sky-geometry-and-time), gives the same digits). Every one of these values, and the IAU 2009 mass ratios of all eight planets by both routes, lies inside our intervals. Our intervals are wide; theirs rest on ranging and relativity, which this chapter does not use.
 
-**D1 · 现代历表（Park 等 2021，DE440；IAU 2012 B2；IAU 2009 质量比）。结论：证明。** 现代历表把相对论动力学拟合到雷达与航天器测距、VLBI 与月球激光测距上，给出天文单位 149 597 870.7 km（现在是定义常数）与 GM☉ = 1.32712440041 × 10¹¹ km³ s⁻²。这些值，以及两条路线下八颗行星的 IAU 2009 质量比，全部落在我们的区间内。我们的区间宽；它们的区间依靠测距与相对论，而本章两者都不用。
+**D1 · 现代历表（Park 等 2021，DE440；IAU 2012 B2；IAU 2009 质量比）。结论：证明。** 现代历表把相对论动力学拟合到雷达与航天器测距、VLBI 与月球激光测距上，给出天文单位 149 597 870.7 km（现在是定义常数）与 GM☉ = 1.32712440041 × 10¹¹ km³ s⁻²（2024 年的更新版 DE442 给出相同的各位数字，见 [Z11 第 8.1 节](Study-014-z11-sky-geometry-and-time)）。这些值，以及两条路线下八颗行星的 IAU 2009 质量比，全部落在我们的区间内。我们的区间宽；它们的区间依靠测距与相对论，而本章两者都不用。
 
 **D2 · The Hipparcos frame (Kovalevsky et al. 1997). Verdict: extended.** Hipparcos tied its star frame to quasars to 0.25 mas (0.000 25″) per year in rotation. W1J00 and W2J00 are referred to Hipparcos; our dynamical bound, 0.527″ per year (0.5262″ before rounding up), is 0.5262″ / 0.000 25″ = 2105 times looser but reaches the same property of the frame from the planets alone, with no quasars and no assumption that distant galaxies do not turn.
 
