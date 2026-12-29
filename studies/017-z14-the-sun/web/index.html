@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-title-zh="TODO: 中文标题">
+<html lang="en" data-title-zh="零预设 Z14 · 太阳">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,24 +8,219 @@
      use i18n.L(en, zh) for generated HTML and i18n.t(en, zh) + i18n.onLangChange for plain text / charts. -->
 <script src="../../../atlas/web/i18n.js"></script>
 <link rel="stylesheet" href="../../../atlas/web/base.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+  .stat { border: 1px solid #ccc4; border-radius: 6px; padding: .5rem .7rem; }
+  .stat b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .ok { color: #2a9d55; } .fr { color: #d9822b; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { text-align: left; padding: .25rem .4rem; border-bottom: 1px solid #ccc4; vertical-align: top; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: .75rem; border-radius: 3px; padding: 0 .3rem; border: 1px solid #8886; }
+  .cls-M, .cls-O, .cls-L, .cls-DER { background: #2a9d5522; }
+  .cls-E, .cls-H { background: #d9822b33; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .ctl label { display: block; font-size: .88rem; margin: .35rem 0; }
+  .ctl input[type=range] { width: 220px; vertical-align: middle; }
+  svg text { font-size: 11px; fill: currentColor; }
+  ol.chain li { margin-bottom: .45rem; }
+</style>
 </head>
 <body>
 <main>
-  <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / 017-z14-the-sun</p>
-  <h1><span class="en">Zero-assumption Z14 · The Sun</span><span class="zh">TODO: 中文标题</span></h1>
-  <p class="muted"><span class="en">Replace this page freely: design whatever this question needs (visualization, interactive analysis, several pages). It does not have to follow the Atlas. Data comes from <code>../results/*.json</code>.</span><span class="zh">可以完全替换本页面：按研究问题的需要来设计（可视化、交互式分析、多个页面），不必遵循 Atlas 的样式。数据来自 <code>../results/*.json</code>。</span></p>
-  <pre id="out"><span class="en">loading…</span><span class="zh">加载中……</span></pre>
+  <p class="crumb"><a href="../../../atlas/web/">Atlas</a> / <a href="../../013-z00-zero-assumption-framework/web/">Z00</a> / <a href="../../016-z13-scale-of-time/web/">Z13</a> / 017-z14-the-sun</p>
+  <h1><span class="en">Zero-assumption Z14 · The Sun</span><span class="zh">零预设 Z14 · 太阳</span></h1>
+  <p><span class="en">The daily total solar irradiance of two spacecraft radiometers (SORCE TIM and TSIS-1 TIM) and the measured angular radius of the Sun's disc, read with laboratory physics only up to where the laboratory has tested it. No model of the Sun's interior, no age, nothing about what powers it: the chapter bounds how bright the disc is, how big the Sun is and how much power it sends, then asks what could supply that power, and says which candidates it can exclude and which it cannot yet.</span><span class="zh">把两台航天器辐射计（SORCE TIM 与 TSIS-1 TIM）的逐日太阳总辐照度和测得的日面角半径，只用实验室检验到的范围之内的物理来读。不用太阳内部的模型，不用年龄，不对给它供能的东西作任何假定：本章界定日面有多亮、太阳有多大、它发出多少功率，然后问什么能提供这个功率，并说明哪些候选能排除、哪些还不能。</span></p>
+
+  <p class="muted"><span class="en"><b>Units.</b> F in W m⁻² at the Earth's mean distance (1 au); α in arcseconds (″); intensity in W m⁻² sr⁻¹; the year is 365.25 days. σ = 5.670374419 × 10⁻⁸ W m⁻² K⁻⁴.</span><span class="zh"><b>单位。</b>F 以地球平均距离（1 au）处的 W m⁻² 计；α 以角秒（″）计；强度以 W m⁻² sr⁻¹ 计；年为 365.25 天。σ = 5.670374419 × 10⁻⁸ W m⁻² K⁻⁴。</span></p>
+
+  <section class="card">
+    <h2><span class="en">Result</span><span class="zh">结果</span></h2>
+    <div class="stats" id="stats"><span class="en">loading…</span><span class="zh">加载中……</span></div>
+    <p class="muted" id="gates"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">The chain</span><span class="zh">推理链</span></h2>
+    <ol class="chain">
+      <li><span class="en"><b>Irradiance</b> (<span class="tag cls-O">O</span> SORCE TIM, TSIS-1 TIM): every valid day at 5σ plus a 5.0 W m⁻² floor for the radiometers' absolute scale.</span><span class="zh"><b>辐照度</b>（<span class="tag cls-O">O</span> SORCE TIM、TSIS-1 TIM）：每个有效日取 5σ，再加上辐射计绝对刻度的 5.0 W m⁻² 下限。</span></li>
+      <li><span class="en"><b>Angular radius</b> (<span class="tag cls-O">O</span> cited): astrolabe, heliometer, eclipses and transits, 959.01–959.94″, at 5σ plus 0.50″.</span><span class="zh"><b>角半径</b>（<span class="tag cls-O">O</span> 引用）：等高仪、量日仪、日食与凌日，959.01–959.94″，取 5σ 再加 0.50″。</span></li>
+      <li><span class="en"><b>Brightness</b> (<span class="tag cls-L">L</span> K05, <span class="tag cls-M">M</span> proved in Lean): the disc delivers at most I_max π sin²α, so its brightest part sends at least F / (π sin²α), with no distance in it. A thermal emitter at 1357.77 K, the top of the laboratory's tested domain, sends at most σT⁴/π: 323 times less. So part of the Sun is hotter than any tested laboratory body, or its light is not thermal.</span><span class="zh"><b>亮度</b>（<span class="tag cls-L">L</span> K05，<span class="tag cls-M">M</span> 在 Lean 中证明）：日面至多送来 I_max π sin²α，所以它最亮的部分每球面度至少发出 F / (π sin²α)，其中没有距离。温度为 1357.77 K（实验室检验过的适用域上端）的热发射体至多发出 σT⁴/π：少 323 倍。所以太阳的一部分比任何检验过的实验室物体都热，或者它的光不是热辐射。</span></li>
+      <li><span class="en"><b>Size and power</b> (<span class="tag cls-DER">DER</span> Z12's distance): R = a sin α, L_iso = 4π a² F. That L_iso is the total power needs the Sun to shine alike in every direction (<span class="tag cls-H">H</span>).</span><span class="zh"><b>大小与功率</b>（<span class="tag cls-DER">DER</span> Z12 的距离）：R = a sin α，L_iso = 4π a² F。要说 L_iso 就是总功率，需要太阳在每个方向上一样亮（<span class="tag cls-H">H</span>）。</span></li>
+      <li><span class="en"><b>Energy account</b> (<span class="tag cls-L">L</span> K06): chemistry gives at most 10⁹ J/kg, so at most 223 000 years with the laboratory G (<span class="tag cls-E">E</span>, as a disjunct); infall needs at least 1.32 × 10¹⁵ kg every second; contraction without a structure has no upper bound. Elimination v1 cannot yet exclude any of them: the nuclear target stays in resolution.</span><span class="zh"><b>能量账</b>（<span class="tag cls-L">L</span> K06）：化学每千克至多 10⁹ J，用实验室的 G（<span class="tag cls-E">E</span>，作为析取支）至多维持 223 000 年；下落每秒至少需要 1.32 × 10¹⁵ kg；没有结构时收缩没有上限。排除法 v1 还排除不了其中任何一个：核能这一目标仍在解析之中。</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">23.8 years of the Sun's irradiance</span><span class="zh">23.8 年的太阳辐照度</span></h2>
+    <svg id="tchart" width="100%" height="270" viewBox="0 0 720 270" role="img"></svg>
+    <p class="muted"><span class="en">Daily irradiance at 1 au: SORCE (blue) and TSIS-1 (gold). The shaded band is the certain interval of z14.tsi, which every day's 5σ interval plus the floor lies inside. Hover a point for the day.</span><span class="zh">1 au 处的逐日辐照度：SORCE（蓝）与 TSIS-1（金）。阴影带是 z14.tsi 的确定区间，每天的 5σ 区间加上下限都落在其中。把鼠标放在点上看那一天。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Read the Sun yourself (exploration, does not change the results)</span><span class="zh">自己读太阳（探索，不改变结果）</span></h2>
+    <div class="row">
+      <div class="ctl">
+        <label><span class="en">F, W m⁻²</span><span class="zh">F，W m⁻²</span> <input type="range" id="f" min="1300" max="1420" step="0.1"> <b id="fv"></b></label>
+        <label><span class="en">α, arcsec</span><span class="zh">α，角秒</span> <input type="range" id="al" min="940" max="980" step="0.01"> <b id="alv"></b></label>
+        <label><span class="en">top of the tested domain T_lab, K</span><span class="zh">适用域上端 T_lab，K</span> <input type="range" id="tl" min="500" max="7000" step="1"> <b id="tlv"></b></label>
+        <label><span class="en">store per kg, J</span><span class="zh">每千克储能，J</span> <input type="range" id="ep" min="6" max="15" step="0.05"> <b id="epv"></b></label>
+        <label><button id="reset" type="button"><span class="en">back to the stated ends</span><span class="zh">回到陈述的端点</span></button></label>
+      </div>
+      <div id="reader" style="min-width:300px"></div>
+    </div>
+    <p class="muted"><span class="en">The values here are taken as exact; the stated bounds use the least favourable ends of each interval. Lifetime uses the upper end of the mass (laboratory G, beyond the frontier) and the lower end of L_iso.</span><span class="zh">这里把输入当作精确的；陈述的界限用的是每个区间最不利的一端。寿命用质量的上端（实验室的 G，在边界之外）与 L_iso 的下端。</span></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">The energy account</span><span class="zh">能量账</span></h2>
+    <div id="energy"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Dialogue and exploration</span><span class="zh">对话与探索</span></h2>
+    <div id="dialogue"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="en">Ledger</span><span class="zh">账本</span></h2>
+    <div id="ledger"></div>
+  </section>
+
   <section id="skylinks" class="card" hidden></section>
 </main>
 <script src="../../../atlas/web/skylinks.js"></script>
 <script>
-fetch('../results/summary.json')
-  .then(r => { if (!r.ok) throw new Error(`results/summary.json: HTTP ${r.status}`); return r.json(); })
-  .then(d => { document.getElementById('out').textContent = JSON.stringify(d, null, 2); })
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const SIGMA = 5.670374419e-8, YEAR = 365.25 * 86400;
+let SUM, SUN, DAY, LED, EXP, DLG;
+const sci = (x, n = 3) => { if (!isFinite(x)) return '—'; const [m, e] = x.toExponential(n - 1).split('e'); return `${m} × 10${(+e).toString().replace(/-/, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`; };
+const jdYear = jd => 2000 + (jd - 2451545.0) / 365.25;
+const jdDate = jd => new Date((jd - 2440587.5) * 86400000).toISOString().slice(0, 10);
+
+function stats() {
+  const s = SUM;
+  const items = [
+    [i18n.L('irradiance at 1 au, every valid day', '1 au 处的辐照度，每个有效日'), `${s.F[0]}–${s.F[1]} W m⁻²`, i18n.L(`${SUN.n_days} days, ${SUN.first} to ${SUN.last}`, `${SUN.n_days} 天，${SUN.first} 至 ${SUN.last}`), 'ok'],
+    [i18n.L('angular radius', '角半径'), `${s.alpha_arcsec[0]}–${s.alpha_arcsec[1]}″`, i18n.L('cited, at 5σ plus 0.50″', '引用，取 5σ 加 0.50″'), 'ok'],
+    [i18n.L('hotter than the laboratory', '比实验室更热'), `${(SUN.intensity_lo / SUN.intensity_lab).toFixed(0)}×`, i18n.L('the disc outshines a 1357.77 K emitter; or the light is not thermal', '日面比 1357.77 K 的发射体亮；或者光不是热辐射'), 'ok'],
+    [i18n.L('radius', '半径'), `${(+s.R_km[0]).toLocaleString()}–${(+s.R_km[1]).toLocaleString()} km`, i18n.L('or the distance then lay outside Z12\'s interval', '或者当时的距离在 Z12 的区间之外'), 'ok'],
+    [i18n.L('isotropic-equivalent power', '各向同性等效功率'), `${sci(+s.L_iso[0])}–${sci(+s.L_iso[1])} W`, i18n.L('the total power needs isotropy (H)', '总功率需要各向同性（H）'), 'ok'],
+    [i18n.L('chemistry could last at most', '化学至多能维持'), `${(+s.t_chem_yr).toLocaleString()} ${i18n.L('yr', '年')}`, i18n.L('or the laboratory G fails for the Sun, or the power is lower', '或者实验室的 G 对太阳不成立，或者功率更低'), 'ok'],
+    [i18n.L('infall would need at least', '下落至少需要'), `${sci(+s.mdot)} kg s⁻¹`, i18n.L('no G needed', '不需要 G'), 'ok'],
+    [i18n.L('brightness temperature', '亮温度'), `${s.T_b[0]}–${s.T_b[1]} K`, i18n.L('frontier: Planck\'s law above its tested domain (E)', '边界：普朗克定律用在检验过的适用域之上（E）'), 'fr'],
+    [i18n.L('what powers the Sun', '什么给太阳供能'), i18n.L('in resolution', '解析中'), i18n.L('elimination v1 excludes no cell yet', '排除法 v1 还没有排除任何一格'), 'fr'],
+  ];
+  document.getElementById('stats').innerHTML = items.map(([a, b, c, cl]) =>
+    `<div class="stat">${a}<b class="${cl}">${b}</b><span class="muted">${c}</span></div>`).join('');
+  document.getElementById('gates').innerHTML = i18n.L(
+    `Method checks ${SUM.checks_pass ? 'pass' : 'FAIL'}; ledger ${SUM.ledger_ok ? 'consistent' : 'has problems'}. Needed per kg since the oldest solids (frontier): ${sci(+SUM.e_spec)} J.`,
+    `方法核查${SUM.checks_pass ? '通过' : '未通过'}；账本${SUM.ledger_ok ? '一致' : '有问题'}。自最老的固体以来每千克所需（边界之外）：${sci(+SUM.e_spec)} J。`);
+}
+
+function tchart() {
+  const L = 56, R = 710, T = 12, B = 222, lo = 1348, hi = 1372, y0 = 2003, y1 = 2027;
+  const X = y => L + (R - L) * (y - y0) / (y1 - y0), Y = v => T + (B - T) * (hi - v) / (hi - lo);
+  let g = `<rect x="${L}" width="${R - L}" y="${Y(SUN.F[1])}" height="${Y(SUN.F[0]) - Y(SUN.F[1])}" fill="#2a9d5518"/>`;
+  for (let v = 1350; v <= 1370; v += 5) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#8884" stroke-width="0.6"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let y = 2004; y <= 2026; y += 2) g += `<text x="${X(y)}" y="${B + 16}" text-anchor="middle">${y}</text>`;
+  g += `<text x="${(L + R) / 2}" y="${B + 34}" text-anchor="middle">${i18n.t('year', '年')}</text>`;
+  for (const [jd, inst, f, u] of DAY.rows) {
+    const col = inst === 'SORCE' ? '#4a7fd4' : '#d4a72c';
+    g += `<circle cx="${X(jdYear(jd)).toFixed(1)}" cy="${Y(f).toFixed(1)}" r="1.1" fill="${col}"><title>${jdDate(jd)} ${inst}: ${f.toFixed(2)} ± ${u.toFixed(2)}</title></circle>`;
+  }
+  g += `<text x="${R - 4}" y="${Y(SUN.F[1]) - 3}" text-anchor="end" class="ok">${i18n.t('z14.tsi, certain', 'z14.tsi，确定')}</text>`;
+  document.getElementById('tchart').innerHTML = g;
+}
+
+function reader() {
+  const f = +document.getElementById('f').value, al = +document.getElementById('al').value;
+  const tl = +document.getElementById('tl').value, ep = Math.pow(10, +document.getElementById('ep').value);
+  document.getElementById('fv').textContent = f.toFixed(1);
+  document.getElementById('alv').textContent = al.toFixed(2);
+  document.getElementById('tlv').textContent = tl;
+  document.getElementById('epv').textContent = sci(ep, 2);
+  const s = Math.sin(al / 3600 * Math.PI / 180), I = f / (Math.PI * s * s), Ilab = SIGMA * tl ** 4 / Math.PI;
+  const Tb = Math.pow(Math.PI * I / SIGMA, 0.25), Llo = SUN.L_iso[0] * f / SUN.F[0];
+  const life = ep * SUN.m_kg[1] / Llo / YEAR, need = SUN.e_spec * Llo / SUN.L_iso[0];
+  document.getElementById('reader').innerHTML = `<table>
+    <tr><td>${i18n.L('mean disc intensity F/(π sin²α)', '日面平均强度 F/(π sin²α)')}</td><td class="n">${sci(I)} W m⁻² sr⁻¹</td></tr>
+    <tr><td>${i18n.L('most a thermal emitter at T_lab sends', 'T_lab 的热发射体至多发出')}</td><td class="n">${sci(Ilab)} W m⁻² sr⁻¹</td></tr>
+    <tr><td>${i18n.L('hotter than T_lab?', '比 T_lab 热？')}</td><td class="n"><b class="${I > Ilab ? 'ok' : 'fr'}">${I > Ilab ? i18n.L(`yes, ${(I / Ilab).toFixed(1)}×`, `是，${(I / Ilab).toFixed(1)} 倍`) : i18n.L('not shown', '不能断定')}</b></td></tr>
+    <tr><td>${i18n.L('brightness temperature (frontier)', '亮温度（边界之外）')}</td><td class="n">${Tb.toFixed(0)} K</td></tr>
+    <tr><td>${i18n.L('store lasts at most (at L_lo, M_hi)', '储能至多维持（L_lo、M_hi）')}</td><td class="n">${sci(life)} ${i18n.L('yr', '年')}</td></tr>
+    <tr><td>${i18n.L('needed per kg since the oldest solids', '自最老的固体以来每千克所需')}</td><td class="n">${sci(need)} J</td></tr></table>`;
+}
+
+function energy() {
+  const m = SUN.m_kg[1], l = SUN.L_iso[0], e = SUN.e_spec;
+  const rows = [
+    ['C1', i18n.L('chemistry, K06 ceiling', '化学，K06 上限'), SUN.params.eps_chem],
+    ['C1', i18n.L('chemistry, H₂ bond', '化学，H₂ 的键'), SUN.h2_chem_per_kg],
+    ['C2', i18n.L(`contraction, polytrope n = ${SUN.params.polytrope_n} (H)`, `收缩，多方指数 n = ${SUN.params.polytrope_n}（H）`), SUN.grav_per_kg],
+    ['C3', i18n.L('infall onto the surface, per kg fallen', '落到表面上，每落下一千克'), SUN.gm[1] / SUN.R_m[0]],
+    ['C4', i18n.L('fusion of hydrogen into helium (target)', '氢聚变为氦（目标）'), SUN.fusion_per_kg],
+  ];
+  const cells = (LED.entries.find(x => x.id === 'z14.energy_source').resolution || {}).cells || [];
+  const why = c => (cells.find(x => x.cell.startsWith(c)) || {}).missing;
+  document.getElementById('energy').innerHTML = `<table><tr><th>${i18n.L('cell', '格')}</th><th>${i18n.L('mechanism', '机制')}</th><th>J kg⁻¹</th>
+    <th>${i18n.L('lasts (yr)', '维持（年）')}</th><th>${i18n.L('share of needed', '占所需')}</th><th>${i18n.L('status (v1)', '状态（v1）')}</th></tr>` +
+    rows.map(([c, n, pk]) => `<tr><td>${c}</td><td>${n}</td><td class="n">${sci(pk)}</td><td class="n">${c === 'C3' ? '—' : sci(pk * m / l / YEAR)}</td>
+      <td class="n">${c === 'C3' ? '—' : sci(pk / e, 2)}</td><td>${c === 'C4' ? `<span class="fr">${i18n.L('target', '目标')}</span>` :
+      `<span class="fr" title="${esc(why(c) || '')}">${i18n.L('not excluded', '未排除')}</span>`}</td></tr>`).join('') +
+    `</table><p class="muted">${i18n.L('Lifetimes and shares use the mass from the laboratory G (beyond the frontier) and the Sun\'s age bound from Z13 (beyond the frontier); hover a status for what an exclusion still needs.',
+      '寿命与比例用的是由实验室的 G 得到的质量（在边界之外）与 Z13 的太阳年龄下限（在边界之外）；把鼠标放在状态上，看排除还缺什么。')}</p>`;
+}
+
+const VERDICT = x => ({extended: i18n.L('extended', '扩展'), proved: i18n.L('proved', '证明'), refuted: i18n.L('refuted', '证伪'), beyond_frontier: i18n.L('beyond the frontier', '在边界之外')}[x] || esc(x));
+
+function dialogue() {
+  const v = id => LED.entries.find(e => e.id === id);
+  const card = (id, title) => { const e = v(id); return `<div class="card" style="margin:.6em 0"><h3>${title} · <span class="${e.verdict === 'refuted' ? 'fr' : 'ok'}">${VERDICT(e.verdict)}</span></h3>
+    <p>${i18n.L(esc(e.statement), esc(e.statement_zh))}</p></div>`; };
+  const x1 = EXP.x1_isotropy, x2 = EXP.x2_records;
+  const x1t = Object.entries(x1).map(([k, r]) => `${k}: b₁ = ${r.b1.toFixed(3)} ± ${r.s_b1.toFixed(3)} W m⁻², ${i18n.L('north–south difference at 5σ ≤', '5σ 下南北差 ≤')} ${r.ns_diff_5s_wm2.toFixed(2)} W m⁻² (${sci(r.ns_diff_rel_5s, 2)})`).join('<br>');
+  const x2t = x2.records.map(r => `<tr><td>${i18n.L(esc(r.name), esc(r.name_zh))}</td><td class="n">${r.years.toFixed(1)}</td><td class="n">${sci(r.frac_of_t_chem, 2)}</td><td>${i18n.L(esc(r.needs), esc(r.needs_zh))}</td></tr>`).join('');
+  document.getElementById('dialogue').innerHTML =
+    card('z14.dlg_radio_radius', i18n.L('D1 · the radio radius', 'D1 · 射电半径')) + card('z14.dlg_neutrino_luminosity', i18n.L('D2 · the neutrino luminosity', 'D2 · 中微子光度')) +
+    `<div class="card" style="margin:.6em 0"><h3>${i18n.L('X1 · is the Sun as bright from its north as from its south?', 'X1 · 从太阳的北边看和从南边看一样亮吗？')}</h3><p>${x1t}</p>
+      <p class="muted">${i18n.L('Residual from an 81-day running median regressed on sin B₀ (B₀ within ±7.25°); σ inflated for day-to-day correlation. Reported only: it says nothing about directions far from the ecliptic.',
+        '81 天滑动中位数之外的残差对 sin B₀ 回归（B₀ 在 ±7.25° 之内）；σ 按逐日相关放大。只报告：它对远离黄道的方向什么也说不了。')}</p></div>
+    <div class="card" style="margin:.6em 0"><h3>${i18n.L('X2 · how long is the record of the Sun\'s power?', 'X2 · 太阳功率的记录有多长？')}</h3>
+      <table><tr><th>${i18n.L('record', '记录')}</th><th>${i18n.L('years', '年')}</th><th>${i18n.L('fraction of t_chem', '占 t_chem')}</th><th>${i18n.L('what it needs', '它需要什么')}</th></tr>${x2t}</table></div>`;
+}
+
+function ledger() {
+  const rows = LED.entries.map(e => `<tr><td><code>${esc(e.id)}</code></td>
+    <td>${e.kind === 'certain' ? `<b class="ok">${i18n.L('certain', '确定')}</b>` : e.kind === 'dialogue_verdict' ? `<span class="muted">${i18n.L('dialogue', '对话')} · ${VERDICT(e.verdict)}</span>` : `<span class="fr">${esc(e.kind)}${e.frontier ? ' · ' + esc(e.frontier) : ''}</span>`}</td>
+    <td>${i18n.L(esc(e.statement), esc(e.statement_zh))}</td>
+    <td>${e.inputs.map(x => `<span class="tag cls-${esc(x.class)}" title="${esc(x.what || x.ref || '')}">${esc(x.class)}</span>`).join(' ')}</td>
+    <td>${e.lean ? `<code>${esc(e.lean)}</code>` : ''}</td></tr>`).join('');
+  document.getElementById('ledger').innerHTML = `<table><tr><th>${i18n.L('entry', '条目')}</th><th>${i18n.L('kind', '类型')}</th>
+    <th>${i18n.L('statement', '陈述')}</th><th>${i18n.L('inputs', '输入')}</th><th>Lean</th></tr>${rows}</table>`;
+}
+
+function setDefaults() {
+  document.getElementById('f').value = SUN.F[0];
+  document.getElementById('al').value = SUN.alpha_arcsec[1];
+  document.getElementById('tl').value = SUN.params.t_lab;
+  document.getElementById('ep').value = Math.log10(SUN.params.eps_chem);
+}
+
+function render() { if (!SUM) return; stats(); tchart(); reader(); energy(); dialogue(); ledger(); }
+
+Promise.all(['summary', 'sun', 'tsi_daily', 'ledger', 'exploration'].map(n => fetch(`../results/${n}.json`).then(r => {
+  if (!r.ok) throw new Error(`results/${n}.json: HTTP ${r.status}`); return r.json(); })))
+  .then(([s, u, d, l, x]) => {
+    SUM = s; SUN = u; DAY = d; LED = l; EXP = x;
+    setDefaults();
+    for (const id of ['f', 'al', 'tl', 'ep']) document.getElementById(id).addEventListener('input', reader);
+    document.getElementById('reset').addEventListener('click', () => { setDefaults(); reader(); });
+    render();
+    i18n.onLangChange(render);
+  })
   .catch(e => {
-    const msg = String(e).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
-    // Both languages in the DOM, so the message follows later language switches.
-    document.getElementById('out').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + msg;
+    document.getElementById('stats').innerHTML = i18n.L('Could not load results (run the study first?) or render them: ', '无法加载或显示结果（是否已运行研究？）：') + esc(e);
   });
 </script>
 </body>

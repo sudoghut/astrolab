@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" width="720" height="446" role="img" aria-labelledby="t d">
+<title id="t">The energy account per kilogram</title>
+<desc id="d">Horizontal log bars: chemistry about 10 to the 9 joules per kilogram, contraction and infall about 10 to the 11, fusion 6.4 times 10 to the 14; the energy needed since the oldest solids, 2 times 10 to the 13, is reached only by fusion.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="445" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">Joules per kilogram: what each source can give, and what the Sun has needed</text><text x="24" y="46" class="zh" text-anchor="start">每千克焦耳：每种来源能给多少，太阳需要了多少</text>
+<line x1="280" y1="104" x2="280" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="280" y="348" class="nt tab" text-anchor="middle">10⁸</text>
+<line x1="325" y1="104" x2="325" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="325" y="348" class="nt tab" text-anchor="middle">10⁹</text>
+<line x1="370" y1="104" x2="370" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="370" y="348" class="nt tab" text-anchor="middle">10¹⁰</text>
+<line x1="415" y1="104" x2="415" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="415" y="348" class="nt tab" text-anchor="middle">10¹¹</text>
+<line x1="460" y1="104" x2="460" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="460" y="348" class="nt tab" text-anchor="middle">10¹²</text>
+<line x1="505" y1="104" x2="505" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="505" y="348" class="nt tab" text-anchor="middle">10¹³</text>
+<line x1="550" y1="104" x2="550" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="550" y="348" class="nt tab" text-anchor="middle">10¹⁴</text>
+<line x1="595" y1="104" x2="595" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="595" y="348" class="nt tab" text-anchor="middle">10¹⁵</text>
+<line x1="640" y1="104" x2="640" y2="332" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="640" y="348" class="nt tab" text-anchor="middle">10¹⁶</text>
+<text x="24" y="126" class="nt" text-anchor="start">C1 chemistry, H₂ bond</text><text x="24" y="141" class="zh" text-anchor="start">化学，H₂ 的键</text>
+<rect x="280" y="116" width="14.9" height="16" rx="3" fill="#41557C" fill-opacity="0.9"/>
+<text x="300.9" y="129" class="nt tab" text-anchor="start">2.1 × 10⁸</text>
+<text x="24" y="170" class="nt" text-anchor="start">C1 chemistry, K06 ceiling</text><text x="24" y="185" class="zh" text-anchor="start">化学，K06 上限</text>
+<rect x="280" y="160" width="45" height="16" rx="3" fill="#41557C" fill-opacity="0.9"/>
+<text x="331" y="173" class="nt tab" text-anchor="start">1.0 × 10⁹</text>
+<text x="24" y="214" class="nt" text-anchor="start">C2 contraction, polytrope n = 3 (H)</text><text x="24" y="229" class="zh" text-anchor="start">收缩，多方指数 3（H）</text>
+<rect x="280" y="204" width="145.55" height="16" rx="3" fill="#41557C" fill-opacity="0.9"/>
+<text x="431.55" y="217" class="nt tab" text-anchor="start">1.7 × 10¹¹</text>
+<text x="24" y="258" class="nt" text-anchor="start">C3 infall, per kg fallen</text><text x="24" y="273" class="zh" text-anchor="start">下落，每落下一千克</text>
+<rect x="280" y="248" width="151.17" height="16" rx="3" fill="#41557C" fill-opacity="0.9"/>
+<text x="437.17" y="261" class="nt tab" text-anchor="start">2.3 × 10¹¹</text>
+<text x="24" y="302" class="nt" text-anchor="start">C4 fusion, H → He</text><text x="24" y="317" class="zh" text-anchor="start">聚变，氢 → 氦</text>
+<rect x="280" y="292" width="306.27" height="16" rx="3" fill="#F2B53A" fill-opacity="0.9"/>
+<text x="592.27" y="305" class="nt tab" text-anchor="start">6.4 × 10¹⁴</text>
+<line x1="518.81" y1="98" x2="518.81" y2="332" stroke="#2FD1A4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="512.81" y="82" class="nt tab" text-anchor="end">needed since the oldest solids ≥ 2.0 × 10¹³ (frontier)</text>
+<text x="512.81" y="96" class="zh" text-anchor="end">自最老的固体以来所需（边界之外）</text>
+<text x="24" y="392" class="nt" text-anchor="start">Only fusion reaches the dashed line. The line is not certain: it needs the Sun&#x27;s mass (laboratory G, E),</text>
+<text x="24" y="407" class="nt" text-anchor="start">its age (Z13&#x27;s solids, E) and isotropy (H). So elimination v1 excludes nothing yet, and the target stays open.</text>
+<text x="24" y="422" class="zh" text-anchor="start">只有聚变能到达虚线。虚线不是确定的：它需要太阳的质量（实验室的 G，E）、年龄（Z13，E）</text>
+<text x="24" y="438" class="zh" text-anchor="start">与各向同性（H）。所以排除法 v1 还排除不了任何一格，目标仍然开放。</text>
+</svg>
