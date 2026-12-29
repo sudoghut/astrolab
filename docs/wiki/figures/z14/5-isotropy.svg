@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="t d">
+<title id="t">Irradiance against the Earth&#x27;s heliographic latitude</title>
+<desc id="d">Binned residual irradiance against sine of B0 for SORCE and TSIS-1; both slopes are consistent with zero, limiting a north-south brightness difference to about one part in ten thousand.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="451" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">Is the Sun as bright seen from its north as from its south? (X1)</text><text x="24" y="46" class="zh" text-anchor="start">从太阳的北边看和从南边看一样亮吗？（X1）</text>
+<line x1="84" y1="300" x2="690" y2="300" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="304" class="nt tab" text-anchor="end">-0.15</text>
+<line x1="84" y1="261.48" x2="690" y2="261.48" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="265.48" class="nt tab" text-anchor="end">-0.10</text>
+<line x1="84" y1="222.96" x2="690" y2="222.96" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="226.96" class="nt tab" text-anchor="end">-0.05</text>
+<line x1="84" y1="184.44" x2="690" y2="184.44" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="188.44" class="nt tab" text-anchor="end">0</text>
+<line x1="84" y1="145.93" x2="690" y2="145.93" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="149.93" class="nt tab" text-anchor="end">+0.05</text>
+<line x1="84" y1="107.41" x2="690" y2="107.41" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="76" y="111.41" class="nt tab" text-anchor="end">+0.10</text>
+<text x="153.92" y="318" class="nt tab" text-anchor="middle">-0.10</text>
+<text x="270.46" y="318" class="nt tab" text-anchor="middle">-0.05</text>
+<text x="387" y="318" class="nt tab" text-anchor="middle">0</text>
+<text x="503.54" y="318" class="nt tab" text-anchor="middle">+0.05</text>
+<text x="620.08" y="318" class="nt tab" text-anchor="middle">+0.10</text>
+<text x="387" y="336" class="nt" text-anchor="middle">sin B₀ (B₀: the Earth&#x27;s heliographic latitude) · sin B₀（地球的日面纬度）</text>
+<text x="24" y="72" class="nt" text-anchor="start">irradiance minus its 81-day running median, W m⁻² · 辐照度减去 81 天滑动中位数</text>
+<line x1="107.4" y1="167.78" x2="107.4" y2="207.77" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="107.4" cy="187.77" r="3.2" fill="#56B4E9"/>
+<line x1="170.13" y1="178.8" x2="170.13" y2="253.19" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="170.13" cy="215.99" r="3.2" fill="#56B4E9"/>
+<line x1="232.03" y1="196.35" x2="232.03" y2="281.52" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="232.03" cy="238.94" r="3.2" fill="#56B4E9"/>
+<line x1="292.69" y1="141.86" x2="292.69" y2="205.4" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="292.69" cy="173.63" r="3.2" fill="#56B4E9"/>
+<line x1="353.46" y1="133.86" x2="353.46" y2="199.64" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="353.46" cy="166.75" r="3.2" fill="#56B4E9"/>
+<line x1="414.46" y1="171.6" x2="414.46" y2="253.02" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="414.46" cy="212.31" r="3.2" fill="#56B4E9"/>
+<line x1="474.87" y1="156.29" x2="474.87" y2="237.55" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="474.87" cy="196.92" r="3.2" fill="#56B4E9"/>
+<line x1="535.75" y1="187.78" x2="535.75" y2="292.65" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="535.75" cy="240.22" r="3.2" fill="#56B4E9"/>
+<line x1="597.68" y1="180.65" x2="597.68" y2="300" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="597.68" cy="252.2" r="3.2" fill="#56B4E9"/>
+<line x1="660.6" y1="182.93" x2="660.6" y2="226.9" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="660.6" cy="204.92" r="3.2" fill="#56B4E9"/>
+<polyline points="84,193.33 107.31,194.93 130.62,196.49 153.92,197.99 177.23,199.43 200.54,200.82 223.85,202.16 247.15,203.45 270.46,204.68 293.77,205.85 317.08,206.97 340.38,208.04 363.69,209.06 387,210.02 410.31,210.92 433.62,211.77 456.92,212.57 480.23,213.32 503.54,214.01 526.85,214.64 550.15,215.23 573.46,215.76 596.77,216.23 620.08,216.65 643.38,217.02 666.69,217.33 690,217.59" fill="none" stroke="#56B4E9" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<line x1="114.01" y1="163.08" x2="114.01" y2="244.89" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="114.01" cy="203.98" r="3.2" fill="#F2B53A"/>
+<line x1="173.88" y1="130.06" x2="173.88" y2="262.53" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="173.88" cy="196.29" r="3.2" fill="#F2B53A"/>
+<line x1="239.73" y1="186.96" x2="239.73" y2="300" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="239.73" cy="283.1" r="3.2" fill="#F2B53A"/>
+<line x1="298.78" y1="127.77" x2="298.78" y2="266.68" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="298.78" cy="197.23" r="3.2" fill="#F2B53A"/>
+<line x1="358.99" y1="138.44" x2="358.99" y2="261.09" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="358.99" cy="199.77" r="3.2" fill="#F2B53A"/>
+<line x1="421.53" y1="128.12" x2="421.53" y2="292.33" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="421.53" cy="210.22" r="3.2" fill="#F2B53A"/>
+<line x1="480.87" y1="130.01" x2="480.87" y2="298.3" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="480.87" cy="214.15" r="3.2" fill="#F2B53A"/>
+<line x1="542.91" y1="113.73" x2="542.91" y2="242.37" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="542.91" cy="178.05" r="3.2" fill="#F2B53A"/>
+<line x1="604.23" y1="133.13" x2="604.23" y2="248.41" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="604.23" cy="190.77" r="3.2" fill="#F2B53A"/>
+<line x1="666.75" y1="171.18" x2="666.75" y2="258.91" stroke="#F2B53A" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="666.75" cy="215.05" r="3.2" fill="#F2B53A"/>
+<polyline points="84,204.73 107.31,206.19 130.62,207.53 153.92,208.75 177.23,209.84 200.54,210.8 223.85,211.63 247.15,212.34 270.46,212.92 293.77,213.38 317.08,213.71 340.38,213.91 363.69,213.99 387,213.94 410.31,213.76 433.62,213.46 456.92,213.03 480.23,212.48 503.54,211.8 526.85,210.99 550.15,210.06 573.46,209 596.77,207.81 620.08,206.5 643.38,205.06 666.69,203.49 690,201.8" fill="none" stroke="#F2B53A" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<circle cx="32" cy="372" r="3.5" fill="#56B4E9"/><text x="42" y="376" class="nt" text-anchor="start">SORCE: b₁ = -0.12 ± 0.09<tspan class="zh" dx="6">W m⁻²</tspan></text>
+<circle cx="372" cy="372" r="3.5" fill="#F2B53A"/><text x="382" y="376" class="nt" text-anchor="start">TSIS-1: b₁ = +0.01 ± 0.14<tspan class="zh" dx="6">W m⁻²</tspan></text>
+<text x="24" y="408" class="nt" text-anchor="start">Bins of sin B₀ with 2σ bars; dashed: the fitted slope b₁. At 5σ the north–south difference is at most</text>
+<text x="24" y="424" class="nt" text-anchor="start">0.14 (SORCE) and 0.18 (TSIS-1) W m⁻², about 10⁻⁴ of the irradiance.</text>
+<text x="24" y="442" class="zh" text-anchor="start">按 sin B₀ 分箱，2σ 误差棒；虚线为拟合斜率。5σ 下南北差约 10⁻⁴。只覆盖黄道附近 ±7.25° 的方向。</text>
+</svg>

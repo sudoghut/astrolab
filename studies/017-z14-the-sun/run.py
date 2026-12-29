@@ -495,9 +495,9 @@ def main(ctx):
                          grav_per_kg=grav_per_kg, fusion_per_kg=fusion, h2_chem_per_kg=H2_CHEM, t_solid_s=t_solid,
                          statement=st))
     # daily series, thinned to one row per day per instrument (for the web page and the dataset)
-    ctx.save("tsi_daily", dict(columns=["jd", "instrument", "tsi_1au", "u_1au", "tsi_true_earth"],
+    ctx.save("tsi_daily", dict(columns=["jd", "instrument", "tsi_1au", "u_1au", "tsi_true_earth", "sin_b0"],
                                rows=[[round(r_["jd"], 3), r_["instrument"], round(r_["f"], 4), round(r_["u"], 4),
-                                      round(r_["f_true"], 4)] for r_ in sorted(sorce + tsis_all, key=lambda q: q["jd"])],
+                                      round(r_["f_true"], 4), round(math.sin(heliographic_b0(r_["jd"])), 5)] for r_ in sorted(sorce + tsis_all, key=lambda q: q["jd"])],
                                provisional_jd=[round(r_["jd"], 3) for r_ in tsis_all if r_["provisional"]]))
     ctx.save("lean", lean)
     ctx.save("checks", chk)

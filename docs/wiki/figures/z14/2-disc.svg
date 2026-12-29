@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="t d">
+<title id="t">The disc integral and the laboratory comparison</title>
+<desc id="d">Left, a detector sees the Sun&#x27;s disc within angular radius alpha; the flux is at most the peak intensity times pi sine squared alpha. Right, on a log scale, the disc&#x27;s mean intensity is 323 times what a thermal emitter at 1357.77 kelvin can send.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
+<rect x="0.5" y="0.5" width="719" height="469" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">How bright is the disc? No distance needed</text><text x="24" y="46" class="zh" text-anchor="start">日面有多亮？不需要距离</text>
+<line x1="70" y1="250" x2="300" y2="172" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><line x1="70" y1="250" x2="300" y2="328" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="70" y1="250" x2="300" y2="250" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="300" cy="250" r="78" fill="#F2B53A" stroke="#F2B53A" stroke-width="1.2" fill-opacity="0.85"/>
+<circle cx="300" cy="250" r="56.16" fill="none" stroke="#41557C" stroke-width="1.0"/>
+<circle cx="300" cy="250" r="32.76" fill="none" stroke="#41557C" stroke-width="1.0"/>
+<path d="M 116 250 A 46 46 0 0 0 113.56 235.23" fill="none" stroke="#E6EBF5" stroke-width="1.2"/>
+<text x="122" y="238" class="lb" text-anchor="start">α</text>
+<rect x="60" y="236" width="10" height="28" fill="#56B4E9"/>
+<text x="66" y="284" class="nt" text-anchor="middle">detector</text><text x="66" y="298" class="zh" text-anchor="middle">探测器</text>
+<text x="300" y="354" class="lb" text-anchor="middle">F ≤ I_max · π sin²α</text>
+<text x="300" y="370" class="nt" text-anchor="middle">∫₀^α 2π sin θ cos θ dθ = π sin²α</text>
+<line x1="440" y1="380" x2="690" y2="380" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="434" y="384" class="nt tab" text-anchor="end">10⁴</text>
+<line x1="440" y1="308" x2="690" y2="308" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="434" y="312" class="nt tab" text-anchor="end">10⁵</text>
+<line x1="440" y1="236" x2="690" y2="236" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="434" y="240" class="nt tab" text-anchor="end">10⁶</text>
+<line x1="440" y1="164" x2="690" y2="164" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="434" y="168" class="nt tab" text-anchor="end">10⁷</text>
+<line x1="440" y1="92" x2="690" y2="92" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="434" y="96" class="nt tab" text-anchor="end">10⁸</text>
+<text x="400" y="72" class="nt" text-anchor="start">W m⁻² sr⁻¹ (log)</text>
+<line x1="450" y1="323.28" x2="510" y2="323.28" stroke="#D68BB8" stroke-width="4" stroke-linecap="round"/>
+<text x="518" y="315.28" class="nt tab" text-anchor="start">6.13 × 10⁴</text><text x="518" y="330.28" class="nt" text-anchor="start">1357.77 K, copper point</text><text x="518" y="344.28" class="zh" text-anchor="start">铜点</text>
+<line x1="450" y1="223.25" x2="510" y2="223.25" stroke="#41557C" stroke-width="4" stroke-linecap="round"/>
+<text x="518" y="215.25" class="nt tab" text-anchor="start">1.50 × 10⁶</text><text x="518" y="230.25" class="nt" text-anchor="start">3021 K, W–C point</text><text x="518" y="244.25" class="zh" text-anchor="start">钨–碳点</text>
+<line x1="450" y1="142.61" x2="510" y2="142.61" stroke="#F2B53A" stroke-width="4" stroke-linecap="round"/>
+<text x="518" y="134.61" class="nt tab" text-anchor="start">1.98 × 10⁷</text><text x="518" y="149.61" class="nt" text-anchor="start">the Sun&#x27;s disc, at least</text><text x="518" y="163.61" class="zh" text-anchor="start">日面，至少</text>
+<line x1="480" y1="317.28" x2="480" y2="150.61" stroke="#2FD1A4" stroke-width="1.4" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="474" y="262.95" class="lb tab" text-anchor="end">× 323</text>
+<text x="24" y="432" class="nt" text-anchor="start">The most a thermal emitter at T sends per steradian is σT⁴/π (K05, tested up to 1357.77 K). The disc</text>
+<text x="24" y="447" class="nt" text-anchor="start">outshines it 323 times: part of the Sun is hotter than 1357.77 K, or its light is not thermal.</text>
+<text x="24" y="462" class="zh" text-anchor="start">热发射体每球面度至多发出 σT⁴/π。日面比 1357.77 K 的它亮 323 倍：太阳有一部分更热，或者光不是热辐射。</text>
+</svg>
