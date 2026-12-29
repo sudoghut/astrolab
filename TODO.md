@@ -6,6 +6,9 @@
 
 ## 进行中（Doing）
 
+- [ ] **T-118** 零预设 Z13：时间的刻度（研究 016），放射性定年与太阳系年龄的下限 · 登记 2026-12-29 · 分支 z13-scale-of-time
+  - 计划：按 AGENTS.md 零预设规则与 Z11/Z12 的标准：预注册（README 第 1–4 节）→ run.py 由公开数据（Jack Hills 锆石 CA-ID-TIMS、陨石 Pb 同位素）复算 → 账本与 Lean → 论证主线 spine/Spine/Z13.lean → 中英 Wiki 一章（图、对话、探索、数据块）→ datasets.py → 独立审稿 → 三处总表与 Z00 大纲；数据集发布前先问用户
+
 ## 下一步（Next）
 
 按优先级排序，最重要的在最上面。

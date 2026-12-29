@@ -1,5 +1,6 @@
 import Spine.Z11
 import Spine.Z12
+import Spine.Z13
 open Lean Elab Command Meta
 
 -- Spine audit: every declaration of each chapter module uses only Lean's three standard axioms (no `sorry`,
@@ -7,7 +8,7 @@ open Lean Elab Command Meta
 #eval show CommandElabM Unit from do
   let env ← getEnv
   let allowed := [``propext, ``Quot.sound, ``Classical.choice]
-  for (modName, final) in [(`Spine.Z11, `Z11.sun_distance), (`Spine.Z12, `Z12.scale)] do
+  for (modName, final) in [(`Spine.Z11, `Z11.sun_distance), (`Spine.Z12, `Z12.scale), (`Spine.Z13, `Z13.scale_of_time)] do
     let some idx := env.getModuleIdx? modName | logError m!"module {modName} not found"; return
     let names := env.header.moduleData[idx.toNat]!.constNames
     let decls := names.filter (fun n => !n.isInternal)

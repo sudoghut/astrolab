@@ -62,8 +62,8 @@ knowledge_blocks:
     name_zh: 放射性衰变与定年
     classes: [L, E]
     unit: Z13
-    evidence: laboratory half-lives; tested domain is decades of laboratory time, so constancy over billions of years is E until Z13 resolves it
-    evidence_zh: "实验室半衰期；适用域是实验室中的几十年，所以数十亿年间不变是 E，直到 Z13 消解"
+    evidence: laboratory half-lives (alpha counting of weighed uranium); tested domain is decades of laboratory time, so constancy over billions of years is E. Z13 (2026-12-29) does not resolve it and keeps it as a disjunct of every dated entry; its exploration X1 finds the two uranium clocks of the least disturbed Jack Hills zircon equal to 0.45% (5 sigma) over 4.1 Gyr, which bounds the ratio of the two rates only if that crystal was undisturbed (H) and cannot see an equal change of both
+    evidence_zh: "实验室半衰期（对称重过的铀做 α 计数）；适用域是实验室中的几十年，所以数十亿年间不变是 E。Z13（2026-12-29）没有消解它，而是把它保留为每个定年条目的析取支；其探索 X1 发现受扰动最小的杰克山锆石的两只铀钟在 41 亿年里相等到 0.45%（5σ），这只在那颗晶体未受扰动（H）时界定两个衰变率之比，而且看不到两者按相同比例的变化"
     sources: ["Jaffey et al. 1971, Phys. Rev. C 4, 1889 (U-238, U-235 half-lives)"]
     marker: V
   - id: K05
@@ -175,11 +175,13 @@ units:
      goal_zh: "用行星轨道测引力的幂律指数；太阳的 GM；太阳质量（需把实验室的 G 用到太阳上：外推）；由卫星测行星质量；光行时间",
      frontier: "gravity beyond the Solar System", frontier_zh: "太阳系之外的引力",
      frontier_exit: "hypothesised unseen bodies in the outer Solar System [U]", frontier_exit_zh: "太阳系外围的未知天体假说 [U]"}
-  - {code: Z13, part: 1, title: The scale of time, title_zh: 时间的刻度, blocks: [K04], prereq: [Z11], status: planned,
+  - {code: Z13, part: 1, title: The scale of time, title_zh: 时间的刻度, blocks: [K04], prereq: [Z11], status: done,
+     narrowed: "done 2026-12-29 (study 016): one meteorite (Erg Chech 002, 22 acid-leached residues) and one terrestrial mineral (a Jack Hills zircon fragment), from published isotope ratios; certain as disjunctions are that uranium made the meteorite's lead at least 3104.8 Myr ago with no closure assumed (or the rates were not constant, or that uranium was not the rock's to 0.69 %), that the meteorite formed at least 4519.1 Myr ago and the zircon fragment at least 4103.5 Myr ago (or the decay rates were not constant, or the system was not closed); the plain ages, the Sun's age and the Earth's crust stay on the inference frontier, and bounds narrower than about 30 Myr need better laboratory half-lives",
+     narrowed_zh: "2026-12-29 完成（研究 016）：由已发表的同位素比，一块陨石（Erg Chech 002，22 份酸淋滤残留物）与一颗地球矿物（杰克山锆石的一块碎片）；作为析取式确定的有：陨石中的铅由铀在至少 3104.8 Myr 之前产生（不假定封闭；或者衰变率不恒定，或者那些铀在 0.69 % 内不是岩石的铀），陨石形成于至少 4519.1 Myr 之前，锆石碎片形成于至少 4103.5 Myr 之前（或者衰变率不恒定，或者体系不封闭）；不带出口的年龄、太阳的年龄与地壳留在推理边界上，比约 30 Myr 更窄的下限需要更好的实验室半衰期",
      goal: "radiometric ages of meteorites and terrestrial rocks; a lower bound on the age of the Solar System",
      goal_zh: "陨石与地球岩石的放射性年龄；太阳系年龄的下限",
      frontier: "constancy of decay rates over billions of years (E, to resolve); closed-system behaviour of the dated samples and initial-lead correction (H, to resolve, e.g. by isochron linearity and concordance); 'the Sun is as old as the meteorites' is E", frontier_zh: "衰变率在数十亿年间不变（E，待消解）；所测样品的封闭体系与初始铅扣除（H，待消解，例如用等时线的线性与谐和性）；\"太阳与陨石同龄\"是 E",
-     frontier_exit: "", frontier_exit_zh: ""}
+     frontier_exit: "constancy of the decay rates over billions of years, and when the Sun formed relative to its oldest solids [U]", frontier_exit_zh: "衰变率在数十亿年间是否恒定，以及太阳相对于它最老的固体何时形成 [U]"}
   - {code: Z14, part: 1, title: The Sun, title_zh: 太阳, blocks: [K05, K06], prereq: [Z12, Z13], status: planned,
      goal: "luminosity, radius and surface temperature; attempt the energy budget by elimination: excluding chemical energy needs a certain lower bound on how long the Sun has shone (a short one; candidate terrestrial records to be examined at Z14); excluding gravitational contraction needs a lower bound on the Sun's own age, which X2 shows needs E; naming nuclear energy is a separate step",
      goal_zh: "光度、半径、表面温度；用排除法尝试能量账：排除化学能需要太阳发光时长的确定下限（较短即可；候选的地球记录在 Z14 中检查）；排除引力收缩需要太阳自身年龄的下限，X2 表明这需要 E；指出核能是另一步",

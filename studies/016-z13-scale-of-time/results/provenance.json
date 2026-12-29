@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-29T07:45:45+00:00",
+  "inputs": [
+    {
+      "source": "http",
+      "request": "https://raw.githubusercontent.com/brenhinkeller/JackHillsTIMS-TEA/61a38039f17896cb84bee54b368526f2a8e37cca/data/Jack%20Hills%20TIMS%20ReportTable.csv",
+      "retrieved_at": "2026-12-29T07:11:14+00:00",
+      "sha256": "ddef4fecdd5c354d64290323bc6b0ba70908880912958211a2cf5b08dbcf944e",
+      "bytes": 73641,
+      "cache_key": "75407e95b884aa424bced13d",
+      "label": "Keller et al. 2019 Jack Hills CA-ID-TIMS table"
+    },
+    {
+      "source": "http",
+      "request": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10465487.1/41467_2023_40026_MOESM4_ESM.xlsx",
+      "retrieved_at": "2026-12-29T07:02:51+00:00",
+      "sha256": "8ec4a2b4e1ea74e97360216389c1c9da14eaefdc59b93ea9f38dffd54f087e56",
+      "bytes": 23692,
+      "cache_key": "8258d3a8e32a99ee46d4d0a1",
+      "note": "Z13 scouting",
+      "label": "Krestianinov et al. 2023 Erg Chech 002 U-Pb data table"
+    },
+    {
+      "source": "http",
+      "request": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10465487.1/PMC10465487.1.txt",
+      "retrieved_at": "2026-12-29T07:11:16+00:00",
+      "sha256": "a6b0d70076f111a496395d7179ea5e9a56c7ffc3b2e386f2155164181cf85dce",
+      "bytes": 71586,
+      "cache_key": "b52df5a8d9ef3cf778b7ec8f",
+      "label": "Krestianinov et al. 2023 open-access text"
+    },
+    {
+      "source": "http",
+      "request": "https://meteorites.asu.edu/wp-content/uploads/Patterson1956.pdf",
+      "retrieved_at": "2026-12-29T07:11:25+00:00",
+      "sha256": "16bbe90ebed27ee4cf858a213bc57dd7f7d4bf6f4b765b84f4da90e16d737d0c",
+      "bytes": 641307,
+      "cache_key": "8f30e634d462f9d2e9d9d15a",
+      "label": "Patterson 1956 GCA 10, 230 (scan; Table 1 typed into run.py)"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "zircon": {
+  "lower_nominal_dmyr": 41298,
+  "decay_shift_dmyr": 263,
+  "bound_dmyr": 41035,
+  "bound_myr": 4103.5
+ },
+ "solid": {
+  "lower_nominal_dmyr": 45469,
+  "decay_shift_dmyr": 278,
+  "bound_dmyr": 45191,
+  "bound_myr": 4519.1
+ },
+ "free": {
+  "lower_nominal_dmyr": 31264,
+  "decay_shift_dmyr": 216,
+  "bound_dmyr": 31048,
+  "bound_myr": 3104.8
+ },
+ "zircon_abs_z_centi": 24,
+ "conc_k_centi": 500,
+ "mswd_centi": 150,
+ "gate_centi": 226,
+ "r_lo_e6": 624425,
+ "r_hi_e6": 624797
+}

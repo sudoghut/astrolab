@@ -1,0 +1,14 @@
+{
+ "d1_verdict": "proved",
+ "d1_inside": true,
+ "d1_text": "Under Jaffey's constants our fit of the residues gives 4565.79 Myr, interval at 5 sigma 4565.21-4566.36 Myr; Krestianinov et al.'s 4565.56 +- 0.12 Ma lies inside it.",
+ "d1_text_zh": "在 Jaffey 常数下，我们对残留物的拟合给出 4565.79 Myr，5σ 区间 4565.21–4566.36 Myr；Krestianinov 等的 4565.56 ± 0.12 Ma 在区间内。",
+ "d2_verdict": "extended",
+ "d2_shift_myr": 0.16910023987293243,
+ "d2_floor_myr": 10.033021681008904,
+ "d2_text": "Adding the final leachates to the residues (V1) moves the nominal age by 0.17 Myr (MSWD 3.48 against 1.49); the 0.69 % floor is 10.0 Myr at this age, so it covers the shift. Same effect, measured in the same data.",
+ "d2_text_zh": "在残留物之外加入最终淋滤液（V1）使名义年龄移动 0.17 Myr（MSWD 3.48，主分析 1.49）；0.69 % 的下限在这个年龄处是 10.0 Myr，覆盖这一移动。同一效应，在同一份数据中测得。",
+ "d3_above": true,
+ "d3_text": "Their time zero, 4568.7 Myr, lies above our lower bound for Erg Chech 002 (4519.1 Myr), as it must if both are right; it rests on 26Al homogeneity and on dating the first solids, neither earned here.",
+ "d3_text_zh": "他们的时间零点 4568.7 Myr 高于我们对 Erg Chech 002 的下限（4519.1 Myr），两者都对的话必然如此；它依赖 ²⁶Al 的均匀性与对最初固体的定年，这里都没有挣得。"
+}
