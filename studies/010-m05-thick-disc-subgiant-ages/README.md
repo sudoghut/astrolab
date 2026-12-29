@@ -19,7 +19,7 @@ PDF, including the Extended Data figures).
 XR22 derive ages for 247,104 LAMOST/Gaia subgiants (α-enhanced Yonsei-Yale isochrones) and claim:
 the age–[Fe/H] plane "splits into two almost disjoint parts, separated at 8 Gyr"; the old (thick)
 disc "started 13 Gyr ago, only 0.8 Gyr after the Big Bang" (Extended Data Fig. 1: Gaussian mean
-13.03 Gyr, width 1.81 Gyr, for early-phase stars with J_φ > 500 kpc km/s and −1.05 < [Fe/H] < −0.95);
+13.03 Gyr, width 1.81 Gyr, for early-phase stars with J<sub>φ</sub> > 500 kpc km/s and −1.05 < [Fe/H] < −0.95);
 the old-disc sequence follows τ̄ = τ̄0 + a[Fe/H] with τ̄0 = 9.38 Gyr, a = −3.8 Gyr/dex and intrinsic
 scatter of 0.82 ± 0.01 Gyr (main text: "less than 0.82±0.01 Gyr"), called an upper limit, so that enrichment from [Fe/H] ≈ −1 to +0.5 took
 5–6 Gyr; most old-disc stars formed about 11 Gyr ago, at the time of the GSE merger.
@@ -29,7 +29,7 @@ scatter of 0.82 ± 0.01 Gyr (main text: "less than 0.82±0.01 Gyr"), called an u
 2. **R2.** Does the catalogue reproduce the 13 Gyr Gaussian mean of Extended Data Fig. 1, and how
    does it depend on selection, the error cut and the age scale?
 3. **R3/R4.** Does XR22's linear-plus-scatter model reproduce τ̄0, a, the 5–6 Gyr span and the 0.82 Gyr
-   scatter on the α-selected sample (σ_sel), and is the intrinsic scatter of the old sequence below
+   scatter on the α-selected sample (σ<sub>sel</sub>), and is the intrinsic scatter of the old sequence below
    0.82 Gyr when the α cut is replaced by a background component?
 4. **R7 (descriptive).** What total (deconvolved) age spread does the high-α disc have, compared with
    the asteroseismic "95% of the population was born within ∼1.5 Gyr" (Miglio et al. 2021)?
@@ -45,10 +45,10 @@ advance.
 
 ### 2.0 Definitions shared by all parts
 
-- **Catalogue columns:** Id, Age, e_Age (Gyr), [Fe/H], e_[Fe/H], [alpha/Fe], e_[alpha/Fe] (may be
+- **Catalogue columns:** Id, Age, e<sub>Age</sub> (Gyr), [Fe/H], e_[Fe/H], [alpha/Fe], e_[alpha/Fe] (may be
   blank), JPHI (kpc km/s), MKcomb.
-- **S15:** e_Age/Age < 0.15. **Full:** all rows with finite Age and e_Age > 0. Full is not
-  selection-free: XR22's catalogue cuts (M_K, Teff, the 20 Gyr isochrone boundary) are themselves
+- **S15:** e<sub>Age</sub>/Age < 0.15. **Full:** all rows with finite Age and e_Age > 0. Full is not
+  selection-free: XR22's catalogue cuts (M<sub>K</sub>, Teff, the 20 Gyr isochrone boundary) are themselves
   age-dependent.
 - **Early / late (XR22 eq. 1):** late if JPHI > 1500 and [α/Fe] < 0.16 ([Fe/H] < −0.5) or
   [α/Fe] < −0.16[Fe/H] + 0.08 ([Fe/H] ≥ −0.5); early otherwise. Rows with blank [α/Fe] are counted
@@ -56,18 +56,18 @@ advance.
   the eq. 1 boundary.
 - **Checks:** run.py asserts that the row count is 247,104, that Id is unique and that the median
   JPHI of the full catalogue lies in 1500–2100 (prograde positive). It reports the Full-sample
-  correlation of e_Age/Age with Age (diagnostic for the error mechanism, see M0).
+  correlation of e<sub>Age</sub>/Age with Age (diagnostic for the error mechanism, see M0).
 - **M0 (observation model).** Latent ages τ are piecewise constant on cells of 0.05 Gyr over [0, 20]
-  Gyr (the YY grid edge). For star i, g_i(A | τ) is a Gaussian in A with mean τ and width e_Age,i,
+  Gyr (the YY grid edge). For star i, g<sub>i</sub>(A | τ) is a Gaussian in A with mean τ and width e<sub>Age,i</sub>,
   truncated to [0, 20] and renormalised for each τ; the kernel of each latent cell is integrated over
   the cell (differences of Gaussian CDFs), so narrow kernels of young stars are not under-sampled.
-  On S15 the likelihood of star i is L_i = ∫ p(τ|θ) g_i(Age_i|τ) dτ / ∫ p(τ|θ) P_i(τ) dτ, with
-  P_i(τ) = ∫ g_i(A|τ) dA from A = e_Age,i/0.15 to 20 (the probability that a star of true age τ
-  passes the 15% cut, given its e_Age). On Full the denominator is 1.
+  On S15 the likelihood of star i is L<sub>i</sub> = ∫ p(τ|θ) g<sub>i</sub>(Age_i|τ) dτ / ∫ p(τ|θ) P<sub>i</sub>(τ) dτ, with
+  P<sub>i</sub>(τ) = ∫ g<sub>i</sub>(A|τ) dA from A = e<sub>Age,i</sub>/0.15 to 20 (the probability that a star of true age τ
+  passes the 15% cut, given its e<sub>Age</sub>). On Full the denominator is 1.
   - *Deviation from plan 019 (0.02 Gyr grid):* 0.05 Gyr cells with cell-integrated kernels, because
     the R1 calibration needs about 10³ fits; the main R2 and R3/R4 fits and the R1 fit of the bin
     [−0.3, −0.1) are repeated at 0.02 Gyr (float32, in chunks) as a check.
-  - *Compression:* since L_i depends only on (Age_i, e_Age,i), stars are grouped into cells of
+  - *Compression:* since L<sub>i</sub> depends only on (Age_i, e<sub>Age,i</sub>), stars are grouped into cells of
     0.05 Gyr in Age and 20 quantile classes of the relative error r = e_Age/Age (per sample or bin),
     and the likelihood is a weighted sum over occupied cells (for the R3/R4 models, also 0.05 dex in
     [Fe/H]). Each cell uses e = (class median r) × (cell-centre Age); on S15 every class median is
@@ -76,14 +76,14 @@ advance.
     for every star, so no star is assigned zero probability). This encodes errors that scale
     with the observed age (the e = r·A mechanism of 2.1) in the real-data fits; the mocks test both
     mechanisms against it.
-  - *Limitations:* treating e_Age as given is an approximation (if errors scale with the age
+  - *Limitations:* treating e<sub>Age</sub> as given is an approximation (if errors scale with the age
     estimate, S15 is a cut on relative precision and P_i is misspecified; tested below); catalogue
     ages are isochrone posterior summaries shaped by the prior and the grid edge, not Gaussian
     measurements.
   - *Compression check:* the R2 deconvolved fit and the R3/R4 sample-A fit (S15 and Full) are
     repeated with 40 classes and without compression (one cell per star, each star's own e_Age in
     both numerator and selection term); changes are reported.
-  - *Edge sensitivity:* (i) refit without stars with Age + 2 e_Age > 20; (ii) an untruncated Gaussian
+  - *Edge sensitivity:* (i) refit without stars with Age + 2 e<sub>Age</sub> > 20; (ii) an untruncated Gaussian
     observation model. Each verdict below is "robust" only if it holds on S15 and on Full.
 - **Fitting.** Maximum likelihood (L-BFGS-B, analytic gradients for the mixtures) from 8 starts per
   model: for a K-component mixture, means at the (j + 0.5)/K quantiles of the observed ages with
@@ -93,7 +93,7 @@ advance.
   for R3/R4, the fitted parameters) plus 2 seeded perturbations. Uncertainties from a
   finite-difference Hessian at the optimum (flat priors make this the large-sample posterior; plan
   019 spoke of posterior medians, replaced because the grid likelihood is too slow for MCMC at this
-  sample size), checked by 50 bootstrap resamples for σ_sel.
+  sample size), checked by 50 bootstrap resamples for σ<sub>sel</sub>.
   *Amendment (2026-11-15, after the smoke test, before the formal run; numerical, no criterion
   changed):* the R1 **data** fits (K = 1–4 and the K = 5 mode-matching fit) use 40 starts instead
   of 8 (`PARAMS["nstart_r1_data"]`), each bin with its own seeded random stream. Reason: a
@@ -104,19 +104,19 @@ advance.
   start settings; the change selects the higher-likelihood fit, as the 2.0 rule already intends,
   and is not chosen by its effect on d. Mock fits are unchanged (data fit + 2 perturbations).
   The same 40 starts are used for the other 1-D mixture data fits (R7 and the background slices
-  that generate the sample-B misspecification mocks), and the sample-B f = 0.8 and f_max data fits
+  that generate the sample-B misspecification mocks), and the sample-B f = 0.8 and f<sub>max</sub> data fits
   use the 8 starts of this rule plus the f = 1 optimum (code review, same date). Mock fits draw
   their start perturbations from their own mock set's random stream.
-- **Error-scale factor f.** If true errors are f × e_Age, two heuristic upper values are computed
+- **Error-scale factor f.** If true errors are f × e<sub>Age</sub>, two heuristic upper values are computed
   (heuristic because they rest on approximations, not on a full forward model): (i) in the late
   phase (eq. 1), in 0.1 dex [Fe/H] bins from −0.5 to 0.3, using only stars with Age − 2e_Age > 0 and
   Age + 2e_Age < 20 (so that truncation at the grid edges does not reduce the variance), the ratio
-  of the observed age standard deviation to the rms e_Age (true ages also spread, so f lies below
-  it); (ii) from sample A, √(1 + σ_sel²/⟨e²⟩), where σ_sel is the M0 fit, which models the
-  truncation. f_max = min(i, ii), used as a sensitivity value, not as a proven bound. No data here bound f from below; a fixed f_min = 0.8 is used
+  of the observed age standard deviation to the rms e<sub>Age</sub> (true ages also spread, so f lies below
+  it); (ii) from sample A, √(1 + σ<sub>sel</sub>²/⟨e²⟩), where σ<sub>sel</sub> is the M0 fit, which models the
+  truncation. f<sub>max</sub> = min(i, ii), used as a sensitivity value, not as a proven bound. No data here bound f from below; a fixed f_min = 0.8 is used
   (wide binaries find XR22's errors consistent with the scatter of 11 pairs, Shariat, El-Badry &
   Bhattacharjee 2025, arXiv:2510.08675, which does not exclude modest overestimates). Sensitivity
-  runs use f ∈ {0.8, 1, f_max}; f = 0.8 is a chosen sensitivity value, not a data-supported lower
+  runs use f ∈ {0.8, 1, f<sub>max</sub>}; f = 0.8 is a chosen sensitivity value, not a data-supported lower
   bound, and robustness at f = 0.8 is read in that light.
 
 ### 2.1 R1 · The 8 Gyr split (verdict)
@@ -143,8 +143,8 @@ advance.
   non-Gaussian latent families, each fitted to the bin in M0: a skew-normal and a two-piece (split)
   normal (different widths on each side of the mode). 50 mocks per family and error mechanism (four
   null sets). The decision rule is "a valley exists and d < d*" (strict), with
-  d* = min(0.25, q_1, …, q_4), where q_s is the 3rd smallest null d of set s, counting ties (q_s = 0.25
-  if fewer than 3 mocks of set s have a valley). Because the inequality is strict, mocks tied at q_s
+  d* = min(0.25, q<sub>1</sub>, …, q<sub>4</sub>), where q<sub>s</sub> is the 3rd smallest null d of set s, counting ties (q<sub>s</sub> = 0.25
+  if fewer than 3 mocks of set s have a valley). Because the inequality is strict, mocks tied at q<sub>s</sub>
   do not pass, so in every null set at most 2 of 50 mocks (about 5%; binomial uncertainty about ±3%)
   pass the rule, ties included; d* ≤ 0.25 always. The realised false-positive rate of
   each set at d* is reported. *Deviation from plan 019:* the plan asked for a log-concave sensitivity
@@ -160,7 +160,7 @@ advance.
   further if mock power is low (for example because the Gaussian fit smooths the uniform edge); the
   generating models are recorded. 50 mocks; power = fraction passing the same rule
   (a valley and d < d*). Bins with power < 80% are "cannot resolve" and excluded.
-- **Recorded per bin:** q_s of each null set, d*, the realised false-positive rates and the power.
+- **Recorded per bin:** q<sub>s</sub> of each null set, d*, the realised false-positive rates and the power.
 - **Per bin:** "almost disjoint" if a valley exists and d < d*. Young-side upper edge = 97.5th
   percentile of the latent mass younger than the valley (our proxy; XR22 give no definition).
 - **Verdict:** **reproduced** if at least 3 bins are resolvable, at least 3 of them are almost
@@ -171,7 +171,7 @@ advance.
   first mock of every set, takes the projected total as the sum over sets of (number of mocks × time
   of that set's first mock) and prints it (the projection covers the mock sets only; the robustness refits are timed and
   reported separately). Sequence: if the total exceeds 4 h, every mock set drops to 30
-  (R1 q_s = 2nd smallest with the same strict rule, at most 1 of 30, a nominal 3.3%); the total is then re-projected with 30 per set, and if it still exceeds 8 h, run.py runs in the background
+  (R1 q<sub>s</sub> = 2nd smallest with the same strict rule, at most 1 of 30, a nominal 3.3%); the total is then re-projected with 30 per set, and if it still exceeds 8 h, run.py runs in the background
   and the elapsed time is reported. The counts used are written to the results.
 - Reported without verdict: the eq. 1 cross-fractions (late stars older than 8 Gyr; early stars
   younger than 8 Gyr), as a descriptive reproduction of XR22 Fig. 2.
@@ -204,8 +204,8 @@ advance.
 - **Sample A (reproduction):** S15, [α/Fe] above the eq. 1 line, JPHI > 500.
 - **Model:** latent τ | [Fe/H]_i ~ N(τ̄0 + a[Fe/H]_i, σ²), truncated to [0, 20], in M0 (S15 selection
   term included). The degenerate form without truncation or selection,
-  Age_i ~ N(τ̄0 + a[Fe/H]_i, σ² + e_Age,i²) (XR22's), is also fitted.
-- **Recovery (before the verdicts are read):** 50 mocks with the real [Fe/H] and e_Age/Age of
+  Age_i ~ N(τ̄0 + a[Fe/H]_i, σ² + e<sub>Age,i</sub>²) (XR22's), is also fitted.
+- **Recovery (before the verdicts are read):** 50 mocks with the real [Fe/H] and e<sub>Age</sub>/Age of
   sample A's Full parent, generated from the fitted (τ̄0, a, σ) under both error mechanisms of 2.1,
   with the S15 cut applied. Tolerance: per mechanism, |bias| ≤ 0.1 Gyr in σ and ≤ 0.2 Gyr/dex in a, where bias = mean over
   the 50 mocks of (recovered − generating value); its Monte Carlo uncertainty (standard deviation
@@ -216,27 +216,27 @@ advance.
 - *Clarifications (2026-11-15, code review, before the formal run; the rules above did not cover
   these cases):* (i) if only the e = r·τ mechanism breaks the tolerance, S15 stays primary as
   stated and the result carries the flag "e = r·τ recovery failed"; (ii) when Full is primary, its
-  robustness set is Full's own variants (a² e_[Fe/H]² added; for R3 also f = 0.8 and f_max refitted
+  robustness set is Full's own variants (a² e_[Fe/H]² added; for R3 also f = 0.8 and f<sub>max</sub> refitted
   on Full), since the S15 verdicts are then declared not robust.
-- **R4 (verdict, on σ_sel = the M0 σ of sample A at f = 1):** **reproduced** if |σ_sel − 0.82| ≤ 0.1 Gyr.
+- **R4 (verdict, on σ<sub>sel</sub> = the M0 σ of sample A at f = 1):** **reproduced** if |σ<sub>sel</sub> − 0.82| ≤ 0.1 Gyr.
   This is the tentative rule of plan 019, frozen without XR22's supplement, which could not be
-  accessed. σ_sel is the scatter of an α-selected sample (the α cut trims the young side at fixed
+  accessed. σ<sub>sel</sub> is the scatter of an α-selected sample (the α cut trims the young side at fixed
   [Fe/H] and lowers it), not the intrinsic scatter.
 - **R3 (verdict):** **reproduced** if |a| × 1.5 dex (the span from −1 to +0.5) lies in 4.5–6.5 Gyr
   (XR22: "5–6 Gyr", ±0.5 Gyr). τ̄0 and a are reported against 9.38 and −3.8 without verdict (XR22's
   values come from all of Fig. 2e, so the like-for-like comparison is the Fig. 2e fit below).
 - Each verdict is "robust" only if every one of these fits meets the same criterion individually:
   Full, and the version with a² e_[Fe/H]² added to the variance (which lowers σ; the unpublished
-  age–[Fe/H] error covariance is not modelled in either version); for R3 also f = 0.8 and f_max. The
+  age–[Fe/H] error covariance is not modelled in either version); for R3 also f = 0.8 and f<sub>max</sub>. The
   spans of all these fits are reported side by side. A primary pass with any failing sensitivity fit
   is reported as "reproduced, not robust". Recovery failures act as stated above (Full
   primary if only the e = r·A mechanism fails; R3 and R4 "cannot determine" if both fail). R4 checks XR22's number under XR22's error scale,
-  and rescaling the errors moves σ_sel almost one for one (at f_max it tends to 0 by construction),
-  so σ_sel at f = 0.8 and f_max is reported without entering R4's robustness. The span is also reported with the sample truncated at
+  and rescaling the errors moves σ<sub>sel</sub> almost one for one (at f<sub>max</sub> it tends to 0 by construction),
+  so σ<sub>sel</sub> at f = 0.8 and f<sub>max</sub> is reported without entering R4's robustness. The span is also reported with the sample truncated at
   [Fe/H] < −0.2 and < 0.
 - **Fig. 2e fit (no verdict):** S15, early, any JPHI, same model; τ̄0, a and σ compared with XR22's.
 - **Intrinsic scatter (verdict):** sample B: S15, early, JPHI > 500, no α cut. Model: mixture of the
-  old-sequence component above (weight 1 − f_b) and a background component with a truncated Gaussian
+  old-sequence component above (weight 1 − f<sub>b</sub>) and a background component with a truncated Gaussian
   age distribution whose mean is linear in [Fe/H] (b0 + b1[Fe/H]) with width s, in M0.
   - Identifiability mocks: 50 per error mechanism from the fitted model. Misspecification mocks: 50 per error mechanism in which the
     background follows the empirical background population instead of the fitted Gaussian: the Full
@@ -246,7 +246,7 @@ advance.
     stars take [Fe/H] resampled from sample B and latent ages from the fitted old component. Each mock
     star then gets a relative error resampled from the Full stars of its [Fe/H] slice, an observed
     age under each error mechanism, truncation to [0, 20] and the S15 cut, in the fitted proportions.
-  - Bias of a mock set = mean over its mocks of (recovered σ_int − generating σ_int), signed. There
+  - Bias of a mock set = mean over its mocks of (recovered σ<sub>int</sub> − generating σ<sub>int</sub>), signed. There
     are four sets (identifiability and misspecification, each under both error mechanisms). If
     |bias| > 0.1 Gyr in any set, the verdict is **cannot determine** (bias uncertainties reported and
     flagged as for sample A);
@@ -254,7 +254,7 @@ advance.
     deviation of recovered σ_int across the identifiability mocks (both mechanisms), **confirmed** if
     σ_int + 1.645 SE < 0.82 Gyr (plan 019's criterion, with a one-sided 95% margin), **not confirmed**
     if σ_int − 1.645 SE ≥ 0.82 Gyr, and **cannot determine** otherwise (too imprecise to decide).
-  - The physical claim depends on the error scale: the fit is repeated at f = 0.8 and f_max, and the
+  - The physical claim depends on the error scale: the fit is repeated at f = 0.8 and f<sub>max</sub>, and the
     verdict is "robust" only if all three give the same verdict.
 
 ### 2.4 R7, R5, R6 (no verdict)
@@ -263,7 +263,7 @@ advance.
   2021 used [α/Fe] > 0.1 on the APOGEE scale; the LAMOST scale may differ by about 0.1 dex); each
   without a [Fe/H] cut and with [Fe/H] < −0.2. Latent age distribution: Gaussian mixture, K = 1–4 by
   BIC, in M0. Reported: the central 95% width of the latent distribution and the largest latent
-  fraction in any 1.5 Gyr window (sliding on the cell grid), at f = 0.8, 1 and f_max. Compared with
+  fraction in any 1.5 Gyr window (sliding on the cell grid), at f = 0.8, 1 and f<sub>max</sub>. Compared with
   Miglio et al.: 95% born within 1.52 (+0.54/−0.46) Gyr (their deconvolved distribution), as a
   qualified comparison across tracers.
 - **R5:** age–[Fe/H] density plots of early stars split at JPHI = 500.
@@ -279,7 +279,7 @@ It does not change sections 2.0–2.4 or the verdicts recorded in section 5; tho
 outcome of the original pre-registration. Everything not restated here follows 2.0–2.3 unchanged.
 The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SEL).
 
-- **Why.** (1) M0's S15 term (2.0) is P_i(τ) = ∫ g_i(A|τ) dA over A ≥ e_Age,i/0.15, i.e. it treats the
+- **Why.** (1) M0's S15 term (2.0) is P<sub>i</sub>(τ) = ∫ g<sub>i</sub>(A|τ) dA over A ≥ e<sub>Age,i</sub>/0.15, i.e. it treats the
   error as fixed and makes the pass probability rise with τ. In both mocked mechanisms the relative
   error r is drawn independently of τ, and then the cut does not depend on τ: under e = r·A it is
   the cut r < 0.15; under e = r·τ, e/A = r/(1 + r z) with z the standard-normal deviate, again
@@ -287,7 +287,7 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
   referee's synthetic check gave a σ bias of +0.31/+0.29 Gyr with the term and −0.02/−0.03 Gyr
   without it (section 6, point 1), matching our recovery bias (+0.28/+0.25 Gyr) and the sample-B
   biases (+0.13 to +0.18 Gyr). (2) In the data, however, r is not independent of age: the
-  Full-sample correlation of e_Age/Age with Age is +0.16 (`summary.json`, `checks.corr_relerr_age`),
+  Full-sample correlation of e<sub>Age</sub>/Age with Age is +0.16 (`summary.json`, `checks.corr_relerr_age`),
   so the pass fraction may genuinely depend on age, and mocks that draw r independently of τ do not
   test that case. (3) R1's power model floors the old weight at 10%, which cannot pass the 10%
   side-mass rule (section 6, point 2). (4) The original run used 30 mocks per set (budget fallback),
@@ -299,21 +299,21 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
   power-model raw old weights (S15 0.415, 0.296, 0.153, 0.094, 0.121; Full 0.427, 0.308, 0.160,
   0.097, 0.122); the sample-A fits under
   the old term (S15: τ̄0 = 8.07, a = −4.00, σ = 2.67, span 6.00; Full: 8.70, −4.01, 2.58, 6.01) and
-  every sample-A variant (span 5.7–6.2, σ_sel 2.4–2.7); the recovery biases; sample B's
-  σ_int = 0.79 ± 0.02 Gyr with f_bg = 0.53 and its mock biases; the deconvolved R2 means (12.19 S15,
-  12.59 Full); f_max = 2.81; R7 widths; corr(e/A, Age) = +0.16 and the median relative error
+  every sample-A variant (span 5.7–6.2, σ<sub>sel</sub> 2.4–2.7); the recovery biases; sample B's
+  σ<sub>int</sub> = 0.79 ± 0.02 Gyr with f<sub>bg</sub> = 0.53 and its mock biases; the deconvolved R2 means (12.19 S15,
+  12.59 Full); f<sub>max</sub> = 2.81; R7 widths; corr(e/A, Age) = +0.16 and the median relative error
   0.075; the referee's synthetic-check numbers; the smoke-test diagnosis (log 2026-11-15) and the
   timings (smoke projection 4.6 h and formal projection 4.29 h at 50 per set; 2.55 h for the 30-per-set
-  mock stage; total run 3.53 h). **Not seen:** any pass-fraction table P_pass (defined below) on the
+  mock stage; total run 3.53 h). **Not seen:** any pass-fraction table P<sub>pass</sub> (defined below) on the
   data, and any fit, mock or likelihood value with either new term. Because the old-term results are
   known, the re-test is not blind to the data: a term that removes the upward σ bias is expected to
-  lower σ_sel and σ_int (σ_int = 0.79 is already below 0.82), so an "intrinsic-SEL confirmed" label
+  lower σ<sub>sel</sub> and σ<sub>int</sub> (σ<sub>int</sub> = 0.79 is already below 0.82), so an "intrinsic-SEL confirmed" label
   is foreseeable in direction. Further foreseeable directions: (i) Full's R1 data fits are
   unchanged by the re-test (denominator 1, same random streams), with d = 0.386, 0.579, 0.479, 1, 1,
   all above the cap 0.25, so R1-SEL cannot be "reproduced, robust", and more resolvable bins push
   R1-SEL towards "not reproduced"; (ii) the Full sample-A fit is unchanged (span 6.01, inside the R3
   band; σ = 2.58, failing R4), so R4-SEL cannot be "reproduced, robust", and "R4-SEL not
-  reproduced" is foreseeable from σ_sel ≈ 2.67 minus a bias of about 0.25 Gyr; (iii) R3-SEL's Full
+  reproduced" is foreseeable from σ<sub>sel</sub> ≈ 2.67 minus a bias of about 0.25 Gyr; (iii) R3-SEL's Full
   span is inside its band. The rules below were chosen from the mechanism argument and the
   referee's points, not from their expected effect on any label.
 
@@ -330,7 +330,7 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
     the group; if the last (oldest) group ends with fewer than 200 parent stars, merge it into the
     previous closed group (if there is none, the slice is one group). The merged groups are the
     *pass bins* of that slice.
-  - *Pass fraction:* π_s,b = (number of parent stars of slice s in pass bin b with e_Age/Age < 0.15) /
+  - *Pass fraction:* π<sub>s,b</sub> = (number of parent stars of slice s in pass bin b with e<sub>Age</sub>/Age < 0.15) /
     (number of parent stars of slice s in pass bin b); parent rows have Age > 0 (Full requires finite
     Age and e_Age > 0; a row with Age ≤ 0 has no relative error and is excluded from Π). No smoothing: P_pass,s(A) = π_s,b for A in
     pass bin b, piecewise constant in observed age. (A bin that contains an S15 star has π > 0
@@ -400,7 +400,7 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
 
 - **SEL-3 R1-SEL.** Rules of 2.1 unchanged (bins, mixtures K = 1–4 with the K = 5 rule, 40 starts for
   data fits, mock fits from the data fit + 2 perturbations, valley and side-mass rule, two null
-  families × two mechanisms, d* = min(0.25, q_1…q_4) with q_s the 3rd smallest null d of 50, strict
+  families × two mechanisms, d* = min(0.25, q<sub>1</sub>…q<sub>4</sub>) with q<sub>s</sub> the 3rd smallest null d of 50, strict
   d < d*, power ≥ 80% under both mechanisms, verdict rule), with three variants: S15 with term E
   (primary), S15 with term N, and Full (denominator 1; changes only through SEL-2 mocks, the power
   floor and the mock count). Changes:
@@ -436,31 +436,31 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
     verdict; "selection-term robust" if S15 term N gives the same bare verdict.
 
 - **SEL-4 R3-SEL / R4-SEL.** Sample A fitted with term E (primary) and term N, same model, starts and
-  Hessian errors as 2.3. f_max is recomputed by the 2.0 definition with σ_sel from the term-E fit
-  (f_ii); f_i is unchanged (late-phase ratios do not depend on the term). Recovery: 50 mocks per
+  Hessian errors as 2.3. f<sub>max</sub> is recomputed by the 2.0 definition with σ<sub>sel</sub> from the term-E fit
+  (f<sub>ii</sub>); f<sub>i</sub> is unchanged (late-phase ratios do not depend on the term). Recovery: 50 mocks per
   mechanism per term (SEL-2 generator, generating values = that term's fit), tolerance per mechanism
   |bias σ| ≤ 0.1 Gyr and |bias a| ≤ 0.2 Gyr/dex with the Monte Carlo uncertainty and the
   "near tolerance" flag, and the 2.3 rules and clarifications for primacy: if e = r·A passes, S15
   (term E) is primary (with the flag if only e = r·τ fails); if only e = r·τ passes, the Full fit is
   primary and its own robustness set applies; if both fail, R3-SEL and R4-SEL are **cannot determine**.
-  Verdict rules unchanged (R3: |a| × 1.5 in 4.5–6.5 Gyr; R4: |σ_sel − 0.82| ≤ 0.1 Gyr at f = 1).
+  Verdict rules unchanged (R3: |a| × 1.5 in 4.5–6.5 Gyr; R4: |σ<sub>sel</sub> − 0.82| ≤ 0.1 Gyr at f = 1).
   Robustness sets as 2.3, with every S15 fit using term E (Full; a² e_[Fe/H]² added; for R3 also
-  f = 0.8 and the recomputed f_max). The same procedure with term N gives the term-N labels for the
-  selection-term qualifier; for term N's own robustness set, f_max is recomputed from term N's
-  σ_sel, and the f-refits use term N. The qualifier compares the bare labels. The span truncated at [Fe/H] < −0.2 and < 0, the edge-drop, untruncated,
+  f = 0.8 and the recomputed f<sub>max</sub>). The same procedure with term N gives the term-N labels for the
+  selection-term qualifier; for term N's own robustness set, f<sub>max</sub> is recomputed from term N's
+  σ<sub>sel</sub>, and the f-refits use term N. The qualifier compares the bare labels. The span truncated at [Fe/H] < −0.2 and < 0, the edge-drop, untruncated,
   0.02 Gyr grid, 40-class and no-compression fits are repeated with term E and reported without
-  verdict; the 50 bootstrap resamples of σ_sel are run for term E only.
+  verdict; the 50 bootstrap resamples of σ<sub>sel</sub> are run for term E only.
 
 - **SEL-5 intrinsic-SEL.** Sample B's mixture (2.3) fitted with term E (primary) and term N (8 starts
   around the same term's sample-A fit; the f-variants add, as in 2.0, sample B's own f = 1 optimum
   under the same term).
   Identifiability and misspecification mocks: 50 per mechanism per term (8 sets), SEL-2 generator.
   Rules unchanged: cannot determine if |bias| > 0.1 Gyr in any of the term's four sets; otherwise SE
-  = max(Hessian SE, s.d. of recovered σ_int over the term's identifiability mocks of both mechanisms)
-  and confirmed if σ_int + 1.645 SE < 0.82, not confirmed if σ_int − 1.645 SE ≥ 0.82, cannot
-  determine otherwise; "robust" if f = 0.8 and the recomputed f_max give the same label (both refits
+  = max(Hessian SE, s.d. of recovered σ<sub>int</sub> over the term's identifiability mocks of both mechanisms)
+  and confirmed if σ<sub>int</sub> + 1.645 SE < 0.82, not confirmed if σ<sub>int</sub> − 1.645 SE ≥ 0.82, cannot
+  determine otherwise; "robust" if f = 0.8 and the recomputed f<sub>max</sub> give the same label (both refits
   with term E); "selection-term robust" if term N gives the same bare label (term N's own f-refits
-  use term N and f_max recomputed from term N's sample-A σ_sel).
+  use term N and f<sub>max</sub> recomputed from term N's sample-A σ<sub>sel</sub>).
 
 - **SEL-6 Reported without verdict.** The pass tables (counts, π per slice and bin); the R2
   deconvolved latent Gaussian (S15 term E and term N, next to 12.19 and 12.59); the Fig. 2e fit with
@@ -468,8 +468,8 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
   fraction of the parent. R2's verdict (observed ages, no selection term) and R7 are not re-run.
 
 - **SEL-7 Sensitivity variants (data fits only, no mocks, no verdict).** Term E with (i) pass bins of
-  0.5 Gyr (same merge rule, n_min = 200) and (ii) one slice for samples A and B (no [Fe/H] split), for
-  sample A (σ_sel, span) and sample B (σ_int). Reported next to the primary values.
+  0.5 Gyr (same merge rule, n<sub>min</sub> = 200) and (ii) one slice for samples A and B (no [Fe/H] split), for
+  sample A (σ<sub>sel</sub>, span) and sample B (σ<sub>int</sub>). Reported next to the primary values.
 
 - **SEL-8 Mock count, seeds, budget, runtime and memory.**
   - *Mock count:* 50 per set, with **no reduced fallback** (the 4 h / 30-mock rule of 2.1 does not
@@ -525,7 +525,7 @@ The re-test labels carry the suffix "-SEL" (R1-SEL, R3-SEL, R4-SEL, intrinsic-SE
   described as correcting it. Results go to new files (`r1_sel.json`, `r34_sel.json`, `sel.json`);
   `r1.json`, `r34.json` and `summary.json` are not overwritten.
 
-- **SEL-10 Limitations.** P_pass is a function of observed age estimated on the parent, which is
+- **SEL-10 Limitations.** P<sub>pass</sub> is a function of observed age estimated on the parent, which is
   itself selected (catalogue cuts, 2.0); it absorbs any dependence of r on age that comes from the
   error mechanism itself (under e = r·τ with r independent of τ, stars scattered to older A pass more
   often, so π can rise with A without a true τ dependence): the e = r·τ mocks test exactly this.
@@ -586,7 +586,7 @@ produces is called R1-SEL-FIT.
   K = 1–4 mixture parameters, the skew-normal and split-normal parameters and both power models) and
   `variants.<variant>.bins[bin]` (d and K), each number within an absolute 10⁻⁹; for every mock, (o)'s
   d equals the recorded value within an absolute 10⁻⁹ and its valley flag is the same.
-- **Reported (no verdict).** Per set: power or false-positive rate, q_s and d* under the new fits next
+- **Reported (no verdict).** Per set: power or false-positive rate, q<sub>s</sub> and d* under the new fits next
   to the recorded ones; the number of mocks whose valley flag or pass changes; the number of mocks
   whose (o) NLL rises with K and whose new NLL does; the K chosen under (o) and under the new fits;
   the time per mock.
@@ -627,7 +627,7 @@ on XR22's claim.
   with the catalogue's quoted errors and fit them with the same errors (f = 1). If XR22's true age
   errors are larger than quoted, the f = 1 fit under-deconvolves a nearly disjoint latent split and
   partly fills its valley, and the R1-SEL-FIT power sets cannot see this (referee of 2026-11-21,
-  section 6, points 1 and 9). R1-ERR asks: if the true errors are f × e_Age, does XR22's idealised
+  section 6, points 1 and 9). R1-ERR asks: if the true errors are f × e<sub>Age</sub>, does XR22's idealised
   split, fitted exactly as R1-SEL-FIT fits it, reach the data's d in the metal-poor bins? The split
   is the primary power model of 2.1 and SEL-3, with true d < 0.001 in these bins.
 
@@ -642,7 +642,7 @@ on XR22's claim.
     1.5–7.0 Gyr);
   - the time per mock in these bins (S15 term E null 6.55 s and power 3.07 s; term N power 1.99 s;
     Full power 2.39 s; `r1_selfit.json` `per_set`);
-  - the error-scale values and fits: f_max = 2.81 (2.0), recomputed as 2.70 (term E) and 2.65
+  - the error-scale values and fits: f<sub>max</sub> = 2.81 (2.0), recomputed as 2.70 (term E) and 2.65
     (term N) in R-SEL; the sample-A, sample-B and R7 fits at f = 0.8 and f_max (other samples).
 
   **Not seen:** any R1 mock drawn with f ≠ 1, and any R1 data fit at f ≠ 1. While drafting this
@@ -657,7 +657,7 @@ on XR22's claim.
   data pass-bin pools, observed ages kept in (0, 20) by redrawing z, the S15 cut on the catalogue
   e/A, the mock parent and the mock's own term E. At f = 1 the generator is the existing one, draw
   for draw.
-  - *Ladder:* f ∈ {1.2, 1.5, 2.0, 2.81}. 2.81 is f_max of 2.0 (`r34.json`, `error_scale.f_max`).
+  - *Ladder:* f ∈ {1.2, 1.5, 2.0, 2.81}. 2.81 is f<sub>max</sub> of 2.0 (`r34.json`, `error_scale.f_max`).
     R-SEL's recomputed values (2.70 and 2.65) lie between 2.0 and 2.81, so the ladder brackets them.
     f_max is a heuristic upper value, not a supported error scale (2.0; section 7). f = 1 is
     R1-SEL-FIT itself and is not rerun.
@@ -684,7 +684,7 @@ on XR22's claim.
     `[seed, 1000 + b, …]`).
 
 - **Decision rules (fixed now).** For variant v, bin b, scale f and mechanism m, n_reach is the
-  number of the 50 power mocks that have a valley and whose fitted d ≥ d_data(v, b), the R1-SEL-FIT
+  number of the 50 power mocks that have a valley and whose fitted d ≥ d<sub>data</sub>(v, b), the R1-SEL-FIT
   data d of that bin and variant (`r1_selfit.json` `variants.<v>.bins[b].d`). Mocks without a valley
   (d = 1 is a sentinel, not a dip) are not in n_reach; they are counted separately as n_novalley and
   reported. A blurred split that shows no dip at all does not reproduce the data's dip.
@@ -883,7 +883,7 @@ on XR22's claim.
 
 This addendum registers a calibration of R1 under enlarged age errors, with the error scale in the fit. It changes
 nothing in 2.0–2.7 and no recorded label: R1, R1-SEL, R1-SEL-FIT and R1-ERR keep their labels. R1-ERRCAL gives, for
-each of two error scales, the 2.1 verdict R1 would read if the true errors were f × e_Age **and the fit knew it**. It
+each of two error scales, the 2.1 verdict R1 would read if the true errors were f × e<sub>Age</sub> **and the fit knew it**. It
 is reported next to R1-SEL-FIT and R1-ERR as a further qualifier, not as a verdict on XR22's claim.
 
 - **Why.** R1-ERR (2.7, section 5.3) fitted every mock with f = 1. Its companion data refits, fitted with f, give
@@ -904,7 +904,7 @@ is reported next to R1-SEL-FIT and R1-ERR as a further qualifier, not as a verdi
   2.0, 2.81 (d, K, valley age) and the observed-age percentiles. **Not seen:** any mock fitted with f ≠ 1, any null fit
   (skew-normal or split-normal) with f ≠ 1, and any d* at f ≠ 1.
 
-- **Scales and bins.** f ∈ {2.0, 2.81} (the two R1-ERR values at which the companion refits turned; f_max = 2.81 is a
+- **Scales and bins.** f ∈ {2.0, 2.81} (the two R1-ERR values at which the companion refits turned; f<sub>max</sub> = 2.81 is a
   heuristic upper value, see 2.0), in this order. The three metal-poor bins [−0.7, −0.5), [−0.5, −0.3), [−0.3, −0.1) in the three
   variants (S15 term E, primary; term N; Full), in the order S15E, S15N, Full as in R1-ERR. The metal-rich bins are
   not run (their data show no valley at f = 1; that a fit with f could create one is not tested here).
@@ -930,7 +930,7 @@ is reported next to R1-SEL-FIT and R1-ERR as a further qualifier, not as a verdi
   catalogue and fit (o) from `default_rng([seed, 59, k, j])` and fit (i) from `default_rng([seed, 159, k, j])`. Tags 59
   and 159 are used by no other stream.
 
-- **Decision rules (fixed now), per f and variant.** d*(f) = min(0.25, q₁, …, q₄) per bin as in 2.1 (q_s the 3rd
+- **Decision rules (fixed now), per f and variant.** d*(f) = min(0.25, q₁, …, q₄) per bin as in 2.1 (q<sub>s</sub> the 3rd
   smallest null d of set s, ties counted; 0.25 if fewer than 3 mocks of the set have a valley); a bin is resolvable if
   its power (a valley and d < d*(f)) is ≥ 0.80 under both mechanisms; almost disjoint if the data fit at f has a
   valley with d < d*(f). Verdict at f: the 2.1 rule on all five bins, with the three metal-poor bins from R1-ERRCAL
@@ -951,7 +951,7 @@ is reported next to R1-SEL-FIT and R1-ERR as a further qualifier, not as a verdi
     "Not reproduced at f" keeps R1-SEL-FIT's reading at that scale. Neither says that f is plausible; R1-ERR's
     plausibility notes (2.7) and the f_max caveat apply.
 
-- **Reported (no verdict).** Per set: the d percentiles (5, 50, 80, 95), the fraction with a valley, q_s, power at d*,
+- **Reported (no verdict).** Per set: the d percentiles (5, 50, 80, 95), the fraction with a valley, q<sub>s</sub>, power at d*,
   the K chosen, how often (i) was used, the number whose NLL rises with K, the time per mock; the median valley age of
   the mocks with a valley against the data fit's valley age at f (the valley position the referee asked for); the
   null fits' parameters at f.
@@ -962,8 +962,8 @@ is reported next to R1-SEL-FIT and R1-ERR as a further qualifier, not as a verdi
   in term E too, so **the primary label can only read "not reproduced" or "undetermined" at each f**. Term N and Full
   cannot read "reproduced at 2.0" either (their bin [−0.5, −0.3) has d = 0.430 and 0.421 at 2.0); at 2.81 (all three
   bins below 0.25: 0.063, 0.242, 0.145 and 0.054, 0.232, 0.142) they can read "reproduced at 2.81" only if each bin's
-  d* (per bin, as in 2.1) exceeds that bin's data d: in bin [−0.5, −0.3) every q_s above 0.242 / 0.232, and in the
-  other two bins every q_s above their data d, i.e. d* stays near its cap, the power holds and the edges fall in
+  d* (per bin, as in 2.1) exceeds that bin's data d: in bin [−0.5, −0.3) every q<sub>s</sub> above 0.242 / 0.232, and in the
+  other two bins every q<sub>s</sub> above their data d, i.e. d* stays near its cap, the power holds and the edges fall in
   6.5–9.5 Gyr. Term E's bin [−0.7, −0.5) has its data valley at 10.975 Gyr at 2.81, at the edge of 2.1's 5–11 Gyr
   window. The open parts: deconvolving mocks with large f may create valleys in unimodal null mocks
   (lowering d*), and larger f may reduce power. Our guess: term E "not reproduced at 2.0; not reproduced at 2.81",
@@ -1102,7 +1102,7 @@ verdicts, not as a verdict on XR22's claim.
     question descriptively, including dips that the 2.1 rule (3 of 50) does not count.
 
 - **Decision rule A (fixed now), per pair and variant.** Per bin, d*_mm = min(0.25, q₁, …, q₄) over the four
-  mismatched null sets (q_s the 3rd smallest d among the mocks of set s with a valley, ties counted; 0.25 if
+  mismatched null sets (q<sub>s</sub> the 3rd smallest d among the mocks of set s with a valley, ties counted; 0.25 if
   fewer than 3 mocks of the set have a valley), as 2.1 does for its own null sets. Resolvable: R1-ERRCAL's power
   sets at F have power (fraction with a valley and d < d*_mm) ≥ 0.80 under both mechanisms, and the power
   model is valid. Almost disjoint: R1-ERRCAL's data fit at F has a valley with d < d*_mm. The five-bin verdict
@@ -1122,7 +1122,7 @@ verdicts, not as a verdict on XR22's claim.
 | R1-ERRCAL at 2.81 | R1-ERRMM at g | Reading at g |
 |---|---|---|
 | reproduced | reproduced | **robust to an f mismatch**: unimodal latents with true errors g·e, fitted with 2.81, rarely give dips as deep as the data's |
-| reproduced | not reproduced or undetermined | **f-mismatch sensitive**: such latents give dips as deep as the data's in some bin; the bins where d*_mm ≤ the data's d, and the set whose q_s set d*_mm, are named |
+| reproduced | not reproduced or undetermined | **f-mismatch sensitive**: such latents give dips as deep as the data's in some bin; the bins where d*_mm ≤ the data's d, and the set whose q<sub>s</sub> set d*_mm, are named |
 | not reproduced | not reproduced | unchanged; the null at g adds nothing against "not reproduced" |
 | not reproduced | undetermined | **power lost under the null at g**: with the mismatched threshold fewer than three bins are resolvable, so "not reproduced at 2.81" is not calibrated against that null; the bins that lost power are named |
 
@@ -1133,10 +1133,10 @@ d*_mm is never higher than R1-ERRCAL's d*; and R1-ERRCAL's 2.81 verdicts are "re
 threshold that is equal or lower only keeps or removes almost-disjoint and resolvable bins. No reading says which f is true.
 
 - **Part B: bootstrap of the data's d at F = 2.81.** For each metal-poor bin, B = 100 replicates, shared by the
-  three variants. The bin's parent is the stars of the bin with finite Age, e_Age > 0 and finite [Fe/H]
+  three variants. The bin's parent is the stars of the bin with finite Age, e<sub>Age</sub> > 0 and finite [Fe/H]
   (`run.flags` `valid`), in catalogue row order, of size n_parent; it is the same for all three variants.
   Replicate j (j = 0…99) draws `idx = rng.integers(0, n_parent, n_parent)` from `default_rng([seed, 65, b, j])`;
-  the replicate's parent is those rows. Its S15 sample is the resampled stars with e_Age/Age < 0.15 and
+  the replicate's parent is those rows. Its S15 sample is the resampled stars with e<sub>Age</sub>/Age < 0.15 and
   Age > 0; for term E the pass table is rebuilt from the replicate's parent, as for a mock; Full uses the whole
   replicate parent. Each variant fits the replicate at F = 2.81 by the mock procedure above (fit (o) from the
   data fit at 2.81 plus 2 perturbations on `default_rng([seed, 65, b, j, 1 + code_v])`, fit (i) from 8
@@ -1315,7 +1315,7 @@ separately.
   baseline fit (which may have a different K). The same-K ΔNLL should be ≥ 0, as the bound only shrinks the parameter space; a
   value below −10⁻⁶ is reported and flagged as a local optimum of one of the two fits, without changing any
   label. Where a bin's d at s crosses 0.25 (relative to the fit at 0.1) with
-  |d_s − 0.25| < (p84 − p16)/2, p16 and p84 from `r1_errmm.json` `bootstrap.<variant>.bins[i].d_pct_16_50_84` (the
+  |d<sub>s</sub> − 0.25| < (p84 − p16)/2, p16 and p84 from `r1_errmm.json` `bootstrap.<variant>.bins[i].d_pct_16_50_84` (the
   bootstrap of that bin and variant at the 0.1 floor), this is stated (reporting only); if p84 = 1 (replicates
   without a valley), this is stated instead of a range. Per variant and floor: the verdict, the almost-disjoint bins
   and the median edge.
@@ -1415,7 +1415,7 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     heuristic matching cutoff, not a calibrated test: it is about the smallest cost the data put on widening the
     old ridge at all (T4 = 9.7–20.6, section 5.6), and a null fitting the data worse than that is not treated as a
     matched alternative.
-  - *Mocks.* Latent ages drawn from p^s by cell (probability p^s_j), then uniformly within the 0.05 Gyr cell;
+  - *Mocks.* Latent ages drawn from p^s by cell (probability p^s<sub>j</sub>), then uniformly within the 0.05 Gyr cell;
     catalogues by R1-ERR's generator with true errors g·e under both error mechanisms (e = r·τ, the single
     mechanism of label A, as in part B; e = r·A, reported only), the
     variant's S15 cut and selection term and the bin's star count, as in R1-ERRMM part A. Each mock is fitted at
@@ -1489,13 +1489,13 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
     Narrow: the data's best stage-3 fit (likewise). The choice is made at run time and recorded; the recorded fits
     (R1-FLOOR's floor-0.3 refit and `k5_fit`, R1-ERRCAL's fit and `k5`) are reported next to them as an
     alternative, not simulated.
-  - *Mocks.* n_B per truth, variant and bin (2 × 3 × 2 × n_B; 600 with n_B = 50). Latent ages from the truth
+  - *Mocks.* n<sub>B</sub> per truth, variant and bin (2 × 3 × 2 × n<sub>B</sub>; 600 with n<sub>B</sub> = 50). Latent ages from the truth
     mixture (truncated to [0, 20] as in the model), catalogues by R1-ERR's generator with true errors 2.81·e (the
     model the test is about), mechanism e = r·τ only (to keep the runtime), the variant's cut, selection term and
     star count. Set k (loop nest truth wide > narrow, variant, bin) mock j draws its catalogue from
     `default_rng([seed, 68, k, j])`; stage m's (m ∈ {1, 2, 3}) fit (o) perturbations from `default_rng([seed, 68, k, j, m])`
     and its fit (i) starts from `default_rng([seed, 168, k, j, m])` (separate streams per stage).
-  - *Rule B (fixed now), per variant and bin, on T5_old.* Let n_w and n_n be the wide- and narrow-truth mocks whose
+  - *Rule B (fixed now), per variant and bin, on T5_old.* Let n<sub>w</sub> and n<sub>n</sub> be the wide- and narrow-truth mocks whose
     three stages all succeeded. p = (1 + #{wide mocks with T5_old ≥ T5_old,data}) / (n_w + 1) (one-sided). Power =
     the fraction of narrow mocks j whose own p_j = (1 + #{wide mocks with T5_old ≥ T_j}) / (n_w + 1) is below
     0.05. Labels, in this order: (0) no label at all if n_B is not in {50, 30} (this takes precedence over every
@@ -1526,7 +1526,7 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   the current PARAMS except `parts` and the `errmm_*`, `floor_*` and `floor2_*` keys, and `r1_floor.json`'s
   `floor_*` params equal the current ones; the K = 4 fits rebuilt from the recorded components (and R1-ERRCAL's
   `fits["4"]`) re-evaluated by the likelihood reproduce the recorded `nll` at both floors (absolute 10⁻⁶); every
-  sharp-edged latent is non-decreasing on [t_l, t_r], zero beyond t_r and normalised (10⁻¹²). A failure gives "not
+  sharp-edged latent is non-decreasing on [t<sub>l</sub>, t<sub>r</sub>], zero beyond t<sub>r</sub> and normalised (10⁻¹²). A failure gives "not
   evaluable (reproduction)" for both parts and no mock is run. Then, still before any mock, the data's three stages
   of part B run for every (variant, bin) and their truths are written to the checkpoint folder; a resumed session
   must reproduce them exactly before any further mock. A failed data stage, or a data statistic below −10⁻⁶, gives
@@ -1554,7 +1554,7 @@ the f = 2.81 verdicts, not as a verdict on XR22's claim.
   After the first mock of every set the total is projected; if it exceeds `floor2_budget_h` = 10 h, part A and
   its control drop bin [−0.7, −0.5) (15 sets: 12 in part A, 3 in the control); the total is then projected
   again, and only if it still exceeds 10 h every set drops to `floor2_n_mock_reduced` = 30 mocks (m = 2, p over
-  n_w + 1); and the results carry a reduction flag. Checkpoints per mock in the system cache
+  n<sub>w</sub> + 1); and the results carry a reduction flag. Checkpoints per mock in the system cache
   (`s010_floor2_mocks`, explorations under `s010_floor2_mocks_explore/<date>-<tag>`), keyed by PARAMS (without
   `parts` and `floor2_stop_h`), code and the files read; a stop at `floor2_stop_h` = 16 h. Resuming a stopped run needs the user's consent. The authority to resume used here is the coordinator's
   reading of the user's delegation, not an explicit consent to this run: on 2026-11-29 the user set the goal "按"短的先跑"的顺序逐个做：T-066、T-070、T-067 第一步、T-065、T-067 第二步、T-069；T-068 先只做 kNN 预检查。…完成之前不要停下来",
@@ -1596,7 +1596,7 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
   largest bin is also recorded).
 - *(2) Over-deconvolution (bin [−0.3, −0.1), S15N and Full, the registered reading's variants).* For each g = 2.0 and
   2.4 (smaller than the fit's F = 2.81), a data-consistent wide truth: the data's stages refitted with the model built
-  at f = g, the stage-2 best fit by BIC (σ_old >= 0.3 Gyr) taken as the truth (revised at gate 1 before any mock: a truth
+  at f = g, the stage-2 best fit by BIC (σ<sub>old</sub> >= 0.3 Gyr) taken as the truth (revised at gate 1 before any mock: a truth
   inferred at F and blurred only by g × e would be sharper than the data and collapse by construction). Mocks from it
   with true errors g × e, R1-FLOOR2's generator, and stages fitted at F = 2.81; 50 mocks per (variant, g), catalogue seeds
   `[seed, 75, variant, g index, j]`, stage fits `[..., j, m]` and `[..., j, 100 + m]`, the truth's data fits
@@ -1632,7 +1632,7 @@ Post hoc; changes no label. It answers the R1-FLOOR2 referee (section 6, points 
 
 Post hoc; changes no label. It answers the R1-FLOOR3 referee (section 6, R1-FLOOR3 points 8 and 10): in the deciding bin
 [−0.5, −0.3) the 2.1 rule takes d from the K = 4 fit, which K = 5 beats clearly, so R1-ERRCAL's "reproduced at 2.81" for
-term N and Full rests jointly on the K cap, f = f_max and the 0.1 Gyr width floor. R1-KFREE recalibrates the 2.1 decision
+term N and Full rests jointly on the K cap, f = f<sub>max</sub> and the 0.1 Gyr width floor. R1-KFREE recalibrates the 2.1 decision
 in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts": ["kfree"]`; it writes `r1_kfree.json`,
 `provenance_kfree.json` and `run_info_kfree.json`, and reads `r1_sel.json`, `r1_selfit.json` and `r1_errcal.json`.
 
@@ -1681,7 +1681,7 @@ in that bin with the cap moved from 4 to 6. Cache only. Run alone with `"parts":
      bin d 0.271 > d*), "almost disjoint" would make its conditional verdict follow the other bins; a "reproduced" would
      then rest on f = 2.81, the floor, the other bins' K ≤ 4 fits and the mixed rule, and would not replace R1-ERRCAL's
      label. None of this says that any f is plausible (2.7's notes and the f_max caveat apply).
-- *Reported (no verdict).* Per set, as R1-ERRCAL: d percentiles (all mocks and valley-only), fraction with a valley, q_s,
+- *Reported (no verdict).* Per set, as R1-ERRCAL: d percentiles (all mocks and valley-only), fraction with a valley, q<sub>s</sub>,
   the pass fraction or power at d*, K chosen (1–6), use of (i) per K and of the K = 7 fit, NLL rising with K, median valley
   age, mean pass rate, time per mock. Per data fit at f: d, K, valley age, edge, peaks, BIC and fit per K, the K = 7 fit,
   the null parameters and their NLL (next to R1-ERRCAL's null parameters at 2.0 and 2.81: the null fits now come later on
@@ -1734,11 +1734,11 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   d at 2.0 (0.324 / 0.304) is above the 0.25 cap, so no d* ≤ 0.25 can make it almost disjoint. Draw scale **g = 2.0**
   for the over-deconvolution sets. The K rule of 2.13 (K = 1–6 by BIC, K = 7 mode matching when K = 6 is chosen)
   everywhere; the width floor stays 0.1 Gyr.
-- *The constraint (fixed now).* For a latent with cell masses p_j on the study grid (0.05 Gyr cells, 0–20 Gyr), let
-  L_j = max_{i ≤ j} p_i, R_j = max_{i ≥ j} p_i, M_j = min(L_j, R_j), and the **dip ratio**
-  D = min p_j / M_j over the cells j with centres in 2.1's valley window [5, 11] Gyr (D = 1 if no window cell lies below
+- *The constraint (fixed now).* For a latent with cell masses p<sub>j</sub> on the study grid (0.05 Gyr cells, 0–20 Gyr), let
+  L<sub>j</sub> = max_{i ≤ j} p<sub>i</sub>, R<sub>j</sub> = max_{i ≥ j} p<sub>i</sub>, M<sub>j</sub> = min(L<sub>j</sub>, R<sub>j</sub>), and the **dip ratio**
+  D = min p<sub>j</sub> / M<sub>j</sub> over the cells j with centres in 2.1's valley window [5, 11] Gyr (D = 1 if no window cell lies below
   the highest density on both of its sides). Every valley 2.1's rule can find in the window has d ≥ D (its flanking
-  peaks are no higher than L_j and R_j), so D ≥ c implies 2.1's d ≥ c or no valley. D ignores 2.1's 10% side-mass
+  peaks are no higher than L<sub>j</sub> and R<sub>j</sub>), so D ≥ c implies 2.1's d ≥ c or no valley. D ignores 2.1's 10% side-mass
   condition and its prominence rule, so the constraint is slightly stricter than the rule. Two nulls:
   **"nodip"**, c = 0.90 (a dip shallower than 10% is not a valley under 2.1's prominence rule: the valley-free null)
   and **"cap"**, c = 0.25 (d ≥ 0.25: not almost disjoint at 2.1's cap, the boundary of the 2.1 null). The constraint
@@ -1753,7 +1753,7 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   Nothing else forces the 2.7 and 10.5 Gyr features; whether the null latent keeps a peak within 0.5 Gyr of R1-KFREE's data
   fit peaks near 2.7 and 10.5 Gyr is recorded (reported only).
 - *Constrained fit (fixed now).* Maximum likelihood of a K-component mixture (2.0's parametrisation, bounds and 0.1 Gyr
-  floor) under D ≥ c, by a quadratic penalty: minimise NLL(θ) + λ Σ_j max(0, c + δ − p_j / M_j)² over the window cells,
+  floor) under D ≥ c, by a quadratic penalty: minimise NLL(θ) + λ Σ<sub>j</sub> max(0, c + δ − p<sub>j</sub> / M<sub>j</sub>)² over the window cells,
   δ = 0.005, with λ = 10³, 10⁵, 10⁷ in turn (L-BFGS-B with the analytic gradient; each stage starts from the previous
   stage's solution). A start is **accepted** if, after the last stage, D ≥ c and 2.1's rule on its latent gives d ≥ c
   (d = 1 without a valley); its NLL is then the unpenalised NLL. Among accepted starts the lowest NLL wins, ties within
@@ -1835,14 +1835,14 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   error is a failed replicate, not a cut.
 - *Readings fixed now*, per (F, variant). With any `vfnull_*` value other than the registered ones (an exploration),
   no reading is given.
-  1. *d\* and the bin reading.* d*_VF = min(0.25, q_s over the four part-A sets), q_s the 3rd smallest d among the
+  1. *d\* and the bin reading.* d*_VF = min(0.25, q<sub>s</sub> over the four part-A sets), q<sub>s</sub> the 3rd smallest d among the
      set's mocks with a valley (ties counted; 0.25 if fewer than 3 have a valley): 2.1's rule with these nulls in place
      of the skew-normal and split-normal ones. Power at d*_VF from R1-KFREE's recorded power sets at F (the fraction of
      the 50 mocks per mechanism with a valley and d < d*_VF), with the power model's validity as R1-KFREE recorded it.
      Bin reading (2.13's strings): "cannot resolve" if the power is below 0.80 under either mechanism or the power model
      is invalid; else "almost disjoint" if R1-KFREE's data fit at F has a valley with d < d*_VF; else "not almost
      disjoint".
-  2. *Likelihood-ratio readings*, per null, on part A: p_m = (1 + #{mocks with T ≥ T_data}) / (n_m + 1) over the
+  2. *Likelihood-ratio readings*, per null, on part A: p<sub>m</sub> = (1 + #{mocks with T ≥ T<sub>data</sub>}) / (n<sub>m</sub> + 1) over the
      n_m mocks of the mechanism-m set that have a T; p = the larger of the two mechanisms' p_m. nodip: "the data require
      a dip" if p < 0.05, else "a valley-free latent is consistent with the data"; cap: "the data require D < 0.255" if
      p < 0.05, else "D ≥ 0.255 is consistent with the data" (strings revised at gates 1 and 2: the test is on the dip
@@ -1881,12 +1881,12 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
      any dip in 5–11 Gyr at F, not whether it is almost disjoint. None of this says that any f is plausible (2.7's notes and the f_max caveat apply); no recorded
      label changes, and no five-bin verdict is formed.
 - *Reported (no reading).* Per data fit: the constrained fits per K (θ, NLL, D, accepted or not, peaks, the age of
-  the smallest window ratio), BIC, the null latent (K, components, d by 2.1's rule, D, the features kept), T40, T_data
+  the smallest window ratio), BIC, the null latent (K, components, d by 2.1's rule, D, the features kept), T40, T<sub>data</sub>
   and R1-KFREE's NLL_u*; revised at gate 1: per null latent the age of its binding cell (smallest window ratio) and
-  d_rule − D, the comparison with R1-KFREE's data fit at f (above), and T_data − T40 as an optimisation diagnostic (both sides
+  d<sub>rule</sub> − D, the comparison with R1-KFREE's data fit at f (above), and T<sub>data</sub> − T40 as an optimisation diagnostic (both sides
   polished, revised at gate 2, so that it compares like with like).
   Per set (also the count of mocks whose NLL_u* the polish lowered): d (percentiles 5, 50, 80, 95 over all mocks and over mocks with a valley), the
-  fraction with a valley, q_s, K chosen, use of (i) per K and of the K = 7 fit, NLL rising with K, the median valley
+  fraction with a valley, q<sub>s</sub>, K chosen, use of (i) per K and of the K = 7 fit, NLL rising with K, the median valley
   age, T per mock and its 5th, 50th and 95th percentiles, the `c_fail` count, the mean pass rate and the time per
   mock. Bootstrap: the 16th, 50th and 84th percentiles of the rule's d and of the K = 5 d, the fraction with a valley
   and d < 0.25 (both), K chosen, and the agreement fraction against 0.25 as well as against d*_VF.
@@ -1897,14 +1897,14 @@ bootstrap of the data's d. Cache only. Run alone with `"parts": ["vfnull"]`; it 
   for both variants, and not at 2.0 or for S15E at 2.4. **Not seen:** any constrained fit, any mock of this part, any
   K = 5 bootstrap replicate.
 - *Expected (stated now).* The nodip null costs the data hundreds in NLL and is rejected (p = 1/51) at both F; its
-  mocks rarely form a valley, so its q_s stay at 0.25. The cap null costs nothing for S15E at 2.4, a few units for S15N
-  at 2.4 and more at 2.81; its mocks form valleys near 0.25, with q_s about 0.18–0.22, so d*_VF falls below the cap.
+  mocks rarely form a valley, so its q<sub>s</sub> stay at 0.25. The cap null costs nothing for S15E at 2.4, a few units for S15N
+  at 2.4 and more at 2.81; its mocks form valleys near 0.25, with q<sub>s</sub> about 0.18–0.22, so d*_VF falls below the cap.
   Guess: at 2.81 "almost disjoint (calibrated)" or "mixed" (if the likelihood does not reject the cap) in both
   variants; at 2.4 "not almost disjoint (calibrated)" in both (S15N's 0.234 above the new d*). Part B: the cap null
   at 2.0, fitted at 2.81, produces the data's dip (the data's own d falls from 0.30 to 0.15 between f = 2.0 and 2.81).
   Bootstrap: 16th–84th percentile half-widths of about 0.015; stable at 2.81, unstable at 2.4.
 - *Sizes and runtime.* No new data. Data fits: 12 constrained fits (3 f × 2 variants × 2 nulls; K = 1–6 with 41–42
-  starts × 3 penalty stages each) and 8 mock-procedure fits for T_data. Mocks: part A 800, part B 400, bootstrap 400
+  starts × 3 penalty stages each) and 8 mock-procedure fits for T<sub>data</sub>. Mocks: part A 800, part B 400, bootstrap 400
   replicate fits: 1,600 units in 32 sets of 50. R1-KFREE's null mocks in this bin took 14–17 s (S15E) and 7–8.5 s (S15N)
   at 2.4 and 2.81; the constrained fits add about 27 L-BFGS-B runs at K = 5–6 per mock (+40–60%), so about 22 s and
   11 s per part-A/B mock and 15 s and 7.5 s per replicate: 600 × 22 + 600 × 11 + 200 × 15 + 200 × 7.5 s ≈ 6.8 h, plus
@@ -1953,8 +1953,8 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
 - *Level latents (fixed now).* At each (F, variant, D₀): the maximum-likelihood K = 5 mixture (2.0's parametrisation,
   bounds and floor; K = 5 is what BIC chose for the data at both F in R1-KFREE and for R1-VFNULL's cap nulls) with dip
   ratio D = D₀ (2.14's D, window [5, 11] Gyr), fitted by a two-sided quadratic penalty: minimise
-  NLL(θ) + λ [Σ_j max(0, D₀ − p_j / M_j)² + max(0, D(θ) − D₀)²] (the first sum over the window cells as 2.14's penalty
-  with target D₀; the second term on the minimum ratio, its gradient through the minimising cell and its M_j's argmax),
+  NLL(θ) + λ [Σ<sub>j</sub> max(0, D₀ − p<sub>j</sub> / M<sub>j</sub>)² + max(0, D(θ) − D₀)²] (the first sum over the window cells as 2.14's penalty
+  with target D₀; the second term on the minimum ratio, its gradient through the minimising cell and its M<sub>j</sub>'s argmax),
   λ = 10³, 10⁵, 10⁷ in turn (L-BFGS-B, analytic gradient, each stage from the previous one). A start is accepted if
   |D − D₀| ≤ 0.005 after the last stage; the lowest unpenalised NLL among accepted starts wins (ties within 0.01 to the
   earlier start). Starts in this order: R1-KFREE's recorded K = 5 data fit at F; R1-VFNULL's recorded K = 5 cap
@@ -1996,7 +1996,7 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
     (`c_fail`); more than 5 in a set make reading 3 "not evaluable (constrained fits)". Sets of a level whose latent is
     missing are skipped up front.
 - *Readings fixed now*, per (F, variant). With any `vfscan_*` value other than the registered ones (an exploration), no
-  reading is given. d_data is R1-KFREE's recorded data d at F; d*_VF is R1-VFNULL's recorded d* at (F, variant).
+  reading is given. d<sub>data</sub> is R1-KFREE's recorded data d at F; d*_VF is R1-VFNULL's recorded d* at (F, variant).
   1. *Power of the calibrated rule.* For D₀ ∈ {0.10, 0.15, 0.20}: power_m(D₀) = the fraction of the 50 mocks of
      mechanism m with a valley and d < d*_VF; power(D₀) = min over the two mechanisms. Reading: "the calibrated rule
      detects D ≤ L" with L the largest level such that power ≥ 0.80 at every tried level up to L; "the calibrated rule
@@ -2010,7 +2010,7 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
      reported. **Summary (the label component):** "D ≤ 0.20 excluded" if all three levels 0.10, 0.15, 0.20 are
      evaluable and excluded as too shallow; "D ≤ 0.20 not excluded" if any of them is consistent or excluded as too
      deep; otherwise "not evaluable (…)" (naming the cause).
-  3. *Cap likelihood ratio, extended.* With the 0.255 sets' T_ext: p_m = (1 + #{T_ext ≥ T_ext,data}) / (n_m + 1) over
+  3. *Cap likelihood ratio, extended.* With the 0.255 sets' T<sub>ext</sub>: p<sub>m</sub> = (1 + #{T<sub>ext</sub> ≥ T<sub>ext,data</sub>}) / (n<sub>m</sub> + 1) over
      the mocks with a T, p = max_m; "the data require D < 0.255" if p < 0.05, else "D ≥ 0.255 is consistent with the
      data" (2.14's strings). Reported with it: the same p with T_std (data: R1-VFNULL's T), the median and maximum of
      T_std − T_ext per set, and the data's T_std − T_ext.
@@ -2036,8 +2036,8 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
 - *Reported (no reading).* Per set: d percentiles (5, 16, 50, 84, 95, over all mocks and over mocks with a valley), the
   fraction with a valley, K chosen, the median valley age, time per mock; per (F, variant) the mock d percentiles
   (16, 50, 84) per mechanism against D₀ (the calibration curve), each level's NLL cost against R1-KFREE's K = 5 data
-  fit and the data's own D at K = 5; in the 0.255 sets also T_std and T_ext per mock, `c_fail` and polish counts, and
-  the data's T_std − T_ext (T_ext need not be below T_std: the round's polish can lower NLL_u* more than NLL_c).
+  fit and the data's own D at K = 5; in the 0.255 sets also T<sub>std</sub> and T<sub>ext</sub> per mock, `c_fail` and polish counts, and
+  the data's T<sub>std</sub> − T<sub>ext</sub> (T<sub>ext</sub> need not be below T<sub>std</sub>: the round's polish can lower NLL_u* more than NLL_c).
   *Revised at gate 1:* in an exploration every reading (1–3 and each level's) is withheld, not only the label.
 - *Seen before writing this.* All of R1-VFNULL and its referee and gate-1 notes: the data's d (0.257 / 0.234 at 2.4,
   0.176 / 0.145 at 2.81 for S15E / S15N) lies above every D = 0.255 cap mock in 6 of 8 sets (S15E 2.81 r·A: 4% of mocks
@@ -2046,7 +2046,7 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
 - *Expected (stated now).* The mock d increases with D₀ and lies below D₀ at every level. At 2.4 (both variants) and
   at 2.81 for S15E, "D ≤ 0.20 excluded" (the data's dip is already shallower than most D = 0.255 mocks'); at 2.81 for
   S15N possibly "D ≤ 0.20 not excluded" at 0.20. Consistent sets around 0.35–0.50 at 2.4 and 0.255–0.35 at 2.81. The
-  calibrated rule's power: high at 0.10, falling at 0.20 (d*_VF is 0.06–0.13). Extended T lower than T_std by a few
+  calibrated rule's power: high at 0.10, falling at 0.20 (d*_VF is 0.06–0.13). Extended T lower than T<sub>std</sub> by a few
   units in some mocks; the cap reading unchanged.
 - *Sizes and runtime.* No new data. Check (a): 4 data T recomputations (about 1–2 min each). Level latents: 24 K = 5
   fits with 42 starts × 3 stages (about 20–40 s each). Mocks: 2,400 refits by the rule (R1-VFNULL measured about 12 s
@@ -2074,7 +2074,7 @@ and reads `r1_vfnull.json` and `r1_kfree.json` only. After it, this line (R1 in 
 
 | Input | Source (service / URL) | Selection | Est. rows / size |
 |---|---|---|---|
-| XR22 subgiant catalogue | VizieR J/other/Nat/603.599/table1 via the CfA mirror ASU interface (`vizier.cfa.harvard.edu/viz-bin/asu-tsv`), guarded `ctx.http`, cached | all rows; columns Id, Age, e_Age, [Fe/H], e_[Fe/H], [alpha/Fe], e_[alpha/Fe], JPHI, MKcomb | 247,104 rows; measured 65 bytes/row on a 5-row trial (2026-11-15) → about 16 MB plus a 3 kB header (cap 50 MB; study budget 200 MB) |
+| XR22 subgiant catalogue | VizieR J/other/Nat/603.599/table1 via the CfA mirror ASU interface (`vizier.cfa.harvard.edu/viz-bin/asu-tsv`), guarded `ctx.http`, cached | all rows; columns Id, Age, e<sub>Age</sub>, [Fe/H], e_[Fe/H], [alpha/Fe], e_[alpha/Fe], JPHI, MKcomb | 247,104 rows; measured 65 bytes/row on a 5-row trial (2026-11-15) → about 16 MB plus a 3 kB header (cap 50 MB; study budget 200 MB) |
 
 The CDS TAP host (tapvizier.cds.unistra.fr) times out from this machine. The 2024 updated catalogue
 (320,028 subgiants, NADC) returned 403 and is not used. No other data; comparison numbers are in
@@ -2084,7 +2084,7 @@ The CDS TAP host (tapvizier.cds.unistra.fr) times out from this machine. The 202
 
 `run.py` fetches the catalogue once, checks it (row count, unique Id, JPHI sign), defines the samples
 of 2.0 and runs R1, R2, R3/R4, R7, R5, R6 with the M0 likelihood on the latent grid. Kernels and
-selection terms are precomputed for the occupied (Age, e_Age) cells (about 10³–10⁴ per sample, cells ×
+selection terms are precomputed for the occupied (Age, e<sub>Age</sub>) cells (about 10³–10⁴ per sample, cells ×
 400 latent cells), so each likelihood evaluation is a weighted matrix–vector product; kernels stay in
 memory and are never written to the project directory. Mock samples for R1 and the recovery checks
 use their own generator, independent of the likelihood code. Analytic gradients are used for the
@@ -2106,7 +2106,7 @@ R1 bin densities with valleys, the R2 histogram and fits, the R3/R4 sequence and
 Run of 2026-11-16 (`python -m astrolab run 010`, 3.53 h; catalogue from the cache). Page:
 [`web/index.html`](web/index.html) (`python -m astrolab serve`); numbers in `results/*.json`.
 **Mock budget:** the projection at 50 mocks per set was 4.29 h > 4 h, so by the pre-registered rule
-every mock set used 30 (R1 q_s = 2nd smallest null d). The projection was inflated by another
+every mock set used 30 (R1 q<sub>s</sub> = 2nd smallest null d). The projection was inflated by another
 study's run on the same machine at the time (our scheduling); the reduced mode is the
 pre-registered fallback and was applied as written.
 
@@ -2117,7 +2117,7 @@ pre-registered fallback and was applied as written.
 | R2 13 Gyr mean (observed ages, ED Fig. 1 selection) | μ = 12.93 ± 0.06 Gyr, σ = 2.40 ± 0.04 Gyr, n = 1891 | μ in 12.5–13.5 Gyr | **reproduced** |
 | R3 sequence span | 6.00 Gyr over 1.5 dex (sample A) | 4.5–6.5 Gyr, if recovery passes | **cannot determine** (recovery failed) |
 | R4 sequence scatter | σ = 2.67 Gyr (sample A) | \|σ − 0.82\| ≤ 0.1, if recovery passes | **cannot determine** (recovery failed) |
-| Intrinsic scatter (sample B) | σ_int = 0.79 ± 0.02 Gyr | needs \|mock bias\| ≤ 0.1 | **cannot determine** (mock bias +0.13 to +0.18) |
+| Intrinsic scatter (sample B) | σ<sub>int</sub> = 0.79 ± 0.02 Gyr | needs \|mock bias\| ≤ 0.1 | **cannot determine** (mock bias +0.13 to +0.18) |
 
 - **R1.** S15 bins [−0.7, −0.5) and [−0.5, −0.3) are resolvable (power 1.00/1.00 and 1.00/0.97 under
   the two error mechanisms) but their valleys are shallow (d = 0.29 and 0.45 against d* = 0.25);
@@ -2129,7 +2129,7 @@ pre-registered fallback and was applied as written.
   but not to "almost disjoint"; for the metal-rich bins the error model cannot resolve one at all.
 - **R2.** The observed-age Gaussian for old, metal-poor (−1.05 to −0.95), high-J_φ disc stars gives
   12.93 Gyr, inside the tolerance; XR22's width 1.81 Gyr against our 2.40 Gyr (no verdict).
-  Sensitivity: no early-phase filter 12.67, Full 12.76, J_φ > 300 / 700: 12.92 / 12.90, error cuts 10% /
+  Sensitivity: no early-phase filter 12.67, Full 12.76, J<sub>φ</sub> > 300 / 700: 12.92 / 12.90, error cuts 10% /
   20%: 12.81 / 12.87; the deconvolved latent mean is lower: 12.19 (S15) and 12.59 (Full). 33% of the
   observed ages exceed 13.8 Gyr and 0.7% exceed 18 Gyr. Age-scale envelope (literature, not
   recomputed): ±0.7–1.1 Gyr in quadrature, and a whole-pipeline re-analysis 1.7 Gyr younger, against a
@@ -2142,16 +2142,16 @@ pre-registered fallback and was applied as written.
   before the run (log 2026-11-15): with the S15 cut, M0's selection term treats the error as fixed
   while under e = r·τ the cut does not depend on τ (section 7). XR22 Fig. 2e's own selection gives
   span 6.83 Gyr and σ = 2.71 Gyr.
-- **Intrinsic scatter.** Sample B's two-component fit gives σ_int = 0.79 ± 0.02 Gyr (close to XR22's
+- **Intrinsic scatter.** Sample B's two-component fit gives σ<sub>int</sub> = 0.79 ± 0.02 Gyr (close to XR22's
   0.82), but its mock biases (+0.13 to +0.18 Gyr in all four sets) exceed 0.1, so "cannot determine".
 - **R5 (descriptive).** Of late-phase stars 23.6% have observed ages above 8 Gyr, and 19.4% of
   early-phase stars are younger than 8 Gyr (XR22 Fig. 2 split by eq. 1).
 - **R6 (descriptive).** Early stars with −1.0 < [Fe/H] < −0.4: 5th/10th percentiles of observed age
-  7.38 ± 0.39 / 9.54 ± 0.16 Gyr for J_φ < 500 (n = 1956) and 6.09 ± 0.04 / 7.68 ± 0.04 Gyr for J_φ > 500
-  (n = 41828); peak of the observed age distribution for J_φ > 500 at 11.1 Gyr.
+  7.38 ± 0.39 / 9.54 ± 0.16 Gyr for J<sub>φ</sub> < 500 (n = 1956) and 6.09 ± 0.04 / 7.68 ± 0.04 Gyr for J_φ > 500
+  (n = 41828); peak of the observed age distribution for J<sub>φ</sub> > 500 at 11.1 Gyr.
 - **R7 (descriptive, across tracers).** The latent age distributions of old high-α samples are broad:
   at f = 1 the central 95% width is 12.6–13.0 Gyr and the largest fraction in any 1.5 Gyr window is
-  0.24–0.38; only at f_max = 2.81 and for [α/Fe] > 0.18 with [Fe/H] < −0.2 does it reach 0.80 (width
+  0.24–0.38; only at f<sub>max</sub> = 2.81 and for [α/Fe] > 0.18 with [Fe/H] < −0.2 does it reach 0.80 (width
   9.7 Gyr). This is far from Miglio et al.'s 95% within 1.52 Gyr, but the two use different tracers,
   scales and deconvolutions; with the recovery bias above, our latent widths are upper-biased.
 - **Reading after the referee (post hoc, 2026-11-16; the verdicts above stand as pre-registered).**
@@ -2167,7 +2167,7 @@ pre-registered fallback and was applied as written.
   construction (generating model with young edge 2.0 Gyr, true d = 1). (3) Substantively: no
   resolvable R1 bin is almost disjoint (d = 0.29–0.58 against 0.25), so with one more resolvable bin
   R1 would read "not reproduced" rather than "undetermined"; R3's span is 5.7–6.2 Gyr in every
-  sample-A variant (inside 4.5–6.5; XR22 Fig. 2e's own selection gives 6.83); R4's σ_sel is 2.4–2.7 Gyr in every variant, about three times XR22's 0.82,
+  sample-A variant (inside 4.5–6.5; XR22 Fig. 2e's own selection gives 6.83); R4's σ<sub>sel</sub> is 2.4–2.7 Gyr in every variant, about three times XR22's 0.82,
   so the comparison is probably not like for like (XR22's fit likely includes an outlier or
   background component, as our sample-B mixture does). A re-test with a selection term consistent
   with the mock mechanisms and a corrected power floor needs a new pre-registration (T-031).
@@ -2202,8 +2202,8 @@ verdicts above stand (SEL-9).
 |---|---|---|---|---|
 | R1-SEL | 2 of 5 bins resolvable, 0 almost disjoint (Full: same) | 3 of 5 resolvable, 0 almost disjoint → not reproduced | **undetermined** (robust; selection-term sensitive) | undetermined |
 | R3-SEL | span 6.09 Gyr (a = −4.06 ± 0.04 Gyr/dex); robustness fits 5.93–6.25; recovery passes | recovery fails → cannot determine | **reproduced, robust**; selection-term sensitive | cannot determine |
-| R4-SEL | σ_sel = 2.55 ± 0.01 Gyr against 0.82 ± 0.1 | cannot determine | **not reproduced**; selection-term sensitive | cannot determine |
-| intrinsic-SEL | σ_int = 0.748 Gyr, SE 0.0098 → 0.764 < 0.82; f = 0.8 refit 0.814 → cannot determine | 0.717, SE 0.0085; confirmed at f = 1, 0.8, f_max | **confirmed, not robust**; selection-term robust | cannot determine |
+| R4-SEL | σ<sub>sel</sub> = 2.55 ± 0.01 Gyr against 0.82 ± 0.1 | cannot determine | **not reproduced**; selection-term sensitive | cannot determine |
+| intrinsic-SEL | σ<sub>int</sub> = 0.748 Gyr, SE 0.0098 → 0.764 < 0.82; f = 0.8 refit 0.814 → cannot determine | 0.717, SE 0.0085; confirmed at f = 1, 0.8, f<sub>max</sub> | **confirmed, not robust**; selection-term robust | cannot determine |
 
 - **R1-SEL.**
   - **Data and calibration.** With term E, S15's data d values are 0.410, 0.579 and 0.502, plus d = 1
@@ -2238,14 +2238,14 @@ verdicts above stand (SEL-9).
   - **Fig. 2e with term E (no verdict).** τ̄0 = 8.14, a = −4.69, σ = 2.57, span 7.03 Gyr (XR22: 9.38,
     −3.8, 0.82, "5–6 Gyr").
 - **Intrinsic-SEL.**
-  - **Term E fit.** Sample B gives σ_int = 0.748 ± 0.009 Gyr (f_bg = 0.44). The four mock biases are
+  - **Term E fit.** Sample B gives σ<sub>int</sub> = 0.748 ± 0.009 Gyr (f<sub>bg</sub> = 0.44). The four mock biases are
     −0.003 and −0.016 (identifiability) and +0.067 and +0.049 (misspecification), all within 0.1. With
     SE = 0.0098 (the s.d. over the identifiability mocks), 0.748 + 1.645 SE = 0.764 < 0.82, so the
     label is confirmed.
   - **Error-scale refits.** At f = 0.8 the refit gives 0.814, and 0.814 ± 1.645 SE straddles 0.82, so
     "cannot determine". At f_max = 2.70 it gives 0.170, confirmed. The label is therefore "not
     robust".
-  - **Term N.** It gives 0.717 at f = 1, 0.780 at f = 0.8 and 0.159 at f_max: confirmed, robust. The
+  - **Term N.** It gives 0.717 at f = 1, 0.780 at f = 0.8 and 0.159 at f<sub>max</sub>: confirmed, robust. The
     bare labels agree, so intrinsic-SEL is selection-term robust.
 - **Reported without verdict (SEL-6, SEL-7).**
   - **Pass tables.** The pass fraction π depends on observed age, not monotonically: 0.54–1.00 across slices and
@@ -2257,7 +2257,7 @@ verdicts above stand (SEL-9).
   - **SEL-2 diagnostic (original generator, r independent of τ).** σ bias +0.025 / +0.022 with term E
     and −0.014 / −0.024 with term N, and |a bias| ≤ 0.071. With age-independent errors both new
     terms recover σ. Term N fails only when the mocks carry the data's age dependence of r.
-  - **SEL-7 variants.** 0.5 Gyr pass bins: σ_sel 2.55, span 6.09, σ_int 0.752. One slice: 2.53, 6.39,
+  - **SEL-7 variants.** 0.5 Gyr pass bins: σ<sub>sel</sub> 2.55, span 6.09, σ<sub>int</sub> 0.752. One slice: 2.53, 6.39,
     0.741.
 - **Reading after the referee (post hoc, 2026-11-20; the -SEL labels above stand as pre-registered).**
   1. **R1-SEL's undetermined / not-reproduced line.** It is the power of bin [−0.7, −0.5), and that
@@ -2392,7 +2392,7 @@ Per bin, R1-SEL (`recorded_r1_sel`) next to R1-SEL-FIT (`variants.<v>.bins[i]`).
 e = r·τ / e = r·A. The FPR is the largest realised false-positive rate over the four null sets. The
 data d values do not change (data fits unchanged); d = 1 means no valley.
 
-| Variant | Bin [Fe/H] | Data d | Power, R1-SEL | Power, R1-SEL-FIT | FPR / q_s / d*, R1-SEL → R1-SEL-FIT | Resolvable, R1-SEL → R1-SEL-FIT |
+| Variant | Bin [Fe/H] | Data d | Power, R1-SEL | Power, R1-SEL-FIT | FPR / q<sub>s</sub> / d*, R1-SEL → R1-SEL-FIT | Resolvable, R1-SEL → R1-SEL-FIT |
 |---|---|---|---|---|---|---|
 | S15 term E | [−0.7, −0.5) | 0.410 | 0.80 / 0.58 | 1.00 / 1.00 | 0 / 0.25 / 0.25 → same | no → **yes** |
 | S15 term E | [−0.5, −0.3) | 0.579 | 1.00 / 1.00 | 1.00 / 1.00 | 0 / 0.25 / 0.25 → same | yes → yes |
@@ -2534,7 +2534,7 @@ mock had a valley.
   in the R1-ERR bins, the rest from R1-SEL-FIT): "not reproduced" in every variant at f = 1.2 and 1.5. At f = 2.0 it is "undetermined" in S15 term E, where bin [−0.3, −0.1) loses its
   power at 0.25 (0.00) and bin [−0.5, −0.3) keeps 0.28 / 0.80, and "not reproduced" in term N and Full.
   At f = 2.81 it is "undetermined" in every variant.
-- **Companion data refit (not decisive).** Refitting the data bins with f × e_Age lowers their d: in
+- **Companion data refit (not decisive).** Refitting the data bins with f × e<sub>Age</sub> lowers their d: in
   S15 term E 0.342 / 0.574 / 0.417 at f = 1.2, 0.246 / 0.546 / 0.348 at 1.5, 0.078 / 0.465 / 0.227 at
   2.0 and 0.057 / 0.271 / 0.160 at 2.81 (`companion_refits`; K = 4 and a valley in every refit). So if the
   true errors were twice the quoted ones and the fit knew it, two of the three bins would show a valley
@@ -2684,7 +2684,7 @@ recorded label are unchanged.
   lose it at 1.0; they kept it at both.
 - **Why.** Four bins are resolvable in every case (the three metal-poor bins, with power 0.90–1.00 at d*_mm, and
   [−0.1, 0.1) from R1-SEL-FIT). d*_mm falls below the cap 0.25 only in bin [−0.7, −0.5) at g = 1.0, where the
-  skew-normal null sets give valleys with q_s 0.224–0.261. There the data's d is far lower, so nothing changes.
+  skew-normal null sets give valleys with q<sub>s</sub> 0.224–0.261. There the data's d is far lower, so nothing changes.
   In the other two bins d*_mm is the cap. The verdicts are therefore R1-ERRCAL's at 2.81:
 
 | g | Variant | d*_mm: [−0.7, −0.5) / [−0.5, −0.3) / [−0.3, −0.1) | Data d at 2.81 | d*_mm − data d | Almost disjoint | Median young-side edge (Gyr) | Verdict | Reading A |
@@ -2697,12 +2697,12 @@ recorded label are unchanged.
 | 1.5 | Full | 0.25 / 0.25 / 0.25 | 0.054 / 0.232 / 0.142 | +0.196 / +0.018 / +0.108 | 3 | 9.325 | **reproduced** | robust to an f mismatch |
 
 - **Per-set numbers (descriptive, part A).**
-  - Bin [−0.7, −0.5): 96–100% of the null mocks have a valley; q_s is 0.224–0.353 at g = 1.0 and 0.281–0.435
+  - Bin [−0.7, −0.5): 96–100% of the null mocks have a valley; q<sub>s</sub> is 0.224–0.353 at g = 1.0 and 0.281–0.435
     at 1.5; a valley with d < 0.25 occurs in 0–12% (g = 1.0) and 0–2% (1.5) of the mocks of a set. Their median
     valley ages are 9.35–9.55 Gyr; the data's at 2.81 are 10.93–10.98 Gyr.
-  - Bin [−0.5, −0.3): valleys in 28–60% (g = 1.0) and 6–44% (1.5) of the mocks; q_s 0.651–0.899; no null
+  - Bin [−0.5, −0.3): valleys in 28–60% (g = 1.0) and 6–44% (1.5) of the mocks; q<sub>s</sub> 0.651–0.899; no null
     valley with d < 0.25. Median valley ages 8.73–9.05 Gyr; the data's 10.18–10.23 Gyr.
-  - Bin [−0.3, −0.1): valleys in 0–1 of 50 mocks per set; q_s is undefined (cap).
+  - Bin [−0.3, −0.1): valleys in 0–1 of 50 mocks per set; q<sub>s</sub> is undefined (cap).
   - No null mock in any set has a valley with d below the data's d in its bin and variant
     (`frac_valley_d_lt_data` 0 in all 72 sets); the smallest d among the 1,576 null mocks with a valley is 0.180.
   - Width floor: the chosen fit has a component at σ = 0.1 Gyr in 10–32% (g = 1.0) and 2–16% (1.5) of the
@@ -2841,7 +2841,7 @@ cells against the cutoff 10 (the fill adds 0.41–0.44 / 0.33–0.35 / 0.035–0
 term N and Full in the deciding bin.
 
 - Every part-A mock fit has a component at the 0.1 Gyr floor (floor rate 1.00 in all 36 sets), and 90–100% have a
-  valley with d < 0.25. The mocks' dips are deeper than the data's (q_s 0.000–0.049 against data d 0.054–0.271):
+  valley with d < 0.25. The mocks' dips are deeper than the data's (q<sub>s</sub> 0.000–0.049 against data d 0.054–0.271):
   in the e = r·τ sets, 41–47 of 50 at g = 1.0 and 12–22 of 50 at g = 1.5 in bin [−0.7, −0.5), and 50 of 50 in the
   other two bins, have a valley with d ≤ the data's d. No mock valley in any of the 36 sets lies within 0.5 Gyr of
   the data's valley age.
@@ -2953,7 +2953,7 @@ see below); the over-deconvolution reading had been left uncertain.
 - **The deciding bin's K = 4 verdict uses a capped, misspecified model.** At K = 4 and F = 2.81 forcing the old ridge
   to σ ≥ 0.3 costs 10.9 (S15N) and 11.6 (Full) in NLL, so the K = 4 fit genuinely uses the floor; but K = 5 beats K = 4
   by 96 / 112 / 145 in NLL at f = 2.81 / 2.4 / 2.0 (about 160 in BIC), and at f = 2.0 the K = 4 cost vanishes (T4_old
-  0.0, old σ 0.32 Gyr) (referee). So the 2.1 reproduction for S15N and Full rests jointly on the K cap, f = f_max and the
+  0.0, old σ 0.32 Gyr) (referee). So the 2.1 reproduction for S15N and Full rests jointly on the K cap, f = f<sub>max</sub> and the
   0.1 Gyr floor; with K = 5 the dip (d about 0.13-0.18, R1-FLOOR) may survive, but under a rule that was never registered
   or calibrated.
 - The width-floor line stops here. Follow-up: a calibrated rerun of the deciding bin's 2.1 decision with K chosen by BIC
@@ -2971,7 +2971,7 @@ and 2.81). `r1_kfree.json`.
   at 2.81 (R1-ERRCAL with K ≤ 4: 0.465 / 0.430 / 0.421 at 2.0 and 0.271 / 0.242 / 0.232 at 2.81). Valley ages
   9.03–9.53 Gyr and edges 8.68–8.88 Gyr (K ≤ 4: valleys 9.78–10.23, edges 9.48–9.83). BIC margin of K = 5 over K = 6:
   2.3 / 3.3 / 5.7 at 2.0, 14.7 / 15.4 / 22.5 at 2.4, 25.3 / 22.7 / 28.4 at 2.81.
-- *Mocks.* d* = 0.25 (its cap) in all nine cells: q_s is at the cap in 32 of the 36 null sets and 0.79–0.89 in the
+- *Mocks.* d* = 0.25 (its cap) in all nine cells: q<sub>s</sub> is at the cap in 32 of the 36 null sets and 0.79–0.89 in the
   other four; 0–8% of null mocks per set have a valley (lowest null d 0.233). Power 0.98–1.00 under both mechanisms
   (power-mock d 0.001–0.010, 5th–95th percentiles). K chosen: null mocks mostly K = 4 (564, 484 and 300 of 600 at f = 2.0, 2.4, 2.81; K = 3
   rises to 213 at 2.81), K = 6 in 16 of 1,800; power mocks K = 5 (643 of 900) or 6 (255). Mean time per mock 13.9 s
@@ -3032,8 +3032,8 @@ resume), 1,600 units (1,200 mocks and 400 bootstrap replicates) with no generato
   and 2.02 / 3.14 at 2.81. T − T40 is within 0.01 for the cap null; for nodip it is −7.7 / −4.3 at 2.4 and +0.06 / −0.62
   at 2.81 (the 42-start constrained data fits are not always the best constrained optimum). The polish lowered no data
   NLL_u*; in the mocks it lowered NLL_u* in 1–15 of 50 per set.
-- *Part A.* Every mock of every set has a valley. nodip mocks: median d 0.46–0.68, q_s 0.41–0.61; cap mocks: median d
-  0.10–0.20, q_s 0.064–0.161. d*_VF (set by the cap null under e = r·τ, under e = r·A for S15N at 2.81): 0.113 / 0.131 at
+- *Part A.* Every mock of every set has a valley. nodip mocks: median d 0.46–0.68, q<sub>s</sub> 0.41–0.61; cap mocks: median d
+  0.10–0.20, q<sub>s</sub> 0.064–0.161. d*_VF (set by the cap null under e = r·τ, under e = r·A for S15N at 2.81): 0.113 / 0.131 at
   2.4 and 0.064 / 0.084 at 2.81 (S15E / S15N). Power at d*_VF 1.00 under both mechanisms (R1-KFREE's power sets). The
   data's d (0.257 / 0.234 at 2.4, 0.176 / 0.145 at 2.81) lies above d*_VF everywhere: reading 1 "not almost disjoint"
   in all four cells. K chosen: nodip mocks K = 4 in 36–50 of 50; cap mocks K = 4 in 19–39 of 50 (37–39 at 2.81), K = 5
@@ -3042,7 +3042,7 @@ resume), 1,600 units (1,200 mocks and 400 bootstrap replicates) with no generato
   2.81, "D ≥ 0.255 is consistent with the data".
 - *Part B (null latents at f = 2.0, true errors 2.0·e, fitted at F).* "over-deconvolution from g = 2.0 produces the
   data's dip" for both nulls in all four cells (mocks with a valley and d ≤ the data's d: nodip 17 / 12 at 2.4 and
-  50 / 7 at 2.81, cap 50 of 50 everywhere). p_OD: nodip 1/51 ("beyond over-deconvolution"), cap 0.96–1.00 ("within
+  50 / 7 at 2.81, cap 50 of 50 everywhere). p<sub>OD</sub>: nodip 1/51 ("beyond over-deconvolution"), cap 0.96–1.00 ("within
   over-deconvolution").
 - *Bootstrap (part C).* 100 replicates, none failed; K = 5 in 84–99. Percentiles 16 / 50 / 84 of d: 0.239 / 0.255 /
   0.274 (S15E, 2.4), 0.213 / 0.229 / 0.249 (S15N, 2.4), 0.151 / 0.174 / 0.194 (S15E, 2.81), 0.120 / 0.142 / 0.160 (S15N,
@@ -3051,8 +3051,8 @@ resume), 1,600 units (1,200 mocks and 400 bootstrap replicates) with no generato
 - *Registered label.* R1-VFNULL (S15E, primary): **"at f = 2.4: not almost disjoint (calibrated); at f = 2.81: not almost
   disjoint (calibrated)"**. S15N the same.
 
-*Against the expectations stated before the run:* the nodip null was rejected at p = 1/51 at both F and its q_s stayed
-high, as expected, although every nodip mock has a valley (not "rarely"). The cap q_s were 0.064–0.161, lower than the
+*Against the expectations stated before the run:* the nodip null was rejected at p = 1/51 at both F and its q<sub>s</sub> stayed
+high, as expected, although every nodip mock has a valley (not "rarely"). The cap q<sub>s</sub> were 0.064–0.161, lower than the
 expected 0.18–0.22, so at 2.81 the label is "not almost disjoint (calibrated)", not the guessed "almost disjoint
 (calibrated)" or "mixed"; at 2.4 as guessed. Part B as expected. Bootstrap half-widths 0.017–0.021 (expected about
 0.015), stable at both F (2.4 was expected to be unstable; it is unstable only against 0.25, for S15E).
@@ -3072,7 +3072,7 @@ expected 0.18–0.22, so at 2.81 the label is "not almost disjoint (calibrated)"
   tried. For S15E at 2.4 the data's d (0.2575) is above 0.25, so no d* could make it almost disjoint and its cap test is
   empty (T ≈ 2·10⁻⁵).
 - **The cap test may be conservative.** The data's constrained fits start from their own constrained optimum, the
-  mocks' do not (`vf_mock_constrained` in `run.py`), so mock T may be inflated by a few units; at S15N, 2.81 (T_data
+  mocks' do not (`vf_mock_constrained` in `run.py`), so mock T may be inflated by a few units; at S15N, 2.81 (T<sub>data</sub>
   3.14 against a mock median of 2.8, p = 0.49) that could hide a rejection.
 - **The nulls' mocks are simpler than the data.** The data and their replicates choose K = 5 (84–99%); the cap mocks
   choose K = 4 in 19–39 of 50, the nodip mocks in 36–50 of 50; the nodip latent drops the 10.5 Gyr peak at 2.81 (and for
@@ -3114,9 +3114,9 @@ resume), 2,400 mocks in 48 sets with no generator, fit or constrained-fit failur
   consistent everywhere (for S15E at 2.4 no r·τ mock at 0.35 reaches the data's d; the maximum over the mechanisms makes
   it consistent). No level is excluded as too deep. Consistent sets {0.35, 0.50} at 2.4 and {0.255, 0.35, 0.50} at 2.81
   (both variants). Summary "D ≤ 0.20 excluded" in all four cells.
-- *Reading 3 (cap likelihood ratio with T_ext).* p = 1.00 / 0.84 at 2.4 and 1.00 / 0.47 at 2.81 (S15E / S15N): "D ≥
-  0.255 is consistent with the data" everywhere; with T_std the same p. The data's T_ext 1.5·10⁻⁵ / 0.47 / 2.02 / 3.14,
-  T_std − T_ext at most 0.019; mocks: median T_std − T_ext 0.01–0.10 per set, maximum 1.1–9.6, above 0.5 in 1–14 of 50.
+- *Reading 3 (cap likelihood ratio with T<sub>ext</sub>).* p = 1.00 / 0.84 at 2.4 and 1.00 / 0.47 at 2.81 (S15E / S15N): "D ≥
+  0.255 is consistent with the data" everywhere; with T<sub>std</sub> the same p. The data's T<sub>ext</sub> 1.5·10⁻⁵ / 0.47 / 2.02 / 3.14,
+  T<sub>std</sub> − T<sub>ext</sub> at most 0.019; mocks: median T<sub>std</sub> − T<sub>ext</sub> 0.01–0.10 per set, maximum 1.1–9.6, above 0.5 in 1–14 of 50.
 - *Registered label.* R1-VFSCAN (S15E, primary): **"at f = 2.4: D ≤ 0.20 excluded; at f = 2.81: D ≤ 0.20 excluded"**.
   S15N the same.
 
@@ -3162,10 +3162,10 @@ Triage:
 |---|---|---|---|
 | 1 | M0's S15 selection term is wrong under both mocked mechanisms (with r independent of τ the cut does not depend on τ); it drives the σ recovery bias (+0.28/+0.25), the sample-B bias and the S15/Full differences; the README 2.0 rationale for e = r·A is wrong | yes: the algebra of the cut under both mechanisms; our pre-run diagnosis found the same for r·τ; the referee's synthetic check (σ bias +0.31/+0.29 with the term, −0.02/−0.03 without) | **Accepted.** Verdicts stand as pre-registered ("cannot determine"); post-hoc reading in section 5; the 2.0 rationale corrected there; re-test registered as T-031. |
 | 2 | R1 power floor of 10% can never pass the 10% side-mass rule; bin [−0.1, 0.1) unresolvable by construction | yes: `run.py` power model with `m0.valley`'s side-mass test; saved generating model young edge 2.0 Gyr, true d = 1 | **Accepted** (a flaw of the pre-registered specification, implemented as written); verdict stands; noted in section 5; fix in T-031. |
-| 3 | R4's "cannot determine" hides a large discrepancy (σ_sel 2.4–2.7 in all variants vs 0.82); R3's span is stably inside its band | yes (results) | **Accepted**; substantive reading reported in section 5 next to the formal labels. |
+| 3 | R4's "cannot determine" hides a large discrepancy (σ<sub>sel</sub> 2.4–2.7 in all variants vs 0.82); R3's span is stably inside its band | yes (results) | **Accepted**; substantive reading reported in section 5 next to the formal labels. |
 | 4 | R1's undetermined/not-reproduced line sits on Monte Carlo noise (Full bin 0 power 20/30) from the 30-mock fallback | yes | **Accepted**; open question (rerun at 50 per set). |
 | 5 | Mock fits start from the data fit (3 starts) while data fits use 40 | yes | **Accepted limitation**; noted. |
-| 6 | r drawn independently of τ in all mocks while corr(e/A, Age) = +0.16 in the data; f_max = 2.81 is not a usable error scale; latent peaks pile up at the 20 Gyr edge in metal-rich bins | partly (correlation not recomputed by us; the rest from results) | **Accepted limitations**; noted in section 7. |
+| 6 | r drawn independently of τ in all mocks while corr(e/A, Age) = +0.16 in the data; f<sub>max</sub> = 2.81 is not a usable error scale; latent peaks pile up at the 20 Gyr edge in metal-rich bins | partly (correlation not recomputed by us; the rest from results) | **Accepted limitations**; noted in section 7. |
 | 7 | R2's ML Gaussian on all stars is not exactly XR22's inset fit (σ 2.40 vs 1.81; 33% above 13.8 Gyr) | yes | **Accepted**; the verdict stands; section 5 states the sensitivity. |
 | 8 | Lean: `mod_bin` encoded XR22's hedged "presumably the oldest thick disk stars" as an assertion tagged stated, stronger than its quote; `mod_ages`' quote is a fragment | yes | **Fixed**: relabelled `gap_bin`, GAP [reconstructed]; Lean test passes (now three gaps). `mod_ages`: minor, docstring kept (the Lean body is only an atom). |
 | 9 | Literature on young α-rich stars (Chiappini et al. 2015, Martig et al. 2015; IDs given by the referee, unverified) | no | Noted as context for sample A's young tail; not used. |
@@ -3182,8 +3182,8 @@ numbers and found each one as the rules give. Triage:
 |---|---|---|---|
 | 1 | R1-SEL's label, including its "selection-term sensitive", hinges on bin [−0.7, −0.5). That bin's power is lost to mock fits without a valley, including K = 1 chosen by BIC on 40,000+ stars drawn from a two-component model (failed K ≥ 2 fits, inferred). With that bin resolvable, every variant would read "not reproduced". | Yes, from the checkpoints: K = 1 in 2 and 4 of 50 mocks for term E (term N 0/3, Full 4/1); mocks without a valley were 10/21 (term E), 6/6 (term N) and 15/13 (Full); mocks with a valley have median d 0.008–0.027. | **Accepted** as a limitation of the mock fits; the rule was applied as written. Post-hoc reading in section 5.1. A diagnostic rerun with data-independent starts is registered (T-045). |
 | 2 | Term N's recovery failure is built into the τ-keyed generator, whose pools are binned in observed age, so R3/R4's "selection-term sensitive" carries no data information. In some sets the mock pass rates do not match the data. | Yes. Recovery mocks pass 0.843/0.849 (term E) and 0.844/0.850 (term N) against the data's 0.862. Under the original generator they pass 0.856/0.862 and term N's bias is −0.014/−0.024. Sample-B misspecification mocks pass 0.903–0.908 against 0.883. | **Accepted**; section 5.1, reading 2. |
-| 3 | Term E's assumption is violated to first order under e = r·τ, not to second order as SEL-1 says. Catalogue errors that depend on Teff or M_K at fixed A are not mocked. The 17–20 Gyr pass bin, after a dip at 14–16 Gyr, looks like the grid-edge pile-up (the edge-drop fit gives σ_sel 2.47 and span 5.81). | The wording point: yes, from the algebra. The rest: from the results. | **Accepted**. Wording corrected in section 5.1, reading 3; the untested error dependence and the edge effect are noted in section 7. |
-| 4 | Intrinsic-SEL's margin (0.072 Gyr) is smaller than the systematics: the f = 0.8 shift (+0.065), the misspecification bias (+0.05/+0.07) and the term difference (−0.03). The f_max check is one-sided. The old component is Gaussian in all mocks. Old-sequence mock stars draw [Fe/H] from the whole sample-B parent. | Yes, from the results and run.py's draw. | **Accepted**; section 5.1, reading 4; section 7. |
+| 3 | Term E's assumption is violated to first order under e = r·τ, not to second order as SEL-1 says. Catalogue errors that depend on Teff or M<sub>K</sub> at fixed A are not mocked. The 17–20 Gyr pass bin, after a dip at 14–16 Gyr, looks like the grid-edge pile-up (the edge-drop fit gives σ<sub>sel</sub> 2.47 and span 5.81). | The wording point: yes, from the algebra. The rest: from the results. | **Accepted**. Wording corrected in section 5.1, reading 3; the untested error dependence and the edge effect are noted in section 7. |
+| 4 | Intrinsic-SEL's margin (0.072 Gyr) is smaller than the systematics: the f = 0.8 shift (+0.065), the misspecification bias (+0.05/+0.07) and the term difference (−0.03). The f<sub>max</sub> check is one-sided. The old component is Gaussian in all mocks. Old-sequence mock stars draw [Fe/H] from the whole sample-B parent. | Yes, from the results and run.py's draw. | **Accepted**; section 5.1, reading 4; section 7. |
 | 5 | R4-SEL carries no "robust" qualifier, while R1-SEL's "undetermined" does. | Yes. | **Rejected** as a defect. Section 2.3 attaches "robust / not robust" only to "reproduced" for R3/R4 (`selaux.with_robust`), while 2.1's R1 robustness applies to any verdict; both are as pre-registered. |
 | 6 | The 16 h stop fired, and the limit was raised to 20 h with consent. | Yes. | Disclosed in section 5.1 and `log.md`. |
 | 7 | Literature: Silva Aguirre et al. 2018 (arXiv:1710.09847) find that high- and low-α ages overlap; Miglio et al. 2021 (arXiv:2004.14806). | No; the IDs are the referee's and were not verified by us. | Noted as context; not used. |
@@ -3206,7 +3206,7 @@ the label, and found every rule of 2.6 evaluated as written. Triage:
 | 6 | All-star R1 bins mix young α-rich stars, accreted or halo stars and migrators, and subgiant selection multiplies the latent distribution by a smooth function of age | – | **Accepted** as a limit of the 2.1 design (interpretation, not validity of the test) |
 | 7 | The run stopped early by the projection rule (first projection 16.2 h, actual 5.3 h; slow early sets suggest machine contention) and was resumed | yes: consent recorded in `log.md` (2026-11-21) | No action; results are deterministic |
 | 8 | Literature: Shariat, El-Badry & Bhattacharjee 2025 (arXiv:2510.08675; 11 wide pairs do not exclude f > 1) and Chen, Sun & Ye 2025 (arXiv:2510.10092; age-scale shift) bear on point 1; young α-rich stars (Chiappini et al. 2015, Martig et al. 2015) and Kepler/APOKASC age distributions (Silva Aguirre et al. 2018, Miglio et al. 2021) on point 6 | the two 2025 papers are cited in this README; the others unverified (IDs given by the referee) | Noted; not used |
-| 9 | Most important additional test: an error-scale power test for R1 (mocks drawn with f·e_Age, f ∈ {1.2, 1.5, 2.0, f_max}, fitted with f = 1), or more cheaply refit the data bins at several f | – | Registered as T-054 |
+| 9 | Most important additional test: an error-scale power test for R1 (mocks drawn with f·e<sub>Age</sub>, f ∈ {1.2, 1.5, 2.0, f<sub>max</sub>}, fitted with f = 1), or more cheaply refit the data bins at several f | – | Registered as T-054 |
 
 ### Referee of R1-ERR (2026-11-22)
 
@@ -3235,7 +3235,7 @@ resumed. It recomputed every label from the per-set d values and the data fits. 
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The null threshold never applies: d* is the 0.25 cap in all 18 (f, variant, bin) cases. The few null mocks with a valley have d ≈ 0.36–0.9 (the referee's figure; in fact q_s ≥ 0.358 wherever defined, single mocks down to 0.142). So the verdict reduces to "data d < 0.25 and median edge ≤ 9.5 Gyr", and the calibration only shows that smooth unimodal latents rarely give valleys | yes, except the range of single mocks (`d_star` 0.25 everywhere; q_s ≥ 0.358 where defined; smallest valley d 0.142) | **Accepted limitation**; stated in section 5.4's reading |
+| 1 | The null threshold never applies: d* is the 0.25 cap in all 18 (f, variant, bin) cases. The few null mocks with a valley have d ≈ 0.36–0.9 (the referee's figure; in fact q<sub>s</sub> ≥ 0.358 wherever defined, single mocks down to 0.142). So the verdict reduces to "data d < 0.25 and median edge ≤ 9.5 Gyr", and the calibration only shows that smooth unimodal latents rarely give valleys | yes, except the range of single mocks (`d_star` 0.25 everywhere; q<sub>s</sub> ≥ 0.358 where defined; smallest valley d 0.142) | **Accepted limitation**; stated in section 5.4's reading |
 | 2 | The data fits at f look over-deconvolved: the chosen K = 4 fits put a component at the lower width bound σ = 0.10 Gyr (`m0.py` `fit_mixture` bounds) in every case (in fact 15 of 18: not in bin [−0.5, −0.3) at f = 2.0), and in bin [−0.7, −0.5) one at the mean's upper bound (25 Gyr, giving the "peak" at 19.975 Gyr). A narrow peak lowers d mechanically. Mocks drawn and fitted with the same f never test a fit with an f larger than the true one, and age pile-ups from isochrone grids or priors could give such spikes too | yes in 15 of 18 (log σ = ln 0.1; the exceptions are bin [−0.5, −0.3) at f = 2.0, narrowest σ 0.30–0.31 Gyr, the shallow dips); μ = 25 in bin [−0.7, −0.5) | **Accepted**; stated in section 5.4; the test is registered as T-064 |
 | 3 | The margins are small and the data's d has no uncertainty: bin [−0.5, −0.3) passes by 0.008 (term N) and 0.018 (Full) and fails by 0.021 (term E); the median edges are 0.125 / 0.175 Gyr below 9.5. The outcome is set by f, and f is not constrained | yes | **Accepted**; stated in section 5.4. A bootstrap of the data's d is part of T-064 |
 | 4 | The data do not look like the power model: power-mock median d 0.003–0.06 with valleys at 8.1–9.4 Gyr, data d 0.05–0.27 with valleys at 9.6–11.0 Gyr and edges at 9.0–9.8 Gyr. Power is 0.9–1.0 everywhere, so "resolvable" carries no information. "Reproduced at 2.81" means "dips below 0.25", not an 8 Gyr split of XR22's shape | yes (`median_valley_t_mocks`, `data_valley_t`) | **Accepted limitation**; 2.8 kept the idealised split by design and stated the direction; section 5.4 says what the reading means |
@@ -3257,7 +3257,7 @@ from the per-set and per-replicate records and found each as recorded. Triage:
 | # | Point | Verified | Action |
 |---|---|---|---|
 | 1 | The null family cannot produce the feature that makes the data's dips. Every data fit at 2.81 has its old component at the width floor σ = 0.10 Gyr, and so do 96–100% of the bootstrap replicates, against 0–32% of the mismatched null mocks (bin [−0.7, −0.5)) and 0–4% (the other bins). A unimodal latent with a sharp old cutoff, over-deconvolved with too large an F, can give a floor-width spike and a trough beside it; the smooth, young-peaked nulls never contain such an edge. Widening only the floor component of the recorded 2.81 fits (σ = 0.2 Gyr) gives d 0.293 (term N) and 0.282 (Full) in bin [−0.5, −0.3) | yes for the floor fractions (`frac_n_sig_lo`; section 5.4 for the data fits); the widening is the referee's illustration, not repeated by us | **Accepted limitation** (post hoc, section 5.5): "robust to an f mismatch" holds for smooth unimodal latents only; term N's and Full's 2.81 verdicts may depend on the σ floor. Floor refit and sharp-edged null registered as T-067 |
-| 2 | In the deciding bin [−0.5, −0.3) the mismatched null does no work: d*_mm is the cap (null q_s ≥ 0.651), so "robust" there only means data d < 0.25, with margins 0.008 (term N) and 0.018 (Full); resampling crosses 0.25 in 29% and 7% | yes | **Accepted**; section 5.5 reports reading A together with reading B |
+| 2 | In the deciding bin [−0.5, −0.3) the mismatched null does no work: d*_mm is the cap (null q<sub>s</sub> ≥ 0.651), so "robust" there only means data d < 0.25, with margins 0.008 (term N) and 0.018 (Full); resampling crosses 0.25 in 29% and 7% | yes | **Accepted**; section 5.5 reports reading A together with reading B |
 | 3 | Valley positions and the edge rule sit near fixed limits: the data valley of bin [−0.7, −0.5) is at 10.93–10.98 Gyr (last cells of the 5–11 Gyr window), and at 10.58–10.98 Gyr in every replicate with a valley; null valleys at 9.35–9.55 Gyr; about 30% of that bin's replicates have a component at μ = 25 Gyr; its edge reaches 9.475 Gyr at the 95th percentile | yes (μ = 25 in 28–33%) | **Accepted limitation**; section 5.5 |
 | 4 | The bootstrap is anchored (fit (i) used in 0–1 of 100 replicates in bin [−0.5, −0.3), K = 4 in all) and the estimator sits on a parameter bound (the σ floor), where the nonparametric bootstrap is not consistent; its spread (about 0.014) is a lower bound, and Full's 0.91 could fall below 0.80 with a larger spread | yes (`i_used_any`, K counts); the consistency point is the referee's (Andrews 2000) | **Accepted**; section 5.5: Full's "stable" is not firm; the design was registered with the anchoring caveat (2.9) |
 | 5 | Power is reused from R1-ERRCAL (≥ 0.90 at every d*_mm); its idealised split has no floor-width ridge | yes | No change; as registered (2.9) |
@@ -3285,7 +3285,7 @@ recorded. Triage:
 | b5 | Narrow components on both sides of the valley and a component at the μ = 25 Gyr bound question the f = 2.81 fits themselves | yes (floor components at μ ≈ 2.5–2.8 Gyr and on the old ridge; every refit of bin [−0.7, −0.5) has a component of about 0.1% weight at μ = 19.6–25 Gyr, at the 25 Gyr bound by the 10⁻⁶ count in S15E at 0.2 and within 10⁻⁴ of it in S15E and Full at 0.3, as in R1-ERRMM's replicates) | **Accepted limitation** (section 5.6) |
 | b6 | Term N was already marginal at 0.1 (R1-ERRMM bootstrap 0.228 / 0.243 / 0.256) | yes (`r1_errmm.json`) | **Accepted** (section 5.6) |
 | b7 | Edge shifts: the valley moves younger by about 0.3 Gyr per floor step (deciding bin 10.2 → 9.9 → 9.6 Gyr) and the edges drop; never decisive, since at 0.2 only [−0.7, −0.5) and [−0.3, −0.1) are almost disjoint, with edges of 9.3 and 8.9 Gyr | yes, from `r1_floor.json`: valley shifts 0.25–0.35 Gyr per step; edge drops 0.05–0.25 Gyr per step (0.10–0.50 Gyr from 0.1 to 0.3; the referee said 0.05–0.3); edges at 0.2 9.275–9.325 and 8.925 Gyr | Noted; no change |
-| b8 | "Undetermined" vs "not reproduced": XR22's idealised power split (σ_old 0.82 Gyr, a gap from 7.0 to about 10–11.7 Gyr) is not limited by a 0.3 Gyr floor, so power at the raised floor is probably still high, pointing to "not reproduced" rather than "undetermined" | not computed (the referee's argument, post hoc) | Noted; no change (2.10 leaves this open) |
+| b8 | "Undetermined" vs "not reproduced": XR22's idealised power split (σ<sub>old</sub> 0.82 Gyr, a gap from 7.0 to about 10–11.7 Gyr) is not limited by a 0.3 Gyr floor, so power at the raised floor is probably still high, pointing to "not reproduced" rather than "undetermined" | not computed (the referee's argument, post hoc) | Noted; no change (2.10 leaves this open) |
 | e | Most important additional test: a parametric-bootstrap likelihood-ratio test at 2.81 for bins [−0.5, −0.3) and [−0.3, −0.1), from a wide truth (the floor-0.3 refit) and a narrow truth (the floor-0.1 fit), fitted at both floors with K = 5 allowed or the cap raised | – | Added to T-067 step 2, next to the sharp-edged null |
 
 ### Referee of R1-FLOOR2 (2026-11-30)
@@ -3303,7 +3303,7 @@ recorded. Triage (all post hoc):
 | 4 | Bin [−0.3, −0.1)'s "prefer a narrow component" may reflect misspecification rather than a narrow population: the data's T5_old is also in the tail of the narrow truth (narrow mocks ≥ data 0 / 1 / 2 of 50), the narrow truth sits on the 0.1 bound, a burst narrower than 0.1 Gyr is implausible, and over-deconvolution (true errors smaller than F·e) or an age pile-up near 9.9 Gyr would give the same | yes (the counts) | **Accepted** (key caveat): the label stands as registered but does not establish a real narrow population; T-075 |
 | 5 | The truths come from the data's own fits and already contain the dip (truth valley d 0.13–0.18 in bin [−0.5, −0.3), 0.001–0.02 in [−0.3, −0.1)), so part B tests the width of the ridge, not the dip's existence | yes (2.1 valley rule on the truths) | **Accepted** (section 5.7) |
 | 6 | Full and S15N behave differently: in bin [−0.5, −0.3) the wide-truth collapse rate is 0.72 in Full and 0 in S15N, and T4_all has p 0.96 (Full) against 0.02 (S15N, power 0.14); conclusions about the floor depend on the S15 error cut | yes | **Accepted** (section 5.7) |
-| 7 | The split age t_v (R1-ERRCAL's K = 4 valley) differs from the truths' K = 5 valleys; the pinned test would not catch a component just below t_v (pinned rate 0, so inactive); the bin [−0.3, −0.1) truths have a weight-0.001 component at the μ = 25 bound (no practical effect). Nesting, T ≥ 0, the K = 5 embedding, the bounds and the p and power formulas were checked | – | Noted; no change |
+| 7 | The split age t<sub>v</sub> (R1-ERRCAL's K = 4 valley) differs from the truths' K = 5 valleys; the pinned test would not catch a component just below t<sub>v</sub> (pinned rate 0, so inactive); the bin [−0.3, −0.1) truths have a weight-0.001 component at the μ = 25 bound (no practical effect). Nesting, T ≥ 0, the K = 5 embedding, the bounds and the p and power formulas were checked | – | Noted; no change |
 | 8 | Literature: Xiang & Rix 2022 (arXiv:2203.12110, checked by the referee through a search); arXiv:2305.13431, arXiv:2607.02940, Haywood et al. 2016 (arXiv:1601.03989) and Bovy, Hogg & Roweis 2011 (arXiv:0905.2979) not verified (the referee's recollection) | partly | Noted; not used |
 | 9 | Most important additional test, in bin [−0.3, −0.1): decompose the data's T5_old ≈ 10 by star or cell between the stage-2 and stage-3 fits (a few stars with small errors near 9.9 Gyr, or a catalogue age spike?); draw wide-truth (σ = 0.3) mocks at g = 2.0 and 2.4 and fit them at F = 2.81 (over-deconvolution check of the label); record T4_old in the deciding bin; make `MockStore` record manual resumes | – | Registered as T-075 (backlog) |
 
@@ -3322,7 +3322,7 @@ at f = 2.81. Triage (post hoc):
 | 5 | Mock fits start from the data's F fits (R1-FLOOR2's convention), which could favour the narrow optimum | yes | Noted |
 | 6 | `MockStore` logs a replay of a fully finished store as "continued"; the pile-up docstring says "weighted" (counts are used) | yes | Noted (harmless; a finished store is removed by `finish()`) |
 | 7 | The pile-up test cannot see a narrow component blurred to 0.2-0.6 Gyr; the largest neighbour bin [9.75, 9.85) has 534, about 3σ above the mean | yes (the counts) | Noted (section 5.8) |
-| 8 | In the deciding bin K = 5 beats K = 4 by about 160 in BIC; T4_old 10.9 / 3.9 / 0.0 and the K = 4 old σ 0.10 / 0.13 / 0.32 at f = 2.81 / 2.4 / 2.0, so the 2.1 verdict rests on the K cap, f = f_max and the floor | the referee's computation | **Accepted** (section 5.8); follow-up T-092 |
+| 8 | In the deciding bin K = 5 beats K = 4 by about 160 in BIC; T4_old 10.9 / 3.9 / 0.0 and the K = 4 old σ 0.10 / 0.13 / 0.32 at f = 2.81 / 2.4 / 2.0, so the 2.1 verdict rests on the K cap, f = f<sub>max</sub> and the floor | the referee's computation | **Accepted** (section 5.8); follow-up T-092 |
 | 9 | Literature (unverified): Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979; Self & Liang 1987 (boundary likelihood-ratio tests); Shariat, El-Badry & Bhattacharjee 2025 arXiv:2510.08675 | not verified | Noted |
 | 10 | Stop the width-floor line; next: the deciding bin's 2.1 decision with K uncapped (BIC, K up to 6) across f ∈ {2.0, 2.4, 2.81}, with null mocks from the uncapped fits | — | **Accepted**: T-092 |
 
@@ -3335,7 +3335,7 @@ Triage (post hoc):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The nulls do not calibrate d*: they are worse than K = 5 by about 2,500–4,000 in NLL, their mocks choose K = 3–4 and rarely form a valley, so d* = 0.25 is the cap in every cell and the reading is "data d < 0.25"; a valley-free null of the data's complexity was not tried (the R1-FLOOR3 referee's "null mocks from the uncapped fits") | q_s and K chosen: yes (`per_set`); the NLL gap from `bic` and `null_nll`: yes | **Accepted** (section 5.9); follow-up T-093 |
+| 1 | The nulls do not calibrate d*: they are worse than K = 5 by about 2,500–4,000 in NLL, their mocks choose K = 3–4 and rarely form a valley, so d* = 0.25 is the cap in every cell and the reading is "data d < 0.25"; a valley-free null of the data's complexity was not tried (the R1-FLOOR3 referee's "null mocks from the uncapped fits") | q<sub>s</sub> and K chosen: yes (`per_set`); the NLL gap from `bic` and `null_nll`: yes | **Accepted** (section 5.9); follow-up T-093 |
 | 2 | The readings are a threshold crossing in f: d falls smoothly with f (components narrow), crossing 0.25 near f ≈ 2.25–2.45 | the d values: yes; the interpolation the referee's | Accepted (section 5.9) |
 | 3 | The variant split at f = 2.4 is within about one bootstrap width of the cap (d − 0.25 = +0.008 / −0.016 / −0.027); no K = 5 bootstrap | yes | Accepted (section 5.9); a K = 5 bootstrap in T-093 |
 | 4 | K = 6 fits: d within 0.005 of K = 5 at 2.0 and 2.4, 0.09–0.18 at 2.81 for 2–5 in NLL; no reading flips; the K = 6 optimum is not checked by check (a) | the referee's recomputation | Accepted (section 5.9) |
@@ -3355,7 +3355,7 @@ Triage (post hoc):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The constrained fits start asymmetrically: the data's from their own constrained optimum (T − T40 ≈ 0 for cap), a mock's from the data's optimum plus perturbations, so mock T can be inflated by a few units and the cap p biased upward (S15N, 2.81: T_data 3.14, mock median 2.8); the polish only lowers the unconstrained side | yes (`vf_mock_constrained`, `run.py`) | **Accepted** (section 5.10); symmetric starts in T-097 |
+| 1 | The constrained fits start asymmetrically: the data's from their own constrained optimum (T − T40 ≈ 0 for cap), a mock's from the data's optimum plus perturbations, so mock T can be inflated by a few units and the cap p biased upward (S15N, 2.81: T<sub>data</sub> 3.14, mock median 2.8); the polish only lowers the unconstrained side | yes (`vf_mock_constrained`, `run.py`) | **Accepted** (section 5.10); symmetric starts in T-097 |
 | 2 | The cap test is empty for S15E at 2.4: the data's d 0.2575 > 0.255, T ≈ 2·10⁻⁵, p = 1, and no d* ≤ 0.25 could make it almost disjoint | yes | Accepted (section 5.10) |
 | 3 | The penalty's gradient takes an argmax through L and R (non-smooth at ties), a plausible source of the nodip optimiser noise (T − T40 −7.7 / −4.3 at 2.4); D ≥ c is accepted without a tolerance (harmless: accepted D ≥ 0.2549) | the noise: yes; the cause plausible | Noted |
 | 4 | d is biased low: cap latents (D = 0.255) refitted at F give median d 0.10–0.20, valley-free latents a valley in every mock (d 0.46–0.68); so 2.1's raw d < 0.25 means little uncalibrated, and the data's d is what a D ≈ 0.255 latent gives | partly: the bias yes (`per_set`); the last clause no: in 6 of 8 cap sets the data's d is above every mock's (our check), so the data's dip is shallower than a typical D ≈ 0.255 latent's | **Accepted in part** (section 5.10) |
@@ -3371,7 +3371,7 @@ Triage (post hoc):
 The independent referee was a subagent with sections 1–4 of this README (2.13–2.15 in particular), the code
 (`run.py`, `test_vfscan.py`) and the results (`r1_vfscan.json`, `r1_vfnull.json`, `r1_kfree.json`), not sections 5–7
 or the log. It found no code bug that changes a reading and every reading evaluated as registered (α/2 per tail, the
-maximum over the mechanisms, reading 1's run of levels, the summary logic, the cap test with T_ext). Triage (post hoc):
+maximum over the mechanisms, reading 1's run of levels, the summary logic, the cap test with T<sub>ext</sub>). Triage (post hoc):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
@@ -3382,7 +3382,7 @@ maximum over the mechanisms, reading 1's run of levels, the summary logic, the c
 | 5 | The low levels change shape: at D₀ = 0.10–0.15 a fourth peak at 7.1–7.3 Gyr; all valleys at 9.1–9.7 Gyr, not near 8 Gyr; the curve mixes depth with topology | yes (`latents` peaks) | Accepted (section 5.11) |
 | 6 | The mechanism matters about as much as the effect: r·A shallower by 0.03–0.05; under r·τ alone 0.35 is excluded for S15E at 2.4 | for S15E (0.02–0.05 at D₀ = 0.15–0.20; set 8: 0 of 50); for S15N the two differ by at most 0.02 | Accepted in part (section 5.11) |
 | 7 | The 1/51 floor and the four uncorrected cells are not an issue: every exclusion is 0 of 50 under both mechanisms with the 84th percentile well below the data's d; the summary needs all three low levels | yes | Noted |
-| 8 | The test name `test_extended_round_never_raises_T` reads stronger than 2.15 ("T_ext need not be below T_std") | the test asserts only T_ext ≥ 0 (with a comment saying so) | Noted (name only) |
+| 8 | The test name `test_extended_round_never_raises_T` reads stronger than 2.15 ("T<sub>ext</sub> need not be below T<sub>std</sub>") | the test asserts only T<sub>ext</sub> ≥ 0 (with a comment saying so) | Noted (name only) |
 | 9 | Literature: Xiang & Rix 2022 arXiv:2203.12110; Bovy, Hogg & Roweis 2011 arXiv:0905.2979 (deconvolution depends on the error model); isochrone-grid pile-ups as a source of extra structure (no ID) | not verified by us | Noted |
 | 10 | Most important test: a closure check of the generator on statistics other than d (ΔBIC K = 4 → 5, the chosen-K distribution, a goodness-of-fit statistic) from mocks of the data's own K = 5 fit; if the data fall outside, every injection-calibrated reading from R1-ERRCAL on inherits the problem. Stop this line as pre-registered; further work should fix the generator, not the decision rule | — | **Not scheduled** (the referee recommends stopping; by the user's standing delegation); recorded in section 7 |
 
@@ -3404,7 +3404,7 @@ maximum over the mechanisms, reading 1's run of levels, the summary logic, the c
 - **Error scale of R1 (T-054).** R1's power mocks are drawn and fitted with the catalogue's quoted
   age errors (f = 1), so whether a nearly disjoint latent split blurred by larger true errors would
   look like the data's dip is untested (referee, section 6). An error-scale power test (mocks drawn
-  with f·e_Age, f ∈ {1.2, 1.5, 2.0, f_max}, fitted with f = 1) is registered as T-054.
+  with f·e<sub>Age</sub>, f ∈ {1.2, 1.5, 2.0, f<sub>max</sub>}, fitted with f = 1) is registered as T-054.
   **Closed by R1-ERR (T-054, 2026-11-22, section 5.3).** R1-ERR reads "robust up to f = 1.5 (one bin
   explainable from f = 2.0: [-0.3, -0.1))": up to 1.5 times the quoted errors the blurred split leaves
   valleys far deeper than the data's in all three metal-poor bins; from about twice the quoted errors
@@ -3462,13 +3462,13 @@ maximum over the mechanisms, reading 1's run of levels, the summary logic, the c
 - **Which error generator is right.** Open points from section 5.1, readings 2–4:
   - Term N fails recovery only under the τ-keyed generator, whose pools carry the age dependence
     of the pass fraction that the errors themselves create.
-  - Catalogue errors that depend on Teff or M_K at fixed observed age are not mocked.
+  - Catalogue errors that depend on Teff or M<sub>K</sub> at fixed observed age are not mocked.
   - The intrinsic-SEL label holds only for an error scale f ≳ 0.83, which nothing here bounds.
   - An old component with tails heavier than Gaussian was not tested.
   - One error scale f is applied to every star. Errors that depend on age or [Fe/H], for example
     overestimated for old stars, are not mocked (R1-ERRMM referee, point 6).
 - **Limitations noted by the referee.** Mock fits start from the data fit with 3 starts while data
-  fits use 40; f_max = 2.81 (dominated by the true late-phase age spread and by σ_sel) is not a
+  fits use 40; f<sub>max</sub> = 2.81 (dominated by the true late-phase age spread and by σ<sub>sel</sub>) is not a
   usable error scale; latent peaks pile up at the 20 Gyr grid edge in metal-rich bins, which affects
   BIC and the K cap. For R1, R1-SEL-FIT (section 5.2) adds 8 data-independent starts per K to
   every mock fit.
@@ -3491,14 +3491,14 @@ How a coding agent answers "what if" questions about this study without touching
 
 | Knob (`PARAMS`) | Meaning | Safe range | Cache only, or new data (size)? |
 |---|---|---|---|
-| `cut` | S15 relative-error cut e_Age/Age | 0.10–0.20 | cache only |
+| `cut` | S15 relative-error cut e<sub>Age</sub>/Age | 0.10–0.20 | cache only |
 | `r1_bins` | [Fe/H] bins of R1 | 0.1–0.3 dex wide, within −1 to 0.4 | cache only |
 | `valley_lo`, `valley_hi` | age range searched for the R1 valley (Gyr) | 4–12 | cache only |
 | `kmax` | largest mixture size for R1/R7 | 3–5 | cache only |
 | `nstart`, `nstart_r1_data` | optimiser starts (models; 1-D mixture data fits) | 8–80 | cache only |
 | `n_mock` | mocks per set (R1 calibration, recovery) | 2–50 (2 for a quick run; verdicts need the full count) | cache only |
-| `seq_feh`, `seq_jphi` | [Fe/H] window and J_φ cut of samples A/B | −1.5 to 0.5; 0–1000 | cache only |
-| `r2_feh`, `r2_jphi` | R2 sample window and J_φ cut | ±0.1 dex around −1; 0–1000 | cache only |
+| `seq_feh`, `seq_jphi` | [Fe/H] window and J<sub>φ</sub> cut of samples A/B | −1.5 to 0.5; 0–1000 | cache only |
+| `r2_feh`, `r2_jphi` | R2 sample window and J<sub>φ</sub> cut | ±0.1 dex around −1; 0–1000 | cache only |
 | `f_min` | error-scale sensitivity value | 0.6–1.0 | cache only |
 | `grid_step` | latent grid step (Gyr) | 0.02–0.1 | cache only |
 | `parts` | which pipeline runs: `["orig"]` (sections 2.0–2.4; `r1/r2/r34/r56/r7/summary.json`) and/or `["sel"]` (section 2.5 R-SEL; `r1_sel/r34_sel/sel.json`), or `["selfit"]` alone (section 2.6 R1-SEL-FIT; `r1_selfit.json`, records `provenance_selfit.json`, `run_info_selfit.json`; reads `r1_sel.json`), or `["err"]` alone (section 2.7 R1-ERR; `r1_err.json`, records `provenance_err.json`, `run_info_err.json`; reads `r1_sel.json` and `r1_selfit.json`), or `["errcal"]` alone (section 2.8 R1-ERRCAL; `r1_errcal.json`, records `provenance_errcal.json`, `run_info_errcal.json`; reads `r1_sel.json`, `r1_selfit.json` and `r1_err.json`), or `["errmm"]` alone (section 2.9 R1-ERRMM; `r1_errmm.json`, records `provenance_errmm.json`, `run_info_errmm.json`; reads `r1_sel.json`, `r1_selfit.json`, `r1_err.json` and `r1_errcal.json`), or `["floor"]` alone (section 2.10 R1-FLOOR; `r1_floor.json`, records `provenance_floor.json`, `run_info_floor.json`; reads `r1_selfit.json`, `r1_err.json`, `r1_errcal.json` and `r1_errmm.json`), or `["floor2"]` alone (section 2.11 R1-FLOOR2; `r1_floor2.json`, records `provenance_floor2.json`, `run_info_floor2.json`; reads the same and `r1_floor.json`); the committed value is `["err"]` (T-054) | either or both of orig/sel; selfit alone; err alone; errcal alone; errmm alone; floor alone; floor2 alone | cache only |
@@ -3593,12 +3593,12 @@ How a coding agent answers "what if" questions about this study without touching
   k = 72 + 3 × bin index + variant index, j = replicate (100 = unresampled). It writes `r1_errmm.json`
   (`status`; `label` and `labels.<variant>`; `checks.input_and_fit_mismatches`; `null_params.<g>`; `fits_at_g`;
   `variants.<variant>.per_pair.<g>` with `verdict`, `reading`, `errcal_verdict`, the named bins and per-bin
-  `d_star_mm`, `q`, `power`, `resolvable`, `almost_disjoint`; `per_set` with the valley fractions, q_s and
+  `d_star_mm`, `q`, `power`, `resolvable`, `almost_disjoint`; `per_set` with the valley fractions, q<sub>s</sub> and
   bound fractions; `bootstrap.<variant>` with `frac_equal`, `reading`, `replicate_verdicts`, the unresampled
   verdict and per-bin d percentiles; `mocks`; `memory_peak_mb`) and the records `provenance_errmm.json`,
   `run_info_errmm.json`. `--set errmm_n_mock=2 --set errmm_n_boot=3` gives no label or reading.
 - Example questions: "Does the R1 valley survive a stricter error cut?" → `--set cut=0.10`.
-  "Is the 13 Gyr mean sensitive to the J_φ cut?" → `--set r2_jphi=300` (R2 also reports 300 and 700).
+  "Is the 13 Gyr mean sensitive to the J<sub>φ</sub> cut?" → `--set r2_jphi=300` (R2 also reports 300 and 700).
   "What if the selection term conditioned on relative error instead of e?" → an `explore/` script
   (a post hoc question, see section 7).
 - Findings that change what we know go into `log.md` (and the wiki article) on a branch.

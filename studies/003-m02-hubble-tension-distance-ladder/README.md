@@ -54,8 +54,8 @@ that depends on it is reported as **not evaluable**, with the reason.
 
 **R2 (the test of the paper's selection claim).**
 - *Anchor step* (all anchors → NGC 4258 only, all 37 hosts):
-  Δ_a = 5 log H0(NGC 4258 only) − 5 log H0(baseline). Target: R22 Table 5 fit 10 (72.51 ± 1.54
-  against 73.04), i.e. −0.0158 mag. **Reproduced** if |Δ_a − (−0.0158)| ≤ 0.005 mag **and** the
+  Δ<sub>a</sub> = 5 log H0(NGC 4258 only) − 5 log H0(baseline). Target: R22 Table 5 fit 10 (72.51 ± 1.54
+  against 73.04), i.e. −0.0158 mag. **Reproduced** if |Δ<sub>a</sub> − (−0.0158)| ≤ 0.005 mag **and** the
   NGC 4258-only σ(5 log H0) is within 15% of fit 10's 5 log10(e) × 1.54 / 72.51 = 0.0461 mag
   (Table 5's errors, like the baseline's 73.04 ± 1.01, are fit-only errors without the
   analysis-variant systematics; a
@@ -64,25 +64,25 @@ that depends on it is reported as **not evaluable**, with the reason.
   not reproduced, the host step is still computed but its verdict is reported as **conditional
   (anchor rule not validated)**. arXiv:2408.11770 Table 4 (73.17 → 72.54, −0.0188) is a secondary
   reference, reported only.
-- *Host step* (NGC 4258 only: 37 hosts → the 10 CCHP hosts): Δ_h = aᵀy with
-  a = (A_sub S − A_full)ᵀ e (A: the GLS estimator matrices; S: the row selection; e: the last
-  parameter), and σ_h² = aᵀCa exactly. Null hypothesis: host selection does not move H0
-  (Δ_h = 0). Reference: 5 log10(71.2 / 72.54) = −0.0405 mag (our conversion of arXiv:2408.11770
+- *Host step* (NGC 4258 only: 37 hosts → the 10 CCHP hosts): Δ<sub>h</sub> = aᵀy with
+  a = (A<sub>sub</sub> S − A<sub>full</sub>)ᵀ e (A: the GLS estimator matrices; S: the row selection; e: the last
+  parameter), and σ<sub>h</sub>² = aᵀCa exactly. Null hypothesis: host selection does not move H0
+  (Δ<sub>h</sub> = 0). Reference: 5 log10(71.2 / 72.54) = −0.0405 mag (our conversion of arXiv:2408.11770
   section III.2; that paper uses 2024 data and its Eq. 6 approximation, so the agreement tolerance
   adds 0.02 mag). Exactly one row applies:
 
   | Condition | Verdict |
   |---|---|
-  | Δ_h/σ_h ≤ −2 and \|Δ_h − (−0.0405)\| ≤ 2σ_h + 0.02 | host selection significantly lowers H0, by the size the paper reports (supports the paper) |
-  | Δ_h/σ_h ≤ −2, otherwise | host selection significantly lowers H0, but by a different size |
-  | \|Δ_h/σ_h\| < 2 | no host-selection effect detected in these data (does not support the paper's quantitative claim) |
-  | Δ_h/σ_h ≥ 2 | host selection raises H0 (contradicts the paper) |
+  | Δ<sub>h</sub>/σ<sub>h</sub> ≤ −2 and \|Δ<sub>h</sub> − (−0.0405)\| ≤ 2σ_h + 0.02 | host selection significantly lowers H0, by the size the paper reports (supports the paper) |
+  | Δ<sub>h</sub>/σ<sub>h</sub> ≤ −2, otherwise | host selection significantly lowers H0, but by a different size |
+  | \|Δ<sub>h</sub>/σ<sub>h</sub>\| < 2 | no host-selection effect detected in these data (does not support the paper's quantitative claim) |
+  | Δ<sub>h</sub>/σ<sub>h</sub> ≥ 2 | host selection raises H0 (contradicts the paper) |
 
 **R3 (descriptive; no significance verdict).** CCHP's error budget was not mapped term by term
 before data, so R3 stays descriptive (plan 012, section 4). Reported: per-host differences
-Δμ_i = μ_Ceph,i − μ_TRGB,i (Cepheid distances from our NGC 4258-only fit on the 10 hosts; TRGB
+Δμ<sub>i</sub> = μ<sub>Ceph,i</sub> − μ<sub>TRGB,i</sub> (Cepheid distances from our NGC 4258-only fit on the 10 hosts; TRGB
 from CCHP Table 2) with their χ² under Cov(z); and d = 5 log H0,SH0ES − 5 log H0,CCHP on the same
-10 hosts, both from the joint estimator on z = (y, t) (section 4), with σ_d = √(bᵀ Cov(z) b) as an
+10 hosts, both from the joint estimator on z = (y, t) (section 4), with σ<sub>d</sub> = √(bᵀ Cov(z) b) as an
 indicative uncertainty. Before d is reported, our CCHP-side estimate is compared with CCHP's own
 TRGB + Pantheon+ value 69.29 (arXiv:2408.06153 section X.5 and Table 5; 5 log H0 = 9.2034):
 **matched** if within 0.02 mag; otherwise d is still reported, with the mismatch stated. The
@@ -92,7 +92,7 @@ Sensitivity (reported only): CCHP's CSP-based 68.81.
 **R4 (descriptive).** With NGC 4258 only, draw 10 of the 37 hosts without replacement
 (`PARAMS["r4_draws"]` = 10,000, seed 0), refit each, and record Δ = 5 log H0(subset) −
 5 log H0(37 hosts) and the number of calibrator SNe. Report the percentile of the CCHP selection's
-Δ_h: between the 5th and 95th percentile → "consistent with random-subset fluctuations"; below
+Δ<sub>h</sub>: between the 5th and 95th percentile → "consistent with random-subset fluctuations"; below
 the 5th → "the selection itself is systematically low"; above the 95th → "systematically high".
 Every outcome is compatible with the paper, so R4 is not a test of it.
 
@@ -117,9 +117,9 @@ been estimated or tried, and the section 7 leave-one-host-out χ² exploration h
 
 *Model.* In the NGC 4258-only system (R2's anchor-step rows: all rows except the LMC and the two
 Milky Way constraint rows, about 3489), each calibrator host j gets an additive offset shared by
-all its calibrator SN rows (rows with a non-zero in the M⁰_B column and in exactly one host
+all its calibrator SN rows (rows with a non-zero in the M⁰<sub>B</sub> column and in exactly one host
 column, `row_classes`' `calib`), Gaussian with variance τ²:
-V(τ) = C + τ² Σ_j h_j h_jᵀ, where h_j is the indicator of host j's calibrator SN rows. τ is one
+V(τ) = C + τ² Σ<sub>j</sub> h<sub>j</sub> h<sub>j</sub>ᵀ, where h<sub>j</sub> is the indicator of host j's calibrator SN rows. τ is one
 number for all 37 hosts (the minimal one-parameter model; with 37 groups τ̂ is poorly constrained,
 hence the interval below). Other rows are unchanged. Placement: a random effect on the host
 distance μ₀,j itself is not identifiable (μ₀,j is a free parameter and absorbs it); the same
@@ -145,10 +145,10 @@ what τ measures.
   upper end is reported as "> 0.5" if not reached by 0.5, and as "not determined" if the root
   search fails.
 - **Host step under V(τ̂).** As R2's host step with C replaced by V(τ̂) in both fits and in the
-  shift variance: Δ_h' = 5 log H0(10 CCHP hosts) − 5 log H0(37 hosts), σ_h'² = a'ᵀ V a', z' = Δ_h'/σ_h',
+  shift variance: Δ<sub>h</sub>' = 5 log H0(10 CCHP hosts) − 5 log H0(37 hosts), σ<sub>h</sub>'² = a'ᵀ V a', z' = Δ<sub>h</sub>'/σ_h',
   with the host labelling of the 2026-11-14 run (amended, section 4 note); R2-RE inherits R2's
   labels (amended post-data labelling) and its anchor-step status rule.
-- **Rule.** R2's verdict table unchanged (z' ≤ −2 with |Δ_h' − (−0.0405)| ≤ 2σ_h' + 0.02 → "supports
+- **Rule.** R2's verdict table unchanged (z' ≤ −2 with |Δ<sub>h</sub>' − (−0.0405)| ≤ 2σ_h' + 0.02 → "supports
   the paper"; z' ≤ −2 otherwise → "different size"; |z'| < 2 → "no host-selection effect
   detected"; z' ≥ 2 → "raises H0").
 - **Validity.** V positive definite numerically (Cholesky succeeds) and both GLS fits succeed; else
@@ -161,14 +161,14 @@ what τ measures.
   evaluable, the headline stays R2 with its existing qualification, labelled as such.
 - **Reported, not decisive.** z' at the upper end of the τ interval (if finite); R4 rerun under
   V(τ̂) with exactly the draws R4 ends with (same seed, same count): the 37-host system is fitted
-  once under V and each draw refits only its subset under V, σ'² = σ²_sub,V − σ²_full,V. Derivation:
+  once under V and each draw refits only its subset under V, σ'² = σ²<sub>sub,V</sub> − σ²<sub>full,V</sub>. Derivation:
   both are GLS estimators under the same V (the subset uses V's sub-block), the full one is the
   best linear unbiased estimator on the full data and the subset one is another linear unbiased
   estimator on the same data, so Cov(full, sub) = Var(full) and Var(sub − full) = Var(sub) −
   Var(full) for any V; checked exactly with a'ᵀ V a' on the R2-RE host step and on the first draw, the spread of Δ/σ' (near 1 if τ absorbs the excess) and the CCHP percentile of z'; the
   host-level χ² of the 37 leave-one-host-out SN residuals under C and under V(τ̂): for each host j,
   refit the 37-host system without host j's calibrator SN rows (its Cepheids kept), predict those
-  rows, and form r_jᵀ S_j⁻¹ r_j with S_j = W_jj + X_j Cov(q̂) X_jᵀ (W = C or V); report the sum and its
+  rows, and form r<sub>j</sub>ᵀ S<sub>j</sub>⁻¹ r<sub>j</sub> with S<sub>j</sub> = W<sub>jj</sub> + X<sub>j</sub> Cov(q̂) X<sub>j</sub>ᵀ (W = C or V); report the sum and its
   number of SN rows, compared with χ² with that many degrees of freedom.
 - **Runtime.** One REML evaluation is a Cholesky of a 3489 × 3489 matrix (about 0.3 s); the grid,
   refinement and interval take about 1 min. R4 under V costs about as much as R4 (8-15 min).
@@ -196,37 +196,37 @@ host labelling (`col_host`), as in R2-RE; τ̂ is found by R2-RE's REML procedur
 τ̂ > 0.5 − 10⁻³ is "at the upper bound".
 
 *A. Leave one host out.* For each host j, the rows with a non-zero in host j's column (its Cepheid
-and calibrator SN rows) are removed from the NGC 4258-only system, and τ̂_j is estimated with the
+and calibrator SN rows) are removed from the NGC 4258-only system, and τ̂<sub>j</sub> is estimated with the
 other 36 hosts' groups. Then:
 - **τ route (the label).** R2-RE's original host step (all 37 hosts against the 10 CCHP hosts, all
-  data) under V = C + τ̂_j² Σ h h ᵀ over all 37 hosts' calibrator groups on the full NGC 4258-only system, and its verdict row (R2's table, unchanged). Label: **"verdict robust to single
+  data) under V = C + τ̂<sub>j</sub>² Σ h h ᵀ over all 37 hosts' calibrator groups on the full NGC 4258-only system, and its verdict row (R2's table, unchanged). Label: **"verdict robust to single
   hosts' influence on τ̂"** if this row equals R2-RE's row for every j; otherwise **"verdict
   sensitive to single hosts' influence on τ̂"**, naming the hosts. The label is about the verdict
-  row, not about τ̂ itself: τ̂_j and its range are reported, and a host whose removal moves τ̂ a lot
-  while the row holds is named in section 5. A τ̂_j at the upper bound, a failed REML fit or a failed host-step fit counts as "sensitive" for
+  row, not about τ̂ itself: τ̂<sub>j</sub> and its range are reported, and a host whose removal moves τ̂ a lot
+  while the row holds is named in section 5. A τ̂<sub>j</sub> at the upper bound, a failed REML fit or a failed host-step fit counts as "sensitive" for
   that j. If R2-RE itself is not evaluable (no verdict row to compare), A is not evaluable.
-- **Data route (reported).** On the reduced system: the host step at τ = 0 (C) and under V(τ̂_j),
+- **Data route (reported).** On the reduced system: the host step at τ = 0 (C) and under V(τ̂<sub>j</sub>),
   each with z and the verdict row; when j is a CCHP host the CCHP subset has 9 hosts and the entry is
   marked "changes the tested selection".
-Reported: τ̂_j, the three z values and rows for every host, and their ranges.
+Reported: τ̂<sub>j</sub>, the three z values and rows for every host, and their ranges.
 
 *B. Null simulations.* Under C, fit the NGC 4258-only system (R2's anchor-step rows, `rows_a`) and
-take ŷ = L q̂ on those rows. Simulation s draws y_s = ŷ + K ε_s, with K the lower Cholesky factor of
-C restricted to `rows_a` and ε_s = `numpy.random.default_rng(10_000 + s).standard_normal(len(rows_a))`.
+take ŷ = L q̂ on those rows. Simulation s draws y<sub>s</sub> = ŷ + K ε<sub>s</sub>, with K the lower Cholesky factor of
+C restricted to `rows_a` and ε<sub>s</sub> = `numpy.random.default_rng(10_000 + s).standard_normal(len(rows_a))`.
 (Under C both statistics below have the same null distribution for any q̂: REML uses only residual
-contrasts, and each Δ_k/σ_k is exactly N(0, 1).)
-- **τ part.** s = 0, …, 399: τ̂_s by the procedure above. n_τ = simulations whose fit succeeded;
-  k_τ = those with τ̂_s ≥ τ̂_obs (R2-RE's τ̂); p_τ = (1 + k_τ) / (1 + n_τ), with a 95% Clopper–Pearson
-  interval for k_τ / n_τ (two-sided, equal-tailed: 2.5% in each tail). Labels: interval entirely below 0.05 → **"τ̂ unusual under C (excess
+contrasts, and each Δ<sub>k</sub>/σ<sub>k</sub> is exactly N(0, 1).)
+- **τ part.** s = 0, …, 399: τ̂<sub>s</sub> by the procedure above. n<sub>τ</sub> = simulations whose fit succeeded;
+  k<sub>τ</sub> = those with τ̂<sub>s</sub> ≥ τ̂<sub>obs</sub> (R2-RE's τ̂); p<sub>τ</sub> = (1 + k<sub>τ</sub>) / (1 + n<sub>τ</sub>), with a 95% Clopper–Pearson
+  interval for k<sub>τ</sub> / n<sub>τ</sub> (two-sided, equal-tailed: 2.5% in each tail). Labels: interval entirely below 0.05 → **"τ̂ unusual under C (excess
   calibrator scatter)"**; entirely above 0.05 → **"τ̂ not unusual under C"**; containing 0.05 →
   **"undetermined (Monte Carlo)"**. More than 20 failed fits → not evaluable; with 20
-  or fewer, p_τ and the interval use the n_τ successful fits.
+  or fewer, p<sub>τ</sub> and the interval use the n<sub>τ</sub> successful fits.
 - **Spread part.** The first 1,000 of R4's random 10-host subsets (R4's own draws: same seed, in
-  order; all of them if R4 ended with fewer). For subset k the shift Δ_k = a_kᵀ y is linear in y with
-  a fixed σ_k (σ_k² = σ²_subset − σ²_37 under C, as in R4); the rows a_k are computed once. spread =
-  the standard deviation of Δ_k/σ_k over the subsets (`numpy.std`, ddof = 0, as in R4); spread_obs on
-  the real data with the same subsets. s = 0, …, 1,999: spread_s; p_spread = (1 + k_s) / 2,001 with
-  k_s = #{spread_s ≥ spread_obs}. Labels, with the same 95% Clopper–Pearson interval for k_s / 2,000: entirely below 0.05 → **"the R4
+  order; all of them if R4 ended with fewer). For subset k the shift Δ<sub>k</sub> = a<sub>k</sub>ᵀ y is linear in y with
+  a fixed σ<sub>k</sub> (σ<sub>k</sub>² = σ²_subset − σ²<sub>37</sub> under C, as in R4); the rows a<sub>k</sub> are computed once. spread =
+  the standard deviation of Δ<sub>k</sub>/σ<sub>k</sub> over the subsets (`numpy.std`, ddof = 0, as in R4); spread_obs on
+  the real data with the same subsets. s = 0, …, 1,999: spread_s; p_spread = (1 + k<sub>s</sub>) / 2,001 with
+  k<sub>s</sub> = #{spread_s ≥ spread_obs}. Labels, with the same 95% Clopper–Pearson interval for k<sub>s</sub> / 2,000: entirely below 0.05 → **"the R4
   excess spread is unusual under C"**; entirely above → **"the R4 spread is consistent with C"**;
   containing 0.05 → **"undetermined (Monte Carlo)"**.
 - If R2-RE is not evaluable, the τ part is not evaluable; if R4 has no draws, the spread part is not
@@ -266,7 +266,7 @@ not establish it; the referee's descriptions of 2401.04776 ("tip ambiguity") and
 *Seen before this addendum.* Everything in sections 5–6, in particular: R2 z = −2.21 under C;
 R2-RE τ̂ = 0.077 (0.048–0.105), z' = −1.53; R2-RE-ROB part A without N5584: τ̂ = 0.0314, τ route
 z' = −2.04 ("supports"), data route z = −1.63 under C and −1.50 under V(0.031) (both "no effect
-detected"); part B p_τ = 0.072, p_spread = 0.021; the referee's approximate spread over subsets
+detected"); part B p<sub>τ</sub> = 0.072, p_spread = 0.021; the referee's approximate spread over subsets
 excluding N5584 1.027 (p = 0.33; excluding any other single host 1.21–1.34); N5584 has the largest
 leave-one-out χ² term (12.5 on 4 rows); the 37-host null τ̂ values of part B (`r2_re_rob.json`:
 230 of 400 at zero, 137 of 400 ≥ 0.0314). The reduced-system shifts are known: −0.0532 ± 0.0327
@@ -285,44 +285,44 @@ effect, which row of R2's table does the host step give?
 *(a) Removal (R2-RE-N5584-DROP).*
 - System: the NGC 4258-only system (`rows_a`) without every row that has a non-zero entry in
   N5584's host column (its Cepheid and calibrator SN rows; counts reported); anchor, constraint and
-  Hubble-flow rows kept; 36 hosts. `rows_s` is unchanged (N5584 is not a CCHP host), so Δ_h moves only
+  Hubble-flow rows kept; 36 hosts. `rows_s` is unchanged (N5584 is not a CCHP host), so Δ<sub>h</sub> moves only
   through the reference fit. R1 and R3 are unchanged by construction and not rerun.
 - Reference fit and host step under C, as in R2 (shift, σ, z, verdict row).
 - R2-RE on the reduced system: R2-RE's REML (restricted maximum likelihood) procedure with 36 groups,
-  including the 68% interval; the host step under V(τ̂_N) and its row; R2-RE's bound and fit-failure
+  including the 68% interval; the host step under V(τ̂<sub>N</sub>) and its row; R2-RE's bound and fit-failure
   rules.
-- R4-N: the ranked quantity is the CCHP shift of the 36-host system under C (Δ_h,N, relative to the
+- R4-N: the ranked quantity is the CCHP shift of the 36-host system under C (Δ<sub>h,N</sub>, relative to the
   36-host reference fit); 10,000 draws from `default_rng(0)` (R4's index stream, mapped to different hosts) with `rng.choice(36, 10, replace=False)` indexing the 36
   remaining host columns in column order (fresh draws, not a reuse of the R4 subsets that happen to
-  exclude N5584); R4's runtime guard; reported: the percentile of Δ_h with R4's 5/95 rule, the z
-  percentile and the spread of Δ/σ; the same draws refitted under V(τ̂_N).
+  exclude N5584); R4's runtime guard; reported: the percentile of Δ<sub>h</sub> with R4's 5/95 rule, the z
+  percentile and the spread of Δ/σ; the same draws refitted under V(τ̂<sub>N</sub>).
 - B-N: R2-RE-ROB part B on the reduced system: ŷ from the 36-host fit under C, K the Cholesky factor
-  of C on the reduced rows, ε_s from `default_rng(10_000 + s)` (shorter vectors, so not ROB's draws);
-  τ part s = 0…399 against τ̂_N; spread part s = 0…1,999 over the first 1,000 R4-N subsets; same p,
+  of C on the reduced rows, ε<sub>s</sub> from `default_rng(10_000 + s)` (shorter vectors, so not ROB's draws);
+  τ part s = 0…399 against τ̂<sub>N</sub>; spread part s = 0…1,999 over the first 1,000 R4-N subsets; same p,
   two-sided 95% Clopper–Pearson interval, three-way labels and limit of 20 failed fits.
 - Part A (leave one host out) is not repeated on 36 hosts.
 
 *(b) Heavy-tailed host effect (R2-RE-T).*
-- Model, on the full NGC 4258-only system (37 hosts, N5584 included): y = Xβ + Σ_j u_j h_j + e,
-  e ~ N(0, C); u_j | w_j ~ N(0, τ²/w_j), w_j ~ Gamma(ν/2, rate ν/2) independent, so u_j is
+- Model, on the full NGC 4258-only system (37 hosts, N5584 included): y = Xβ + Σ<sub>j</sub> u<sub>j</sub> h<sub>j</sub> + e,
+  e ~ N(0, C); u<sub>j</sub> | w<sub>j</sub> ~ N(0, τ²/w<sub>j</sub>), w<sub>j</sub> ~ Gamma(ν/2, rate ν/2) independent, so u<sub>j</sub> is
   Student-t_ν(0, τ). **ν = 4 fixed** (variance 2τ²); ν = 2 and 10 reported only. β flat, as in REML.
 - Fit: variational EM (expectation–maximisation; mean-field q(β, u)·q(w)), whose Gaussian step is the
-  R2-RE model with per-host variance τ²/ω_j. Precompute with one Cholesky factor of C on `rows_a`:
-  A = XᵀC⁻¹X, B = XᵀC⁻¹Z, D = ZᵀC⁻¹Z, b = (XᵀC⁻¹y; ZᵀC⁻¹y), Z (n × 37) holding the h_j, X with
+  R2-RE model with per-host variance τ²/ω<sub>j</sub>. Precompute with one Cholesky factor of C on `rows_a`:
+  A = XᵀC⁻¹X, B = XᵀC⁻¹Z, D = ZᵀC⁻¹Z, b = (XᵀC⁻¹y; ZᵀC⁻¹y), Z (n × 37) holding the h<sub>j</sub>, X with
   `infer.gls`'s kept columns. Iterate: P = [[A, B], [Bᵀ, D + diag(ω)/τ²]], m = P⁻¹b, S = P⁻¹;
-  s_j = m_{u,j}² + S_{uu,jj}; ω_j ← (ν + 1)/(ν + s_j/τ²); τ² ← Σ_j ω_j s_j / 37. Two starts
+  s<sub>j</sub> = m_{u,j}² + S_{uu,jj}; ω<sub>j</sub> ← (ν + 1)/(ν + s<sub>j</sub>/τ²); τ² ← Σ<sub>j</sub> ω<sub>j</sub> s<sub>j</sub> / 37. Two starts
   (τ = 0.077, ω = 1) and (τ = 0.20, ω = 1); stop when the largest relative change in τ² and in every
-  ω_j is below 10⁻⁸; at most 10,000 iterations. Each τ² update uses the ω just updated in the same
+  ω<sub>j</sub> is below 10⁻⁸; at most 10,000 iterations. Each τ² update uses the ω just updated in the same
   iteration (coordinate ascent on the evidence lower bound, ELBO); the fixed point maximises this
-  variational bound, not the Student-t restricted likelihood, and ω̂_j = E_q[w_j].
-- Plug-in (a definition: τ̂²/E_q[w_j], not E_q[τ²/w_j]): V_T = C + Σ_j (τ̂²/ω̂_j) h_j h_jᵀ; the host step under V_T (`host_step_under`) gives Δ_T,
-  σ_T, z_T and R2's table gives the row.
+  variational bound, not the Student-t restricted likelihood, and ω̂<sub>j</sub> = E<sub>q</sub>[w<sub>j</sub>].
+- Plug-in (a definition: τ̂²/E<sub>q</sub>[w<sub>j</sub>], not E<sub>q</sub>[τ²/w<sub>j</sub>]): V<sub>T</sub> = C + Σ<sub>j</sub> (τ̂²/ω̂<sub>j</sub>) h<sub>j</sub> h<sub>j</sub>ᵀ; the host step under V<sub>T</sub> (`host_step_under`) gives Δ<sub>T</sub>,
+  σ<sub>T</sub>, z<sub>T</sub> and R2's table gives the row.
 - Validity, each failure giving "not evaluable" with the reason: (1) with ω held at 1 and started at
   τ = 0.20 the iteration is EM for REML and must reproduce R2-RE's τ̂ within 10⁻⁴ and z' within 0.005;
   (2) both starts converge within 10,000 iterations, otherwise "not evaluable (not converged)" with
   the iteration count; (3) both converged starts agree on τ̂ within 10⁻⁴, otherwise both fixed points
-  are reported ("not evaluable (multiple fixed points)"); (4) τ̂_T < 10⁻³ counts as zero (V_T = C, R2's row); τ̂_T > 0.5 − 10⁻³ is
-  "not evaluable (bound)"; (5) the Cholesky factor of V_T and both GLS fits succeed. The same checks
+  are reported ("not evaluable (multiple fixed points)"); (4) τ̂<sub>T</sub> < 10⁻³ counts as zero (V_T = C, R2's row); τ̂_T > 0.5 − 10⁻³ is
+  "not evaluable (bound)"; (5) the Cholesky factor of V<sub>T</sub> and both GLS fits succeed. The same checks
   apply to ν = 2 and 10, which are marked "reported, not evaluable" where they fail.
 
 *Decision rules and labels, fixed now.* R2-RE's row ("no host-selection effect detected") stays the
@@ -332,17 +332,17 @@ headline; the R2 (2026-11-14), R2-RE and R2-RE-ROB verdicts and labels stay as r
   with C" or "undetermined (Monte Carlo)" (i.e. not "unusual") → "the excess calibrator scatter of R2-RE-ROB is attributable to N5584"; spread
   "unusual" → "excess scatter remains without N5584"; spread "consistent with C" and τ "unusual" →
   "τ excess remains without N5584"; otherwise "undetermined".
-- (b) z_T's row equals R2-RE's row → **"R2-RE verdict robust to a heavy-tailed host effect"**;
+- (b) z<sub>T</sub>'s row equals R2-RE's row → **"R2-RE verdict robust to a heavy-tailed host effect"**;
   otherwise **"R2-RE verdict depends on the host-effect distribution (heavy-tailed: <row>)"**.
 - Joint reading: if (b) is robust, "the null result holds under both removal and down-weighting of
   N5584; only the hybrid τ route of R2-RE-ROB A flips"; if (b) is not robust, "the verdict depends on
-  how one host is modelled", quoting R2's z under C, R2-RE's z' under V(τ̂ = 0.077) and z_T under V_T, all on the
+  how one host is modelled", quoting R2's z under C, R2-RE's z' under V(τ̂ = 0.077) and z<sub>T</sub> under V<sub>T</sub>, all on the
   full 37-host system (reported as observed values, not a decision rule); if (b) is not evaluable, there is no joint reading and (a)'s
   labels stand alone.
 
-*Reported.* (a): rows removed, τ̂_N with its interval, z under C and V, the R4-N percentiles and
-spread, R4-N under V, B-N's p values, intervals and quantiles. (b): τ̂_T, every ω̂_j ranked with its
-effective scatter τ̂/√ω̂_j, iteration counts, the implementation check, and z_T with its row for
+*Reported.* (a): rows removed, τ̂<sub>N</sub> with its interval, z under C and V, the R4-N percentiles and
+spread, R4-N under V, B-N's p values, intervals and quantiles. (b): τ̂<sub>T</sub>, every ω̂<sub>j</sub> ranked with its
+effective scatter τ̂/√ω̂<sub>j</sub>, iteration counts, the implementation check, and z<sub>T</sub> with its row for
 ν = 2, 4, 10 (only ν = 4 decides).
 
 *Runtime.* From measured times (R4 0.117 s per draw; R2-RE-ROB 10,034 s): REML with interval about
@@ -354,10 +354,10 @@ block (`rob_check`) and under the same condition (R2-RE run and the host step ev
 B-N call R4 and `rob.null_sims`-style code with the reduced rows, groups and subsets passed in.
 
 *Clarification 2026-11-18 (before the formal run; from the code review).* Near τ = 0 the EM's relative
-change per step is O(τ²), so a true τ_T near zero would stop at the iteration cap and be labelled "not
+change per step is O(τ²), so a true τ<sub>T</sub> near zero would stop at the iteration cap and be labelled "not
 evaluable (not converged)" rather than "zero, R2's row" (rule (4)); "not converged" takes precedence as
 written, and the rules are not changed. A code check on the real data (run while implementing; only the
-convergence flags and iteration counts were looked at, no τ̂_T, z_T, rows or labels) converged from both
+convergence flags and iteration counts were looked at, no τ̂<sub>T</sub>, z<sub>T</sub>, rows or labels) converged from both
 starts for ν = 2, 4 and 10 (95–159 iterations), so this case does not arise here.
 
 ### Addendum 2026-11-19: R2-RE-SEL, a selection-aware null for the removal of N5584 (T-042), pre-registered before any of these simulations
@@ -372,7 +372,7 @@ and only then compute τ̂ and the spread on the remaining 36 hosts.
 
 *How N5584 was singled out, and the criteria.* N5584 was removed because it carried all three
 robustness signals, found in sequence: (i) the largest leave-one-host-out χ² term under C (R2-RE
-referee, section 6, R2-RE point 2: N5584, N2525, N1015); (ii) R2-RE-ROB part A: the smallest τ̂_j and the
+referee, section 6, R2-RE point 2: N5584, N2525, N1015); (ii) R2-RE-ROB part A: the smallest τ̂<sub>j</sub> and the
 only host whose removal flips the τ-route row; (iii) the R2-RE-ROB referee's spread-exclusion check: the
 smallest spread over the R4 subsets that exclude the host. No single statistic reproduces that history.
 Values on the real data, each picking N5584:
@@ -382,7 +382,7 @@ Values on the real data, each picking N5584:
 | Raw leave-one-out χ² term under C (largest) | 12.478 (4 rows) | N2525 5.837 (3 rows), N1015 5.394 | `r2_re.json` `loo_chi2.C.per_host` |
 | Its χ² tail probability (smallest) | P(χ²₄ > 12.478) = 0.014 | N3982 P(χ²₁ > 4.246) = 0.039 | computed while drafting this addendum |
 | Same term under V(τ̂) (largest) | 7.652 | N2525 5.774 | `r2_re.json` `loo_chi2.V.per_host` |
-| Part A: smallest τ̂_j | 0.0314 | N1365 0.0659, N3982 0.0700 | `r2_re_rob.json` `A.hosts` |
+| Part A: smallest τ̂<sub>j</sub> | 0.0314 | N1365 0.0659, N3982 0.0700 | `r2_re_rob.json` `A.hosts` |
 | Part A: the τ-route row flips | only N5584 | – | `r2_re_rob.json` `A.sensitive_hosts` |
 | Spread over the first 1,000 R4 subsets that exclude the host (smallest) | 1.027 (p = 0.330) | N1365 1.207 (p = 0.056); others up to 1.34 | section 6, R2-RE-ROB referee point 1 (our rerun of the referee's cache-only script; per-host values not saved in `results/`) |
 
@@ -390,30 +390,30 @@ Two criteria are registered, because they are cheap per simulation; part A's cri
 REML fits per simulation (about 11–12 min for the 37 fits of one simulation) and are not feasible.
 - **Criterion X (raw leave-one-out χ² under C), used for the τ part and the first spread label.** It is
   the statistic that named N5584 first. It is computed by `loo_chi2` in `run.py` (R2-RE addendum,
-  "reported, not decisive"): for host j with calibrator SN rows g_j (`calib_groups[j]`: rows with a
+  "reported, not decisive"): for host j with calibrator SN rows g<sub>j</sub> (`calib_groups[j]`: rows with a
   non-zero in column 42 and in exactly one host column, that of j), refit the NGC 4258-only system
-  (`rows_a`) under C without the rows g_j (host j's Cepheid rows kept, so μ₀,j is still fitted) with
-  `infer.gls`; r_j = y[g_j] − L[g_j, kept] q̂; S_j = C[g_j, g_j] + L[g_j, kept] Cov(q̂) L[g_j, kept]ᵀ;
-  χ²_j = r_jᵀ S_j⁻¹ r_j (`numpy.linalg.solve`). The raw term (not divided by its 1–4 rows, not a tail
-  probability), argmax over the 37 hosts, ties to the lowest column. r_j is linear in y through a fixed
-  map and S_j is fixed under C, so χ²_j is a fixed quadratic form in y (cheap per simulation). The
+  (`rows_a`) under C without the rows g<sub>j</sub> (host j's Cepheid rows kept, so μ₀,j is still fitted) with
+  `infer.gls`; r<sub>j</sub> = y[g<sub>j</sub>] − L[g<sub>j</sub>, kept] q̂; S<sub>j</sub> = C[g<sub>j</sub>, g<sub>j</sub>] + L[g<sub>j</sub>, kept] Cov(q̂) L[g<sub>j</sub>, kept]ᵀ;
+  χ²<sub>j</sub> = r<sub>j</sub>ᵀ S<sub>j</sub>⁻¹ r<sub>j</sub> (`numpy.linalg.solve`). The raw term (not divided by its 1–4 rows, not a tail
+  probability), argmax over the 37 hosts, ties to the lowest column. r<sub>j</sub> is linear in y through a fixed
+  map and S<sub>j</sub> is fixed under C, so χ²<sub>j</sub> is a fixed quadratic form in y (cheap per simulation). The
   statistic is approximate as a χ² (it ignores the cross-covariance with the kept rows; R2-RE note),
   which does not matter here: it is only a selection rule, used identically on data and simulations.
 - **Criterion S (spread excluding the host), used for the second spread label.** It is the criterion that
   attributed the spread signal to N5584. Take R2-RE-ROB part B's subsets (the first 1,000 of R4's
-  10-of-37 draws, in order) with their shift rows a_k and σ_k on the 37-host system under C (Δ_k = a_kᵀ y,
-  σ_k² = σ²_subset − σ²_37, as in `rob.null_sims`; rebuilt in this block, about 2 min, since ROB does not
+  10-of-37 draws, in order) with their shift rows a<sub>k</sub> and σ<sub>k</sub> on the 37-host system under C (Δ<sub>k</sub> = a<sub>k</sub>ᵀ y,
+  σ<sub>k</sub>² = σ²_subset − σ²<sub>37</sub>, as in `rob.null_sims`; rebuilt in this block, about 2 min, since ROB does not
   save them). That the referee's check used these subsets is our reading of an unsaved script, confirmed
   only by its reproduction (spread_obs 1.3071, N5584 1.027). The reference fit is the 37-host fit with
   N5584 included, as in the referee's check; this replicates the historical selection, so the
   approximation noted in section 6 (N5584 stays in the reference fit) is irrelevant for a selection rule.
-  For host j, spread_excl_j = `numpy.std` (ddof = 0) of Δ_k/σ_k over the subsets that do not
+  For host j, spread_excl_j = `numpy.std` (ddof = 0) of Δ<sub>k</sub>/σ<sub>k</sub> over the subsets that do not
   contain j; the criterion is argmin_j spread_excl_j (ties to the lowest column). Linear in y up to the
   standard deviation, so cheap per simulation. On the real data it must reproduce N5584 at 1.027 (within
   0.001) and select N5584.
 
 *Direction of the criterion bias (stated now).* Criterion X is less aligned with τ̂ and with the spread
-than "smallest τ̂_j" or criterion S: in a simulation the host it drops is not necessarily the one that
+than "smallest τ̂<sub>j</sub>" or criterion S: in a simulation the host it drops is not necessarily the one that
 inflates τ̂ or the spread most, so the selected null shrinks less than under the aligned criteria and p
 is expected to come out higher (an expected direction, not a proven ordering: the host X drops
 need not be the one driving either statistic):
@@ -423,19 +423,19 @@ spread label is the stronger test of "consistent". The τ part has no aligned fe
 label carries this caveat.
 
 *Seen before this addendum.* Everything in sections 5–6, in particular: R2-RE τ̂ = 0.077 (0.048–0.105);
-R2-RE-ROB part A: all 37 τ̂_j (N5584 0.0314, N1365 0.0659, N3982 0.0700, the other 34 from 0.0757 to
-0.0800); part B on 37 hosts: p_τ = 0.072, p_spread = 0.021 (spread_obs 1.307), the 400 null τ̂ values
+R2-RE-ROB part A: all 37 τ̂<sub>j</sub> (N5584 0.0314, N1365 0.0659, N3982 0.0700, the other 34 from 0.0757 to
+0.0800); part B on 37 hosts: p<sub>τ</sub> = 0.072, p_spread = 0.021 (spread_obs 1.307), the 400 null τ̂ values
 (`r2_re_rob.json`: 230 at zero, 137 ≥ 0.0314, i.e. 0.34); the referee's spread-exclusion values above
 (N5584 1.027, p = 0.330; N1365 1.207, p = 0.056; the others up to 1.34; the full per-host list was seen
-when we reran the script, not saved); R2-RE-N5584 (a): 169 rows removed, τ̂_N = 0.03137 (68% interval
+when we reran the script, not saved); R2-RE-N5584 (a): 169 rows removed, τ̂<sub>N</sub> = 0.03137 (68% interval
 0–0.070), host step z = −1.63 (C) and −1.50 (V); R4-N spread 1.044 (all 10,000 draws), CCHP at the 8.5th
-percentile; B-N: τ part 135 of 400 ≥ τ̂_N (220 at zero; null quantiles 5/50/95% 0, 0, 0.0796), p =
+percentile; B-N: τ part 135 of 400 ≥ τ̂<sub>N</sub> (220 at zero; null quantiles 5/50/95% 0, 0, 0.0796), p =
 0.339, interval 0.291–0.386; spread part spread_obs 1.0325 over the first 1,000 R4-N subsets, 717 of
 2,000 ≥ it, p = 0.359, interval 0.337–0.380 (null quantiles 0.771, 0.977, 1.222); the pre-registered
 reading "attributable to N5584" and its post-hoc gloss; R2-RE-T (ν = 4) ω̂ ranking: N5584 0.392, N1365
 0.804, N3982 0.879, all others 0.97–1.06; every per-host leave-one-out χ² term (C and V). While drafting
 this addendum, by arithmetic on those recorded terms only: treating the 37 terms under C as independent
-χ²_n (n = 1 for 11 hosts, 2 for 15, 3 for 8, 4 for 3), the probability that the largest reaches 12.478
+χ²<sub>n</sub> (n = 1 for 11 hosts, 2 for 15, 3 for 8, 4 for 3), the probability that the largest reaches 12.478
 is about 0.12, so N5584's term is not exceptional once the choice among 37 hosts is allowed for
 (approximate: the terms are neither exactly χ² nor independent). Not yet run: any simulation of the
 selected null, in code or by hand; no code for this addendum exists.
@@ -443,7 +443,7 @@ selected null, in code or by hand; no code for this addendum exists.
 *Expected outcome (stated now).* The expected direction: dropping the most extreme host of each simulated
 system should lower the null τ̂ and spread relative to B-N, so the p values are expected below 0.339 and
 0.359, and lower under criterion S than under X. This is not guaranteed: the selected null runs on a
-different 36-host system in each simulation (N5584's simulated rows stay in whenever d_s ≠ N5584, and
+different 36-host system in each simulation (N5584's simulated rows stay in whenever d<sub>s</sub> ≠ N5584, and
 criterion X favours hosts with 3–4 calibrator rows), so its null distribution can differ from B-N's for
 reasons other than the selection. A rough argument (not a calculation of this test): under the null the
 dropped host's term exceeds its expected value by about 5–7 in a summed χ² whose null spread is about
@@ -454,39 +454,39 @@ outcome; under S "undetermined" or "unusual" is more plausible than under X (the
 of p ≈ 0.03 was off: observed 0.072).
 
 *Question.* When the null includes the choice of the most extreme of 37 hosts by a criterion that singles
-out N5584 on the real data, is the calibrator scatter of the remaining 36 hosts (τ̂_N and the R4-N spread)
+out N5584 on the real data, is the calibrator scatter of the remaining 36 hosts (τ̂<sub>N</sub> and the R4-N spread)
 consistent with C?
 
 *Method (R2-RE-SEL).*
 - Null data: as R2-RE-ROB part B. Under C, fit the NGC 4258-only system (`rows_a`, 3,489 rows, 37
-  hosts) and take ŷ = L q̂ on those rows (the same ŷ as ROB). Simulation s draws y_s = ŷ + K ε_s on
-  `rows_a`, K the lower Cholesky factor of C restricted to `rows_a`, ε_s =
+  hosts) and take ŷ = L q̂ on those rows (the same ŷ as ROB). Simulation s draws y<sub>s</sub> = ŷ + K ε<sub>s</sub> on
+  `rows_a`, K the lower Cholesky factor of C restricted to `rows_a`, ε<sub>s</sub> =
   `numpy.random.default_rng(20_000 + s).standard_normal(len(rows_a))`. New seed base 20,000: ROB used
   10,000 + s (s up to 1,999) on vectors of the same length, so base 10,000 would reproduce ROB's
   simulations exactly; B-N used the same base on shorter vectors; R4 and R4-N use seed 0. Seeds
-  20,000–21,999 collide with none of them. Under C both selection statistics, REML and each Δ_k/σ_k
+  20,000–21,999 collide with none of them. Under C both selection statistics, REML and each Δ<sub>k</sub>/σ<sub>k</sub>
   use only residual contrasts, so their joint null distribution does not depend on q̂.
-- Selection: in simulation s, d_s = criterion X's host and d'_s = criterion S's host, computed on y_s
-  exactly as defined above. The implementation may precompute, per host, the fixed map y[rows_a] → r_j
-  and S_j⁻¹ (37 GLS fits with `return_estimator=True`), provided it reproduces `loo_chi2` on the real y
+- Selection: in simulation s, d<sub>s</sub> = criterion X's host and d'_s = criterion S's host, computed on y<sub>s</sub>
+  exactly as defined above. The implementation may precompute, per host, the fixed map y[rows_a] → r<sub>j</sub>
+  and S<sub>j</sub>⁻¹ (37 GLS fits with `return_estimator=True`), provided it reproduces `loo_chi2` on the real y
   to a relative 10⁻⁸ for every host (a mismatch is a bug and stops the run). On the real y both criteria
   must select the host named by `PARAMS["n5584_host"]` (N5584, column 26); the recorded values say they do.
-- Reduced system for a dropped host d (d_s or d'_s): `rows_a` without every row with a non-zero in
+- Reduced system for a dropped host d (d<sub>s</sub> or d'_s): `rows_a` without every row with a non-zero in
   column d (that host's Cepheid and calibrator SN rows), with the 36 other calibrator groups; anchor,
   constraint and Hubble-flow rows kept. As in `n5584.drop_host`: rows_n = those rows; base_n = the rows of
   rows_n with no non-zero in any host column; host_rows_n[j] = host_rows[j] ∩ rows_n. Unlike `drop_host`,
   there is no guard against CCHP hosts (d can be one): the host step and `rows_s` are not used in this
   block. Applied to the real data (d = N5584) this is exactly R2-RE-N5584 (a), so the observed values
-  are its τ̂_N and B-N's spread_obs.
-- Observed values: τ̂_obs = τ̂_N of R2-RE-N5584 (a) and spread_obs = B-N's spread_obs, both from the same
-  run; each must equal the recorded value: τ̂_N (0.03137144323410943) to a relative 10⁻⁶ (it comes from
+  are its τ̂<sub>N</sub> and B-N's spread_obs.
+- Observed values: τ̂<sub>obs</sub> = τ̂<sub>N</sub> of R2-RE-N5584 (a) and spread_obs = B-N's spread_obs, both from the same
+  run; each must equal the recorded value: τ̂<sub>N</sub> (0.03137144323410943) to a relative 10⁻⁶ (it comes from
   the bounded optimiser, xatol 10⁻⁵), spread_obs (1.0325254787240916) to a relative 10⁻⁹. On a mismatch the block stops with status "not evaluable (observed values differ from the recorded
   ones: code or data change)", which is reported and investigated before anything else.
-- τ part (criterion X): s = 0, …, 399: τ̂_s by R2-RE's REML procedure on the reduced system for d_s (grid
+- τ part (criterion X): s = 0, …, 399: τ̂<sub>s</sub> by R2-RE's REML procedure on the reduced system for d<sub>s</sub> (grid
   0, 0.01, …, 0.50 mag, then the bounded refinement; no interval; `reml_tau(..., interval=False)`), the
-  raw τ̂_s compared as in ROB and B-N (a τ̂_s at the upper bound counts as a value). n_τ = simulations
-  whose fit succeeded; k_τ = #{τ̂_s ≥ τ̂_obs}; p_τ = (1 + k_τ) / (1 + n_τ), with the two-sided
-  equal-tailed 95% Clopper–Pearson interval for k_τ / n_τ (`rob._cp`). No τ part under criterion S (it
+  raw τ̂<sub>s</sub> compared as in ROB and B-N (a τ̂<sub>s</sub> at the upper bound counts as a value). n<sub>τ</sub> = simulations
+  whose fit succeeded; k<sub>τ</sub> = #{τ̂<sub>s</sub> ≥ τ̂<sub>obs</sub>}; p<sub>τ</sub> = (1 + k<sub>τ</sub>) / (1 + n<sub>τ</sub>), with the two-sided
+  equal-tailed 95% Clopper–Pearson interval for k<sub>τ</sub> / n<sub>τ</sub> (`rob._cp`). No τ part under criterion S (it
   would add 400 REML fits, about 2–2.8 h).
 - Spread parts (criteria X and S): s = 0, …, 1,999 (the τ part's simulations are the first 400 of
   these, as in ROB). Subsets: the first 1,000 index draws of R4-N's stream, idx_k =
@@ -494,12 +494,12 @@ consistent with C?
   simulation, mapped onto the 36 host columns other than d in column order (for d = N5584 these are
   exactly B-N's subsets; the first five must equal `r2_re_n5584.json` `drop.r4n.first_picks`). For each
   dropped host d that occurs under either criterion, as in `rob.null_sims`: the reference fit of the
-  reduced system under C, the shift rows a_k (subset fit minus reference fit, `shift_vector`) and σ_k² =
-  σ²_subset − σ²_36 (a non-positive value is a bug and stops the run), computed once per d and shared by
+  reduced system under C, the shift rows a<sub>k</sub> (subset fit minus reference fit, `shift_vector`) and σ<sub>k</sub>² =
+  σ²_subset − σ²<sub>36</sub> (a non-positive value is a bug and stops the run), computed once per d and shared by
   both criteria; simulations are grouped by d so that one matrix is held at a time. spread_s(d) =
-  `numpy.std` (ddof = 0) of (a_kᵀ y_s) / σ_k over the 1,000 subsets. The d = N5584 path on the real y must
-  reproduce spread_obs to a relative 10⁻⁹ (else a bug). For criterion X: k_X = #{spread_s(d_s) ≥
-  spread_obs}; for criterion S: k_S = #{spread_s(d'_s) ≥ spread_obs}; p = (1 + k) / 2,001 with the same
+  `numpy.std` (ddof = 0) of (a<sub>k</sub>ᵀ y<sub>s</sub>) / σ<sub>k</sub> over the 1,000 subsets. The d = N5584 path on the real y must
+  reproduce spread_obs to a relative 10⁻⁹ (else a bug). For criterion X: k<sub>X</sub> = #{spread_s(d<sub>s</sub>) ≥
+  spread_obs}; for criterion S: k<sub>S</sub> = #{spread_s(d'_s) ≥ spread_obs}; p = (1 + k) / 2,001 with the same
   Clopper–Pearson interval for k / 2,000.
 
 *Decision rules and labels, fixed now (in this order).* R2-RE's row ("no host-selection effect
@@ -513,11 +513,11 @@ unselected null).
   or criterion X does not select N5584 on the real data → the τ part and the criterion-X spread part;
   criterion S does not select N5584 on the real data → the criterion-S spread part; spread_excl for N5584
   on the real data differs from 1.027 by more than 0.001 → the criterion-S spread part (reproduction). τ part: more than 20
-  failed REML fits (`sel_max_failed`) → not evaluable; with 20 or fewer, p_τ and its interval use the
+  failed REML fits (`sel_max_failed`) → not evaluable; with 20 or fewer, p<sub>τ</sub> and its interval use the
   successful fits. Spread parts: a fit failure while building the rows for a dropped host → that part
   not evaluable (fit).
-- τ label (criterion X): interval entirely below 0.05 → **"τ̂_N unusual under the selected null"**;
-  entirely above 0.05 → **"τ̂_N not unusual under the selected null"**; containing 0.05 →
+- τ label (criterion X): interval entirely below 0.05 → **"τ̂<sub>N</sub> unusual under the selected null"**;
+  entirely above 0.05 → **"τ̂<sub>N</sub> not unusual under the selected null"**; containing 0.05 →
   **"undetermined (Monte Carlo)"**.
 - Spread labels, one per criterion (X, S): entirely below 0.05 → **"the 36-host spread is unusual under
   the selected null (<X|S>)"**; entirely above → **"the 36-host spread is consistent with the selected
@@ -538,15 +538,15 @@ unselected null).
   section 5 states that the excess calibrator scatter is not accounted for by removing the single most
   extreme host once that choice is simulated ("attributable to N5584" stays recorded as the outcome under
   the unselected null); (5) or "not evaluable" → the gloss stays, marked post hoc, with this outcome next
-  to it. Separately, and descriptive only (it does not override rules (3) and (4)): for any part whose selected-null p is not below B-N's (p_τ ≥ 0.339, a spread p ≥
+  to it. Separately, and descriptive only (it does not override rules (3) and (4)): for any part whose selected-null p is not below B-N's (p<sub>τ</sub> ≥ 0.339, a spread p ≥
   0.359), section 5 says that the selection did not lower that p value in this setup; the gloss then simply
   stands for that part. In no case do the R2-RE headline row, `summary.json` `R2_host` or the claim's
   verdict change.
 
-*Reported (not decisive).* n_τ, k_τ, p_τ, interval, quantiles (5/50/95%) and number at zero of τ̂_s;
+*Reported (not decisive).* n<sub>τ</sub>, k<sub>τ</sub>, p<sub>τ</sub>, interval, quantiles (5/50/95%) and number at zero of τ̂<sub>s</sub>;
 for each criterion k, p, interval and quantiles of the spread; next to them B-N's recorded unselected
 values; the frequency of each dropped host under X (over all 2,000 simulations and over the first 400)
-and under S, how often each is N5584 and how often d_s = d'_s; the null distributions of the largest
+and under S, how often each is N5584 and how often d<sub>s</sub> = d'_s; the null distributions of the largest
 leave-one-out term and of the smallest spread_excl, with the share of simulations reaching N5584's real
 values (max χ² ≥ 12.478; min spread_excl ≤ the real-data value), each as (1 + k) / 2,001 with its
 Clopper–Pearson interval (descriptive: how extreme N5584 is as the most extreme of 37 under C; no
@@ -577,7 +577,7 @@ the p values being corrected. More simulations after the run would need a new pr
 the real data, before the formal run, only the reproduction checks may be run (leave-one-out maps against
 `loo_chi2`, both criteria selecting N5584 and the value 1.027, the observed values, the first subsets for
 d = N5584), all of which reproduce numbers seen before this addendum; no simulation on the real ŷ, no
-τ̂_s, spread_s, p value or label.
+τ̂<sub>s</sub>, spread_s, p value or label.
 
 *Switch and code.* `PARAMS["sel_check"]` (true), with `"sel_seed_base": 20_000`, `"sel_n_tau": 400`,
 `"sel_n_spread": 2000`, `"sel_n_subsets": 1000`, `"sel_max_failed": 20`. The block runs after the
@@ -603,7 +603,7 @@ after seeing the data. The labels attach to R2-RE-SEL's reading; they do not cha
 
 *Seen before this addendum.* Everything in sections 5–6, in particular: R2-RE τ̂ = 0.0767 (68% interval
 0.0477–0.1050); R2-RE-ROB part B spread_obs (37 hosts, first 1,000 R4 subsets) = 1.3071, p = 0.021, 42 of
-2,000 null simulations ≥ it; R2-RE-N5584 (a): τ̂_N = 0.0314 (0–0.070), B-N spread_obs (36 hosts, N5584
+2,000 null simulations ≥ it; R2-RE-N5584 (a): τ̂<sub>N</sub> = 0.0314 (0–0.070), B-N spread_obs (36 hosts, N5584
 removed, 36-host reference fit, first 1,000 R4-N subsets) = 1.0325; R2-RE-T: N5584 ω̂ = 0.392, effective
 scatter 0.120 mag; R2-RE-SEL: all numbers in section 5 (criterion S selects N5584 on the real data with
 spread_excl = 1.0267; p = 0.244, 0.241, 0.137; dropped-host frequencies; P(max χ² ≥ 12.478) = 0.114;
@@ -618,11 +618,11 @@ both V; the criterion-S spread test rejects V at 5% in 21% (τ = 0.05) and 45% (
 the real post-selection value is reached or undercut in 66% and 39%; P(spread_37 ≥ 1.307) = 25/2,000 under
 C; conditional on a high simulated spread_37 the post-selection spread is ≥ 1.033 in 82–89%. While
 drafting this addendum (cache only, no simulation): (i) by arithmetic on recorded values, the exact
-D_obs = 1.3070929 − 1.0325255 = 0.2746 (0.0058 below the proxy: the proxy keeps N5584 in the reference fit
+D<sub>obs</sub> = 1.3070929 − 1.0325255 = 0.2746 (0.0058 below the proxy: the proxy keeps N5584 in the reference fit
 and uses about 740 subsets, the exact value refits on 36 hosts and uses 1,000 subsets); (ii) N5584's
 calibrator rows are rows 3178–3181 (one SN, 2007af, four light-curve rows, non-zero in columns 26 and 42,
-√C_ii 0.086–0.148 mag); (iii) one GLS fit under C of `rows_a` with an extra column, the indicator of
-those four rows, gives δ̂ = +0.3363 mag with standard error σ_δ = 0.0925 mag (3.6σ); (iv) timings: the
+√C<sub>ii</sub> 0.086–0.148 mag); (iii) one GLS fit under C of `rows_a` with an extra column, the indicator of
+those four rows, gives δ̂ = +0.3363 mag with standard error σ<sub>δ</sub> = 0.0925 mag (3.6σ); (iv) timings: the
 Cholesky factor of C on `rows_a` 0.23 s, one K ε plus one 1,000 × 3,489 matrix–vector product 5.7 ms. Not
 yet run: any simulation of the exact D or of J under any model, any simulation of a single-host offset
 model, in code or by hand; no code for this addendum exists. N5584 was identified post hoc (R2-RE-SEL,
@@ -637,13 +637,13 @@ at t = 0.002). spread_37 and spread_36 are strongly correlated, so the referee's
 evidence against V; J is therefore calibrated below.
 
 *Expected outcome (stated now).* The proxy 0.002 under V(0.05) and V(0.077) is the raw quadrant
-probability over 1,000 draws (with the proxy spread_36), not a calibrated p. The calibrated p_J is
+probability over 1,000 draws (with the proxy spread_36), not a calibrated p. The calibrated p<sub>J</sub> is
 expected to be larger, at least several times so (about seven times for independent coordinates; more
 for correlated ones), by an amount we cannot estimate from recorded numbers: it may stay below 0.05 for
 V(0.05) and V(0.077), and may lie above 0.05 for V(0.105). V(0.105) is untested; a larger τ raises the
 36-host spread (against V) but also the 37-host spread (towards the data), so the direction is not clear.
 D should exclude V(0.05) (proxy 0.019); for V(0.077) the proxy 0.036 rests on 1,000 simulations and the
-exact D_obs is 0.006 smaller, so "undetermined (Monte Carlo)" or "not excluded" is as likely as
+exact D<sub>obs</sub> is 0.006 smaller, so "undetermined (Monte Carlo)" or "not excluded" is as likely as
 "excluded"; D is expected not to exclude V(0.105), because a larger τ also makes larger drops. O(δ̂)
 should not be excluded by either statistic, largely by construction (δ̂ is fitted to these data). Rule
 (2) with the qualifier "joint statistic only" and rule (3) ("diffuse host scatter not excluded", most
@@ -656,53 +656,53 @@ likely through τ = 0.105) are both plausible; we do not rank them.
 drop as large as observed (D)?
 
 *Statistics (the same on data and simulations).* For a data vector y on `rows_a`:
-- spread_37 = `numpy.std` (ddof 0) of Δ_k/σ_k over the first 1,000 R4 subsets on 37 hosts, with the shift
-  rows a_k and σ_k of R2-RE-ROB part B (`rob.shift_rows` with the 37-host reference fit under C). On the
+- spread_37 = `numpy.std` (ddof 0) of Δ<sub>k</sub>/σ<sub>k</sub> over the first 1,000 R4 subsets on 37 hosts, with the shift
+  rows a<sub>k</sub> and σ<sub>k</sub> of R2-RE-ROB part B (`rob.shift_rows` with the 37-host reference fit under C). On the
   real y this is ROB's spread_obs.
 - d' = criterion S of R2-RE-SEL: argmin_j spread_excl_j on the same rows (ties to the lowest column).
 - spread_36 = the R2-RE-SEL spread for dropped host d': `sel.reduced_system` for d', its reference fit
   under C, the first 1,000 index draws of R4-N's stream (`sel.index_stream(1000, r4_seed, 36, 10)`) mapped
-  onto the 36 other host columns, shift rows and σ_k from `rob.shift_rows`. On the real y (d' = N5584) this
+  onto the 36 other host columns, shift rows and σ<sub>k</sub> from `rob.shift_rows`. On the real y (d' = N5584) this
   is B-N's spread_obs.
 - **D = spread_37 − spread_36** (exact; d' is still chosen by the proxy criterion S, which is only a
-  selection rule, used identically on data and simulations). D_obs = 0.27457 from the recorded values;
+  selection rule, used identically on data and simulations). D<sub>obs</sub> = 0.27457 from the recorded values;
   the run uses the full-precision value it computes (all printed thresholds here are rounded).
 - **J (calibrated quadrant statistic).** For a point x = (spread_37, spread_36) and a model M, the
-  quadrant probability Q_M(x) is the probability that spread_37 ≥ x's spread_37 and spread_36 ≤ x's
-  spread_36: high with all hosts, ordinary without the selected one. A small Q_M(x) means x is
-  "one-outlier-like" for M. Q_M at the observed point is not itself a p value (see "Seen before"), so it is
+  quadrant probability Q<sub>M</sub>(x) is the probability that spread_37 ≥ x's spread_37 and spread_36 ≤ x's
+  spread_36: high with all hosts, ordinary without the selected one. A small Q<sub>M</sub>(x) means x is
+  "one-outlier-like" for M. Q<sub>M</sub> at the observed point is not itself a p value (see "Seen before"), so it is
   calibrated: split the 10,000 simulations of M into half A (s even) and half B (s odd, n_B = 5,000);
-  T_M(x) = the share of half-A simulations in x's quadrant (Q_M estimated on A); t_obs = T_M(observed
-  point) and t_i = T_M(x_i) for each simulation i of half B; **p_J = (1 + k_J)/(1 + n_B), k_J = #{i in B:
-  t_i ≤ t_obs}** (ties counted, which errs towards larger p). Because A and B are independent and x_i is a
-  draw from M, p_J is a valid Monte Carlo p value for "the data are as one-outlier-like as M produces". The
+  T<sub>M</sub>(x) = the share of half-A simulations in x's quadrant (Q<sub>M</sub> estimated on A); t_obs = T<sub>M</sub>(observed
+  point) and t_i = T<sub>M</sub>(x<sub>i</sub>) for each simulation i of half B; **p<sub>J</sub> = (1 + k<sub>J</sub>)/(1 + n_B), k<sub>J</sub> = #{i in B:
+  t_i ≤ t_obs}** (ties counted, which errs towards larger p). Because A and B are independent and x<sub>i</sub> is a
+  draw from M, p<sub>J</sub> is a valid Monte Carlo p value for "the data are as one-outlier-like as M produces". The
   observed point (1.30709, 1.03253, full precision in the run) was chosen after seeing the data, as the
   referee's joint event was; the calibration removes the corner effect, not that choice. The raw
-  quadrant probability Q_M(observed) over all 10,000 simulations is reported, descriptive only.
-- The σ_k and a_k always come from fits under C: the statistic is fixed, only the data model changes.
-  Adding L q to y changes no Δ_k, so ŷ = L q̂ does not affect D or J.
+  quadrant probability Q<sub>M</sub>(observed) over all 10,000 simulations is reported, descriptive only.
+- The σ<sub>k</sub> and a<sub>k</sub> always come from fits under C: the statistic is fixed, only the data model changes.
+  Adding L q to y changes no Δ<sub>k</sub>, so ŷ = L q̂ does not affect D or J.
 
-*Models.* All simulate y_M,s = ŷ + K_M ε_s (+ offset) on `rows_a` (3,489 rows, 37 hosts), ŷ = L q̂ from
-the fit under C (as in ROB and SEL), K_M the lower Cholesky factor of the model covariance on `rows_a`.
-- C: K_C from C.
+*Models.* All simulate y<sub>M,s</sub> = ŷ + K<sub>M</sub> ε<sub>s</sub> (+ offset) on `rows_a` (3,489 rows, 37 hosts), ŷ = L q̂ from
+the fit under C (as in ROB and SEL), K<sub>M</sub> the lower Cholesky factor of the model covariance on `rows_a`.
+- C: K<sub>C</sub> from C.
 - V(τ), τ = 0.05, 0.077, 0.105 mag (decisive): K from `with_re(C, calib_groups, τ)` (τ² added on each
   host's calibrator SN block). 0.077 is R2-RE's τ̂, 0.05 and 0.105 the ends of its 68% interval (0.048 and
   0.105, rounded). T-048 named 0.05 and 0.077; 0.105 is added because D grows with τ, so a diffuse model
   can only be called excluded if the upper end is excluded too.
-- O(δ̂) (decisive): y_C,s + δ̂ h, h the indicator of N5584's calibrator rows (`calib_groups[26]`, the four
+- O(δ̂) (decisive): y<sub>C,s</sub> + δ̂ h, h the indicator of N5584's calibrator rows (`calib_groups[26]`, the four
   rows above), δ̂ the GLS coefficient of h fitted with L under C on `rows_a` (recorded 0.33634; the run
   refits and must reproduce it to an absolute 5 × 10⁻⁶, the precision at which it was recorded (amendment
   2026-11-21, before any simulation on the data: first written as a relative 10⁻⁶, which a 5-digit value cannot
   meet; the full value 0.33633686472064284 seen since came from the code's own cache-only reproduction run, so
   it is not used as the reference); a mismatch is rule (1), the whole block). The offset is on the calibrator SN rows only, where R2-RE puts the random effect and R2-RE-T
   the heavy tail; whether it belongs to the SN or the Cepheid distance the data cannot tell (section 7).
-- Reported, not decisive: O(δ̂ − σ_δ) (δ = 0.2438, one standard error towards zero, the analogue of
-  τ = 0.05); O(δ̂) + V(τ̂_N) (N5584 offset and τ̂_N = 0.0314 on all 37 hosts, the "one outlier plus a
-  small diffuse term" reading of R2-RE-N5584; τ̂_N from the same run); O_any(δ̂): the offset on a host
+- Reported, not decisive: O(δ̂ − σ<sub>δ</sub>) (δ = 0.2438, one standard error towards zero, the analogue of
+  τ = 0.05); O(δ̂) + V(τ̂<sub>N</sub>) (N5584 offset and τ̂<sub>N</sub> = 0.0314 on all 37 hosts, the "one outlier plus a
+  small diffuse term" reading of R2-RE-N5584; τ̂<sub>N</sub> from the same run); O<sub>any</sub>(δ̂): the offset on a host
   drawn uniformly from the 37 in each simulation (`numpy.random.default_rng(200_000 + s).integers(0,
   37)`), the single-outlier model without N5584's identity.
-- Seeds: ε_s = `numpy.random.default_rng(100_000 + s).standard_normal(3489)`, s = 0, …, 9,999, the same
-  ε_s for every model (common random numbers: O(δ̂) is exactly C plus the offset, and model differences
+- Seeds: ε<sub>s</sub> = `numpy.random.default_rng(100_000 + s).standard_normal(3489)`, s = 0, …, 9,999, the same
+  ε<sub>s</sub> for every model (common random numbers: O(δ̂) is exactly C plus the offset, and model differences
   are not Monte Carlo noise between independent streams). 100,000–109,999 and 200,000–209,999 collide
   with none of R4/R4-N (0), ROB and B-N (10,000–11,999), SEL (20,000–21,999) or the referee's exploratory
   V runs (50,000–50,999). n = 10,000 per model (8 models, 80,000 simulations).
@@ -712,12 +712,12 @@ N5584 was singled out by these data, so O(δ̂) reproduces the observation large
 excluded" for O(δ̂) is a consistency check, not evidence. The information in the reading is in whether
 the diffuse models are excluded; their τ values come from the same data too (τ̂ = 0.077 is fitted with
 N5584 included, which inflates it towards larger diffuse scatter), so both alternatives carry one fitted
-parameter. The reported O(δ̂ − σ_δ) and O_any variants show how much "not excluded" depends on the
+parameter. The reported O(δ̂ − σ<sub>δ</sub>) and O<sub>any</sub> variants show how much "not excluded" depends on the
 plug-in value and on the identity of the host. No composite test (δ refitted in each simulation) is made.
 
-*Comparison.* For each model M: D: k_D = #{D_s ≥ D_obs} over all n = 10,000 simulations, p_D = (1 +
-k_D)/(1 + n), with the two-sided equal-tailed 95% Clopper–Pearson interval for k_D/n (`rob._cp`); J: p_J
-as above, with the Clopper–Pearson interval for k_J/n_B (n_B = 5,000). Per model and
+*Comparison.* For each model M: D: k<sub>D</sub> = #{D<sub>s</sub> ≥ D<sub>obs</sub>} over all n = 10,000 simulations, p<sub>D</sub> = (1 +
+k<sub>D</sub>)/(1 + n), with the two-sided equal-tailed 95% Clopper–Pearson interval for k<sub>D</sub>/n (`rob._cp`); J: p<sub>J</sub>
+as above, with the Clopper–Pearson interval for k<sub>J</sub>/n_B (n_B = 5,000). Per model and
 statistic the label is: interval entirely below 0.05 → **"excluded (<D|J>)"**; entirely above 0.05 →
 **"not excluded (<D|J>)"**; containing 0.05 → **"undetermined (Monte Carlo)"** (`rob.three_way`).
 Reported, not decisive: the density ratio of O(δ̂) to each V(τ) and to C at the observed point, from
@@ -747,12 +747,12 @@ labels and readings stay as recorded.
   nor diffuse scatter reproduces the observed spreads"**.
 - (5) Otherwise → **"undetermined"**.
 - C's labels are reported next to them (expected "excluded" by D; ROB found P(spread_37 ≥ 1.307) =
-  0.021 under C, but the calibrated p_J need not be as small); they enter no rule.
+  0.021 under C, but the calibrated p<sub>J</sub> need not be as small); they enter no rule.
 - "Diffuse" means V at these three fixed τ values only, not a test over a range of τ: the values were
   chosen after seeing the data (R2-RE's τ̂ and its 68% interval on these data), the calibration treats
   each as fixed and does not account for that choice or for the uncertainty of τ, so no range-level claim
   is made; the conjunction in (2) needs three
-  intervals below 0.05; the union in (3) is not corrected for three looks; the labels share ε_s and are
+  intervals below 0.05; the union in (3) is not corrected for three looks; the labels share ε<sub>s</sub> and are
   correlated.
 
 *What changes in section 5 (the text, not any earlier label).* A new subsection "R2-RE-D". Reading (2) →
@@ -768,10 +768,10 @@ evaluable" → the post-hoc bullet stays as it is, with this outcome next to it.
 the R2-RE headline row, `summary.json` `R2_host` or the claim's verdict change.
 
 *Reported (not decisive).* Per model: k, n, p, interval and label for D and J (with t_obs); the raw
-quadrant probability Q_M(observed) over all 10,000 simulations, with its Clopper–Pearson interval
+quadrant probability Q<sub>M</sub>(observed) over all 10,000 simulations, with its Clopper–Pearson interval
 (descriptive only: not a p value); quantiles (5/50/95%) of spread_37, spread_36 and D; P(spread_37 ≥ obs)
-and P(spread_36 ≤ obs) separately; the frequency of each d' and how often d' = N5584 (and, for O_any, how
-often d' is the offset host); the proxy D_proxy with P(D_proxy ≥ D_proxy,obs), D_proxy,obs = 0.2804099…
+and P(spread_36 ≤ obs) separately; the frequency of each d' and how often d' = N5584 (and, for O<sub>any</sub>, how
+often d' is the offset host); the proxy D_proxy with P(D_proxy ≥ D<sub>proxy,obs</sub>), D<sub>proxy,obs</sub> = 0.2804099…
 (full precision in the run), for comparison with the referee's exploratory numbers (other seeds, so
 agreement within Monte Carlo error is expected, not required); the KDE ratios above. Checks and seconds
 per part. Per-simulation values are saved so that every label can be re-derived: one file per model,
@@ -779,9 +779,9 @@ per part. Per-simulation values are saved so that every label can be re-derived:
 holding the 10,000 (spread_37, spread_36) pairs rounded to 4 decimals, d' per simulation, and for each
 half-B simulation the integer count of half-A simulations in its quadrant, plus that count at the observed
 point (about 400–450 KB each as pretty-printed JSON, about 3.3 MB in all, every file below 1 MB; amended
-2026-11-21 from "about 180 KB", which did not count the JSON layout). The test recomputes k_J exactly from the saved integer
+2026-11-21 from "about 180 KB", which did not count the JSON layout). The test recomputes k<sub>J</sub> exactly from the saved integer
 counts, checks those counts against the pairs only away from rounding ties (pairs within 5 × 10⁻⁵ of each
-other in either coordinate are skipped), and recomputes k_D from the pairs except within 1.5 × 10⁻⁴ of D_obs
+other in either coordinate are skipped), and recomputes k<sub>D</sub> from the pairs except within 1.5 × 10⁻⁴ of D<sub>obs</sub>
 (the largest rounding error of a difference of two rounded values is 10⁻⁴).
 
 *Runtime (from measured times).* Recorded in `r2_re_sel.json`: criterion S's 37-host rows 109 s
@@ -792,12 +792,12 @@ are built once and shared by all eight models: at most 37 reduced systems, about
 model as the T-048 note assumed. Per simulation, pass 1 (K ε, spread_37, criterion S) is about 7 ms
 (selection pass) and pass 2 (regenerate y, one reduced-system product, grouped by d' so one matrix is held
 at a time) about the same: 80,000 × about 15 ms ≈ 20 min. Five Cholesky factors (C, the three V(τ) and
-V(τ̂_N)), 5 × 0.23 s, each 3,489 × 3,489 in float64 (97 MB), about 0.5 GB held at once (plus one
+V(τ̂<sub>N</sub>)), 5 × 0.23 s, each 3,489 × 3,489 in float64 (97 MB), about 0.5 GB held at once (plus one
 1,000 × 3,489 shift-row matrix, 28 MB, at a time); the calibration of J (5,000 quadrant counts over 5,000
-points per model) and the KDE bootstrap a minute or two. Block ≈ 1.5 h (1.2–1.8 h; an estimate until the implementation is timed); the reported variant O(δ̂) + V(τ̂_N) needs one REML fit for
-τ̂_N (about a minute). Run in a standalone mode (`PARAMS["d_only"] = true`): it recomputes only what the
+points per model) and the KDE bootstrap a minute or two. Block ≈ 1.5 h (1.2–1.8 h; an estimate until the implementation is timed); the reported variant O(δ̂) + V(τ̂<sub>N</sub>) needs one REML fit for
+τ̂<sub>N</sub> (about a minute). Run in a standalone mode (`PARAMS["d_only"] = true`): it recomputes only what the
 block needs (the fit under C on `rows_a`, the R4 and R4-N index streams, the reduced system for N5584 and
-its REML τ̂_N, the checks above; host identification and R1 are computed internally but not saved with
+its REML τ̂<sub>N</sub>, the checks above; host identification and R1 are computed internally but not saved with
 `ctx.save`), writes `results/r2_re_d.json` and the per-model `r2_re_d_sims_<model>.json` files, updates
 only the `R2_RE_D` key of `summary.json` and keeps every other key byte-identical, records its run with
 `ctx.record_suffix = "_d"` (`provenance_d.json`, `run_info_d.json`), and leaves every other results file
@@ -805,21 +805,21 @@ untouched; it does not rerun the ~9.3 h of earlier blocks. No data downloaded (c
 no other study run uses the machine. 10,000 per model gives a Clopper–Pearson half-width of about 0.0045
 near p = 0.05 for D; J's calibration uses n_B = 5,000, a half-width of about 0.006 near 0.05. More
 simulations after the run would need a new
-pre-registration. The τ analogue (τ̂_37 − τ̂_36 under V, about 4 h of REML fits) is not part of this
+pre-registration. The τ analogue (τ̂<sub>37</sub> − τ̂<sub>36</sub> under V, about 4 h of REML fits) is not part of this
 addendum.
 
 *Code checks before the formal run.* Synthetic data only (the 2026-11-17 smoke-run lesson, log.md): the
 statistic on a small synthetic system, the offset added only to the chosen host's calibrator rows, the
-common ε_s across models, D and J from known inputs, the rule order (1)–(5) and the qualifier. On the
-real data before the formal run only the reproduction checks (spread_37,obs, spread_36,obs and D_obs =
-0.27457, criterion S selecting N5584 at 1.0267, D_proxy = 0.2804, δ̂ and σ_δ), all reproducing numbers
+common ε<sub>s</sub> across models, D and J from known inputs, the rule order (1)–(5) and the qualifier. On the
+real data before the formal run only the reproduction checks (spread_37,obs, spread_36,obs and D<sub>obs</sub> =
+0.27457, criterion S selecting N5584 at 1.0267, D_proxy = 0.2804, δ̂ and σ<sub>δ</sub>), all reproducing numbers
 recorded here; no simulation on the real ŷ, no p value or label.
 
 *Switch and code.* `PARAMS["d_check"]` (true), with `"d_seed_base": 100_000`, `"d_n_sims": 10_000`,
 `"d_taus": [0.05, 0.077, 0.105]`, `"d_host_seed_base": 200_000`, `"d_kde_boot": 200`, `"d_only": false`
 (the default; set to true only for the formal R2-RE-D run and back to false after it, with a dated note in
 log.md); the offset host is `PARAMS["n5584_host"]`; the recorded δ̂, spreads and tolerances are module
-constants, as in `sel.py`. In the standalone mode the block computes τ̂_N itself (R2-RE's REML on the
+constants, as in `sel.py`. In the standalone mode the block computes τ̂<sub>N</sub> itself (R2-RE's REML on the
 reduced system without N5584, which must reproduce the recorded 0.03137144… (`sel.RECORDED_TAU_N`, the full value of the R2-RE-N5584 run) to a relative 10⁻⁶, else that
 reported variant is "not run"); in a full run it runs after the R2-RE-SEL block under the same condition
 as the R2-RE-N5584 block. Planned module `onehost.py` (receives `run.py`'s functions, reuses `rob.shift_rows`, `rob._cp`,
@@ -827,11 +827,11 @@ as the R2-RE-N5584 block. Planned module `onehost.py` (receives `run.py`'s funct
 import `run`), results in `results/r2_re_d.json`, a short summary in `summary.json` (`R2_RE_D`), a test
 `test_onehost.py` (synthetic checks, including the calibration of J on two bivariate-normal toy models
 (correlation 0 and 0.8, fixed seed, 2,000 toy replicates of 2,000 simulations each): the share of replicates
-with p_J ≤ 0.05 must not exceed the upper end of the 99% Clopper–Pearson interval of 0.05 for the calibrated
+with p<sub>J</sub> ≤ 0.05 must not exceed the upper end of the 99% Clopper–Pearson interval of 0.05 for the calibrated
 statistic (amendment 2026-11-21, before any simulation on the data: one-sided, since a valid test may be
 conservative and counting ties towards larger p makes it so at the toy size; the two-sided version failed
 at correlation 0.8, share 0.0365; with a lower guard so that a J that always returns large p fails: the share
-of p_J ≤ 0.05 at least 0.02 and the share of p_J ≤ 0.5 within [0.45, 0.55] at both correlations), and
+of p<sub>J</sub> ≤ 0.05 at least 0.02 and the share of p<sub>J</sub> ≤ 0.5 within [0.45, 0.55] at both correlations), and
 outside it for the raw quadrant probability at correlation 0.8; labels re-derived from saved k and n and from the per-simulation files), conclusion assertions in
 `test_conclusions.py`, a web section, section 8 knobs. None of this exists yet.
 
@@ -852,33 +852,33 @@ no earlier label or the headline.
 *Seen before this addendum.* Everything in sections 5–7 and log.md, in particular: R2-RE τ̂ = 0.07669875579792439
 (68% interval 0.0477–0.1050; Δ(−2ℓ_R) = 3.50 at τ = 0) and its saved REML grid (`r2_re.json` `reml.grid_m2l`, 51
 values, used below as a reproduction check); R2-RE-ROB part B (null τ̂ zero in 230 of 400 simulations); R2-RE-N5584
-(τ̂_N = 0.0314 without N5584; ν = 4 weights, N5584 ω̂ = 0.392, next N1365 0.804, N3982 0.879); R2-RE-SEL (all of
-section 5); R2-RE-D: N5584's one-column offset δ̂ = 0.3363369 mag, σ_δ = 0.0925160, **z = δ̂/σ_δ = 3.6354** (so the
-numerator of the observed G, z² = 13.22, is known if N5584 is the largest), every model's p_D and p_J (C 0.0057 and
-0.017; V(0.05) 0.016 and 0.039; V(0.077) 0.034 and 0.080; V(0.105) 0.076 and 0.068; O(δ̂) 0.52 and 0.68; O_any 0.13
-and 0.30), the reading (rule (3)), criterion S finding the offset host in 4,358 of 10,000 O_any simulations; the
-R2-RE-D referee's post-hoc figures (halves swapped: p_J 0.061, 0.077, 0.070, 0.016 for V(0.05), V(0.077), V(0.105),
-C; power of J against V(0.077) and V(0.105) 54% and 57% if O(δ̂) is true, 20–30% if O_any is true; D 57%, 45% and
-10–15%; under C, P(spread_37 ≥ obs) = 0.013 against p_J = 0.017). The per-host leave-one-out χ² terms under C
+(τ̂<sub>N</sub> = 0.0314 without N5584; ν = 4 weights, N5584 ω̂ = 0.392, next N1365 0.804, N3982 0.879); R2-RE-SEL (all of
+section 5); R2-RE-D: N5584's one-column offset δ̂ = 0.3363369 mag, σ<sub>δ</sub> = 0.0925160, **z = δ̂/σ_δ = 3.6354** (so the
+numerator of the observed G, z² = 13.22, is known if N5584 is the largest), every model's p<sub>D</sub> and p<sub>J</sub> (C 0.0057 and
+0.017; V(0.05) 0.016 and 0.039; V(0.077) 0.034 and 0.080; V(0.105) 0.076 and 0.068; O(δ̂) 0.52 and 0.68; O<sub>any</sub> 0.13
+and 0.30), the reading (rule (3)), criterion S finding the offset host in 4,358 of 10,000 O<sub>any</sub> simulations; the
+R2-RE-D referee's post-hoc figures (halves swapped: p<sub>J</sub> 0.061, 0.077, 0.070, 0.016 for V(0.05), V(0.077), V(0.105),
+C; power of J against V(0.077) and V(0.105) 54% and 57% if O(δ̂) is true, 20–30% if O<sub>any</sub> is true; D 57%, 45% and
+10–15%; under C, P(spread_37 ≥ obs) = 0.013 against p<sub>J</sub> = 0.017). The per-host leave-one-out χ² terms under C
 (`r2_re.json` `loo_chi2.C`: 64.9 in all on 77 rows; N5584 12.48 on 4 rows, N2525 5.84 and N1015 5.39 on 3 rows each, N3982 4.25 on 1 row)
-are related to the z_j² of this addendum (for a one-row host they measure the same residual, up to the
-cross-covariance the leave-one-out statistic ignores; for a multi-row host z_j² is the one-degree-of-freedom part
+are related to the z<sub>j</sub>² of this addendum (for a one-row host they measure the same residual, up to the
+cross-covariance the leave-one-out statistic ignores; for a multi-row host z<sub>j</sub>² is the one-degree-of-freedom part
 along the host indicator), so the denominator of the observed G can be guessed; we have not computed it. While
 drafting (no data, no simulation): the algebra below (the reduced REML form, z = W y, Cov(u) = M + τ²M²) was checked
 on a random synthetic system (60 rows, agreement to 10⁻¹³), and the per-simulation costs were timed on random
-synthetic matrices of the real sizes (single thread). Not yet computed: z_j for any host other than N5584, Σ_j z_j²,
+synthetic matrices of the real sizes (single thread). Not yet computed: z<sub>j</sub> for any host other than N5584, Σ<sub>j</sub> z<sub>j</sub>²,
 G on the data or in any simulation, the matrix M, any τ̂ refitted in a simulation, any power or size; no code for
 this addendum exists.
 
 *Expected outcome (stated now).* A rough guess from the recorded numbers (not a calculation of this test): the
 observed G is about 0.2–0.35 (13.2 over a sum of about 40–55). Under C the largest of 37 one-degree-of-freedom z²
-exceeds about 10 in 5% of draws (independent terms), more under V(τ) because the z_j of precisely measured hosts
-are inflated most; under O_any σ-matched to z = 3.64 the outlier's z² is about 13 on average, while its own τ̂_s is
-pulled up by the outlier, which widens the null it is tested against. So the power against O_any at z_obs (on C, and on V(τ̂_N)) is
+exceeds about 10 in 5% of draws (independent terms), more under V(τ) because the z<sub>j</sub> of precisely measured hosts
+are inflated most; under O<sub>any</sub> σ-matched to z = 3.64 the outlier's z² is about 13 on average, while its own τ̂<sub>s</sub> is
+pulled up by the outlier, which widens the null it is tested against. So the power against O<sub>any</sub> at z<sub>obs</sub> (on C, and on V(τ̂<sub>N</sub>)) is
 expected to be modest, roughly 0.2–0.6, and **"undetermined (underpowered)" is the most likely reading**; the
 reported power curve then says how large a single offset these 37 hosts could separate from diffuse scatter. If the
 power reaches 0.8, we do not rank "preferred" against "not excluded". The size of the plug-in bootstrap test under
-V(τ) at the three checked values τ = 0.05, τ̂_obs ≈ 0.077 and 0.105 is expected near or below 0.05 (G's null distribution changes slowly with τ, and the label requires the whole
+V(τ) at the three checked values τ = 0.05, τ̂<sub>obs</sub> ≈ 0.077 and 0.105 is expected near or below 0.05 (G's null distribution changes slowly with τ, and the label requires the whole
 Clopper–Pearson interval below 0.05).
 
 *Question.* With τ refitted in every simulation and the outlying host chosen inside the statistic, are the
@@ -886,78 +886,78 @@ calibrator host offsets more concentrated in one host than host-level scatter sp
 produces, by a test whose power against one σ-matched offset host is fixed before the data value is read?
 
 *Statistic (the same on data and simulations).* On the NGC 4258-only system (`rows_a`, 3,489 rows, 37 hosts, the
-amended host labelling): X = the columns of L fitted on `rows_a` (`infer.gls`'s `kept`, as in R2-RE's REML); C_a = C
-on `rows_a`; P = C_a⁻¹ − C_a⁻¹X(XᵀC_a⁻¹X)⁻¹XᵀC_a⁻¹ (the GLS residual projector under C); Z = (h_1, …, h_37), h_j the
+amended host labelling): X = the columns of L fitted on `rows_a` (`infer.gls`'s `kept`, as in R2-RE's REML); C<sub>a</sub> = C
+on `rows_a`; P = C<sub>a</sub>⁻¹ − C<sub>a</sub>⁻¹X(XᵀC_a⁻¹X)⁻¹XᵀC_a⁻¹ (the GLS residual projector under C); Z = (h<sub>1</sub>, …, h<sub>37</sub>), h<sub>j</sub> the
 indicator of host j's calibrator SN rows (`calib_groups[j]`, as in R2-RE and R2-RE-D); M = ZᵀPZ (37 × 37); u = ZᵀPy.
-- **Host-offset z-scores, one host at a time:** z_j = u_j / √M_jj. This is δ̂_j/σ_δ,j, where δ̂_j is the GLS
-  coefficient of the single extra column h_j added to L and fitted under C on `rows_a`, and σ_δ,j = M_jj^(−1/2) its
+- **Host-offset z-scores, one host at a time:** z<sub>j</sub> = u<sub>j</sub> / √M<sub>jj</sub>. This is δ̂<sub>j</sub>/σ<sub>δ,j</sub>, where δ̂<sub>j</sub> is the GLS
+  coefficient of the single extra column h<sub>j</sub> added to L and fitted under C on `rows_a`, and σ<sub>δ,j</sub> = M<sub>jj</sub>^(−1/2) its
   standard error (the Frisch–Waugh–Lovell identity for GLS); for N5584 it is R2-RE-D's `fit_delta`, z = 3.6354.
-- **G = max_j z_j² / Σ_j z_j²** over the 37 hosts (between 1/37 and 1; scale-free); ĵ = the argmax (ties to the lowest
+- **G = max_j z<sub>j</sub>² / Σ<sub>j</sub> z<sub>j</sub>²** over the 37 hosts (between 1/37 and 1; scale-free); ĵ = the argmax (ties to the lowest
   column), reported.
-- **One matrix–vector product per simulation:** z = W y with W = diag(M_jj^(−1/2)) ZᵀP (37 × 3,489, computed once
-  from one Cholesky factor of C_a). WX = 0, so ŷ = L q̂ and any L q drop out, as in R2-RE-D.
+- **One matrix–vector product per simulation:** z = W y with W = diag(M<sub>jj</sub>^(−1/2)) ZᵀP (37 × 3,489, computed once
+  from one Cholesky factor of C<sub>a</sub>). WX = 0, so ŷ = L q̂ and any L q drop out, as in R2-RE-D.
 - *Why one host at a time, not a joint fit.* The joint fit with all 37 offsets is expected to be rank-deficient: their
-  sum is the calibrator part of the M⁰_B column, and the calibrators are what separates M⁰_B from 5 log H0 (the code
-  attempts the joint fit once and reports its rank; it is not used either way). The one-at-a-time z_j is the standard
+  sum is the calibrator part of the M⁰<sub>B</sub> column, and the calibrators are what separates M⁰<sub>B</sub> from 5 log H0 (the code
+  attempts the joint fit once and reports its rank; it is not used either way). The one-at-a-time z<sub>j</sub> is the standard
   mean-shift outlier statistic, is exactly the matrix–vector product the referee asked for, and reproduces the recorded
   N5584 value.
 
 *The diffuse null, with τ refitted in each simulation.* V(τ) = C + τ²ZZᵀ, R2-RE's model. Exact facts used (standard
-identities for V = C + ZGZᵀ; PC_aP = P): under V(τ), u ~ N(0, M + τ²M²); an offset δ on host k's calibrator rows
-adds δ M e_k to the mean of u. R2-RE's restricted likelihood, −2ℓ_R(τ) = log det V + log det XᵀV⁻¹X + rᵀV⁻¹r,
-equals, up to a constant that does not depend on τ, **f(τ; u) = Σ_i [log(1 + τ²λ_i) − τ² v_i² / (1 + τ²λ_i)]**,
+identities for V = C + ZGZᵀ; PC<sub>aP</sub> = P): under V(τ), u ~ N(0, M + τ²M²); an offset δ on host k's calibrator rows
+adds δ M e<sub>k</sub> to the mean of u. R2-RE's restricted likelihood, −2ℓ_R(τ) = log det V + log det XᵀV⁻¹X + rᵀV⁻¹r,
+equals, up to a constant that does not depend on τ, **f(τ; u) = Σ<sub>i</sub> [log(1 + τ²λ_i) − τ² v<sub>i</sub>² / (1 + τ²λ_i)]**,
 with M = Q diag(λ) Qᵀ and v = Qᵀu. So τ̂ depends on the data only through u, and one evaluation costs O(37).
-Numerical rank: eigenvalues with |λ_i| < 10⁻¹⁰ · max λ are set to 0 (in f and in the inner draws below), so a
-rank-deficient or near-singular M gives finite values; every M_jj must be positive (rule (1)), so every z_j is defined.
+Numerical rank: eigenvalues with |λ<sub>i</sub>| < 10⁻¹⁰ · max λ are set to 0 (in f and in the inner draws below), so a
+rank-deficient or near-singular M gives finite values; every M<sub>jj</sub> must be positive (rule (1)), so every z<sub>j</sub> is defined.
 - **Estimator:** R2-RE's procedure applied to f, `reml_tau(f, 0.5, 0.01, interval=False)`: grid τ = 0, 0.01, …, 0.50
   mag, then `minimize_scalar` (bounded, xatol 10⁻⁵) on the grid interval around the grid's global minimum, the
   better of the refined and the grid minimum (the grid minimum if the refinement fails); τ̂ < 10⁻³ counts as zero
   (V = C); τ̂ > 0.5 − 10⁻³ is "at the upper bound": in a simulation it is kept as its value (counted and reported,
   as in ROB), on the real data it is rule (1).
 - **Refit in every simulation, not on a grid:** the reduced form makes a refit cost about 0.1–1 ms (synthetic timing),
-  so τ̂_s is refitted exactly in each of the 130,000 outer simulations; a fixed τ grid is not needed.
-- **Reproduction on the real data (rule (1)):** f(τ_i; u_obs) − f(0; u_obs) equals R2-RE's saved grid_m2l_i − grid_m2l_0
-  at all 51 grid points within 10⁻⁵ (absolute), and τ̂_obs reproduces 0.07669875579792439 within 2 × 10⁻⁵ (absolute;
-  twice the optimiser's xatol, since its path can differ in the last digits). τ̂_obs (full precision from the run)
-  defines the null V(τ̂_obs).
-- **G is not pivotal in τ.** Under V(τ) the z_j of precisely measured hosts are inflated more than the others, so G's
+  so τ̂<sub>s</sub> is refitted exactly in each of the 130,000 outer simulations; a fixed τ grid is not needed.
+- **Reproduction on the real data (rule (1)):** f(τ<sub>i</sub>; u<sub>obs</sub>) − f(0; u<sub>obs</sub>) equals R2-RE's saved grid_m2l_i − grid_m2l_0
+  at all 51 grid points within 10⁻⁵ (absolute), and τ̂<sub>obs</sub> reproduces 0.07669875579792439 within 2 × 10⁻⁵ (absolute;
+  twice the optimiser's xatol, since its path can differ in the last digits). τ̂<sub>obs</sub> (full precision from the run)
+  defines the null V(τ̂<sub>obs</sub>).
+- **G is not pivotal in τ.** Under V(τ) the z<sub>j</sub> of precisely measured hosts are inflated more than the others, so G's
   null distribution depends on τ. This is handled by drawing the null exactly at the refitted τ̂ (no pivotality is
   assumed), by measuring the size of the whole procedure with τ refitted, decisively under VHAT, V050 and V105
   (rule (1)) and reported under C, and by the double-bootstrap p_dbl (reported). The composite-null claim is therefore
-  calibrated at the three checked values τ = 0.05, τ̂_obs ≈ 0.077 and 0.105 only (the ends of R2-RE's 68% interval and
-  τ̂_obs); interior values are not checked and no monotonicity of the size in τ is assumed.
+  calibrated at the three checked values τ = 0.05, τ̂<sub>obs</sub> ≈ 0.077 and 0.105 only (the ends of R2-RE's 68% interval and
+  τ̂<sub>obs</sub>); interior values are not checked and no monotonicity of the size in τ is assumed.
 
 *The test applied to one data vector (real or simulated).* For a data vector with statistic G and refitted τ̂:
-k = #{i: G_i^in(τ̂) ≥ G} over N_in = 20,000 inner draws, **p_boot = (1 + k)/(1 + N_in)**, and the label
+k = #{i: G<sub>i</sub>^in(τ̂) ≥ G} over N_in = 20,000 inner draws, **p<sub>boot</sub> = (1 + k)/(1 + N_in)**, and the label
 `rob.three_way(k, N_in, "excluded", "not excluded")` (signature `three_way(k, n, unusual, usual)`): the two-sided 95%
 Clopper–Pearson interval of k/N_in entirely below 0.05 → "excluded",
-entirely above → "not excluded", containing 0.05 → "undetermined (Monte Carlo)"; the label uses k/N_in, while p_boot = (1 + k)/(1 + N_in). The inner draws are exact draws of u
-from N(0, M + τ̂²M²): z_i = diag(M_jj^(−1/2)) Q diag(√(λ(1 + τ̂²λ))) e_i (λ clipped as above), with e_i the rows of one fixed matrix
-E_in = `numpy.random.default_rng(600_000).standard_normal((20_000, 37))`, the same for every evaluation (common random
-numbers). On the real data: **p_G = p_boot(G_obs, τ̂_obs)** with its interval and label.
+entirely above → "not excluded", containing 0.05 → "undetermined (Monte Carlo)"; the label uses k/N_in, while p<sub>boot</sub> = (1 + k)/(1 + N_in). The inner draws are exact draws of u
+from N(0, M + τ̂²M²): z<sub>i</sub> = diag(M<sub>jj</sub>^(−1/2)) Q diag(√(λ(1 + τ̂²λ))) e<sub>i</sub> (λ clipped as above), with e<sub>i</sub> the rows of one fixed matrix
+E<sub>in</sub> = `numpy.random.default_rng(600_000).standard_normal((20_000, 37))`, the same for every evaluation (common random
+numbers). On the real data: **p_G = p<sub>boot</sub>(G_obs, τ̂<sub>obs</sub>)** with its interval and label.
 
-*Models (outer simulations).* Each outer simulation is a full data vector y_s = ŷ + K ε_s (+ offset) on `rows_a`, as in
-R2-RE-D, with ε_s = `numpy.random.default_rng(400_000 + s).standard_normal(3489)`, s = 0, …, 9,999, the same ε_s for
+*Models (outer simulations).* Each outer simulation is a full data vector y<sub>s</sub> = ŷ + K ε<sub>s</sub> (+ offset) on `rows_a`, as in
+R2-RE-D, with ε<sub>s</sub> = `numpy.random.default_rng(400_000 + s).standard_normal(3489)`, s = 0, …, 9,999, the same ε<sub>s</sub> for
 every model (common random numbers), and K the lower Cholesky factor of the model covariance on `rows_a`. It is
-computed as z_s = B ε_s (+ the offset's term) with B = W K (37 × 3,489, once per covariance), which equals W y_s
-exactly. In each simulation: z_s, G_s, ĵ_s, u_s → τ̂_s (refitted), then p_boot,s, k_s and the label at τ̂_s.
-- **VHAT (decisive null):** V(τ̂_obs). Its rejection rate is the size at τ̂_obs.
+computed as z<sub>s</sub> = B ε<sub>s</sub> (+ the offset's term) with B = W K (37 × 3,489, once per covariance), which equals W y<sub>s</sub>
+exactly. In each simulation: z<sub>s</sub>, G<sub>s</sub>, ĵ<sub>s</sub>, u<sub>s</sub> → τ̂<sub>s</sub> (refitted), then p<sub>boot,s</sub>, k<sub>s</sub> and the label at τ̂<sub>s</sub>.
+- **VHAT (decisive null):** V(τ̂<sub>obs</sub>). Its rejection rate is the size at τ̂<sub>obs</sub>.
 - **V050 and V105 (decisive for the size):** V(0.05) and V(0.105), the ends of R2-RE's 68% interval (0.048 and 0.105,
-  rounded as in R2-RE-D), the null in each simulation still V(τ̂_s) refitted. Their rejection rates are the size at these
+  rounded as in R2-RE-D), the null in each simulation still V(τ̂<sub>s</sub>) refitted. Their rejection rates are the size at these
   two checked values (Codex review, before any run, 2026-11-21: first registered with VHAT's size only; round 2: claim restricted to the checked values).
-- **OANY (decisive alternative):** C plus an offset on one host k_s drawn uniformly from the 37
-  (`numpy.random.default_rng(500_000 + s).integers(0, 37)`), **σ-matched**: δ_k = z_obs · σ_δ,k on host k's calibrator
-  SN rows, with z_obs = δ̂/σ_δ of N5584 from the run (recorded 3.6354437025541553), so the offset host's expected z is
-  z_obs whatever its σ_δ (R2-RE-D referee point 7). Its rejection rate is R_OANY. Its τ̂_s is refitted with the
-  outlier inside, as τ̂_obs is fitted with N5584 inside, so the power includes the widening of the null that an outlier
+- **OANY (decisive alternative):** C plus an offset on one host k<sub>s</sub> drawn uniformly from the 37
+  (`numpy.random.default_rng(500_000 + s).integers(0, 37)`), **σ-matched**: δ<sub>k</sub> = z<sub>obs</sub> · σ<sub>δ,k</sub> on host k's calibrator
+  SN rows, with z<sub>obs</sub> = δ̂/σ_δ of N5584 from the run (recorded 3.6354437025541553), so the offset host's expected z is
+  z<sub>obs</sub> whatever its σ<sub>δ</sub> (R2-RE-D referee point 7). Its rejection rate is R_OANY. Its τ̂<sub>s</sub> is refitted with the
+  outlier inside, as τ̂<sub>obs</sub> is fitted with N5584 inside, so the power includes the widening of the null that an outlier
   causes.
-- **OANYVN (decisive alternative):** OANY on V(τ̂_N) instead of C, τ̂_N = `sel.RECORDED_TAU_N` = 0.0314 ("one outlier
+- **OANYVN (decisive alternative):** OANY on V(τ̂<sub>N</sub>) instead of C, τ̂<sub>N</sub> = `sel.RECORDED_TAU_N` = 0.0314 ("one outlier
   plus a small diffuse term", R2-RE-N5584's reading), with the same host draws and σ-matching. The **power** is
   min(R_OANY, R_OANYVN): the test must be powered against one offset host both on C and on a small diffuse background.
-- Reported, not decisive: **C** (size when there is no excess); **OANYLO** (OANY with z_obs − 1 = 2.635: a one-standard-error
-  sensitivity of the σ-matched magnitude, not a correction for the winner's curse of z_obs being the largest of 37);
+- Reported, not decisive: **C** (size when there is no excess); **OANYLO** (OANY with z<sub>obs</sub> − 1 = 2.635: a one-standard-error
+  sensitivity of the σ-matched magnitude, not a correction for the winner's curse of z<sub>obs</sub> being the largest of 37);
   **O** (R2-RE-D's O(δ̂): δ̂ on N5584 itself,
-  on C); and a **power curve**, OANY with z_alt = 2.5, 3.0, 4.0, 4.5 and 5.0 (counts only).
+  on C); and a **power curve**, OANY with z<sub>alt</sub> = 2.5, 3.0, 4.0, 4.5 and 5.0 (counts only).
 - Seeds 400,000–409,999, 500,000–509,999 and 600,000 collide with none of R4/R4-N (0), ROB and B-N (10,000–11,999), SEL
   (20,000–21,999), the referee's V runs (50,000–50,999), R2-RE-D (100,000–109,999, 200,000–209,999) or its KDE bootstrap
   (300,000–300,199). All OANY variants share the host draws.
@@ -968,13 +968,13 @@ exactly. In each simulation: z_s, G_s, ĵ_s, u_s → τ̂_s (refitted), then p_b
   The guard runs in the power stage only: the full stage takes n and the guard decision from `r2_re_g_power.json` and
   does not re-time. N_in never changes.
 
-*Power, size and their order (fixed before the data value is read).* For a model m, R_m = #{s: label_s =
-"excluded"}/n, with its Clopper–Pearson interval. **Power = min(R_OANY, R_OANYVN)** (point estimates) and the **size** = max(R_VHAT, R_V050, R_V105), at the three checked values τ = 0.05, τ̂_obs and 0.105 only. Neither
-depends on G_obs: power uses only the design (L, C, the host groups), z_obs and the recorded τ̂_N; size also uses τ̂_obs. The block runs
+*Power, size and their order (fixed before the data value is read).* For a model m, R<sub>m</sub> = #{s: label_s =
+"excluded"}/n, with its Clopper–Pearson interval. **Power = min(R_OANY, R_OANYVN)** (point estimates) and the **size** = max(R_VHAT, R_V050, R_V105), at the three checked values τ = 0.05, τ̂<sub>obs</sub> and 0.105 only. Neither
+depends on G_obs: power uses only the design (L, C, the host groups), z<sub>obs</sub> and the recorded τ̂<sub>N</sub>; size also uses τ̂<sub>obs</sub>. The block runs
 in two stages. **Power stage** (`g_stage = "power"`): the reproduction checks that use no data value beyond those
-recorded here (τ̂_obs, the REML grid, δ̂, σ_δ and z_obs of N5584), then all outer simulations; it writes
-`results/r2_re_g_power.json` (counts, power, size, curve, τ̂_s summaries, checks); it computes u_obs in memory only for the REML
-reproduction and never forms, saves or logs the z_j of hosts other than N5584, Σz² or G_obs. Its power, size and curve are written into log.md and committed on the
+recorded here (τ̂<sub>obs</sub>, the REML grid, δ̂, σ<sub>δ</sub> and z<sub>obs</sub> of N5584), then all outer simulations; it writes
+`results/r2_re_g_power.json` (counts, power, size, curve, τ̂<sub>s</sub> summaries, checks); it computes u<sub>obs</sub> in memory only for the REML
+reproduction and never forms, saves or logs the z<sub>j</sub> of hosts other than N5584, Σz² or G_obs. Its power, size and curve are written into log.md and committed on the
 branch **before** the full stage is started. **Full stage** (`g_stage = "full"`): recomputes the power stage with the n recorded there (its
 counts must equal those of `r2_re_g_power.json` exactly), then computes G_obs, p_G and the reading. In a full study
 run both stages run in this order in one process, the power record saved and logged before G_obs is computed.
@@ -983,11 +983,11 @@ run both stages run in this order in one process, the power record saved and log
 detected") stays the headline; the R2 (2026-11-14), R2-RE, R2-RE-ROB, R2-RE-N5584, R2-RE-SEL and R2-RE-D verdicts,
 labels and readings stay as recorded.
 - (1) **Not evaluable** (with the reason), when any of these holds: a reproduction check fails (the REML grid
-  differences, τ̂_obs, δ̂ = 0.33634 within 5 × 10⁻⁶ absolute, σ_δ = 0.09251604267299487 and z_obs =
+  differences, τ̂<sub>obs</sub>, δ̂ = 0.33634 within 5 × 10⁻⁶ absolute, σ<sub>δ</sub> = 0.09251604267299487 and z<sub>obs</sub> =
   3.6354437025541553 within a relative 10⁻⁶; in the full stage also W y on the real data against the 37 one-column GLS
-  fits, |Δz_j| ≤ 10⁻⁸ for every host); a pointwise check fails (for the first three simulations of VHAT and of OANY,
-  y_s built in full, the 37 one-column GLS z against B ε_s within 10⁻⁸, and τ̂_s from the reduced form against
-  `reml_tau` on `reml_m2l` within 2 × 10⁻⁵); τ̂_obs at the upper bound; some M_jj ≤ 0; the Cholesky factor of C, V(τ̂_obs), V(0.05), V(0.105) or V(τ̂_N) fails;
+  fits, |Δz<sub>j</sub>| ≤ 10⁻⁸ for every host); a pointwise check fails (for the first three simulations of VHAT and of OANY,
+  y<sub>s</sub> built in full, the 37 one-column GLS z against B ε<sub>s</sub> within 10⁻⁸, and τ̂<sub>s</sub> from the reduced form against
+  `reml_tau` on `reml_m2l` within 2 × 10⁻⁵); τ̂<sub>obs</sub> at the upper bound; some M<sub>jj</sub> ≤ 0; the Cholesky factor of C, V(τ̂<sub>obs</sub>), V(0.05), V(0.105) or V(τ̂<sub>N</sub>) fails;
   the full stage does not reproduce the power stage's counts; the runtime guard's floor is not met ("not evaluated
   (runtime)"); or the test is anti-conservative: the 95% Clopper–Pearson interval of the rejection rate lies entirely above 0.05
   under any of VHAT, V050 or V105 → "not evaluable (anti-conservative at τ = <list>)" (Codex review, before any run, 2026-11-21: first registered with VHAT's size only; round 2: claim restricted to the checked values). A reported model whose factor fails is "not evaluable" alone and enters no rule.
@@ -1002,7 +1002,7 @@ labels and readings stay as recorded.
 - Notes. 0.8 is compared with the smaller of the two point estimates (n = 10,000, standard error about 0.004; exactly 0.8 counts as
   powered). Rules (3)–(5) use the same three-way Clopper–Pearson label as each simulation, so R_OANY and R_OANYVN are the
   probabilities, under each alternative, that the whole procedure (τ refitted, bootstrap, label) reads "excluded". "Preferred" in (3)
-  means that diffuse scatter of the fitted size is excluded (the size checked at τ = 0.05, τ̂_obs ≈ 0.077 and 0.105 only) by a concentration statistic that was powered against one
+  means that diffuse scatter of the fitted size is excluded (the size checked at τ = 0.05, τ̂<sub>obs</sub> ≈ 0.077 and 0.105 only) by a concentration statistic that was powered against one
   offset host; it does not say that the offset is a data defect, nor whether it sits on the SN or the Cepheid side.
 
 *What changes in section 5 (the text, not any earlier label).* A new subsection "R2-RE-G". Reading (3) → section 5
@@ -1010,37 +1010,37 @@ states that, with τ refitted in every simulation and the host chosen inside the
 calibrator offsets in one host is unusual under diffuse host scatter of the fitted size; R2-RE-D's reading stays
 recorded, glossed "a powered composite shape test prefers one offset host (R2-RE-G)", with the caveats that G's form
 was proposed after the data were seen and that C is taken as correct. Reading (4) → section 5 states that G does not
-exclude diffuse scatter with τ = 0.05, 0.077 or 0.105, with a test that would have found a σ-matched single outlier in at least 80% of cases, both on C and on V(τ̂_N); R2-RE-D's
+exclude diffuse scatter with τ = 0.05, 0.077 or 0.105, with a test that would have found a σ-matched single outlier in at least 80% of cases, both on C and on V(τ̂<sub>N</sub>); R2-RE-D's
 gloss "not distinguished" becomes "diffuse scatter not excluded by a powered shape test", with the reverse check next to
 it. Reading (2), (5) or "not evaluable" → section 5 states that no powered shape test separates the two pictures on
 these data, quoting the power, the size and the smallest curve z with power ≥ 0.8 (if any); R2-RE-D's reading and gloss
 stay. Section 7's open question is answered accordingly. In no case do the R2-RE headline row, `summary.json`
 `R2_host` or the claim's verdict change.
 
-*Reported (not decisive).* G_obs, ĵ_obs and its z, Σ_j z_j², all 37 z_j, δ̂_j and σ_δ,j on the real data (full stage);
+*Reported (not decisive).* G_obs, ĵ<sub>obs</sub> and its z, Σ<sub>j</sub> z<sub>j</sub>², all 37 z<sub>j</sub>, δ̂<sub>j</sub> and σ<sub>δ,j</sub> on the real data (full stage);
 p_G with k, N_in, interval and label; p_G of the data under fixed V(0.05), V(0.105) and C (inner draws at those τ, same
-E_in); the double-bootstrap (prepivoted) p, p_dbl = (1 + #{s in VHAT: p_boot,s ≤ p_G})/(1 + n), which calibrates the
-plug-in p_G with τ refitted; the reverse check for OANY and O, p_rev = (1 + #{s: G_s ≤ G_obs})/(1 + n) (at full precision in the run) with its
+E<sub>in</sub>); the double-bootstrap (prepivoted) p, p_dbl = (1 + #{s in VHAT: p<sub>boot,s</sub> ≤ p_G})/(1 + n), which calibrates the
+plug-in p_G with τ refitted; the reverse check for OANY and O, p_rev = (1 + #{s: G<sub>s</sub> ≤ G_obs})/(1 + n) (at full precision in the run) with its
 interval (a small value says the observed offsets are less concentrated than one such offset host typically makes them);
-per model: the rejection rate with its interval, quantiles (5/50/95%) of G_s and τ̂_s, the number of τ̂_s at zero and
-at the bound, and for OANY-type models how often ĵ_s is the offset host; the power curve and the smallest z_alt with
+per model: the rejection rate with its interval, quantiles (5/50/95%) of G<sub>s</sub> and τ̂<sub>s</sub>, the number of τ̂<sub>s</sub> at zero and
+at the bound, and for OANY-type models how often ĵ<sub>s</sub> is the offset host; the power curve and the smallest z<sub>alt</sub> with
 power ≥ 0.8; the joint-fit rank; checks and seconds per part. Per-simulation values, so that every count can be
 re-derived: `results/r2_re_g_sims_<model>.json` for `VHAT`, `V050`, `V105`, `C`, `OANY`, `OANYLO`, `OANYVN`, `O`, holding
-G_s (5 decimals), τ̂_s (6 decimals), k_s, ĵ_s and, for the OANY models, the offset host (about 400–550 KB each as
+G<sub>s</sub> (5 decimals), τ̂<sub>s</sub> (6 decimals), k<sub>s</sub>, ĵ<sub>s</sub> and, for the OANY models, the offset host (about 400–550 KB each as
 pretty-printed JSON, every file below 1 MB, about 4 MB in all); `results/r2_re_g.json` (full stage) and
 `results/r2_re_g_power.json` (power stage), each well below 1 MB. The tests re-derive power, size and every rejection
-rate from the saved k_s and the label from the saved k, and recompute p_rev from the 5-decimal G_s, skipping simulations
-with |G_s − G_obs| ≤ 10⁻⁵ (rounding ties, like `TIE_D` in R2-RE-D).
+rate from the saved k<sub>s</sub> and the label from the saved k, and recompute p_rev from the 5-decimal G<sub>s</sub>, skipping simulations
+with |G<sub>s</sub> − G_obs| ≤ 10⁻⁵ (rounding ties, like `TIE_D` in R2-RE-D).
 
 *Runtime (from measured times and the synthetic timing).* Recorded: one-column GLS fit 1.17 s (`r2_re_d.json`
 `seconds.delta_fit`); five Cholesky factors of 3,489 × 3,489 covariances 1.9 s; one REML fit with `reml_m2l` about
-20 s (R2-RE-SEL). Synthetic, single thread, on matrices of the real sizes: one inner p_boot at N_in = 10,000 3.2 ms
+20 s (R2-RE-SEL). Synthetic, single thread, on matrices of the real sizes: one inner p<sub>boot</sub> at N_in = 10,000 3.2 ms
 (so about 6.5 ms at 20,000); one τ refit with the reduced form 0.14 ms vectorised (about 0.5–1 ms through `reml_tau`'s
 scalar calls, estimated); one outer draw (3,489 normals and a 37 × 3,489 product) 0.06 ms. Per outer simulation about
 7–8 ms, so 130,000 simulations about 16–18 min. Setup (C's factor, P and W, four more factors and the B products) under
 a minute; checks: the 37 one-column fits on the real data about 45 s (full stage only), the pointwise checks 6 × 37 fits
 and 6 REML fits about 7 min. Power stage about 25 min, full stage about 30 min, both about 1 h; up to about twice that if
-another run shares the CPU. Memory: one 97 MB factor at a time, E_in 6 MB. Standalone mode (`PARAMS["g_only"] = true`,
+another run shares the CPU. Memory: one 97 MB factor at a time, E<sub>in</sub> 6 MB. Standalone mode (`PARAMS["g_only"] = true`,
 like `d_only`): it recomputes only what the block needs (the fit under C on `rows_a`, the host groups, the checks); the
 power stage writes only `r2_re_g_power.json` (records `provenance_gp.json`, `run_info_gp.json`); the full stage writes
 `r2_re_g.json`, the eight `r2_re_g_sims_<model>.json` and only the `R2_RE_G` key of `summary.json` (every other key
@@ -1050,20 +1050,20 @@ run would need a new pre-registration.
 
 *Code checks before the formal run.* Synthetic data only (the 2026-11-17 smoke-run lesson, log.md): the reduced REML
 form against `reml_m2l` differences and `reml_tau`; z = W y against one-column GLS fits; Cov(u) = M + τ²M²; G and ĵ;
-the offset only on the chosen host's calibrator rows and its σ-matching; common ε_s and E_in; the size of the bootstrap
+the offset only on the chosen host's calibrator rows and its σ-matching; common ε<sub>s</sub> and E<sub>in</sub>; the size of the bootstrap
 test on a synthetic system at a known τ (rejection rate not above the upper end of the 99% Clopper–Pearson interval of
 0.05); the rule order (1)–(5) and the sub-label of rule (2); a rank-deficient synthetic system (singular M), asserting that no
-G, τ̂ or p_boot is NaN; a test that searches the power stage's outputs (`r2_re_g_power.json`, `provenance_gp.json`,
-`run_info_gp.json`) and its log for G_obs, Σz² and the z_j of hosts other than N5584 (their keys) and fails if any
+G, τ̂ or p<sub>boot</sub> is NaN; a test that searches the power stage's outputs (`r2_re_g_power.json`, `provenance_gp.json`,
+`run_info_gp.json`) and its log for G_obs, Σz² and the z<sub>j</sub> of hosts other than N5584 (their keys) and fails if any
 appears. On the real data before the formal run only the
-reproduction checks that use recorded values (the REML grid differences, τ̂_obs, δ̂, σ_δ, z_obs); no simulation on the
-real design, no z_j of another host, no G, power, p value or label.
+reproduction checks that use recorded values (the REML grid differences, τ̂<sub>obs</sub>, δ̂, σ<sub>δ</sub>, z<sub>obs</sub>); no simulation on the
+real design, no z<sub>j</sub> of another host, no G, power, p value or label.
 
 *Switch and code.* `PARAMS["g_check"]` (true), with `"g_seed_base": 400_000`, `"g_host_seed_base": 500_000`,
 `"g_inner_seed": 600_000`, `"g_n_sims": 10_000`, `"g_n_inner": 20_000`, `"g_power_min": 0.8`, `"g_z_curve": [2.5,
 3.0, 4.0, 4.5, 5.0]`, `"g_taus_rep": [0.05, 0.105]`, `"g_max_minutes": 120`, `"g_min_sims": 5_000`, `"g_only": false`
 and `"g_stage": "full"` (set to true and to "power", then "full", only for the formal runs, back afterwards, with dated
-notes in log.md); the recorded τ̂_obs, REML grid source, δ̂, σ_δ, z_obs and tolerances are module constants, as in
+notes in log.md); the recorded τ̂<sub>obs</sub>, REML grid source, δ̂, σ<sub>δ</sub>, z<sub>obs</sub> and tolerances are module constants, as in
 `onehost.py`. In a full study run the block runs after the R2-RE-D block under the same condition (R2-RE run and the
 host step evaluable). Planned module `shape.py` (receives `run.py`'s functions, among them `reml_tau`, `reml_m2l`,
 `fit` and `with_re`; reuses `rob._cp`, `rob.three_way`, `onehost.fit_delta` and `onehost.summary_with_key`; does not
@@ -1072,7 +1072,7 @@ checks above; labels, power and size re-derived from the saved files; every file
 `test_conclusions.py`, a web section, section 8 knobs. None of this exists yet.
 
 *Amendments before any R2-RE-G simulation (2026-11-21).* Implementation choices made while writing the code (`shape.py`,
-`test_shape.py`, `run.py`'s `g_*` knobs), before any simulation on the real design and before any z_j other than
+`test_shape.py`, `run.py`'s `g_*` knobs), before any simulation on the real design and before any z<sub>j</sub> other than
 N5584's, Σz², G, power or size was computed on the real data (the code was run on synthetic systems only); the text above
 is unchanged.
 1. `g_check` defaults to false in `run.py` until the formal stages (the "(true)" above is its value in the formal runs):
@@ -1088,19 +1088,19 @@ is unchanged.
    run (the power stage's arrays are not reused), so a full run does the simulations twice.
 5. Rule (1): several reasons are joined as "not evaluable (<reason>; <reason>)", and the guard's floor gives "not
    evaluated (runtime)"; τ values in "anti-conservative at τ = <list>" are printed to 4 significant digits. A rule-(1)
-   condition found before the simulations (a reproduction check, τ̂_obs at the bound, some M_jj ≤ 0, a Cholesky
+   condition found before the simulations (a reproduction check, τ̂<sub>obs</sub> at the bound, some M<sub>jj</sub> ≤ 0, a Cholesky
    factor, a pointwise check) stops the stage there; a count mismatch stops the full stage before G_obs is formed; when
    only the anti-conservative condition holds, the full stage still computes and reports G_obs, p_G and the other
    reported numbers, and the reading is rule (1)'s.
 6. A negative eigenvalue of M below −10⁻¹⁰ · max λ (impossible for the positive semi-definite M up to rounding) stops
    the run with an error (a bug), not a rule-(1) outcome.
-7. Runtime guard: the projection is the mean time of the first 1,000 VHAT simulations (drawing ε_s, B ε_s, the refit
+7. Runtime guard: the projection is the mean time of the first 1,000 VHAT simulations (drawing ε<sub>s</sub>, B ε<sub>s</sub>, the refit
    and the inner draws) times n times the number of sets that run (13); setup and checks are not included. When n is
    reduced, the first 1,000 VHAT simulations are kept.
-8. The smallest z_alt with power ≥ 0.8 is taken over the five curve points only; OANYLO and OANY are listed next to the
-   curve (`curve_with_oany`) but do not enter it. For O, "how often ĵ_s is the offset host" counts ĵ_s = N5584.
-9. Reported in addition (not decisive): the SHA-256 of each set's k_s in both stages (`k_sha256`; the full stage
-   reports whether they match, the counts decide), σ_δ,j = M_jj^(−1/2) for every host, max |W X| and the joint rank
+8. The smallest z<sub>alt</sub> with power ≥ 0.8 is taken over the five curve points only; OANYLO and OANY are listed next to the
+   curve (`curve_with_oany`) but do not enter it. For O, "how often ĵ<sub>s</sub> is the offset host" counts ĵ<sub>s</sub> = N5584.
+9. Reported in addition (not decisive): the SHA-256 of each set's k<sub>s</sub> in both stages (`k_sha256`; the full stage
+   reports whether they match, the counts decide), σ<sub>δ,j</sub> = M<sub>jj</sub>^(−1/2) for every host, max |W X| and the joint rank
    p + rank(M) (design only, both stages), and Clopper–Pearson intervals of p_dbl's and p_rev's counts over n.
 10. No G on the data before the formal two-stage run (gate-1 review, 2026-11-21, two rounds). Until the formal full
     stage's `results/r2_re_g.json` is committed next to `run.py` (status "evaluated", or a record with `observed`), a
@@ -1121,7 +1121,7 @@ is unchanged.
     log.md with its reason before it starts, and the code refuses a `g_only` full stage when `results/r2_re_g.json`
     already holds a full-stage outcome (any status) unless `PARAMS["g_rerun_reason"]` is a non-empty text that is also
     present in log.md.
-11. Splitting a model's simulations into blocks changes B ε_s in the last bits (BLAS blocking), so the stages split them
+11. Splitting a model's simulations into blocks changes B ε<sub>s</sub> in the last bits (BLAS blocking), so the stages split them
     identically (VHAT: the first 1,000, then blocks of 500; every other set: blocks of 500 from s = 0); the count
     comparison is exact.
 12. Measured (synthetic system of the real size: 3,489 rows, 37 hosts, 47 columns, dense C; single thread while another
@@ -1155,9 +1155,9 @@ single offset host fixed and logged before the data's p value under this null is
 R2-RE-G's sub-label; it changes no earlier label, reading or the headline.
 
 *Seen before this addendum.* Everything in sections 5–7 and log.md, in particular all of R2-RE-G's results: G_obs =
-0.30486 (ĵ = N5584, z = 3.6354; next |z| N1365 2.33, N3982 2.03; Σ_j z_j² = 43.35), τ̂_obs = 0.0766988, p_G =
-0.016 under V(τ̂_obs) (0.013 at τ = 0.05, 0.023 at 0.105, 0.011 under C), the power 0.49 (R_OANY 0.535, R_OANYVN 0.491),
-the size (≤ 0.048) and the power curve (0.8 reached at z_alt ≈ 5). So the data value of G is known; what is not known
+0.30486 (ĵ = N5584, z = 3.6354; next |z| N1365 2.33, N3982 2.03; Σ<sub>j</sub> z<sub>j</sub>² = 43.35), τ̂<sub>obs</sub> = 0.0766988, p_G =
+0.016 under V(τ̂<sub>obs</sub>) (0.013 at τ = 0.05, 0.023 at 0.105, 0.011 under C), the power 0.49 (R_OANY 0.535, R_OANYVN 0.491),
+the size (≤ 0.048) and the power curve (0.8 reached at z<sub>alt</sub> ≈ 5). So the data value of G is known; what is not known
 is its distribution under the null of this addendum. Not yet computed: any simulation with Student-t host effects, any
 p value, power or size under that null; no code for this addendum exists.
 
@@ -1171,13 +1171,13 @@ sub-labels is plausible.
 scatter whose host effects are Student-t with ν = 4 and variance matched to the refitted τ̂, and how much power does
 this test have against one σ-matched offset host?
 
-*Statistic.* G, z_j, M, W, u, Q, λ and the numerical-rank rule exactly as in R2-RE-G (the same design: NGC 4258-only
+*Statistic.* G, z<sub>j</sub>, M, W, u, Q, λ and the numerical-rank rule exactly as in R2-RE-G (the same design: NGC 4258-only
 system `rows_a`, 37 hosts, the amended host labelling, C on `rows_a`).
 
-*The heavy-tailed null T(τ).* y = ŷ + K_C ε + Z b, where K_C is the lower Cholesky factor of C on `rows_a`, ε is
-standard normal, and the host effects b_j = s·t_j are independent with t_j Student-t with ν = 4 degrees of freedom
-and s = τ/√2, so that Var(b_j) = s²ν/(ν − 2) = τ² (variance matched to R2-RE's random effect of the same τ). Then
-u = ZᵀP y = ZᵀP K_C ε + M b, with Cov(ZᵀP K_C ε) = M (as in R2-RE-G), so z = diag(M_jj^(−1/2)) (ZᵀP K_C ε + M b).
+*The heavy-tailed null T(τ).* y = ŷ + K<sub>C</sub> ε + Z b, where K<sub>C</sub> is the lower Cholesky factor of C on `rows_a`, ε is
+standard normal, and the host effects b<sub>j</sub> = s·t<sub>j</sub> are independent with t<sub>j</sub> Student-t with ν = 4 degrees of freedom
+and s = τ/√2, so that Var(b<sub>j</sub>) = s²ν/(ν − 2) = τ² (variance matched to R2-RE's random effect of the same τ). Then
+u = ZᵀP y = ZᵀP K<sub>C</sub> ε + M b, with Cov(ZᵀP K<sub>C</sub> ε) = M (as in R2-RE-G), so z = diag(M<sub>jj</sub>^(−1/2)) (ZᵀP K<sub>C</sub> ε + M b).
 - **τ in each data vector:** the Gaussian REML τ̂ of R2-RE-G (the reduced form f(τ; u), `reml_tau(f, 0.5, 0.01,
   interval=False)`, the same zero and bound rules). It is used as a variance estimate of the host effects, not as a
   model claim; the size of the whole procedure under T(τ) is checked by simulation (below), so no property of REML
@@ -1185,27 +1185,27 @@ u = ZᵀP y = ZᵀP K_C ε + M b, with Cov(ZᵀP K_C ε) = M (as in R2-RE-G), so
   asked for a fitted scale):* REML's estimating equations use only second moments, so τ̂² estimates Var(b) whatever the
   effect distribution, and variance matching is the matching consistent with τ̂; at ν = 4 the fourth moment is
   infinite, so τ̂ is noisy, which is why the size is checked by simulation. Reported as a sensitivity on the real data
-  only: p_T,obs with the scale fitted by R2-RE-N5584's ν = 4 variational EM, s = 0.07521926289752753
-  (`r2_re_n5584.json` `heavy_tail.nu_main.tau_hat`; in that model u_j | w_j ~ N(0, s²/w_j) with w_j ~ Gamma(2, rate 2),
-  so it is the t scale and Var(b) = 2s², about 1.9 times τ̂_obs²), descriptive like the ν sensitivities below.
-- **Inner draws (the test applied to one data vector with refitted τ̂):** u_i = Q diag(√λ) e_i + M b_i, b_i =
-  (τ̂/√2)·t_i, with e_i the rows of R2-RE-G's fixed E_in (`numpy.random.default_rng(600_000).standard_normal((20_000,
+  only: p<sub>T,obs</sub> with the scale fitted by R2-RE-N5584's ν = 4 variational EM, s = 0.07521926289752753
+  (`r2_re_n5584.json` `heavy_tail.nu_main.tau_hat`; in that model u<sub>j</sub> | w<sub>j</sub> ~ N(0, s²/w<sub>j</sub>) with w<sub>j</sub> ~ Gamma(2, rate 2),
+  so it is the t scale and Var(b) = 2s², about 1.9 times τ̂<sub>obs</sub>²), descriptive like the ν sensitivities below.
+- **Inner draws (the test applied to one data vector with refitted τ̂):** u<sub>i</sub> = Q diag(√λ) e<sub>i</sub> + M b<sub>i</sub>, b<sub>i</sub> =
+  (τ̂/√2)·t_i, with e<sub>i</sub> the rows of R2-RE-G's fixed E<sub>in</sub> (`numpy.random.default_rng(600_000).standard_normal((20_000,
   37))`) and t_i the rows of one fixed matrix T_in = `numpy.random.default_rng(610_000).standard_t(4, (20_000, 37))`
-  (common random numbers); z_i = diag(M_jj^(−1/2)) u_i; k = #{i: G_i ≥ G}, **p_T = (1 + k)/(1 + N_in)**, N_in =
+  (common random numbers); z<sub>i</sub> = diag(M<sub>jj</sub>^(−1/2)) u<sub>i</sub>; k = #{i: G<sub>i</sub> ≥ G}, **p<sub>T</sub> = (1 + k)/(1 + N_in)**, N_in =
   20,000, and the label `rob.three_way(k, N_in, "excluded", "not excluded")` as in R2-RE-G (the 95% Clopper–Pearson
-  interval of k/N_in below, above or containing 0.05). On the real data: **p_T,obs = p_T(G_obs, τ̂_obs)**.
+  interval of k/N_in below, above or containing 0.05). On the real data: **p<sub>T,obs</sub> = p<sub>T</sub>(G_obs, τ̂<sub>obs</sub>)**.
 
-*Models (outer simulations).* Each outer simulation s = 0, …, 9,999 uses R2-RE-G's ε_s
-(`numpy.random.default_rng(400_000 + s).standard_normal(3489)`) and, for the T models, host draws t_s =
-`numpy.random.default_rng(410_000 + s).standard_t(4, 37)`, common to every T model. In each simulation: z_s, G_s,
-u_s → τ̂_s (refitted), then p_T,s, k_s and the label at τ̂_s.
-- **THAT, T050, T105 (decisive for the size):** T(τ̂_obs), T(0.05), T(0.105) (τ̂_obs from the run; the same three
+*Models (outer simulations).* Each outer simulation s = 0, …, 9,999 uses R2-RE-G's ε<sub>s</sub>
+(`numpy.random.default_rng(400_000 + s).standard_normal(3489)`) and, for the T models, host draws t<sub>s</sub> =
+`numpy.random.default_rng(410_000 + s).standard_t(4, 37)`, common to every T model. In each simulation: z<sub>s</sub>, G<sub>s</sub>,
+u<sub>s</sub> → τ̂<sub>s</sub> (refitted), then p<sub>T,s</sub>, k<sub>s</sub> and the label at τ̂<sub>s</sub>.
+- **THAT, T050, T105 (decisive for the size):** T(τ̂<sub>obs</sub>), T(0.05), T(0.105) (τ̂<sub>obs</sub> from the run; the same three
   checked values as R2-RE-G). Their rejection rates are the size at these values.
 - **OANY and OANYVN (decisive alternatives):** exactly R2-RE-G's (one host drawn by `numpy.random.default_rng(500_000 +
-  s).integers(0, 37)`, σ-matched offset z_obs·σ_δ,k on C, and on V(τ̂_N) with τ̂_N = 0.0314), now tested with the T null.
+  s).integers(0, 37)`, σ-matched offset z<sub>obs</sub>·σ<sub>δ,k</sub> on C, and on V(τ̂<sub>N</sub>) with τ̂<sub>N</sub> = 0.0314), now tested with the T null.
   **Power = min(R_OANY, R_OANYVN)**.
-- Reported, not decisive: **TC** (C, no excess, tested with the T null); **VHAT** (R2-RE-G's Gaussian V(τ̂_obs), tested
-  with the T null: how conservative the T test is when the truth is Gaussian); and, on the real data only, p_T,obs with
+- Reported, not decisive: **TC** (C, no excess, tested with the T null); **VHAT** (R2-RE-G's Gaussian V(τ̂<sub>obs</sub>), tested
+  with the T null: how conservative the T test is when the truth is Gaussian); and, on the real data only, p<sub>T,obs</sub> with
   ν = 3 and ν = 10 inner draws (T_in drawn with `default_rng(611_000)` and `default_rng(612_000)`, scale s =
   τ̂·√((ν − 2)/ν), i.e. τ̂/√3 and τ̂·√0.8, so the variance stays τ̂²) and at fixed τ = 0.05, 0.105 (ν = 4). These
   sensitivities have no size check (only ν = 4 is checked, and only at the three τ), so they are descriptive, not
@@ -1214,33 +1214,33 @@ u_s → τ̂_s (refitted), then p_T,s, k_s and the label at τ̂_s.
   500,000–509,999, 600,000). Counts: n = 10,000 outer simulations per model (7 sets, 70,000 simulations); N_in =
   20,000 (fixed). Runtime guard as in R2-RE-G (`gt_max_minutes` = 120, floor 5,000, the power stage only).
 
-*Power, size and their order.* R_m = #{s: label_s = "excluded"}/n with its Clopper–Pearson interval; power = min(R_OANY,
+*Power, size and their order.* R<sub>m</sub> = #{s: label_s = "excluded"}/n with its Clopper–Pearson interval; power = min(R_OANY,
 R_OANYVN); size = max(R_THAT, R_T050, R_T105). Two stages as in R2-RE-G: the **power stage** computes the reproduction
-checks and all outer simulations and writes `results/r2_re_gt_power.json`; it never computes p_T,obs, and one line with its power and
+checks and all outer simulations and writes `results/r2_re_gt_power.json`; it never computes p<sub>T,obs</sub>, and one line with its power and
 size is written into log.md and committed **before** the full stage starts. The **full stage**
-recomputes the power stage (counts must match exactly), then computes p_T,obs and the reading. (G_obs itself is already
+recomputes the power stage (counts must match exactly), then computes p<sub>T,obs</sub> and the reading. (G_obs itself is already
 known from R2-RE-G; the two stages fix the power and the size before the data's p value under this null is seen.)
 
 *Decision rules and labels, fixed now (in this order; exactly one applies).* All earlier verdicts, labels, readings and
 sub-labels (R2 through R2-RE-G) stay as recorded; R2-RE's row stays the headline.
-- (1) **Not evaluable** (with the reason) when: a reproduction check fails (R2-RE-G's checks on τ̂_obs, the REML grid,
-  δ̂, σ_δ, z_obs; in the full stage also G_obs = 0.30485762235426483 within a relative 10⁻⁸ and |Δz_j| ≤ 10⁻⁸ against
-  the 37 one-column fits); a pointwise check fails (the first three simulations of THAT: y_s built in full with K_C ε_s +
-  Z b_s, the 37 one-column GLS z against the reduced computation within 10⁻⁸); some M_jj ≤ 0; a Cholesky factor fails;
+- (1) **Not evaluable** (with the reason) when: a reproduction check fails (R2-RE-G's checks on τ̂<sub>obs</sub>, the REML grid,
+  δ̂, σ<sub>δ</sub>, z<sub>obs</sub>; in the full stage also G_obs = 0.30485762235426483 within a relative 10⁻⁸ and |Δz<sub>j</sub>| ≤ 10⁻⁸ against
+  the 37 one-column fits); a pointwise check fails (the first three simulations of THAT: y<sub>s</sub> built in full with K<sub>C</sub> ε<sub>s</sub> +
+  Z b<sub>s</sub>, the 37 one-column GLS z against the reduced computation within 10⁻⁸); some M<sub>jj</sub> ≤ 0; a Cholesky factor fails;
   the full stage does not reproduce the power stage's counts; the reproduction of R2-RE-G's outer simulations fails
-  (OANY, OANYVN and VHAT use R2-RE-G's ε_s and host draws, so their G_s and τ̂_s must equal the saved
+  (OANY, OANYVN and VHAT use R2-RE-G's ε<sub>s</sub> and host draws, so their G<sub>s</sub> and τ̂<sub>s</sub> must equal the saved
   `r2_re_g_sims_<model>.json` values to the saved precision, 5 and 6 decimals; in the full stage the Gaussian inner
-  draws at τ̂_obs must give R2-RE-G's k = 326 for G_obs); the reduced-form τ̂_s of the first three THAT simulations
+  draws at τ̂<sub>obs</sub> must give R2-RE-G's k = 326 for G_obs); the reduced-form τ̂<sub>s</sub> of the first three THAT simulations
   differs from `reml_tau` on `reml_m2l` by more than 2 × 10⁻⁵; an eigenvalue of M below −10⁻¹⁰·max λ (R2-RE-G
   amendment 6); the runtime floor is not met; or the test is anti-conservative: the Clopper–Pearson interval of
   R_THAT, R_T050 or R_T105 lies entirely above 0.05. Several reasons are joined. When the only reason is
-  anti-conservativeness, p_T,obs and its label are still computed and reported (as R2-RE-G amendment 5), with no
+  anti-conservativeness, p<sub>T,obs</sub> and its label are still computed and reported (as R2-RE-G amendment 5), with no
   sub-label. A reported model (TC, VHAT) whose factor fails is "not evaluable" alone and enters no rule.
-- (2) Power < 0.8 → **"undetermined (underpowered)"**, with a sub-label from p_T,obs's label: **"t₄ diffuse
+- (2) Power < 0.8 → **"undetermined (underpowered)"**, with a sub-label from p<sub>T,obs</sub>'s label: **"t₄ diffuse
   excluded"**, **"t₄ diffuse not excluded"** or **"t₄ diffuse undetermined (Monte Carlo)"** (sub-labels, not readings;
   the sub-label is reported in every case because the question of this addendum, R2-RE-G's referee point 2, is about
-  p_T,obs).
-- (3) Power ≥ 0.8 and p_T,obs's interval entirely below 0.05 → **"one offset host preferred over t₄ diffuse scatter"**.
+  p<sub>T,obs</sub>).
+- (3) Power ≥ 0.8 and p<sub>T,obs</sub>'s interval entirely below 0.05 → **"one offset host preferred over t₄ diffuse scatter"**.
 - (4) Power ≥ 0.8 and the interval entirely above 0.05 → **"t₄ diffuse scatter not excluded"**.
 - (5) Power ≥ 0.8 and the interval containing 0.05 → **"undetermined (Monte Carlo)"**.
 - Notes. "t₄ diffuse excluded" means: with host effects of R2-RE's size drawn from a Student-t with ν = 4, a
@@ -1255,35 +1255,35 @@ comparison undetermined (Monte Carlo)" for that sub-label (or reading (5)); and 
 evaluable (<reason>)". The open question of section 7 is answered accordingly. The
 headline, `summary.json` `R2_host` and the claim's verdict do not change.
 
-*Reported (not decisive).* p_T,obs with k, interval and label; p_T,obs at ν = 3 and 10 and at fixed τ = 0.05, 0.105;
-per model the rejection rate with its interval and the quantiles (5/50/95%) of G_s and τ̂_s; TC's and VHAT's rejection
-rates; the per-simulation k_s, G_s and τ̂_s in `results/r2_re_gt_sims_<model>.json` (each below 1 MB);
+*Reported (not decisive).* p<sub>T,obs</sub> with k, interval and label; p<sub>T,obs</sub> at ν = 3 and 10 and at fixed τ = 0.05, 0.105;
+per model the rejection rate with its interval and the quantiles (5/50/95%) of G<sub>s</sub> and τ̂<sub>s</sub>; TC's and VHAT's rejection
+rates; the per-simulation k<sub>s</sub>, G<sub>s</sub> and τ̂<sub>s</sub> in `results/r2_re_gt_sims_<model>.json` (each below 1 MB);
 `results/r2_re_gt.json` and `results/r2_re_gt_power.json`; a key `R2_RE_GT` in `summary.json` (every other key
 byte-identical). Checks and seconds per part.
 
-*Runtime.* R2-RE-G's power stage took 764 s for 13 sets; the inner draws here add one 37 × 37 product per draw (M b_i),
+*Runtime.* R2-RE-G's power stage took 764 s for 13 sets; the inner draws here add one 37 × 37 product per draw (M b<sub>i</sub>),
 about doubling the inner cost. Estimate: 7 sets, power stage about 15 min, full stage about 15 min, both about 30 min
 single-threaded. Cache only, no download.
 
 *Code checks before the formal run (synthetic data only).* The heavy-tailed draw (sample variance of b at s = τ/√2
-equals τ² within Monte Carlo error); u = ZᵀP K_C ε + M b against full y_s; the inner draw's covariance equals M +
+equals τ² within Monte Carlo error); u = ZᵀP K<sub>C</sub> ε + M b against full y<sub>s</sub>; the inner draw's covariance equals M +
 τ²M² (the variance matching); the size of the T test on a synthetic system at a known τ under T(τ) (not above the
 upper end of the 99% Clopper–Pearson interval of 0.05); the rule order and the sub-labels of rule (2); the power
-record contains no p_T,obs. On the real data before the formal run only R2-RE-G's reproduction checks.
+record contains no p<sub>T,obs</sub>. On the real data before the formal run only R2-RE-G's reproduction checks.
 
 *Switch and code.* `PARAMS["gt_check"]` (false by default; true with `gt_only` = true and `gt_stage` "power", then
 "full", only for the formal runs, back afterwards with dated notes in log.md; defaults `gt_only` false, `gt_stage`
 "full"), `"gt_seed_base": 410_000`, `"gt_inner_seed": 610_000`, `"gt_inner_seeds_rep": [611_000, 612_000]`, `"gt_nu":
 4`, `"gt_nu_rep": [3, 10]`, `"gt_n_sims": 10_000`, `"gt_n_inner": 20_000`, `"gt_power_min": 0.8`,
 `"gt_max_minutes": 120`, `"gt_min_sims": 5_000`, `"gt_rerun_reason": ""`; reused from R2-RE-G: `g_seed_base`
-(400,000, ε_s), `g_host_seed_base` (500,000, the OANY host draws), `g_inner_seed` (600,000, E_in) and `g_taus_rep`
+(400,000, ε<sub>s</sub>), `g_host_seed_base` (500,000, the OANY host draws), `g_inner_seed` (600,000, E<sub>in</sub>) and `g_taus_rep`
 ([0.05, 0.105]). Standalone records: `provenance_gtp.json`, `run_info_gtp.json` (power stage) and
 `provenance_gt.json`, `run_info_gt.json` (full stage). **R2-RE-G's procedural safeguards apply unchanged to the
 `gt_*` stages** (its amendments 10, 13 and 15): the full stage is refused unless the power line is in log.md; until
-the formal `r2_re_gt.json` is committed, no exploration may run the full stage or compute p_T,obs (an exploration may
+the formal `r2_re_gt.json` is committed, no exploration may run the full stage or compute p<sub>T,obs</sub> (an exploration may
 only run the power stage); the first formal outcome stands and a rerun needs a reason also present in log.md; the power
 record's settings, including the thread environment and all `gt_*` and reused `g_*` values, must equal the full stage's;
-a run that skips the block writes no formal `r2_re_gt*` file. Since p_T,obs is a fast deterministic function of known
+a run that skips the block writes no formal `r2_re_gt*` file. Since p<sub>T,obs</sub> is a fast deterministic function of known
 data, these procedural gates are the protection. Module `shape.py` gains the T null (no
 change to R2-RE-G's functions or results), tests in `test_shape.py`, conclusion checks, a web section, section 8 knobs.
 None of this exists yet.
@@ -1299,29 +1299,29 @@ under the T null was computed (the code was run on synthetic systems only); no r
    the host step evaluable), both stages in one process. `gt_only` cannot be combined with `d_only` or `g_only`.
 2. Model keys and order: THAT, T050, T105, OANY, OANYVN, TC, VHAT (THAT first; the runtime guard times its first
    1,000 simulations and projects over the 7 sets). All sets use R2-RE-G's blocks of 500 simulations (its amendment
-   11), so OANY, OANYVN, VHAT and TC compute z_s with exactly R2-RE-G's arithmetic.
-3. The host effects enter as WH b_s with WH = W Z = diag(M_jj^(−1/2)) M as computed (not eigen-clipped; the clipped
+   11), so OANY, OANYVN, VHAT and TC compute z<sub>s</sub> with exactly R2-RE-G's arithmetic.
+3. The host effects enter as WH b<sub>s</sub> with WH = W Z = diag(M<sub>jj</sub>^(−1/2)) M as computed (not eigen-clipped; the clipped
    direction contributes below 10⁻¹⁰ relative), the same matrix in the outer draws and in the inner draws (T0 = T_in
-   WHᵀ); A0 = E_in (diag(M_jj^(−1/2)) Q diag(√λ))ᵀ is R2-RE-G's inner matrix at τ = 0. A refitted τ̂ < 10⁻³ gives
+   WHᵀ); A0 = E<sub>in</sub> (diag(M<sub>jj</sub>^(−1/2)) Q diag(√λ))ᵀ is R2-RE-G's inner matrix at τ = 0. A refitted τ̂ < 10⁻³ gives
    scale 0 (as R2-RE-G's zero rule).
-4. "To the saved precision" (rule (1), the reproduction of R2-RE-G's simulations) means |G_s − saved| ≤ 0.5 × 10⁻⁵
-   and |τ̂_s − saved| ≤ 0.5 × 10⁻⁶ (each plus 10⁻¹²) for every one of the first min(n, 10,000) simulations of VHAT,
+4. "To the saved precision" (rule (1), the reproduction of R2-RE-G's simulations) means |G<sub>s</sub> − saved| ≤ 0.5 × 10⁻⁵
+   and |τ̂<sub>s</sub> − saved| ≤ 0.5 × 10⁻⁶ (each plus 10⁻¹²) for every one of the first min(n, 10,000) simulations of VHAT,
    OANY and OANYVN, checked after the simulations in both stages (the models are still recorded). The reference is
    R2-RE-G's committed `results/r2_re_g_sims_<model>.json` (also in an exploration) or, in a full study run whose
    R2-RE-G block ran, that run's records. A missing file, a record that is not "evaluated", or seeds other than
    `g_seed_base`, `g_inner_seed` and (OANY models) `g_host_seed_base` stop the run with an error before any data is
    loaded (not a rule-(1) outcome). A VHAT whose factor fails is "not compared".
 5. A formal `gt_only` stage (not an exploration) refuses to start (an error) when its thread settings differ from those
-   recorded in `r2_re_g.json` (R2-RE-G's formal run: one thread): last-bit differences in B ε_s could move a τ̂_s by
+   recorded in `r2_re_g.json` (R2-RE-G's formal run: one thread): last-bit differences in B ε<sub>s</sub> could move a τ̂<sub>s</sub> by
    the optimiser's tolerance and fail the reproduction spuriously.
 6. The full stage's real-data checks run after the count comparison, in this order: the 37 one-column fits against
-   W y (|Δz_j| ≤ 10⁻⁸), G_obs against the recorded value (relative 10⁻⁸), and R2-RE-G's Gaussian inner draws at
-   τ̂_obs (`shape.inner_k` with E_in) giving k = 326 exactly. A failure adds "reproduction check failed: …" to rule (1)
-   and p_T,obs is not computed. The recorded G_obs and k are module constants and are not written into the power
+   W y (|Δz<sub>j</sub>| ≤ 10⁻⁸), G_obs against the recorded value (relative 10⁻⁸), and R2-RE-G's Gaussian inner draws at
+   τ̂<sub>obs</sub> (`shape.inner_k` with E<sub>in</sub>) giving k = 326 exactly. A failure adds "reproduction check failed: …" to rule (1)
+   and p<sub>T,obs</sub> is not computed. The recorded G_obs and k are module constants and are not written into the power
    record.
 7. An eigenvalue of M below −10⁻¹⁰ · max λ: `shape.design` raises (R2-RE-G amendment 6, unchanged); R2-RE-GT catches
    that error and records it as a rule-(1) reason, as the addendum lists it under rule (1).
-8. Cholesky factors: C (the design) and V(τ̂_N) (OANYVN, decisive) failing is rule (1) and stops the stage; V(τ̂_obs)
+8. Cholesky factors: C (the design) and V(τ̂<sub>N</sub>) (OANYVN, decisive) failing is rule (1) and stops the stage; V(τ̂<sub>obs</sub>)
    is used by VHAT only (reported), so its failure makes VHAT alone "not evaluable".
 9. The pointwise checks (the first three THAT simulations) report the z check (10⁻⁸) and the τ̂ check (2 × 10⁻⁵) as
    separate rule-(1) reasons; either stops the stage before the outer simulations.
@@ -1331,7 +1331,7 @@ under the T null was computed (the code was run on synthetic systems only); no r
 11. Sensitivities (`sensitivities` in `r2_re_gt.json`): `gt_nu_rep` and `gt_inner_seeds_rep` are paired in order
     (ν = 3 with 611,000, ν = 10 with 612,000), each with its own T_in and the same E_in, at τ̂_obs; the fixed τ use the
     ν = 4 T_in; the EM scale s is used directly as the t scale with the ν = 4 T_in.
-12. Per-simulation files for all seven models (`r2_re_gt_sims_<model>.json`): G_s (5 decimals), τ̂_s (6), k_s, ĵ_s;
+12. Per-simulation files for all seven models (`r2_re_gt_sims_<model>.json`): G<sub>s</sub> (5 decimals), τ̂<sub>s</sub> (6), k<sub>s</sub>, ĵ<sub>s</sub>;
     the T models also `tau_t` and `t_seed_base`, the OANY models `offset_host`. The power record must not contain
     `p_T_obs`, `observed`, `sensitivities`, `reading`, `sub_label`, `gloss`, `section5`, `G_obs`, `k_gauss_obs` or
     `real_data` (`shape.GT_FORBIDDEN_POWER_KEYS`, checked by the tests).
@@ -1357,77 +1357,77 @@ under the T null was computed (the code was run on synthetic systems only); no r
 ### Addendum 2026-11-22: R2-RE-GTP, a profile of R2-RE-GT over the tail weight and the scale (T-060), pre-registered before any of these simulations
 
 *Why.* R2-RE-GT (T-057) read "undetermined (underpowered)" with the sub-label "t₄ diffuse undetermined (Monte
-Carlo)": p_T,obs = 0.052 at ν = 4 and τ̂_obs, its interval containing 0.05. Its referee (section 6, R2-RE-GT points 1,
+Carlo)": p<sub>T,obs</sub> = 0.052 at ν = 4 and τ̂<sub>obs</sub>, its interval containing 0.05. Its referee (section 6, R2-RE-GT points 1,
 2, 7 and 10) noted that the Monte Carlo error (about ±0.003) is small against the model choices: the descriptive
 sensitivities moved p from 0.021 (ν = 10) to 0.092 (EM scale), and the size was checked only at ν = 4. This addendum
 computes, on one grid of tail weights ν and scales τ, the fixed-τ p values on the data, and for the τ-refitted
 plug-in test its size and a calibrated p value. **It is a reported, non-decisive profile: it changes no verdict,
 label, reading, sub-label or gloss, and R2-RE's row stays the headline.**
 
-*Seen before this addendum.* Everything in sections 5–7 and log.md, in particular all of R2-RE-GT's results: p_T,obs =
-0.0524 (k = 1,047) at ν = 4 and τ̂_obs = 0.0766988; at ν = 4 and fixed τ 0.05 and 0.105, p = 0.025 (k = 501) and
-0.090 (k = 1,806); at τ̂_obs, ν = 3 0.074 (k = 1,476) and ν = 10 0.021 (k = 422); with the EM scale 0.092; the rates
+*Seen before this addendum.* Everything in sections 5–7 and log.md, in particular all of R2-RE-GT's results: p<sub>T,obs</sub> =
+0.0524 (k = 1,047) at ν = 4 and τ̂<sub>obs</sub> = 0.0766988; at ν = 4 and fixed τ 0.05 and 0.105, p = 0.025 (k = 501) and
+0.090 (k = 1,806); at τ̂<sub>obs</sub>, ν = 3 0.074 (k = 1,476) and ν = 10 0.021 (k = 422); with the EM scale 0.092; the rates
 R_THAT 0.0461, R_T050 0.0410, R_T105 0.0442; and all of R2-RE-G's results, in particular its Gaussian p values (p_G =
-0.016 at τ̂_obs, k = 326; `p_G_fixed` 0.013 at 0.05, k = 254, and 0.023 at 0.105, k = 453), its double-bootstrap
+0.016 at τ̂<sub>obs</sub>, k = 326; `p_G_fixed` 0.013 at 0.05, k = 254, and 0.023 at 0.105, k = 453), its double-bootstrap
 check p_dbl = 0.016 and the rates R_VHAT 0.0477, R_V050 0.0447, R_V105 0.0483. From the referee of R2-RE-GT: the THAT
-rejection rates by τ̂_s bins, the calibrated fractions P(k_s ≤ k_obs) = 0.050 (THAT), 0.046 (T050), 0.051 (T105) and
-P(G_s ≥ G_obs) = 0.056, 0.027, 0.093. **The summary statement below is therefore already determined**: the
-recorded points include "excluded" (ν = ∞ at all three τ; ν = 4 at 0.05; ν = 10 at τ̂_obs) and "not excluded" (ν = 3
-at τ̂_obs; ν = 4 at 0.105), so it can only read "model-limited", with its lower end 0.0127 (ν = ∞, τ = 0.05) already
+rejection rates by τ̂<sub>s</sub> bins, the calibrated fractions P(k<sub>s</sub> ≤ k<sub>obs</sub>) = 0.050 (THAT), 0.046 (T050), 0.051 (T105) and
+P(G<sub>s</sub> ≥ G_obs) = 0.056, 0.027, 0.093. **The summary statement below is therefore already determined**: the
+recorded points include "excluded" (ν = ∞ at all three τ; ν = 4 at 0.05; ν = 10 at τ̂<sub>obs</sub>) and "not excluded" (ν = 3
+at τ̂<sub>obs</sub>; ν = 4 at 0.105), so it can only read "model-limited", with its lower end 0.0127 (ν = ∞, τ = 0.05) already
 known. What is new is the upper end of the fixed-τ p values, the size of the refitted test at ν = 3, 6, 10, 30, and
 its calibrated p value there. Not yet computed: any simulation or inner draw at ν = 6 or 30, any outer simulation at
-ν = 3 or 10, any fixed-τ p at ν = 3 or 10 other than at τ̂_obs, and p_cal at ν = ∞ under V050 and V105
-(derivable from R2-RE-G's committed k_s but never computed; only VHAT's p_dbl was); no code for this addendum exists.
+ν = 3 or 10, any fixed-τ p at ν = 3 or 10 other than at τ̂<sub>obs</sub>, and p<sub>cal</sub> at ν = ∞ under V050 and V105
+(derivable from R2-RE-G's committed k<sub>s</sub> but never computed; only VHAT's p_dbl was); no code for this addendum exists.
 
-*Grid.* ν ∈ {3, 4, 6, 10, 30, ∞} (∞: Gaussian host effects) × τ ∈ {0.05, τ̂_obs, 0.105} mag, the three values that
-R2-RE-G and R2-RE-GT checked (close to R2-RE's 68% interval 0.048–0.105). The statistic G, z_j, M, W, the design, the
+*Grid.* ν ∈ {3, 4, 6, 10, 30, ∞} (∞: Gaussian host effects) × τ ∈ {0.05, τ̂<sub>obs</sub>, 0.105} mag, the three values that
+R2-RE-G and R2-RE-GT checked (close to R2-RE's 68% interval 0.048–0.105). The statistic G, z<sub>j</sub>, M, W, the design, the
 inner draws, the REML refit and `rob.three_way` are exactly R2-RE-GT's (R2-RE-G's for ν = ∞).
 
 *Two kinds of number (kept apart).*
-- **Fixed-τ p values p_fix(ν, τ)** (18; Monte Carlo estimates of simple-null p values, no size check needed):
-  k = #{i: G_i ≥ G_obs} over the 20,000 fixed inner draws at τ, p = (1 + k)/(1 + 20,000), labelled by `rob.three_way`
-  as in R2-RE-GT. For finite ν the inner draws are z_i = A0_i + s T0_i with s = τ√((ν − 2)/ν) and T_in drawn with ν;
-  for ν = ∞ they are R2-RE-G's Gaussian inner draws at τ (`shape.inner_k`, `inner_matrix(τ)`). The value at τ̂_obs,
-  p_plug(ν) = p_fix(ν, τ̂_obs), is also the data value of the τ-refitted plug-in test.
-- **The τ-refitted plug-in test at each ν** (calibrated across the three true τ): outer simulations from T_ν(τ) with
-  host effects b_j = s·t_j, t_j ~ t_ν (as R2-RE-GT's THAT, T050, T105; for ν = ∞ R2-RE-G's VHAT, V050, V105), n =
-  10,000 per (ν, τ), τ refitted in each, k_s from the ν inner draws at τ̂_s. Reported per (ν, τ): **size(ν, τ)**, the
+- **Fixed-τ p values p<sub>fix</sub>(ν, τ)** (18; Monte Carlo estimates of simple-null p values, no size check needed):
+  k = #{i: G<sub>i</sub> ≥ G_obs} over the 20,000 fixed inner draws at τ, p = (1 + k)/(1 + 20,000), labelled by `rob.three_way`
+  as in R2-RE-GT. For finite ν the inner draws are z<sub>i</sub> = A0_i + s T0_i with s = τ√((ν − 2)/ν) and T_in drawn with ν;
+  for ν = ∞ they are R2-RE-G's Gaussian inner draws at τ (`shape.inner_k`, `inner_matrix(τ)`). The value at τ̂<sub>obs</sub>,
+  p<sub>plug</sub>(ν) = p<sub>fix</sub>(ν, τ̂<sub>obs</sub>), is also the data value of the τ-refitted plug-in test.
+- **The τ-refitted plug-in test at each ν** (calibrated across the three true τ): outer simulations from T<sub>ν</sub>(τ) with
+  host effects b<sub>j</sub> = s·t<sub>j</sub>, t<sub>j</sub> ~ t<sub>ν</sub> (as R2-RE-GT's THAT, T050, T105; for ν = ∞ R2-RE-G's VHAT, V050, V105), n =
+  10,000 per (ν, τ), τ refitted in each, k<sub>s</sub> from the ν inner draws at τ̂<sub>s</sub>. Reported per (ν, τ): **size(ν, τ)**, the
   rate of "excluded", with its Clopper–Pearson interval (flagged "anti-conservative" if the interval lies entirely
-  above 0.05); and **p_cal(ν, τ) = (1 + #{s: k_s ≤ k_obs(ν)})/(1 + n)**, with k_obs(ν) the data's k at τ̂_obs, R2-RE-G's
-  double-bootstrap calibration p_dbl generalised to ν (labelled by `rob.three_way` on the count). size and p_cal
-  calibrate only p_plug(ν); the fixed-τ values at 0.05 and 0.105 need no calibration.
+  above 0.05); and **p<sub>cal</sub>(ν, τ) = (1 + #{s: k<sub>s</sub> ≤ k<sub>obs</sub>(ν)})/(1 + n)**, with k<sub>obs</sub>(ν) the data's k at τ̂<sub>obs</sub>, R2-RE-G's
+  double-bootstrap calibration p_dbl generalised to ν (labelled by `rob.three_way` on the count). size and p<sub>cal</sub>
+  calibrate only p<sub>plug</sub>(ν); the fixed-τ values at 0.05 and 0.105 need no calibration.
 - Streams. Inner T_in: ν = 4 `default_rng(610_000)`, ν = 3 `611_000`, ν = 10 `612_000` (R2-RE-GT's), ν = 6
-  `613_000`, ν = 30 `614_000`, all `.standard_t(ν, (20_000, 37))`; E_in R2-RE-G's (`600_000`). Outer ε_s R2-RE-G's
-  (`400_000 + s`); outer t_s: ν = 4 `410_000 + s` (R2-RE-GT's), ν = 3 `430_000 + s`, ν = 6 `440_000 + s`, ν = 10
+  `613_000`, ν = 30 `614_000`, all `.standard_t(ν, (20_000, 37))`; E<sub>in</sub> R2-RE-G's (`600_000`). Outer ε<sub>s</sub> R2-RE-G's
+  (`400_000 + s`); outer t<sub>s</sub>: ν = 4 `410_000 + s` (R2-RE-GT's), ν = 3 `430_000 + s`, ν = 6 `440_000 + s`, ν = 10
   `450_000 + s`, ν = 30 `460_000 + s`. Seeds 430,000–469,999, 613,000 and 614,000 collide with none used before.
-- Reuse. ν = 4 takes size and the k_s from R2-RE-GT's committed simulations (THAT, T050, T105) and its fixed-τ p from
-  R2-RE-GT's records; ν = ∞ takes them from R2-RE-G's (VHAT, V050, V105; `p_G`, `p_G_fixed`). Only k_s counts enter
-  p_cal (integers, no rounding ties). New: 12 outer sets (ν = 3, 6, 10, 30 × three τ) and the fixed-τ p at the 10 new
+- Reuse. ν = 4 takes size and the k<sub>s</sub> from R2-RE-GT's committed simulations (THAT, T050, T105) and its fixed-τ p from
+  R2-RE-GT's records; ν = ∞ takes them from R2-RE-G's (VHAT, V050, V105; `p_G`, `p_G_fixed`). Only k<sub>s</sub> counts enter
+  p<sub>cal</sub> (integers, no rounding ties). New: 12 outer sets (ν = 3, 6, 10, 30 × three τ) and the fixed-τ p at the 10 new
   (ν, τ) pairs.
 
 *Checks (a failure makes R2-RE-GTP "not evaluable (<reason>)", reported instead of the summary).* R2-RE-G's and
-R2-RE-GT's reproduction checks on the data (τ̂_obs, the REML grid, z_obs, G_obs within a relative 10⁻⁸); the recomputed
-k at the eight recorded (ν, τ) pairs equal the records exactly (ν = 4 at τ̂_obs, 0.05, 0.105: 1,047, 501, 1,806;
-ν = 3 and 10 at τ̂_obs: 1,476, 422; ν = ∞ at τ̂_obs, 0.05, 0.105: 326, 254, 453); for each new outer set the first
-three simulations pass R2-RE-GT's pointwise checks (y_s built in full: the 37 one-column GLS z within 10⁻⁸, τ̂ within
+R2-RE-GT's reproduction checks on the data (τ̂<sub>obs</sub>, the REML grid, z<sub>obs</sub>, G_obs within a relative 10⁻⁸); the recomputed
+k at the eight recorded (ν, τ) pairs equal the records exactly (ν = 4 at τ̂<sub>obs</sub>, 0.05, 0.105: 1,047, 501, 1,806;
+ν = 3 and 10 at τ̂<sub>obs</sub>: 1,476, 422; ν = ∞ at τ̂<sub>obs</sub>, 0.05, 0.105: 326, 254, 453); for each new outer set the first
+three simulations pass R2-RE-GT's pointwise checks (y<sub>s</sub> built in full: the 37 one-column GLS z within 10⁻⁸, τ̂ within
 2 × 10⁻⁵).
 
-*Summary statement (reported; fixed now; already determined, see above).* From the 18 p_fix labels: all "excluded" →
+*Summary statement (reported; fixed now; already determined, see above).* From the 18 p<sub>fix</sub> labels: all "excluded" →
 "t-tail comparison: excluded across the profile"; all "not excluded" → "t-tail comparison: not excluded across the
 profile"; any other mix (including "excluded" or "not excluded" together with "undetermined (Monte Carlo)" points) →
-**"t-tail comparison: model-limited (p_fix from <min> to <max>)"**, min and max over all 18 points. Reported with it:
-the 18 p_fix with labels; per ν, p_plug, the three sizes and the three p_cal; the ν values at which the refitted test
-is flagged anti-conservative at any τ (their p_plug, sizes and p_cal are still listed, marked, and left out of the
-p_cal extremes); per ν, max over τ of p_cal(ν, τ), labelled "at the three checked τ only"; and the largest and
-smallest p_cal over the unflagged ν. The largest p_fix is "the
+**"t-tail comparison: model-limited (p<sub>fix</sub> from <min> to <max>)"**, min and max over all 18 points. Reported with it:
+the 18 p<sub>fix</sub> with labels; per ν, p<sub>plug</sub>, the three sizes and the three p<sub>cal</sub>; the ν values at which the refitted test
+is flagged anti-conservative at any τ (their p<sub>plug</sub>, sizes and p<sub>cal</sub> are still listed, marked, and left out of the
+p<sub>cal</sub> extremes); per ν, max over τ of p<sub>cal</sub>(ν, τ), labelled "at the three checked τ only"; and the largest and
+smallest p<sub>cal</sub> over the unflagged ν. The largest p<sub>fix</sub> is "the
 largest of 18 model-specific p values", not a p value for a composite null (the grid is coarse and ν, τ are
 not integrated over). The statement is attached in section 5 to R2-RE-GT's sub-label as its profile; it is not a
 reading and does not replace the sub-label.
 
-*Expected outcome (stated now).* p_fix grows with heavier tails and larger τ: the largest at ν = 3, τ = 0.105, likely
+*Expected outcome (stated now).* p<sub>fix</sub> grows with heavier tails and larger τ: the largest at ν = 3, τ = 0.105, likely
 about 0.10–0.13. The size of the refitted test should stay near or below 0.05 at ν ≥ 4; at ν = 3 it may exceed 0.05
-(heavier tails make one large draw inflate G and τ̂ together), and then ν = 3 is flagged. p_cal should be close to
-p_plug where the size is near 0.05 (already seen at ν = 4: 0.046–0.051 against p_plug 0.052), and larger where the
+(heavier tails make one large draw inflate G and τ̂ together), and then ν = 3 is flagged. p<sub>cal</sub> should be close to
+p<sub>plug</sub> where the size is near 0.05 (already seen at ν = 4: 0.046–0.051 against p<sub>plug</sub> 0.052), and larger where the
 test is conservative.
 
 *Runtime.* R2-RE-GT's outer sets took about 18 s each for 10,000 simulations (single thread); 12 new sets about 4 min,
@@ -1436,13 +1436,13 @@ Cache only, no download.
 
 *Code checks before the formal run (synthetic data only).* The variance matching at ν = 3, 6, 10, 30 (sample variance
 of b equals τ²); ν = ∞ uses R2-RE-G's functions unchanged; the summary rule (including mixes with Monte Carlo-
-undetermined points) and the anti-conservative flag; p_cal from k_s counts; the record contains every grid point. On
+undetermined points) and the anti-conservative flag; p<sub>cal</sub> from k<sub>s</sub> counts; the record contains every grid point. On
 the real data before the formal run only the reproduction checks above.
 
 *Switch and code.* `PARAMS["gtp_check"]` (false by default; true with `gtp_only` = true only for the formal run, back
 afterwards with a dated note in log.md), `"gtp_nus": [3, 4, 6, 10, 30, "inf"]`, `"gtp_t_seeds": {3: 430_000, 6:
 440_000, 10: 450_000, 30: 460_000}`, `"gtp_inner_seeds": {6: 613_000, 30: 614_000}`, `"gtp_n_sims": 10_000`. Results
-`results/r2_re_gtp.json` and `results/r2_re_gtp_sims_<ν>_<τ>.json` for the 12 new sets (G_s, τ̂_s, k_s; each below
+`results/r2_re_gtp.json` and `results/r2_re_gtp_sims_<ν>_<τ>.json` for the 12 new sets (G<sub>s</sub>, τ̂<sub>s</sub>, k<sub>s</sub>; each below
 1 MB), a key `R2_RE_GTP` in `summary.json` (other keys byte-identical); `shape.py` gains the profile after R2-RE-GT's
 block (no change to R2-RE-G's or R2-RE-GT's functions or results), tests, conclusion checks, a web section and section 8
 knobs. As for R2-RE-GT, the first formal outcome stands, and a rerun needs a reason also present in log.md. None of
@@ -1463,13 +1463,13 @@ above is changed.
    non-empty text present in log.md. An exploration may run the block only after the formal `r2_re_gtp.json` is
    committed.
 3. "Checks" also include: G_obs against R2-RE-G's recorded value (relative 10⁻⁸), and the reused counts: the number of
-   "excluded" among the reused k_s must equal R2-RE-GT's and R2-RE-G's recorded `n_excluded` for each of the six sets.
-   The order is: reproduction on the data, G_obs, the 18 p_fix with the eight recorded k, the 36 pointwise checks (12
+   "excluded" among the reused k<sub>s</sub> must equal R2-RE-GT's and R2-RE-G's recorded `n_excluded` for each of the six sets.
+   The order is: reproduction on the data, G_obs, the 18 p<sub>fix</sub> with the eight recorded k, the 36 pointwise checks (12
    new sets × 3), the 12 new outer sets, the reused counts; the first failure stops the block as "not evaluable
    (<reason>)" and no simulation file is written.
-4. τ̂_obs < 10⁻³ would count as zero for the p_fix at τ̂_obs (R2-RE-G's zero rule); the outer simulations use R2-RE-GT's
-   `gt_simulate` unchanged (blocks of 500, the same ε_s), with the t_s seed base of the ν.
-5. "Undetermined (Monte Carlo)" labels of p_cal are reported as they come; the extremes of p_cal are over the ν not
+4. τ̂<sub>obs</sub> < 10⁻³ would count as zero for the p<sub>fix</sub> at τ̂<sub>obs</sub> (R2-RE-G's zero rule); the outer simulations use R2-RE-GT's
+   `gt_simulate` unchanged (blocks of 500, the same ε<sub>s</sub>), with the t<sub>s</sub> seed base of the ν.
+5. "Undetermined (Monte Carlo)" labels of p<sub>cal</sub> are reported as they come; the extremes of p<sub>cal</sub> are over the ν not
    flagged anti-conservative (all three τ of a flagged ν are left out).
 6. (Gate-1 review of the code.) Runtime corrected: R2-RE-GT's pointwise checks took about 41 s each (123 s for 3), so
    the 36 checks take about 25 min; with the 12 outer sets (about 4 min) and data loading the run takes about 30–35 min
@@ -1483,11 +1483,11 @@ above is changed.
 ### Addendum 2026-11-24: R2-RE-NU, an outside constraint on the tail weight ν from the Hubble-flow supernovae (T-062), pre-registered before any of these fits
 
 Revised the same day after two rounds of gate-1 review (SN grouping, misspecification injections, a defensive importance
-proposal, the p_int bounds, a scale-agreement condition, a whole-mock rejection for the truncated mocks), still before any Hubble-flow residual was computed.
+proposal, the p<sub>int</sub> bounds, a scale-agreement condition, a whole-mock rejection for the truncated mocks), still before any Hubble-flow residual was computed.
 
 *Why.* R2-RE-GTP (T-060) found that whether G excludes diffuse host scatter depends on the tail weight ν of the host
-effects: the calibrated p_cal is at most 0.031 for ν ≥ 6, 0.051 at ν = 4 and 0.078 at ν = 3. Its referee (section 6,
-R2-RE-GTP point 8) asked for a constraint on ν from data not used in G, and for p_cal integrated over that ν. This
+effects: the calibrated p<sub>cal</sub> is at most 0.031 for ν ≥ 6, 0.051 at ν = 4 and 0.078 at ν = 3. Its referee (section 6,
+R2-RE-GTP point 8) asked for a constraint on ν from data not used in G, and for p<sub>cal</sub> integrated over that ν. This
 addendum fixes such a constraint in advance. **It is reported and non-decisive: it changes no verdict, label, reading,
 sub-label, gloss or statement of R2 through R2-RE-GTP, and R2-RE's row stays the headline.**
 
@@ -1499,7 +1499,7 @@ sub-label, gloss or statement of R2 through R2-RE-GTP, and R2-RE's row stays the
   (per-host χ² 5.1 for 10 hosts, section 5). A synthetic power calculation in the scoping review (Kullback–Leibler
   divergence between t₃ and t₁₀ effects at τ = 0.077 with Gaussian errors; no data) needs about 120–145 hosts at
   σ = 0.05 mag to separate the two, so this route has essentially no power. Not used.
-- *Leave-N5584-out residuals* of the other 36 hosts are the denominator of G (Σ_j z_j²): not independent of G. Not used.
+- *Leave-N5584-out residuals* of the other 36 hosts are the denominator of G (Σ<sub>j</sub> z<sub>j</sub>²): not independent of G. Not used.
 - **Used: the Hubble-flow SN rows already in the cache** (277 rows; `row_classes`' `hflow`: a non-zero in columns 42
   and 46 and in no host column). They are not in G, their residuals are on the SN side only, and no download is needed.
   **The transfer assumption, stated now:** the per-SN excess scatter of Hubble-flow SNe beyond C has the same tail shape
@@ -1509,12 +1509,12 @@ sub-label, gloss or statement of R2 through R2-RE-GTP, and R2-RE's row stays the
   systematically from Hubble-flow SNe (Wojtak & Hjorth 2022, arXiv:2206.08160, as verified by the R2-RE referee,
   section 6: a calibrator-specific candidate). Every label below is conditional on this assumption and says so.
 - **Not independent of the calibrators (M1).** The Hubble-flow rows are coupled to the calibrator SN rows through C
-  (Pantheon+ systematics) and through the shared M⁰_B. Computed from C and L only (277 ungrouped rows, NGC 4258-only
+  (Pantheon+ systematics) and through the shared M⁰<sub>B</sub>. Computed from C and L only (277 ungrouped rows, NGC 4258-only
   system): the canonical correlations between the Hubble-flow and the calibrator-row contrasts (blocks of P, below)
-  are 0.78, 0.69, 0.63, 0.46 (on C's raw blocks 0.81, 0.74, 0.65, 0.48). Calibrator host effects at τ̂_obs = 0.0767
+  are 0.78, 0.69, 0.63, 0.46 (on C's raw blocks 0.81, 0.74, 0.65, 0.48). Calibrator host effects at τ̂<sub>obs</sub> = 0.0767
   would add to Cov(u) (u below) a matrix of trace 9.0 and top eigenvalue 3.75, against 612 and 15.1 for Hubble-flow
-  effects at the gate value τ_HF = 0.02 (τ²·tr(M²) and τ²·λ_max²). The leakage is small but not zero; Stages 1 and 2
-  are therefore repeated with the calibrator host effect at τ̂_obs in the base covariance (reported only).
+  effects at the gate value τ<sub>HF</sub> = 0.02 (τ²·tr(M²) and τ²·λ<sub>max</sub>²). The leakage is small but not zero; Stages 1 and 2
+  are therefore repeated with the calibrator host effect at τ̂<sub>obs</sub> in the base covariance (reported only).
 
 *Seen before this addendum.* Everything in sections 5–7 and log.md, in particular all of R2-RE-GTP's results. On the
 Hubble-flow rows specifically, everything already recorded or seen:
@@ -1526,7 +1526,7 @@ Hubble-flow rows specifically, everything already recorded or seen:
    the rows are **not** one per SN: like the calibrator rows (77 rows for 42 SNe), they include duplicate light curves
    of the same SN (items 3 and 4).
 3. The structure of L and C on these rows (inspected for this addendum from the cache, without y): each Hubble-flow row
-   has exactly two non-zeros in L, +1 in column 42 (M⁰_B) and −1 in column 46 (5 log H0); C's Hubble-flow block is dense
+   has exactly two non-zeros in L, +1 in column 42 (M⁰<sub>B</sub>) and −1 in column 46 (5 log H0); C's Hubble-flow block is dense
    (99.6% of off-diagonal entries non-zero), with diagonal σ from 0.085 to 0.367 mag (median 0.133; 5–95%: 0.103–0.211)
    and off-diagonal correlations mostly small (1–99%: −0.083 to 0.092); 41 pairs have a correlation above 0.3, 19 above
    0.45 and 13 above 0.5 (largest 0.751); the connected components of the graph "correlation > 0.3" number 242 (largest
@@ -1554,15 +1554,15 @@ Hubble-flow rows specifically, everything already recorded or seen:
    (section II.1), found to be zero for BS21 (section IV.1). [V] 2026-11-24, read in the arXiv HTML version through a
    summary (the first quotation verbatim). Hubble-residual figures published by R22 and Pantheon+ have been seen
    (general familiarity, not studied for this addendum).
-7. From the recorded p_cal (`r2_re_gtp.json`), **the possible range of p_int below is already known**: it lies between
-   the smallest and largest p_cal(ν, τ̂_obs), 0.0165 (ν = ∞) and 0.0768 (ν = 3). With weights equal to the prior (the
-   Hubble flow says nothing about ν) p_int = 0.0352 (flat) and 0.0364 (uniform in 1/ν); with the maximum over τ, 0.0359
-   and 0.0372. **The light-tail label implies p_int < 0.0324** (at most 0.05 of the weight at ν = 3, the rest at ν = 6);
-   **under the heavy-tail label p_int ≥ 0.0487** (at least 0.95 at ν = 4, the rest at ν = ∞) **and is above 0.05 unless
+7. From the recorded p<sub>cal</sub> (`r2_re_gtp.json`), **the possible range of p<sub>int</sub> below is already known**: it lies between
+   the smallest and largest p<sub>cal</sub>(ν, τ̂<sub>obs</sub>), 0.0165 (ν = ∞) and 0.0768 (ν = 3). With weights equal to the prior (the
+   Hubble flow says nothing about ν) p<sub>int</sub> = 0.0352 (flat) and 0.0364 (uniform in 1/ν); with the maximum over τ, 0.0359
+   and 0.0372. **The light-tail label implies p<sub>int</sub> < 0.0324** (at most 0.05 of the weight at ν = 3, the rest at ν = 6);
+   **under the heavy-tail label p<sub>int</sub> ≥ 0.0487** (at least 0.95 at ν = 4, the rest at ν = ∞) **and is above 0.05 unless
    almost all the weight is on ν = 4**. Under "weakly constrained" either side of 0.05 is possible: a weight of 0.556 on
    ν = 3 with the rest on ν = ∞ already gives 0.05, while weight spread like the prior inside {3, 4} and inside {6, 10,
    30, ∞} needs P(ν ≤ 4) of about 0.7.
-No statistic of the Hubble-flow residuals has been computed or recorded: no τ_HF, no Hubble-flow χ² or residual
+No statistic of the Hubble-flow residuals has been computed or recorded: no τ<sub>HF</sub>, no Hubble-flow χ² or residual
 scatter, no excess over C, no tail statistic, from the cached data or from any results file, and no magnitude, error or
 residual column of `Pantheon+SH0ES.dat` was read. The Hubble-flow rows enter every fit of this study (R2 through
 R2-RE-GTP keep them in every subsystem), but no saved quantity isolates them (the leave-one-out χ² of R2-RE covers the
@@ -1575,36 +1575,36 @@ scale of a few hundredths of a magnitude against σ ≈ 0.13 mag, about 240 SNe 
 shape, and the 3.5σ cut removes the far tail. A constrained label would be a surprise.
 
 *Design.* The NGC 4258-only system of R2-RE (`rows_a`, 3,489 rows; all 277 Hubble-flow rows are in it), with the fitted
-columns X of L on those rows (`infer.gls`'s `kept`), so every global parameter (including M⁰_B and 5 log H0) is free and
+columns X of L on those rows (`infer.gls`'s `kept`), so every global parameter (including M⁰<sub>B</sub> and 5 log H0) is free and
 treated exactly as R2-RE's REML treats it.
 - **SN groups (S1).** The Hubble-flow rows are grouped into SNe as the connected components of the graph whose edges
   join two Hubble-flow rows with a correlation in C above **0.3** (main; above 0.45 as a sensitivity, Stage 1 and the
-  Stage-2 weights reported only). Every row of a group gets the same effect b_g. *Count check:* the number of groups
+  Stage-2 weights reported only). Every row of a group gets the same effect b<sub>g</sub>. *Count check:* the number of groups
   n_g is compared with the number of distinct CID among the USED_IN_SH0ES_HF = 1 rows of the cached `Pantheon+SH0ES.dat`
-  (read through `ctx.http`, columns CID and USED_IN_SH0ES_HF only); the check passes if |n_g − n_CID| ≤ 0.05·n_CID
+  (read through `ctx.http`, columns CID and USED_IN_SH0ES_HF only); the check passes if |n_g − n<sub>CID</sub>| ≤ 0.05·n<sub>CID</sub>
   (rounded down). It applies to the main 0.3 grouping only; the 0.45 grouping is reported without a check. The main
   check is already known to pass (242 against 238, item 3 and 4), so it is a regression guard, not a test. (Matching
   rows to CID, the preferred route, is impossible without a magnitude or error column, item 4.)
 - Z is the 3,489 × n_g group design (Z_{r,g} = 1 if Hubble-flow row r is in group g). V = C + Z D Zᵀ with D =
-  diag(d_g). No calibrator host effect is included in the main fit (C as is on every other row).
+  diag(d<sub>g</sub>). No calibrator host effect is included in the main fit (C as is on every other row).
 
 *Stage 1 (excess scatter in the Hubble flow).*
-- **Model.** d_g = τ_HF² for all groups (a Gaussian per-SN effect, shared by the light curves of one SN).
-- **Estimate and interval.** τ̂_HF by R2-RE's REML procedure, unchanged: `reml_m2l` on `rows_a` with the n_g Hubble-flow
+- **Model.** d<sub>g</sub> = τ<sub>HF</sub>² for all groups (a Gaussian per-SN effect, shared by the light curves of one SN).
+- **Estimate and interval.** τ̂<sub>HF</sub> by R2-RE's REML procedure, unchanged: `reml_m2l` on `rows_a` with the n_g Hubble-flow
   groups, `reml_tau(f, 0.5, 0.01)` (grid 0, 0.01, …, 0.50 mag, bounded refinement, xatol 10⁻⁵), with R2-RE's 68%
   interval (the crossing of min + 1 by `brentq`; lower end 0 when −2ℓ_R(0) is within 1 of the minimum), zero rule
   (τ̂ < 10⁻³) and bound rule.
-- **Gate, fixed now.** If the interval's lower end is 0, or τ̂_HF < **0.02 mag**, the outcome is **"ν not evaluable (no
-  excess scatter in the Hubble flow)"** and Stage 2, the known-answer check and p_int are not computed. *Why 0.02 mag:*
-  the median Hubble-flow σ in C is 0.133 mag (the median of √C_ii over the 277 Hubble-flow rows of `rows_a`, per row,
-  not per group), so at τ_HF = 0.02 the effects add 2.3% to a typical SN's variance and
+- **Gate, fixed now.** If the interval's lower end is 0, or τ̂<sub>HF</sub> < **0.02 mag**, the outcome is **"ν not evaluable (no
+  excess scatter in the Hubble flow)"** and Stage 2, the known-answer check and p<sub>int</sub> are not computed. *Why 0.02 mag:*
+  the median Hubble-flow σ in C is 0.133 mag (the median of √C<sub>ii</sub> over the 277 Hubble-flow rows of `rows_a`, per row,
+  not per group), so at τ<sub>HF</sub> = 0.02 the effects add 2.3% to a typical SN's variance and
   their scale is 0.15 of the noise; the tail shape of effects that small cannot be read from about 240 SNe. It is also
   about a quarter of the calibrators' τ̂ = 0.077 (one sixteenth of the variance). The threshold was chosen after seeing
   C's Hubble-flow σ (item 3), before any residual. If the lower end is "not determined" (the `brentq` search fails),
   the outcome is label 1 (below).
-- **Reported with it:** τ̂_HF with its interval; the ratio τ̂_HF/τ̂_obs (τ̂_obs = 0.0766988, R2-RE) and whether 0.0767
-  lies inside τ̂_HF's 68% interval (used by label 4/5's scale condition, below); Δ(−2ℓ_R) at τ = 0; τ̂_HF under the 0.45
-  grouping; and τ̂_HF with the calibrator host effect at τ̂_obs added to C (V(τ̂_obs) of R2-RE as the base covariance),
+- **Reported with it:** τ̂<sub>HF</sub> with its interval; the ratio τ̂<sub>HF</sub>/τ̂<sub>obs</sub> (τ̂<sub>obs</sub> = 0.0766988, R2-RE) and whether 0.0767
+  lies inside τ̂<sub>HF</sub>'s 68% interval (used by label 4/5's scale condition, below); Δ(−2ℓ_R) at τ = 0; τ̂<sub>HF</sub> under the 0.45
+  grouping; and τ̂<sub>HF</sub> with the calibrator host effect at τ̂<sub>obs</sub> added to C (V(τ̂<sub>obs</sub>) of R2-RE as the base covariance),
   reported only.
 
 *Reduced form (used by Stage 2 and the mocks).* With P = C⁻¹ − C⁻¹X(XᵀC⁻¹X)⁻¹XᵀC⁻¹ on `rows_a`, u = ZᵀP y (n_g) and
@@ -1613,31 +1613,31 @@ g(D) = log det(I + D^½ M D^½) − uᵀ D^½ (I + D^½ M D^½)⁻¹ D^½ u, i.e
 lemma and the Woodbury identity; the same reduction as R2-RE-G's f(τ; u), which g equals for D = τ²I). g is computed
 from the Cholesky factor of I + D^½ M D^½ (log det from its diagonal). M has rank n_g − 1 (5 log H0 enters only the
 Hubble-flow rows, with −1 in each, so the common shift of all Hubble-flow rows is absorbed). Eigenvalues are treated as
-in R2-RE-G (`shape.EIG_RTOL` = 10⁻¹⁰): an eigenvalue below −`EIG_RTOL`·λ_max raises an error (a bug, as R2-RE-G
-amendment 6 and `shape.design`); the eigenvalues with |λ| < `EIG_RTOL`·λ_max are set to zero, and exactly one is
-expected (more than one is label 1, "design"). Given b, u ~ N(M b, M), so the Gaussian posterior of b under d_g = τ² has
+in R2-RE-G (`shape.EIG_RTOL` = 10⁻¹⁰): an eigenvalue below −`EIG_RTOL`·λ<sub>max</sub> raises an error (a bug, as R2-RE-G
+amendment 6 and `shape.design`); the eigenvalues with |λ| < `EIG_RTOL`·λ<sub>max</sub> are set to zero, and exactly one is
+expected (more than one is label 1, "design"). Given b, u ~ N(M b, M), so the Gaussian posterior of b under d<sub>g</sub> = τ² has
 Σ = (τ⁻² I + M)⁻¹ and mean μ = Σ u.
 
 *Stage 2 (shape, run only if Stage 1 passes the gate).*
-- **Family.** b_g = s·t_g with t_g ~ t_ν independent, s = τ√((ν − 2)/ν) (variance τ², as in R2-RE-GT/GTP), ν ∈ {3, 4,
-  6, 10, 30, ∞} (the GTP grid; ∞ Gaussian). As a scale mixture, b_g | w_g ~ N(0, s²/w_g), w_g ~ Gamma(ν/2, rate ν/2).
-- **Likelihood of ν.** Λ(ν, τ) = E_w[exp(−½ g(diag(s²/w_g)))] (the restricted likelihood relative to C, with the global
-  parameters handled exactly as in Stage 1, the correlated C included through M). **Primary: L(ν) = Λ(ν, τ̂_HF)**, the
-  scale tied to the Gaussian REML τ̂_HF by variance matching, as R2-RE-GT/GTP tie the t scale to the REML τ̂. **L(ν) is
+- **Family.** b<sub>g</sub> = s·t<sub>g</sub> with t<sub>g</sub> ~ t<sub>ν</sub> independent, s = τ√((ν − 2)/ν) (variance τ², as in R2-RE-GT/GTP), ν ∈ {3, 4,
+  6, 10, 30, ∞} (the GTP grid; ∞ Gaussian). As a scale mixture, b<sub>g</sub> | w<sub>g</sub> ~ N(0, s²/w<sub>g</sub>), w<sub>g</sub> ~ Gamma(ν/2, rate ν/2).
+- **Likelihood of ν.** Λ(ν, τ) = E<sub>w</sub>[exp(−½ g(diag(s²/w<sub>g</sub>)))] (the restricted likelihood relative to C, with the global
+  parameters handled exactly as in Stage 1, the correlated C included through M). **Primary: L(ν) = Λ(ν, τ̂<sub>HF</sub>)**, the
+  scale tied to the Gaussian REML τ̂<sub>HF</sub> by variance matching, as R2-RE-GT/GTP tie the t scale to the REML τ̂. **L(ν) is
   a variance-matched plug-in: neither a profile likelihood over the scale nor a likelihood marginal over it; the
-  procedure as a whole is calibrated only by the known-answer check below (M4).** ν = ∞: Λ = exp(−½ g(τ̂_HF² I)), exact.
-- **Method for finite ν: importance sampling over w (S3).** Per group, a defensive mixture proposal q_g(w) = 0.1·Gamma(w;
-  ν/2, rate ν/2) + 0.9·Gamma(w; (ν + 1)/2, rate (ν + m_g/s²)/2), with m_g = μ_g² + Σ_gg from the Gaussian posterior **at the
-  τ being evaluated** (τ̂_HF for the primary, m·τ̂_HF in the profile, τ̂_s in a mock; one deterministic step, no tuning
+  procedure as a whole is calibrated only by the known-answer check below (M4).** ν = ∞: Λ = exp(−½ g(τ̂<sub>HF</sub>² I)), exact.
+- **Method for finite ν: importance sampling over w (S3).** Per group, a defensive mixture proposal q<sub>g</sub>(w) = 0.1·Gamma(w;
+  ν/2, rate ν/2) + 0.9·Gamma(w; (ν + 1)/2, rate (ν + m<sub>g</sub>/s²)/2), with m<sub>g</sub> = μ<sub>g</sub>² + Σ<sub>gg</sub> from the Gaussian posterior **at the
+  τ being evaluated** (τ̂<sub>HF</sub> for the primary, m·τ̂<sub>HF</sub> in the profile, τ̂<sub>s</sub> in a mock; one deterministic step, no tuning
   on the result). Each coordinate is drawn from the prior component with probability 0.1 (a Bernoulli draw, then the
   component's Gamma draw), from one `numpy.random.default_rng(seed)` per stream in a fixed order (the component
   indicators for all N × n_g coordinates, then the prior-component Gammas, then the posterior-component Gammas, each
-  in row-major order). Log weights log ω = Σ_g [log Gamma(w_g; ν/2, ν/2) − log q_g(w_g)] − ½ g(diag(s²/w)), all in log
+  in row-major order). Log weights log ω = Σ<sub>g</sub> [log Gamma(w<sub>g</sub>; ν/2, ν/2) − log q<sub>g</sub>(w<sub>g</sub>)] − ½ g(diag(s²/w)), all in log
   space; log Λ̂ = logsumexp(log ω) − log N (the plain importance estimate); ESS = (Σω)²/Σω²; and the Pareto shape k̂ of
   the largest weights (Pareto-smoothed importance sampling diagnostic, Vehtari et al., arXiv:1507.02646: a generalized
   Pareto fit to the largest min(0.2N, 3√N) weights by the Zhang–Stephens estimator; used as a diagnostic only, the
   estimate is not smoothed). **N = 4,000 per stream, two streams** per ν: seeds 730,000 + 10j + r (j = 0, …, 4 for ν =
-  3, 4, 6, 10, 30; r = 0, 1). **Accuracy check:** for every finite ν, |log Λ̂_r=0 − log Λ̂_r=1| ≤ 0.1, ESS ≥ 200 and
+  3, 4, 6, 10, 30; r = 0, 1). **Accuracy check:** for every finite ν, |log Λ̂<sub>r</sub>=0 − log Λ̂<sub>r</sub>=1| ≤ 0.1, ESS ≥ 200 and
   k̂ < 0.7 in each stream; the result is the pooled estimate (N = 8,000). If the check fails for any ν, all five ν are
   redone once with N = 32,000 per stream (seeds 740,000 + 10j + r) and the same check; if it fails again the outcome is
   **"ν not determinable by this method (Monte Carlo)"**.
@@ -1646,24 +1646,24 @@ expected (more than one is label 1, "design"). Given b, u ~ N(M b, M), so the Ga
   grid values): π = 0.125 (ν = 3), 0.25 (4), 0.225 (6), 0.20 (10), 0.15 (30), 0.05 (∞). The summary quantity is
   **P(ν ≤ 4) = w(3) + w(4)** (prior value 1/3 flat, 0.375 in 1/ν). ν ≤ 4 is where GTP's crossover lies (between 4 and 6),
   chosen after R2-RE-GTP (post hoc).
-- **Sensitivities (reported only, with the check outcome; no escalation).** (i) Profile: Λ(ν, m·τ̂_HF) for m ∈ {0.5, 0.75, 1, 1.5, 2} (same N and check; seeds
-  770,000 + 100k + 10j + r for the k-th m other than 1), L_prof(ν) = max_m, and P(ν ≤ 4) from it. (ii) The V(τ̂_obs) base
-  (M1): u and M recomputed with the calibrator host effect at τ̂_obs in the base covariance, τ̂_HF refitted on it, and
+- **Sensitivities (reported only, with the check outcome; no escalation).** (i) Profile: Λ(ν, m·τ̂<sub>HF</sub>) for m ∈ {0.5, 0.75, 1, 1.5, 2} (same N and check; seeds
+  770,000 + 100k + 10j + r for the k-th m other than 1), L<sub>prof</sub>(ν) = max_m, and P(ν ≤ 4) from it. (ii) The V(τ̂<sub>obs</sub>) base
+  (M1): u and M recomputed with the calibrator host effect at τ̂<sub>obs</sub> in the base covariance, τ̂<sub>HF</sub> refitted on it, and
   P(ν ≤ 4) with the same N and check (seeds 820,000 + 10j + r). (iii) The 0.45 grouping: P(ν ≤ 4) with seeds 830,000 +
   10j + r.
 
-*Known-answer check (before L(ν) is computed on the data; only if Stage 1 passes).* All mocks are at the data's τ̂_HF
-with u_s = B ε_s + M b_s, B = ZᵀP K_C (K_C the lower Cholesky factor of C on `rows_a`), ε_s =
+*Known-answer check (before L(ν) is computed on the data; only if Stage 1 passes).* All mocks are at the data's τ̂<sub>HF</sub>
+with u<sub>s</sub> = B ε<sub>s</sub> + M b<sub>s</sub>, B = ZᵀP K<sub>C</sub> (K<sub>C</sub> the lower Cholesky factor of C on `rows_a`), ε<sub>s</sub> =
 `default_rng(700_000 + s).standard_normal(3489)` (common to all four injections), **s = 0, …, 199 per injection**:
-- **t₃** and **t₁₀**: b_s = s_ν·t_s, s_ν = τ̂_HF√((ν − 2)/ν), t_s = `default_rng(710_000 + s).standard_t(3, n_g)` and
+- **t₃** and **t₁₀**: b<sub>s</sub> = s<sub>ν</sub>·t<sub>s</sub>, s<sub>ν</sub> = τ̂<sub>HF</sub>√((ν − 2)/ν), t<sub>s</sub> = `default_rng(710_000 + s).standard_t(3, n_g)` and
   `default_rng(720_000 + s).standard_t(10, n_g)`.
-- **(i) Heteroscedastic Gaussian (S2):** b_g ~ N(0, d_g) with d_g ∝ c_g, c_g the mean of C_ii over group g's rows, scaled
-  so that the mean of d_g over the groups is τ̂_HF² (variance-matched); draws `default_rng(780_000 + s).standard_normal(n_g)`
-  times √d_g.
+- **(i) Heteroscedastic Gaussian (S2):** b<sub>g</sub> ~ N(0, d<sub>g</sub>) with d<sub>g</sub> ∝ c<sub>g</sub>, c<sub>g</sub> the mean of C<sub>ii</sub> over group g's rows, scaled
+  so that the mean of d<sub>g</sub> over the groups is τ̂<sub>HF</sub>² (variance-matched); draws `default_rng(780_000 + s).standard_normal(n_g)`
+  times √d<sub>g</sub>.
 - **(ii) t₃ truncated at 3.5σ (S2), by whole-mock rejection (exact conditioning):** the residual is the GLS residual of
-  the mock under C with all global parameters refitted, r = C_a P (K_C ε + Z b) on `rows_a` (the same projection as the
-  data fit), and σ_i = √C_ii, on the Hubble-flow rows; a mock passes the cut if no group has a row with |r_i| > 3.5σ_i.
-  Attempt 0 is the plain t₃ mock's (ε_s, t_s); attempts k = 1, …, 99 draw ε (3,489 values) and then t (n_g values,
+  the mock under C with all global parameters refitted, r = C<sub>a</sub> P (K<sub>C</sub> ε + Z b) on `rows_a` (the same projection as the
+  data fit), and σ<sub>i</sub> = √C<sub>ii</sub>, on the Hubble-flow rows; a mock passes the cut if no group has a row with |r<sub>i</sub>| > 3.5σ_i.
+  Attempt 0 is the plain t₃ mock's (ε<sub>s</sub>, t<sub>s</sub>); attempts k = 1, …, 99 draw ε (3,489 values) and then t (n_g values,
   `standard_t(3)`) together from one `default_rng(1_000_000 + 1_000·s + k)`. The first attempt that passes is the mock
   (the noise alone can exceed the cut: a design-only estimate gives a probability of about 0.12 per attempt). A mock with
   no passing attempt among these 100 is "truncation failed" and left out (more than 10 such mocks: "ν not determinable
@@ -1671,63 +1671,63 @@ with u_s = B ε_s + M b_s, B = ZᵀP K_C (K_C the lower Cholesky factor of C on 
   the comparison of means. This keeps the design fixed and draws from the mock distribution conditioned on no SN beyond
   3.5σ; it uses the SH0ES-system residual and C's diagonal, not Pantheon+'s own fit and uncertainties, so it approximates
   the cut of item 6.
-In each mock: τ̂_s refitted by the reduced form (`reml_tau(f, 0.5, 0.01, interval=False)`, the zero rule), then L_s(ν)
-at τ̂_s for the six ν with one stream of N = 2,000 and the same estimator (seeds 750,000 + 10s + j for t₃, 760,000 + 10s
-+ j for t₁₀, 800,000 + 10s + j for (i), 810,000 + 10s + j for (ii)), and P_s(ν ≤ 4) with flat weights (if τ̂_s < 10⁻³,
-every L_s = 1 and P_s = 1/3). No accuracy check per mock; the fraction of mocks with ESS < 200 or k̂ ≥ 0.7 in any ν is
+In each mock: τ̂<sub>s</sub> refitted by the reduced form (`reml_tau(f, 0.5, 0.01, interval=False)`, the zero rule), then L<sub>s</sub>(ν)
+at τ̂<sub>s</sub> for the six ν with one stream of N = 2,000 and the same estimator (seeds 750,000 + 10s + j for t₃, 760,000 + 10s
++ j for t₁₀, 800,000 + 10s + j for (i), 810,000 + 10s + j for (ii)), and P<sub>s</sub>(ν ≤ 4) with flat weights (if τ̂<sub>s</sub> < 10⁻³,
+every L<sub>s</sub> = 1 and P<sub>s</sub> = 1/3). No accuracy check per mock; the fraction of mocks with ESS < 200 or k̂ ≥ 0.7 in any ν is
 reported (M5).
-**Pass rule, fixed now.** (a) The heavy-tail label (P_s > 0.95) in at most 10 of the 200 t₁₀ mocks, and the light-tail
-label (P_s < 0.05) in at most 10 of the 200 t₃ mocks. (b) Δ_b = mean P_s(t₃) − mean P_s(t₁₀) ≥ 0.10. (c) The heavy-tail
+**Pass rule, fixed now.** (a) The heavy-tail label (P<sub>s</sub> > 0.95) in at most 10 of the 200 t₁₀ mocks, and the light-tail
+label (P<sub>s</sub> < 0.05) in at most 10 of the 200 t₃ mocks. (b) Δ<sub>b</sub> = mean P<sub>s</sub>(t₃) − mean P<sub>s</sub>(t₁₀) ≥ 0.10. (c) The heavy-tail
 label in at most 10 of the 200 heteroscedastic mocks (i). Then, only if (a)–(c) hold, the truncated mocks (ii), over
-those not "truncation failed": (d) |mean P_s(t₃ truncated) − mean P_s(t₃)| ≤ Δ_b; (e) the light-tail label (P_s < 0.05)
+those not "truncation failed": (d) |mean P<sub>s</sub>(t₃ truncated) − mean P<sub>s</sub>(t₃)| ≤ Δ<sub>b</sub>; (e) the light-tail label (P<sub>s</sub> < 0.05)
 in at most 10 of them. If (a), (b) or (c) fails, the outcome is **"ν not determinable by this method"** with the failing
-part named ((a): mislabels; (b): no power at this τ_HF; (c): heteroscedasticity); otherwise, if (d) or (e) fails or more
-than 10 truncated mocks failed, **"ν not determinable (selection)"**. In all these cases L(ν) on the data and p_int
-are not computed. Reported: the four mean P_s, the label counts per injection, the fraction of t₃ mocks with
-P_s > 0.95 (M5), the quantiles of P_s and τ̂_s, the fraction of mocks with τ̂_s ≥ 0.02 (a proxy for passing the Stage-1 gate, labelled "proxy" in the output: the
+part named ((a): mislabels; (b): no power at this τ<sub>HF</sub>; (c): heteroscedasticity); otherwise, if (d) or (e) fails or more
+than 10 truncated mocks failed, **"ν not determinable (selection)"**. In all these cases L(ν) on the data and p<sub>int</sub>
+are not computed. Reported: the four mean P<sub>s</sub>, the label counts per injection, the fraction of t₃ mocks with
+P<sub>s</sub> > 0.95 (M5), the quantiles of P<sub>s</sub> and τ̂<sub>s</sub>, the fraction of mocks with τ̂<sub>s</sub> ≥ 0.02 (a proxy for passing the Stage-1 gate, labelled "proxy" in the output: the
 mock refits use `interval=False`, so the interval's lower end is not checked), the number of
 rejected attempts and of "truncation failed" mocks, and the ESS and k̂ quantiles.
 
-*Integrated p (computed only when label 4, 5 or 6 is reached).* p_int = Σ_ν w(ν)·p_cal(ν, τ) with the recorded
-R2-RE-GTP values, never recomputed: **primary at τ̂_obs**, p_cal from `r2_re_gtp.json` `refit.<ν>.tau_obs.p_cal.p`
+*Integrated p (computed only when label 4, 5 or 6 is reached).* p<sub>int</sub> = Σ<sub>ν</sub> w(ν)·p<sub>cal</sub>(ν, τ) with the recorded
+R2-RE-GTP values, never recomputed: **primary at τ̂<sub>obs</sub>**, p<sub>cal</sub> from `r2_re_gtp.json` `refit.<ν>.tau_obs.p_cal.p`
 (0.0768, 0.0504, 0.0300, 0.0208, 0.0166, 0.0165 for ν = 3, 4, 6, 10, 30, ∞); **bound** with the maximum over the three
 τ, `p_cal_max_over_tau.<ν>` (0.0783, 0.0510, 0.0303, 0.0216, 0.0178, 0.0165), labelled "at the three checked τ only".
 Both are reported with the flat weights (primary) and the 1/ν weights, next to the prior-only values (item 7).
-p_int is a weighted average of calibrated p values, not itself a calibrated p value for a composite null; it inherits
+p<sub>int</sub> is a weighted average of calibrated p values, not itself a calibrated p value for a composite null; it inherits
 R2-RE-GTP's caveats (three τ, coarse grid that stops at ν = 3).
 
 *Labels, fixed now (exactly one applies, in this order).*
-1. **"ν not evaluable (<reason>)"**: a check fails (below; the reason names it), the τ̂_HF interval's lower end is "not
-   determined", or Stage 1's τ̂_HF is at the upper bound (reason "bound").
+1. **"ν not evaluable (<reason>)"**: a check fails (below; the reason names it), the τ̂<sub>HF</sub> interval's lower end is "not
+   determined", or Stage 1's τ̂<sub>HF</sub> is at the upper bound (reason "bound").
 2. **"ν not evaluable (no excess scatter in the Hubble flow)"**: Stage 1's gate.
 3. **"ν not determinable by this method (<part>)"** or **"ν not determinable (selection)"**: the known-answer check
    fails, or the Monte Carlo accuracy check fails twice (part "Monte Carlo").
 4. **"ν constrained to the light-tail side (P(ν ≤ 4) < 0.05)"**; 5. **"ν constrained to the heavy-tail side (P(ν ≤ 4) >
    0.95)"**; 6. **"ν weakly constrained"** otherwise. Each of 4–6 is written with "(if Hubble-flow and calibrator effects
-   share ν)" and reports p_int. **Scale condition (S5):** under 4 or 5, if 0.0767 lies outside τ̂_HF's 68% interval, the
+   share ν)" and reports p<sub>int</sub>. **Scale condition (S5):** under 4 or 5, if 0.0767 lies outside τ̂<sub>HF</sub>'s 68% interval, the
    label gets "(scale differs: transfer not supported)" appended.
-- *Reading of p_int against 0.05, fixed now.* Under labels 4 and 5 without the scale suffix, p_int (primary) is stated as
+- *Reading of p<sub>int</sub> against 0.05, fixed now.* Under labels 4 and 5 without the scale suffix, p<sub>int</sub> (primary) is stated as
   "below 0.05" or "at or above 0.05": below 0.05 reads "integrated over the Hubble-flow-informed ν, diffuse host scatter
   of R2-RE's size is excluded by G at the 5% level (reported, non-decisive)"; at or above reads "not excluded". Under 4
-  or 5 with the scale suffix, and under label 6, p_int is reported but **not** read against 0.05 (under 6 next to the
+  or 5 with the scale suffix, and under label 6, p<sub>int</sub> is reported but **not** read against 0.05 (under 6 next to the
   prior-only reference value 0.0352: the weights there reflect the grid prior as much as the data, item 7). The bound
   and the 1/ν version are reported in every case and are not read.
 - The labels attach to R2-RE-GTP's statement as its outside constraint; R2-RE-GT's sub-label and gloss, R2-RE-GTP's
   statement, R2-RE's headline row, `summary.json` `R2_host` and the claim's verdict do not change.
 
 *Checks (a failure gives label 1 with the reason).* Row classes: 277 Hubble-flow rows, all in `rows_a` (3,489 rows);
-the grouping count check (above); R2-RE's reproduction on the data with R2-RE-G's tolerances by name (τ̂_obs within
+the grouping count check (above); R2-RE's reproduction on the data with R2-RE-G's tolerances by name (τ̂<sub>obs</sub> within
 `shape.TAU_OBS_ATOL`, the recorded REML grid differences within `shape.GRID_ATOL`); the reduced form against
-`reml_m2l`: g(τ²I) equals reml_m2l(τ) − reml_m2l(0) within `shape.GRID_ATOL` at τ = 0.01, 0.05 and τ̂_HF; M's eigenvalue
-rule above; the Cholesky factor of C; for the first three t₃ mocks, y_s built in full (ŷ + K_C ε_s + Z b_s on `rows_a`)
-and τ̂_s from `reml_m2l` with the n_g groups within `shape.TAU_OBS_ATOL` of the reduced-form τ̂_s.
+`reml_m2l`: g(τ²I) equals reml_m2l(τ) − reml_m2l(0) within `shape.GRID_ATOL` at τ = 0.01, 0.05 and τ̂<sub>HF</sub>; M's eigenvalue
+rule above; the Cholesky factor of C; for the first three t₃ mocks, y<sub>s</sub> built in full (ŷ + K<sub>C</sub> ε<sub>s</sub> + Z b<sub>s</sub> on `rows_a`)
+and τ̂<sub>s</sub> from `reml_m2l` with the n_g groups within `shape.TAU_OBS_ATOL` of the reduced-form τ̂<sub>s</sub>.
 
 *Order and stages (as R2-RE-GT's power and full stages).* A **check stage** runs the checks, Stage 1 and, if the gate
-passes, the known-answer check, and writes `results/r2_re_nu_check.json` (τ̂_HF, the gate, the mock summary and per-mock
-τ̂_s, P_s, ESS, k̂); it never computes L(ν) on the data. One line with τ̂_HF, the gate and the known-answer outcome is
+passes, the known-answer check, and writes `results/r2_re_nu_check.json` (τ̂<sub>HF</sub>, the gate, the mock summary and per-mock
+τ̂<sub>s</sub>, P<sub>s</sub>, ESS, k̂); it never computes L(ν) on the data. One line with τ̂<sub>HF</sub>, the gate and the known-answer outcome is
 written into log.md and committed **before** the full stage starts. The **full stage** recomputes the checks, Stage 1
 and the first 20 mocks of each injection (all must equal the check record exactly), then computes L(ν), the weights,
-the label and p_int, and writes `results/r2_re_nu.json` (under 1 MB) with the key `R2_RE_NU` in `summary.json` (every
+the label and p<sub>int</sub>, and writes `results/r2_re_nu.json` (under 1 MB) with the key `R2_RE_NU` in `summary.json` (every
 other key byte-identical). If Stage 1's gate gives label 2, or the known-answer check gives label 3, the check stage's
 outcome is final and the full stage only writes `r2_re_nu.json` with that label (no L(ν)). The first formal outcome
 stands; a rerun needs a reason also present in log.md.
@@ -1737,7 +1737,7 @@ cache, 0.58 MB, read through `ctx.http`, which may download it again if the cach
 with `usecols` = CID and USED_IN_SH0ES_HF only, and a test asserts that no other column is read). Timed on synthetic inputs, single
 thread: `reml_m2l` on `rows_a` with 277 single-row groups 0.47 s per evaluation (about the same with the grouped design),
 so Stage 1 (about 70 evaluations with the refinement and the interval) about 35 s per covariance and grouping (three:
-main, 0.45, V(τ̂_obs) base); one importance evaluation g(D) about 0.9 ms at 277 × 277, somewhat less at n_g ≈ 240.
+main, 0.45, V(τ̂<sub>obs</sub>) base); one importance evaluation g(D) about 0.9 ms at 277 × 277, somewhat less at n_g ≈ 240.
 Known-answer check: 800 mocks × 5 finite ν × 2,000 draws ≈ 8 × 10⁶ evaluations, about 1.5–2 h; data Stage 2 (5 × 8,000)
 under 1 min, the sensitivities about 6 min, an escalation about 5 min; the three pointwise mocks about 2 min; data
 loading and host identification 2–3 min. Check stage about 2 h, full stage about 20 min, up to twice that with a
@@ -1748,14 +1748,14 @@ Z D Zᵀ for random D and a grouped Z (10⁻⁸); the importance sampler, **with
 on a synthetic factorised system (diagonal C on the Hubble-flow rows, single-row groups, no cross terms) against
 per-SN one-dimensional quadrature of the Gaussian–t convolution (log Λ within three Monte Carlo standard errors, at ν = 3
 and 10); ν = 10⁶ against the Gaussian closed form; the k̂ estimator against known generalized Pareto samples; the
-variance matching (sample variance of b = τ²) and the heteroscedastic scaling (mean d_g = τ²); the grouping (connected
+variance matching (sample variance of b = τ²) and the heteroscedastic scaling (mean d<sub>g</sub> = τ²); the grouping (connected
 components) and its count check (main grouping only); the truncation (whole-mock rejection: attempt 0 is the plain
 mock, then the seeds of attempts 1–99; no residual beyond 3.5σ in an accepted mock; the attempt limit and the
 "truncation failed" count);
 the `usecols` read of `Pantheon+SH0ES.dat` (no other column is read); the 1/ν
-weights listed above; the gate, the label order, the scale condition, the pass rule and the p_int arithmetic from the
-recorded keys; the check record contains no L(ν), weights, label or p_int computed on the data. On the real data before
-the formal run, nothing beyond the checks above (no τ_HF).
+weights listed above; the gate, the label order, the scale condition, the pass rule and the p<sub>int</sub> arithmetic from the
+recorded keys; the check record contains no L(ν), weights, label or p<sub>int</sub> computed on the data. On the real data before
+the formal run, nothing beyond the checks above (no τ<sub>HF</sub>).
 
 *Switch and code.* `PARAMS["nu_check"]` (false by default; true with `nu_only` = true, first with `nu_stage` "check",
 then "full", only for the formal runs, back afterwards with dated notes in log.md; the block never runs in a full study
@@ -1774,7 +1774,7 @@ Seeds 700,000–789,999, 800,000–839,999 and 1,000,000–1,199,099 collide wit
 None of this exists yet.
 
 *What changes in section 5.* A new subsection "R2-RE-NU" with the numbers and the label; the R2-RE-GTP reading gains one
-sentence with the label and p_int; the open question of section 7 on ν is answered accordingly. Post hoc throughout in
+sentence with the label and p<sub>int</sub>; the open question of section 7 on ν is answered accordingly. Post hoc throughout in
 one respect: the route (Hubble flow), the gate threshold, the grouping thresholds and the summary P(ν ≤ 4) were chosen
 after all of R2-RE-GTP's results and after seeing the structure of C on the Hubble-flow rows (items 3 and 4), though
 before any Hubble-flow residual.
@@ -1784,7 +1784,7 @@ writing the code (`nu.py`) and before anything was computed from the Hubble-flow
 above changes.
 1. **Profile seeds.** In "770,000 + 100k + 10j + r for the k-th m other than 1", k is counted from 0, like j and r: k = 0,
    1, 2, 3 for m = 0.5, 0.75, 1.5, 2.
-2. **Upper end of τ̂_HF's interval not determined.** If the root search for the upper end fails, the interval is taken as
+2. **Upper end of τ̂<sub>HF</sub>'s interval not determined.** If the root search for the upper end fails, the interval is taken as
    [lower end, ∞) for the scale condition (0.0767 counts as inside if it is at least the lower end), and this is reported
    as `upper_end: "not determined"`. A lower end that is not determined is label 1, as registered.
 
@@ -1796,7 +1796,7 @@ scatter alone; that restates R2-RE (item 6 below), so the label is now a joint t
 *Why.* R2-RE's host-level excess (τ̂ = 0.0767 mag, 68% interval 0.048–0.105) is an offset shared by a host's calibrator
 SN rows. In the full system it cannot be placed: the same offset on the host's Cepheid rows gives an identical τ̂ and
 z' (section 5, R2-RE), because the two indicators add up to the host-distance column. R2-RE-NU (T-062) found no per-SN
-excess in the Hubble flow beyond C (τ̂_HF = 0.0142 mag, [0, 0.039]). Its referee (section 6, R2-RE-NU points 3 and 7)
+excess in the Hubble flow beyond C (τ̂<sub>HF</sub> = 0.0142 mag, [0, 0.039]). Its referee (section 6, R2-RE-NU points 3 and 7)
 asked for the like-for-like comparison: the calibrator SNe against their Cepheid distances, SN side only, with the
 same group-per-SN design. This addendum fixes that comparison in advance. **It is reported and non-decisive: it changes
 no verdict, label, reading, sub-label, gloss or statement of R2 through R2-RE-NU, and R2-RE's row stays the headline.**
@@ -1825,7 +1825,7 @@ alone cannot tell these apart. Two comparisons can:
    within-host-only rule of the first draft: n_g = 43, with M101 and N2442 each split in two and N5643's two SNe merged.
    In round 2 the reviewer enumerated the partitions of the four multi-SN hosts, using the y group means only (as
    the rule below does): the correlation-maximising partition of N5643 is wrong ({0}, {1, 2, 3}) yet matches Table 6
-   within 0.017 mag; correct groups match to about 0.0005 mag, since Table 6's m⁰_B are averages over exactly
+   within 0.017 mag; correct groups match to about 0.0005 mag, since Table 6's m⁰<sub>B</sub> are averages over exactly
    these rows. In the full enumeration the closest wrong partition matches within 0.009 mag for N5468 and 0.0125
    for N5643. The grouping below is chosen by identity, and its margin (below) was set after this identity-only
    enumeration (group means of y; no residual or τ information).
@@ -1833,12 +1833,12 @@ alone cannot tell these apart. Two comparisons can:
    grid minimum: 0.29 at τ = 0.03, 1.10 at 0.04, 2.72 at 0.05, 5.36 at 0.06, 9.13 at 0.07, 14.08 at 0.08; about 12.5 at
    0.0767.
 6. **What the covariance structure implies (gate-1 reviewer, verified on the cache from C and L only, without y).**
-   - C has no block between the calibrator SN rows and the Cepheid-side rows (C_sc = 0 exactly), and none between
+   - C has no block between the calibrator SN rows and the Cepheid-side rows (C<sub>sc</sub> = 0 exactly), and none between
      the Cepheid-side rows and the Hubble-flow rows.
-   - Every Hubble-flow row has non-zeros only in the M⁰_B (+1) and 5 log H0 (−1) columns.
+   - Every Hubble-flow row has non-zeros only in the M⁰<sub>B</sub> (+1) and 5 log H0 (−1) columns.
    - The Cepheid-side design has full column rank.
    It follows that R2-RE's full-system −2ℓ_R(τ) equals, up to a constant, the host-grouped REML of the calibrator
-   residuals r = y_s − A G y_c (covariance propagated), conditioned on the Hubble-flow contrasts. **So a fit of the
+   residuals r = y<sub>s</sub> − A G y<sub>c</sub> (covariance propagated), conditioned on the Hubble-flow contrasts. **So a fit of the
    calibrator scatter alone restates R2-RE and is used below only as a reproduction check.**
 7. **D is largely foreseeable (computed while revising, from items 1 and 5 only).** Adding the two recorded profiles —
    R2-RE's host-level one and the Hubble-flow per-SN one — gives a minimum of the sum at τ = 0.03 on the grid, with
@@ -1871,18 +1871,18 @@ and it measures the power instead of guessing it. Qualifier B is expected to be 
   - h: 277 Hubble-flow rows (`hflow`);
   - c: the rest, the Cepheid rows and the constraint rows ("Cepheid side").
   Inputs are y, L and C from the cached FITS files of section 3, the same objects as R2-RE. Cache only, no download.
-- **Cepheid-only distances.** GLS on the c rows alone, with the M⁰_B and 5 log H0 columns dropped (only SN rows carry
+- **Cepheid-only distances.** GLS on the c rows alone, with the M⁰<sub>B</sub> and 5 log H0 columns dropped (only SN rows carry
   them) and every other column with a non-zero on those rows fitted, including the 37 host distances. This gives
-  μ̂_c = G y_c. *Checks:* the design has full column rank (smallest singular value of the whitened design above 10⁻⁸
-  of the largest); every host has a Cepheid row; C_sc = 0 and C_ch = 0 (asserted exactly, item 6).
-- **Calibrator residuals.** r = y_s − A μ̂_c, with A the host-distance block of L on the s rows. The propagated
-  covariance (primary) is Σ = C_ss + A G C_cc Gᵀ Aᵀ. The cross terms vanish because C_sc = 0. This is the exact
-  covariance of y_s − A G y_c.
-- **Hubble-flow rows.** y_h with covariance C_hh and the coupling C_sh to the calibrator rows (non-zero, item 6 and
+  μ̂<sub>c</sub> = G y<sub>c</sub>. *Checks:* the design has full column rank (smallest singular value of the whitened design above 10⁻⁸
+  of the largest); every host has a Cepheid row; C<sub>sc</sub> = 0 and C<sub>ch</sub> = 0 (asserted exactly, item 6).
+- **Calibrator residuals.** r = y<sub>s</sub> − A μ̂<sub>c</sub>, with A the host-distance block of L on the s rows. The propagated
+  covariance (primary) is Σ = C<sub>ss</sub> + A G C<sub>cc</sub> Gᵀ Aᵀ. The cross terms vanish because C<sub>sc</sub> = 0. This is the exact
+  covariance of y<sub>s</sub> − A G y<sub>c</sub>.
+- **Hubble-flow rows.** y<sub>h</sub> with covariance C<sub>hh</sub> and the coupling C<sub>sh</sub> to the calibrator rows (non-zero, item 6 and
   R2-RE-NU item 3). Their mean is one free intercept, since 5 log H0 appears only on these rows. The calibrator rows
   have one free intercept M.
-- **Stacked system.** u = (r, y_h), 354 rows, with fixed effects the two intercepts. Under C its covariance is
-  W = [[Σ, C_sh], [C_hs, C_hh]] (C_ch = 0, so y_c does not enter the second block).
+- **Stacked system.** u = (r, y<sub>h</sub>), 354 rows, with fixed effects the two intercepts. Under C its covariance is
+  W = [[Σ, C<sub>sh</sub>], [C<sub>hs</sub>, C<sub>hh</sub>]] (C<sub>ch</sub> = 0, so y<sub>c</sub> does not enter the second block).
 - **SN groups.**
   - *Calibrators, from the Table 6 identities.* A host with one SN in Table 6 is one group holding all its rows. A host
     with k > 1 SNe is partitioned into exactly k groups **by identity**:
@@ -1896,33 +1896,33 @@ and it measures the power instead of guessing it. Qualifier B is expected to be 
     identification already compares them with Table 6.
     *Count check:* per-host equality with Table 6, 42 groups in all.
     A failure of either check gives label 1 ("grouping").
-  - *Hubble flow:* R2-RE-NU's main grouping, the components at correlation > 0.3, n_h = 242 recorded.
-  - Z_s (77 × 42), Z_H (77 × 37 host indicator) and Z_h (277 × n_h) are the designs.
-- **Joint REML.** J(τ_s, τ_h) is −2ℓ_R of u with covariance W + diag(τ_s² Z_s Z_sᵀ, τ_h² Z_h Z_hᵀ) and the two
-  intercepts as fixed effects. It is computed by Cholesky at 354 × 354. The calibrator–Hubble-flow coupling C_sh is
+  - *Hubble flow:* R2-RE-NU's main grouping, the components at correlation > 0.3, n<sub>h</sub> = 242 recorded.
+  - Z<sub>s</sub> (77 × 42), Z<sub>H</sub> (77 × 37 host indicator) and Z<sub>h</sub> (277 × n<sub>h</sub>) are the designs.
+- **Joint REML.** J(τ<sub>s</sub>, τ<sub>h</sub>) is −2ℓ_R of u with covariance W + diag(τ<sub>s</sub>² Z<sub>s</sub> Z<sub>s</sub>ᵀ, τ<sub>h</sub>² Z<sub>h</sub> Z<sub>h</sub>ᵀ) and the two
+  intercepts as fixed effects. It is computed by Cholesky at 354 × 354. The calibrator–Hubble-flow coupling C<sub>sh</sub> is
   included exactly.
 
 *Reproduction checks (a failure gives label 1 "reproduction").*
 - **(R1) R2-RE.** On the calibrator rows conditioned on the Hubble-flow contrasts, with host groups:
-  - r̃ = r − C_sh K(KᵀC_hhK)⁻¹Kᵀ y_h and Σ_cond = Σ − C_sh K(KᵀC_hhK)⁻¹KᵀC_hs, where K (277 × 276) is a basis of the
+  - r̃ = r − C<sub>sh</sub> K(KᵀC_hhK)⁻¹Kᵀ y<sub>h</sub> and Σ<sub>cond</sub> = Σ − C<sub>sh</sub> K(KᵀC_hhK)⁻¹KᵀC_hs, where K (277 × 276) is a basis of the
     contrasts orthogonal to the Hubble-flow intercept;
-  - the host-grouped REML of r̃ with Σ_cond must reproduce R2-RE's recorded grid `reml.grid_m2l` up to an additive
+  - the host-grouped REML of r̃ with Σ<sub>cond</sub> must reproduce R2-RE's recorded grid `reml.grid_m2l` up to an additive
     constant, within `shape.GRID_ATOL` at every grid point, and τ̂ within `shape.TAU_OBS_ATOL`.
   This is the check that Σ and the decomposition of item 6 are right on the real L and C.
-- **(R2) R2-RE-NU.** J(0, τ_h) as a function of τ_h must reproduce R2-RE-NU's recorded Stage-1 grid (`stage1.main.
-  grid_m2l`) up to a constant, within `shape.GRID_ATOL`, and the recorded τ̂_HF = 0.0142024 within
+- **(R2) R2-RE-NU.** J(0, τ<sub>h</sub>) as a function of τ<sub>h</sub> must reproduce R2-RE-NU's recorded Stage-1 grid (`stage1.main.
+  grid_m2l`) up to a constant, within `shape.GRID_ATOL`, and the recorded τ̂<sub>HF</sub> = 0.0142024 within
   `shape.TAU_OBS_ATOL`.
-- **(R0) Covariance, deterministic.** With M = S_s − A G S_c (S_s and S_c the row selectors of the s and c rows on
-  `rows_a`), ‖M C_aa Mᵀ − Σ‖ ≤ 10⁻¹⁰·‖Σ‖ (Frobenius norms), where Σ is built independently from its formula
+- **(R0) Covariance, deterministic.** With M = S<sub>s</sub> − A G S<sub>c</sub> (S<sub>s</sub> and S<sub>c</sub> the row selectors of the s and c rows on
+  `rows_a`), ‖M C<sub>aa</sub> Mᵀ − Σ‖ ≤ 10⁻¹⁰·‖Σ‖ (Frobenius norms), where Σ is built independently from its formula
   above. This is the check of the propagated covariance.
-- **(R3) Propagation, code consistency only.** Three full-system null mocks, y = K_C ε with ε =
+- **(R3) Propagation, code consistency only.** Three full-system null mocks, y = K<sub>C</sub> ε with ε =
   `default_rng(1_340_000 + i).standard_normal(3489)`, i = 0, 1, 2. The residual r computed through the Cepheid-only
-  GLS must equal M K_C ε within 10⁻¹⁰. It checks that the residual code and M agree, not the covariance (R0 does).
+  GLS must equal M K<sub>C</sub> ε within 10⁻¹⁰. It checks that the residual code and M agree, not the covariance (R0 does).
 
 *The labelled quantity.* The common-τ test:
-- **D = min_τ J(τ, τ) − min_{τ_s, τ_h} J(τ_s, τ_h).** The two-scale minimum is taken as the smallest of the 2D
+- **D = min_τ J(τ, τ) − min_{τ<sub>s</sub>, τ<sub>h</sub>} J(τ<sub>s</sub>, τ<sub>h</sub>).** The two-scale minimum is taken as the smallest of the 2D
   refined value, the 2D grid value and the common-τ minimum, so D ≥ 0.
-- *Minimisation.* Grid 0, 0.01, …, 0.30 mag for τ (1D) and for (τ_s, τ_h) (31 × 31). Then a bounded refinement from
+- *Minimisation.* Grid 0, 0.01, …, 0.30 mag for τ (1D) and for (τ<sub>s</sub>, τ<sub>h</sub>) (31 × 31). Then a bounded refinement from
   the grid minimum: `minimize_scalar` "bounded" with xatol 10⁻⁵ in 1D, and L-BFGS-B in 2D on [0, 0.30]². The **refined**
   minimum is used, or the grid minimum if the refinement fails or is worse.
 - *Bound.* On the data, a minimiser within 10⁻³ of 0.30 gives label 1 ("bound"). Mocks use the same refinement
@@ -1933,24 +1933,24 @@ and it measures the power instead of guessing it. Qualifier B is expected to be 
   not change the main label.
 - D has one degree of freedom (two scales against one). D ≥ 4 is about the 5% level for a χ² with one dof, before the
   boundary correction; the mocks calibrate it.
-- *Reported with D:* the joint minimiser (τ̂_s, τ̂_h) and the common τ̂; the separate profiles of τ_s (with τ_h
-  profiled) and of τ_h; the coupling size, D computed without C_sh (block-diagonal W), reported only; and D with τ_s
-  on host groups (Z_H) instead of SN groups, for comparison with item 7.
-- *Sensitivities (reported only):* Σ = C_ss (Cepheid distances treated as exact); and R2-RE's full-system GLS
-  distances with Σ = C_ss (T-066's original wording; these distances partly fit the SN rows, so this variant is
+- *Reported with D:* the joint minimiser (τ̂<sub>s</sub>, τ̂<sub>h</sub>) and the common τ̂; the separate profiles of τ<sub>s</sub> (with τ<sub>h</sub>
+  profiled) and of τ<sub>h</sub>; the coupling size, D computed without C<sub>sh</sub> (block-diagonal W), reported only; and D with τ<sub>s</sub>
+  on host groups (Z<sub>H</sub>) instead of SN groups, for comparison with item 7.
+- *Sensitivities (reported only):* Σ = C<sub>ss</sub> (Cepheid distances treated as exact); and R2-RE's full-system GLS
+  distances with Σ = C<sub>ss</sub> (T-066's original wording; these distances partly fit the SN rows, so this variant is
   biased towards less scatter).
 
 *Known-answer check (computed before the data's D; the mocks use only W, the designs and the seeds).* Mocks of the
-stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky factor of W.
-- **Draws.** ε_s = `default_rng(1_300_000 + s).standard_normal(354)`, b_s,cal = `default_rng(1_310_000 + s)
-  .standard_normal(42)`, b_s,hf = `default_rng(1_320_000 + s).standard_normal(n_h)`, b_s,host = `default_rng(1_330_000
+stacked system u<sub>s</sub> = intercepts + K<sub>W</sub> ε<sub>s</sub> + Z b, with K<sub>W</sub> the lower Cholesky factor of W.
+- **Draws.** ε<sub>s</sub> = `default_rng(1_300_000 + s).standard_normal(354)`, b<sub>s,cal</sub> = `default_rng(1_310_000 + s)
+  .standard_normal(42)`, b_s,hf = `default_rng(1_320_000 + s).standard_normal(n<sub>h</sub>)`, b_s,host = `default_rng(1_330_000
   + s).standard_normal(37)`, s = 0, …, 199. The Hubble-flow rows of every mock are simulated; no y of any row is read.
 - **Injections.**
-  - **(N3) common scale τ = 0.03:** 0.03 · b_cal on Z_s and 0.03 · b_hf on Z_h. 0.03 is the common minimiser
+  - **(N3) common scale τ = 0.03:** 0.03 · b<sub>cal</sub> on Z<sub>s</sub> and 0.03 · b<sub>hf</sub> on Z<sub>h</sub>. 0.03 is the common minimiser
     foreseeable from item 7.
   - **(N5) common τ = 0.05:** the same draws scaled by 0.05.
-  - **(P) power:** 0.0767 · b_cal on Z_s and 0.0142024 · b_hf on Z_h (R2-RE's and R2-RE-NU's scales).
-  - **(H) per-host:** 0.0767 · b_host on Z_H and 0.0142024 · b_hf on Z_h (for qualifier B).
+  - **(P) power:** 0.0767 · b<sub>cal</sub> on Z<sub>s</sub> and 0.0142024 · b<sub>hf</sub> on Z<sub>h</sub> (R2-RE's and R2-RE-NU's scales).
+  - **(H) per-host:** 0.0767 · b<sub>host</sub> on Z<sub>H</sub> and 0.0142024 · b<sub>hf</sub> on Z<sub>h</sub> (for qualifier B).
 - **Pass rule and the critical value c, fixed now.**
   - (a) The fraction with D ≥ 4 is at most 0.25 under (N3) and under (N5). About 0.05 is expected.
   - **The critical value c** (defined here once; every later use refers to it): c = 4, unless the larger of the two
@@ -1972,19 +1972,19 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
 4. **"consistent with a common SN-side scatter"**: D < c.
 
 *Qualifier B (within hosts), unchanged in substance, with the corrected grouping.*
-- **Model.** On the calibrator rows conditioned on the Hubble-flow contrasts (r̃, Σ_cond), with Σ_cond and r̃ built
-  with the Hubble-flow covariance C_hh + τ_h² Z_h Z_hᵀ at τ_h = `csn_tau_hf_ref` (0.0142024), in the data and in the
+- **Model.** On the calibrator rows conditioned on the Hubble-flow contrasts (r̃, Σ<sub>cond</sub>), with Σ<sub>cond</sub> and r̃ built
+  with the Hubble-flow covariance C<sub>hh</sub> + τ<sub>h</sub>² Z<sub>h</sub> Z<sub>h</sub>ᵀ at τ<sub>h</sub> = `csn_tau_hf_ref` (0.0142024), in the data and in the
   mocks alike:
-  V(τ_H, τ_W) = Σ_cond + τ_H² Z_H Z_Hᵀ + τ_W² Z_s Z_sᵀ. In single-SN hosts τ_H and τ_W are confounded; τ_W is
+  V(τ<sub>H</sub>, τ<sub>W</sub>) = Σ<sub>cond</sub> + τ<sub>H</sub>² Z<sub>H</sub> Z<sub>H</sub>ᵀ + τ<sub>W</sub>² Z<sub>s</sub> Z<sub>s</sub>ᵀ. In single-SN hosts τ<sub>H</sub> and τ<sub>W</sub> are confounded; τ<sub>W</sub> is
   identified only through the four multi-SN hosts.
-- **Profile.** −2ℓ_R on the grid τ_H, τ_W ∈ {0, 0.01, …, 0.30}. p(τ_W) is the minimum over τ_H. The 68% interval is
+- **Profile.** −2ℓ_R on the grid τ<sub>H</sub>, τ<sub>W</sub> ∈ {0, 0.01, …, 0.30}. p(τ<sub>W</sub>) is the minimum over τ<sub>H</sub>. The 68% interval is
   where p exceeds its minimum by 1, with endpoints by linear interpolation between grid points. The lower end is 0 if
   p(0) is within 1 of the minimum; the upper end is "> 0.30" if not reached.
 - **Values, in this order:**
-  - **B1 "within-host SN excess"**: the lower end of τ_W's interval is above 0.
+  - **B1 "within-host SN excess"**: the lower end of τ<sub>W</sub>'s interval is above 0.
   - **B2 "no within-host SN excess of R2-RE's size"**: the lower end is 0 and the upper end is below 0.0767.
   - **B3 "not identifiable"** otherwise.
-- **Calibration rule.** If B1 occurs in more than **25%** of the (H) mocks, where the true τ_W is 0, B is reported as
+- **Calibration rule.** If B1 occurs in more than **25%** of the (H) mocks, where the true τ<sub>W</sub> is 0, B is reported as
   **"not identifiable (calibration)"** whatever the data give. 25% matches pass rule (a): the nominal rate of a lower
   end above 0 at the boundary (χ̄² mixture) is about 16%.
 
@@ -1993,7 +1993,7 @@ stacked system u_s = intercepts + K_W ε_s + Z b, with K_W the lower Cholesky fa
 - D ≥ 4 is the usual 2σ level, with one dof. Its actual false-positive rate under this design is measured by (N3) and
   (N5), and 0.25 tolerates a rate well above nominal before the test is called uncalibrated.
 - 0.50 in (b) asks that a difference of R2-RE-against-R2-RE-NU size be detected at least half the time.
-- 0.0767 in B2 is R2-RE's τ̂. In the identity rule, Table 6's m⁰_B are averages over exactly these rows (note d), so the
+- 0.0767 in B2 is R2-RE's τ̂. In the identity rule, Table 6's m⁰<sub>B</sub> are averages over exactly these rows (note d), so the
   correct partition matches to rounding (about 0.0005 mag): 0.005 mag allows for Table 6's printed precision, and
   requiring the next-best partition to fail that same tolerance makes sure exactly one partition is consistent with
   Table 6. A wider margin (0.01, the round-2 draft) would reject N5468's correct partition (next-best 0.009).
@@ -2073,26 +2073,26 @@ verdict, label, reading or statement of R2 through R2-RE-SN, and R2-RE's row sta
 
 *Seen before this addendum.* Everything in sections 5–7 and log.md; in particular R2-RE-SN's record
 (`r2_re_sn.json`: D = 2.072, its mocks), the referee's rescaling table and leave-one-host-out values (section 5,
-R2-RE-SN, and section 6, R2-RE-SN points 2–3), R2-RE-D's N5584 offset δ̂ = 0.33634 mag and τ̂_N = 0.0313714 (`r2_re_d.json` `recorded`). No rescaled,
+R2-RE-SN, and section 6, R2-RE-SN points 2–3), R2-RE-D's N5584 offset δ̂ = 0.33634 mag and τ̂<sub>N</sub> = 0.0313714 (`r2_re_d.json` `recorded`). No rescaled,
 leave-one-out or one-offset-host fit has been computed by our code.
 
-*Design.* Everything is R2-RE-SN's stacked system u = (r, y_h) (354 rows), its groups (42 calibrator SN groups,
-242 Hubble-flow groups), its J(τ_s, τ_h) and its D with the same grid (0, 0.01, …, 0.30), refinement and bound rule
+*Design.* Everything is R2-RE-SN's stacked system u = (r, y<sub>h</sub>) (354 rows), its groups (42 calibrator SN groups,
+242 Hubble-flow groups), its J(τ<sub>s</sub>, τ<sub>h</sub>) and its D with the same grid (0, 0.01, …, 0.30), refinement and bound rule
 (`csn.minimise_d`). Cache only; no download.
-- **(a) Rescaling grid.** With Prop = Σ − C_ss (the propagated Cepheid term), the scaled covariance is
-  Σ' = b·C_ss + a·Prop, C_sh' = √(bc)·C_sh, C_hh' = c·C_hh, for a ∈ {0.5, 1, 1.5, 2, 3}, b ∈ {0.8, 1, 1.2},
+- **(a) Rescaling grid.** With Prop = Σ − C<sub>ss</sub> (the propagated Cepheid term), the scaled covariance is
+  Σ' = b·C<sub>ss</sub> + a·Prop, C<sub>sh</sub>' = √(bc)·C<sub>sh</sub>, C<sub>hh</sub>' = c·C<sub>hh</sub>, for a ∈ {0.5, 1, 1.5, 2, 3}, b ∈ {0.8, 1, 1.2},
   c ∈ {0.9, 1, 1.1} (45 points; the referee's one-at-a-time values lie on the axes). Scaling the coupling by √(bc)
   keeps W' positive definite (W' = diag(√b, √c) W₀ diag(√b, √c) plus a·Prop, with W₀ the (s, h) block of C).
   Readouts: D and the minimisers at every point; the number of points with D ≥ 4; the smallest and largest D; D
   along each axis with the other two factors at 1.
 - **(b) Leave one host out (data).** For each of the 37 hosts, D with that host's calibrator rows removed (rows
-  of Σ, C_sh and Z_s; groups that become empty are dropped), at a = b = c = 1. Readouts: D without N5584, and the
+  of Σ, C<sub>sh</sub> and Z<sub>s</sub>; groups that become empty are dropped), at a = b = c = 1. Readouts: D without N5584, and the
   smallest and largest D without any other host.
-- **(c) Mocks.** R2-RE-SN's draws (ε, b_cal, b_hf from `csn_mock_seeds` eps, cal, hf; s = 0, …, 199), no y read.
+- **(c) Mocks.** R2-RE-SN's draws (ε, b<sub>cal</sub>, b<sub>hf</sub> from `csn_mock_seeds` eps, cal, hf; s = 0, …, 199), no y read.
   Injections:
-  - **(P)** R2-RE-SN's power injection, unchanged (0.0767 on Z_s, 0.0142024 on Z_h);
-  - **(O14)** δ̂ = 0.33634 added to every N5584 calibrator row, plus a common per-SN scale 0.0142024 on Z_s and Z_h;
-  - **(O31)** δ̂ on N5584 as in (O14), plus a common per-SN scale 0.0313714 (R2-RE-D's τ̂_N) on Z_s and Z_h.
+  - **(P)** R2-RE-SN's power injection, unchanged (0.0767 on Z<sub>s</sub>, 0.0142024 on Z<sub>h</sub>);
+  - **(O14)** δ̂ = 0.33634 added to every N5584 calibrator row, plus a common per-SN scale 0.0142024 on Z<sub>s</sub> and Z<sub>h</sub>;
+  - **(O31)** δ̂ on N5584 as in (O14), plus a common per-SN scale 0.0313714 (R2-RE-D's τ̂<sub>N</sub>) on Z<sub>s</sub> and Z<sub>h</sub>.
   For each mock: D and D_(−N5584) (N5584's rows removed as in (b)). A mock with a bound-rule hit in either is
   counted, reported and left out of that injection's readouts.
   Readouts per injection: the 5/50/95% quantiles of D, of D_(−N5584) and of their difference; the fraction of
@@ -2120,7 +2120,7 @@ For (a): if D ≥ 4 at some grid points and D < 4 at others, the reading adds "R
 normalisation within the scanned range"; otherwise "D stays on one side of 4 over the scanned range".
 
 *Expected outcome (stated now; corrected after gate-1 review).* From the referee's numbers, D_(−N5584) ≈ 0 in the
-data (0.000, with τ̂_s 0.015 against τ̂_h 0.013, so possibly exactly 0 or about 10⁻⁴–10⁻³). Under (O14)/(O31)
+data (0.000, with τ̂<sub>s</sub> 0.015 against τ̂<sub>h</sub> 0.013, so possibly exactly 0 or about 10⁻⁴–10⁻³). Under (O14)/(O31)
 D_(−N5584) should sit near zero with a large point mass there, so a data value of 0 is likely inside. Under (P)
 D_(−N5584) is spread like R2-RE-SN's (P) D, whose point mass at 0 is about 4.5% (an approximation: D_(−N5584) is a
 different statistic, with one host fewer): a data value of exactly 0 then has a mid-rank percentile of about 0.02
@@ -2167,21 +2167,21 @@ of any mock, has been computed by our code.
 R2-RE-SN (`csn.minimise_d`, grid 0…0.30, refinement, bound rule) and M(u) = min over the 37 hosts h of D_(−h)(u), D
 with host h's calibrator rows removed as in R2-RE-SN-SC (b); h*(u) is the minimising host (ties: the first in the
 host order). For the data, D and every D_(−h) must reproduce R2-RE-SN-SC's record (`data.D` and `loo.hosts`) within
-10⁻⁶ (check J1); M_data and h*_data follow from them (expected 0.0003 and N5584). The data's joint region is
-R = {D ≥ D_data − 10⁻⁶ and M ≤ M_data + 10⁻⁶}: at least as large a D and at least as clean a single-host removal,
+10⁻⁶ (check J1); M<sub>data</sub> and h*_data follow from them (expected 0.0003 and N5584). The data's joint region is
+R = {D ≥ D<sub>data</sub> − 10⁻⁶ and M ≤ M<sub>data</sub> + 10⁻⁶}: at least as large a D and at least as clean a single-host removal,
 with the host chosen by the sample itself.
 
-*Injections* (500 mocks each, s = 0, …, 499; R2-RE-SN's draws ε, b_cal, b_hf from `csn_mock_seeds` eps, cal, hf with
+*Injections* (500 mocks each, s = 0, …, 499; R2-RE-SN's draws ε, b<sub>cal</sub>, b<sub>hf</sub> from `csn_mock_seeds` eps, cal, hf with
 seed base + s, shared by all injections as common random numbers; for s < 200 they are the draws of R2-RE-SN and
 R2-RE-SN-SC):
-- **(P)** diffuse, R2-RE-SN's power injection unchanged: 0.0767 on Z_s (per calibrator SN group), 0.0142024 on Z_h.
+- **(P)** diffuse, R2-RE-SN's power injection unchanged: 0.0767 on Z<sub>s</sub> (per calibrator SN group), 0.0142024 on Z<sub>h</sub>.
   For s < 200 its D must reproduce R2-RE-SN's recorded D within 2·10⁻⁶ (check J2).
 - **(PT)** heavy-tailed diffuse: per calibrator SN group a Student-t offset with ν = 4 (R2-RE-GT's tail weight
-  `gt_nu`), scaled to the same variance as (P) (scale 0.0767·√((ν−2)/ν)); b_cal / √(g/ν) with g ~ χ²_ν per group from
-  `default_rng(1_350_000 + s)`; Z_h as (P).
+  `gt_nu`), scaled to the same variance as (P) (scale 0.0767·√((ν−2)/ν)); b<sub>cal</sub> / √(g/ν) with g ~ χ²<sub>ν</sub> per group from
+  `default_rng(1_350_000 + s)`; Z<sub>h</sub> as (P).
 - **(OR)** one offset host, not placed on N5584: a host j drawn uniformly from the 37, |δ| uniform in [0.2, 0.5] mag with a random
   sign, all from `default_rng(1_360_000 + s)` (in that order: j, |δ|, sign); δ added to every calibrator row of host
-  j, plus the common per-SN scale 0.0142024 on Z_s and Z_h (R2-RE-SN's Hubble-flow scale, as (O14)). The δ range was
+  j, plus the common per-SN scale 0.0142024 on Z<sub>s</sub> and Z<sub>h</sub> (R2-RE-SN's Hubble-flow scale, as (O14)). The δ range was
   chosen knowing δ̂ = 0.336 (disclosed); the readouts also give the count in R by |δ| band ([0.2, 0.3), [0.3, 0.4),
   [0.4, 0.5]) and by sign, and r per band (reported next to the pooled r). (OR)'s background scatter is only the
   Hubble-flow scale, against (P)'s 0.0767: r compares one offset host on a clean background with diffuse scatter of
@@ -2192,13 +2192,13 @@ left out, the record is "not evaluable (bound exclusions)" (gate 1: dropping the
 checked as each (P) mock with s < 200 finishes, and the run stops at the first deviation.
 
 *Readouts per injection.* n included; k = the number of included mocks in R; the frequency f = (k + 0.5)/(n + 1)
-(Jeffreys); the 5/50/95% quantiles of D and of M; the zero mass of M (≤ 10⁻⁶); the mid-rank percentiles of D_data
-and M_data; for (OR) the fraction of included mocks whose offset host's own removal attains M (D_(−j) ≤ M + 10⁻⁶; several
+(Jeffreys); the 5/50/95% quantiles of D and of M; the zero mass of M (≤ 10⁻⁶); the mid-rank percentiles of D<sub>data</sub>
+and M<sub>data</sub>; for (OR) the fraction of included mocks whose offset host's own removal attains M (D_(−j) ≤ M + 10⁻⁶; several
 removals often tie at 0, so the first minimiser h* understates it; both are reported). The ratio of region
-frequencies r = f_OR / max(f_P, f_PT) (a likelihood ratio for the event R, not for the full data).
+frequencies r = f<sub>OR</sub> / max(f<sub>P</sub>, f<sub>PT</sub>) (a likelihood ratio for the event R, not for the full data).
 
 *Reading, fixed now (reported, non-decisive; the first that applies).*
-1. k_OR < 10 and k_P < 10 and k_PT < 10: "the data's joint pattern is rare under every injection".
+1. k<sub>OR</sub> < 10 and k<sub>P</sub> < 10 and k<sub>PT</sub> < 10: "the data's joint pattern is rare under every injection".
 2. r ≥ 10: "the joint pattern favours one offset host over diffuse calibrator scatter".
 3. 3 ≤ r < 10: "the joint pattern mildly favours one offset host".
 4. 1/3 < r < 3: "the joint pattern does not separate one offset host from diffuse scatter".
@@ -2208,8 +2208,8 @@ outside this test.
 
 *Secondary (reported, no reading): a data-weighted normalisation scan.* Over R2-RE-SN-SC's 45 grid points (a, b, c),
 weights w ∝ exp(−½[Δm2l + ΔQ(a)]), with m2l the stack's −2ℓ_R at the two-scale optimum (`m2l_two` in
-`r2_re_sn_sc.json`) and Q(a) = χ²_C/a + n_C·ln a the Cepheid-side term of a uniform rescaling of the propagated
-Cepheid covariance, using R1's full-ladder χ² = 3,552.76 and dof = 3,445 (`r1.json`) as χ²_C and n_C (an
+`r2_re_sn_sc.json`) and Q(a) = χ²<sub>C</sub>/a + n<sub>C</sub>·ln a the Cepheid-side term of a uniform rescaling of the propagated
+Cepheid covariance, using R1's full-ladder χ² = 3,552.76 and dof = 3,445 (`r1.json`) as χ²<sub>C</sub> and n<sub>C</sub> (an
 approximation: R1's χ² covers the whole ladder, not only the propagated part). Readouts: the weighted mean of D, the
 weight on D ≥ 4 and on D < 1, the point of largest weight; the same with the stack term only (ΔQ = 0). Records only,
 no fit. These values follow from records already in hand, so this is not a pre-registered test: gate 1 computed them
@@ -2221,10 +2221,10 @@ on where the grid stops, and the Cepheid term pins a to 1 (ΔQ about 1,165 at a 
 242 groups); J1; J2; R2-RE-SN-SC's record must be the formal evaluated one. Bound: if the data's D or D_(−h*) hits
 the bound, "not evaluable (bound)".
 
-*Expected outcome (stated now).* M_data = 0.0003 with h* = N5584. Under (P) the region should be rare (SC: 0 of 200
-for the looser N5584-only pattern; referee 0 of 83 with the smallest removal): k_P about 0–3. Under (PT) a single
-heavy-tailed SN group can mimic one offset host: k_PT perhaps 3–15. Under (OR) offsets near 0.2 mag or of negative
-sign on hosts with few rows will often not give D ≥ 2.07: k_OR perhaps 20–60. So r is most likely 3–20, between
+*Expected outcome (stated now).* M<sub>data</sub> = 0.0003 with h* = N5584. Under (P) the region should be rare (SC: 0 of 200
+for the looser N5584-only pattern; referee 0 of 83 with the smallest removal): k<sub>P</sub> about 0–3. Under (PT) a single
+heavy-tailed SN group can mimic one offset host: k<sub>PT</sub> perhaps 3–15. Under (OR) offsets near 0.2 mag or of negative
+sign on hosts with few rows will often not give D ≥ 2.07: k<sub>OR</sub> perhaps 20–60. So r is most likely 3–20, between
 readings 2 and 3; reading 4 if (PT) mimics well.
 
 *Runtime.* 38 D per mock (D and 37 removals), about 0.6 s each (R2-RE-SN-SC: 1,281 D in 793 s): about 23 s per mock,
@@ -2254,8 +2254,8 @@ the weighted scan; R2-RE-SN-SC's post-hoc paragraph gains a pointer.
 | L (equation matrix, 3492 × 47) | `https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/SH0ES_Data/alll_shoes_ceph_topantheonwt6.0_112221.fits` | whole file via `ctx.http`; assert shape | 0.66 MB (about 0.69 × 10⁶ bytes; exact size recorded in the provenance) |
 | y (data vector, 3492) | same folder, `ally_shoes_ceph_topantheonwt6.0_112221.fits` | whole file via `ctx.http`; assert shape | 17 kB (about 1.7 × 10⁴ bytes; exact size recorded in the provenance) |
 | Authors' least-squares solution | same folder, `lstsq_results.txt` | 47 rows "value error" | 0.7 kB |
-| R22 Table 6 (42 SNe: host, SN, m⁰_B, μ_Ceph) | typed into `run.py` from arXiv:2112.04510 (PDF p. 30) | host-identification checks | 42 rows |
-| CCHP Table 2 (JWST TRGB μ and σ_T; 10 hosts, 11 SNe) | typed into `run.py` from arXiv:2408.06153 v3 | R3 | 11 rows |
+| R22 Table 6 (42 SNe: host, SN, m⁰<sub>B</sub>, μ<sub>Ceph</sub>) | typed into `run.py` from arXiv:2112.04510 (PDF p. 30) | host-identification checks | 42 rows |
+| CCHP Table 2 (JWST TRGB μ and σ<sub>T</sub>; 10 hosts, 11 SNe) | typed into `run.py` from arXiv:2408.06153 v3 | R3 | 11 rows |
 
 Total about 47.2 MiB: under the 200 MB study budget, and the largest file is under the 50 MiB
 single-download limit. `ctx.http` follows the media.githubusercontent.com redirect; if an LFS
@@ -2266,11 +2266,11 @@ exhausted (size or hash mismatch), the run stops. No TAP queries.
 
 **Parameter order** (R22 Eq. 6; checked against `lstsq_results.txt` in plan 012): columns 0–36 are
 the host distance moduli μ₀,i in R22 Table 6 order (alphabetical: M101, M1337, N0105, …, U9391),
-then ΔμN4258 (37), M^W_H,1 (38), ΔμLMC (39), μM31 (40), b_W (41), M⁰_B (42), Z_W (43), an extra
+then ΔμN4258 (37), M^W_H,1 (38), ΔμLMC (39), μM31 (40), b<sub>W</sub> (41), M⁰<sub>B</sub> (42), Z<sub>W</sub> (43), an extra
 parameter (44; 0.00000 in the file), zp (45; R22 section 4.2: "the difference between the ground
 and HST zeropoints", carried by ground-based Cepheid rows and constrained by "0 = zp ± σgrnd") and
 5 log H0 (46). In R22 Eq. 6 the anchors enter as external-constraint rows: y = M^W_H,1,HST
-(−5.810, σ 0.054) and y = M^W_H,1,Gaia (−5.903, σ 0.024) for the Milky Way (R22 Table 4), and
+(−5.810, σ 0.054) and y = M^W<sub>H,1,Gaia</sub> (−5.903, σ 0.024) for the Milky Way (R22 Table 4), and
 rows y = 0 for ΔμN4258, ΔμLMC and zp; the NGC 4258 and LMC Cepheid rows carry
 y = m − μ₀,anchor and a +1 in their Δμ column. There are no per-Cepheid Milky Way rows.
 
@@ -2291,14 +2291,14 @@ count is asserted.
 
 **Host identification (structural checks; all required).** (i) 77 calibrator rows, every host
 column 0–36 having at least one; (ii) within each host, every SN row's y is within
-`sn_match_tol` = 0.15 mag of some Table 6 m⁰_B of that host, and every Table 6 SN of that host is
+`sn_match_tol` = 0.15 mag of some Table 6 m⁰<sub>B</sub> of that host, and every Table 6 SN of that host is
 matched by at least one row (the tolerance is wider than the Table 6 errors, 0.07–0.20 mag,
 because Table 6 note d gives a simple average over surveys while each row is one survey's light
 curve). In hosts with several SNe (N1448, N3147, N5468, N5643) rows are matched to the host, not
 to individual SNe; no criterion needs a per-SN assignment (R2 and R4 select by host; R3 uses one
 TRGB distance per host). Check (ii) validates host membership only: the 77 light-curve rows are
 not expected to map one-to-one onto the 42 SNe, and several rows may match the same SN. (iii) Each host's fitted μ₀,i in the baseline fit within
-3σ_Ceph + 0.02 mag of Table 6 μ_Ceph (column a; Table 6 prints no full-fit distance: column a
+3σ_Ceph + 0.02 mag of Table 6 μ<sub>Ceph</sub> (column a; Table 6 prints no full-fit distance: column a
 excludes that host's SNe and column b all SNe, so the 3σ allowance also covers the pull of the
 host's own SNe). (iv) Each host's Cepheid row count (rows with a non-zero in that host column and
 in column 38) within 2 of R22 Table 3's "fit" count (e.g. M101 259, N1448 73, N5643 251; 2149 in
@@ -2328,31 +2328,31 @@ Validated by the R2 anchor target (shift and σ).
 
 **Host step.** From the NGC 4258-only system, drop every row with a non-zero in a host column
 outside the CCHP set {M101, N1365, N2442, N3972, N4038, N4424, N4536, N4639, N5643, N7250}
-(the Cepheids and SNe of the other 27 hosts); anchor and Hubble-flow rows are kept. Δ_h and σ_h
+(the Cepheids and SNe of the other 27 hosts); anchor and Hubble-flow rows are kept. Δ<sub>h</sub> and σ<sub>h</sub>
 as in section 2, from `infer.gls(..., return_estimator=True)`.
 
-**R3 joint estimator.** z = (y, t), where t has exactly 10 entries, one μ_TRGB per host from CCHP
+**R3 joint estimator.** z = (y, t), where t has exactly 10 entries, one μ<sub>TRGB</sub> per host from CCHP
 Table 2 (Table 2 lists SNe, so it prints N5643's single host distance twice, for 2013aa and
-2017cbv; that is one measurement and enters t once). Cov(z): the y block is C; the t block is diag(σ_T²) plus
-0.025² + σ_m² on every entry, where 0.025 mag is the TRGB tip measurement in NGC 4258 and σ_m² is
+2017cbv; that is one measurement and enters t once). Cov(z): the y block is C; the t block is diag(σ<sub>T</sub>²) plus
+0.025² + σ<sub>m</sub>² on every entry, where 0.025 mag is the TRGB tip measurement in NGC 4258 and σ<sub>m</sub>² is
 the maser row's variance in C (R22's 0.032 mag), both fully correlated across hosts
-(arXiv:2408.06153 sections V, VII.2 and X; we read Table 2's σ_T as excluding these zero-point
+(arXiv:2408.06153 sections V, VII.2 and X; we read Table 2's σ<sub>T</sub> as excluding these zero-point
 terms, since CCHP section X adds them separately "for each SN Ia-host distance average"). The y–t
-block is zero except Cov(t_i, maser row) = k·c·σ_m², where k is the maser row's column-37 entry and
+block is zero except Cov(t_i, maser row) = k·c·σ<sub>m</sub>², where k is the maser row's column-37 entry and
 c the NGC 4258 Cepheid rows' column-37 entry (both must be ±1, else R3 is not evaluable). Derivation:
 a maser modulus too high by ε makes every t_i too high by ε, the fitted ΔμN4258 low by ε through
 the NGC 4258 Cepheid rows (y = m − μ₀,N4258, coefficient c), and the maser row's error k·c·ε; with
-k = c = +1 the cross term is +σ_m².
+k = c = +1 the cross term is +σ<sub>m</sub>².
 Both estimators are written as linear maps on the full z (length 3492 + 10).
-H0,SH0ES comes from the host-step subsystem: its coefficient vector b_S is e_Hᵀ A_sub placed on that
-subsystem's y rows, zero elsewhere (A_sub from `infer.gls(..., return_estimator=True)`, e_H the
+H0,SH0ES comes from the host-step subsystem: its coefficient vector b<sub>S</sub> is e<sub>H</sub>ᵀ A<sub>sub</sub> placed on that
+subsystem's y rows, zero elsewhere (A<sub>sub</sub> from `infer.gls(..., return_estimator=True)`, e<sub>H</sub> the
 5 log H0 row). H0,CCHP is a GLS on the same subsystem with the 10 hosts' Cepheid rows removed and
 the 10 rows μ₀,i = t_i added (L rows with a single 1 in host column i), weighted by the matching
 sub-block of Cov(z) (C for the y rows, the t block, and the y–t cross term): its coefficient vector
-b_C is e_Hᵀ A_CCHP placed on those y rows and the t entries, zero elsewhere. Then
-d = bᵀz with b = b_S − b_C, and σ_d² = bᵀ Cov(z) b exactly; this includes their covariance through
-the shared y rows (anchors, SNe, Hubble flow) and the maser cross term. σ_d is indicative only
-(section 2). The per-host Δμ_i use the same construction (b for μ₀,i of the SH0ES fit minus e_i on t). Sensitivity (reported only): d
+b<sub>C</sub> is e<sub>H</sub>ᵀ A_CCHP placed on those y rows and the t entries, zero elsewhere. Then
+d = bᵀz with b = b<sub>S</sub> − b<sub>C</sub>, and σ<sub>d</sub>² = bᵀ Cov(z) b exactly; this includes their covariance through
+the shared y rows (anchors, SNe, Hubble flow) and the maser cross term. σ<sub>d</sub> is indicative only
+(section 2). The per-host Δμ<sub>i</sub> use the same construction (b for μ₀,i of the SH0ES fit minus e<sub>i</sub> on t). Sensitivity (reported only): d
 and the CCHP-side H0 with the t-block zero-point terms removed.
 
 **R4.** Random host subsets as in section 2, on the NGC 4258-only system, one GLS per draw.
@@ -2375,8 +2375,8 @@ The 2024 paper's numbers use newer data (SMC anchor, more Cepheids) and its Eq. 
 hence the 0.02 mag allowance in R2. R3's covariance omits SN-photometry differences between the
 two analyses: CCHP's 69.29 uses the same Pantheon+ magnitudes inside the R22 framework (Table 5
 note d), so this term is expected to be small. Our CCHP-side estimate fits all 77 light-curve rows
-of the 11 SNe with C, whereas CCHP applied one peak m_B per SN to R22's NGC 4258 fit (fit 10,
-M_B = −19.269); the 0.02 mag "matched" tolerance in R3 is the guard for this difference.
+of the 11 SNe with C, whereas CCHP applied one peak m<sub>B</sub> per SN to R22's NGC 4258 fit (fit 10,
+M<sub>B</sub> = −19.269); the 0.02 mag "matched" tolerance in R3 is the guard for this difference.
 
 > **Dated note (2026-11-14, before any data were fetched).** Transcribing R22 Table 3 from the
 > rendered PDF table showed that its per-host "fit" counts sum to 2149, while the printed
@@ -2393,10 +2393,10 @@ M_B = −19.269); the 0.02 mag "matched" tolerance in R3 is the guard for this d
 > (ii)–(iv) (`scipy.optimize.linear_sum_assignment`), accepted only if every matched edge passes
 > (ii)–(iv), checks (i) and the Cepheid total pass, and check (v) finds no alternative matching
 > that changes the CCHP set. In this amended labelling, check (ii) compares the mean of a column's
-> SN rows with the mean of the host's Table 6 m⁰_B (tolerance unchanged, 0.15 mag): Table 6 note d
-> says its m⁰_B is a simple average over surveys, and a per-row comparison failed for one host only
+> SN rows with the mean of the host's Table 6 m⁰<sub>B</sub> (tolerance unchanged, 0.15 mag): Table 6 note d
+> says its m⁰<sub>B</sub> is a simple average over surveys, and a per-row comparison failed for one host only
 > (N1015: rows 13.499, 13.124, 13.427 against 13.350; their mean is 13.350). Ties among compatible
-> labellings are broken by the smallest summed |μ_fit − μ_Ceph(a)|/σ(a) (implemented as a tiny
+> labellings are broken by the smallest summed |μ<sub>fit</sub> − μ<sub>Ceph</sub>(a)|/σ(a) (implemented as a tiny
 > cost, far below 1, added to every compatible edge). The relabelling uses only SN magnitudes, Cepheid counts and host
 > distances, never an H0 result. Results under it are reported separately and labelled
 > "amended (post-data labelling)". The decision criteria and tolerances of section 2 are unchanged;
@@ -2414,14 +2414,14 @@ passed; page: [`web/index.html`](web/index.html); numbers in `results/*.json`).
 | R1 secondary: R22 printed baseline | 5 log H0 = 9.3179 ± 0.0299 (H0 73.04); χ²/dof = 3552.8/3445 = 1.031 | 9.318 (73.04); 1.03 | matches |
 | R2 anchor step | −0.0184 mag; σ(5 log H0) 0.0461 | −0.0158 ± 0.005; 0.0461 ± 15% | **reproduced** |
 | R2 host step, pre-registered labelling | — | — | **not evaluable** (host identification) |
-| R2 host step, amended labelling | Δ_h = −0.0730 ± 0.0331 mag (−2.21σ); H0 72.42 → 70.03 | −0.0405 ± (2σ + 0.02) | significantly lowers H0, by the size the paper reports — **amended, post-data** (labelling and check (ii) changed); 2.2σ with C-propagated errors, about 1.7σ on the random-subset scale (itself uncertain) |
-| **R2-RE host step (headline since 2026-11-16)** | Δ_h' = −0.0618 ± 0.0404 mag (z' = −1.53) with τ̂ = 0.077 mag | R2's table | **no host-selection effect detected** — amended labelling; see the R2-RE subsection |
+| R2 host step, amended labelling | Δ<sub>h</sub> = −0.0730 ± 0.0331 mag (−2.21σ); H0 72.42 → 70.03 | −0.0405 ± (2σ + 0.02) | significantly lowers H0, by the size the paper reports — **amended, post-data** (labelling and check (ii) changed); 2.2σ with C-propagated errors, about 1.7σ on the random-subset scale (itself uncertain) |
+| **R2-RE host step (headline since 2026-11-16)** | Δ<sub>h</sub>' = −0.0618 ± 0.0404 mag (z' = −1.53) with τ̂ = 0.077 mag | R2's table | **no host-selection effect detected** — amended labelling; see the R2-RE subsection |
 | R3 CCHP-side H0, same 10 hosts (amended) | 69.70 (Δ = +0.013 mag) | 69.29 ± 0.02 mag | matched |
 | R3 d = SH0ES − CCHP, same hosts (amended) | +0.010 ± 0.048 mag (≈ +0.3 km/s/Mpc); per-host χ² 5.1 / 10 | — | descriptive |
 | R4 percentile of the CCHP host shift (amended) | 5.7th of 10,000 draws (spread σ = 0.046 mag); 4.7th in Δ/σ | 5th–95th | consistent with random-subset fluctuations |
 
-- **R1.** Our GLS reproduces R22's printed baseline to rounding (5 log H0, M⁰_B −19.2529,
-  Z_W −0.2166, ΔμN4258 −0.0127, ΔμLMC 0.0101, χ²/dof 1.031). The public `lstsq_results.txt` is a
+- **R1.** Our GLS reproduces R22's printed baseline to rounding (5 log H0, M⁰<sub>B</sub> −19.2529,
+  Z<sub>W</sub> −0.2166, ΔμN4258 −0.0127, ΔμLMC 0.0101, χ²/dof 1.031). The public `lstsq_results.txt` is a
   different fit (5 log H0 9.326, about 73.3, host distances off by up to 0.05 mag), so the
   pre-registered primary target was the wrong one; the pre-registered verdict stands.
 - **Host identification.** The columns of L are not in R22 Table 6 order (for example, N0976 is
@@ -2435,7 +2435,7 @@ passed; page: [`web/index.html`](web/index.html); numbers in `results/*.json`).
   Table 6, every Cepheid count equals Table 3 except N1365 (46 against 45), and every
   |Δμ/σ(a)| ≤ 1.71.
 - **Row classes vs section 4.** Section 4 expected 5 single-non-zero constraint rows; the data have
-  8: the extra three constrain Z_W (y = −0.215), b_W (y = 0) and column 44 (y = 0). Column 44 is
+  8: the extra three constrain Z<sub>W</sub> (y = −0.215), b<sub>W</sub> (y = 0) and column 44 (y = 0). Column 44 is
   therefore fitted (σ 3 × 10⁻⁵), not all-zero as section 2 assumed for R1; it still passes R1's
   tolerance. The anchor rule selects rows by column and is unaffected.
 - **R2.** Under the amended labelling the pre-registered table gives "significantly lowers H0, by
@@ -2457,7 +2457,7 @@ passed; page: [`web/index.html`](web/index.html); numbers in `results/*.json`).
   same H0 within 0.01 mag (0.3 km/s/Mpc); no host deviates by more than 1.2σ.
 - **R4.** The CCHP selection sits at the low edge (5.7th percentile) of random 10-host subsets:
   a large but not exceptional draw. Random subsets scatter by 0.046 mag (about 1.5 km/s/Mpc), more
-  than the CCHP set's own σ_h = 0.033 (its Cepheid-rich hosts M101, N5643 and N2442 make it more
+  than the CCHP set's own σ<sub>h</sub> = 0.033 (its Cepheid-rich hosts M101, N5643 and N2442 make it more
   precise than a typical subset); in units of each draw's own σ the CCHP set is at the 4.7th
   percentile (spread of Δ/σ: 1.33).
 - **Cross-paper (descriptive).** SH0ES R22 vs CMB-only 5.3σ; TDCOSMO vs SH0ES −0.4σ; TDCOSMO vs
@@ -2472,7 +2472,7 @@ R4 and the host identification reproduce the 2026-11-14 numbers exactly). Number
 | Quantity | Value |
 |---|---|
 | τ̂ (REML, host-level random effect on calibrator SN rows) | 0.077 mag, 68% interval 0.048–0.105 (grid minimum refined; no other local minimum) |
-| Host step under V(τ̂) | Δ_h' = −0.0618 ± 0.0404 mag, z' = −1.53 (H0 shift −2.0 km/s/Mpc) |
+| Host step under V(τ̂) | Δ<sub>h</sub>' = −0.0618 ± 0.0404 mag, z' = −1.53 (H0 shift −2.0 km/s/Mpc) |
 | Verdict row (R2's table, unchanged) | **no host-selection effect detected in these data (does not support the paper's quantitative claim)** — the headline host-step verdict, with the amended (post-data) host labelling |
 | At the upper end of the τ interval (0.105) | z' = −1.25 |
 | Same offset on the Cepheid rows | τ̂ and z' identical to 10⁻¹¹: an identity, not a sensitivity check (the two indicators add up to the host-distance column, so REML and the H0 estimate cannot tell them apart; referee, below) |
@@ -2500,7 +2500,7 @@ R4 and the host identification reproduce the 2026-11-14 numbers exactly). Number
   significant once a host-level random effect is modelled.** Whether τ̂ survives leaving out single
   hosts (N5584 first) and how unusual τ̂ and the 1.33 spread are under the null are registered as T-032.
 
-*Post hoc (2026-11-24, R2-RE-NU, T-062).* The Hubble-flow SNe show no per-SN excess scatter beyond C (τ̂_HF = 0.014 mag,
+*Post hoc (2026-11-24, R2-RE-NU, T-062).* The Hubble-flow SNe show no per-SN excess scatter beyond C (τ̂<sub>HF</sub> = 0.014 mag,
 [0, 0.039]); one of the calibrators' size (0.077) is disfavoured there at about 3.5σ. So, under C's SN scatter model,
 the host-level excess is not a generic SN property: it sits on the Cepheid side, in the hosts, or in calibrator-specific
 SN behaviour; which one is open (T-066). R2-RE-SN (T-066, 2026-11-29): "not determinable by this method (power)" (D = 2.07, power 0.22); post hoc (referee), D comes from N5584 alone (T-073).
@@ -2512,9 +2512,9 @@ timing fields changed). Numbers: `results/r2_re_rob.json`.
 
 | Part | Result | Label (pre-registered rule) |
 |---|---|---|
-| A, leave one host out (τ route) | τ̂_j from 0.031 to 0.080 mag; z' from −2.04 to −1.50; the row changes only without N5584 (τ̂ = 0.031, z' = −2.04: "host selection significantly lowers H0, by the size the paper reports") | **verdict sensitive to single hosts' influence on τ̂ (N5584)** |
-| A, data route (reported) | without host j, at τ = 0: z from −2.61 to −1.38; under V(τ̂_j): −1.89 to −0.95. Without N5584: −1.63 (C), −1.50 (V) | – |
-| B, τ̂ under C (400 simulations, none failed) | 28 of 400 with τ̂_s ≥ 0.077; p = 0.072, 95% interval 0.047–0.100 (230 of 400 at τ̂ = 0) | **undetermined (Monte Carlo)** |
+| A, leave one host out (τ route) | τ̂<sub>j</sub> from 0.031 to 0.080 mag; z' from −2.04 to −1.50; the row changes only without N5584 (τ̂ = 0.031, z' = −2.04: "host selection significantly lowers H0, by the size the paper reports") | **verdict sensitive to single hosts' influence on τ̂ (N5584)** |
+| A, data route (reported) | without host j, at τ = 0: z from −2.61 to −1.38; under V(τ̂<sub>j</sub>): −1.89 to −0.95. Without N5584: −1.63 (C), −1.50 (V) | – |
+| B, τ̂ under C (400 simulations, none failed) | 28 of 400 with τ̂<sub>s</sub> ≥ 0.077; p = 0.072, 95% interval 0.047–0.100 (230 of 400 at τ̂ = 0) | **undetermined (Monte Carlo)** |
 | B, R4 spread under C (2,000 simulations, 1,000 subsets) | spread_obs 1.307 (simulated median 0.976, 95th percentile 1.232); 42 of 2,000 ≥ 1.307; p = 0.021, interval 0.015–0.028 | **the R4 excess spread is unusual under C** |
 
 - **Reading (pre-registered).** "Verdict sensitive": the null result of R2-RE depends on N5584's
@@ -2528,7 +2528,7 @@ timing fields changed). Numbers: `results/r2_re_rob.json`.
   removes part of the shift: on the reduced data the host step gives z = −1.63 even at τ = 0. So the
   verdict does not flip to "supports" once N5584 is really left out; it flips only when N5584's rows
   stay in the shift while its influence on τ̂ is removed. Across all 37 removals the data route at
-  τ = 0 ranges from −2.61 to −1.38, and under V(τ̂_j) from −1.89 to −0.95.
+  τ = 0 ranges from −2.61 to −1.38, and under V(τ̂<sub>j</sub>) from −1.89 to −0.95.
 - **Status of R2.** The R2-RE headline row stands as pre-registered ("no host-selection effect
   detected"), now reported with the label "sensitive to single hosts (N5584)", and with the finding
   that excess calibrator scatter under C is present (spread) but τ̂ alone is not clearly unusual.
@@ -2553,14 +2553,14 @@ results reproduce exactly, only timing fields changed). Numbers: `results/r2_re_
 |---|---|---|
 | (a) rows removed | 169 (4 calibrator SN rows, 165 Cepheid rows, no other); 3,320 rows, 36 hosts | – |
 | (a) host step under C (known before) | −0.0532 ± 0.0327 mag, z = −1.63 | no host-selection effect detected |
-| (a) R2-RE on 36 hosts (known before) | τ̂_N = 0.031 mag (68% interval 0–0.070); under V(τ̂_N) −0.0512 ± 0.0341, z = −1.50 | no host-selection effect detected |
-| (a) R4-N, 10,000 draws of 10 of 36 hosts | CCHP shift at the 8.5th percentile (z percentile 7.3); spread of Δ/σ 1.044; under V(τ̂_N): spread 0.993, percentiles 9.1 (shift) and 7.9 (z) | **consistent with random-subset fluctuations** |
-| (a) B-N, τ̂ under C (400 simulations, none failed) | 135 of 400 with τ̂_s ≥ 0.031 (220 at zero); p = 0.339, 95% interval 0.291–0.386 | **τ̂ not unusual under C** |
+| (a) R2-RE on 36 hosts (known before) | τ̂<sub>N</sub> = 0.031 mag (68% interval 0–0.070); under V(τ̂<sub>N</sub>) −0.0512 ± 0.0341, z = −1.50 | no host-selection effect detected |
+| (a) R4-N, 10,000 draws of 10 of 36 hosts | CCHP shift at the 8.5th percentile (z percentile 7.3); spread of Δ/σ 1.044; under V(τ̂<sub>N</sub>): spread 0.993, percentiles 9.1 (shift) and 7.9 (z) | **consistent with random-subset fluctuations** |
+| (a) B-N, τ̂ under C (400 simulations, none failed) | 135 of 400 with τ̂<sub>s</sub> ≥ 0.031 (220 at zero); p = 0.339, 95% interval 0.291–0.386 | **τ̂ not unusual under C** |
 | (a) B-N, R4-N spread under C (2,000 simulations, 1,000 subsets) | spread_obs 1.033; 717 of 2,000 ≥ it; p = 0.359, interval 0.337–0.380 | **the R4 spread is consistent with C** |
 | (a) reading | – | **the excess calibrator scatter of R2-RE-ROB is attributable to N5584** |
 | (b) implementation check (ω = 1, start τ = 0.20) | 147 iterations; τ within 6 × 10⁻⁷ and z' within 6 × 10⁻⁶ of R2-RE | passed |
-| (b) ν = 4, 37 hosts | both starts converge (95 and 121 iterations) to τ̂_T = 0.0752; N5584 ω̂ = 0.392 (effective scatter τ̂/√ω̂ = 0.120 mag), next N1365 0.804 and N3982 0.879, all others 0.97–1.06; host step under V_T −0.0553 ± 0.0401, z_T = −1.38 | no host-selection effect detected; **R2-RE verdict robust to a heavy-tailed host effect** |
-| (b) ν = 2 and 10 (reported only) | τ̂_T 0.068 and 0.078; N5584 ω̂ 0.175 and 0.724; z_T −1.32 and −1.46 | same row |
+| (b) ν = 4, 37 hosts | both starts converge (95 and 121 iterations) to τ̂<sub>T</sub> = 0.0752; N5584 ω̂ = 0.392 (effective scatter τ̂/√ω̂ = 0.120 mag), next N1365 0.804 and N3982 0.879, all others 0.97–1.06; host step under V<sub>T</sub> −0.0553 ± 0.0401, z<sub>T</sub> = −1.38 | no host-selection effect detected; **R2-RE verdict robust to a heavy-tailed host effect** |
+| (b) ν = 2 and 10 (reported only) | τ̂<sub>T</sub> 0.068 and 0.078; N5584 ω̂ 0.175 and 0.724; z<sub>T</sub> −1.32 and −1.46 | same row |
 | Joint reading | – | **the null result holds under both removal and down-weighting of N5584; only the hybrid τ route of R2-RE-ROB A flips** |
 
 - **Reading (pre-registered).** Without N5584 the calibrator scatter is what C allows: τ̂ = 0.031 is
@@ -2570,16 +2570,16 @@ results reproduce exactly, only timing fields changed). Numbers: `results/r2_re_
   N5584 as the most extreme of 37 hosts (post hoc, section 6), we read this as "consistent with one
   outlying host"; the selection-aware test R2-RE-SEL (T-042, below) gives this as its pre-registered reading. The CCHP selection is again an ordinary low draw (8.5th
   percentile; R4 on 37 hosts gave 5.7). Keeping N5584 but letting the model down-weight it (ν = 4)
-  gives N5584 alone a clearly reduced weight and leaves the verdict where R2-RE put it (z_T = −1.38;
+  gives N5584 alone a clearly reduced weight and leaves the verdict where R2-RE put it (z<sub>T</sub> = −1.38;
   R2-RE −1.53). Both treatments give the same row; the R2-RE-ROB A flip to "supports the paper"
   needs N5584's rows in the shift while its scatter is taken out of τ̂, which neither treatment does.
 - **As expected.** Section 2 predicted (a)'s reading and the direction of (b) (N5584 gets the
   smallest weight); (a)'s τ̂ and host steps were known. What is new is that the B-N simulations
-  calibrate the 36-host scatter (p_τ = 0.34, p_spread = 0.36, against 0.072 and 0.021 with N5584),
+  calibrate the 36-host scatter (p<sub>τ</sub> = 0.34, p_spread = 0.36, against 0.072 and 0.021 with N5584),
   that R4-N stays in the ordinary range, and that the heavy-tailed fit keeps the row for ν = 2, 4 and 10.
 - **Descriptive.** Over the treatments that remove or model N5584 the host step is z = −1.38 to −1.63
-  (C on 36 hosts −1.63, V on 36 hosts −1.50, V_T −1.38; R2-RE on 37 hosts −1.53); only C on all 37
-  hosts, which treats N5584's offset as measured, reaches −2.21. τ̂_T (0.075) is close to R2-RE's 0.077: the
+  (C on 36 hosts −1.63, V on 36 hosts −1.50, V<sub>T</sub> −1.38; R2-RE on 37 hosts −1.53); only C on all 37
+  hosts, which treats N5584's offset as measured, reaches −2.21. τ̂<sub>T</sub> (0.075) is close to R2-RE's 0.077: the
   heavy tail barely changes the typical host scatter; it widens N5584's own variance and so removes
   most of N5584's pull on the shift.
 - **Status of R2.** The R2-RE headline row stands ("no host-selection effect detected"); R2-RE-ROB's
@@ -2591,7 +2591,7 @@ results reproduce exactly, only timing fields changed). Numbers: `results/r2_re_
   at τ ≈ 0.055 for ν = 4 (0.035 for ν = 2, 0.070 for ν = 10), against the EM's 0.075, 0.068 and 0.078;
   the README said the fixed point maximises a bound, not the likelihood. Across fitting methods and
   plug-in definitions z ranges from −1.11 to −1.85 (ν = 4: −1.15 to −1.67; exact posterior mixture
-  −1.47), so the row is the same in every variant, but z_T itself carries a method spread of about
+  −1.47), so the row is the same in every variant, but z<sub>T</sub> itself carries a method spread of about
   ±0.3. (2) The B-N null does not include the selection of N5584 as the most extreme of 37 hosts;
   a null that drops the worst host in each simulation would give smaller p values, so "attributable
   to N5584" is better read as "consistent with one outlying host" (selection-aware null registered as
@@ -2613,8 +2613,8 @@ results reproduce exactly, only timing fields changed). Numbers: `results/r2_re_
 
 | Part | Selected null (this block) | Unselected null B-N (recorded) | Label (pre-registered rule) |
 |---|---|---|---|
-| Reproduction checks | leave-one-out maps within 3.4 × 10⁻¹² of `loo_chi2`; both criteria select N5584 on the real data (X: χ² 12.478; S: spread_excl 1.0267, expected 1.027 ± 0.001); τ̂_N and spread_obs equal the recorded values; the first five subsets equal B-N's | – | passed |
-| τ̂ under C, criterion X (400 simulations, none failed) | 97 of 400 with τ̂_s ≥ τ̂_N = 0.031 (257 at zero; quantiles 5/50/95% 0, 0, 0.062); p = 0.244, 95% interval 0.201–0.288 | 135 of 400 (220 at zero; 95% quantile 0.080); p = 0.339 | **τ̂_N not unusual under the selected null** |
+| Reproduction checks | leave-one-out maps within 3.4 × 10⁻¹² of `loo_chi2`; both criteria select N5584 on the real data (X: χ² 12.478; S: spread_excl 1.0267, expected 1.027 ± 0.001); τ̂<sub>N</sub> and spread_obs equal the recorded values; the first five subsets equal B-N's | – | passed |
+| τ̂ under C, criterion X (400 simulations, none failed) | 97 of 400 with τ̂<sub>s</sub> ≥ τ̂<sub>N</sub> = 0.031 (257 at zero; quantiles 5/50/95% 0, 0, 0.062); p = 0.244, 95% interval 0.201–0.288 | 135 of 400 (220 at zero; 95% quantile 0.080); p = 0.339 | **τ̂<sub>N</sub> not unusual under the selected null** |
 | 36-host spread under C, criterion X (2,000 simulations, 1,000 subsets) | 481 of 2,000 ≥ spread_obs 1.033 (quantiles 0.746, 0.947, 1.153); p = 0.241, interval 0.222–0.260 | 717 of 2,000 (0.771, 0.977, 1.222); p = 0.359 | **the 36-host spread is consistent with the selected null (X)** |
 | 36-host spread under C, criterion S | 273 of 2,000 ≥ 1.033 (quantiles 0.705, 0.898, 1.106); p = 0.137, interval 0.122–0.152 | as above | **the 36-host spread is consistent with the selected null (S)** |
 | Reading | – | – | **the excess calibrator scatter of R2-RE-ROB is consistent with one outlying host, selection included** (rule 2) |
@@ -2623,7 +2623,7 @@ results reproduce exactly, only timing fields changed). Numbers: `results/r2_re_
   scatter of the 36 remaining hosts is still ordinary under C: all three Clopper–Pearson intervals lie
   above 0.05 (τ under X 0.201–0.288, spread under X 0.222–0.260, spread under S 0.122–0.152). So the post-hoc gloss of R2-RE-N5584, "consistent with one outlying host", is now the
   pre-registered reading of this test, with one caveat: the τ part uses criterion X only, which is less
-  aligned with τ̂ than "smallest τ̂_j" (not feasible: 37 REML fits per simulation), so its p is
+  aligned with τ̂ than "smallest τ̂<sub>j</sub>" (not feasible: 37 REML fits per simulation), so its p is
   expected to be higher than under an aligned criterion; the τ label supports the reading only as far
   as the spread labels do. The pre-registered label of R2-RE-N5584 (a), "attributable to N5584", stays
   recorded as the outcome under the unselected null. *Gloss since 2026-11-21 (R2-RE-D, rule (3), next
@@ -2662,7 +2662,7 @@ results reproduce exactly, only timing fields changed). Numbers: `results/r2_re_
   partly restates the already high 37-host spread (reached in 25 of 2,000 simulations under C). The
   statistic was chosen after seeing the data and uses a proxy; a pre-registered comparison, including a
   single-host offset model, is registered as T-048. Two further points: the three labels are not
-  independent (τ̂_s and the criterion-X spread correlate at 0.81 over the first 400 simulations), and
+  independent (τ̂<sub>s</sub> and the criterion-X spread correlate at 0.81 over the first 400 simulations), and
   criterion X barely conditions the τ part (p = 0.26 in the 37 simulations where X drops N5584, 0.24 in
   the other 363), as the section 2 caveat said. *Outcome of T-048 (2026-11-21, R2-RE-D, next
   subsection):* reading (3), "tested diffuse model(s) not excluded (τ = 0.077, 0.105)"; this bullet stays
@@ -2688,27 +2688,27 @@ downloaded). It wrote only `results/r2_re_d.json`, the eight `results/r2_re_d_si
 1.0325255 reproduce the recorded values to a relative 1.9 × 10⁻¹⁴ and 7.2 × 10⁻¹⁴ (tolerance 10⁻⁹);
 criterion S selects N5584 on the real data with spread_excl 1.02668 (within 0.00032 of 1.027, tolerance
 0.001; next lowest N1365 1.2066); δ̂ = 0.3363369 mag, 3.1 × 10⁻⁶ from the recorded 0.33634 (tolerance
-5 × 10⁻⁶), σ_δ = 0.09252 (δ̂/σ_δ = 3.64); τ̂_N = 0.0313714 reproduces the recorded value to a relative
-7 × 10⁻¹⁰ (tolerance 10⁻⁶), so the reported variant O(δ̂) + V(τ̂_N) was run. The rows of all 37
+5 × 10⁻⁶), σ<sub>δ</sub> = 0.09252 (δ̂/σ_δ = 3.64); τ̂<sub>N</sub> = 0.0313714 reproduces the recorded value to a relative
+7 × 10⁻¹⁰ (tolerance 10⁻⁶), so the reported variant O(δ̂) + V(τ̂<sub>N</sub>) was run. The rows of all 37
 reduced systems were built (89–114 s each), none failed; every model's Cholesky factor succeeded and all
 eight models are "evaluated".
 
 **Observed statistics** (`observed`): spread_37 = 1.30709, spread_36 = 1.03253 (N5584 removed), D =
 spread_37 − spread_36 = 0.27457; the proxy D_proxy = 0.28041 (for comparison with the referee only).
 
-| Model | D: k / 10,000, p_D, 95% interval | Label (D) | J: k_J / 5,000 (count at the observed point of 5,000 half-A), p_J, 95% interval | Label (J) | Q_raw (descriptive) |
+| Model | D: k / 10,000, p<sub>D</sub>, 95% interval | Label (D) | J: k<sub>J</sub> / 5,000 (count at the observed point of 5,000 half-A), p<sub>J</sub>, 95% interval | Label (J) | Q_raw (descriptive) |
 |---|---|---|---|---|---|
 | C (reported) | 56, 0.0057, 0.0042–0.0073 | excluded (D) | 86 (3; t_obs 0.0006), 0.0174, 0.0138–0.0212 | excluded (J) | 0.0006 |
 | **V(0.05)** | 156, 0.0157, 0.0133–0.0182 | **excluded (D)** | 192 (10; 0.0020), 0.0386, 0.0332–0.0441 | **excluded (J)** | 0.0025 |
 | **V(0.077)** | 338, 0.0339, 0.0303–0.0375 | **excluded (D)** | 399 (26; 0.0052), 0.0800, 0.0724–0.0877 | **not excluded (J)** | 0.0048 |
 | **V(0.105)** | 763, 0.0764, 0.0712–0.0817 | **not excluded (D)** | 339 (23; 0.0046), 0.0680, 0.0610–0.0751 | **not excluded (J)** | 0.0044 |
 | **O(δ̂)**, δ̂ = 0.3363 | 5,193, 0.519, 0.509–0.529 | **not excluded (D)** | 3,377 (979; 0.1958), 0.675, 0.662–0.688 | **not excluded (J)** | 0.193 |
-| O(δ̂ − σ_δ), δ = 0.2438 (reported) | 1,873, 0.187, 0.180–0.195 | not excluded (D) | 1,484 (233; 0.0466), 0.297, 0.284–0.310 | not excluded (J) | 0.044 |
-| O(δ̂) + V(τ̂_N), τ̂_N = 0.0314 (reported) | 4,957, 0.496, 0.486–0.506 | not excluded (D) | 3,271 (897; 0.1794), 0.654, 0.641–0.667 | not excluded (J) | 0.175 |
-| O_any(δ̂) (reported) | 1,318, 0.132, 0.125–0.139 | not excluded (D) | 1,478 (227; 0.0454), 0.296, 0.283–0.308 | not excluded (J) | 0.044 |
+| O(δ̂ − σ<sub>δ</sub>), δ = 0.2438 (reported) | 1,873, 0.187, 0.180–0.195 | not excluded (D) | 1,484 (233; 0.0466), 0.297, 0.284–0.310 | not excluded (J) | 0.044 |
+| O(δ̂) + V(τ̂<sub>N</sub>), τ̂<sub>N</sub> = 0.0314 (reported) | 4,957, 0.496, 0.486–0.506 | not excluded (D) | 3,271 (897; 0.1794), 0.654, 0.641–0.667 | not excluded (J) | 0.175 |
+| O<sub>any</sub>(δ̂) (reported) | 1,318, 0.132, 0.125–0.139 | not excluded (D) | 1,478 (227; 0.0454), 0.296, 0.283–0.308 | not excluded (J) | 0.044 |
 | Reading | – | – | – | **tested diffuse model(s) not excluded (τ = 0.077, 0.105)** (rule 3) | – |
 
-Bold rows are the decisive models. p_D = (1 + k)/(1 + 10,000) [`D.p`], p_J = (1 + k_J)/(1 + 5,000)
+Bold rows are the decisive models. p<sub>D</sub> = (1 + k)/(1 + 10,000) [`D.p`], p<sub>J</sub> = (1 + k<sub>J</sub>)/(1 + 5,000)
 [`J.p`]; intervals are the Clopper–Pearson intervals of k/n [`ci95`]; Q_raw is the raw quadrant share
 over all 10,000 simulations [`Q_raw.share`], not a p value.
 
@@ -2738,11 +2738,11 @@ over all 10,000 simulations [`Q_raw.share`], not a p value.
   (post hoc, below).
 - **The one-host models.** O(δ̂) is not excluded (D 0.52, J 0.68), largely by construction (δ̂ is fitted
   to these data and N5584 was singled out by them): a consistency check, not evidence. The reported
-  variants are not excluded either: with the offset reduced by one standard error (O(δ̂ − σ_δ): D 0.19,
-  J 0.30), with a small diffuse term added (O(δ̂) + V(τ̂_N): 0.50, 0.65), and with the offset on a host
-  drawn at random instead of N5584 (O_any: 0.13, 0.30; criterion S picks the offset host in 4,358 of
+  variants are not excluded either: with the offset reduced by one standard error (O(δ̂ − σ<sub>δ</sub>): D 0.19,
+  J 0.30), with a small diffuse term added (O(δ̂) + V(τ̂<sub>N</sub>): 0.50, 0.65), and with the offset on a host
+  drawn at random instead of N5584 (O<sub>any</sub>: 0.13, 0.30; criterion S picks the offset host in 4,358 of
   10,000 simulations, `Oany.selected.n_offset_host`). Under O(δ̂) criterion S picks N5584 in 9,318 of
-  10,000 simulations (7,213 under O(δ̂ − σ_δ), 9,077 under O(δ̂) + V(τ̂_N)); under C 696, under V(0.05),
+  10,000 simulations (7,213 under O(δ̂ − σ<sub>δ</sub>), 9,077 under O(δ̂) + V(τ̂<sub>N</sub>)); under C 696, under V(0.05),
   V(0.077), V(0.105) 738, 779, 823 [`selected.n_host`].
 - **C (reported, enters no rule).** Excluded by both statistics (D 0.0057, J 0.017); the observed
   pattern is rare without any excess scatter, as ROB found (here P(spread_37 ≥ obs) = 132 of 10,000
@@ -2759,40 +2759,40 @@ over all 10,000 simulations [`Q_raw.share`], not a p value.
   12.4), 15.5. The observed point is more probable under the one-host model by factors of about 2–10
   against the diffuse models, but O(δ̂) has its offset fitted to these data, which favours it in any such
   ratio, the tail densities depend on the bandwidth, and no rule uses these ratios.
-- **Against the expectation stated in section 2.** As expected: the calibrated p_J is much larger than
+- **Against the expectation stated in section 2.** As expected: the calibrated p<sub>J</sub> is much larger than
   the raw quadrant probability (V(0.05): 0.039 against 0.0025; V(0.077): 0.080 against 0.0048), and it
-  lies above 0.05 for V(0.105). Section 2 said p_J "may stay below 0.05 for V(0.05) and V(0.077)": it did
+  lies above 0.05 for V(0.105). Section 2 said p<sub>J</sub> "may stay below 0.05 for V(0.05) and V(0.077)": it did
   for V(0.05) (0.039) but not for V(0.077), which came out above (0.080, interval 0.072–0.088), and this
   is what makes the reading rule (3) rather than rule (2); D excludes V(0.05) and not V(0.105); O(δ̂)
   is excluded by neither. Section 2 thought "undetermined" or "not excluded" as likely as "excluded" for
   D under V(0.077); the outcome is "excluded (D)" (interval 0.030–0.038). Section 2 thought rule (3) most
-  likely through τ = 0.105; it holds through both 0.077 and 0.105. The direction of p_J in τ was left
-  open: p_J is not monotone (0.039, 0.080, 0.068 for τ = 0.05, 0.077, 0.105).
+  likely through τ = 0.105; it holds through both 0.077 and 0.105. The direction of p<sub>J</sub> in τ was left
+  open: p<sub>J</sub> is not monotone (0.039, 0.080, 0.068 for τ = 0.05, 0.077, 0.105).
 - **Proxy comparison with the referee (reported).** P(D_proxy ≥ 0.2804) = 0.0056 under C, 0.0166 under
   V(0.05), 0.0363 under V(0.077) (`D_proxy.share`), against the referee's 0.006, 0.019 and 0.036 on other
   seeds: agreement within Monte Carlo error. The referee's joint-event 0.002 under both V corresponds to
-  Q_raw 0.0025 and 0.0048 here; once calibrated (p_J), V(0.077) is not excluded.
+  Q_raw 0.0025 and 0.0048 here; once calibrated (p<sub>J</sub>), V(0.077) is not excluded.
 - **Caveats (from the addendum).** δ̂ is fitted on the same data and N5584 was identified post hoc; J's
   quadrant is anchored at a point chosen after seeing the data (calibrated, but chosen post hoc); the
   three τ values were also chosen from these data (R2-RE's τ̂ and its 68% interval) and each is treated
   as fixed, so no statement is made about a range of τ; the union in rule (3) is not corrected for three
-  looks (a correction would only make exclusion harder); the labels share ε_s and are correlated; every
+  looks (a correction would only make exclusion harder); the labels share ε<sub>s</sub> and are correlated; every
   model takes the public C as correct (R2-RE-SEL referee, point 5).
 - **Post hoc (referee, 2026-11-21; section 6, points 1, 2 and 4; recounts from the saved per-simulation
   files, no new simulation).** (i) *Halves swapped.* J's interval holds half A fixed; calibrating on the
-  odd simulations and testing the even ones gives p_J = 0.061 for V(0.05) (recorded 0.039), 0.077 for
+  odd simulations and testing the even ones gives p<sub>J</sub> = 0.061 for V(0.05) (recorded 0.039), 0.077 for
   V(0.077) (0.080), 0.070 for V(0.105) (0.068) and 0.016 for C (0.017). The reading turns on V(0.077)
   and V(0.105), which are stable under the swap; V(0.05)'s exclusion by J is not. (ii) *Power.* With
   each V's own calibration at α = 0.05, if O(δ̂) is true J excludes V(0.077) in 54% and V(0.105) in 57%
-  of simulations (D: 57% and 45%); if O_any is true, in only 20–30% (J; D 10–15%). The comparison is therefore
+  of simulations (D: 57% and 45%); if O<sub>any</sub> is true, in only 20–30% (J; D 10–15%). The comparison is therefore
   underpowered (about 50%) against its own one-host alternative: "not excluded" is a null result that
   carries little information, not evidence for diffuse scatter. (iii) *What J measures.* J is not
-  specific to one outlier: under C, P(spread_37 ≥ obs) = 0.013 against p_J = 0.017, so part of J's
+  specific to one outlier: under C, P(spread_37 ≥ obs) = 0.013 against p<sub>J</sub> = 0.017, so part of J's
   exclusion of V(0.05) is "too much total scatter". D is the sharper shape statistic. Next to the
   reading, which is unchanged: V(0.05) is excluded by both statistics and V(0.077) by D. The labels and
   the reading stay as pre-registered; these points change only how they are read.
 - **Runtime.** Block 3,961 s (66 min), below the 1.2–1.8 h estimate: 37-host rows 112 s, observed
-  values and N5584's reduced system 103 s, τ̂_N 22 s, five Cholesky factors 1.9 s, pass 1 52 s, pass 2
+  values and N5584's reduced system 103 s, τ̂<sub>N</sub> 22 s, five Cholesky factors 1.9 s, pass 1 52 s, pass 2
   (with the other 36 reduced systems) 3,668 s, statistics and KDE 2 s (`seconds`).
 
 ### R2-RE-G (addendum 2026-11-21, T-055)
@@ -2802,22 +2802,22 @@ Run of 2026-11-21 in two stages, standalone mode (`g_check` and `g_only` true; `
 Power stage 764 s, committed with its power line in `log.md` before the full stage; full stage 797 s.
 Numbers: `results/r2_re_g.json` (`results/r2_re_g_power.json` for the power record).
 
-**Checks (rule (1)).** All passed (`rule1` empty): τ̂_obs = 0.0766988, δ̂ = 0.33634, σ_δ = 0.09252,
-z_obs = 3.6354 reproduced (REML grid to 1.0 × 10⁻¹¹; W·y against the 37 one-column GLS fits to
+**Checks (rule (1)).** All passed (`rule1` empty): τ̂<sub>obs</sub> = 0.0766988, δ̂ = 0.33634, σ<sub>δ</sub> = 0.09252,
+z<sub>obs</sub> = 3.6354 reproduced (REML grid to 1.0 × 10⁻¹¹; W·y against the 37 one-column GLS fits to
 1.5 × 10⁻¹²); M has rank 36 of 37 (one eigenvalue clipped, as expected: a common shift of all
 calibrator hosts is degenerate with H0); every pointwise check passed; no Cholesky factor failed; the
 full stage reproduced every count and `k_sha256` of the power stage.
 
 **Power and size (fixed before G was read).** Power = min(R_OANY 0.535, R_OANYVN 0.491) = **0.491**, below
 0.8. Size at the three τ: R_VHAT 0.048 (95% interval 0.044–0.052), R_V050 0.045 (0.041–0.049), R_V105
-0.048 (0.044–0.053); none anti-conservative. Power curve (O_any on C): z_alt 2.5 → 0.19, 3 → 0.32,
-4 → 0.65, 4.5 → 0.797, 5 → 0.90; the smallest z with power ≥ 0.8 is 5.0. With z_obs − 1 (reported) the
+0.048 (0.044–0.053); none anti-conservative. Power curve (O<sub>any</sub> on C): z<sub>alt</sub> 2.5 → 0.19, 3 → 0.32,
+4 → 0.65, 4.5 → 0.797, 5 → 0.90; the smallest z with power ≥ 0.8 is 5.0. With z<sub>obs</sub> − 1 (reported) the
 power is 0.22.
 
-**Observed.** G_obs = 0.305: N5584's z = 3.64 carries 30% of Σ_j z_j² = 43.4 (next |z|: N1365 −2.33,
-N3982 −2.03). Under V(τ̂_obs), p_G = (1 + 326)/(1 + 20,000) = **0.016** (0.015–0.018), label "excluded"; at fixed τ:
+**Observed.** G_obs = 0.305: N5584's z = 3.64 carries 30% of Σ<sub>j</sub> z<sub>j</sub>² = 43.4 (next |z|: N1365 −2.33,
+N3982 −2.03). Under V(τ̂<sub>obs</sub>), p_G = (1 + 326)/(1 + 20,000) = **0.016** (0.015–0.018), label "excluded"; at fixed τ:
 0.013 (τ = 0.05), 0.023 (0.105), 0.011 (C), all "excluded". Double-bootstrap check p_dbl = 0.016. Reverse
-p (how typical the data are of one σ-matched offset host): 0.62 under O_any, 0.62 under O(δ̂). The
+p (how typical the data are of one σ-matched offset host): 0.62 under O<sub>any</sub>, 0.62 under O(δ̂). The
 joint fit with all 37 offsets is rank deficient, as expected (reported, not used).
 
 **Reading (rule (2)): "undetermined (underpowered)"**, with the sub-label "diffuse excluded; test
@@ -2839,33 +2839,33 @@ Run of 2026-11-22 in two stages, standalone mode (`gt_check` and `gt_only` true;
 data downloaded. Power stage 252 s, committed with its power line in `log.md` before the full stage; full stage
 281 s. Numbers: `results/r2_re_gt.json` (`results/r2_re_gt_power.json` for the power record).
 
-**Checks (rule (1)).** All passed (`rule1` empty): R2-RE-G's reproduction checks (τ̂_obs = 0.0766988, δ̂ = 0.33634,
-σ_δ = 0.09252, z_obs = 3.6354; REML grid to 1.0 × 10⁻¹¹); the three pointwise checks of THAT (z to 2.9 × 10⁻¹²);
-no Cholesky factor failed; VHAT, OANY and OANYVN reproduce R2-RE-G's saved G_s and τ̂_s in all 10,000 simulations
+**Checks (rule (1)).** All passed (`rule1` empty): R2-RE-G's reproduction checks (τ̂<sub>obs</sub> = 0.0766988, δ̂ = 0.33634,
+σ<sub>δ</sub> = 0.09252, z<sub>obs</sub> = 3.6354; REML grid to 1.0 × 10⁻¹¹); the three pointwise checks of THAT (z to 2.9 × 10⁻¹²);
+no Cholesky factor failed; VHAT, OANY and OANYVN reproduce R2-RE-G's saved G<sub>s</sub> and τ̂<sub>s</sub> in all 10,000 simulations
 each (amendment 4); the full stage reproduced every count and `k_sha256` of the power stage; on the real data
 W·y matches the 37 one-column fits to 1.5 × 10⁻¹², G_obs equals the recorded value exactly and R2-RE-G's Gaussian
 inner draws give k = 326 again (amendment 6).
 
-**Power and size (fixed before p_T,obs was computed).** Power = min(R_OANY 0.384, R_OANYVN 0.317) = **0.317**,
+**Power and size (fixed before p<sub>T,obs</sub> was computed).** Power = min(R_OANY 0.384, R_OANYVN 0.317) = **0.317**,
 below 0.8. Size under t₄ host effects: R_THAT 0.046 (95% interval 0.042–0.050), R_T050 0.041 (0.037–0.045),
 R_T105 0.044 (0.040–0.048); none anti-conservative. Reported: under C (no excess) the T test rejects 3.9% (TC), and
-under R2-RE-G's Gaussian V(τ̂_obs) 2.1% (VHAT): conservative when the truth is Gaussian. Under THAT the 95th
-percentile of G_s is 0.313 (median 0.163); under OANY the median G_s is 0.270, and ĵ_s is the offset host in
+under R2-RE-G's Gaussian V(τ̂<sub>obs</sub>) 2.1% (VHAT): conservative when the truth is Gaussian. Under THAT the 95th
+percentile of G<sub>s</sub> is 0.313 (median 0.163); under OANY the median G<sub>s</sub> is 0.270, and ĵ<sub>s</sub> is the offset host in
 8,668 of 10,000 simulations.
 
-**Observed.** G_obs = 0.305 (N5584, as in R2-RE-G). Under T(τ̂_obs), p_T,obs = (1 + 1,047)/(1 + 20,000) =
+**Observed.** G_obs = 0.305 (N5584, as in R2-RE-G). Under T(τ̂<sub>obs</sub>), p<sub>T,obs</sub> = (1 + 1,047)/(1 + 20,000) =
 **0.052** (95% interval of k/N_in 0.049–0.056), which contains 0.05: label **"undetermined (Monte Carlo)"**.
 Reported, not decisive (`sensitivities`; descriptive, only ν = 4 at the three checked τ has a size check):
 
 | Inner null | p | Label |
 |---|---|---|
-| t₄ at τ̂_obs (decisive) | 0.052 (0.049–0.056) | undetermined (Monte Carlo) |
-| t₃ at τ̂_obs | 0.074 (0.070–0.078) | not excluded |
-| t₁₀ at τ̂_obs | 0.021 (0.019–0.023) | excluded |
+| t₄ at τ̂<sub>obs</sub> (decisive) | 0.052 (0.049–0.056) | undetermined (Monte Carlo) |
+| t₃ at τ̂<sub>obs</sub> | 0.074 (0.070–0.078) | not excluded |
+| t₁₀ at τ̂<sub>obs</sub> | 0.021 (0.019–0.023) | excluded |
 | t₄ at τ = 0.05 | 0.025 (0.023–0.027) | excluded |
 | t₄ at τ = 0.105 | 0.090 (0.086–0.094) | not excluded |
 | t₄ with R2-RE-N5584's EM scale s = 0.0752 (variance 0.0113) | 0.092 (0.088–0.096) | not excluded |
-| Gaussian at τ̂_obs (R2-RE-G, for comparison) | 0.016 | excluded |
+| Gaussian at τ̂<sub>obs</sub> (R2-RE-G, for comparison) | 0.016 | excluded |
 
 **Reading (rule (2)): "undetermined (underpowered)"**, with the sub-label **"t₄ diffuse undetermined (Monte
 Carlo)"**. R2-RE-G's sub-label "diffuse excluded" is glossed **"t₄ comparison undetermined (Monte Carlo)"**: the
@@ -2873,7 +2873,7 @@ data's concentration of the offsets in N5584 sits at the 5% point of what t₄ d
 produces, so whether R2-RE-G's sub-label rests on Gaussian tails alone is not decided by this test. The p value
 moves across 0.05 with the tail weight (ν = 3 against ν = 10) and with the scale (τ = 0.05 against 0.105): the answer
 depends on the tail weight and scale assumed for diffuse host scatter, which these data do not fix. The
-"Monte Carlo" in the label is the registered wording; the Monte Carlo error of p_T,obs (about ±0.003) is small
+"Monte Carlo" in the label is the registered wording; the Monte Carlo error of p<sub>T,obs</sub> (about ±0.003) is small
 against these model choices, so the result is limited by the null's tail and scale, not by the number of draws
 (referee, section 6; a profile over ν and τ is T-060). All earlier verdicts, labels, readings and sub-labels stay
 as recorded; R2-RE's row stays the headline, and `summary.json` `R2_host` and the claim's verdict are unchanged.
@@ -2892,13 +2892,13 @@ data was loaded by a bug in the preflight thread check (fixed; log.md). Numbers:
 1,806, 1,476, 422, 326, 254, 453) recomputed exactly; the reused counts of R2-RE-GT's THAT/T050/T105 and R2-RE-G's
 VHAT/V050/V105 equal their records; all 36 pointwise checks of the 12 new sets passed.
 
-**Statement: "t-tail comparison: model-limited (p_fix from 0.0112 to 0.1211)"** (already determined by values seen
+**Statement: "t-tail comparison: model-limited (p<sub>fix</sub> from 0.0112 to 0.1211)"** (already determined by values seen
 before the addendum, as disclosed there; the disclosed lower end 0.0127 was not the minimum: ν = 30 at τ = 0.05 gives
 0.0112 on its own inner stream, within about 1.4σ of binomial noise of the Gaussian's 0.0127). The calibrated p values
 span 0.015–0.078. No ν is flagged anti-conservative: the 18 sizes of the refitted test lie in
 0.040–0.050, every Clopper–Pearson interval includes or lies below 0.05.
 
-| ν | p_fix at τ = 0.05 / τ̂_obs / 0.105 | size of the refitted test (true τ = 0.05 / τ̂_obs / 0.105) | p_cal (same) |
+| ν | p<sub>fix</sub> at τ = 0.05 / τ̂<sub>obs</sub> / 0.105 | size of the refitted test (true τ = 0.05 / τ̂<sub>obs</sub> / 0.105) | p<sub>cal</sub> (same) |
 |---|---|---|---|
 | 3 | 0.037 / 0.074 / 0.121 | 0.040 / 0.044 / 0.042 | 0.071 / 0.077 / 0.078 |
 | 4 | 0.025 / 0.052 / 0.090 | 0.041 / 0.046 / 0.044 | 0.046 / 0.050 / 0.051 |
@@ -2907,25 +2907,25 @@ span 0.015–0.078. No ν is flagged anti-conservative: the 18 sizes of the refi
 | 30 | 0.011 / 0.016 / 0.025 | 0.047 / 0.046 / 0.046 | 0.018 / 0.017 / 0.015 |
 | ∞ | 0.013 / 0.016 / 0.023 | 0.045 / 0.048 / 0.048 | 0.016 / 0.016 / 0.016 |
 
-- p_fix labels: all "excluded" for ν ≥ 10 and ν = ∞; at ν = 6 "excluded" except τ = 0.105 ("not excluded", 0.055); at
+- p<sub>fix</sub> labels: all "excluded" for ν ≥ 10 and ν = ∞; at ν = 6 "excluded" except τ = 0.105 ("not excluded", 0.055); at
   ν = 4 as recorded (0.025 excluded, 0.052 undetermined (Monte Carlo), 0.090 not excluded); at ν = 3 "excluded" only at
   τ = 0.05.
-- **p_cal, the calibrated p value of the refitted plug-in test**, is at most 0.031 for every ν ≥ 6 (largest over the
+- **p<sub>cal</sub>, the calibrated p value of the refitted plug-in test**, is at most 0.031 for every ν ≥ 6 (largest over the
   three true τ: 0.030, 0.022, 0.018, 0.016 for ν = 6, 10, 30, ∞), 0.051 at ν = 4 and 0.078 at ν = 3 (the largest of the
   18 values, not a composite-null p value; the grid is coarse and stops at ν = 3, so heavier tails would raise it
-  further: the upper end is set by where the grid stops, not by the data). The cells share ε_s and, within a ν, the
-  same t draws rescaled, so the flatness of p_cal across τ partly reflects these common random numbers.
+  further: the upper end is set by where the grid stops, not by the data). The cells share ε<sub>s</sub> and, within a ν, the
+  same t draws rescaled, so the flatness of p<sub>cal</sub> across τ partly reflects these common random numbers.
 
 **Reading (post hoc).** The answer to "does R2-RE-G's exclusion of diffuse scatter rest on Gaussian tails alone?"
 depends on how heavy the tails are allowed to be: for host effects with ν ≥ 6 (including the Gaussian), the calibrated
-test excludes diffuse scatter of R2-RE's size (p_cal ≤ 0.031) at every checked scale; at ν = 4 it is on the boundary
+test excludes diffuse scatter of R2-RE's size (p<sub>cal</sub> ≤ 0.031) at every checked scale; at ν = 4 it is on the boundary
 (0.05), and at ν = 3 it does not (0.08). These data (one value of G) cannot fix ν: under variance matching a t₃ draw puts most of the variance into a few
 large host effects, close to the one-offset-host alternative. R2-RE-GT's sub-label "t₄ diffuse undetermined (Monte
 Carlo)" stays as recorded; the profile adds that diffuse scatter is excluded unless the host effects are about as
 heavy-tailed as t₄ or heavier (the crossover lies between ν = 4 and 6). The
 refitted test is not anti-conservative anywhere on the grid (sizes 0.040–0.050). The headline (R2-RE) and every earlier
 label stay as recorded. An outside constraint on ν (from host-level residuals not used in G) is registered as T-062.
-R2-RE-NU (T-062): ν not evaluable (no excess scatter in the Hubble flow); p_int not computed.
+R2-RE-NU (T-062): ν not evaluable (no excess scatter in the Hubble flow); p<sub>int</sub> not computed.
 
 ### R2-RE-NU (addendum 2026-11-24, T-062)
 
@@ -2933,31 +2933,31 @@ Run of 2026-11-24 in two stages, standalone (`nu_check` and `nu_only` true, set 
 single-threaded, cache only. Check stage 104 s (settings committed in 2c26aec; record `results/r2_re_nu_check.json`
 in 885731a; its line pasted into log.md in 8b73ac2, before the full stage). The full stage (939cd93) found that line and,
 the check stage having given label 2, only wrote that label to `results/r2_re_nu.json` and the `R2_RE_NU` key of
-`summary.json`: no L(ν), weights or p_int were computed on the data. Reported, non-decisive: no verdict, label,
+`summary.json`: no L(ν), weights or p<sub>int</sub> were computed on the data. Reported, non-decisive: no verdict, label,
 reading, sub-label, gloss or statement of R2 through R2-RE-GTP changes, and R2-RE's row stays the headline.
 
 **Checks.** All passed: 277 Hubble-flow rows, all in `rows_a` (3,489 rows); grouping at correlation 0.3: 242 groups
 (largest 3) against 238 distinct CIDs read from `Pantheon+SH0ES.dat` (tolerance 11); at 0.45: 261 groups; the design M
-has rank 241 = n_g − 1; R2-RE's τ̂_obs reproduced (REML grid to 1e-11); the reduced form equals the full REML to 3e-12
+has rank 241 = n_g − 1; R2-RE's τ̂<sub>obs</sub> reproduced (REML grid to 1e-11); the reduced form equals the full REML to 3e-12
 at three τ.
 
-**Label: "ν not evaluable (no excess scatter in the Hubble flow)"** (label 2, Stage 1's gate). τ̂_HF = 0.0142 mag,
-68% interval [0, 0.039] (Δ(−2ℓ_R) at τ = 0 is 0.028): the lower end is 0 and τ̂_HF is below the gate of 0.02 mag, so
+**Label: "ν not evaluable (no excess scatter in the Hubble flow)"** (label 2, Stage 1's gate). τ̂<sub>HF</sub> = 0.0142 mag,
+68% interval [0, 0.039] (Δ(−2ℓ_R) at τ = 0 is 0.028): the lower end is 0 and τ̂<sub>HF</sub> is below the gate of 0.02 mag, so
 both conditions of the gate fire; the known-answer check and Stage 2 were not run. Sensitivities (reported only):
-grouping at 0.45, τ̂_HF = 0 (interval [0, 0.021]); R2-RE's calibrator effect in the base covariance (V(τ̂_obs)),
-τ̂_HF = 0.0130 ([0, 0.0386]). This is the outcome the addendum named the most likely.
+grouping at 0.45, τ̂<sub>HF</sub> = 0 (interval [0, 0.021]); R2-RE's calibrator effect in the base covariance (V(τ̂<sub>obs</sub>)),
+τ̂<sub>HF</sub> = 0.0130 ([0, 0.0386]). This is the outcome the addendum named the most likely.
 
 - **The gate in practice (referee, post hoc).** With about 240 groups at σ ≈ 0.13 mag, the interval's lower end leaves 0
-  only when Δ(−2ℓ_R) at τ = 0 exceeds 1, i.e. for τ̂_HF of roughly 0.04 mag or more, so the 0.02 mag threshold did not
+  only when Δ(−2ℓ_R) at τ = 0 exceeds 1, i.e. for τ̂<sub>HF</sub> of roughly 0.04 mag or more, so the 0.02 mag threshold did not
   bind; the rule was applied as written.
 - **Built into C.** C's SN block is Pantheon+, whose BS21 scatter model was fitted to the observed scatter of the Pantheon+ sample
   (which contains these SNe), with a 3.5σ outlier cut; the gray floor that would bring the reduced χ² to 1 is zero for
   BS21 (addendum, item 6). So "no excess beyond C" largely restates how C was built. The block was low-information by design: **nothing
   here is evidence about ν**, and R2-RE-GTP's question (which tail weight applies to the host effects) stays open.
 
-**Post hoc (referee; not a label).** The recorded Stage-1 REML grid gives Δ(−2ℓ_R) = 9.14 at τ_HF = 0.07 and 14.09 at
+**Post hoc (referee; not a label).** The recorded Stage-1 REML grid gives Δ(−2ℓ_R) = 9.14 at τ<sub>HF</sub> = 0.07 and 14.09 at
 0.08, about 12.5 at 0.0767 (linear interpolation), R2-RE's calibrator host scale: a per-SN scatter of the calibrators'
-size in the Hubble flow beyond C is disfavoured at about 3.5σ (main covariance base; under the V(τ̂_obs) base only the
+size in the Hubble flow beyond C is disfavoured at about 3.5σ (main covariance base; under the V(τ̂<sub>obs</sub>) base only the
 interval is recorded, and its upper end, 0.0386, also excludes 0.0767). The pre-registered scale condition (S5) would
 have flagged "0.0767 outside [0, 0.039]", but it is evaluated only after the gate. Under C's scatter model, then,
 R2-RE's 0.077 mag excess is not a generic property of SNe: it points to the Cepheid side, the hosts, or SN behaviour
@@ -2972,17 +2972,17 @@ only, 631 s; settings and code in fc1bd4d, results in c08a164. Numbers: `results
 non-decisive: no verdict, label, reading, sub-label, gloss or statement of R2 through R2-RE-NU changes, and R2-RE's
 row stays the headline.
 
-**Checks.** All passed. Row classes 77 calibrator, 277 Hubble-flow and 3,135 Cepheid-side rows; C_sc = 0 and C_ch = 0
-exactly; the Cepheid-side design has full rank (whitened singular-value ratio 1.1 × 10⁻⁴). R0: ‖M C_aa Mᵀ − Σ‖/‖Σ‖ =
+**Checks.** All passed. Row classes 77 calibrator, 277 Hubble-flow and 3,135 Cepheid-side rows; C<sub>sc</sub> = 0 and C<sub>ch</sub> = 0
+exactly; the Cepheid-side design has full rank (whitened singular-value ratio 1.1 × 10⁻⁴). R0: ‖M C<sub>aa</sub> Mᵀ − Σ‖/‖Σ‖ =
 3.3 × 10⁻¹⁶. R1: the conditional host-grouped REML reproduces R2-RE's grid to 4.4 × 10⁻¹² and τ̂ = 0.0766988.
-R2: J(0, τ_h) reproduces R2-RE-NU's Stage-1 grid to 3.0 × 10⁻¹² and τ̂_HF = 0.0142024. R3: 1.0 × 10⁻¹⁵.
+R2: J(0, τ<sub>h</sub>) reproduces R2-RE-NU's Stage-1 grid to 3.0 × 10⁻¹² and τ̂<sub>HF</sub> = 0.0142024. R3: 1.0 × 10⁻¹⁵.
 **Grouping:** 42 calibrator SN groups, 242 Hubble-flow groups. The multi-SN hosts match Table 6 by identity: N5468
 and N5643 (4 rows, 2 SNe, 7 partitions each) at 0.0005 mag, next-best 0.009 and 0.0125 (within-group correlation
 sums 1.10 and 1.00); N1448 and N3147 (one possible partition each) at 0.0000.
 
 **Known-answer check (200 mocks per injection, none excluded).**
 
-| Injection | D ≥ 4 | D quantiles 5/50/95% | τ̂_s 5/50/95% | τ̂_h 5/50/95% | common τ̂ 5/50/95% | B1 / B2 / B3 |
+| Injection | D ≥ 4 | D quantiles 5/50/95% | τ̂<sub>s</sub> 5/50/95% | τ̂<sub>h</sub> 5/50/95% | common τ̂ 5/50/95% | B1 / B2 / B3 |
 |---|---|---|---|---|---|---|
 | N3 (common 0.03) | 0.020 | 0.000 / 0.111 / 2.203 | 0 / 0.024 / 0.083 | 0 / 0.026 / 0.057 | 0 / 0.026 / 0.054 | – |
 | N5 (common 0.05) | 0.015 | 0.001 / 0.251 / 2.979 | 0 / 0.047 / 0.100 | 0 / 0.048 / 0.070 | 0.014 / 0.048 / 0.069 | – |
@@ -2993,35 +2993,35 @@ The false-positive rate is 0.020 (at most 0.10), so c = 4. Rule (a) passes (0.02
 fails: under (P) D ≥ 4 in 0.22 of the mocks, below 0.50.** B1 occurs in 16 of 200 (H) mocks (0.08 ≤ 0.25), so B is
 not overridden.
 
-**The data.** D = 2.072 (joint minimum at τ̂_s = 0.0723, τ̂_h = 0.0131; common τ̂ = 0.0322; both refinements
-succeeded; no bound). Qualifier B: τ̂_W = 0, 68% interval [0, 0.0904] (τ_H at the minimum 0.08): **"not
+**The data.** D = 2.072 (joint minimum at τ̂<sub>s</sub> = 0.0723, τ̂<sub>h</sub> = 0.0131; common τ̂ = 0.0322; both refinements
+succeeded; no bound). Qualifier B: τ̂<sub>W</sub> = 0, 68% interval [0, 0.0904] (τ<sub>H</sub> at the minimum 0.08): **"not
 identifiable"** (the upper end is above 0.0767).
 
 **Profiles** (Δ(−2ℓ_R) relative to the grid minimum; at 0.0767 by linear interpolation; `profiles`, `qualifier_B.profile_W`):
-τ_s with τ_h profiled, 2.91 at τ_s = 0 and 0.05 at 0.0767 (minimum at 0.07); τ_h with τ_s profiled, 0.02 at τ_h = 0
-and 12.55 at 0.0767 (minimum at 0.01); B's τ_W profile, 0 at τ_W = 0 (its minimum) and 0.59 at 0.0767.
+τ<sub>s</sub> with τ<sub>h</sub> profiled, 2.91 at τ<sub>s</sub> = 0 and 0.05 at 0.0767 (minimum at 0.07); τ<sub>h</sub> with τ<sub>s</sub> profiled, 0.02 at τ<sub>h</sub> = 0
+and 12.55 at 0.0767 (minimum at 0.01); B's τ<sub>W</sub> profile, 0 at τ<sub>W</sub> = 0 (its minimum) and 0.59 at 0.0767.
 
 **Label: "not determinable by this method (power)"** (label 2): a difference between a calibrator per-SN scatter of
 R2-RE's size and the Hubble flow's is detected only in 22% of the mocks, so D = 2.07 < 4 cannot be read as
 "consistent with a common SN-side scatter". This was the outcome the addendum named most likely.
 
-**Reported only.** D without the coupling C_sh: 2.129 (τ̂_s 0.0706, τ̂_h 0, common 0.0261). D with host groups instead
-of SN groups: 2.498 (0.0767, 0.0130, 0.0336). D with Σ = C_ss (Cepheid distances treated as exact): 8.278 (0.0955,
-0.0129, 0.0521). D with R2-RE's full-system distances and Σ = C_ss: 0.025 (0, 0.0139, 0.0053).
+**Reported only.** D without the coupling C<sub>sh</sub>: 2.129 (τ̂<sub>s</sub> 0.0706, τ̂<sub>h</sub> 0, common 0.0261). D with host groups instead
+of SN groups: 2.498 (0.0767, 0.0130, 0.0336). D with Σ = C<sub>ss</sub> (Cepheid distances treated as exact): 8.278 (0.0955,
+0.0129, 0.0521). D with R2-RE's full-system distances and Σ = C<sub>ss</sub>: 0.025 (0, 0.0139, 0.0053).
 
 - **Read (post hoc, 2026-11-29, after the referee; not a label).** D is concentrated in one host: leaving out N5584
-  gives D = 0.000 (τ̂_s 0.015, close to τ̂_h 0.013), and leaving out any other single host gives 1.26–2.71 (referee's
+  gives D = 0.000 (τ̂<sub>s</sub> 0.015, close to τ̂<sub>h</sub> 0.013), and leaving out any other single host gives 1.26–2.71 (referee's
   leave-one-host-out computation; not in the results file). So D = 2.07 (about p 0.06–0.12 under the two nulls) is
   driven by N5584. With power 0.22, and with leave-one-out not calibrated under (P), this locates D's contribution
   but does not show that a diffuse calibrator per-SN scatter is absent. One offset host versus diffuse scatter stays
   undetermined, as in R2-RE-D/G/GT; it agrees with R2-RE-N5584's one-outlying-host consistency. The power injection
   (P) is a diffuse alternative; the data's D is concentrated in one host.
 - **D is a test of C's relative normalisation as much as of SN physics (referee, post hoc).** Rescaling the
-  propagated Cepheid term by 0.5/1.5/2/3 gives D = 3.95/1.01/0.41/0.005; C_ss by 0.8/1.2 gives 3.50/1.07; C_hh by
-  0.9/1.1 gives 1.15/2.78 (referee's computation; not in the results file). The Hubble-flow τ̂_h ≈ 0 is largely built
-  in by BS21's tuning to the Hubble-diagram scatter, and host-level Cepheid errors missing from C_cc would enter τ̂_s.
+  propagated Cepheid term by 0.5/1.5/2/3 gives D = 3.95/1.01/0.41/0.005; C<sub>ss</sub> by 0.8/1.2 gives 3.50/1.07; C<sub>hh</sub> by
+  0.9/1.1 gives 1.15/2.78 (referee's computation; not in the results file). The Hubble-flow τ̂<sub>h</sub> ≈ 0 is largely built
+  in by BS21's tuning to the Hubble-diagram scatter, and host-level Cepheid errors missing from C<sub>cc</sub> would enter τ̂<sub>s</sub>.
   The sensitivity of D to a joint rescaling, and a one-offset-host null at N5584's recorded offset, are registered as
-  T-073. The Σ = C_ss variant (D 8.28) shows the same point from the other side. *(2026-12-03: done as R2-RE-SN-SC,
+  T-073. The Σ = C<sub>ss</sub> variant (D 8.28) shows the same point from the other side. *(2026-12-03: done as R2-RE-SN-SC,
   below; the rescaling table is now in its record.)*
 - No test on these data does much better (referee: a one-sided √D·sign test at 1.645 has power 0.36, 0.335 when
   calibrated); the data's D sits at the 58th/70th percentile of D under (P)/(H), so it discriminates neither way.
@@ -3043,7 +3043,7 @@ mocks.
 0.04 on b and c). **Reading (a): "R2-RE-SN's D depends on C's relative normalisation
 within the scanned range".**
 
-**(b) Leave one host out.** D without N5584 = 0.0003 (τ̂_s 0.0152, τ̂_h 0.0132); without any other host 1.26–2.71.
+**(b) Leave one host out.** D without N5584 = 0.0003 (τ̂<sub>s</sub> 0.0152, τ̂<sub>h</sub> 0.0132); without any other host 1.26–2.71.
 
 **(c) Mocks** (200 per injection, none excluded):
 
@@ -3080,7 +3080,7 @@ inside only because the band is closed, as the expected-outcome text warned.
   the Cepheid-side χ² disfavours; (2, 1, 0.9) has D 0.11 and is only 0.56 worse than (1, 1, 1). So D depends on C's normalisation, and the data's own
   likelihood over this grid does not single out a normalisation that keeps or removes D. b ≠ c is itself an
   alternative explanation (different SN error scales for calibrators and the Hubble flow), not a nuisance.
-- The coupling C_sh does not matter (D changes by < 0.25 with unscaled or zero C_sh; referee).
+- The coupling C<sub>sh</sub> does not matter (D changes by < 0.25 with unscaled or zero C<sub>sh</sub>; referee).
 
 ### R2-RE-SN-J (addendum 2026-12-03, T-080)
 
@@ -3103,9 +3103,9 @@ J2: the 200 (P) mocks with s < 200 reproduce R2-RE-SN's D to 5.0 × 10⁻⁷; no
 4.4 / 5.3; by sign 9 (+) and 14 (−). The offset host's own removal attains M in 48% of the (OR) mocks; it is the
 first minimiser h* in 31.6%.
 
-**r = f_OR / max(f_P, f_PT) = 0.0469 / 0.0130 = 3.62. Reading: "the joint pattern mildly favours one offset host"**
-(reading 3; k_OR = 23 ≥ 10, so reading 1 does not apply). As stated in the addendum, it does not say which host is
-offset or why. The outcome lies in the expected range for k_P (0–3) and k_PT (3–15), at the low end for k_OR
+**r = f<sub>OR</sub> / max(f<sub>P</sub>, f<sub>PT</sub>) = 0.0469 / 0.0130 = 3.62. Reading: "the joint pattern mildly favours one offset host"**
+(reading 3; k<sub>OR</sub> = 23 ≥ 10, so reading 1 does not apply). As stated in the addendum, it does not say which host is
+offset or why. The outcome lies in the expected range for k<sub>P</sub> (0–3) and k<sub>PT</sub> (3–15), at the low end for k<sub>OR</sub>
 (expected 20–60), and r falls in reading 3, inside the stated "most likely 3–20".
 
 **Secondary (records only, not a test): the data-weighted normalisation scan.** With the Cepheid-side term: weighted
@@ -3115,7 +3115,7 @@ mean D 2.08, weight 0.009 on D ≥ 4 and 0.036 on D < 1, top point (a, b, c) = (
 the stack-only weights sit at the grid's edge, and the Cepheid term (an approximation: R1's full-ladder χ²) pins a
 to 1.
 - **Post-hoc (2026-12-04, referee; not part of the registered reading): reading 3 is not robust.** r = 3.62 sits just
-  above the cut at 3 and its denominator rests on k_PT = 6 of 500: with k_PT = 7 r would be 3.13, with 8 it would be 2.76
+  above the cut at 3 and its denominator rests on k<sub>PT</sub> = 6 of 500: with k<sub>PT</sub> = 7 r would be 3.13, with 8 it would be 2.76
   (reading 4). A bootstrap of the 500 mocks per injection gives r a 68% interval of 2.45–5.44 and a 90% interval of
   1.93–7.29, with P(r ≥ 3) = 0.69 (verified from the record). The registered rules have no Monte Carlo outcome, and
   `csj_k_min` only fires when all three k are below 10. Loosening the region's M threshold, M ≤ 0.001 or
@@ -3138,12 +3138,12 @@ sections 5-8). Triage:
 |---|---|---|
 | 1 | The host step's significance rests on C-propagated errors; R4 shows the spread of Δ/σ over random subsets is 1.33, so with σ inflated by that factor z ≈ −1.66 and the verdict table would give "no host-selection effect detected"; the two parts of the study disagree while the summary led with "supports the paper". | **Accepted.** The qualified verdict (`r2.json` `verdict`, `summary.json` `R2_host`) now states the inflated-σ outcome; section 5 and the claim say so. The pre-registered rule (C-propagated σ) is unchanged and its outcome is reported as `criterion_outcome`; the inflation is post-hoc and descriptive. A pre-registered test with a host-level random effect is registered as T-023. |
 | 2 | The verdict string quoted the post-hoc Δ/σ percentile 4.7, not the pre-registered Δ percentile 5.68 (they fall on opposite sides of 5%). | **Fixed**: both are quoted and labelled. |
-| 3 | Three unexpected constraint rows (Z_W prior −0.215 ± 0.12, column 44 fixed at 0 ± 3 × 10⁻⁵, b_W prior 0 ± 10) were not flagged by a check; the Z_W prior weighs more in anchor-reduced fits. | **Accepted limitation**, documented in section 5 (row classes). They are R22's own priors and are kept in every subsystem, as in R22's variants. |
+| 3 | Three unexpected constraint rows (Z<sub>W</sub> prior −0.215 ± 0.12, column 44 fixed at 0 ± 3 × 10⁻⁵, b<sub>W</sub> prior 0 ± 10) were not flagged by a check; the Z<sub>W</sub> prior weighs more in anchor-reduced fits. | **Accepted limitation**, documented in section 5 (row classes). They are R22's own priors and are kept in every subsystem, as in R22's variants. |
 | 4 | The N4038/N4639 tie-break uses fitted distances. | **Accepted, no change**: the single-row SN magnitude (12.454 = N4639) gives the same labelling; R2 and R4 are unaffected (both are CCHP hosts); R3's per-host rows for the two carry the caveat. |
 | 5 | R3's "Cepheid" distances come from the host-step fit and include each host's own SN rows, so the per-host Δμ is not Cepheid-only (likely part of why χ² = 5.1 for 10). | **Accepted limitation**; noted here and in section 7. d (the H0 difference) is unaffected in meaning: both sides use the same SN rows. |
 | 6 | Data vintage: R22 matrices against the paper's 2024 data; our shift is 1.8 times the paper's and agrees only within a wide (±0.086 mag) band that discriminates little. | **Accepted**; already stated in section 5. |
 | 7 | R3's match to 69.29 is not like-for-like (full GLS on 77 rows against CCHP's rescaling of R22 fit 10). | **Accepted**; the pre-registered 0.02 mag tolerance was set for this; stated in section 4. |
-| 8 | The reading that CCHP Table 2's σ_T excludes the zero-point terms is not stated by CCHP. | **Accepted**; the sensitivity without those terms moves σ_d from 0.048 to 0.052 and leaves d unchanged. |
+| 8 | The reading that CCHP Table 2's σ<sub>T</sub> excludes the zero-point terms is not stated by CCHP. | **Accepted**; the sensitivity without those terms moves σ<sub>d</sub> from 0.048 to 0.052 and leaves d unchanged. |
 | 9 | Lean: the `ResidSmall` gloss omitted that the paper's σ excludes the SN term. | **Fixed** in `argument/Argument.lean` (doc comment). All six `[stated]` premises were checked against the paper and are not stronger than their quotes; the GAP label is honest. |
 | 10 | Literature: the 2024 paper's own random-subset test for the 8-SN JAGB sample gives about 5% (Fig. 6), a direct analogue of R4; the paper also says SNe dominate subsample scatter (consistent with the 1.33). | Noted (verified by the referee); Efstathiou arXiv:2007.10716 on calibrator scatter was cited unverified and is not used. |
 
@@ -3174,7 +3174,7 @@ offline checks from the cache. Triage:
 | 2 | The A flip comes from the hybrid τ route (N5584's rows kept in the shift, its scatter removed from τ̂) and sits on a knife edge (z' = −2.04, at the "supports the paper" row); the data route is "no effect" under V for all 37 removals, and under C 33 of 37 removals still read "supports" | yes (results) | Accepted; stated in section 5. |
 | 3 | The R2 significance under C (z = −2.21) itself rests largely on N5584: without its rows z = −1.63 | yes (results) | Accepted; stated in section 5. |
 | 4 | The addendum's "more scatter among calibrator SN rows than C allows" is too specific: a host's offset is its SN-versus-Cepheid distance residual, so the Cepheid side could equally be the cause | yes | Accepted; wording in section 5 says "one outlying host", the gloss is kept only as the pre-registered text. |
-| 5 | The boundary-χ² estimate p ≈ 0.031 was optimistic (observed p_τ 0.072; 57.5% of null τ̂ exactly zero); τ̂ as the test statistic is not monotone in the likelihood ratio and costs some power | yes | Accepted limitation; noted. |
+| 5 | The boundary-χ² estimate p ≈ 0.031 was optimistic (observed p<sub>τ</sub> 0.072; 57.5% of null τ̂ exactly zero); τ̂ as the test statistic is not monotone in the likelihood ratio and costs some power | yes | Accepted limitation; noted. |
 | 6 | The spread simulations reuse the τ simulations' seeds 10000–10399 | yes | Not a bug (correlates the two parts' simulations only); noted. |
 | 7 | Literature (unverified, the referee's search): JWST/HST Cepheids in N5584 agree (arXiv:2307.15806); HST TRGB 31.76 ± 0.04 ± 0.12 (arXiv:1506.03089); JWST TRGB tip ambiguity (arXiv:2401.04776); TRGB–Cepheid comparison (arXiv:2408.00065); SN 2007af reddening (arXiv:2503.09702) | no | Context for T-039 (host extinction of SN 2007af is a hypothesis, not established); to be raised to [V] before use. |
 | 8 | No code or statistics bug: leave-one-out row removal, τ and data routes, the null construction (REML and Δ/σ independent of q̂ under C), Clopper–Pearson intervals and labels checked | – | None. |
@@ -3187,10 +3187,10 @@ removals) and reproduced every number quoted below. Triage:
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The variational EM's τ̂_T is biased high against the exact Student-t restricted likelihood (ν = 4: 0.075 against about 0.055; ν = 2: 0.068 against 0.035; ν = 10: 0.078 against 0.070); z depends on the plug-in definition: exact posterior mixture −1.47, E_post[τ²/w] −1.34, τ²/E_post[w] −1.67, EM with E_q[τ²/w] −1.15; ν = 2 variants −1.11 to −1.85; the pre-registered plug-in τ̂²/ω̂_j gives N5584 less variance than the model's own E_q[τ²/w] | yes (our rerun: same numbers; importance-sampling effective sample size ≥ 3,600, smallest 3,690 at ν = 2) | **Accepted limitation**, post hoc in section 5: the label "robust" holds in every variant (none reaches −2); z_T is reported with a method spread of about ±0.3. The pre-registered definition is kept. |
+| 1 | The variational EM's τ̂<sub>T</sub> is biased high against the exact Student-t restricted likelihood (ν = 4: 0.075 against about 0.055; ν = 2: 0.068 against 0.035; ν = 10: 0.078 against 0.070); z depends on the plug-in definition: exact posterior mixture −1.47, E<sub>post</sub>[τ²/w] −1.34, τ²/E<sub>post</sub>[w] −1.67, EM with E<sub>q</sub>[τ²/w] −1.15; ν = 2 variants −1.11 to −1.85; the pre-registered plug-in τ̂²/ω̂<sub>j</sub> gives N5584 less variance than the model's own E<sub>q</sub>[τ²/w] | yes (our rerun: same numbers; importance-sampling effective sample size ≥ 3,600, smallest 3,690 at ν = 2) | **Accepted limitation**, post hoc in section 5: the label "robust" holds in every variant (none reaches −2); z<sub>T</sub> is reported with a method spread of about ±0.3. The pre-registered definition is kept. |
 | 2 | Both pre-registered EM starts lie at or above the Gaussian τ̂, so they could not reveal a low-τ mode; from 0.01, 0.02, 0.031, 0.05 and 0.4 all starts converge to the same fixed point (τ 0.075219, N5584 ω 0.3925) | referee's check (not rerun) | Noted; no bug. |
 | 3 | B-N simulates an unselected 36-host system, while N5584 was removed as the most extreme of 37; dropping the worst host in each simulation would shrink the null τ̂ and spread, so B-N's p values (0.34, 0.36) are biased upward, towards "attributable" | yes (argument; not computed) | **Accepted**; section 5 reads the label as "consistent with one outlying host"; a selection-aware null is registered as T-042. The pre-registered label stands. |
-| 4 | The two treatments disagree about the other 36 hosts: removal gives τ̂_N = 0.031 (0–0.070), while the t model gives the others an effective scatter of about 0.074 | yes (`omega_ranked`) | Accepted; noted in section 5 (descriptive). |
+| 4 | The two treatments disagree about the other 36 hosts: removal gives τ̂<sub>N</sub> = 0.031 (0–0.070), while the t model gives the others an effective scatter of about 0.074 | yes (`omega_ranked`) | Accepted; noted in section 5 (descriptive). |
 | 5 | Dropping only N5584's SN rows (z = −1.68 under C; REML minimum near τ 0.03) is close to the full removal, so "the effect sits on the SN side"; its SN residuals are +0.25 to +0.35 mag | partly: the numbers reproduce, but dropping only its Cepheid rows gives z = −1.62 as well, since either removal leaves the host's offset unconstrained | **Inference rejected**; numbers recorded in section 5. The side is not identified by these data. |
 | 6 | Literature: Riess et al. 2023 (arXiv:2307.15806) report N5584 about 0.25 mag from the sample mean, Cepheids bright for the SN's standardised magnitude, SN 2007af normal and low-reddening, a couple of such outliers expected; JWST–HST intercept difference 0.02 ± 0.03 mag; Javanmardi et al. 2021 (arXiv:2102.12489) μ = 31.810 ± 0.047 against SH0ES 31.786 ± 0.046; Anand et al. 2024 (arXiv:2401.04776) and Li et al. 2024 (arXiv:2408.00065) give only sample means | yes: 2102.12489 and the 2307.15806 JWST–HST numbers on the abstract pages (2026-11-18); the 2307.15806 full-text statements were read in the HTML version through a summary, not quoted | **Accepted** as context (section 5): the Cepheid side is supported by an independent reanalysis of the HST data and by the JWST–HST agreement, so SN 2007af being faint after standardisation is the likely reading; not used in any label. |
 | 7 | No goalpost moved: every label and the joint reading re-derive from the saved numbers; EM updates, row removal (169 rows), R4-N mapping, B-N construction and the rule order are correct | yes (`test_conclusions.py`) | None. |
@@ -3206,7 +3206,7 @@ reran that script and the τ split ourselves and reproduced every number quoted 
 |---|---|---|---|
 | 1 | Rule (2) cannot tell one outlying host from diffuse host scatter: the null is C with no outlier; with the smallest spread_excl as a proxy (correlation 0.979 with the 36-host spread under S), a diffuse random effect V(τ) on all 37 hosts is rejected at 5% in only 21% (τ = 0.05) and 45% (τ = 0.077) of simulations, and the simulated post-selection value is at or below the real one in 66% and 39% (the real value is ordinary under V too). The drop D = spread_37 − min_j spread_excl_j (real 0.280) is rarer: P(D ≥ 0.280) = 0.006 under C (99th percentile 0.251), 0.019 under V(0.05), 0.036 under V(0.077); the joint event "spread_37 ≥ 1.307 and post-drop spread ≤ 1.027" has probability 0.002 under both diffuse models | yes (our rerun: same numbers; 2,000 simulations under C, 1,000 per V, seeds 50,000 +) | **Accepted** (post hoc): section 5 reads the label as "the 36 remaining hosts are consistent with C" and reports D as exploratory, pointing towards one outlying host without showing it (no single-outlier model was simulated; D partly restates the high 37-host spread); the pre-registered label stands. A pre-registered comparison of C, diffuse scatter and a single-host offset model is registered as T-048. |
 | 2 | Criterion X hardly conditions the τ null: p is about the same whether X dropped N5584 (37 simulations) or another host (363); X mostly drops hosts with 3–4 calibrator rows (N5468, N5584, N5643 about 9% each; N3982, second by tail probability, 6 of 2,000), so the fall from 0.339 to 0.244 may come as much from the different 36-host systems as from selection | yes ((1 + k)/(1 + n): 0.263 and 0.245) | Accepted; this is the direction section 2 stated; noted in section 5. |
-| 3 | The three labels are not independent: τ̂_s and spread_X correlate at 0.81 over the first 400 simulations; both spreads share the subset rows | yes (0.810) | Accepted; section 5 says so; rule (2)'s three labels are not three confirmations. |
+| 3 | The three labels are not independent: τ̂<sub>s</sub> and spread_X correlate at 0.81 over the first 400 simulations; both spreads share the subset rows | yes (0.810) | Accepted; section 5 says so; rule (2)'s three labels are not three confirmations. |
 | 4 | The history is not mimicked: N5584 was looked at because the 37-host spread was already high (ROB p = 0.021) and singled out by X, part A and S in sequence; but conditioning on a high simulated 37-host spread (top 10%, or ≥ 1.2) gives post-selection spread ≥ 1.033 in 82–89% of simulations, so conditioning would strengthen "consistent"; P(spread_37 ≥ 1.307) under C is 25 of 2,000; union selection was not simulated | yes (0.825 for the top 10%, 0.889 for ≥ 1.2) | Accepted limitation; does not change the reading. |
 | 5 | Every test takes the public C as correct; a globally under-scaled calibrator SN block would shift all nulls together, and no block tests a global rescaling against a host term | argued | Accepted limitation; noted in section 7. |
 | 6 | No code bug: leave-one-out maps (3.4 × 10⁻¹²), criterion S (1.0267; N5584 is outside 740 of the 1,000 subsets, 700–756 across hosts), observed values, subsets and seeds, sorted `rows_a` for the `searchsorted` calls, spread_X = spread_S where the criteria agree, REML on the reduced rows; the `sel_n_subsets` guard is an implementation guard (already stated in section 8) | yes | None. |
@@ -3223,36 +3223,36 @@ swapped) from the saved pairs and reproduced it (0.016, 0.061, 0.077, 0.070). Tr
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | J's Clopper–Pearson interval holds half A fixed; swapping halves (calibrate on odd, test on even) gives p_J V(0.05) 0.061 (recorded 0.039), V(0.077) 0.077 (0.080), V(0.105) 0.070 (0.068), C 0.016 (0.017) | yes (post hoc recount from the saved simulations) | **Accepted**: V(0.05)'s J exclusion depends on the split and is not firm; the reading turns on V(0.077) and V(0.105), which are stable; reported in the results subsection (post hoc) |
-| 2 | Low power both ways (post hoc, from the saved pairs, each V's own calibration, α = 0.05): if O(δ̂) is true, J excludes V(0.077) in 54% and V(0.105) in 57% of simulations (D: 57%, 45%); if O_any is true only 20–30% for J (D: 15% for V(0.077), 10% for V(0.105)); so "not excluded" carries little information | yes (post hoc recount) | **Accepted**: the results subsection and the headline places say the comparison is underpowered (about 50%) against its own alternative; it is a null result, not evidence for diffuse scatter |
-| 3 | Plug-in parameters from the same data: δ̂ is the offset of the host already selected as most extreme (winner's curse), so O(δ̂) is nearly guaranteed not to be excluded; under O_any criterion S finds the offset host in 44% (4,358 of 10,000); τ̂ = 0.077 was fitted with N5584 included | yes | Accepted limitation (stated in the addendum's caveats); a composite test refitting δ or τ in each simulation is the clean fix |
-| 4 | J is not specific to one outlier: under C, P(spread_37 ≥ obs) = 0.013 against p_J 0.017; part of J's exclusion of V(0.05) is "too much total scatter". D is the sharper shape statistic and excludes V(0.077) at 0.034 | yes | **Accepted**: next to the reading (unchanged), the results subsection reports that V(0.05) is excluded by both statistics and V(0.077) by D |
-| 5 | Three fixed τ values are not a model family; the labels are correlated (shared ε_s) | – | Accepted; no statement about τ in general |
+| 1 | J's Clopper–Pearson interval holds half A fixed; swapping halves (calibrate on odd, test on even) gives p<sub>J</sub> V(0.05) 0.061 (recorded 0.039), V(0.077) 0.077 (0.080), V(0.105) 0.070 (0.068), C 0.016 (0.017) | yes (post hoc recount from the saved simulations) | **Accepted**: V(0.05)'s J exclusion depends on the split and is not firm; the reading turns on V(0.077) and V(0.105), which are stable; reported in the results subsection (post hoc) |
+| 2 | Low power both ways (post hoc, from the saved pairs, each V's own calibration, α = 0.05): if O(δ̂) is true, J excludes V(0.077) in 54% and V(0.105) in 57% of simulations (D: 57%, 45%); if O<sub>any</sub> is true only 20–30% for J (D: 15% for V(0.077), 10% for V(0.105)); so "not excluded" carries little information | yes (post hoc recount) | **Accepted**: the results subsection and the headline places say the comparison is underpowered (about 50%) against its own alternative; it is a null result, not evidence for diffuse scatter |
+| 3 | Plug-in parameters from the same data: δ̂ is the offset of the host already selected as most extreme (winner's curse), so O(δ̂) is nearly guaranteed not to be excluded; under O<sub>any</sub> criterion S finds the offset host in 44% (4,358 of 10,000); τ̂ = 0.077 was fitted with N5584 included | yes | Accepted limitation (stated in the addendum's caveats); a composite test refitting δ or τ in each simulation is the clean fix |
+| 4 | J is not specific to one outlier: under C, P(spread_37 ≥ obs) = 0.013 against p<sub>J</sub> 0.017; part of J's exclusion of V(0.05) is "too much total scatter". D is the sharper shape statistic and excludes V(0.077) at 0.034 | yes | **Accepted**: next to the reading (unchanged), the results subsection reports that V(0.05) is excluded by both statistics and V(0.077) by D |
+| 5 | Three fixed τ values are not a model family; the labels are correlated (shared ε<sub>s</sub>) | – | Accepted; no statement about τ in general |
 | 6 | C is taken as correct: an overall misscaling of the SN calibrator errors acts like V | – | Accepted limitation |
-| 7 | O_any uses δ = 0.336 for hosts with different σ_δ: a weaker comparator than O, not matched in significance | yes | Noted |
+| 7 | O<sub>any</sub> uses δ = 0.336 for hosts with different σ<sub>δ</sub>: a weaker comparator than O, not matched in significance | yes | Noted |
 | 8 | Monte Carlo precision adequate; tie handling immaterial (strict / mid-p: V(0.077) 0.0784 / 0.0792, V(0.105) 0.0652 / 0.0666) | yes | No action |
 | 9 | Literature: Riess et al. 2023, JWST "Crowded No More" (arXiv:2307.15806: Cepheids in NGC 5584 agree with HST) bears on whether an N5584 offset is Cepheid crowding; Feeney, Mortlock & Dalmasso 2018 (arXiv:1707.00007, Student-t outlier likelihoods) is the natural intermediate model; others (Efstathiou 2020, Freedman et al. 2024, Uddin et al. 2023) | unverified (identifiers from the referee) | Noted |
-| 10 | Most important additional test: a composite shape test with the statistic G = max_j z_j²/Σ_j z_j² (host-offset z-scores from the GLS under C), calibrated under V(τ) with τ refitted in each simulation and under O_any with σ-matched δ, with its power reported before the data are read | – | Registered as T-055 (new pre-registration) |
+| 10 | Most important additional test: a composite shape test with the statistic G = max_j z<sub>j</sub>²/Σ<sub>j</sub> z<sub>j</sub>² (host-offset z-scores from the GLS under C), calibrated under V(τ) with τ refitted in each simulation and under O<sub>any</sub> with σ-matched δ, with its power reported before the data are read | – | Registered as T-055 (new pre-registration) |
 
 ### Referee, R2-RE-G (independent subagent, 2026-11-21)
 
 The referee saw the R2-RE-G addendum and the definitions it relies on, `shape.py`, the `g_*` paths of
 `run.py`, `test_shape.py`, the conclusion checks and the results files, not sections 5–7 or the log; it
 ran only short single-threaded checks on the saved files. It found no bug that could change G_obs, p_G,
-the power, the size or the reading, and reproduced p_G (P(G_s ≥ G_obs) = 0.0162 under VHAT), the
-near-uniform calibration of p_boot under VHAT (0.0101, 0.0505, 0.1028 at 0.01, 0.05, 0.1) and the GLS
+the power, the size or the reading, and reproduced p_G (P(G<sub>s</sub> ≥ G_obs) = 0.0162 under VHAT), the
+near-uniform calibration of p<sub>boot</sub> under VHAT (0.0101, 0.0505, 0.1028 at 0.01, 0.05, 0.1) and the GLS
 algebra. Triage:
 
 | # | Point | Verified | Action |
 |---|---|---|---|
 | 1 | Bookkeeping: at the time of review `run.py` PARAMS still read `g_check` true, `g_only` true; a plain full run would redo the power stage | yes | **Fixed**: set back to false, false, "full" with a log note; the values used are stored in `r2_re_g.json` `settings` |
 | 2 | The null is a Gaussian random effect: "diffuse excluded" means Gaussian diffuse scatter is excluded; heavy-tailed diffuse scatter (e.g. Student-t, ν = 4, as R2-RE-N5584 used) also concentrates G and is not in the null family | yes (`shape.py` simulation of V(τ)) | **Accepted**: section 5 says "Gaussian"; a t₄ null for G is registered as T-057 |
-| 3 | The statistic was proposed after R2-RE-D, -ROB, -N5584 and -SEL had all singled out N5584; the maximum over 37 hosts removes host choice, not statistic choice; p_G is correlated with R2-RE-D's p_D and p_J, so the sub-label is not a fresh detection; p_rev 0.62 says the data are typical of one offset host, but rule (2) declines to decide | yes | **Accepted**; stated in section 5 |
-| 4 | σ-matching to z_obs, the maximum of 37, makes the power optimistic (z_obs − 1 gives 0.22) | yes | Accepted; reinforces "underpowered" |
-| 5 | C: host-specific errors in C move G; N5584's four calibrator rows (duplicate light curves of SN 2007af) give σ_δ = 0.093, close to single-row hosts, so no sign that z is inflated by under-correlated duplicates. JWST Cepheids in N5584 agree with HST (0.02 ± 0.03 mag; Riess et al. 2023), so a real offset would point to the SN side or chance | partly (σ_δ values in `r2_re_g.json`); the JWST number was verified 2026-11-18 (R2-RE-N5584 referee notes, row 6) | Noted (interpretation, open question) |
+| 3 | The statistic was proposed after R2-RE-D, -ROB, -N5584 and -SEL had all singled out N5584; the maximum over 37 hosts removes host choice, not statistic choice; p_G is correlated with R2-RE-D's p<sub>D</sub> and p<sub>J</sub>, so the sub-label is not a fresh detection; p_rev 0.62 says the data are typical of one offset host, but rule (2) declines to decide | yes | **Accepted**; stated in section 5 |
+| 4 | σ-matching to z<sub>obs</sub>, the maximum of 37, makes the power optimistic (z<sub>obs</sub> − 1 gives 0.22) | yes | Accepted; reinforces "underpowered" |
+| 5 | C: host-specific errors in C move G; N5584's four calibrator rows (duplicate light curves of SN 2007af) give σ<sub>δ</sub> = 0.093, close to single-row hosts, so no sign that z is inflated by under-correlated duplicates. JWST Cepheids in N5584 agree with HST (0.02 ± 0.03 mag; Riess et al. 2023), so a real offset would point to the SN side or chance | partly (σ<sub>δ</sub> values in `r2_re_g.json`); the JWST number was verified 2026-11-18 (R2-RE-N5584 referee notes, row 6) | Noted (interpretation, open question) |
 | 6 | Size is checked at three τ only, as pre-registered; no τ̂ reached the REML grid's upper bound | yes (`n_tau_bound` 0 in every set) | No action |
 | 7 | Literature: Riess et al. 2023 (arXiv:2307.15806), Riess et al. 2024 (arXiv:2401.04773), Feeney, Mortlock & Dalmasso 2018 (arXiv:1707.00007), Cardona, Kunz & Pettorino 2017 (arXiv:1611.06088), Follin & Knox 2018 (arXiv:1707.01175), Efstathiou 2020/2021, Wojtak & Hjorth 2022, Uddin et al. 2023, Murakami et al. 2023 | unverified except arXiv:2307.15806 (abstract checked 2026-11-18; R2-RE-N5584 referee notes, row 6) | Noted |
-| 8 | Most important additional test: calibrate G under a heavy-tailed diffuse null (host effects t_ν, ν = 4, scale fitted) next to a matched one-offset alternative | – | Registered as T-057 |
+| 8 | Most important additional test: calibrate G under a heavy-tailed diffuse null (host effects t<sub>ν</sub>, ν = 4, scale fitted) next to a matched one-offset alternative | – | Registered as T-057 |
 
 ### Referee, R2-RE-GT (independent subagent, 2026-11-22)
 
@@ -3265,47 +3265,47 @@ the full stage, `shape.py` is unchanged since the code review, and the label fol
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | "Monte Carlo" in the sub-label names the wrong source of uncertainty: the Monte Carlo error of p_T,obs is about ±0.003, while ν (0.021–0.074) and τ or the scale (0.025–0.092) move it far more; more inner draws would only settle the ν = 4 plug-in value | yes (`sensitivities`) | **Accepted**: the registered label stands; section 5 says the result sits on the 0.05 boundary and that the answer depends on the tail weight and scale, which the data do not fix |
-| 2 | The registered variance matching gives s = 0.054; the t₄ likelihood fit of R2-RE-N5584 gives s = 0.075 (host variance 1.9 τ̂²) and p = 0.092, "not excluded". REML τ̂² is unbiased for Var(b) on average (mean τ̂_s² 0.00600 against 0.00588 in THAT), but a t₄ fit prefers a wider distribution | yes (`sensitivities.em_scale`; THAT sims) | **Accepted**; reported next to the sub-label in section 5 (table); the registered choice stands |
-| 3 | The plug-in test is calibrated on average over τ̂ but not conditionally: in THAT the rejection rate is 6.1% at τ̂ = 0, 5.1% at 0.001–0.05, 3.4% at 0.05–0.08, 2.8% at 0.08–0.11 and 9.1% above 0.11 (label "excluded"; with p_s < 0.05 instead 6.2, 5.6, 3.6, 3.1 and 9.8%); the data (τ̂ = 0.077) sit in the conservative range, and one large t draw inflates τ̂ and G together | yes (THAT sims, by τ̂_s bins; our recomputation agrees) | **Accepted limitation**: the size (max 0.046) is honest as registered; conditional on τ̂ near the data's the test is conservative, which pushes p_T,obs up, not down |
-| 4 | Calibrated checks from the committed sims agree with the plug-in: P(k_s ≤ k_obs) = 0.050 in THAT (T050 0.046, T105 0.051); P(G_s ≥ G_obs) = 0.056 (T050 0.027, T105 0.093) | yes (recomputed) | Noted: supports "on the boundary" at ν = 4 and τ ≈ τ̂_obs, and again a factor of about 3 across τ |
+| 1 | "Monte Carlo" in the sub-label names the wrong source of uncertainty: the Monte Carlo error of p<sub>T,obs</sub> is about ±0.003, while ν (0.021–0.074) and τ or the scale (0.025–0.092) move it far more; more inner draws would only settle the ν = 4 plug-in value | yes (`sensitivities`) | **Accepted**: the registered label stands; section 5 says the result sits on the 0.05 boundary and that the answer depends on the tail weight and scale, which the data do not fix |
+| 2 | The registered variance matching gives s = 0.054; the t₄ likelihood fit of R2-RE-N5584 gives s = 0.075 (host variance 1.9 τ̂²) and p = 0.092, "not excluded". REML τ̂² is unbiased for Var(b) on average (mean τ̂<sub>s</sub>² 0.00600 against 0.00588 in THAT), but a t₄ fit prefers a wider distribution | yes (`sensitivities.em_scale`; THAT sims) | **Accepted**; reported next to the sub-label in section 5 (table); the registered choice stands |
+| 3 | The plug-in test is calibrated on average over τ̂ but not conditionally: in THAT the rejection rate is 6.1% at τ̂ = 0, 5.1% at 0.001–0.05, 3.4% at 0.05–0.08, 2.8% at 0.08–0.11 and 9.1% above 0.11 (label "excluded"; with p<sub>s</sub> < 0.05 instead 6.2, 5.6, 3.6, 3.1 and 9.8%); the data (τ̂ = 0.077) sit in the conservative range, and one large t draw inflates τ̂ and G together | yes (THAT sims, by τ̂<sub>s</sub> bins; our recomputation agrees) | **Accepted limitation**: the size (max 0.046) is honest as registered; conditional on τ̂ near the data's the test is conservative, which pushes p<sub>T,obs</sub> up, not down |
+| 4 | Calibrated checks from the committed sims agree with the plug-in: P(k<sub>s</sub> ≤ k<sub>obs</sub>) = 0.050 in THAT (T050 0.046, T105 0.051); P(G<sub>s</sub> ≥ G_obs) = 0.056 (T050 0.027, T105 0.093) | yes (recomputed) | Noted: supports "on the boundary" at ν = 4 and τ ≈ τ̂<sub>obs</sub>, and again a factor of about 3 across τ |
 | 5 | With power 0.317 against an offset as large as observed, and τ̂ absorbing the offset under OANY (median 0.066 at a true diffuse τ = 0), "not excluded" or "undetermined" carries almost no weight against one offset host | yes (`models.OANY.quantiles_5_50_95.tau_hat`) | **Accepted**; this is reading (2), "undetermined (underpowered)", as forecast |
 | 6 | Under Gaussian truth the t₄ test rejects 2.1% (VHAT) and under C 3.9% (TC): it gives up about half its level | yes | Noted; expected (section 5) |
 | 7 | The size is checked only at ν = 4 and three τ; under a supremum-p convention over ν ≥ 3 and τ in [0.05, 0.105] p ≥ 0.09, "not excluded"; ν = 4 was taken from R2-RE-N5584 after G_obs was known (disclosed) | yes | **Accepted**; the sensitivities are reported as descriptive, as registered |
-| 8 | Minor: all T models share t_s and all p values share one T_in (rates correlated, size conditional on T_in); sims files 0.34–0.41 MB | yes | No action |
+| 8 | Minor: all T models share t<sub>s</sub> and all p values share one T_in (rates correlated, size conditional on T_in); sims files 0.34–0.41 MB | yes | No action |
 | 9 | Literature on heavy-tailed or outlier treatment in the ladder (Efstathiou 2014, arXiv:1311.3461; Cardona, Kunz & Pettorino 2017, arXiv:1611.06088; Feeney, Mortlock & Dalmasso 2018, arXiv:1707.00007, Student-t tails with H0 fairly insensitive; Follin & Knox 2018, arXiv:1707.01175; Efstathiou 2020, arXiv:2007.10716; Mörtsell et al. 2022, arXiv:2105.11461; Wojtak & Hjorth 2022, arXiv:2206.08160; Freedman et al. 2024, arXiv:2408.06153); none singles out N5584 | no; the IDs were given by the referee from memory, unverified (Wojtak & Hjorth 2022 is cited in section 7) | Noted; not used |
-| 10 | Most important additional test: profile p_T,obs and its size over ν (3, 4, 6, 10, 30, ∞) and τ across τ̂_obs's REML interval with the existing machinery, reporting the supremum p next to the plug-in value (about 10–20 min) | – | Registered as T-060 (backlog), a reported, non-decisive sensitivity |
+| 10 | Most important additional test: profile p<sub>T,obs</sub> and its size over ν (3, 4, 6, 10, 30, ∞) and τ across τ̂<sub>obs</sub>'s REML interval with the existing machinery, reporting the supremum p next to the plug-in value (about 10–20 min) | – | Registered as T-060 (backlog), a reported, non-decisive sensitivity |
 
 ### Referee, R2-RE-GTP (independent subagent, 2026-11-22)
 
 The referee saw the R2-RE-G, R2-RE-GT and R2-RE-GTP addenda with their amendments, `shape.py`, the `gtp_*` path of
-`run.py`, the tests and the results files, not sections 5–7. It re-derived all 18 p_cal counts from the saved k_s and
+`run.py`, the tests and the results files, not sections 5–7. It re-derived all 18 p<sub>cal</sub> counts from the saved k<sub>s</sub> and
 found them equal to the record, checked the streams, the variance matching and the ν = ∞ path, and found no bug that
 changes a reported number. Triage:
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | "Model-limited" is close to true by construction: under variance matching a small ν puts the variance into a few large host effects, close to the one-offset-host alternative, and one G value cannot measure ν. The grid stops at ν = 3, so the upper end (p_fix 0.121, p_cal 0.078) is set by where the grid stops, not a bound | yes | **Accepted**; section 5 says so and states the conditional reading (excluded for ν ≥ 6, not for ν ≤ 3–4) |
-| 2 | The statement's range uses p_fix; the calibrated range (0.015–0.078) should stand next to it, since p_fix at ν = 3, τ = 0.105 is a simple-null p above the data's τ̂ | yes | **Accepted**; both ranges given in section 5 (the registered statement is unchanged) |
-| 3 | The addendum's "already known" lower end (0.0127) was not the minimum: ν = 30, τ = 0.05 gives 0.0112 on its own inner stream (about 1.4σ of binomial noise); p_fix is not monotone in ν at that level | yes | **Accepted**; corrected in section 5 |
-| 4 | The size is that of the label "excluded" (upper Clopper–Pearson bound below 0.05, effective level about 0.047), so the anti-conservative flag could miss a test rejecting slightly above 0.05 at nominal p < 0.05; the observed sizes (0.040–0.050) and p_cal ≈ p_plug show no miscalibration | yes | Noted (as registered for R2-RE-GT) |
-| 5 | The cells share ε_s and, within a ν, the same t draws rescaled: the flatness of p_cal across τ is partly common random numbers, not replication | yes | **Accepted**; stated in section 5 |
+| 1 | "Model-limited" is close to true by construction: under variance matching a small ν puts the variance into a few large host effects, close to the one-offset-host alternative, and one G value cannot measure ν. The grid stops at ν = 3, so the upper end (p<sub>fix</sub> 0.121, p<sub>cal</sub> 0.078) is set by where the grid stops, not a bound | yes | **Accepted**; section 5 says so and states the conditional reading (excluded for ν ≥ 6, not for ν ≤ 3–4) |
+| 2 | The statement's range uses p<sub>fix</sub>; the calibrated range (0.015–0.078) should stand next to it, since p<sub>fix</sub> at ν = 3, τ = 0.105 is a simple-null p above the data's τ̂ | yes | **Accepted**; both ranges given in section 5 (the registered statement is unchanged) |
+| 3 | The addendum's "already known" lower end (0.0127) was not the minimum: ν = 30, τ = 0.05 gives 0.0112 on its own inner stream (about 1.4σ of binomial noise); p<sub>fix</sub> is not monotone in ν at that level | yes | **Accepted**; corrected in section 5 |
+| 4 | The size is that of the label "excluded" (upper Clopper–Pearson bound below 0.05, effective level about 0.047), so the anti-conservative flag could miss a test rejecting slightly above 0.05 at nominal p < 0.05; the observed sizes (0.040–0.050) and p<sub>cal</sub> ≈ p<sub>plug</sub> show no miscalibration | yes | Noted (as registered for R2-RE-GT) |
+| 5 | The cells share ε<sub>s</sub> and, within a ν, the same t draws rescaled: the flatness of p<sub>cal</sub> across τ is partly common random numbers, not replication | yes | **Accepted**; stated in section 5 |
 | 6 | The thread check now compares only the libraries present in both snapshots (weaker than before); no effect here, as all eight recorded k reproduced exactly | yes | Noted (it is R2-RE-GT's own comparison) |
 | 7 | Literature: Feeney, Mortlock & Dalmasso 2018 (arXiv:1707.00007; abstract checked by the referee), Riess et al. 2022 (arXiv:2112.04510), Efstathiou 2020 (arXiv:2007.10716), Wojtak & Hjorth 2022 (arXiv:2206.08160), Freedman et al. 2019 (arXiv:1907.05922), Anand et al. 2022 (arXiv:2108.00007); none estimates ν for host-level offsets | the first by the referee; the others unverified | Noted; not used |
-| 8 | Most important additional test: constrain ν from outside the 37 G-defining hosts (for example Cepheid−TRGB distance differences of shared hosts, or leave-N5584-out residuals) and report p_cal integrated over that ν (and τ) | – | Registered as T-062 (backlog) |
+| 8 | Most important additional test: constrain ν from outside the 37 G-defining hosts (for example Cepheid−TRGB distance differences of shared hosts, or leave-N5584-out residuals) and report p<sub>cal</sub> integrated over that ν (and τ) | – | Registered as T-062 (backlog) |
 
 ### Referee, R2-RE-NU (independent subagent, 2026-11-24)
 
 The referee saw the R2-RE-NU addendum with its amendments, `nu.py`, the `nu_*` path of `run.py`, `test_nu.py` (46
 passed) and the results files, not sections 5–7 or log.md. It found no bug: the reduced form, the reproduction of
 R2-RE, the rank of M, the Stage-1 call and the full stage stopping at the check stage's label are as specified, and no
-L(ν), weights or p_int were computed from the data. Triage:
+L(ν), weights or p<sub>int</sub> were computed from the data. Triage:
 
 | # | Point | Verified | Action |
 |---|---|---|---|
 | 1 | The gate effectively sat at about 0.04 mag: the lower end is 0 whenever Δ(−2ℓ_R) at τ = 0 is below 1, which with about 240 groups at σ ≈ 0.13 mag needs τ̂ of roughly 0.04 mag; the 0.02 threshold and its rationale never bind. The rule was applied as written, and both conditions fire | yes (Δ at 0 is 0.028; τ̂ 0.0142 < 0.02) | **Accepted**; stated in section 5 |
 | 2 | A near-zero excess was close to built in: C's SN block is Pantheon+, whose BS21 scatter model was fitted to the observed scatter of the Pantheon+ sample (which contains these SNe), with a 3.5σ outlier cut, and the gray floor that brings the reduced χ² to 1 is zero for BS21 (the referee's 250 km/s peculiar-velocity term rests on Peterson et al. 2022, unverified); the addendum predicted the outcome. Whether C also carries a shared term between duplicate light curves of one SN (which would make the per-group effect partly redundant) is unchecked | the construction as cited in the addendum (item 6); the duplicate term not checked | **Accepted limitation**: low-information by design; nothing here is evidence about ν, and the ν question stays open (section 7) |
-| 3 | The label hides a transfer-relevant result: Δ(−2ℓ_R) at τ_HF = 0.0767 is about 12 (grid 9.1 at 0.07, 14.1 at 0.08), so a Hubble-flow per-SN scatter of the calibrators' size is excluded at about 3.5σ under C; S5 would have flagged it but runs only after the gate. So R2-RE's excess is not a generic SN-side property, and the transfer assumption is in doubt | yes (`r2_re_nu_check.json`, `stage1.main.grid_m2l`: 9.14, 14.09; 12.45 by linear interpolation) | **Accepted, post hoc** (not a label): reported in section 5, next to R2-RE's reading; the like-for-like test is registered as T-066 |
+| 3 | The label hides a transfer-relevant result: Δ(−2ℓ_R) at τ<sub>HF</sub> = 0.0767 is about 12 (grid 9.1 at 0.07, 14.1 at 0.08), so a Hubble-flow per-SN scatter of the calibrators' size is excluded at about 3.5σ under C; S5 would have flagged it but runs only after the gate. So R2-RE's excess is not a generic SN-side property, and the transfer assumption is in doubt | yes (`r2_re_nu_check.json`, `stage1.main.grid_m2l`: 9.14, 14.09; 12.45 by linear interpolation) | **Accepted, post hoc** (not a label): reported in section 5, next to R2-RE's reading; the like-for-like test is registered as T-066 |
 | 4 | The grouping is ambiguous (0.3 merges, 0.45 splits), but both give τ̂ below the gate (0.0142 and 0); the count check (242 against 238) only guards against regressions | yes | Noted |
 | 5 | Minor: `lo == 0.0` relies on the REML returning exactly 0.0 (it does); the Δ = 1 interval at the τ = 0 boundary ignores the χ̄² mixture, so the upper ends are slightly conservative; reading `summary.json` with a non-UTF-8 default encoding shows "Î½" (the file is correct) | yes | Noted; no change |
 | 6 | Literature: Brout et al. 2022 (arXiv:2202.04077), Brout & Scolnic 2021 (arXiv:2004.10206), Peterson et al. 2022 (arXiv:2110.03487), Carr et al. 2022 (arXiv:2112.01471), Scolnic et al. 2022 (arXiv:2112.03863), Wojtak & Hjorth 2022 (arXiv:2206.08160) | Brout et al. 2022 checked for the addendum (item 6); Wojtak & Hjorth 2022 by the R2-RE referee (section 6); the others unverified | Noted |
@@ -3319,10 +3319,10 @@ changes):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The label is robust: P's power is 44/200 (95% CI 0.165–0.284), far below 0.50; B: 16/200 = 0.08 B1 under (H), no override, τ_W interval [0, 0.0904] → B3 | yes (`known_answer.injections`, `qualifier_B`) | Noted |
-| 2 | D is driven by N5584: leave-one-host-out D = 0.000 without N5584 (τ̂_s 0.015 ≈ τ̂_h 0.013), 1.26–2.71 without any other host; D = 2.07 (p about 0.06–0.12) is driven by N5584; with power 0.22 and leave-one-out not calibrated under (P), this locates D's contribution but does not show that a diffuse calibrator per-SN scatter is absent; one offset host versus diffuse scatter stays undetermined, as in R2-RE-D/G/GT, in agreement with R2-RE-N5584's one-outlying-host consistency; (P) is a diffuse alternative; the data's D is concentrated in one host | the referee's computation (not in the results file) | **Accepted, the main reading** (section 5, post hoc) |
-| 3 | D is more sensitive to the covariance scales than to sampling noise: propagated Cepheid term ×0.5/×1.5/×2/×3 → D 3.95/1.01/0.41/0.005; C_ss ×0.8/×1.2 → 3.50/1.07; C_hh ×0.9/×1.1 → 1.15/2.78; τ̂_h ≈ 0 is largely built in by BS21's tuning; host-level Cepheid errors missing from C_cc would enter τ̂_s, so D tests C's relative normalisation at the 10–20% level as much as SN physics | the referee's rescaling table (not in the results file; recorded since 2026-12-03 in `r2_re_sn_sc.json` `grid.axes`); the Σ = C_ss variant (D 8.28) is in the record | **Accepted**; a pre-specified rescaling sensitivity and a one-offset-host null registered as T-073 |
-| 4 | The coupling C_sh does not matter (D 2.13 without it) | yes (`reported.D_without_coupling`) | Noted |
+| 1 | The label is robust: P's power is 44/200 (95% CI 0.165–0.284), far below 0.50; B: 16/200 = 0.08 B1 under (H), no override, τ<sub>W</sub> interval [0, 0.0904] → B3 | yes (`known_answer.injections`, `qualifier_B`) | Noted |
+| 2 | D is driven by N5584: leave-one-host-out D = 0.000 without N5584 (τ̂<sub>s</sub> 0.015 ≈ τ̂<sub>h</sub> 0.013), 1.26–2.71 without any other host; D = 2.07 (p about 0.06–0.12) is driven by N5584; with power 0.22 and leave-one-out not calibrated under (P), this locates D's contribution but does not show that a diffuse calibrator per-SN scatter is absent; one offset host versus diffuse scatter stays undetermined, as in R2-RE-D/G/GT, in agreement with R2-RE-N5584's one-outlying-host consistency; (P) is a diffuse alternative; the data's D is concentrated in one host | the referee's computation (not in the results file) | **Accepted, the main reading** (section 5, post hoc) |
+| 3 | D is more sensitive to the covariance scales than to sampling noise: propagated Cepheid term ×0.5/×1.5/×2/×3 → D 3.95/1.01/0.41/0.005; C<sub>ss</sub> ×0.8/×1.2 → 3.50/1.07; C<sub>hh</sub> ×0.9/×1.1 → 1.15/2.78; τ̂<sub>h</sub> ≈ 0 is largely built in by BS21's tuning; host-level Cepheid errors missing from C<sub>cc</sub> would enter τ̂<sub>s</sub>, so D tests C's relative normalisation at the 10–20% level as much as SN physics | the referee's rescaling table (not in the results file; recorded since 2026-12-03 in `r2_re_sn_sc.json` `grid.axes`); the Σ = C<sub>ss</sub> variant (D 8.28) is in the record | **Accepted**; a pre-specified rescaling sensitivity and a one-offset-host null registered as T-073 |
+| 4 | The coupling C<sub>sh</sub> does not matter (D 2.13 without it) | yes (`reported.D_without_coupling`) | Noted |
 | 5 | No test on these data does much better: one-sided √D·sign at 1.645 has power 0.36 (0.335 calibrated); the data sit at the 58th/70th percentile under (P)/(H) | the referee's computation | **Accepted**; section 5 |
 | 6 | The per-SN design matters little (host-grouped D 2.50); B has about 32% power for B1 under (P) (64/200) | yes (`reported.D_host_groups`, `B_counts`) | Noted |
 | 7 | Selection asymmetry: the 3.5σ outlier cut acts in the Hubble flow only, which would push towards "differ" for one-outlier effects; not quantified | – | **Accepted limitation** |
@@ -3341,9 +3341,9 @@ changes):
 | 2 | (O) is tuned to the data (δ̂ fitted on N5584 and placed on it; (P)'s 0.0767 fitted with N5584 in), so "inside (O)" is close to guaranteed | yes (by construction) | **Accepted limitation**; part of T-080 (offset host drawn at random, δ drawn or refitted) |
 | 3 | The marginals have little power: D alone does not discriminate; D_(−N5584) only through its zero mass (0.05 against 0.275/0.14); one mock decides the (P) edge | yes (`table`) | **Accepted**; section 5 |
 | 4 | The grid is not weighted by plausibility: the D-removing points a = 2, 3 are worse than a = 1 by 4.4/8.1 in −2ℓ_R; the best point is the corner (0.5, 0.8, 0.9), 8.9 better, with D = 4.08; a uniform a far from 1 is excluded by the Cepheid-side χ²/dof = 1.049; b ≠ c is an alternative hypothesis | the REML values from the record (yes, along the a axis); off the axis, gate-1 review found small-D points as good as or better than (1, 1, 1) (e.g. (2, 0.8, 0.9): D 0.47, Δ(−2ℓ_R) −1.83 vs (1, 1, 1)) | **Accepted in part**: section 5, post hoc, reworded: the likelihood over the grid does not settle the normalisation; a data-weighted normalisation scan is part of T-080's secondary item |
-| 5 | The coupling scaled by √(bc) does not matter (D changes by < 0.25 with unscaled or zero C_sh) | the referee's computation | Noted |
+| 5 | The coupling scaled by √(bc) does not matter (D changes by < 0.25 with unscaled or zero C<sub>sh</sub>) | the referee's computation | Noted |
 | 6 | N5584's host-mean residual is 0.313 ± 0.100 mag (z = 3.1); one such host among 37 has a chance of about 3–7% | the referee's computation | Noted |
-| 7 | Literature: Riess et al. 2023 (arXiv:2307.15806, JWST): N5584's Cepheid distance and SN are about 2–2.5σ (about 0.25 mag) from the mean, SN 2007af normal and low-reddening, JWST and HST Cepheids agree [verified by the referee]; Javanmardi et al. 2021 (arXiv:2102.12489): an independent HST re-reduction of N5584's Cepheids agrees with SH0ES [snippet only]; a 2025 R_V study of N5584 [unverified] | as marked | Noted |
+| 7 | Literature: Riess et al. 2023 (arXiv:2307.15806, JWST): N5584's Cepheid distance and SN are about 2–2.5σ (about 0.25 mag) from the mean, SN 2007af normal and low-reddening, JWST and HST Cepheids agree [verified by the referee]; Javanmardi et al. 2021 (arXiv:2102.12489): an independent HST re-reduction of N5584's Cepheids agrees with SH0ES [snippet only]; a 2025 R<sub>V</sub> study of N5584 [unverified] | as marked | Noted |
 
 ### Referee, R2-RE-SN-J (independent subagent, 2026-12-04)
 
@@ -3355,8 +3355,8 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | r has a large Monte Carlo error the rules ignore: k_PT = 7 gives 3.13, 8 gives 2.76 (reading 4); bootstrap 90% interval 1.9–7.3, P(r ≥ 3) = 0.69; the `csj_k_min` guard needs all three k below 10 | yes (our bootstrap: 68% 2.45–5.44, 90% 1.93–7.29, P(r ≥ 3) 0.693) | **Accepted**: section 5, post hoc; reading 3 is reported with its interval and read as not separated from reading 4 |
-| 2 | The δ range, chosen knowing δ̂, sets the reading: r by band 1.6 / 4.4 / 5.3; extending \|δ\| towards 0 would lower f_OR and r towards about 2 | the band values from the record (yes); the extension is the referee's estimate | **Accepted limitation** (disclosed in the addendum); section 5 |
+| 1 | r has a large Monte Carlo error the rules ignore: k<sub>PT</sub> = 7 gives 3.13, 8 gives 2.76 (reading 4); bootstrap 90% interval 1.9–7.3, P(r ≥ 3) = 0.69; the `csj_k_min` guard needs all three k below 10 | yes (our bootstrap: 68% 2.45–5.44, 90% 1.93–7.29, P(r ≥ 3) 0.693) | **Accepted**: section 5, post hoc; reading 3 is reported with its interval and read as not separated from reading 4 |
+| 2 | The δ range, chosen knowing δ̂, sets the reading: r by band 1.6 / 4.4 / 5.3; extending \|δ\| towards 0 would lower f<sub>OR</sub> and r towards about 2 | the band values from the record (yes); the extension is the referee's estimate | **Accepted limitation** (disclosed in the addendum); section 5 |
 | 3 | For a single-SN host such as N5584, (OR) and (PT) produce the same deviation; r mainly reflects the other groups' background scatter (0.0142 against a t₄ core of about 0.054), i.e. restates D_(−N5584) ≈ 0; only ν = 4 and Gaussian are tried, so max(P, PT) is not a maximum over the diffuse family | yes (by construction; SN rows in `run.py`) | **Accepted**: section 5, post hoc |
 | 4 | The region is fragile: M ≤ 0.001 gives r 3.13, M ≤ 0.01 gives 2.79; D ≥ 1.5 gives 2.4–3.1 | the M cuts from the record (yes); the D cuts are the referee's | **Accepted**; section 5 |
 | 5 | Which hosts land in R: all 23 (OR) hits recover the injected host; (P)/(PT) hits fall mostly on the two-SN hosts N5468 and N5643; restricted to a single-SN h* (as in the data) k = (0, 2, 19), r 7.8 (post hoc, pulls the other way); (OR) placed on N5584 enters R 1 time in 13 | the host counts and the N5584 placements (yes); the single-SN restriction is the referee's | Noted in section 5; the restriction is not adopted (post hoc; it shows only that R's treatment of host multiplicity moves r by more than a factor of 2) |
@@ -3390,12 +3390,12 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
   one outlying host or scatter spread over all hosts? A post-hoc spread-drop statistic points towards
   one host but no single-outlier model was simulated; a pre-registered comparison is T-048.
   Answered by R2-RE-D (2026-11-21, T-048): **not distinguished**. Diffuse host scatter with τ = 0.077
-  and 0.105 mag is not excluded by the calibrated joint statistic J (p_J = 0.080, 0.068), nor is one
-  host (N5584) offset by δ̂ = 0.34 mag (p_J = 0.68, by construction); only the smallest diffuse model,
-  τ = 0.05, is excluded (p_J = 0.039, not firm under a swap of J's halves; p_D = 0.016). Reading
+  and 0.105 mag is not excluded by the calibrated joint statistic J (p<sub>J</sub> = 0.080, 0.068), nor is one
+  host (N5584) offset by δ̂ = 0.34 mag (p<sub>J</sub> = 0.68, by construction); only the smallest diffuse model,
+  τ = 0.05, is excluded (p<sub>J</sub> = 0.039, not firm under a swap of J's halves; p<sub>D</sub> = 0.016). Reading
   "tested diffuse model(s) not excluded (τ = 0.077, 0.105)", an underpowered null: the comparison
   has about 50% power against its own one-host alternative (referee, post hoc). Open: a composite shape
-  test (G = max_j z_j²/Σ_j z_j², τ refitted in each simulation, σ-matched O_any, power fixed before the
+  test (G = max_j z<sub>j</sub>²/Σ<sub>j</sub> z<sub>j</sub>², τ refitted in each simulation, σ-matched O<sub>any</sub>, power fixed before the
   data are read; T-055; answered by R2-RE-G, 2026-11-21: "undetermined (underpowered)", power 0.49,
   with the sub-label that Gaussian diffuse scatter is excluded, p_G 0.016, not independently of
   R2-RE-D; next bullet); outside the spreads, an independent distance to N5584 (previous question) would
@@ -3409,7 +3409,7 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
   excludes Gaussian diffuse scatter (p_G 0.016; a sub-label, not independent of R2-RE-D) but is
   underpowered (0.49) and its null is Gaussian; a
   Student-t (ν = 4) diffuse null for G is registered as T-057. Answered by R2-RE-GT (2026-11-22, T-057):
-  **not decided**. Under t₄ diffuse scatter of the fitted size p_T,obs = 0.052, with a Monte Carlo interval
+  **not decided**. Under t₄ diffuse scatter of the fitted size p<sub>T,obs</sub> = 0.052, with a Monte Carlo interval
   (0.049–0.056) that contains 0.05, and the test is underpowered (0.317); the p value moves across 0.05 with the
   tail weight (ν = 3: 0.074; ν = 10: 0.021) and the scale (τ = 0.05: 0.025; 0.105: 0.090). So whether R2-RE-G's
   sub-label rests on Gaussian tails alone stays open; these data do not fix the tail of diffuse host scatter.
@@ -3417,7 +3417,7 @@ outcome inside the stated expectations. Triage (post hoc, no reading changes):
   most 0.031 for host effects with ν ≥ 6 (Gaussian included), 0.051 at ν = 4 (Monte Carlo-undetermined) and 0.08 at ν = 3, so diffuse scatter is
   excluded unless the tails are about as heavy as t₄ or heavier (three checked τ only); the question stays open until ν
   is constrained from outside G (T-062; **not answered by R2-RE-NU**, 2026-11-24: the Hubble-flow SNe show no excess
-  scatter beyond C (τ̂_HF 0.014 mag, label "ν not evaluable"), which C's construction largely implies, so ν stays open;
+  scatter beyond C (τ̂<sub>HF</sub> 0.014 mag, label "ν not evaluable"), which C's construction largely implies, so ν stays open;
   post hoc, a Hubble-flow scatter of the calibrators' size is disfavoured at about 3.5σ, which puts the transfer
   assumption itself in doubt; a like-for-like REML on the calibrator SN rows is registered as T-066). If
   an offset is real, JWST Cepheids in N5584 (Riess et al. 2023) point to the SN 2007af side or chance. The
@@ -3455,23 +3455,23 @@ How a coding agent answers "what if" questions about this study without touching
 | `sn_match_tol` | host-identification tolerance (mag) | 0.1–0.3 | cache only |
 | `trgb_tip_sys` | NGC 4258 TRGB tip uncertainty in the R3 covariance (mag) | 0–0.05 | cache only |
 | `re_check`, `re_tau_max`, `re_grid_step` | run R2-RE; τ search range and grid step (mag) | true/false; 0.3–1.0; 0.005–0.02 | cache only |
-| `sel_check`, `sel_seed_base`, `sel_n_tau`, `sel_n_spread`, `sel_n_subsets`, `sel_max_failed` | run R2-RE-SEL (selection-aware null, addendum 2026-11-19; needs `n5584_check`); seed base of ε_s, simulations in the τ part and the spread parts, subsets per spread, failed REML fits allowed | true/false; 20,000 (pre-registered; seeds overlapping 10,000–11,999 would repeat ROB's simulations); 400 and 2,000 are the pre-registered counts (smaller values only for a quick look, about 20 s per τ simulation); 1,000 (must equal `rob_n_subsets`: otherwise the block stops before any simulation with a configuration status, an implementation guard, not one of the addendum's rules); 20 | cache only |
-| `d_check`, `d_seed_base`, `d_n_sims`, `d_taus`, `d_host_seed_base`, `d_kde_boot`, `d_only` | run R2-RE-D (one outlying host or diffuse host scatter, addendum 2026-11-21; module `onehost.py`); seed base of ε_s (common to all eight models), simulations per model, the τ of the diffuse models V(τ) (mag), seed base of O_any's offset host, bootstrap resamples of the KDE ratios, standalone mode | true/false (default true: a full run, or a full exploration without `d_only`, adds about 1.5 h; `--set d_check=false` skips the block); 100,000 and 200,000 (pre-registered; must not overlap 0, 10,000–11,999, 20,000–21,999 or 50,000–50,999); 10,000 (pre-registered; J's halves A/B are the even/odd simulations, so use an even number; about 1.5 h for the block, of which about 68 min build the reduced systems, so a quick look with `--set d_n_sims=200` still takes most of an hour); [0.05, 0.077, 0.105] (pre-registered; the reading's wording names the three values); 200; `d_only=true` runs only this block (cache only, about 1.5 h): it writes `r2_re_d.json`, the eight `r2_re_d_sims_<model>.json`, `provenance_d.json`, `run_info_d.json` and the `R2_RE_D` key of `summary.json` (every other key kept byte-identical; it refuses to run without an existing `summary.json`, except in an exploration, where it writes a summary with that key only). The block needs `n5584_check` (with it false, a full run records the block as "not run") and uses `rob_n_subsets` subsets and `n5584_host`; an index stream shorter than `rob_n_subsets` makes the whole block "not evaluable" (an implementation guard, added 2026-11-21 before any run; it cannot fire in a full run, where R4 keeps at least 2,000 draws); the recorded values (spreads, criterion S, δ̂, τ̂_N) and tolerances are constants in `onehost.py` | cache only |
-| `g_check`, `g_seed_base`, `g_host_seed_base`, `g_inner_seed`, `g_n_sims`, `g_n_inner`, `g_power_min`, `g_z_curve`, `g_taus_rep`, `g_max_minutes`, `g_min_sims`, `g_only`, `g_stage`, `g_rerun_reason` | run R2-RE-G (composite shape test G = max_j z_j²/Σ_j z_j², addendum 2026-11-21, T-055; module `shape.py`); seed bases of ε_s (common to all 13 sets), of O_any's offset host and of the fixed inner matrix; outer simulations per set (with the runtime guard's floor), inner draws per p_boot, the power threshold, the power curve's z_alt, the two checked τ besides τ̂_obs (mag), the guard's limit (min) and floor, standalone mode and its stage, the reason for rerunning a formal full stage | `g_check` false (default until the formal stages; before the formal two-stage run `g_check=true` is accepted only with `g_only=true`, afterwards it also runs the block in a full run, adding about 35 min); 400,000, 500,000 and 600,000 (pre-registered; must not overlap 0, 10,000–11,999, 20,000–21,999, 50,000–50,999, 100,000–109,999, 200,000–209,999 or 300,000–300,199); 10,000 (pre-registered; floor 5,000; about 4 ms per simulation and set, so an exploration with `--set g_check=true g_only=true g_stage=power g_n_sims=200` takes about 7 min, most of it the pointwise checks); 20,000 (part of the test: do not change); 0.8; [2.5, 3.0, 4.0, 4.5, 5.0]; [0.05, 0.105]; 120; 5,000; `g_only=true` with `g_stage="power"` writes only `r2_re_g_power.json` (with `provenance_gp.json`, `run_info_gp.json`), with `g_stage="full"` it needs that file, recomputes it and writes `r2_re_g.json`, the eight `r2_re_g_sims_<model>.json`, `provenance_g.json`, `run_info_g.json` and only the `R2_RE_G` key of `summary.json` (every other key byte-identical); `g_rerun_reason` "" (a `g_only` full stage over an existing full-stage outcome needs a non-empty reason also present in log.md); until the formal `r2_re_g.json` is committed, an exploration may only run the power stage (`g_only=true`, `g_stage="power"`; a full stage or a full-study exploration with `g_check=true` is refused) and exploration scripts must not compute G, Σz² or other hosts' z_j on the data; afterwards an exploration's full stage runs both stages. Both stages must run with the same thread settings (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`) and the same `g_*` values, else the full stage stops with an error. The recorded τ̂_obs, δ̂, σ_δ, z_obs, τ̂_N and the tolerances are constants in `shape.py`; the REML grid comes from `results/r2_re.json` | cache only |
-| `gt_check`, `gt_only`, `gt_stage`, `gt_seed_base`, `gt_inner_seed`, `gt_inner_seeds_rep`, `gt_nu`, `gt_nu_rep`, `gt_n_sims`, `gt_n_inner`, `gt_power_min`, `gt_max_minutes`, `gt_min_sims`, `gt_rerun_reason` | run R2-RE-GT (the shape test G against Student-t diffuse host scatter, addendum 2026-11-21, T-057; the R2-RE-GT block of `shape.py`; reuses `g_seed_base`, `g_host_seed_base`, `g_inner_seed` and `g_taus_rep`); standalone mode and its stage; seed base of the t host draws t_s (common to the T models), seed of the fixed inner matrix T_in and of the ν sensitivities' T_in; ν of the null and of the sensitivities; outer simulations per set (with the runtime guard's floor), inner draws per p_T, the power threshold, the guard's limit (min) and floor, the reason for rerunning a formal full stage | `gt_check` false (default until the formal stages; before the formal two-stage run `gt_check=true` is accepted only with `gt_only=true`, afterwards it also runs the block in a full run, adding about 20 min); `gt_only` false, `gt_stage` "full"; 410,000, 610,000 and [611,000, 612,000] (pre-registered; must not overlap R2-RE-G's list, 400,000–409,999, 500,000–509,999 or 600,000); 4 and [3, 10] (pre-registered; the labels name t_ν); 10,000 (pre-registered; floor 5,000; about 3 ms per simulation and set, so an exploration with `--set gt_check=true gt_only=true gt_stage=power gt_n_sims=200` takes about 6 min, most of it data loading and the pointwise checks); 20,000 (part of the test, and R2-RE-G's k = 326 check needs it: do not change); 0.8; 120; 5,000; `gt_only=true` with `gt_stage="power"` writes only `r2_re_gt_power.json` (with `provenance_gtp.json`, `run_info_gtp.json`), with `gt_stage="full"` it needs that file, recomputes it and writes `r2_re_gt.json`, the seven `r2_re_gt_sims_<model>.json`, `provenance_gt.json`, `run_info_gt.json` and only the `R2_RE_GT` key of `summary.json` (every other key byte-identical); `gt_rerun_reason` "" (a `gt_only` full stage over an existing full-stage outcome needs a non-empty reason also present in log.md); until the formal `r2_re_gt.json` is committed, an exploration may only run the power stage and exploration scripts must not compute p_T on the data; afterwards an exploration's full stage runs both stages. Both stages need R2-RE-G's committed `r2_re_g_sims_{VHAT,OANY,OANYVN}.json` (their G_s and τ̂_s must be reproduced), must run with the same thread settings and `gt_*` / reused `g_*` values, and a formal stage must run with R2-RE-G's recorded thread settings (one thread), else it stops with an error. The recorded G_obs, k = 326 and the EM scale are constants in `shape.py` | cache only |
-| `gtp_check`, `gtp_only`, `gtp_nus`, `gtp_t_seeds`, `gtp_inner_seeds`, `gtp_n_sims`, `gtp_rerun_reason` | run R2-RE-GTP (the profile of R2-RE-GT over ν and τ, addendum 2026-11-22, T-060; the R2-RE-GTP block of `shape.py`; reuses `gt_nu`, `gt_inner_seed`, `gt_nu_rep`, `gt_inner_seeds_rep`, `gt_n_inner`, `g_seed_base` and `g_inner_seed`); standalone mode; the ν grid; the outer t_s seed bases of the new ν; the inner T_in seeds of ν = 6 and 30; outer simulations per (ν, τ); the reason for rerunning a formal outcome | `gtp_check` and `gtp_only` false (true together only for the formal run, or for an exploration after the formal `r2_re_gtp.json` is committed; `gtp_check` outside `gtp_only` is refused: the block never runs in a full study run, which copies `R2_RE_GTP` from `r2_re_gtp.json`); [3, 4, 6, 10, 30, "inf"], {3: 430,000, 6: 440,000, 10: 450,000, 30: 460,000}, {6: 613,000, 30: 614,000} and 10,000 (pre-registered; ν = 4 and ∞ reuse R2-RE-GT's and R2-RE-G's committed simulations of 10,000, so `gtp_n_sims` must equal that); `gtp_rerun_reason` "" (a formal rerun over an existing outcome needs a non-empty reason also present in log.md). Writes `r2_re_gtp.json`, the 12 `r2_re_gtp_sims_<ν>_<τ>.json` (ν = 3, 6, 10, 30), `provenance_gtpp.json`, `run_info_gtpp.json` and only the `R2_RE_GTP` key of `summary.json`. A formal run must use R2-RE-GT's thread settings (one thread) | cache only |
-| `nu_check`, `nu_only`, `nu_stage`, `nu_grid`, `nu_tau_gate`, `nu_group_corr`, `nu_group_corr_sens`, `nu_q_prior_frac`, `nu_n_is`, `nu_n_is_escalate`, `nu_is_seed`, `nu_is_seed_escalate`, `nu_n_mocks`, `nu_n_is_mock`, `nu_cut_sigma`, `nu_cut_attempts`, `nu_mock_seeds`, `nu_profile_m`, `nu_profile_seed`, `nu_vbase_seed`, `nu_group_sens_seed`, `nu_rerun_reason` | run R2-RE-NU (an outside constraint on the tail weight ν from the Hubble-flow supernovae, addendum 2026-11-24, T-062; module `nu.py`); standalone mode and its stage; the ν grid; Stage 1's gate (mag); the SN grouping's correlation threshold and its sensitivity; the prior fraction of the defensive proposal; importance draws per stream and after an escalation, and their seed bases; mocks per injection and draws per mock; the truncation cut (σ) and the total number of attempts per truncated mock (attempt 0, the plain t₃ mock, included: 99 retries); the mock seeds; the profile's multiples of τ̂_HF and its seed base; the seed bases of the V(τ̂_obs)-base and the 0.45-grouping sensitivities; the reason for rerunning a formal outcome | `nu_check` and `nu_only` false, `nu_stage` "check" (true together only for the formal runs, first with `nu_stage` "check", then "full", or for an exploration after the formal `r2_re_nu.json` is committed: before it, nothing may be computed from the Hubble-flow rows of y, and an exploration is refused; `nu_check` outside `nu_only` is refused: the block never runs in a full study run, which copies `R2_RE_NU` from `r2_re_nu.json`); `nu_grid` cannot be changed (also not in an exploration); every other `nu_*` value as pre-registered ([3, 4, 6, 10, 30, "inf"], 0.02, 0.3, 0.45, 0.1, 4,000, 32,000, 730,000, 740,000, 200, 2,000, 3.5, 100, the seed dictionary of the addendum, [0.5, 0.75, 1, 1.5, 2], 770,000, 820,000, 830,000): a formal run refuses to start otherwise, and with any of `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` not 1; `nu_rerun_reason` "" (a formal rerun over an existing check record or outcome needs a non-empty reason also present in log.md). The check stage writes `r2_re_nu_check.json` (checks, Stage 1, the per-mock τ̂_s, P_s, ESS, k̂; never L(ν) on the data), `provenance_nuc.json`, `run_info_nuc.json`; the full stage writes `r2_re_nu.json`, `provenance_nu.json`, `run_info_nu.json` and only the `R2_RE_NU` key of `summary.json`. The count check reads `Pantheon+SH0ES.dat` (0.58 MB, cached; through `ctx.http`) with `usecols` CID and USED_IN_SH0ES_HF only. The profile's seed bases are 770,000 + 100k with k = 0, 1, 2, 3 for m = 0.5, 0.75, 1.5, 2 (k counted from 0) | cache only (Pantheon+SH0ES.dat may be fetched again, 0.58 MB, if evicted) |
+| `sel_check`, `sel_seed_base`, `sel_n_tau`, `sel_n_spread`, `sel_n_subsets`, `sel_max_failed` | run R2-RE-SEL (selection-aware null, addendum 2026-11-19; needs `n5584_check`); seed base of ε<sub>s</sub>, simulations in the τ part and the spread parts, subsets per spread, failed REML fits allowed | true/false; 20,000 (pre-registered; seeds overlapping 10,000–11,999 would repeat ROB's simulations); 400 and 2,000 are the pre-registered counts (smaller values only for a quick look, about 20 s per τ simulation); 1,000 (must equal `rob_n_subsets`: otherwise the block stops before any simulation with a configuration status, an implementation guard, not one of the addendum's rules); 20 | cache only |
+| `d_check`, `d_seed_base`, `d_n_sims`, `d_taus`, `d_host_seed_base`, `d_kde_boot`, `d_only` | run R2-RE-D (one outlying host or diffuse host scatter, addendum 2026-11-21; module `onehost.py`); seed base of ε<sub>s</sub> (common to all eight models), simulations per model, the τ of the diffuse models V(τ) (mag), seed base of O<sub>any</sub>'s offset host, bootstrap resamples of the KDE ratios, standalone mode | true/false (default true: a full run, or a full exploration without `d_only`, adds about 1.5 h; `--set d_check=false` skips the block); 100,000 and 200,000 (pre-registered; must not overlap 0, 10,000–11,999, 20,000–21,999 or 50,000–50,999); 10,000 (pre-registered; J's halves A/B are the even/odd simulations, so use an even number; about 1.5 h for the block, of which about 68 min build the reduced systems, so a quick look with `--set d_n_sims=200` still takes most of an hour); [0.05, 0.077, 0.105] (pre-registered; the reading's wording names the three values); 200; `d_only=true` runs only this block (cache only, about 1.5 h): it writes `r2_re_d.json`, the eight `r2_re_d_sims_<model>.json`, `provenance_d.json`, `run_info_d.json` and the `R2_RE_D` key of `summary.json` (every other key kept byte-identical; it refuses to run without an existing `summary.json`, except in an exploration, where it writes a summary with that key only). The block needs `n5584_check` (with it false, a full run records the block as "not run") and uses `rob_n_subsets` subsets and `n5584_host`; an index stream shorter than `rob_n_subsets` makes the whole block "not evaluable" (an implementation guard, added 2026-11-21 before any run; it cannot fire in a full run, where R4 keeps at least 2,000 draws); the recorded values (spreads, criterion S, δ̂, τ̂<sub>N</sub>) and tolerances are constants in `onehost.py` | cache only |
+| `g_check`, `g_seed_base`, `g_host_seed_base`, `g_inner_seed`, `g_n_sims`, `g_n_inner`, `g_power_min`, `g_z_curve`, `g_taus_rep`, `g_max_minutes`, `g_min_sims`, `g_only`, `g_stage`, `g_rerun_reason` | run R2-RE-G (composite shape test G = max_j z<sub>j</sub>²/Σ<sub>j</sub> z<sub>j</sub>², addendum 2026-11-21, T-055; module `shape.py`); seed bases of ε<sub>s</sub> (common to all 13 sets), of O<sub>any</sub>'s offset host and of the fixed inner matrix; outer simulations per set (with the runtime guard's floor), inner draws per p<sub>boot</sub>, the power threshold, the power curve's z<sub>alt</sub>, the two checked τ besides τ̂<sub>obs</sub> (mag), the guard's limit (min) and floor, standalone mode and its stage, the reason for rerunning a formal full stage | `g_check` false (default until the formal stages; before the formal two-stage run `g_check=true` is accepted only with `g_only=true`, afterwards it also runs the block in a full run, adding about 35 min); 400,000, 500,000 and 600,000 (pre-registered; must not overlap 0, 10,000–11,999, 20,000–21,999, 50,000–50,999, 100,000–109,999, 200,000–209,999 or 300,000–300,199); 10,000 (pre-registered; floor 5,000; about 4 ms per simulation and set, so an exploration with `--set g_check=true g_only=true g_stage=power g_n_sims=200` takes about 7 min, most of it the pointwise checks); 20,000 (part of the test: do not change); 0.8; [2.5, 3.0, 4.0, 4.5, 5.0]; [0.05, 0.105]; 120; 5,000; `g_only=true` with `g_stage="power"` writes only `r2_re_g_power.json` (with `provenance_gp.json`, `run_info_gp.json`), with `g_stage="full"` it needs that file, recomputes it and writes `r2_re_g.json`, the eight `r2_re_g_sims_<model>.json`, `provenance_g.json`, `run_info_g.json` and only the `R2_RE_G` key of `summary.json` (every other key byte-identical); `g_rerun_reason` "" (a `g_only` full stage over an existing full-stage outcome needs a non-empty reason also present in log.md); until the formal `r2_re_g.json` is committed, an exploration may only run the power stage (`g_only=true`, `g_stage="power"`; a full stage or a full-study exploration with `g_check=true` is refused) and exploration scripts must not compute G, Σz² or other hosts' z<sub>j</sub> on the data; afterwards an exploration's full stage runs both stages. Both stages must run with the same thread settings (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`) and the same `g_*` values, else the full stage stops with an error. The recorded τ̂<sub>obs</sub>, δ̂, σ<sub>δ</sub>, z<sub>obs</sub>, τ̂<sub>N</sub> and the tolerances are constants in `shape.py`; the REML grid comes from `results/r2_re.json` | cache only |
+| `gt_check`, `gt_only`, `gt_stage`, `gt_seed_base`, `gt_inner_seed`, `gt_inner_seeds_rep`, `gt_nu`, `gt_nu_rep`, `gt_n_sims`, `gt_n_inner`, `gt_power_min`, `gt_max_minutes`, `gt_min_sims`, `gt_rerun_reason` | run R2-RE-GT (the shape test G against Student-t diffuse host scatter, addendum 2026-11-21, T-057; the R2-RE-GT block of `shape.py`; reuses `g_seed_base`, `g_host_seed_base`, `g_inner_seed` and `g_taus_rep`); standalone mode and its stage; seed base of the t host draws t<sub>s</sub> (common to the T models), seed of the fixed inner matrix T_in and of the ν sensitivities' T_in; ν of the null and of the sensitivities; outer simulations per set (with the runtime guard's floor), inner draws per p<sub>T</sub>, the power threshold, the guard's limit (min) and floor, the reason for rerunning a formal full stage | `gt_check` false (default until the formal stages; before the formal two-stage run `gt_check=true` is accepted only with `gt_only=true`, afterwards it also runs the block in a full run, adding about 20 min); `gt_only` false, `gt_stage` "full"; 410,000, 610,000 and [611,000, 612,000] (pre-registered; must not overlap R2-RE-G's list, 400,000–409,999, 500,000–509,999 or 600,000); 4 and [3, 10] (pre-registered; the labels name t<sub>ν</sub>); 10,000 (pre-registered; floor 5,000; about 3 ms per simulation and set, so an exploration with `--set gt_check=true gt_only=true gt_stage=power gt_n_sims=200` takes about 6 min, most of it data loading and the pointwise checks); 20,000 (part of the test, and R2-RE-G's k = 326 check needs it: do not change); 0.8; 120; 5,000; `gt_only=true` with `gt_stage="power"` writes only `r2_re_gt_power.json` (with `provenance_gtp.json`, `run_info_gtp.json`), with `gt_stage="full"` it needs that file, recomputes it and writes `r2_re_gt.json`, the seven `r2_re_gt_sims_<model>.json`, `provenance_gt.json`, `run_info_gt.json` and only the `R2_RE_GT` key of `summary.json` (every other key byte-identical); `gt_rerun_reason` "" (a `gt_only` full stage over an existing full-stage outcome needs a non-empty reason also present in log.md); until the formal `r2_re_gt.json` is committed, an exploration may only run the power stage and exploration scripts must not compute p<sub>T</sub> on the data; afterwards an exploration's full stage runs both stages. Both stages need R2-RE-G's committed `r2_re_g_sims_{VHAT,OANY,OANYVN}.json` (their G<sub>s</sub> and τ̂<sub>s</sub> must be reproduced), must run with the same thread settings and `gt_*` / reused `g_*` values, and a formal stage must run with R2-RE-G's recorded thread settings (one thread), else it stops with an error. The recorded G_obs, k = 326 and the EM scale are constants in `shape.py` | cache only |
+| `gtp_check`, `gtp_only`, `gtp_nus`, `gtp_t_seeds`, `gtp_inner_seeds`, `gtp_n_sims`, `gtp_rerun_reason` | run R2-RE-GTP (the profile of R2-RE-GT over ν and τ, addendum 2026-11-22, T-060; the R2-RE-GTP block of `shape.py`; reuses `gt_nu`, `gt_inner_seed`, `gt_nu_rep`, `gt_inner_seeds_rep`, `gt_n_inner`, `g_seed_base` and `g_inner_seed`); standalone mode; the ν grid; the outer t<sub>s</sub> seed bases of the new ν; the inner T_in seeds of ν = 6 and 30; outer simulations per (ν, τ); the reason for rerunning a formal outcome | `gtp_check` and `gtp_only` false (true together only for the formal run, or for an exploration after the formal `r2_re_gtp.json` is committed; `gtp_check` outside `gtp_only` is refused: the block never runs in a full study run, which copies `R2_RE_GTP` from `r2_re_gtp.json`); [3, 4, 6, 10, 30, "inf"], {3: 430,000, 6: 440,000, 10: 450,000, 30: 460,000}, {6: 613,000, 30: 614,000} and 10,000 (pre-registered; ν = 4 and ∞ reuse R2-RE-GT's and R2-RE-G's committed simulations of 10,000, so `gtp_n_sims` must equal that); `gtp_rerun_reason` "" (a formal rerun over an existing outcome needs a non-empty reason also present in log.md). Writes `r2_re_gtp.json`, the 12 `r2_re_gtp_sims_<ν>_<τ>.json` (ν = 3, 6, 10, 30), `provenance_gtpp.json`, `run_info_gtpp.json` and only the `R2_RE_GTP` key of `summary.json`. A formal run must use R2-RE-GT's thread settings (one thread) | cache only |
+| `nu_check`, `nu_only`, `nu_stage`, `nu_grid`, `nu_tau_gate`, `nu_group_corr`, `nu_group_corr_sens`, `nu_q_prior_frac`, `nu_n_is`, `nu_n_is_escalate`, `nu_is_seed`, `nu_is_seed_escalate`, `nu_n_mocks`, `nu_n_is_mock`, `nu_cut_sigma`, `nu_cut_attempts`, `nu_mock_seeds`, `nu_profile_m`, `nu_profile_seed`, `nu_vbase_seed`, `nu_group_sens_seed`, `nu_rerun_reason` | run R2-RE-NU (an outside constraint on the tail weight ν from the Hubble-flow supernovae, addendum 2026-11-24, T-062; module `nu.py`); standalone mode and its stage; the ν grid; Stage 1's gate (mag); the SN grouping's correlation threshold and its sensitivity; the prior fraction of the defensive proposal; importance draws per stream and after an escalation, and their seed bases; mocks per injection and draws per mock; the truncation cut (σ) and the total number of attempts per truncated mock (attempt 0, the plain t₃ mock, included: 99 retries); the mock seeds; the profile's multiples of τ̂<sub>HF</sub> and its seed base; the seed bases of the V(τ̂<sub>obs</sub>)-base and the 0.45-grouping sensitivities; the reason for rerunning a formal outcome | `nu_check` and `nu_only` false, `nu_stage` "check" (true together only for the formal runs, first with `nu_stage` "check", then "full", or for an exploration after the formal `r2_re_nu.json` is committed: before it, nothing may be computed from the Hubble-flow rows of y, and an exploration is refused; `nu_check` outside `nu_only` is refused: the block never runs in a full study run, which copies `R2_RE_NU` from `r2_re_nu.json`); `nu_grid` cannot be changed (also not in an exploration); every other `nu_*` value as pre-registered ([3, 4, 6, 10, 30, "inf"], 0.02, 0.3, 0.45, 0.1, 4,000, 32,000, 730,000, 740,000, 200, 2,000, 3.5, 100, the seed dictionary of the addendum, [0.5, 0.75, 1, 1.5, 2], 770,000, 820,000, 830,000): a formal run refuses to start otherwise, and with any of `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` not 1; `nu_rerun_reason` "" (a formal rerun over an existing check record or outcome needs a non-empty reason also present in log.md). The check stage writes `r2_re_nu_check.json` (checks, Stage 1, the per-mock τ̂<sub>s</sub>, P<sub>s</sub>, ESS, k̂; never L(ν) on the data), `provenance_nuc.json`, `run_info_nuc.json`; the full stage writes `r2_re_nu.json`, `provenance_nu.json`, `run_info_nu.json` and only the `R2_RE_NU` key of `summary.json`. The count check reads `Pantheon+SH0ES.dat` (0.58 MB, cached; through `ctx.http`) with `usecols` CID and USED_IN_SH0ES_HF only. The profile's seed bases are 770,000 + 100k with k = 0, 1, 2, 3 for m = 0.5, 0.75, 1.5, 2 (k counted from 0) | cache only (Pantheon+SH0ES.dat may be fetched again, 0.58 MB, if evicted) |
 | `csn_check`, `csn_only`, `csn_tau_ref`, `csn_tau_hf_ref`, `csn_d_crit`, `csn_fp_switch`, `csn_mock_excl_max`, `csn_grid_max`, `csn_grid_step`, `csn_m0b_tol`, `csn_m0b_margin`, `csn_n_mocks`, `csn_null_taus`, `csn_null_max_frac`, `csn_power_min_frac`, `csn_b_calib_max_frac`, `csn_mock_seeds`, `csn_rerun_reason` | run R2-RE-SN (a common SN-side scatter for the calibrator and Hubble-flow supernovae, addendum 2026-11-29, T-066; module `csn.py`); the two run-control switches; R2-RE's and R2-RE-NU's scales; the critical value 4, the false-positive rate above which c becomes the mock 95th percentile, and the mock-exclusion limit; the τ grid; the Table 6 identity tolerance and margin; mocks per injection, the common scales of N3 and N5, the pass-rule fractions and qualifier B's calibration limit; the mock seeds; the reason for rerunning a formal outcome | `csn_check` and `csn_only` false (true together only for the formal run, or for an exploration after the formal `r2_re_sn.json` is committed: before it, an exploration is refused; `csn_check` outside `csn_only` is refused; the block never runs in a full study run, which copies `R2_RE_SN` from `r2_re_sn.json`); every other `csn_*` value fixed as in the addendum (`csn.PREREGISTERED`: 0.0766988, 0.0142024, 4.0, 0.10, 0.05, 0.30, 0.01, 0.005, 0.005, 200, [0.03, 0.05], 0.25, 0.5, 0.25, the seed dictionary): a formal run refuses to start otherwise (the two switches and `csn_rerun_reason` are not part of that comparison), and with any of `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` not 1; `csn_rerun_reason` "" (a formal rerun over an existing `r2_re_sn.json` needs a non-empty reason also present in log.md). Writes `r2_re_sn.json`, `provenance_csn.json`, `run_info_csn.json` and only the `R2_RE_SN` key of `summary.json` | cache only |
-| `csc_check`, `csc_only`, `csc_a`, `csc_b`, `csc_c`, `csc_delta`, `csc_tau_n`, `csc_inside`, `csc_rerun_reason` | Run R2-RE-SN-SC (R2-RE-SN's D under covariance rescaling, leave one host out and one offset host, addendum 2026-12-03, T-073; module `csnsc.py`); the two run-control switches; the rescaling factors of the propagated Cepheid term, C_ss and C_hh; N5584's offset and R2-RE-D's tau_N; the "inside" band; the rerun reason | `csc_check` and `csc_only` false (both true only for the formal run, or in a chat exploration after the formal `r2_re_sn_sc.json` is committed); the other `csc_*` the fixed values (`csnsc.PREREGISTERED`) and every `csn_*` R2-RE-SN's fixed values, otherwise a formal run refuses; one thread. Writes `r2_re_sn_sc.json`, `provenance_csc.json`, `run_info_csc.json` and only the `R2_RE_SN_SC` key of `summary.json` | cache only |
+| `csc_check`, `csc_only`, `csc_a`, `csc_b`, `csc_c`, `csc_delta`, `csc_tau_n`, `csc_inside`, `csc_rerun_reason` | Run R2-RE-SN-SC (R2-RE-SN's D under covariance rescaling, leave one host out and one offset host, addendum 2026-12-03, T-073; module `csnsc.py`); the two run-control switches; the rescaling factors of the propagated Cepheid term, C<sub>ss</sub> and C<sub>hh</sub>; N5584's offset and R2-RE-D's tau_N; the "inside" band; the rerun reason | `csc_check` and `csc_only` false (both true only for the formal run, or in a chat exploration after the formal `r2_re_sn_sc.json` is committed); the other `csc_*` the fixed values (`csnsc.PREREGISTERED`) and every `csn_*` R2-RE-SN's fixed values, otherwise a formal run refuses; one thread. Writes `r2_re_sn_sc.json`, `provenance_csc.json`, `run_info_csc.json` and only the `R2_RE_SN_SC` key of `summary.json` | cache only |
 | `csj_check`, `csj_only`, `csj_rerun_reason`, `csj_n_mocks`, `csj_nu`, `csj_delta_range`, `csj_seeds`, `csj_r_cuts`, `csj_k_min`, `csj_tie` | Run R2-RE-SN-J (joint test of one offset host with the host choice built in, addendum 2026-12-03, T-080; module `csnj.py`); the two run-control switches; the rerun reason; mocks per injection, (PT)'s ν, (OR)'s \|δ\| range, the seed bases of (PT) and (OR), the reading's cuts on r, the k floor and the tie tolerance | `csj_check` and `csj_only` false (both true only for the formal run, or in a chat exploration after the formal `r2_re_sn_j.json` is committed); the other `csj_*` the fixed values (500, 4, [0.2, 0.5], {t: 1,350,000, o: 1,360,000}, [3, 10], 10, 10⁻⁶) and every `csn_*` R2-RE-SN's, otherwise a formal run refuses; one thread; about 23 s per mock (9.4 h for the formal 1,500); checkpoints per mock in the system cache (explorations under `s003_csj_mocks_explore/<folder>`). Writes `r2_re_sn_j.json`, `provenance_csj.json`, `run_info_csj.json` and only the `R2_RE_SN_J` key of `summary.json` | cache only |
 
 - Rerun with an override: `python -m astrolab explore 003-m02-hubble-tension-distance-ladder --tag <topic> --set KEY=VALUE`
   (outputs in `explore/<date>-<topic>/`, not committed; about 28 min with the default R4 and R2-RE;
   `--set r4_draws=1000` takes a few minutes; `--set re_check=false` skips R2-RE).
 - R2-RE-G's formal run, in two stages (README section 2, addendum 2026-11-21): (1) set `g_check` and `g_only` to true and `g_stage` to "power" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only, about 17 min): it writes `r2_re_g_power.json` and logs one line with the power, the size and the curve (`shape.power_log_line`); nothing in it uses G on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch (the code checks only that the line is present in log.md; committing is the operator's step). (3) Set `g_stage` to "full" and run again (about 18 min), with the same thread environment and `g_*` values as stage (1); it refuses to start unless the power line from (1) is present in log.md. It recomputes the power stage (its counts must equal the power record's, else rule (1)), then computes G_obs, p_G and the reading. (4) Set `g_only` back to false and `g_stage` to "full", with dated notes in log.md.
-- R2-RE-GT's formal run, in two stages (README section 2, addendum 2026-11-21, T-057), with the thread environment of R2-RE-G's formal run (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1): (1) set `gt_check` and `gt_only` to true and `gt_stage` to "power" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only, about 10 min): it writes `r2_re_gt_power.json` and logs one line with the power, the size and the reported TC and VHAT rates (`shape.gt_power_log_line`); nothing in it uses p_T on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch. (3) Set `gt_stage` to "full" and run again (about 10 min), with the same thread environment and `gt_*` / `g_*` values; it refuses to start unless the power line is present in log.md. It recomputes the power stage (its counts must equal the power record's, else rule (1)), then checks G_obs and k = 326 and computes p_T,obs, its sensitivities, the reading, the sub-label and the gloss. (4) Set `gt_check` and `gt_only` back to false and `gt_stage` to "full", with dated notes in log.md.
+- R2-RE-GT's formal run, in two stages (README section 2, addendum 2026-11-21, T-057), with the thread environment of R2-RE-G's formal run (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1): (1) set `gt_check` and `gt_only` to true and `gt_stage` to "power" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only, about 10 min): it writes `r2_re_gt_power.json` and logs one line with the power, the size and the reported TC and VHAT rates (`shape.gt_power_log_line`); nothing in it uses p<sub>T</sub> on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch. (3) Set `gt_stage` to "full" and run again (about 10 min), with the same thread environment and `gt_*` / `g_*` values; it refuses to start unless the power line is present in log.md. It recomputes the power stage (its counts must equal the power record's, else rule (1)), then checks G_obs and k = 326 and computes p<sub>T,obs</sub>, its sensitivities, the reading, the sub-label and the gloss. (4) Set `gt_check` and `gt_only` back to false and `gt_stage` to "full", with dated notes in log.md.
 - R2-RE-GTP's formal run (README section 2, addendum 2026-11-22, T-060), with one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1, as R2-RE-GT): (1) set `gtp_check` and `gtp_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only, about 30–35 min, most of it the 36 pointwise checks); it checks the eight recorded k values and R2-RE-GT's and R2-RE-G's reused counts before writing any simulation file, and a failure is written as a "not evaluable" outcome, which is the first formal outcome. (2) Set both back to false, with a dated note in log.md.
-- R2-RE-NU's formal run, in two stages (README section 2, addendum 2026-11-24, T-062), with one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1): (1) set `nu_check` and `nu_only` to true and `nu_stage` to "check" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; timed on synthetic inputs at n_g = 240 about 35 min for the 800 mocks on an idle CPU, plus a few minutes for loading, Stage 1 and the pointwise checks; up to twice that on a shared CPU): it runs the checks, Stage 1 and, if the gate passes, the known-answer check, writes `r2_re_nu_check.json` and logs one line (`nu.check_log_line`); it never computes L(ν) on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch. (3) Set `nu_stage` to "full" and run again (about 10–15 min) with the same thread environment and `nu_*` values; it refuses to start unless the line is present in log.md, recomputes the checks, Stage 1 and the first 20 mocks of each injection (they must equal the check record exactly, else label 1), then computes L(ν), the weights, the label, p_int and the sensitivities. If the check stage gave label 1, 2 or 3, the full stage only writes that label. If the upper end of τ̂_HF's 68% interval is "not determined", the interval is taken as [lower end, ∞) for the scale condition and reported as `upper_end: "not determined"` (amendment 2). (4) Set `nu_check` and `nu_only` back to false and `nu_stage` to "check", with dated notes in log.md.
+- R2-RE-NU's formal run, in two stages (README section 2, addendum 2026-11-24, T-062), with one thread (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS` = 1): (1) set `nu_check` and `nu_only` to true and `nu_stage` to "check" and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; timed on synthetic inputs at n_g = 240 about 35 min for the 800 mocks on an idle CPU, plus a few minutes for loading, Stage 1 and the pointwise checks; up to twice that on a shared CPU): it runs the checks, Stage 1 and, if the gate passes, the known-answer check, writes `r2_re_nu_check.json` and logs one line (`nu.check_log_line`); it never computes L(ν) on the data. (2) Paste that line unchanged, on one line, into log.md and commit it on the branch. (3) Set `nu_stage` to "full" and run again (about 10–15 min) with the same thread environment and `nu_*` values; it refuses to start unless the line is present in log.md, recomputes the checks, Stage 1 and the first 20 mocks of each injection (they must equal the check record exactly, else label 1), then computes L(ν), the weights, the label, p<sub>int</sub> and the sensitivities. If the check stage gave label 1, 2 or 3, the full stage only writes that label. If the upper end of τ̂<sub>HF</sub>'s 68% interval is "not determined", the interval is taken as [lower end, ∞) for the scale condition and reported as `upper_end: "not determined"` (amendment 2). (4) Set `nu_check` and `nu_only` back to false and `nu_stage` to "check", with dated notes in log.md.
 - R2-RE-SN's formal run, in one stage (README section 2, addendum 2026-11-29, T-066), with one thread: set `csn_check` and `csn_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 20–30 min on an idle CPU, timed at 1.1 s per D at the formal size; up to twice that on a shared CPU). It runs the checks R0–R3 and the grouping (a failure gives label 1 and stops), then the 800 known-answer mocks (they read no y; their record and the known-answer outcome are written to `r2_re_sn.json` with status "mocks done" before the data's J is evaluated), then D, qualifier B and the reported variants on the data, and writes `r2_re_sn.json` and the `R2_RE_SN` key. Then set both switches back to false, with dated notes in log.md.
 - R2-RE-SN-SC's formal run (README section 2, addendum 2026-12-03, T-073), with one thread: set `csc_check` and `csc_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; about 1,300 D; section 2 estimates about 1–1.5 h single-threaded, at about 1 s per D possibly less). It runs R2-RE-SN's structure and grouping checks, the rescaling grid with check S1, leave one host out, and the 600 mock pairs with check S2, and writes `r2_re_sn_sc.json` and the `R2_RE_SN_SC` key. Then set both switches back to false, with dated notes in log.md.
 - R2-RE-SN-J's formal run (README section 2, addendum 2026-12-03, T-080), with one thread: set `csj_check` and `csj_only` to true and run `python -m astrolab run 003-m02-hubble-tension-distance-ladder` (cache only; 1,500 mocks of 38 D each, 9.4 h on 2026-12-04; resumable from the per-mock checkpoints). It runs the grouping checks and J1, then the mocks with J2, and writes `r2_re_sn_j.json` and the `R2_RE_SN_J` key. Then set both switches back to false, with dated notes in log.md.
@@ -3492,7 +3492,7 @@ How a coding agent answers "what if" questions about this study without touching
   `kde`; `reading`; `section5`; `checks`; `seconds`; summary key `R2_RE_D`), `r2_re_d_sims_<key>.json` (per
   simulation: `pairs` (spread_37, spread_36) rounded to 4 decimals, `dropped` (d'), `half_b_counts`,
   `count_obs`, and for `Oany` `offset_host`),
-  `r2_re_g_power.json` (power stage: `status`, `rule1`, `n_sims`, `runtime_guard`, `design` (`rank_M`, `sigma_delta_j`, `joint_rank`), `checks` (`reproduction`, `pointwise`), `models.<key>` for `VHAT`, `V050`, `V105`, `C`, `OANY`, `OANYLO`, `OANYVN`, `O`, `Z250`–`Z500` with `n_excluded`, `rate`, `ci95`, `quantiles_5_50_95` of G_s and τ̂_s, `n_tau_zero`, `n_tau_bound`, `n_jhat_is_offset_host`, `k_sha256`; `power`, `size`, `curve`, `curve_with_oany`, `smallest_z_alt_power_08`, `seconds`), `r2_re_g.json` (the same recomputed, plus `checks.power_stage_counts_reproduced`, `observed` (`G_obs`, `j_hat_obs`, `host_j_hat`, `sum_z2`, `hosts_observed` with every z_j, δ̂_j, σ_δ,j), `p_G` (`k`, `n_inner`, `p`, `ci95`, `label`), `p_G_fixed`, `p_dbl`, `p_rev`, `joint_fit`, `reading`, `sub_label`, `section5`; summary key `R2_RE_G`), `r2_re_g_sims_<key>.json` (per simulation: `G` (5 decimals), `tau_hat` (6 decimals), `k`, `j_hat`, and for the OANY models `offset_host`),
+  `r2_re_g_power.json` (power stage: `status`, `rule1`, `n_sims`, `runtime_guard`, `design` (`rank_M`, `sigma_delta_j`, `joint_rank`), `checks` (`reproduction`, `pointwise`), `models.<key>` for `VHAT`, `V050`, `V105`, `C`, `OANY`, `OANYLO`, `OANYVN`, `O`, `Z250`–`Z500` with `n_excluded`, `rate`, `ci95`, `quantiles_5_50_95` of G<sub>s</sub> and τ̂<sub>s</sub>, `n_tau_zero`, `n_tau_bound`, `n_jhat_is_offset_host`, `k_sha256`; `power`, `size`, `curve`, `curve_with_oany`, `smallest_z_alt_power_08`, `seconds`), `r2_re_g.json` (the same recomputed, plus `checks.power_stage_counts_reproduced`, `observed` (`G_obs`, `j_hat_obs`, `host_j_hat`, `sum_z2`, `hosts_observed` with every z<sub>j</sub>, δ̂<sub>j</sub>, σ<sub>δ,j</sub>), `p_G` (`k`, `n_inner`, `p`, `ci95`, `label`), `p_G_fixed`, `p_dbl`, `p_rev`, `joint_fit`, `reading`, `sub_label`, `section5`; summary key `R2_RE_G`), `r2_re_g_sims_<key>.json` (per simulation: `G` (5 decimals), `tau_hat` (6 decimals), `k`, `j_hat`, and for the OANY models `offset_host`),
   `r2_re_gt_power.json` (power stage: `status`, `rule1`, `n_sims`, `runtime_guard`, `design`, `checks` (`reproduction`, `pointwise`, `r2_re_g_simulations_reproduced`), `models.<key>` for `THAT`, `T050`, `T105`, `OANY`, `OANYVN`, `TC`, `VHAT` with `tau_t`, `n_excluded`, `rate`, `ci95`, `quantiles_5_50_95`, `k_sha256`; `power`, `size`, `reported`), `r2_re_gt.json` (the same recomputed, plus `checks.power_stage_counts_reproduced`, `checks.real_data` (G_obs, k = 326), `observed`, `p_T_obs` (`k`, `n_inner`, `p`, `ci95`, `label`), `sensitivities` (`nu`, `fixed_tau`, `em_scale`), `reading`, `sub_label`, `gloss`; summary key `R2_RE_GT`), `r2_re_gt_sims_<key>.json` (per simulation: `G`, `tau_hat`, `k`, `j_hat`; the T models `tau_t`, the OANY models `offset_host`),
   `r3.json` (`cchp_side_h0`, `d`, `sigma_d`, `per_host`), `r4.json` (`percentile`, `quantiles`,
   histogram, `z_quantiles`, `z_std`, `z_percentile`, `cchp_z`), `host_identification.json` (`column_labels`, `relabelled`, `per_column_under_labels`),

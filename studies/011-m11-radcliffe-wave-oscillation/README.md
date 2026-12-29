@@ -34,7 +34,7 @@ ranges, and the value counts of the cluster table's `reference` and `inlier` col
 
 ## 2. Hypothesis and decision criteria
 
-The hypothesis under test is K24's reading: the young clusters' z and v_z follow one travelling wave
+The hypothesis under test is K24's reading: the young clusters' z and v<sub>z</sub> follow one travelling wave
 in the adopted Galactic potential (B near 1), not a standing wave (B = 0.5).
 
 **Conventions.**
@@ -52,10 +52,10 @@ in the adopted Galactic potential (B near 1), not a standing wave (B = 0.5).
 | **T2** B free | posterior of B (column (5) setup, ω₀t free), on [0, 1], unfolded | reported, no label: median and 16–84%, compared with 0.84 (+0.07/−0.06); P(B > 0.95); P(B < 0.5) |
 | **T3** nested likelihood ratios | 2ΔlnL between the B-free maximum and the profile at B = 0.5 (reference χ²₁), and at B = 1 with ω₀t = 0, where ω₀t merges into φ (reference χ²₂). Each is calibrated by N mocks from the null fit (section 4.3). The calibrated p is the χ² p-value of 2ΔlnL × (d / m), where d is the reference degrees of freedom and m the mean 2ΔlnL of the mocks (a Bartlett-type rescaling); if m = 0 the calibrated p is not evaluable. We also report p_raw (uncalibrated χ²), p_boot, and the inlier sets of all fits with their overlaps | **standing excluded strongly** if the calibrated p and p_raw are both below 0.001 and no mock reaches the observed 2ΔlnL. **standing excluded** if not "strongly", the calibrated p is below 0.05 and p_boot is below 0.05. **standing not excluded** otherwise. **pure travelling (B = 1) disfavoured** if its calibrated p is below 0.05 and its p_boot is below 0.05; **not disfavoured** otherwise |
 | **T4** phase spread | R = \|mean of exp(2iφ_k)\| over the inliers of the B = 0.5 fit. p = p_boot over N₄ standing mocks with R ≤ R_obs. Power = fraction of N₄ mocks drawn from the B = 1 fit with p < 0.01; the same is reported for mocks from the B-free fit | **standing excluded by the phases** if p < 0.01 and power ≥ 0.8; **not excluded** if p > 0.05 and power ≥ 0.8; **undetermined** otherwise (including power < 0.8) |
-| **T5** z and v_z without assuming their relation | b̂ (estimate of 2B − 1, sign = K24's direction of travel), from the shared-k fit. k_z/k_vz, from the free-k fit. Both with 95% bootstrap intervals | **Wavelengths:** **consistent** if the k_z/k_vz interval lies inside [0.8, 1.25]; **different** if it lies entirely outside; **undetermined** otherwise. **b̂** (b_T = 0.4, i.e. B = 0.7): **travelling component in K24's direction dominates** if the interval is entirely above 0.4; **no travelling dominance in K24's direction** if entirely below 0.4; **undetermined** otherwise. An interval entirely below −0.4 is also reported as travelling the opposite way. b̂ is **not applicable** if the wavelengths are "different"; when they are "undetermined", b̂ is reported with that caveat. Also reported: Δ = ψ_v − ψ_z, ρ = A_v/A_z, and whether the b̂ interval contains 0 (standing) and 0.68 (K24). **Known-answer check** (section 4.4): it passes if, at each injection, the median mock (the 10th of the 20 when ranked by b̂) has an interval covering 0 at B = 0.5, covering 0.68 at B = 0.84, and lying entirely above 0.4 at B = 1. If it fails, the b̂ label is **undetermined** and the bias is reported; in T6 a failed main-run check makes every variant's b̂ label undetermined too. Coverage over all mocks is reported as well |
+| **T5** z and v<sub>z</sub> without assuming their relation | b̂ (estimate of 2B − 1, sign = K24's direction of travel), from the shared-k fit. k<sub>z</sub>/k<sub>vz</sub>, from the free-k fit. Both with 95% bootstrap intervals | **Wavelengths:** **consistent** if the k<sub>z</sub>/k<sub>vz</sub> interval lies inside [0.8, 1.25]; **different** if it lies entirely outside; **undetermined** otherwise. **b̂** (b<sub>T</sub> = 0.4, i.e. B = 0.7): **travelling component in K24's direction dominates** if the interval is entirely above 0.4; **no travelling dominance in K24's direction** if entirely below 0.4; **undetermined** otherwise. An interval entirely below −0.4 is also reported as travelling the opposite way. b̂ is **not applicable** if the wavelengths are "different"; when they are "undetermined", b̂ is reported with that caveat. Also reported: Δ = ψ<sub>v</sub> − ψ<sub>z</sub>, ρ = A<sub>v</sub>/A<sub>z</sub>, and whether the b̂ interval contains 0 (standing) and 0.68 (K24). **Known-answer check** (section 4.4): it passes if, at each injection, the median mock (the 10th of the 20 when ranked by b̂) has an interval covering 0 at B = 0.5, covering 0.68 at B = 0.84, and lying entirely above 0.4 at B = 1. If it fails, the b̂ label is **undetermined** and the bias is reported; in T6 a failed main-run check makes every variant's b̂ label undetermined too. Coverage over all mocks is reported as well |
 | **T6** robustness | five labels under each variant of section 4.6, computed as specified there: T3 standing, T3 pure travelling, T4, T5 wavelengths, T5 b̂. Each variant label is compared with the main run's label computed by the same rule (section 4.6); the main run's full-rule labels are reported separately. Each change is reported with the Monte Carlo standard error of the p-value or interval end that crossed a threshold (for variants 3–10, the calibrated p's error is propagated from the standard error of m) | **robust** if no variant changes any of the five labels; **fragile** otherwise, naming the variants and labels that change. A change into or out of "undetermined" or "not evaluable" counts as a change |
-| **T7** CO | −2 ln L_max of the ¹²CO velocities for three versions, each with its own fitted intrinsic dispersion (the likelihood includes the Σ ln(e² + σ_int²) term): (a) the column-(6) B = 1 model; (b) the same with v_z = 0; (c) a column-(6)-setup fit with B = 0.5 and ω₀t free | **CO prefers the travelling wave** if (a)'s −2 ln L_max is lower than both (b) and (c) by at least 9; **CO does not distinguish** otherwise. v_z contributes at most ~3 km/s to v_LSR, so "does not distinguish" is likely |
-| **T8** potential | ω₀ posterior with ω₀, μ₀ and r₀ free (column (7) setup), under K24's priors and under broad uniform priors (ω₀ 30–150 km s⁻¹ kpc⁻¹, μ₀ 0.3–3 kpc⁻¹, r₀ 1–10 kpc). All widths and shifts are in ln ω₀ | **data-driven** if, under the broad priors, the posterior 16–84% half-width is below half of K24's prior σ (0.085), and the medians under the two priors differ by less than 0.5σ (σ: half the 16–84% width of the broad-prior posterior). **prior-driven** if neither holds; **partly data-driven** otherwise. Reported under both priors: ρ₀ = ω₀²/(4πG) and the Sun's vertical period. Reported as a variant: the v_z/ω₀ divisor fixed at 74 |
+| **T7** CO | −2 ln L<sub>max</sub> of the ¹²CO velocities for three versions, each with its own fitted intrinsic dispersion (the likelihood includes the Σ ln(e² + σ<sub>int</sub>²) term): (a) the column-(6) B = 1 model; (b) the same with v<sub>z</sub> = 0; (c) a column-(6)-setup fit with B = 0.5 and ω₀t free | **CO prefers the travelling wave** if (a)'s −2 ln L<sub>max</sub> is lower than both (b) and (c) by at least 9; **CO does not distinguish** otherwise. v<sub>z</sub> contributes at most ~3 km/s to v<sub>LSR</sub>, so "does not distinguish" is likely |
+| **T8** potential | ω₀ posterior with ω₀, μ₀ and r₀ free (column (7) setup), under K24's priors and under broad uniform priors (ω₀ 30–150 km s⁻¹ kpc⁻¹, μ₀ 0.3–3 kpc⁻¹, r₀ 1–10 kpc). All widths and shifts are in ln ω₀ | **data-driven** if, under the broad priors, the posterior 16–84% half-width is below half of K24's prior σ (0.085), and the medians under the two priors differ by less than 0.5σ (σ: half the 16–84% width of the broad-prior posterior). **prior-driven** if neither holds; **partly data-driven** otherwise. Reported under both priors: ρ₀ = ω₀²/(4πG) and the Sun's vertical period. Reported as a variant: the v<sub>z</sub>/ω₀ divisor fixed at 74 |
 
 **Overall reading.** It is formed mechanically from the labels:
 - **"K24's travelling-wave reading is supported by these data"** if all of these hold:
@@ -97,7 +97,7 @@ added on 2026-11-24 for R-DIAG (section 4.11; 113,017 bytes, about 129 KB with t
 - *Clouds:* `x, y, z` (pc), `l, b` (deg), `d` (pc), and `vr`, the ¹²CO LSR velocity, with its
   percentiles `vr16` and `vr84`.
 
-**Load check.** The weighted mean v_z of the clusters must satisfy |mean v_z| < 3 km/s (a heliocentric
+**Load check.** The weighted mean v<sub>z</sub> of the clusters must satisfy |mean v<sub>z</sub>| < 3 km/s (a heliocentric
 table would give about −7.8). If it fails, the run stops before any fit, and the reading is fixed by a
 dated amendment.
 
@@ -107,11 +107,11 @@ dated amendment.
 
 - **Potential.** Φ(z, r) = ½ ω₀² exp[(r☉ − r)/r₀] (z² − μ₀² z⁴), with r☉ = 8.4 kpc and the adopted
   ω₀ = 74 km s⁻¹ kpc⁻¹, r₀ = 3.7 kpc, μ₀ = 1.3 kpc⁻¹ (freed only in T8).
-- **Frequency ω(z_max, r).** From eq. 3, with z_max = |ζ(s)| as in K24.
+- **Frequency ω(z<sub>max</sub>, r).** From eq. 3, with z<sub>max</sub> = |ζ(s)| as in K24.
   - The argument of the complete elliptic integral is checked against eq. 3 when implemented.
-  - Unit tests check that ω → ω₀ exp[(r☉ − r)/(2r₀)] as z_max → 0, and that ω falls by 6–7% at
+  - Unit tests check that ω → ω₀ exp[(r☉ − r)/(2r₀)] as z<sub>max</sub> → 0, and that ω falls by 6–7% at
     μ₀ z_max = 0.29 (first-order theory gives −(3/4)μ₀² z_max² ≈ −6.3%).
-  - Where μ₀ z_max ≥ 1/√2 the orbit is unbound, and the likelihood is zero.
+  - Where μ₀ z<sub>max</sub> ≥ 1/√2 the orbit is unbound, and the likelihood is zero.
 - **Galactocentric radius.** r(s) = √((r☉ − x(s))² + y(s)²), with x pointing towards the Galactic
   Centre.
 - **Baseline in the plane.** The quadratic Lagrange curve P(u) through the anchor points (x₀, y₀) at
@@ -124,9 +124,9 @@ dated amendment.
   - Λ(s) = s/(p − γs) (eq. 6), used only on grid points with p − γs > 0. Other grid points are
     excluded from the closest-point search.
   - ζ(s) = −A [1 + ((s − s₀)/δ)²]⁻¹ (eq. 9).
-  - z(s) and v_z(s) follow eqs. 4–5.
-- **Distance vectors.** For a cluster, d = (x, y, z, v_z/ω₀) − the model at the closest grid point.
-  v_z/ω₀ is in pc, with ω₀ = 74 (or the fitted ω₀ in T8). A cloud uses the 3-vector (x, y, z).
+  - z(s) and v<sub>z</sub>(s) follow eqs. 4–5.
+- **Distance vectors.** For a cluster, d = (x, y, z, v<sub>z</sub>/ω₀) − the model at the closest grid point.
+  v<sub>z</sub>/ω₀ is in pc, with ω₀ = 74 (or the fitted ω₀ in T8). A cloud uses the 3-vector (x, y, z).
 - **Likelihood.** Eq. 13 for clusters and eq. 11 for clouds. σ = 47 pc is fixed. The outlier function
   is C(d/σ) = (Σₙ tanh((dₙ/σ)²))^½. A cluster is an outlier if, for any component,
   tanh((dₙ/σ)²) > tanh(3), i.e. |dₙ|/σ > √3 (K24's rule).
@@ -177,7 +177,7 @@ dated amendment.
   2-parameter family, not a one-sided boundary (wiki Part 3). The χ² reference is asymptotic only, so
   every decision also requires p_boot < 0.05 from the bootstrap distribution itself.
 - **T3 mocks.** A mock is drawn from the fitted null model (the B = 0.5 fit, or the B = 1 fit).
-  - Every inlier of the null fit is placed at the model point closest to it, (x, y, z, v_z), plus
+  - Every inlier of the null fit is placed at the model point closest to it, (x, y, z, v<sub>z</sub>), plus
     Gaussian noise: σ = 47 pc on all four components (in v_z, 47 pc × ω₀ ≈ 3.5 km/s), plus the
     cluster's measurement errors (`sigmax`, `sigmay`, `sigmaz`, `sigmavz`) added in quadrature.
   - The null fit's outliers keep their observed values.
@@ -190,11 +190,11 @@ dated amendment.
   outlier rule is not reapplied.
   - Standing mocks are drawn from the B = 0.5 fit as in T3. Power mocks are drawn from the B = 1 fit
     (and, reported, from the B-free fit).
-  - In all mocks, closest points (s_k, and so ω_k) are recomputed on the B = 0.5 fit's curve, without
+  - In all mocks, closest points (s<sub>k</sub>, and so ω<sub>k</sub>) are recomputed on the B = 0.5 fit's curve, without
     refitting: the same procedure as for the data.
   - Each power mock's R is compared with the same N₄ standing mocks, and its p uses the same
     p_boot = (1 + k)/(1 + N₄).
-  - In φ_k = arctan(z_k ω_k / v_z,k), z is in pc, ω in km s⁻¹ pc⁻¹ and v_z in km/s.
+  - In φ<sub>k</sub> = arctan(z<sub>k</sub> ω<sub>k</sub> / v<sub>z,k</sub>), z is in pc, ω in km s⁻¹ pc⁻¹ and v<sub>z</sub> in km/s.
   - N₄ = 1000 mocks each. A reported variant uses residual resampling.
 
 ### 4.4 T5
@@ -207,13 +207,13 @@ dated amendment.
   clusters (section 4.6).
 - **Fit form.** Each component is fitted as A·ζ̃(s)·sin(2πkΛ(s) + ψ), with A ≥ 0 and k in [0.3, 3].
   - ζ̃ is the clouds-only envelope shape divided by its peak.
-  - v_z is divided by ω(s), using the clouds-only envelope as z_max.
+  - v<sub>z</sub> is divided by ω(s), using the clouds-only envelope as z<sub>max</sub>.
   - Weighted least squares, with the kernel weights of section 4.1 (recomputed on these s). The errors
     are the measurement errors and the 47 pc scatter added in quadrature.
   - k is found on a grid from 0.3 to 3 in steps of 0.01, then refined. A k at a bound is reported.
-- **Two fits.** The free-k fit (separate k_z and k_vz) and the shared-k fit (one k).
-- **b̂.** The ratio σ_min/σ_max of the singular values of
-  [[A_z cos ψ_z, A_z sin ψ_z], [A_v cos ψ_v, A_v sin ψ_v]], times the sign of its determinant. In
+- **Two fits.** The free-k fit (separate k<sub>z</sub> and k<sub>vz</sub>) and the shared-k fit (one k).
+- **b̂.** The ratio σ<sub>min</sub>/σ<sub>max</sub> of the singular values of
+  [[A<sub>z</sub> cos ψ<sub>z</sub>, A<sub>z</sub> sin ψ<sub>z</sub>], [A<sub>v</sub> cos ψ<sub>v</sub>, A<sub>v</sub> sin ψ<sub>v</sub>]], times the sign of its determinant. In
   K24's model this equals 2B − 1 for any ω₀t. Reported as a sensitivity check: b̂ with ω₀ = 68 in ω(s).
 - **Bootstrap.** 1000 resamples of the clusters. Each resample also draws one full sample of the
   clouds-only posterior (anchors included) and re-projects s.
@@ -228,9 +228,9 @@ dated amendment.
 
 - **Line-of-sight velocity.** We project the model 3D velocity at each cloud's closest point onto the
   line of sight (eq. 14).
-- **In-plane part.** Galactic rotation from a flat rotation curve, relative to the LSR (V_c = 242 km/s,
+- **In-plane part.** Galactic rotation from a flat rotation curve, relative to the LSR (V<sub>c</sub> = 242 km/s,
   the value K24 quote for their adopted potential; r☉ = 8.4 kpc), plus a solid-body velocity Θ₂. Θ₂ is
-  the kernel-weighted mean residual (v_x, v_y) of the column-(6) inlier clusters after subtracting
+  the kernel-weighted mean residual (v<sub>x</sub>, v<sub>y</sub>) of the column-(6) inlier clusters after subtracting
   rotation.
 - **Errors.** Each cloud's error is (vr84 − vr16)/2. The intrinsic dispersion is fitted for each
   version by maximum likelihood.
@@ -256,7 +256,7 @@ dated amendment.
 3. No kernel weights (T3, T4, T5).
 4. Kernel bandwidth 50 pc.
 5. Kernel bandwidth 200 pc.
-6. Solar motion w☉ = 7.25 km/s instead of 7.8. Every v_z shifts by −0.55 km/s.
+6. Solar motion w☉ = 7.25 km/s instead of 7.8. Every v<sub>z</sub> shifts by −0.55 km/s.
 7. Orion left out: clusters with 180 < l < 220 deg and −25 < b < −5 deg, with l and b computed from
    x, y and z. This is a fixed box, defined here.
 8. Leave out each `reference` catalogue in turn. The two catalogues with a single cluster each are
@@ -325,7 +325,7 @@ before any fit to the data.
    the mock set for a known-answer mock) and reapplies the end-of-grid drop and the position cut. "End
    of the grid" means the first or last valid grid point (p − γs > 0). Fixed before any fit to the data.
 9. **Kernel weights in variants** (sections 4.1, 4.6). They are recomputed for each variant's data under
-   K24's column-(6) medians, including subsets, the shifted v_z of variant 6 and the chord curve of
+   K24's column-(6) medians, including subsets, the shifted v<sub>z</sub> of variant 6 and the chord curve of
    variant 10. Fixed before any fit to the data.
 10. **Point estimates.** T7 (a) uses the column-(6) maximum-likelihood fit. Θ₂ is computed from each
     version's own inliers. All 79 clouds are used in T7. T1's inlier set comes from the posterior-median
@@ -361,12 +361,12 @@ question asks for a likelihood in which ω₀ is identified. **Both parts are ad
 are labelled post hoc throughout.**
 
 *K24's text, rechecked (arXiv v1 PDF, Methods pp. 10–14 and Extended Data Tables 1–2, read 2026-11-21).*
-- σ: "σ² is calculated as 0.5 times the standard deviation of d²_min" (after eq. 11), where d²_min = Σᵢ d²_cloud,i
-  (s_min) for the clouds, said to be χ²-distributed with two degrees of freedom; this gives "a radius of the Wave of 47
+- σ: "σ² is calculated as 0.5 times the standard deviation of d²<sub>min</sub>" (after eq. 11), where d²<sub>min</sub> = Σᵢ d²<sub>cloud,i</sub>
+  (s<sub>min</sub>) for the clouds, said to be χ²-distributed with two degrees of freedom; this gives "a radius of the Wave of 47
   pc". For clusters "the scatter parameter σ remains the same as in the molecular cloud discussion". The notation is
   ambiguous: a single sum over clouds is one number, with no standard deviation, and the χ²₂ statement fits the squared
-  3-D distance of one cloud to the curve (two components perpendicular to it), so we read d²_min as the per-cloud
-  values d²_cloud,i(s_min) = Δx² + Δy² + Δz² and the standard deviation as taken over the clouds. When σ is
+  3-D distance of one cloud to the curve (two components perpendicular to it), so we read d²<sub>min</sub> as the per-cloud
+  values d²<sub>cloud,i</sub>(s<sub>min</sub>) = Δx² + Δy² + Δz² and the standard deviation as taken over the clouds. When σ is
   evaluated (once, or at every parameter vector) is not stated, nor whether the standard deviation is weighted.
 - Baseline: "a quadratic function in x and y described by three anchor points" (x₀, y₀), (x₁, y₁), (x₂, y₂); "s = 0
   pc at the beginning of the Wave (near CMa OB1)". The parametrisation of the quadratic and whether the curve extends
@@ -374,7 +374,7 @@ are labelled post hoc throughout.**
 - Weights: a Gaussian kernel density estimate "whose bandwidth is chosen to be a few percent of the total length of the
   Wave", normalised to the number of objects; when the weights are computed is not stated.
 - Priors (Extended Data Table 1): as section 4.1 uses them; in particular ln(δ/pc) ~ N(6.5, 0.1), centred on 665 pc.
-- Column (7): the fourth entry of d_cluster is v_z/ω₀ (eq. 12) and eq. 13 has no ω₀ term, so K24's own free-ω₀ fit
+- Column (7): the fourth entry of d_cluster is v<sub>z</sub>/ω₀ (eq. 12) and eq. 13 has no ω₀ term, so K24's own free-ω₀ fit
   has the property for which our T8 was withdrawn.
 
 *Seen before this addendum.* All of sections 5–7 and log.md, in particular every T1 number of the formal run
@@ -397,7 +397,7 @@ in the order listed):
   is the arc length in the x–y plane from anchor 0, on 2,000 grid points. The formal run's extent is kept because only 1
   of 79 clouds has s < 0 at K24's medians, so starting the curve at anchor 0 would change little.
 - **σ (F / P).** F: σ = 47 pc fixed. P: at each parameter vector, σ² = 0.5 × the (unweighted) standard deviation of the
-  79 clouds' squared distances d²_cloud,i(s_min) (K24's sentence read per evaluation, d²_min read as the per-cloud
+  79 clouds' squared distances d²<sub>cloud,i</sub>(s<sub>min</sub>) (K24's sentence read per evaluation, d²<sub>min</sub> read as the per-cloud
   values), used in eq. 11 including its ln(2πσ²) term. P is a reading of K24's words, not a way to reach 47 pc: at
   K24's medians it gives about 60 pc on our curve (above), and a larger σ flattens the likelihood towards the priors,
   which is why the width condition below is part of the label.
@@ -435,9 +435,9 @@ median (anchors and A, p, δ, s₀, γ, φ), with ω₀t from our column-(5) pos
 the coverage and mean b̂ per injection are reported either way. These labels are reported **next to** the formal run's;
 the formal labels, the overall reading and T6 stay as recorded. T3, T4, T6, T7 are not rerun.
 
-*Part B, T8-P: ω₀ with the divisor fixed (post hoc).* The column-(7) setup (ω₀, μ₀, r₀ free) with the v_z divisor
-**fixed at 74 km s⁻¹ kpc⁻¹**, under the formal run's convention (L, F, W). Then ω₀ enters only the model mean of v_z
-(through the frequency ω(z_max, r) of eq. 3), and the likelihood's dependence on ω₀ is through the model alone, so the
+*Part B, T8-P: ω₀ with the divisor fixed (post hoc).* The column-(7) setup (ω₀, μ₀, r₀ free) with the v<sub>z</sub> divisor
+**fixed at 74 km s⁻¹ kpc⁻¹**, under the formal run's convention (L, F, W). Then ω₀ enters only the model mean of v<sub>z</sub>
+(through the frequency ω(z<sub>max</sub>, r) of eq. 3), and the likelihood's dependence on ω₀ is through the model alone, so the
 withdrawn T8's problem (ω₀ rescaling the data's velocity component) is absent. MCMC as section 4.2 under K24's priors
 (the formal `col7_div`, rerun so both chains come from this run) and under the broad priors of section 2 (new).
 Section 2's T8 rule applied unchanged (half-width of the broad-prior ln ω₀ posterior against 0.085; median shift
@@ -460,7 +460,7 @@ in all); the reruns about 1–1.5 h; Part B about 1 h. In all about 5–7 h sing
 *Code checks before the formal run (synthetic data only).* Y and X give the same curve as L when the anchors are
 equally spaced on a straight line; C equals variant 10's curve; s is the x–y arc length in every option; P's σ equals
 47 pc within 1% for 10⁵ synthetic clouds drawn with σ = 47 pc about a known curve (K24's χ²₂ argument); R's weights
-equal W's at K24's column-(6) medians; with the divisor fixed, changing ω₀ changes only the model v_z (the data vector
+equal W's at K24's column-(6) medians; with the divisor fixed, changing ω₀ changes only the model v<sub>z</sub> (the data vector
 and the eq. 13 constant are unchanged); the tie-break order and the width condition; the T5 known-answer injection uses
 the stated vector. On the real data before the formal run only the load check.
 
@@ -538,7 +538,7 @@ Data Figs. 1–3).*
   K24's fit most likely used one point per sightline of that subset. This is our reading; K24 do not say it in these
   words, and no public list of the subsets was found.
 - K24's best-fit model curve is public (doi:10.7910/DVN/F98QHY, `Radcliffe_Wave_best_fit_model_Konietzka2024.tab`, id
-  8954305, 47,253 bytes, CC0): 1,500 points with x, y, z (pc) and v_z (km/s). The Dataverse description says the model
+  8954305, 47,253 bytes, CC0): 1,500 points with x, y, z (pc) and v<sub>z</sub> (km/s). The Dataverse description says the model
   was applied to the cloud and cluster observations, so the curve is most likely the column-(6) fit (column (7) is
   possible); whether it is the median, the maximum or another point of the posterior is not stated.
 - Bennett & Bovy 2019 (MNRAS 482, 1417; arXiv:1809.03507) measure the Sun's height above the local midplane as
@@ -565,11 +565,11 @@ Data Figs. 1–3).*
   fitted.
 
 *Part A, per-object diagnostic on the 79 (descriptive).* The formal column-(3) setup (L-F-W, σ = 47 pc, the formal fixed
-weights). Three parameter vectors: K24's column-(3) medians v_K (the free parameters from Extended Data Table 2, B = 1,
-ω₀t = 0); our formal L-F-W posterior medians v_P (`rconv.json`, convention 0); and our maximum a posteriori point v_M
+weights). Three parameter vectors: K24's column-(3) medians v<sub>K</sub> (the free parameters from Extended Data Table 2, B = 1,
+ω₀t = 0); our formal L-F-W posterior medians v_P (`rconv.json`, convention 0); and our maximum a posteriori point v<sub>M</sub>
 (section 4.2's optimiser, Nelder–Mead then L-BFGS-B, with the log posterior as objective from every start; the best of
-21 starts: v_K, v_P and 19 prior draws from `rng_for(seed, "ml_rdiag_map")`). At each: ln L, ln prior, ln posterior and σ_P (section 4.10); for each object its
-name, s, weight, d² and term tᵢ = wᵢ dᵢ²/(2σ²). Reported for both comparisons Δᵢ = tᵢ(v_K) − tᵢ(v_M) and Δᵢ = tᵢ(v_K) −
+21 starts: v<sub>K</sub>, v_P and 19 prior draws from `rng_for(seed, "ml_rdiag_map")`). At each: ln L, ln prior, ln posterior and σ<sub>P</sub> (section 4.10); for each object its
+name, s, weight, d² and term tᵢ = wᵢ dᵢ²/(2σ²). Reported for both comparisons Δᵢ = tᵢ(v<sub>K</sub>) − tᵢ(v<sub>M</sub>) and Δᵢ = tᵢ(v<sub>K</sub>) −
 tᵢ(v_P): the ten objects with the largest Δᵢ, the share of Σ max(Δᵢ, 0) they carry, and the sums over the 25 named rows
 and the 54 bridges. No label (the share has no calibrated reference).
 
@@ -577,14 +577,14 @@ and the 54 bridges. No label (the share has no calibrated reference).
 our ¹²CO table). The name map, fixed now: CB29, CMa_OB1, Cam, Cepheus, CygnusX, IC5146, L1228, L1228D, L1251, L1265,
 L1333, L1617, L1622, L977, L988, Lacerta, Orion, Orion_Lam, Polaris, S106 to the same Zucker name; `MonR2` and `Mon_R2`
 to `Mon_R2`; `NorthAmerica` and `NorthAmericaNebula` to `North_America`; `NorthernCoalsack` to `Northern_Coalsack`.
-- **S, the reconstructed sample (primary).** For a named row r with position p_r and spreads σ_r,a (a = x, y, z), the
-  tolerance is t_r,a = 3 max(σ_r,a, 5 pc). The candidates of r are the sightlines of its mapped name with |x_a − p_r,a| ≤
-  t_r,a on every axis. A sightline that is a candidate of two rows goes to the row with the smaller maxₐ |x_a −
-  p_r,a|/t_r,a, compared as computed in double precision with no tolerance (exact ties to the row listed first in the
+- **S, the reconstructed sample (primary).** For a named row r with position p<sub>r</sub> and spreads σ<sub>r,a</sub> (a = x, y, z), the
+  tolerance is t<sub>r,a</sub> = 3 max(σ<sub>r,a</sub>, 5 pc). The candidates of r are the sightlines of its mapped name with |x<sub>a</sub> − p<sub>r,a</sub>| ≤
+  t<sub>r,a</sub> on every axis. A sightline that is a candidate of two rows goes to the row with the smaller maxₐ |x<sub>a</sub> −
+  p<sub>r,a</sub>|/t_r,a, compared as computed in double precision with no tolerance (exact ties to the row listed first in the
 ¹²CO table). **Gate per row:** a row that had candidates but keeps
   none because all of them went to another row is **absorbed** by that row: it is dropped and listed ("absorbed by
   <row>"). Every other row passes if it keeps at least one sightline and the mean of its sightlines lies within
-  max(σ_r,a, 5 pc) of p_r on every axis; a row that fails (no candidates at all, or the mean outside) enters S as its own
+  max(σ<sub>r,a</sub>, 5 pc) of p<sub>r</sub> on every axis; a row that fails (no candidates at all, or the mean outside) enters S as its own
   single ¹²CO point (a "fallback row", listed). S is the passing rows' sightlines, the fallback rows' points and the 54
   bridging sightlines (from the bridging table). On the real tables the rule gives 95 sightlines, no fallback row and
   one absorbed row (`NorthAmericaNebula` by `NorthAmerica`), so S has 149 points (gate-1 round 2, disclosed above); the
@@ -594,8 +594,8 @@ to `Mon_R2`; `NorthAmerica` and `NorthAmericaNebula` to `North_America`; `Northe
 - **S+PT** (reported): S plus all Perseus (18) and Taurus (10) sightlines (177 points), which K24 may have kept in the
   spatial fit.
 - **Consistency table** (reported): for each named row, the number of its candidates and kept sightlines, the mean of the
-  kept sightlines minus p_r and, per axis, their population standard deviation (ddof = 0) divided by σ_r,a (not defined
-  when σ_r,a = 0), pass or fallback; and, under S, the summed kernel
+  kept sightlines minus p<sub>r</sub> and, per axis, their population standard deviation (ddof = 0) divided by σ<sub>r,a</sub> (not defined
+  when σ<sub>r,a</sub> = 0), pass or fallback; and, under S, the summed kernel
   weight of each row's points next to that row's weight in the 79-row fit.
 
 *Fits.* For S, S_all and S+PT the column-(3) MCMC exactly as section 4.2 (L-F-W, σ = 47 pc fixed, B = 1, ω₀t = 0), with
@@ -606,7 +606,7 @@ sample size, as section 4.1). Chain seeds by the `mcmc` rule of `run.py` with th
 × a standard normal draw from the chain's seed, redrawn until the log posterior is finite (at most 200 × 48 draws, else
 the run stops); the same for every chain of this addendum. For each: T1's column-(3) count (how many of A, p, δ, s₀, γ, φ have their posterior median inside K24's 16–84% interval), the
 σ-scaled differences of the 12 shape and anchor parameters, D₆ = the sum of the absolute σ-scaled differences of A, p,
-δ, s₀, γ and φ (all six, whether inside or not) and M₆ = the largest of these six, the width ratio (section 4.10, amendment 5), σ_P at the posterior median (reported, not
+δ, s₀, γ and φ (all six, whether inside or not) and M₆ = the largest of these six, the width ratio (section 4.10, amendment 5), σ<sub>P</sub> at the posterior median (reported, not
 used), and the label by R-CONV's thresholds: **"column (3) reproduced with sample <S | S_all | S+PT>"** if the count is
 ≥ 5 and the width ratio lies in [2/3, 3/2]; **"column (3) partly reproduced with sample <…>"** if the count is 3–4, or
 ≥ 5 with the width ratio outside that range; **"column (3) not reproduced with sample <…>"** if the count is ≤ 2. Each
@@ -618,7 +618,7 @@ and extent, B = 1, ω₀t = 0, divisor 74): for each of the 1,500 published poin
 curve in x–y (the projection depends only on the anchors and the baseline convention) and in 3-D. A point whose nearest
 point is the first or last valid grid point (as in section 4.9, item 8) is excluded, separately for the x–y and the 3-D
 nearest point; both counts are reported. Reported for the rest: median, 95th percentile and maximum of the x–y and
-3-D distances, the median absolute v_z difference at the 3-D nearest point, and our s of the published curve's first and
+3-D distances, the median absolute v<sub>z</sub> difference at the 3-D nearest point, and our s of the published curve's first and
 last points (percentiles by `numpy.percentile` with its default linear interpolation). Label (from the x–y
 distances): **"matches K24's published curve"** if the median is ≤ 5 pc and the 95th
 percentile ≤ 15 pc; **"approximately matches"** if the median is ≤ 20 pc; otherwise **"differs from K24's published
@@ -701,7 +701,7 @@ exists yet.
 *Amendments and disclosure while writing the code (2026-11-24, before the formal R-DIAG run).* No rule, threshold or
 label above changes.
 1. **Seen before the formal run.** While checking the code on the real inputs, a smoke check printed Part C (i) (x–y
-   median 0.80 pc, 95th percentile 1.30 pc, label "matches"; 3-D median 66 pc) and ln L at v_K and v_P (−913.88 and
+   median 0.80 pc, 95th percentile 1.30 pc, label "matches"; 3-D median 66 pc) and ln L at v<sub>K</sub> and v_P (−913.88 and
    −805.51). A data-path exploration with chains far too short to read (32 walkers, 200 steps; output and checkpoints
    deleted) printed preliminary labels: S "reproduced" (count 5), S_all and S+PT "partly reproduced", (c) "reproduced"
    with c ≈ −196 pc and a c-ref half-width of 92 pc, (z☉) "not reproduced". The formal run replaces all of these; they
@@ -737,15 +737,15 @@ hoc**: it is added after the R-DIAG results were seen.
   from its record; its chain used the seed (seed, 3000 + 0) by R-CONV's `conv_seed_offset` rule.
 - **S** (S, weight 149): R-DIAG's S fit (`rdiag.json`, `part_b.fits.S`), read from its record.
 - **W** (formal rows, weight 149): the formal column-(3) setup (L-F-W, the 79 ¹²CO rows, σ = 47 pc fixed, B = 1,
-  ω₀t = 0, the formal fixed kernel weights w_k from each cloud's s at K24's column-(6) medians, bandwidth 100 pc,
-  normalised to sum to 79) with every w_k multiplied by r = 149/79 (= 1.886076), so the weights sum to 149.
+  ω₀t = 0, the formal fixed kernel weights w<sub>k</sub> from each cloud's s at K24's column-(6) medians, bandwidth 100 pc,
+  normalised to sum to 79) with every w<sub>k</sub> multiplied by r = 149/79 (= 1.886076), so the weights sum to 149.
 - **S79** (S, weight 79): S exactly as R-DIAG built it (the membership rule of section 4.11, Part B; 149 points; kernel
   weights normalised to sum to 149) with every weight multiplied by 1/r = 79/149, so the weights sum to 79.
 
-Column (3) has only the cloud term, ln L = −Σ_k w_k [d_k²/(2σ²) + ln(2πσ²)]; with σ fixed the constant does not depend
+Column (3) has only the cloud term, ln L = −Σ<sub>k</sub> w<sub>k</sub> [d<sub>k</sub>²/(2σ²) + ln(2πσ²)]; with σ fixed the constant does not depend
 on the parameters, so multiplying the weights by a factor multiplies ln L by it. W's posterior is therefore
-L_F^r × prior = (L_F × prior^(1/r))^r: the same as the formal fit with the prior's influence weakened (a Gaussian prior's
-width multiplied by √r) and the result tempered. S79's is L_S^(1/r) × prior. The priors themselves (including the
+L<sub>F</sub>^r × prior = (L<sub>F</sub> × prior^(1/r))^r: the same as the formal fit with the prior's influence weakened (a Gaussian prior's
+width multiplied by √r) and the result tempered. S79's is L<sub>S</sub>^(1/r) × prior. The priors themselves (including the
 anchors' and those on A, p, δ, s₀, γ, φ), the grid, the curve's extent and the validity mask are unchanged on every
 path. The priors are K24's Extended Data Table 1; they are not all centred near K24's column-(3) results: δ's prior is
 centred at e^6.5 = 665 pc and γ's at e^0.35 = 1.42, and F's medians sit at those centres (below).
@@ -764,33 +764,33 @@ these names has been used before. Two seeds per path give a direct seed-noise es
 weights × 79/149>, post hoc"), and, for each counted parameter (A, p, δ, s₀, γ, φ), the posterior 16–84% half-width
 divided by the prior σ in the prior's own coordinate (ln δ and ln γ for δ and γ), for F, S, W1, W2, S79a and S79b.
 
-For a parameter q ∈ {δ, φ}, with m_X the posterior median of fit X **in physical units** (δ in pc, φ in rad, so the
-ratio has no kink at K24's asymmetric half-widths), m_W the mean of W1 and W2 and m_S79 the mean of S79a and S79b, two
+For a parameter q ∈ {δ, φ}, with m<sub>X</sub> the posterior median of fit X **in physical units** (δ in pc, φ in rad, so the
+ratio has no kink at K24's asymmetric half-widths), m<sub>W</sub> the mean of W1 and W2 and m<sub>S79</sub> the mean of S79a and S79b, two
 legs:
 
-  f_F = (m_W − m_F) / (m_S − m_F)     (the weight effect on the formal-sample path),
-  f_S = (m_S − m_S79) / (m_S − m_F)   (the weight effect on the S path),
+  f<sub>F</sub> = (m<sub>W</sub> − m<sub>F</sub>) / (m<sub>S</sub> − m<sub>F</sub>)     (the weight effect on the formal-sample path),
+  f<sub>S</sub> = (m<sub>S</sub> − m<sub>S79</sub>) / (m<sub>S</sub> − m<sub>F</sub>)   (the weight effect on the S path),
 
 each the fraction of S's shift that the weight alone reproduces on that path (1: all of it; 0: none; < 0: the weight
 moves the other way; > 1: it overshoots). Uncertainties, by first-order propagation:
 
-  σ_fF² = [σ_W² + (1 − f_F)² σ_F² + f_F² σ_S²] / (m_S − m_F)²,
-  σ_fS² = [σ_S79² + (1 − f_S)² σ_S² + f_S² σ_F²] / (m_S − m_F)²,
+  σ<sub>fF</sub>² = [σ<sub>W</sub>² + (1 − f<sub>F</sub>)² σ<sub>F</sub>² + f<sub>F</sub>² σ<sub>S</sub>²] / (m<sub>S</sub> − m<sub>F</sub>)²,
+  σ<sub>fS</sub>² = [σ<sub>S79</sub>² + (1 − f<sub>S</sub>)² σ<sub>S</sub>² + f<sub>S</sub>² σ<sub>F</sub>²] / (m<sub>S</sub> − m<sub>F</sub>)²,
 
-where for a single chain X, e_X = 1.2533 × h_X / √N_eff,X (the standard error of a median), with h_X the posterior
+where for a single chain X, e<sub>X</sub> = 1.2533 × h<sub>X</sub> / √N<sub>eff,X</sub> (the standard error of a median), with h<sub>X</sub> the posterior
 half-width in physical units, defined everywhere in this addendum as the mean of (median − p16) and (p84 − median), and
-N_eff,X = walkers × post-burn steps / τ_max of that chain, all from the chain records; for a pair, σ_W² = max[(e_W1² + e_W2²)/4, (m_W1 − m_W2)²/4] (the larger of the propagated Monte Carlo
+N<sub>eff,X</sub> = walkers × post-burn steps / τ<sub>max</sub> of that chain, all from the chain records; for a pair, σ<sub>W</sub>² = max[(e<sub>W1</sub>² + e<sub>W2</sub>²)/4, (m<sub>W1</sub> − m<sub>W2</sub>)²/4] (the larger of the propagated Monte Carlo
 error of the mean and the observed seed spread), and the same for S79. F and S are single chains read from their
 records, so they also get a seed term: a pooled single-chain seed variance from the two new pairs, each pair's spread
-rescaled to the target chain's width, s_X² = mean{ (m_W1 − m_W2)²/2 · (h_X/h_W)², (m_S79a − m_S79b)²/2 · (h_X/h_S79)² }
-(h_W and h_S79 the mean half-widths of each pair), and σ_X² = max(e_X², s_X²) for X = F, S. D₆ is reported for all six
+rescaled to the target chain's width, s<sub>X</sub>² = mean{ (m<sub>W1</sub> − m<sub>W2</sub>)²/2 · (h<sub>X</sub>/h<sub>W</sub>)², (m<sub>S79a</sub> − m<sub>S79b</sub>)²/2 · (h<sub>X</sub>/h<sub>S79</sub>)² }
+(h<sub>W</sub> and h<sub>S79</sub> the mean half-widths of each pair), and σ<sub>X</sub>² = max(e<sub>X</sub>², s<sub>X</sub>²) for X = F, S. D₆ is reported for all six
 fits but has no f.
 
 *Labels (fixed now), per parameter q ∈ {δ, φ}.*
-- **"undetermined"** if |m_S − m_F| < 0.5 h_K24,q (h_K24,q = the mean of K24's upper and lower column-(3) half-widths
-  of q; S's shift is then too small to divide by), or σ_fF > 0.33, or σ_fS > 0.33;
-- otherwise **"weight explains the shift"** if f_F ≥ 2/3 and f_S ≥ 2/3;
-- otherwise **"sample explains the shift"** if f_F ≤ 1/3 and f_S ≤ 1/3;
+- **"undetermined"** if |m<sub>S</sub> − m<sub>F</sub>| < 0.5 h<sub>K24,q</sub> (h<sub>K24,q</sub> = the mean of K24's upper and lower column-(3) half-widths
+  of q; S's shift is then too small to divide by), or σ<sub>fF</sub> > 0.33, or σ<sub>fS</sub> > 0.33;
+- otherwise **"weight explains the shift"** if f<sub>F</sub> ≥ 2/3 and f<sub>S</sub> ≥ 2/3;
+- otherwise **"sample explains the shift"** if f<sub>F</sub> ≤ 1/3 and f<sub>S</sub> ≤ 1/3;
 - otherwise **"weight and sample both contribute"**, followed by **"(path-dependent)"** if one leg is ≤ 1/3 and the
   other > 1/3, or one leg is ≥ 2/3 and the other < 2/3.
 
@@ -805,25 +805,25 @@ accounts for part of the column-(3) difference") stays as recorded; section 5 qu
 
 *Why these thresholds.* Thirds split the range symmetrically between "all of S's shift" and "none of it", so the middle
 third ("both") is as wide as each end; requiring both legs for an end label keeps a path-dependent weight effect from
-being read as the whole story. The 4/3 and 0 flags mark the two ways f can leave [0, 1]. The 0.5 h_K24 floor on S's
+being read as the whole story. The 4/3 and 0 flags mark the two ways f can leave [0, 1]. The 0.5 h<sub>K24</sub> floor on S's
 shift is a judgement threshold, about twice the upper bound on the seed noise, that keeps f from being a ratio of
 noise: the chains of the 16 R-CONV conventions, each with its own seed, agree to
 0.1–0.3σ (R-CONV referee, section 6, point 4; an upper bound on the seed noise, since the conventions also differ), so
 a shift below 0.5σ would not be read as a shift. This floor was set after S's shifts were known
-(δ +1.7σ, φ −1.0σ); both lie well above it, so it does not bind here. σ_f > 0.33, i.e. an uncertainty larger than one
+(δ +1.7σ, φ −1.0σ); both lie well above it, so it does not bind here. σ<sub>f</sub> > 0.33, i.e. an uncertainty larger than one
 third-wide label interval, would let the estimate cross a whole label; with the expected errors (a few hundredths of σ for the Monte Carlo part, up to about 0.2σ for the seed part,
 divided by ≥ 1σ) it should rarely occur.
 
 *Seen before this addendum.* All of sections 5–7 and log.md, including R-DIAG's S and formal values above, Part A's MAP
-point v_M and the R-DIAG referee's remarks. From the records: F's δ median (667 pc, `rconv.json`) sits at the prior
+point v<sub>M</sub> and the R-DIAG referee's remarks. From the records: F's δ median (667 pc, `rconv.json`) sits at the prior
 centre (665 pc) with a 16–84% width (609–733 pc, ±0.09 in ln δ) close to the prior's σ of 0.1 in ln δ, so F's δ is
 held by the prior; F's γ (1.42) likewise sits at its prior centre. The gate-1 review of this addendum made a Gaussian
-back-of-envelope estimate (not saved, no chain run): with δ prior-held on the formal path, f_F ≈ 0 for δ, while on the S
-path the weight carries about 40% of S's shift (f_S ≈ 0.4). No W or S79 chain, no reweighted likelihood and no tempered
+back-of-envelope estimate (not saved, no chain run): with δ prior-held on the formal path, f<sub>F</sub> ≈ 0 for δ, while on the S
+path the weight carries about 40% of S's shift (f<sub>S</sub> ≈ 0.4). No W or S79 chain, no reweighted likelihood and no tempered
 fit of any kind has been run or evaluated by us. Tempering moves a posterior towards its maximum-likelihood point, which
 is not recorded (Part A records the MAP point).
 
-*Expected outcome (stated now).* From the estimate above, δ: f_F near 0 and f_S near 0.4, so "weight and sample both
+*Expected outcome (stated now).* From the estimate above, δ: f<sub>F</sub> near 0 and f<sub>S</sub> near 0.4, so "weight and sample both
 contribute (path-dependent)". φ is less prior-held, so a smaller difference between the legs. The posterior of a
 likelihood-dominated parameter narrows by about √r ≈ 1.37 under W and widens by the same factor under S79; δ and γ,
 held by their priors, change much less (their width relative to the prior σ is reported).
@@ -844,7 +844,7 @@ and S, are identical at every point; `conv_models(...)` of convention 0 (`["col3
 with "not evaluable (records)".
 
 *Chains short.* A chain still shorter than 50 τ after the rerun carries the "chain short" flag (as every R-DIAG chain
-did); it is used as it is, and σ_f carries its Monte Carlo error through N_eff. A chain whose log posterior is not
+did); it is used as it is, and σ<sub>f</sub> carries its Monte Carlo error through N<sub>eff</sub>. A chain whose log posterior is not
 finite at the start after 200 × 48 draws stops the run ("not evaluable (initialisation)").
 
 *Data and cost.* No new data: the 79-row ¹²CO table, the cluster table (read by the load check) and the three R-DIAG
@@ -855,7 +855,7 @@ chains take about 20–50 minutes on one core.
 *Switch and code.* A new part `"wctl"` in `PARAMS["parts"]`, standalone like `"diag"`: `STANDALONE`,
 `STANDALONE_KEYS` (`"wctl": ("rwctl", "R_WCTL")`) and `check_standalone`'s message are extended; it runs alone and
 refuses to start unless `summary.json` exists and re-serialises byte-identically. It writes `results/rwctl.json`
-(below 1 MB) with the checks, the four chains' summaries and meta, f and σ_f per leg and parameter, the labels, the
+(below 1 MB) with the checks, the four chains' summaries and meta, f and σ<sub>f</sub> per leg and parameter, the labels, the
 reading and `params`, and puts `R_WCTL` into `summary.json` before `overall`; records `provenance_wctl.json` and
 `run_info_wctl.json`; checkpoints in `s011_checkpoints/wctl/<key>`, with any new module added to `F.checkpoint_key`.
 PARAMS: `rwctl_ratio` (stored as the two integers [149, 79]), `rwctl_seeds` (the four names above), `rwctl_f_hi`
@@ -863,8 +863,8 @@ PARAMS: `rwctl_ratio` (stored as the two integers [149, 79]), `rwctl_seeds` (the
 default `parts` stays as it is. Tests (synthetic data) and section 8 knobs. None of this exists yet.
 
 *Section 5 reports.* The checks; for each new chain the medians, count, σ-differences, D₆, M₆, width ratio, label and
-meta (τ, N_eff, rerun, chain short); the half-width / prior-σ table for all six fits; m_F, m_S, m_W1, m_W2, m_S79a,
-m_S79b, f_F, f_S, σ_fF and σ_fS for δ and φ; D₆ for all six fits; the two labels and the reading; and the runtime.
+meta (τ, N<sub>eff</sub>, rerun, chain short); the half-width / prior-σ table for all six fits; m<sub>F</sub>, m<sub>S</sub>, m<sub>W1</sub>, m<sub>W2</sub>, m<sub>S79a</sub>,
+m<sub>S79b</sub>, f<sub>F</sub>, f<sub>S</sub>, σ<sub>fF</sub> and σ<sub>fS</sub> for δ and φ; D₆ for all six fits; the two labels and the reading; and the runtime.
 
 ### 4.13 Addendum 2026-12-03: R-PFREE, the likelihood's location without K24's δ, γ, φ priors and a weight scan (T-074), pre-registered before any of these fits
 
@@ -904,7 +904,7 @@ column (3)'s count tests our likelihood plus those priors. Cache only; no chains
 
 Formal run of 2026-11-21 (`results/`, page `web/index.html`). It paused at 10 h by the pre-registered
 rule (section 4.9) and was resumed from its checkpoints: 36,004 s + 1,617 s, about 10.5 h in all,
-single-threaded. Load check: weighted mean v_z = −2.18 km/s (limit 3), pass. All numbers below are in
+single-threaded. Load check: weighted mean v<sub>z</sub> = −2.18 km/s (limit 3), pass. All numbers below are in
 `results/summary.json` unless another file is named.
 
 **Overall reading (section 2): "mixed".** Support: T1 (column (4) partly reproduced) and T3 (standing
@@ -918,10 +918,10 @@ excluded). Do not support: T6 (fragile). Undetermined: T4 and T5.
 | T3 standing | 2ΔlnL = 20.24; mock mean m = 4.45 (d = 1), calibrated p = 0.033, p_raw = 7×10⁻⁶, p_boot = 0.0099 (0 of 100 mocks reach it) | standing excluded |
 | T3 B = 1 | 2ΔlnL = 6.39; m = 3.45 (d = 2), calibrated p = 0.157, p_raw = 0.041, p_boot = 0.178 | pure travelling not disfavoured |
 | T4 | R_obs = 0.377 over 75 inliers of the B = 0.5 fit; p = 0.299; power from B = 1 mocks 0.41 (B-free mocks 0.33) | undetermined (power < 0.8) |
-| T5 wavelengths | k_z/k_vz = 0.75, 95% interval 0.62–4.09 (98 clusters kept) | undetermined |
+| T5 wavelengths | k<sub>z</sub>/k<sub>vz</sub> = 0.75, 95% interval 0.62–4.09 (98 clusters kept) | undetermined |
 | T5 b̂ | b̂ = 0.53, interval 0.39–0.61 (contains neither 0 nor 0.68); Δ = 1.07 rad, ρ = 0.71. Known-answer check **failed** at B = 1 (median mock b̂ 0.42, interval 0.04–0.76, not above 0.4), so the label is undetermined by rule | undetermined |
 | T6 | 9 of 15 variants change at least one label (table below) | fragile |
-| T7 | −2 ln L_max: (a) B = 1 460.0, (b) v_z = 0 449.3, (c) B = 0.5 435.8 (79 clouds); (a) is the worst of the three, by 10.6 and 24.2: the rule has one direction only, and the CO data, if anything, go against the B = 1 model | CO does not distinguish |
+| T7 | −2 ln L<sub>max</sub>: (a) B = 1 460.0, (b) v<sub>z</sub> = 0 449.3, (c) B = 0.5 435.8 (79 clouds); (a) is the worst of the three, by 10.6 and 24.2: the rule has one direction only, and the CO data, if anything, go against the B = 1 model | CO does not distinguish |
 | T8 | ω₀ = 113 (+18/−16) km s⁻¹ kpc⁻¹ under K24's priors, 138 (+8/−15) under broad priors; broad half-width 0.089 in ln ω₀ (limit 0.085); shift −2.2σ. **Withdrawn as uninformative (post hoc, referee point 1):** with ω₀ free the likelihood is ill-posed in ω₀ (no ln ω₀ normalisation; with it, unbounded as ω₀ → 0), and in mode searches the posterior goes to a bound (broad priors) or to 117 and 4.2 km s⁻¹ kpc⁻¹ without and with the normalisation (K24's priors) | prior-driven (withdrawn) |
 
 **T6 variants** (labels: T3 standing / T3 B = 1 / T4 / T5 wavelengths / T5 b̂; `t6.json`). The main
@@ -943,7 +943,7 @@ undetermined / undetermined / undetermined.
 | 8 leave out Liu+2019 | 120 | 18.4, 6.1 | none |
 | 8 leave out Sim+2019 | 110 | 15.2, 2.7 | T3 standing → not excluded (0.064) |
 | 8 leave out Castro-Ginard+2021 and Szilágyi+2021 | 123 | 20.5, 1.8 | none |
-| 9 σ_vz below the median | 59 | 2.3, 1.6 | T3 standing → not excluded (0.47) |
+| 9 σ<sub>vz</sub> below the median | 59 | 2.3, 1.6 | T3 standing → not excluded (0.47) |
 | 10 chord anchor u₁ | 125 | 21.2, 5.7 | none |
 
 No variant changes a T5 label (both stay undetermined; the failed main-run known-answer check makes
@@ -960,7 +960,7 @@ every variant's b̂ undetermined by rule).
   curve while the analysis uses our column-(3) curve, and are far noisier than the data, so the failed
   check says the check is not informative, not that b̂ on the data is biased by this much (section 6,
   point 3).
-- T8 with the v_z/ω₀ divisor fixed at 74: ω₀ = 71 (+10/−8) km s⁻¹ kpc⁻¹, close to K24's 67.7; this
+- T8 with the v<sub>z</sub>/ω₀ divisor fixed at 74: ω₀ = 71 (+10/−8) km s⁻¹ kpc⁻¹, close to K24's 67.7; this
   is the only meaningful T8 number (section 6, point 1), fitted under K24's priors only (whether the
   data or the prior sets it is not tested). The free-ω₀ values of ρ₀ and the Sun's period
   in `t8.json` are not results.
@@ -972,12 +972,12 @@ every variant's b̂ undetermined by rule).
 **What this means.** With K24's own data and model, our fit finds B ≈ 0.84 like theirs, and the
 likelihood ratio prefers a travelling-type wave over a standing one in the main analysis. But that
 preference rests on a minority of the clusters: leaving out the Orion region (58 clusters) or the
-kernel weights removes it (2ΔlnL 1.2 and 5.4), and so does leaving out the clusters with larger v_z
+kernel weights removes it (2ΔlnL 1.2 and 5.4), and so does leaving out the clusters with larger v<sub>z</sub>
 errors (2.3); leaving out any of four source catalogues keeps 2ΔlnL at 12–15 but drops it below the
 exclusion threshold (calibrated p 0.06–0.10). The phase-spread test (T4) has too little power to decide,
 and the model-free b̂ (T5) cannot be read because the known-answer check fails at B = 1. T8's
 free-ω₀ reading is withdrawn (section 6, point 1); with the divisor fixed, ω₀ = 71 km s⁻¹ kpc⁻¹, close
-to K24's 67.7. The CO velocities, if anything, fit the B = 1 model worse than v_z = 0. Our column (4)
+to K24's 67.7. The CO velocities, if anything, fit the B = 1 model worse than v<sub>z</sub> = 0. Our column (4)
 reproduction matches 3 of K24's 6 shape parameters; the wavelength p comes out about 330 pc
 (1.7σ) shorter and the phase φ differs by 0.37 rad, so the remaining tests refer to our implementation.
 
@@ -985,7 +985,7 @@ reproduction matches 3 of K24's 6 shape parameters; the wavelength p comes out a
 
 Two standalone runs with the formal run's settings (`parts` ["conv"], then ["t8p"], set back to the default
 afterwards), single-threaded, cache only: R-CONV 9,167 s (2.5 h), T8-P 1,910 s (32 min). Load check passed (weighted
-mean v_z −2.18 km/s). Numbers: `results/rconv.json`, `results/t8p.json`, `summary.json` keys `R_CONV` and `T8_P`. Both
+mean v<sub>z</sub> −2.18 km/s). Numbers: `results/rconv.json`, `results/t8p.json`, `summary.json` keys `R_CONV` and `T8_P`. Both
 are post hoc; the formal labels, the overall reading and T6 stay as recorded.
 
 **R-CONV: "column (3) not reproduced under any candidate convention (best among these 16 candidate conventions, post
@@ -1008,7 +1008,7 @@ known-answer check on our own curve). In all 16 conventions the same two paramet
   P (σ from the spread of d²) gives the slightly narrower posteriors (1.07–1.12) than F (1.17–1.20). Under P, σ at
   our own posterior median is 42–44 pc, close to K24's 47 (not the 60 pc found at K24's medians on our curve, section
   4.10).
-- **Chains:** in every convention the post-burn chain (8,000 steps after the doubling) is shorter than 50τ (τ_max
+- **Chains:** in every convention the post-burn chain (8,000 steps after the doubling) is shorter than 50τ (τ<sub>max</sub>
   176–217), so every column-(3) fit carries the pre-registered "chain short" flag.
 - The baseline (L, C, Y, X), σ (F, P) and weights (W, R) move the anchors by at most about 0.6σ (x₀) and the shape
   parameters by at most about 1.2σ (φ): none of these conventions accounts for the column-(3) difference.
@@ -1016,7 +1016,7 @@ known-answer check on our own curve). In all 16 conventions the same two paramet
 **T8-P: "prior-driven" (post hoc)**, with the divisor fixed at 74 km s⁻¹ kpc⁻¹ and the formal convention. The broad-prior
 posterior of ln ω₀ has a half-width of 0.172 (limit 0.085) and its median is 1.15 broad-posterior half-widths from the K24-prior
 median (limit 0.5); the broad-prior median, 58.6 km s⁻¹ kpc⁻¹, is not at a bound (16th percentile 49, far from the
-31.5 threshold; no draw above 142.5). Both chains were flagged short after the doubling: τ_max 389 (K24) and 499
+31.5 threshold; no draw above 142.5). Both chains were flagged short after the doubling: τ<sub>max</sub> 389 (K24) and 499
 (broad), so the 8,000 post-burn steps are only 16–21τ; the widths and medians carry that Monte Carlo uncertainty.
 
 | Prior | ω₀ (km s⁻¹ kpc⁻¹) | ρ₀ (M☉ pc⁻³) | Sun's vertical period (Myr) |
@@ -1034,14 +1034,14 @@ and their positions are the same is not checked here (T-061). (2) With ω₀ ent
 constrain ln ω₀ to about ±0.17 (about ±19%), as tightly as K24's prior and far more than the broad prior (about ±0.49),
 and under the broad priors prefer 59 km s⁻¹ kpc⁻¹; K24's prior (centred on 91) pulls the median up to 71. So prior and data are
 comparable, and K24's 67.7 sits between them. The broad width is inflated by the ω₀–r₀–μ₀ freedom (r₀ stays at about
-its prior width), and with B = 1 and ω₀t = 0 fixed ω₀ effectively measures the clusters' A_v/A_z ratio, which a
+its prior width), and with B = 1 and ω₀t = 0 fixed ω₀ effectively measures the clusters' A<sub>v</sub>/A<sub>z</sub> ratio, which a
 partly standing component or the tanh outlier truncation would bias; it is not a clean measure of the midplane
 density. The withdrawn T8 stays withdrawn.
 
 ### 5.2 R-DIAG (post hoc, addendum 4.11, T-061; run 2026-11-24)
 
 A standalone run (`parts` ["diag"], commit 48f6e4f; set back to the default with the results, commit d5da96d), threads
-not limited, cache only: 6,617 s (1.8 h). Load check passed (weighted mean v_z −2.18 km/s). Samples as registered: S 149
+not limited, cache only: 6,617 s (1.8 h). Load check passed (weighted mean v<sub>z</sub> −2.18 km/s). Samples as registered: S 149
 points (95 sightlines, no fallback row, NorthAmericaNebula absorbed by NorthAmerica), S_all 169, S+PT 177. Numbers:
 `results/rdiag.json`, `summary.json` key `R_DIAG`. All post hoc; the formal labels, the overall reading, T6 and R-CONV
 stay as recorded.
@@ -1062,7 +1062,7 @@ weight of S rather than from the sample itself (section 6, point 3; a control is
 - **Part B.** With S, δ moves from −2.1σ to −0.4σ; among S and S+PT, A comes inside only with S+PT (−0.5σ; −1.4σ in S); φ stays
   outside (+2.7σ in S, +1.7σ in S+PT, against +3.7σ formally) and the first anchor stays about −1.7σ / −2.4σ off in x₀ /
   y₀. The anchors slide along the curve with the origin (section 6, point 2), so their σ-differences are not read as
-  geometry differences. S_all has σ_P = 130 pc at its median (a few far sightlines dominate the uncapped d²
+  geometry differences. S_all has σ<sub>P</sub> = 130 pc at its median (a few far sightlines dominate the uncapped d²
   dispersion); it is reported only, as registered.
 - **Part A.** At K24's column-(3) medians our 79-row ln L is 108.9 lower than at our MAP point (ln posterior −807.57
   from 21 starts). The 54 bridging sightlines carry 77.4 of this and the named rows 31.5; the largest single terms are
@@ -1084,7 +1084,7 @@ weight of S rather than from the sample itself (section 6, point 3; a control is
   the difference. (z☉): with z shifted by +20.8 pc and the weights recomputed (largest change 0.106) the fit moves
   further away (φ +8.5σ); the model has no free z offset, so a large change is expected and says little.
 - **Chains.** Every chain was rerun by the rule at twice the length (6,000 → 12,000 steps, burn-in 2,000 → 4,000) and every one still carries the "chain
-  short" flag (τ_max 180–244, 8,000 post-burn steps, 33–44τ). With about 1,500 independent samples per chain (48 walkers × 33–44 per walker, 8,000 steps / τ) the
+  short" flag (τ<sub>max</sub> 180–244, 8,000 post-burn steps, 33–44τ). With about 1,500 independent samples per chain (48 walkers × 33–44 per walker, 8,000 steps / τ) the
   medians' Monte Carlo error is about 0.03 posterior σ, far below the margins of S (1.12 in D₆, 0.52 in M₆).
 - **Seen before the run.** The short-chain exploration disclosed in section 4.11 (amendment 1) had printed S
   "reproduced" (count 5) and (c) "reproduced" with a c-ref half-width of 92 pc; the formal run gives S count 3 and a
@@ -1118,13 +1118,13 @@ both contribute".**
 | S79a (S, weights × 79/149) | 149, 79 | 1 (γ) | 8.997 | 3.241 (φ) | 1.10 | not reproduced |
 | S79b | 149, 79 | 1 (γ) | 9.117 | 3.308 (φ) | 1.10 | not reproduced |
 
-| q | m_F | m_S | m_W1 / m_W2 (mean) | m_S79a / m_S79b (mean) | S − F (in h_K24) | f_F ± σ | f_S ± σ | Label |
+| q | m<sub>F</sub> | m<sub>S</sub> | m<sub>W1</sub> / m<sub>W2</sub> (mean) | m<sub>S79a</sub> / m<sub>S79b</sub> (mean) | S − F (in h<sub>K24</sub>) | f<sub>F</sub> ± σ | f<sub>S</sub> ± σ | Label |
 |---|---|---|---|---|---|---|---|---|
 | δ (pc) | 667.4 | 770.7 | 689.3 / 684.7 (687.0) | 721.0 / 719.8 (720.4) | +103.3 (1.59) | 0.190 ± 0.030 | 0.487 ± 0.022 | both contribute (path-dependent) |
 | φ (rad) | 0.360 | 0.228 | 0.300 / 0.292 (0.296) | 0.301 / 0.310 (0.306) | −0.132 (0.98) | 0.482 ± 0.055 | 0.590 ± 0.054 | both contribute |
 
 - **Legs.** On the formal-sample path the extra weight reproduces 19% of S's δ shift; on the S path it carries 49%,
-  so the δ label is path-dependent (f_F is 4.8σ below 1/3, f_S 7.1σ above it). For φ both legs sit near one half and
+  so the δ label is path-dependent (f<sub>F</sub> is 4.8σ below 1/3, f<sub>S</sub> 7.1σ above it). For φ both legs sit near one half and
   are not distinguishable. In K24 σ, δ moves from −2.09 (F) to −1.74 / −1.81 (W) and to −0.43 (S), and S79 sits at
   −1.23 / −1.25; φ moves from +3.69 (F) to +3.23 / +3.17 (W) and +2.67 (S), with S79 at +3.24 / +3.31. D₆ of W and
   S79 (9.06–9.21 and 9.00–9.12) lies between F and S, and neither halfway pair reaches S's count of 3.
@@ -1144,9 +1144,9 @@ both contribute".**
   partly. That reading predicts δ's and φ's narrowing roughly (0.865 against 0.86–0.87, 0.41 against 0.45); A, p, s₀ and
   γ narrow less than predicted (correlations or non-Gaussian posteriors), so the shares are approximate.
 - **Chains.** The four new chains were rerun by the rule at 12,000 steps (burn-in 4,000) and all carry the "chain
-  short" flag: τ_max 218, 234, 178 and 168, i.e. 34–48τ post-burn; N_eff 1,761, 1,641, 2,152 and 2,287 (F 1,799, S
+  short" flag: τ<sub>max</sub> 218, 234, 178 and 168, i.e. 34–48τ post-burn; N<sub>eff</sub> 1,761, 1,641, 2,152 and 2,287 (F 1,799, S
   1,573); this session's wall time 990, 976, 1,262 and 1,269 s. The seed terms (W's 4.6 pc spread and the pooled seed
-  variance for F and S) dominate σ_f for δ; S79's term is Monte Carlo error (its seeds differ by 1.3 pc).
+  variance for F and S) dominate σ<sub>f</sub> for δ; S79's term is Monte Carlo error (its seeds differ by 1.3 pc).
 
 **Reading (post hoc, 2026-11-29, after the referee; not a label).** The extra total weight of S explains part of its
 gain, not all of it, and how much depends on the path: for δ, which F's prior holds at its centre, weight alone moves
@@ -1206,7 +1206,7 @@ goalposts, and one likelihood problem in T8. Triage (each point checked against 
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | T8: with ω₀ free, the fourth component is v_z/ω₀ at fixed σ, and the likelihood has no −Σ w_k ln ω₀ normalisation, so a larger ω₀ shrinks every velocity residual at no cost; amendment 11's "cancels in every comparison" is false for T8. The free-ω₀ posteriors (113 under K24's priors, against K24's 67.7; 138 piled against the broad bound of 150) would be artefacts | yes (`wave011.py` `Model.evaluate`; `run.py` `setups`, `col7` and `col7_broad` with `divisor=None`). A post-hoc check (`explore/t8_jacobian.py`, 2026-11-21, posterior modes, not in `results/`): without the term the mode is ω₀ = 117 (K24's priors) and 150, the upper bound (broad); **with** the term it runs to 4.2 and to 30, the lower bound, because K24's truncation tanh(x²) is bounded, so a small ω₀ turns every v_z residual into a capped outlier while the normalisation keeps growing | **Accepted, post hoc (2026-11-21):** the free-ω₀ likelihood of eq. 13 with K24's bounded outlier function is ill-posed in ω₀: without the normalisation it is not a density of v_z, and with the normalisation it grows without bound as ω₀ → 0, because every v_z residual is then capped by tanh(x²) (this part is analytic). In the explored mode searches the posterior went to a bound under the broad priors in both forms, and under K24's Gaussian priors the modes are 117 without and 4.2 with the normalisation; the searches show boundary-seeking, not a proof that the formal likelihood has no finite-ω₀ information. The T8 label "prior-driven" is computed by the rule but **withdrawn as uninformative** (it reflects the likelihood's construction, not the data), and the derived ρ₀ and solar periods are not reported as results. Only the variant with the divisor fixed at 74 (ω₀ = 71 +10/−8, close to K24's 67.7) is meaningful; it was fitted under K24's priors only, so whether the data or the prior sets it is not tested. How K24 handled this is not stated in eq. 13. T8 does not enter the overall reading, which is unchanged |
+| 1 | T8: with ω₀ free, the fourth component is v<sub>z</sub>/ω₀ at fixed σ, and the likelihood has no −Σ w<sub>k</sub> ln ω₀ normalisation, so a larger ω₀ shrinks every velocity residual at no cost; amendment 11's "cancels in every comparison" is false for T8. The free-ω₀ posteriors (113 under K24's priors, against K24's 67.7; 138 piled against the broad bound of 150) would be artefacts | yes (`wave011.py` `Model.evaluate`; `run.py` `setups`, `col7` and `col7_broad` with `divisor=None`). A post-hoc check (`explore/t8_jacobian.py`, 2026-11-21, posterior modes, not in `results/`): without the term the mode is ω₀ = 117 (K24's priors) and 150, the upper bound (broad); **with** the term it runs to 4.2 and to 30, the lower bound, because K24's truncation tanh(x²) is bounded, so a small ω₀ turns every v<sub>z</sub> residual into a capped outlier while the normalisation keeps growing | **Accepted, post hoc (2026-11-21):** the free-ω₀ likelihood of eq. 13 with K24's bounded outlier function is ill-posed in ω₀: without the normalisation it is not a density of v<sub>z</sub>, and with the normalisation it grows without bound as ω₀ → 0, because every v<sub>z</sub> residual is then capped by tanh(x²) (this part is analytic). In the explored mode searches the posterior went to a bound under the broad priors in both forms, and under K24's Gaussian priors the modes are 117 without and 4.2 with the normalisation; the searches show boundary-seeking, not a proof that the formal likelihood has no finite-ω₀ information. The T8 label "prior-driven" is computed by the rule but **withdrawn as uninformative** (it reflects the likelihood's construction, not the data), and the derived ρ₀ and solar periods are not reported as results. Only the variant with the divisor fixed at 74 (ω₀ = 71 +10/−8, close to K24's 67.7) is meaningful; it was fitted under K24's priors only, so whether the data or the prior sets it is not tested. How K24 handled this is not stated in eq. 13. T8 does not enter the overall reading, which is unchanged |
 | 2 | The clouds-only fit (column (3)) is not reproduced either (counted parameters outside: A −1.4σ, p −1.4σ, δ −2.1σ, φ +3.7σ; anchors x₀ −1.5σ, y₀ −2.1σ; corrected 2026-11-21, T-056 gate 1: the anchors are not among the six counted parameters; the convention search is pre-registered in section 4.10, T-056), so a geometry or convention difference sits upstream of every test (grid u ∈ [−0.2, 1.4], fixed weights, fixed σ = 47 pc); the same shift appears in columns (4) and (6); column (4) is one parameter away from "not reproduced" | yes (`t1_t2.json` `col3_for_reference`: 2 of 6 inside) | **Accepted limitation**: section 5 says T3–T5 refer to our implementation; finding the convention that reproduces column (3) is registered as an open question (section 7) |
 | 3 | The T5 known-answer mocks inject K24's column-(6) medians (ω₀t = −0.38) while the analysis curve and the position cut come from our column-(3) median, which differs by ~100 pc and ~0.5 rad; the mocks are much noisier than the data (data b̂ interval 3× narrower than a typical mock's; the B = 0.84 "pass" has interval [−0.57, 0.72]) | yes (`run.py` `t5_known_answer`; `t5.json`) | **Accepted**: the check's failure means the check is not informative about the data, not that b̂ on the data is biased by the mock amount. The b̂ label would be "undetermined" anyway (lower end 0.388 < 0.4). Section 5 wording changed accordingly |
 | 4 | T3 searches harder on the data than in each mock (22/20 starts against 4/2); the likelihood surface is rugged. The mock 2ΔlnL distribution is not a scaled χ²₁ (median 3.5 against 2.0 for the same mean), so p_cal = 0.033 is approximate; the empirical tail (0 of 100 mocks reach 20.2) is stronger | yes (`run.py` `t3_mocks`; `t3.json`) | **Accepted limitation** (pre-registered numbers of starts); direction of the bias unknown |
@@ -1214,7 +1214,7 @@ goalposts, and one likelihood problem in T8. Triage (each point checked against 
 | 6 | The noise model matters: with residual resampling, pure travelling becomes "disfavoured" (p_boot 0.030) and T4's power falls to 0.02; R_obs = 0.377 is at the 30th percentile of standing mocks and the 95th of B = 1 mocks, i.e. the phases look, if anything, more like a standing wave, though the best-measured half (variant 9) gives R = 0.043, p = 0.001 | yes (`t3.json`, `t4.json`, `t6.json`) | **Accepted**; reported in section 5 (no label changes) |
 | 7 | MCMC chains are 17–40 τ after the reruns (target 50 τ), τ estimated on a thinned chain; effective sample sizes ~800–1,900 are adequate for T1/T2 medians (no T1 parameter within 0.23σ of its interval edge) | yes (`t1_t2.json`, `t8.json` `chains`) | **Accepted**; disclosed in section 5 |
 | 8 | T6 "fragile" follows the rule; several changes are within 1–2 Monte Carlo errors of a threshold, but variants 3, 7 and 9 (calibrated p 0.27, 0.61, 0.47) are decisive. The reduced rule cannot tell a real change from lost power in a subset | yes | **Accepted**; the label stands |
-| 9 | T7: the label "does not distinguish" is right by the one-directional rule, but the CO data go against (a): the B = 1 model's −2 ln L is worse than v_z = 0 by 10.6 and than the B = 0.5 fit by 24.2 (the latter also differs in geometry and Θ₂) | yes (`t7.json`) | **Accepted**; stated in section 5 |
+| 9 | T7: the label "does not distinguish" is right by the one-directional rule, but the CO data go against (a): the B = 1 model's −2 ln L is worse than v<sub>z</sub> = 0 by 10.6 and than the B = 0.5 fit by 24.2 (the latter also differs in geometry and Θ₂) | yes (`t7.json`) | **Accepted**; stated in section 5 |
 | 10 | Literature: Zhu et al. 2024 (arXiv:2402.15346; gas and stars oscillate out of sync), Li & Chen 2022 (arXiv:2112.08390; standing or one-way travelling both consistent), Tu et al. 2022 (arXiv:2208.06469), Alves et al. 2020 (baseline conventions) | Zhu et al. 2024 is cited in the wiki; the others unverified (IDs from the referee) | Noted |
 | 11 | Most important additional test: find the convention that reproduces column (3), then rerun T1 and a T5 known-answer check injected on our own fit | – | Open question (section 7) |
 
@@ -1227,11 +1227,11 @@ T8-P likelihood, and found both labels applied as written. Triage:
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| 1 | The difference is common to all 16 conventions (they agree to about 0.3σ), so it comes from the data or the likelihood, not the baseline. At K24's medians σ_P on our curve is 59.7 pc against 42–44 pc at ours, which with σ = 47 pc costs of order 60 in ln L, far more than the priors gain: K24's column-(3) point is strongly disfavoured by our 79 clouds. The referee suggests the 79-cloud CO table may not be K24's column-(3) sample (about 9% of clouds were dropped in the CO analysis) | the agreement and the σ_P values: yes (`rconv.json`); the ln L estimate is the referee's, not computed by us. K24's Methods ("Modeling the Spatial Molecular Cloud Distribution", read 2026-11-22) say they "include in our analysis only those molecular clouds for which we can obtain a radial velocity measurement", i.e. the clouds with a CO velocity, which is what our 79 are; K24 do not print the count there | **Accepted** that the cause is common to all conventions (section 5.1 reading); **not accepted** as shown that the samples differ (K24's own selection is the clouds with velocities). A per-cloud diagnostic is registered (T-061) |
+| 1 | The difference is common to all 16 conventions (they agree to about 0.3σ), so it comes from the data or the likelihood, not the baseline. At K24's medians σ<sub>P</sub> on our curve is 59.7 pc against 42–44 pc at ours, which with σ = 47 pc costs of order 60 in ln L, far more than the priors gain: K24's column-(3) point is strongly disfavoured by our 79 clouds. The referee suggests the 79-cloud CO table may not be K24's column-(3) sample (about 9% of clouds were dropped in the CO analysis) | the agreement and the σ<sub>P</sub> values: yes (`rconv.json`); the ln L estimate is the referee's, not computed by us. K24's Methods ("Modeling the Spatial Molecular Cloud Distribution", read 2026-11-22) say they "include in our analysis only those molecular clouds for which we can obtain a radial velocity measurement", i.e. the clouds with a CO velocity, which is what our 79 are; K24 do not print the count there | **Accepted** that the cause is common to all conventions (section 5.1 reading); **not accepted** as shown that the samples differ (K24's own selection is the clouds with velocities). A per-cloud diagnostic is registered (T-061) |
 | 2 | The origin of s and the form of Λ(s) = s/(p − γs) were not varied: an origin shift is not absorbed by s₀ and moves φ, p and γ together, which is the observed pattern (φ +3–4σ, p −1.5σ, γ −0.9σ). The addendum argued from cloud coverage, not from the model | yes (all conventions put s = 0 at anchor 0; K24: "s = 0 pc at the beginning of the Wave (near CMa OB1)") | **Accepted** as a gap of R-CONV's set of conventions; part of T-061 |
 | 3 | Held fixed everywhere: no z offset of the Sun (as K24), the ln(2πσ²) constant of eq. 11 (matters only under P), priors centred near K24's results (which attenuate our offsets) | yes | **Accepted** as limitations; listed in section 7 (with T-061) |
-| 4 | The "chain short" flags do not matter for the labels: about 1,800 independent samples per chain, sixteen chains with different seeds agree to 0.1–0.3σ, all started at K24's medians and moved away; T8-P's margins are large | yes (τ_max 176–217 for R-CONV; 389 and 499 for T8-P) | Noted in section 5.1 |
-| 5 | T8-P's "prior-driven" follows the rule, but the reading needs care: the data constrain ln ω₀ about as well as K24's prior (0.17 against 0.17), far better than the broad prior (about 0.49 for a prior uniform in ω₀); under K24's prior (centred on 91) the median moves from 59 to 71. The broad width is inflated by the ω₀–r₀–μ₀ freedom (r₀ essentially at its prior width). With B = 1 and ω₀t = 0 fixed, ω₀ measures the clusters' A_v/A_z ratio, which a partly standing component or the outlier truncation bias | yes (`t8p.json`; K24's prior ln(ω₀ km⁻¹ s pc) ~ N(−2.4, 0.17), section 4.1) | **Accepted**: section 5.1's reading reworded ("prior and data comparable; K24's value pulled up by its prior") with these caveats |
+| 4 | The "chain short" flags do not matter for the labels: about 1,800 independent samples per chain, sixteen chains with different seeds agree to 0.1–0.3σ, all started at K24's medians and moved away; T8-P's margins are large | yes (τ<sub>max</sub> 176–217 for R-CONV; 389 and 499 for T8-P) | Noted in section 5.1 |
+| 5 | T8-P's "prior-driven" follows the rule, but the reading needs care: the data constrain ln ω₀ about as well as K24's prior (0.17 against 0.17), far better than the broad prior (about 0.49 for a prior uniform in ω₀); under K24's prior (centred on 91) the median moves from 59 to 71. The broad width is inflated by the ω₀–r₀–μ₀ freedom (r₀ essentially at its prior width). With B = 1 and ω₀t = 0 fixed, ω₀ measures the clusters' A<sub>v</sub>/A<sub>z</sub> ratio, which a partly standing component or the outlier truncation bias | yes (`t8p.json`; K24's prior ln(ω₀ km⁻¹ s pc) ~ N(−2.4, 0.17), section 4.1) | **Accepted**: section 5.1's reading reworded ("prior and data comparable; K24's value pulled up by its prior") with these caveats |
 | 6 | No serious bug; minor: P is not a proper likelihood (σ depends on the residuals) | yes | Noted; harmless here (P ≈ F) |
 | 7 | The addendum's expectation (Y, X or P would move the anchors by about 100 pc) was wrong | yes (at most about 0.6σ ≈ 35 pc in x₀) | Stated in section 5.1 |
 | 8 | Literature: Alves et al. 2020 (arXiv:2001.08748), Zucker et al. 2020 (arXiv:2001.00591), Edenhofer et al. 2024 (arXiv:2308.01295), Zhu et al. 2024 (arXiv:2402.15346), Li & Chen 2022 (arXiv:2112.08390), McKee et al. 2015 (arXiv:1509.05334) | Alves et al. 2020 is cited in the wiki; the others are the referee's IDs, not verified | Noted; not used |
@@ -1250,9 +1250,9 @@ log.md. It ran `test_rdiag.py` (21 passed) and recomputed every label from `rdia
 | 2 | Anchor 0 is nearly degenerate with the origin too: our anchor 0 lies on K24's curve about 128 pc before theirs along it, so the x₀/y₀ offsets are mostly a slide along the curve | the referee's computation | **Accepted:** anchor σ-differences are not read as geometry differences (section 5.2) |
 | 3 | Kernel weights are normalised to the number of points, so S carries a total weight of 149 against 79 at fixed σ; the likelihood weighs about 1.9 times more against tight priors, and the main gain (δ) may come from data weight rather than the sample | yes (section 4.11, Part B; README 4.1) | **Accepted limitation:** the reading is qualified in section 5.2; a weight control (the 79-row chain with every weight × 149/79) is registered as T-065 |
 | 4 | Part A: the bridging sightlines carry 77.4 of the 108.9 between K24's medians and our MAP point, and they are the same in S | yes (`rdiag.json` `part_a`) | **Accepted;** stated in section 5.2 |
-| 5 | S_all has σ_P = 130 pc at its median; far sightlines dominate, so its p (−3.3σ) is not interpretable | yes | Noted; S_all is reported only, as registered |
+| 5 | S_all has σ<sub>P</sub> = 130 pc at its median; far sightlines dominate, so its p (−3.3σ) is not interpretable | yes | Noted; S_all is reported only, as registered |
 | 6 | (z☉) shifts the data by +20.8 pc with no free offset in the model, so a large change (φ +8.5σ) was expected | yes | Noted in section 5.2 |
-| 7 | Every chain is flagged short (τ_max 180–244, 33–44τ), but about 1,500 independent samples (48 walkers × 8,000/τ) give a Monte Carlo error of about 0.03σ, far below the margins (1.12 in D₆, 0.52 in M₆) | yes | Noted; the labels are unaffected |
+| 7 | Every chain is flagged short (τ<sub>max</sub> 180–244, 33–44τ), but about 1,500 independent samples (48 walkers × 8,000/τ) give a Monte Carlo error of about 0.03σ, far below the margins (1.12 in D₆, 0.52 in M₆) | yes | Noted; the labels are unaffected |
 | 8 | c-ref reaches towards the −400 pc bound (16th percentile −337), so its half-width (137 pc) is truncated by the bound | yes | Noted; "prior-dominated" holds, conservatively |
 | 9 | Literature: Zucker et al. 2020 (arXiv:2001.00591), Alves et al. 2020 (arXiv:2001.08748), Edenhofer et al. 2024 (arXiv:2308.01295); none explains the φ/δ difference directly | – | Noted |
 | 10 | Most important additional test: the weight control of point 3 | – | Registered as T-065 |
@@ -1265,16 +1265,16 @@ and label from the records: all match the rules of section 4.12. Triage (post ho
 
 | # | Point | Verified | Action |
 |---|---|---|---|
-| c | Every number recomputes and the labels are correct; legs computed in ln δ give f_F 0.201 and f_S 0.469 (referee), so the choice of scale does not matter | yes (recomputed from `rwctl.json`) | Noted |
-| b1 | For a prior-held parameter the weight and the sample act multiplicatively (m − μ_prior ≈ w_L(r)(μ_L − μ_prior)), so path-dependence for δ is expected by construction; the interaction f_S − f_F is 0.297 ± 0.044 for δ (real but generic) and 0.109 ± 0.096 for φ (referee); the shares are not additive and would change with a different prior width | the interaction values: yes (from the legs) | **Accepted; the main post-hoc reading** (section 5.3) |
+| c | Every number recomputes and the labels are correct; legs computed in ln δ give f<sub>F</sub> 0.201 and f<sub>S</sub> 0.469 (referee), so the choice of scale does not matter | yes (recomputed from `rwctl.json`) | Noted |
+| b1 | For a prior-held parameter the weight and the sample act multiplicatively (m − μ<sub>prior</sub> ≈ w<sub>L</sub>(r)(μ<sub>L</sub> − μ<sub>prior</sub>)), so path-dependence for δ is expected by construction; the interaction f<sub>S</sub> − f<sub>F</sub> is 0.297 ± 0.044 for δ (real but generic) and 0.109 ± 0.096 for φ (referee); the shares are not additive and would change with a different prior width | the interaction values: yes (from the legs) | **Accepted; the main post-hoc reading** (section 5.3) |
 | b2 | None of the six counted parameters is likelihood-dominated (half-width / prior σ 0.45–0.96 in every fit, no √r narrowing: A 0.80 → 0.81–0.82, s₀ 0.69 → 0.63–0.64, φ 0.53 → 0.45); δ and γ are mostly held by K24's priors (prior share ≈ 0.55–0.9 in a Gaussian reading), φ, p and s₀ only partly (0.21–0.53) (this Gaussian reading was added in the close-out review, not the referee's; it predicts δ's and φ's narrowing roughly, 0.865 against 0.86–0.87 and 0.41 against 0.45, while A, p, s₀ and γ narrow less than predicted, from correlations or non-Gaussian posteriors, so the shares are approximate); so column (3)'s count and D₆ are strongly influenced by K24's priors and test our likelihood plus those priors against K24's posterior, and the "partial reproduction" depends on the prior width and on an arbitrary total weight (K24's own count is unknown). Indicatively, the δ likelihood centre under S is about 1,200–1,600 pc (noisy: 1,598 / 1,216; referee), so more weight would probably overshoot K24 (indicative) | the ratios: yes (`rwctl.json`); the likelihood centre is the referee's estimate | **Accepted** (section 5.3); a prior-free location of the likelihood and a weight scan registered as T-074 |
 | b3 | "Sample" is compound (positions and per-cloud weights); S79 controls only the total, and neither 79 nor 149 is a privileged total weight | yes (section 4.12's design) | **Accepted limitation** |
 | b4 | f measures location fairly: a pure width artefact would move δ by about 0.3 pc and φ by about 0.006 rad (under 2% and about 10% of the W shifts; referee); the φ shift comes from correlations, not from a one-dimensional pull | the referee's computation | Noted |
-| b5 | Chains run 34–48τ post-burn with N_eff about 1,600–2,300, adequate for medians; all chains start from one tight ball at K24's medians, so an unexplored mode cannot be excluded | yes (`rwctl.json` chain meta) | **Accepted limitation** |
+| b5 | Chains run 34–48τ post-burn with N<sub>eff</sub> about 1,600–2,300, adequate for medians; all chains start from one tight ball at K24's medians, so an unexplored mode cannot be excluded | yes (`rwctl.json` chain meta) | **Accepted limitation** |
 | b6 | F and S are single records with a crude seed variance (2 degrees of freedom); with three times the seed SD the δ label is robust and φ's moderately so (referee) | the referee's computation | Noted |
-| b7 | Path-dependence for δ is statistically meaningful (f_F 4.8σ below 1/3, f_S 7.1σ above it); for φ the two legs are indistinguishable | yes | Stated in section 5.3 |
+| b7 | Path-dependence for δ is statistically meaningful (f<sub>F</sub> 4.8σ below 1/3, f<sub>S</sub> 7.1σ above it); for φ the two legs are indistinguishable | yes | Stated in section 5.3 |
 | a1 | `rwctl_ratio` is tied to the size of S, so it is not a real exploration knob | yes (`run.py`, `wctl_run`) | To be decoupled in T-074 |
-| a2 | N_eff uses τ_max for every parameter, which is conservative | yes | Noted |
+| a2 | N<sub>eff</sub> uses τ<sub>max</sub> for every parameter, which is conservative | yes | Noted |
 | d | Literature (unverified): Lele et al. 2007 (data cloning), Friel & Pettitt 2008 (power posterior), Miller & Dunson 2019 (coarsened posteriors) | not verified | Noted |
 
 ### Referee of R-PFREE (2026-12-03)
@@ -1320,7 +1320,7 @@ cache in scratch scripts (nothing saved). Triage (post hoc, 2026-12-03):
   (s₀'s prior kept) F's likelihood prefers δ about 563 pc and S's about 1,261 pc, so K24's 798 pc is a prior-likelihood
   compromise in our pipeline, and more weight overshoots it; the locations depend on s₀'s prior (δ and s₀ are
   degenerate), so the post-hoc line on column (3) stops here.
-- T8 needs a likelihood that is proper in ω₀ when the v_z divisor is fitted (for example an untruncated
+- T8 needs a likelihood that is proper in ω₀ when the v<sub>z</sub> divisor is fitted (for example an untruncated
   velocity term, or a fixed divisor with ω₀ entering only through the frequency); as pre-registered it
   is uninformative (section 6, point 1). **Answered by T8-P (2026-11-22, T-056, section 5.1):** with the divisor
   fixed, the data constrain ln ω₀ about as tightly as K24's prior and prefer 59 km s⁻¹ kpc⁻¹; the label is
@@ -1338,7 +1338,7 @@ How a coding agent answers "what if" questions about this study without touching
 | `parts` = `["diag"]` | README 4.11's post-hoc R-DIAG (Part A per-cloud terms, Part B the reconstructed sightline sample S with S_all and S+PT, Part C K24's published curve, Part D the origin of s free with c-ref and z☉ = 20.8 pc, the reading); standalone like `conv` | alone in a formal run; with `conv` / `t8p` only in an exploration | the two tables plus the three R-DIAG files (Zucker 2020, Alves 2020 bridging sightlines, K24's curve; 113,017 bytes via `ctx.http`, cached after the first run); needs `results/rconv.json` |
 | `rdiag_member_k`, `rdiag_member_floor_pc`, `rdiag_pt_names`, `rdiag_s_all_n`, `rdiag_pt_n` | R-DIAG Part B: tolerance k max(spread, floor) per axis (3, 5 pc), the gate max(spread, floor), the names added in S+PT, and the stop checks (S_all = 169, S+PT − S = 28) | k 2–4, floor > 0 (up to 20 pc) in an exploration; k and the floor change only S, so the stop checks still pass (only a change to `rdiag_pt_names` changes S+PT − S and then needs a new `rdiag_pt_n`) | cache only |
 | `rdiag_map_prior_draws`, `rdiag_top_n`, `rdiag_c_prior_pc`, `rdiag_c_scale_pc`, `rdiag_cref_s0_prior_pc`, `rdiag_c_halfwidth_max_pc`, `rdiag_zsun_pc`, `rdiag_d6_max`, `rdiag_m6_max`, `rdiag_curve_*` | R-DIAG Parts A, C, D and the reading: MAP starts (2 + 19), the ten largest Δᵢ, c ~ U(−400, 400) pc (also Part C's bound on c) with scale 100 pc, c-ref's flat s₀ U(−1,000, 3,000), the data-driven limit 100 pc, z☉ 20.8 pc, D₆ ≤ 8.781 and M₆ ≤ 3.192, the curve-label thresholds 5 / 15 / 20 pc and 10% (pre-registered values, README 4.11) | changed only in an exploration | cache only |
-| `parts` = `["wctl"]`, `rwctl_ratio`, `rwctl_seeds`, `rwctl_f_hi`, `rwctl_f_lo`, `rwctl_f_over`, `rwctl_shift_min`, `rwctl_sigma_f_max`, `rwctl_check_draws` | README 4.12's post-hoc R-WCTL weight control: W (the 79 formal rows, weights × 149/79) and S79 (sample S, weights × 79/149), two seeds each; `rwctl_ratio` = [points of S, formal rows] = [149, 79], the four chain names, the label thresholds 2/3, 1/3, 4/3, the 0.5 h_K24 floor, σ_f ≤ 0.33 and the 20 check draws (pre-registered values); standalone like `diag` | alone in a formal run (after R-DIAG); thresholds changed only in an exploration | cache only (the two tables and the three R-DIAG files for S); needs `results/rconv.json` and `results/rdiag.json` |
+| `parts` = `["wctl"]`, `rwctl_ratio`, `rwctl_seeds`, `rwctl_f_hi`, `rwctl_f_lo`, `rwctl_f_over`, `rwctl_shift_min`, `rwctl_sigma_f_max`, `rwctl_check_draws` | README 4.12's post-hoc R-WCTL weight control: W (the 79 formal rows, weights × 149/79) and S79 (sample S, weights × 79/149), two seeds each; `rwctl_ratio` = [points of S, formal rows] = [149, 79], the four chain names, the label thresholds 2/3, 1/3, 4/3, the 0.5 h<sub>K24</sub> floor, σ<sub>f</sub> ≤ 0.33 and the 20 check draws (pre-registered values); standalone like `diag` | alone in a formal run (after R-DIAG); thresholds changed only in an exploration | cache only (the two tables and the three R-DIAG files for S); needs `results/rconv.json` and `results/rdiag.json` |
 | `conv_indices` | which conventions R-CONV fits (index = baseline·4 + σ·2 + weights; baseline L, C, Y, X; σ F, P; weights W, R) | any subset in an exploration; a formal run needs all 16 | cache only |
 | `conv_seed_offset`, `conv_min_count`, `conv_repro_count`, `conv_width_range`, `t8p_bound_frac` | R-CONV seeds and choice rule, T8-P bound rule (pre-registered values, README 4.10) | changed only in an exploration | cache only |
 | `variants` | T6 variants to run | any subset of the ten names | cache only |
@@ -1391,9 +1391,9 @@ How a coding agent answers "what if" questions about this study without touching
 - Analyses `run.py` does not cover: a script `explore/<name>.py` with `def main(ctx)`, run with
   `python -m astrolab explore 011-m11-radcliffe-wave-oscillation --tag <topic> --script explore/<name>.py`.
   Existing: `explore/age_scatter.py` (wiki Part 3 exploration "Age and birth in the Wave": RMS of the z
-  and v_z residuals about the clusters-only B = 1 fit, split at 10 and 20 Myr; needs `results/t3.json`);
+  and v<sub>z</sub> residuals about the clusters-only B = 1 fit, split at 10 and 20 Myr; needs `results/t3.json`);
   `explore/t8_jacobian.py` (referee check, section 6 point 1: posterior modes of ω₀ in the column-(7)
-  setup with and without the −Σ w_k ln ω₀ term, under both priors; about 5 minutes; needs `results/t8.json`).
+  setup with and without the −Σ w<sub>k</sub> ln ω₀ term, under both priors; about 5 minutes; needs `results/t8.json`).
 - Results files and keys (every file also stores `params`):
   - `results/t1_t2.json`: `t1` (`col4`, `col6`, `col3_for_reference`: per parameter `ours`, `k24`,
     `inside_k24_1sigma`, `sigma_scaled_difference`; `n_inside_of_6`; `label`; `inliers_vs_table_flag`),

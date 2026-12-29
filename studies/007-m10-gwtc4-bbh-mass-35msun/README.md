@@ -31,7 +31,7 @@ selection function (R2, R3).
 Tolerances are fixed here and are not changed after results are seen.
 
 **R1 (sample reconstruction).** The rules of section 4, step 2 applied to the GWOSC lists give an O4a
-set S_O4a and a GWTC-3.0 set S_O3.
+set S<sub>O4a</sub> and a GWTC-3.0 set S<sub>O3</sub>.
 
 *O4a comparison target.* P26's list in Zenodo `o4a_event_list.tar` is the comparison target only.
 Before comparing, the run records the tar's members and the names found in them (pattern
@@ -40,17 +40,17 @@ full GWyymmdd_hhmmss time, converted to GPS, falls in the O4a window (section 4,
 interval). Names are matched on the GWyymmdd_hhmmss string (a
 GWOSC version suffix such as `-v1` is ignored). If T is empty or |T| ≠ 84, the target is ambiguous
 and R1 is **"described"** (the members and counts are reported).
-Allowed difference (type a): S_O4a may contain extra events whose m2 90% lower bound lies in
+Allowed difference (type a): S<sub>O4a</sub> may contain extra events whose m2 90% lower bound lies in
 (3, 5] M☉ (the 5th percentile used as a proxy for P26's 1% lower limit can only add events).
-**O4a part reproduced** if T ⊆ S_O4a and every extra is of type (a), with at most 2 extras.
+**O4a part reproduced** if T ⊆ S<sub>O4a</sub> and every extra is of type (a), with at most 2 extras.
 
 *GWTC-3.0 part.* No published list of the 69 events is used; the count is the criterion.
 Allowed difference types: (i) the mass proxy (adds events, as above); (ii) events with FAR < 1/yr
 missing from both the confident and the marginal GWOSC lists (removes events; not measurable here: a
 shortfall is noted as possibly type ii or iii); (iii) PE or FAR version differences between the GWOSC lists and the
 values P26 used (reported per event when a GWTC-2.1 and a GWTC-3 entry disagree). **GWTC-3.0 part
-reproduced** if |S_O3| = 69 ± 2, and, when |S_O3| > 69, the number of S_O3 events with an m2 90% lower
-bound in (3, 5] M☉ is at least |S_O3| − 69 (a shortfall of 1 or 2 passes without attribution); the
+reproduced** if |S<sub>O3</sub>| = 69 ± 2, and, when |S<sub>O3</sub>| > 69, the number of S<sub>O3</sub> events with an m2 90% lower
+bound in (3, 5] M☉ is at least |S<sub>O3</sub>| − 69 (a shortfall of 1 or 2 passes without attribution); the
 named checks below must all pass. Named checks (each must be excluded, with the reason recorded): GW170817, GW190425,
 GW190814, GW190917_114630, GW190426_152155, GW200105_162426, GW200115_042309. An event excluded
 because it has no PE masses in the lists counts as "excluded (no PE)", not as a failed check.
@@ -64,16 +64,16 @@ checked on GW150914). The list JSONs carry no per-pipeline FAR, so this rests on
 GWOSC's minimum may include a pipeline P26 did not use, which would show up as an extra outside
 type (a) and give "not reproduced".
 
-**R2 (descriptive, no verdict).** Sample (also for R3 and R4): T ∪ S_O3 when the O4a part is
+**R2 (descriptive, no verdict).** Sample (also for R3 and R4): T ∪ S<sub>O3</sub> when the O4a part is
 reproduced, so that the O4a events are exactly P26's (any allowed type-a extras are dropped);
-otherwise S_O4a ∪ S_O3. Events with median m1 outside [10, 100] M☉ are excluded from R2 and R3 and counted
-(GW231123, m1 ≈ 137 M☉, is one). N_lo = number with median m1 in [10, 35) M☉, N_hi = number in
+otherwise S<sub>O4a</sub> ∪ S<sub>O3</sub>. Events with median m1 outside [10, 100] M☉ are excluded from R2 and R3 and counted
+(GW231123, m1 ≈ 137 M☉, is one). N<sub>lo</sub> = number with median m1 in [10, 35) M☉, N<sub>hi</sub> = number in
 [35, 100] M☉. Observed-frame density p(m1) ∝ m1^(−λ1) VT(m1) with λ1 = 1.7 (P26's value, fitted
-with the real injection-based selection, not this toy), VT(m1) = (m1/10)^2.2 for m1 < M_t and
-(M_t/10)^2.2 for m1 ≥ M_t (continuous; M_t = ∞ gives p ∝ m1^0.5 throughout), M_t ∈ {30, 50, 80, ∞}
-M☉. With I_lo = ∫_10^35 p and I_hi = ∫_35^100 p: the predicted fraction f = I_hi/(I_lo + I_hi);
-reported per M_t: N_hi/(N_lo + N_hi) against f, and the binomial probability of ≤ N_hi events in
-n = N_lo + N_hi trials with probability f. Caveat: [10, 35) contains the 10 M☉ peak, which is not a
+with the real injection-based selection, not this toy), VT(m1) = (m1/10)^2.2 for m1 < M<sub>t</sub> and
+(M<sub>t</sub>/10)^2.2 for m1 ≥ M<sub>t</sub> (continuous; M<sub>t</sub> = ∞ gives p ∝ m1^0.5 throughout), M<sub>t</sub> ∈ {30, 50, 80, ∞}
+M☉. With I<sub>lo</sub> = ∫_10^35 p and I<sub>hi</sub> = ∫_35^100 p: the predicted fraction f = I<sub>hi</sub>/(I<sub>lo</sub> + I<sub>hi</sub>);
+reported per M<sub>t</sub>: N<sub>hi</sub>/(N<sub>lo</sub> + N<sub>hi</sub>) against f, and the binomial probability of ≤ N<sub>hi</sub> events in
+n = N<sub>lo</sub> + N<sub>hi</sub> trials with probability f. Caveat: [10, 35) contains the 10 M☉ peak, which is not a
 λ1 power law, so the prediction is biased and a ratio below 1 is expected even without a 35 M☉
 feature. Also reported: the median over events with median m1 in [30, 40] M☉ of the fractional 90% width
 (upper offset − lower offset)/median m1, i.e. (m1,95 − m1,5)/m1,50 with the 90% interval taken as
@@ -82,15 +82,15 @@ skipped and counted.
 
 **R3 (exploration, no verdict).** Unbinned maximum likelihood on the medians in [10, 100] M☉,
 p(m1) = f(m1) VT(m1) / ∫_10^100 f VT, with f ∝ m1^(−λ) (larger λ is steeper) and the same VT family
-and M_t values. (A) broken power law: λ1, λ2 ∈ [−2, 10], m_break ∈ [20, 60], continuous at the break.
+and M<sub>t</sub> values. (A) broken power law: λ1, λ2 ∈ [−2, 10], m<sub>break</sub> ∈ [20, 60], continuous at the break.
 (B) mixture f = (1 − w) BPL/∫BPL + w N(μ, σ)/∫N, both normalised on [10, 100], μ ∈ [25, 45],
 σ ∈ [1, 10], w ∈ [0, 1]. scipy `minimize` (L-BFGS-B) from 20 starting points drawn uniformly within the parameter bounds with
 seed 0 (the bounds stay fixed when `m_range` changes), plus
-for (B) the best (A) fit with w = 0, so that 2Δln L ≥ 0. Reported per M_t: λ2 − λ1 of (A) (flagged when
-m_break is at a bound), 2Δln L of (B) against (A), and the fitted μ, σ and w of (B). The peak centre
+for (B) the best (A) fit with w = 0, so that 2Δln L ≥ 0. Reported per M<sub>t</sub>: λ2 − λ1 of (A) (flagged when
+m<sub>break</sub> is at a bound), 2Δln L of (B) against (A), and the fitted μ, σ and w of (B). The peak centre
 is free in [25, 45] M☉, so this is a movable-peak exploration: a gain from a peak away from 35 M☉ is
 reported as such, not as support for a 35 M☉ peak. No p-value is attached (w = 0 is a boundary).
-m_break and M_t are expected to be degenerate when M_t lies in [20, 60]. Not a reproduction of P26.
+m<sub>break</sub> and M<sub>t</sub> are expected to be degenerate when M<sub>t</sub> lies in [20, 60]. Not a reproduction of P26.
 
 **R4 (descriptive).** Percentile of GW231123's median total mass among the median total masses of
 the R2–R4 sample defined under R2 (all masses, GW231123 included). *Dated amendment, 2026-11-15,
@@ -146,7 +146,7 @@ Run 2026-11-15 (`python -m astrolab run 007`, 13 s; seven guarded fetches, 0.46 
 - *O4a part: reproduced.* The O4a target T from P26's tar has 84 names. Selecting from the GWOSC
   GWTC-4.0 list (O4a window, FAR < 1 /yr, both 90% lower mass bounds > 3 M☉, GW230630_070659
   excluded) gives the same 84 events: none missing, no extras.
-- *O1–O3 part: not reproduced.* |S_O3| = 59 against 69 ± 2. All seven named checks pass (the
+- *O1–O3 part: not reproduced.* |S<sub>O3</sub>| = 59 against 69 ± 2. All seven named checks pass (the
   neutron-star events are excluded by the mass bound; GW190426_152155 has no PE in the list).
 - *Cause.* The ten O1/O2 BBHs are taken from GWTC-2.1-confident: under the registered precedence
   (GWTC-3 > GWTC-2.1 > GWTC-1) its re-analysed v2 entries replace the GWTC-1 ones
@@ -159,7 +159,7 @@ Run 2026-11-15 (`python -m astrolab run 007`, 13 s; seven guarded fetches, 0.46 
   10⁻⁷ to 4.2×10⁻⁵ /yr, except GW151012 (7.9×10⁻³ /yr) and GW170729 (0.02 /yr). These match the
   lowest-over-pipelines values in GWTC-1 (arXiv:1811.12907, Sec. IV: GW151012 has 0.17 /yr in PyCBC
   and 7.92×10⁻³ /yr in GstLAL; GW170729 has 1.36, 0.18 and 0.02 /yr in PyCBC, GstLAL and cWB).
-  The run then gives |S_O3| = 69 and R1 "reproduced": 84 + 69 = 153, the same total as P26's
+  The run then gives |S<sub>O3</sub>| = 69 and R1 "reproduced": 84 + 69 = 153, the same total as P26's
   sample (the O4a part is the same set; whether the 69 are the same set is open question 1).
 - *Reading.* The registered verdict stays "not reproduced". The shortfall comes from how the public
   lists store FARs (no FAR on the re-analysed rows), not from P26's selection; the rule did not
@@ -169,7 +169,7 @@ Run 2026-11-15 (`python -m astrolab run 007`, 13 s; seven guarded fetches, 0.46 
 **R2 (descriptive).** N(10–35 M☉) = 60 and N(35–100 M☉) = 79 (4 events outside 10–100 M☉), so 0.568
 of the events are above 35 M☉. Prediction from λ1 = 1.7 times the toy VT:
 
-| M_t (M☉) | predicted fraction ≥ 35 | observed / predicted | P(≤ N_hi) | post hoc 153: ratio, P |
+| M<sub>t</sub> (M☉) | predicted fraction ≥ 35 | observed / predicted | P(≤ N<sub>hi</sub>) | post hoc 153: ratio, P |
 |---|---|---|---|---|
 | 30 | 0.493 | 1.15 | 0.97 | 1.10, 0.90 |
 | 50 | 0.714 | 0.80 | 1.8×10⁻⁴ | 0.76, 7.7×10⁻⁶ |
@@ -184,7 +184,7 @@ so a feature narrower than about 15 M☉ is smeared out in the medians.
 
 **R3 (exploration, no verdict).** Point-estimate fits to the 139 medians in 10–100 M☉:
 
-| M_t (M☉) | A: λ1, λ2, m_break | λ2 − λ1 | B: μ, σ, w | 2Δln L (B vs A) |
+| M<sub>t</sub> (M☉) | A: λ1, λ2, m<sub>break</sub> | λ2 − λ1 | B: μ, σ, w | 2Δln L (B vs A) |
 |---|---|---|---|---|
 | 30 | 3.67, 1.48, 20.0 (bound) | −2.18 | 39.5, 6.5, 0.14 | 25.0 |
 | 50 | 2.27, 3.79, 42.2 | 1.51 | 36.2, 5.7, 0.09 | 19.6 |
@@ -192,15 +192,15 @@ so a feature narrower than about 15 M☉ is smeared out in the medians.
 | ∞ | 2.26, 5.70, 45.0 | 3.44 | 32.9, 10.0 (bound), 0.18 | 15.3 |
 
 - With a VT that keeps rising past 50 M☉, model A finds a steepening at 42–45 M☉ (λ2 − λ1 = 1.5–3.4).
-  With M_t = 30 the break is driven to its lower bound and reverses. The break location and the
-  sign of the steepening therefore depend on the toy selection function, as registered (m_break and
-  M_t are degenerate).
+  With M<sub>t</sub> = 30 the break is driven to its lower bound and reverses. The break location and the
+  sign of the steepening therefore depend on the toy selection function, as registered (m<sub>break</sub> and
+  M<sub>t</sub> are degenerate).
 - Model B gains 2Δln L = 15–25 in every case. The fitted peak is at 33–40 M☉ (centre free in
-  25–45 M☉) with weight 0.09–0.18. In every B fit the broken power law's m_break sits at its lower
-  bound of 20 M☉, and for M_t ≥ 80 the peak width is at its upper bound of 10 M☉.
+  25–45 M☉) with weight 0.09–0.18. In every B fit the broken power law's m<sub>break</sub> sits at its lower
+  bound of 20 M☉, and for M<sub>t</sub> ≥ 80 the peak width is at its upper bound of 10 M☉.
 - The B "peak" thus also absorbs the 20–45 M☉ shape and is not a narrow 35 M☉ over-density.
 - Post hoc (153 events), model A's slopes move by less than 0.2 and μ by less than 2 M☉; 2Δln L = 17–27.
-  Model B's λ1 moves by up to 0.65, and σ is at its upper bound for M_t = 30, 80 and ∞.
+  Model B's λ1 moves by up to 0.65, and σ is at its upper bound for M<sub>t</sub> = 30, 80 and ∞.
 - These are toy point estimates. No injections were used and no p-value is attached.
 
 **R4 (descriptive).** GW231123 is in the sample. Its median total mass is 236 M☉, the 100th
@@ -222,14 +222,14 @@ point (fixed / accepted / rejected):
    the type-(i) count is 6 (GW151226 joins), which does not matter at exactly 69.
 2. **R3 model-B fits sit on bounds; only A's break is flagged** (moderate). *Accepted, and
    explored.* The bounds are disclosed in section 5; the pre-registration flags only A's break.
-   `explore/r3_wide_bounds.py` (post hoc) reruns R3 on the 153 events with m_break in [10.5, 60] and
-   σ in [1, 25]. The fitted m_break and σ are then interior (m_break 15–18 M☉); μ keeps its
+   `explore/r3_wide_bounds.py` (post hoc) reruns R3 on the 153 events with m<sub>break</sub> in [10.5, 60] and
+   σ in [1, 25]. The fitted m<sub>break</sub> and σ are then interior (m<sub>break</sub> 15–18 M☉); μ keeps its
    registered range [25, 45].
-   - For M_t = 30, 50 and 80 the peak is at μ = 38.9, 35.7 and 34.4 M☉ with σ = 6.2, 5.2 and 8.1 M☉
+   - For M<sub>t</sub> = 30, 50 and 80 the peak is at μ = 38.9, 35.7 and 34.4 M☉ with σ = 6.2, 5.2 and 8.1 M☉
      and w = 0.09–0.14; 2Δln L = 21–25.
-   - For M_t = ∞ it becomes a broad bump, μ = 25.1 M☉ (next to its lower bound of 25) and
+   - For M<sub>t</sub> = ∞ it becomes a broad bump, μ = 25.1 M☉ (next to its lower bound of 25) and
      σ = 14.7 M☉; 2Δln L = 19.3.
-   - So for M_t = 30, 50 and 80 the bump sits at 34–39 M☉ (three point-estimate fits to medians),
+   - So for M<sub>t</sub> = 30, 50 and 80 the bump sits at 34–39 M☉ (three point-estimate fits to medians),
      while at M_t = ∞ it is a broad, bound-limited shoulder; whether it is a narrow peak depends on the
      selection model. This matches section 5's reading.
 3. **R4 is trivially 100** (minor). *Accepted.* GW231123's 236 M☉ exceeds the next-highest median
@@ -239,7 +239,7 @@ point (fixed / accepted / rejected):
    negligible.
 5. **Pile-up of medians at the 35 M☉ split** (systematic). Ten medians fall in [35, 36), six of them
    exactly 35.6. *Accepted* as a limitation of R2:
-   - N_hi is 90, 81 and 69 for splits at 33, 35 and 37 M☉ (153 events);
+   - N<sub>hi</sub> is 90, 81 and 69 for splits at 33, 35 and 37 M☉ (153 events);
    - scattering the medians within their errors lowers the high fraction by about 0.04 (referee's
      crude estimate from 0.568 on the registered 143 events, not a deconvolution; the 153-event
      fraction is 0.544).
@@ -292,7 +292,7 @@ How a coding agent answers "what if" questions about this study without touching
 | Knob (`PARAMS`) | Meaning | Safe range | Cache only, or new data (size)? |
 |---|---|---|---|
 | `vt_slope` | exponent a of the toy VT(m1) below the turnover | 1.5–3 | cache only |
-| `turnovers` | list of turnover masses M_t (M☉; `null` = none) | 20–150 | cache only |
+| `turnovers` | list of turnover masses M<sub>t</sub> (M☉; `null` = none) | 20–150 | cache only |
 | `m_split` | mass separating the R2 bins | 25–45 | cache only |
 | `m_range` | mass range of R2 and R3 (M☉) | [5, 150] at most | cache only |
 | `far_max` | FAR threshold (per year) | 0.1–2 | cache only (changes the sample: not an R1 verdict) |

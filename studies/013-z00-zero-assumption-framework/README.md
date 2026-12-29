@@ -192,7 +192,7 @@ Z00 不取数据。输入是已核实的常数（压缩数据产品），2026-12
 |---|---|---|---|
 | G, c, Stefan–Boltzmann constant · G、c、斯特藩–玻尔兹曼常数 | CODATA 2022, NIST CUU pages | three values · 三个值 | `run.py`, < 1 kB |
 | astronomical unit 149 597 870 700 m (exact) · 天文单位（精确） | IAU 2012 Resolution B2 (IAU Transactions XXVIIIB) | one value · 一个值 | < 1 kB |
-| nominal solar values (R, S, L, T_eff, GM) · 太阳名义值 | IAU 2015 Resolution B3, Prša et al. arXiv:1510.07674 | five values · 五个值 | < 1 kB |
+| nominal solar values (R, S, L, T<sub>eff</sub>, GM) · 太阳名义值 | IAU 2015 Resolution B3, Prša et al. arXiv:1510.07674 | five values · 五个值 | < 1 kB |
 | CAI age 4567.30 ± 0.16 Myr · CAI 年龄 | Connelly et al. 2012, Science 338, 651 | one value · 一个值 | < 1 kB |
 | U-238 half-life (4.4683 ± 0.0024) × 10⁹ yr · U-238 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |
 | U-235 half-life (0.70381 ± 0.00048) × 10⁹ yr · U-235 半衰期 | Jaffey et al. 1971, Phys. Rev. C 4, 1889 | one value · 一个值 | < 1 kB |

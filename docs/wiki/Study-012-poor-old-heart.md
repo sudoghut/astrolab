@@ -66,12 +66,12 @@ They trained a gradient-boosted decision-tree model (**XGBoost**) to predict the
 the high-resolution infrared survey **APOGEE** (Apache Point Observatory Galactic Evolution
 Experiment, SDSS Data Release 17) measures for the same stars (Section II.2, Appendix A.1):
 
-- training set: "the *entire* SDSS DR17 APOGEE of giants with G_BP<15.5 (∼230,000 stars)", with
+- training set: "the *entire* SDSS DR17 APOGEE of giants with G<sub>BP</sub><15.5 (∼230,000 stars)", with
   surface gravity log g < 3.5 (giants only);
 - inputs: the 110 XP coefficients, synthetic narrow-band photometry computed from the XP spectra with
   GaiaXPy (Pristine, Strömgren, J-PLUS, SkyMapper and HST colours) and the infrared magnitudes W1,
   W2 from ALLWISE (the Wide-field Infrared Survey Explorer catalogue);
-- outputs: [M/H] (and effective temperature T_eff and log g, released on Zenodo);
+- outputs: [M/H] (and effective temperature T<sub>eff</sub> and log g, released on Zenodo);
 - accuracy: 20-fold cross-validation (Table 1) gives a median absolute error of 0.049 dex and a
   root-mean-square error (RMSE) of 0.107 dex for the Table 1 row matching the adopted inputs (all
   coefficients + XP colours + WISE), although Appendix A.1 says "this final configuration has slightly worse performance than the best configuration", with an RMS error that
@@ -79,10 +79,10 @@ Experiment, SDSS Data Release 17) measures for the same stars (Section II.2, App
   APOGEE stars in the target region the estimates are "≲0.1 in the median" over −2.5 < [M/H] < 0.5,
   which R22 call "not a pure cross-validation" since those stars were in the training set; against
   LAMOST, GALAH and Gaia GSP-Spec the root-mean-square difference is about 0.1 dex (Appendix A.2,
-  Fig. 8) with a "slight increase in scatter towards low [M/H]"; T_eff agrees with APOGEE to a
+  Fig. 8) with a "slight increase in scatter towards low [M/H]"; T<sub>eff</sub> agrees with APOGEE to a
   median of 32 K;
-- extinction: the estimates stay unbiased "at a level of a few percent" up to A_K = 0.3 (about
-  A_V ≈ 3 magnitudes of visual extinction).
+- extinction: the estimates stay unbiased "at a level of a few percent" up to A<sub>K</sub> = 0.3 (about
+  A<sub>V</sub> ≈ 3 magnitudes of visual extinction).
 
 A tree model like XGBoost cannot predict values outside the range of its training labels; R22 note it
 "will not extrapolate [M/H] significantly beyond the APOGEE DR17 range", and in Section IV that "the
@@ -98,7 +98,7 @@ error at the metal-poor end.
   and XP spectra available (has_xp_continuous);
 - distance and luminosity: `parallax < 1.` (parallax below 1 mas, milliarcsecond, i.e. further than
   about 1 kpc) and `parallax < 100.*power(10.,0.2*(0.9 - (phot_g_mean_mag - 1.5*(bp_rp-1.))))` (parallax in mas). The second condition uses a colour-corrected, approximately
-  dereddened (our reading) magnitude G − 1.5(BP − RP − 1) and keeps stars brighter than about M_G = 0.9 after that
+  dereddened (our reading) magnitude G − 1.5(BP − RP − 1) and keeps stars brighter than about M<sub>G</sub> = 0.9 after that
   correction (luminous giants, including the red clump).
 
 This "yields 2.1 million objects". About 2% are removed as reddened hot stars using a synthetic
@@ -106,13 +106,13 @@ colour (m1) criterion. The result is "[M/H] estimates for about 2 million giants
 Galaxy, 1.58 million of which have RVS velocities, and 1.25 million have both RVS velocities and
 ϖ/σ_ϖ≥5" (RVS: Gaia's Radial Velocity Spectrometer; ϖ/σ_ϖ: parallax divided by its error).
 
-**Orbits** (Section II.4). For the 1.25 million stars with radial velocities (error δv_RVS < 5 km/s)
+**Orbits** (Section II.4). For the 1.25 million stars with radial velocities (error δv<sub>RVS</sub> < 5 km/s)
 and good parallaxes, R22 integrate orbits in a four-component Milky Way potential (Hernquist nucleus
 and bulge, approximately exponential disc with scale length 2.6 kpc and scale height 300 pc, NFW dark
 halo) with circular speed 229 km/s at the Sun, and compute **actions** with the "Stäckel fudge" in
-galpy. Actions are orbit labels: J_R measures radial excursions, J_z vertical excursions and J_φ the
-angular momentum about the Galaxy's rotation axis. R22 use the ratio J_φ/J_tot, with
-J_tot = √(J_φ² + J_R² + J_z²): close to +1 for a star on a disc-like circular orbit, near 0 for a
+galpy. Actions are orbit labels: J<sub>R</sub> measures radial excursions, J<sub>z</sub> vertical excursions and J<sub>φ</sub> the
+angular momentum about the Galaxy's rotation axis. R22 use the ratio J<sub>φ</sub>/J<sub>tot</sub>, with
+J<sub>tot</sub> = √(J<sub>φ</sub>² + J<sub>R</sub>² + J<sub>z</sub>²): close to +1 for a star on a disc-like circular orbit, near 0 for a
 star with no net rotation (on average, for a non-rotating population).
 
 **Public files.** Zenodo record 7035809 (doi:10.5281/zenodo.7035809, cited by R22, presumably the
@@ -167,11 +167,11 @@ between −1.5 and −1, steeper than the slope R22 describe for that interval. 
 too far for good individual distances: their median parallax precision is "only ϖ/σ_ϖ∼5" (about 12
 for the whole sample; 1% of the whole sample has negative parallaxes). So R22 do not convert parallaxes
 to distances star by star. They assume a model (eq. 1): the stars follow a **spherical Gaussian** in
-Galactocentric radius R_GC with width σ_RGC, and the expected number of stars in each direction and
-parallax interval is n(ϖ) = dΩ dϖ ϖ⁻⁴ ρ_Gauss(R(ϖ, l, b), σ_RGC) (the ϖ⁻⁴ converts a volume element
+Galactocentric radius R<sub>GC</sub> with width σ<sub>RGC</sub>, and the expected number of stars in each direction and
+parallax interval is n(ϖ) = dΩ dϖ ϖ⁻⁴ ρ<sub>Gauss</sub>(R(ϖ, l, b), σ<sub>RGC</sub>) (the ϖ⁻⁴ converts a volume element
 at distance 1/ϖ into a parallax interval). Fitting the observed parallaxes, with their errors and a
 parallax zero-point correction of 0.02 mas, by maximum likelihood gives, for the [M/H] < −1.5 stars,
-"an extent of σ_RGC∼2.7 kpc". No uncertainty is quoted, no flattened shape is tried, and the paper
+"an extent of σ<sub>RGC</sub>∼2.7 kpc". No uncertainty is quoted, no flattened shape is tried, and the paper
 calls the modelling of dust, crowding and parallax errors a task for follow-up.
 
 *Back-of-envelope checks.* σ = 2.7 kpc seen from 8.2–8.5 kpc subtends ≈18° (17.6–18.2° exactly, arctan(2.7 kpc/R0)); R22 say
@@ -183,16 +183,16 @@ summary's "most stars are within 5 kpc of the Galactic center".
 
 **Step 4 · How much mass?** (Section III.2). Only luminous giants are counted; the stellar mass they
 represent needs a template population. R22 use the globular cluster M4 (an old, metal-poor star
-cluster): about 35 giants with M_G < 0.5 beyond its half-mass radius of 6′, and a total mass of
-7×10⁴ M☉, which "implies one giant (at M_G<0.5) per 800 M☉ of total stellar population mass". At face
-value the [M/H] < −1.5 stars then represent M_tot ∼ 2×10⁷ M☉. Crowding and dust hide stars, so R22
-multiply by "a conservative estimate" of 2.5 and quote a lower limit M_tot ≳ 5×10⁷ M☉ (abstract and
+cluster): about 35 giants with M<sub>G</sub> < 0.5 beyond its half-mass radius of 6′, and a total mass of
+7×10⁴ M☉, which "implies one giant (at M<sub>G</sub><0.5) per 800 M☉ of total stellar population mass". At face
+value the [M/H] < −1.5 stars then represent M<sub>tot</sub> ∼ 2×10⁷ M☉. Crowding and dust hide stars, so R22
+multiply by "a conservative estimate" of 2.5 and quote a lower limit M<sub>tot</sub> ≳ 5×10⁷ M☉ (abstract and
 Section III.2). The summary goes further: the "manifest dust obscuration implies a large correction"
 suggesting M* ≳ 10⁸ M☉.
 
 *Back-of-envelope check.* 18,000–20,000 giants × 800 M☉ = 1.4–1.6×10⁷ M☉, rounded to 2×10⁷ (the
-sample counts include stars fainter than M_G = 0.5, down to a colour-corrected (approximately
-dereddened, our reading) M_G ≈ 0.9, so the template does not match
+sample counts include stars fainter than M<sub>G</sub> = 0.5, down to a colour-corrected (approximately
+dereddened, our reading) M<sub>G</sub> ≈ 0.9, so the template does not match
 the sample cut exactly). We could not reproduce the per-giant mass from the figures quoted: assuming half of M4's mass
 lies beyond its half-mass radius, 35 giants there give about 3.5×10⁴/35 ≈ 1,000 M☉ per giant
 (7×10⁴/35 = 2,000 if the whole mass is used), not 800. R22 do not give the intermediate steps, so this
@@ -201,13 +201,13 @@ arithmetic and assumption; the PDF and journal version not checked).
 
 **Step 5 · How do they move?** (Section III.3, Figs. 5, 6). Most metal-poor stars have hot, eccentric
 orbits (eccentricities spread nearly flat from about 0.1 to 0.8) that stay in the inner Galaxy (mean
-apocentre ⟨R_apo⟩ ≈ 4 kpc, Section III.3; the summary, Section IV: "most stars have apocenters of
+apocentre ⟨R<sub>apo</sub>⟩ ≈ 4 kpc, Section III.3; the summary, Section IV: "most stars have apocenters of
 less than 5 kpc"). A separate group with
-e ≥ 0.75 and R_apo ≳ 10 kpc is identified as stars of the Gaia-Sausage-Enceladus (GSE) merger
+e ≥ 0.75 and R<sub>apo</sub> ≳ 10 kpc is identified as stars of the Gaia-Sausage-Enceladus (GSE) merger
 debris passing through pericentre; R22 do not quantify that contamination. The rotation measure
-J_φ/J_tot rises with metallicity: the abstract says "Stars with [M/H]<−2 show no net rotation" and
+J<sub>φ</sub>/J<sub>tot</sub> rises with metallicity: the abstract says "Stars with [M/H]<−2 show no net rotation" and
 "those with [M/H]∼−1 are rotation dominated"; Section III.3 is more cautious ("starting already at
-[M/H]<−2 there is some, albeit small, net" rotation), gives J_φ/J_tot ≈ 0.3 at [M/H] = −1.3 and a
+[M/H]<−2 there is some, albeit small, net" rotation), gives J<sub>φ</sub>/J<sub>tot</sub> ≈ 0.3 at [M/H] = −1.3 and a
 level-off near −0.7; the summary gives 0.25 at [M/H] = −1.5 and ≈0.9 at −0.8.
 
 **Step 6 · Chemistry** (Section III.4, Fig. 7). For the subset in APOGEE DR17, [α/Fe], [Al/Fe] and
@@ -235,9 +235,9 @@ The abstract: Gaia XP data reveal "an extensive, ancient, and metal-poor populat
 Galaxy: ∼18,000 stars with −2.7 < [M/H] < −1.5, representing ≳5×10⁷ M☉ of stars, with a spatial
 Gaussian extent σ ≈ 2.7 kpc; the most metal-poor ([M/H] < −2) show no net rotation, those at
 [M/H] ∼ −1 are rotation dominated; "These central, metal-poor stars most likely predate the oldest
-part of the disk (τ_age≈12.5 Gyrs), which implies that they formed at z≳5". The summary (Section IV) calls it
+part of the disk (τ<sub>age</sub>≈12.5 Gyrs), which implies that they formed at z≳5". The summary (Section IV) calls it
 "the most ancient proto-Galactic component of our Galaxy"; Section III.4 identifies it with Belokurov &
-Kravtsov's Aurora. The summary argues that being confined within the solar circle (R_GC < R☉) argues
+Kravtsov's Aurora. The summary argues that being confined within the solar circle (R<sub>GC</sub> < R☉) argues
 "against an origin through accretion from a once-distant satellite": such masses of strongly
 α-enhanced stars at such low [M/H] "are most likely to occur at the center of a (eventually) quite
 massive halo", not in a low-mass satellite. Since the chemistry of the proposed
@@ -310,7 +310,7 @@ What would have to be true for the authors to be wrong:
   abstract verified) find with Gaia DR3 giants that the metal-poor high-α disc "gradually spins up"
   across [M/H] ∼ −1.7 to −1.0, "a slow, monotonic spin-up phase rather than a rapid, dramatic
   spin-up" at [M/H] ∼ −1.0 "as previously inferred" (whom they mean by "previously" is not stated in
-  the abstract; not verified that it refers to R22). R22's rising J_φ/J_tot is compatible with a
+  the abstract; not verified that it refers to R22). R22's rising J<sub>φ</sub>/J<sub>tot</sub> is compatible with a
   gradual rise; the interpretation of the transition differs.
 - *The metallicity tail is shaped by the method*: Chen et al. 2025 (arXiv:2511.18901, "The dawn is
   quiet II", Open Journal of Astrophysics; abstract verified) compare ten Gaia XP metallicity
@@ -352,7 +352,7 @@ A. The XP metallicities are precise to about 0.1 dex; [gap] the metal-poor tail 
 B. About 18,000 such stars; the globular cluster M4 gives one giant per 800 M☉; [gap] that conversion
    applies to this sample ⇒ about 2×10⁷ M☉ at face value; crowding and dust make the sample
    incomplete, and a "conservative" factor 2.5 ⇒ **at least about 5×10⁷ M☉**.
-C. A spherical Gaussian fitted to the parallaxes gives σ_RGC ≈ 2.7 kpc; [gap] the fit is not distorted
+C. A spherical Gaussian fitted to the parallaxes gives σ<sub>RGC</sub> ≈ 2.7 kpc; [gap] the fit is not distorted
    by the selection it leaves out (dust, crowding, field edge, magnitude cuts) ⇒ **most stars within
    5 kpc of the Centre**.
 D. Data used by stage F: no net rotation below [M/H] = −2, rotation dominated near −1; most apocentres
@@ -449,7 +449,7 @@ stated but not quantified, and every part of the conclusion depends on it.
 
 *Overview.* About 18,000 stars below −1.5 are counted (Section III.2; about 20,000 in Fig. 4 and
 Section IV). A template converts luminous giants into total stellar mass: in M4, one giant with
-M_G < 0.5 per 800 M☉. At face value this gives about 2×10⁷ M☉; the sample is incomplete in crowded
+M<sub>G</sub> < 0.5 per 800 M☉. At face value this gives about 2×10⁷ M☉; the sample is incomplete in crowded
 fields and behind dust, and a "conservative" factor 2.5 gives the lower limit ≳5×10⁷ M☉.
 
 **Premises.**
@@ -457,8 +457,8 @@ fields and behind dust, and a "conservative" factor 2.5 gives the lower limit �
 | Premise (Lean constructor) | Tag | Provenance | Source in paper |
 |---|---|---|---|
 | `obs_count`: about 18,000 stars with [M/H] < −1.5 | OBS | stated: "that includes ∼18,000 stars" | Abstract (Section III.2; Fig. 4 and Section IV: ∼20,000) |
-| `mod_m4`: in M4, one giant (M_G < 0.5) per 800 M☉ | MOD | stated: "per 800 M⊙ of total stellar population mass" | Section III.2 |
-| `gap_template`: the M4 conversion applies to this sample | GAP | reconstructed | sample cut at colour-corrected M_G ≈ 0.9, not 0.5; 800 M☉ not reproduced from the quoted M4 numbers; the count includes stars R22 identify as GSE stars passing pericentre, not removed; together a factor of up to about 2 |
+| `mod_m4`: in M4, one giant (M<sub>G</sub> < 0.5) per 800 M☉ | MOD | stated: "per 800 M⊙ of total stellar population mass" | Section III.2 |
+| `gap_template`: the M4 conversion applies to this sample | GAP | reconstructed | sample cut at colour-corrected M<sub>G</sub> ≈ 0.9, not 0.5; 800 M☉ not reproduced from the quoted M4 numbers; the count includes stars R22 identify as GSE stars passing pericentre, not removed; together a factor of up to about 2 |
 | `mod_face`: genuine tail + count + M4 ratio (+ template) ⇒ about 2×10⁷ M☉ at face value | MOD | stated: "At face value, this implies" | Section III.2 |
 | `obs_incomplete`: XP spectra are missing in crowded fields, dust hides stars | OBS | stated: "But this does not account for the incompleteness of XP spectra in very crowded fields" | Section III.2 |
 | `mod_corr`: face-value mass + incompleteness ⇒ ≳5×10⁷ M☉ | MOD | stated: "A conservative estimate of these effects is a factor of 2.5, leading us to a lower limit on the mass of" | Section III.2 |
@@ -468,7 +468,7 @@ fields and behind dust, and a "conservative" factor 2.5 gives the lower limit �
 | Alternative | Excluded by premise | Excluded explicitly by the paper? |
 |---|---|---|
 | The count is inflated by contamination (stage A) | `mod_face` needs `TailReal` | no |
-| The count includes GSE or outer-halo stars passing through the inner Galaxy | `gap_template` | no: the e ≥ 0.75, R_apo ≳ 10 kpc group is identified (Section III.3) but not removed from the count |
+| The count includes GSE or outer-halo stars passing through the inner Galaxy | `gap_template` | no: the e ≥ 0.75, R<sub>apo</sub> ≳ 10 kpc group is identified (Section III.3) but not removed from the count |
 | The luminosity range or the population (age, mass function) differs from M4 | `gap_template` | no |
 | The incompleteness factor is smaller than 2.5 | `mod_corr` | stated as "conservative", no derivation |
 
@@ -483,7 +483,7 @@ have m : v.Massive := p .mod_corr fm (p .obs_incomplete)
 (18,000 or 20,000). The conversion of 800 M☉ per giant does not follow from the M4 numbers quoted
 (35 giants beyond the half-mass radius, 7×10⁴ M☉ in total; half of the mass beyond that radius
 gives about 1,000 M☉ per giant, all of it about 2,000), and the sample includes giants fainter than
-the template's M_G = 0.5 limit, which should lower the mass per counted giant; these partly
+the template's M<sub>G</sub> = 0.5 limit, which should lower the mass per counted giant; these partly
 cancel and are not discussed. The factor 2.5 is called conservative without a derivation, and
 the summary goes further (M* ≳ 10⁸ M☉). The lower limit is only a lower limit if the count is not
 inflated by contamination: contamination and incompleteness push in opposite directions, and only
@@ -494,15 +494,15 @@ not.
 
 *Overview.* With parallax precision of about 5 for these stars, R22 do not map individual
 distances. They fit a spherical Gaussian in Galactocentric radius to the parallaxes by maximum
-likelihood (eq. 1) and find σ_RGC ≈ 2.7 kpc; the summary turns this into "most stars are within
+likelihood (eq. 1) and find σ<sub>RGC</sub> ≈ 2.7 kpc; the summary turns this into "most stars are within
 5 kpc of the Galactic center".
 
 **Premises.**
 
 | Premise (Lean constructor) | Tag | Provenance | Source in paper |
 |---|---|---|---|
-| `mod_sph`: the 3D distribution is a spherical Gaussian in R_GC | MOD | stated: "We assume that the 3D distribution is a spherical Gaussian as a function of Galactocentric radius" | Section III.1, eq. 1 |
-| `stat_sigma`: the maximum-likelihood fit gives σ_RGC ≈ 2.7 kpc | STAT | stated: "We find that the maximum likelihood of the observed parallaxes (and their uncertainties) for the" | Section III.1 (continues: "[M/H]<−1.5 stars implies an extent of σ_RGC∼2.7 kpc"; no uncertainty) |
+| `mod_sph`: the 3D distribution is a spherical Gaussian in R<sub>GC</sub> | MOD | stated: "We assume that the 3D distribution is a spherical Gaussian as a function of Galactocentric radius" | Section III.1, eq. 1 |
+| `stat_sigma`: the maximum-likelihood fit gives σ<sub>RGC</sub> ≈ 2.7 kpc | STAT | stated: "We find that the maximum likelihood of the observed parallaxes (and their uncertainties) for the" | Section III.1 (continues: "[M/H]<−1.5 stars implies an extent of σ<sub>RGC</sub>∼2.7 kpc"; no uncertainty) |
 | `gap_sel`: the fit is not distorted by the selection it leaves out | GAP | reconstructed | R22 Section IV (to be "modeled quantitatively"); Kurbatov et al. 2024, arXiv:2410.22250 |
 | `mod_central`: genuine tail + model + fit (+ selection) ⇒ most stars within 5 kpc | MOD | stated: "the parallax distribution implies that most stars are within 5 kpc of the Galactic center" | Section IV (Figure 3) |
 
@@ -534,7 +534,7 @@ part 1.3), so it inherits this gap.
 
 *Overview.* For about 1.25 million stars with RVS velocities and good parallaxes, R22 compute
 orbits. The metal-poor stars are on hot orbits that stay inside about 5 kpc; the rotation
-measure J_φ/J_tot rises with metallicity, from no net rotation below −2 to rotation dominated near
+measure J<sub>φ</sub>/J<sub>tot</sub> rises with metallicity, from no net rotation below −2 to rotation dominated near
 −1. In the APOGEE subset, the vast majority of stars below −1.5 are α-enhanced.
 
 **Premises.**
@@ -542,8 +542,8 @@ measure J_φ/J_tot rises with metallicity, from no net rotation below −2 to ro
 | Premise (Lean constructor) | Tag | Provenance | Source in paper |
 |---|---|---|---|
 | `stat_norot`: no net rotation for [M/H] < −2 | STAT | stated: "show no net rotation, whereas those with" | Abstract (Section III.3: "some, albeit small, net" rotation already below −2) |
-| `stat_spin`: rotation dominated near [M/H] ≈ −1 | STAT | stated: "are rotation dominated" | Abstract (J_φ/J_tot ≈ 0.3 at −1.3, III.3; 0.25 at −1.5, ≈0.9 at −0.8, IV) |
-| `stat_apo`: most apocentres below 5 kpc | STAT | stated: "most stars have apocenters of less than 5 kpc" | Section IV (⟨R_apo⟩ ≈ 4 kpc, III.3) |
+| `stat_spin`: rotation dominated near [M/H] ≈ −1 | STAT | stated: "are rotation dominated" | Abstract (J<sub>φ</sub>/J<sub>tot</sub> ≈ 0.3 at −1.3, III.3; 0.25 at −1.5, ≈0.9 at −0.8, IV) |
+| `stat_apo`: most apocentres below 5 kpc | STAT | stated: "most stars have apocenters of less than 5 kpc" | Section IV (⟨R<sub>apo</sub>⟩ ≈ 4 kpc, III.3) |
 | `stat_alpha`: the vast majority of stars below −1.5 are α-enhanced | STAT | stated: "are distinctly α-enhanced, arguing for rapid enrichment in a deep potential well" | Section IV (APOGEE DR17 subset; the inference part is `mod_deepwell`) |
 
 **Rival explanations.**
@@ -553,7 +553,7 @@ measure J_φ/J_tot rises with metallicity, from no net rotation below −2 to ro
 | Very metal-poor inner stars do rotate (about 40 km/s) | `stat_norot` | no; R22's own Section III.3 says "some, albeit small"; Ardern-Arentsen et al. 2024 |
 | The RVS subsample (brighter, nearer) is not representative of the metal-poor population | (not encoded) | no |
 | Apocentres biased by distance errors | `stat_apo` | mentioned (biased high, Section III.3), which makes "< 5 kpc" conservative |
-| GSE stars passing pericentre contaminate the inner sample | (not encoded; feeds `gap_proto`) | partly: e ≥ 0.75, R_apo ≳ 10 kpc identified, not quantified |
+| GSE stars passing pericentre contaminate the inner sample | (not encoded; feeds `gap_proto`) | partly: e ≥ 0.75, R<sub>apo</sub> ≳ 10 kpc identified, not quantified |
 
 **Critique.** These four facts are data, not inferences, and are encoded as such. Two remarks.
 "No net rotation" (abstract) is stronger than the body of the paper (III.3: small rotation already
@@ -668,7 +668,7 @@ combination, and it rests on `gap_proto`.
   can recount from the public files.
 - **The [M/H] floor near −2.5** (Section IV) and its link to the training range: a property of the
   tail's shape, discussed under stage A.
-- **The rotation trend's exact form** (J_φ/J_tot values per metallicity): encoded only as its two
+- **The rotation trend's exact form** (J<sub>φ</sub>/J<sub>tot</sub> values per metallicity): encoded only as its two
   ends (no rotation below −2, rotation dominated near −1).
 - **"Not a new distinct stellar component"**: R22 identify the heart with the tightly bound core of
   Belokurov & Kravtsov's Aurora; this naming is part of `gap_proto`'s interpretation.
@@ -703,7 +703,7 @@ combination, and it rests on `gap_proto`.
    satisfies them trivially.
 7. **How the encoding departs from the quotes.** `mod_face`, `mod_central` and `mod_ancient` (with
    `DiscAge`) carry extra antecedents (weaker than the quotes); `mod_confined` paraphrases its
-   subject ("confined to R_GC < R☉, or tightly bound") with stronger antecedents (central
+   subject ("confined to R<sub>GC</sub> < R☉, or tightly bound") with stronger antecedents (central
    concentration and small apocentres). `mod_ancient` encodes a conditional
    sentence of R22 as the conditional it is. Quotes with "[M/H]" are cut before or after the bracket;
    the text left out is given in each source column. Hedged steps are gaps, not stated implications.
@@ -724,13 +724,13 @@ pre-registration, which may change them only with a dated reason, before the run
 **What we had looked at.** Only the paper (arXiv HTML v1) and the Zenodo landing page (file names,
 sizes, MD5 checksums, the one-paragraph description). No data file has been opened. The column layout of
 the two files is not documented on the landing page, so it will be read at load time, and the tests
-below are defined on the quantities R22 describe: sky position and parallax, XP [M/H], T_eff and
+below are defined on the quantities R22 describe: sky position and parallax, XP [M/H], T<sub>eff</sub> and
 log g; Gaia RVS radial velocities; Galactocentric coordinates, actions and orbital parameters
 (eccentricity, apocentre). Where a test needs a quantity the files turn out not to contain, the
 fallback is named in the row; if there is none, the label is "undetermined (data not in the files)".
 
 **Data, budget and cost.**
-- *Data.* Zenodo record 7035809 (CC BY 4.0): `xp_gc_mh.csv` (98.5 MB, "1.5 million stars": T_eff,
+- *Data.* Zenodo record 7035809 (CC BY 4.0): `xp_gc_mh.csv` (98.5 MB, "1.5 million stars": T<sub>eff</sub>,
   log g, [M/H]) and `xp_gc_kinematics.csv` (115.3 MB, "1.2 million stars": Galactocentric coordinates,
   actions, orbital parameters), 213.8 MB (213.8 × 10⁶ bytes) in all. R22's Section II.4 gives about
   1.25 million stars with RVS velocities and ϖ/σ_ϖ ≥ 5 for the orbits; the Zenodo description's 1.2
@@ -769,10 +769,10 @@ fallback is named in the row; if there is none, the label is "undetermined (data
 
 **What we can and cannot reproduce exactly.**
 - *Taken from R22:* the metallicity cuts (−1, −1.5, −2, −2.7), the spherical-Gaussian model of eq. 1, the
-  parallax zero point of 0.02 mas (applied as ϖ_corr = ϖ + 0.02 mas, as for the Gaia DR3 zero point of
-  about −0.02 mas), the GSE-like orbit cut (e ≥ 0.75 and R_apo ≥ 10 kpc), the rotation measure
-  J_φ/J_tot with its apocentre range 3 < R_apo < 7 kpc (Fig. 6), and the mass conversion (800 M☉ per
-  giant with M_G < 0.5; factor 2.5).
+  parallax zero point of 0.02 mas (applied as ϖ<sub>corr</sub> = ϖ + 0.02 mas, as for the Gaia DR3 zero point of
+  about −0.02 mas), the GSE-like orbit cut (e ≥ 0.75 and R<sub>apo</sub> ≥ 10 kpc), the rotation measure
+  J<sub>φ</sub>/J<sub>tot</sub> with its apocentre range 3 < R<sub>apo</sub> < 7 kpc (Fig. 6), and the mass conversion (800 M☉ per
+  giant with M<sub>G</sub> < 0.5; factor 2.5).
 - *Not given by R22, so fixed by us:* the exact sample behind each count (the paper gives 1.5, 1.7, 2
   and 2.1 million in different places; the public file is described as 1.5 million); the integration
   range of eq. 1 (1–30 kpc in true distance for version (i): the query's parallax < 1 mas and an outer
@@ -781,7 +781,7 @@ fallback is named in the row; if there is none, the label is "undetermined (data
   bins of the rotation trend.
 - *Circularity rules:* no test selects on the quantity it tests. T2 selects on [M/H] and fits
   parallaxes, with the sample's own parallax and luminosity cuts written into the likelihood as
-  selections on the observed parallax; T3 selects on [M/H] and apocentre and measures rotation (R_apo and J_φ/J_tot are both orbit
+  selections on the observed parallax; T3 selects on [M/H] and apocentre and measures rotation (R<sub>apo</sub> and J<sub>φ</sub>/J<sub>tot</sub> are both orbit
   quantities in the same potential, as in R22; the all-R_apo variant is the check that the apocentre
   range does not shape the result); T5
   selects on orbits and measures counts; T4's variant (iii) does not select on [M/H].
@@ -789,12 +789,12 @@ fallback is named in the row; if there is none, the label is "undetermined (data
 | Stage (Part 2) | Premise or gap | Test or exploration | How | Data | Outcome labels (proposed thresholds, fixed in the pre-registration) |
 |---|---|---|---|---|---|
 | B | `obs_count` | **T1 · Recount the metal-poor stars.** N([M/H] < −2), N(< −1.5), N(−2.7 < [M/H] < −1.5), N(< −1) and the total N in the public file, as published (no cuts added) | Each of R22's statements is tied to its sample where the paper names one: the abstract to "2 million" (its "sample of 2 million bright (G_BP<15.5 mag) giant stars" includes the ∼18,000); Fig. 4 to "∼1.7 million"; Section IV to "∼2 million"; Section III.2 names none. Each statement gets a count label (our count against R22's number) and, where a sample is named, a separate fraction label (our fraction of the file's total, times R22's sample size, against R22's number). Poisson noise (about 1% at 18,000) is negligible against the bands | 98.5 MB | For each statement, a count label and (where a sample is named) a fraction label, each: agrees / disagrees. "∼X" agrees within ±5% of X (so ∼18,000 and ∼20,000, ∼70,000 and the "almost/nearly 100,000" band are disjoint); "almost/nearly 100,000" agrees within 90,000–99,999; ">X" agrees above X. A statement whose named sample differs from the file's total by more than 5% is also marked "sample differs" (the abstract always will, 2 million against the file's ∼1.5 million, as intended: its count label still decides the summary). Summary: abstract reproduced (the count label of its ∼18,000 for −2.7 < [M/H] < −1.5 agrees) / not reproduced, with its fraction label reported next to it; and for each inconsistent pair, which one the file supports (one, both, neither) |
-| C | `stat_sigma`, `mod_sph` | **T2a · σ_RGC of the [M/H] < −1.5 stars.** Spherical Gaussian in Galactocentric radius, maximum likelihood on parallaxes | Two versions. (i) R22 as written: eq. 1 over the field, no selection terms. (ii) Selection on the observed parallax: for star i with cut_i = min(1 mas, its luminosity cut 100·10^(0.2(0.9 − (G − 1.5(BP − RP − 1)))) mas), p(ϖ_obs,i \| selected) = ∫ n(ϖ) N(ϖ_obs,i; ϖ, σ_i) dϖ / ∫ n(ϖ) Φ((cut_i − ϖ + 0.02)/σ_i) dϖ, with n(ϖ) ∝ ϖ⁻⁴ ρ_Gauss along the star's line of sight (ϖ is the true, zero-point-corrected parallax; the raw parallax ϖ_obs − 0.02 is what the cut applies to, hence the + 0.02; in the numerator ϖ_obs,i is the corrected value). The cuts apply to the raw parallax ϖ, not ϖ_corr. At load time we check which further cuts lie between the 2.1 million query and the ∼1.5 million file (minimum ϖ/σ_ϖ, latitude range, quality limits); if a parallax-dependent cut is found that the likelihood does not model, version (ii)'s label is "undetermined (unmodelled selection)" unless the cut is added to the likelihood. The luminosity cut and BP < 15.5 also select by distance through the luminosity function, which this conditional likelihood does not contain; the known-answer mocks test what that does. Mocks: stars drawn from σ = 2.7 kpc, given absolute magnitudes from an empirical luminosity function (the sample's stars with ϖ/σ_ϖ > 10; an isochrone red-giant branch and red clump as a variant) and extinction (the colour relation implied by R22's cut, as a simple model), with every cut applied to the simulated observed quantities; both versions are fitted to the same mocks. Reference fits for −1.5 < [M/H] < −1 and −1 < [M/H] < −0.5 are reported alongside (contamination from metal-richer, bulge-like stars would pull σ towards theirs). 200 bootstrap resamples | 98.5 MB (+ the server-side addition if needed) | Two labels. *Reproduction* (version (i)): reproduced (σ̂ within 2.4–3.0 kpc) / not reproduced. *σ of the population* (version (ii)): undetermined (method bias) when version (ii)'s known-answer bias exceeds ±0.1 kpc (the median of 100 mocks), whatever the interval; otherwise consistent with 2.7 kpc (interval within 2.4–3.0) / different (entirely outside) / undetermined; the mock bias distribution of version (ii) (median and its uncertainty) is reported next to the label, and version (i)'s bias on the same mocks alongside. The ±0.3 kpc band is set by the systematics (model, selection, zero point), not by the statistical error, which we expect near 0.02 kpc |
+| C | `stat_sigma`, `mod_sph` | **T2a · σ<sub>RGC</sub> of the [M/H] < −1.5 stars.** Spherical Gaussian in Galactocentric radius, maximum likelihood on parallaxes | Two versions. (i) R22 as written: eq. 1 over the field, no selection terms. (ii) Selection on the observed parallax: for star i with cut_i = min(1 mas, its luminosity cut 100·10^(0.2(0.9 − (G − 1.5(BP − RP − 1)))) mas), p(ϖ_obs,i \| selected) = ∫ n(ϖ) N(ϖ_obs,i; ϖ, σ_i) dϖ / ∫ n(ϖ) Φ((cut_i − ϖ + 0.02)/σ_i) dϖ, with n(ϖ) ∝ ϖ⁻⁴ ρ_Gauss along the star's line of sight (ϖ is the true, zero-point-corrected parallax; the raw parallax ϖ_obs − 0.02 is what the cut applies to, hence the + 0.02; in the numerator ϖ_obs,i is the corrected value). The cuts apply to the raw parallax ϖ, not ϖ_corr. At load time we check which further cuts lie between the 2.1 million query and the ∼1.5 million file (minimum ϖ/σ_ϖ, latitude range, quality limits); if a parallax-dependent cut is found that the likelihood does not model, version (ii)'s label is "undetermined (unmodelled selection)" unless the cut is added to the likelihood. The luminosity cut and BP < 15.5 also select by distance through the luminosity function, which this conditional likelihood does not contain; the known-answer mocks test what that does. Mocks: stars drawn from σ = 2.7 kpc, given absolute magnitudes from an empirical luminosity function (the sample's stars with ϖ/σ_ϖ > 10; an isochrone red-giant branch and red clump as a variant) and extinction (the colour relation implied by R22's cut, as a simple model), with every cut applied to the simulated observed quantities; both versions are fitted to the same mocks. Reference fits for −1.5 < [M/H] < −1 and −1 < [M/H] < −0.5 are reported alongside (contamination from metal-richer, bulge-like stars would pull σ towards theirs). 200 bootstrap resamples | 98.5 MB (+ the server-side addition if needed) | Two labels. *Reproduction* (version (i)): reproduced (σ̂ within 2.4–3.0 kpc) / not reproduced. *σ of the population* (version (ii)): undetermined (method bias) when version (ii)'s known-answer bias exceeds ±0.1 kpc (the median of 100 mocks), whatever the interval; otherwise consistent with 2.7 kpc (interval within 2.4–3.0) / different (entirely outside) / undetermined; the mock bias distribution of version (ii) (median and its uncertainty) is reported next to the label, and version (i)'s bias on the same mocks alongside. The ±0.3 kpc band is set by the systematics (model, selection, zero point), not by the statistical error, which we expect near 0.02 kpc |
 | C | `gap_sel` (the part these data can reach), `mod_sph` | **T2b · Shape and the "5 kpc" statement.** Within version (ii), in a fixed order: (1) spherical against flattened Gaussian (axis ratio q free; nested); (2) if flattened is preferred, flattened Gaussian against a flattened cored power law (the form of Kurbatov et al. 2024; their single-component slope −3.4 and Aurora slope −4.5 for comparison) | Maximum likelihood on stars at Galactic latitude 5° or more from the plane (about 700 pc at the Centre's distance), with the same footprint in the model; variants at 3° and 8°. False-positive check: 100 mocks with q = 1 and a completeness that falls towards the plane and with distance (not in the fitted likelihood) must give "spherical adequate" in at least 80; its scope is robustness to this specified completeness, not to every possible unmodelled selection; if the fitted σ̂ (T2a version (ii)) differs from 2.7 kpc by more than 0.2 kpc, a second set of 100 is generated at σ̂ and both sets must pass. The q interval is a profile-likelihood interval: q on a grid of step 0.05 over 0.2–1.5 with σ refitted at each, plus the node at q̂ from the Nelder–Mead flattened fit; its ends are found by linear interpolation of 2Δ = 2(lnL_max − lnL_profile) between adjacent nodes at 2Δ = 3.84; if 2Δ crosses 3.84 more than twice, the interval is [lowest crossing, highest crossing], including any interior region above 3.84, and is flagged. Power check: 100 mocks with q = 0.5 must give "flattened preferred" in at least 80. Step 2 check: 100 mocks from the best-fitting flattened Gaussian must give "flattened Gaussian adequate" in at least 80. The pass counts are reported with their binomial uncertainty (about ±4 at 80 of 100); with 100 mocks these checks are a rough calibration, not a precise one. A control population (giants with −1 < [M/H] < −0.5 in the same footprint) is fitted the same way and reported, not used for the label, since it is itself flattened (bar, bulge, disc) | same | Step 1: flattened preferred (2ΔlnL > 10 and the q interval entirely below 0.8) / spherical adequate (otherwise). Step 2: power law preferred (ΔBIC > 10 in its favour) / flattened Gaussian adequate (otherwise). "Undetermined" if any of the checks fails; the step-2 check applies only when step 2 is reached. Separately, the fraction of the model's stars within a 3D radius of 5 kpc of the Centre (power laws integrated to 18 kpc, the outer limit of Kurbatov et al.; the spherical model is used when the shape is undetermined, and the fraction is undetermined when T2a version (ii) is), with its interval: "most within 5 kpc" confirmed (entirely above 0.5) / not confirmed (entirely below) / undetermined |
-| D | `stat_norot`, `stat_spin` | **T3 · Rotation against metallicity.** J_φ/J_tot (and v_φ if the file gives velocities) for the kinematics-file stars joined to the metallicity file on `source_id`; primary sample 3 < R_apo < 7 kpc as in R22's Fig. 6, all stars as a variant | Statistics: (a) the mean over all stars with [M/H] < −2; (b) the mean in the bin −1.1 < [M/H] < −0.9; (c) the binned trend in 0.2 dex bins centred on −2.0, −1.8, …, −0.6 and a logistic fit to it. 1000 bootstrap resamples, 95% intervals. Known-answer check: a step from 0 to 0.8 at [M/H] = −1.0, blurred by 0.1 dex errors, is passed through the same 0.2 dex binning and logistic fit as the data; the recovered 10–90% width is w₀ (the blurred step alone has 0.26 dex, 2 × 1.28 × 0.1; about 0.30 dex is expected after binning). Repeated with the per-star errors if the file gives them, and with 0.15 and 0.2 dex as variants. Systematics: if the file gives positions and velocities, v_φ is recomputed with R0 ± 0.2 kpc; the actions themselves (R22's potential) are not recomputable and are taken as given | 115.3 + 98.5 MB | (a), checked in this order, with δ = 0.05 (proposed): no net rotation (interval within ±δ, an equivalence test) / net rotation (lower bound above 0) / net counter-rotation (upper bound below 0) / undetermined (otherwise). (b) rotation dominated (interval entirely above 0.5, i.e. the azimuthal action is more than half of the total: our reading of "rotation dominated") / not rotation dominated (entirely below) / undetermined. (c) sharp (10–90% width interval entirely below w₀ + 0.1 dex) / gradual (entirely above max(0.4 dex, w₀ + 0.1 dex), so the two bands are disjoint; Viswanathan et al. 2025 find −1.7 to −1.0) / undetermined. The label uses the primary w₀: the one from the per-star errors if the file gives them, otherwise the 0.1 dex blur, each passed through the same binning and fit; the 0.15 and 0.2 dex variants are reported. A mixture of a non-rotating halo and a rotating disc whose fractions change with [M/H] also rises gradually, so "gradual" does not by itself mean a slow spin-up |
-| A | `gap_pure` (what these data can reach) | **T4 · How much the results lean on the metallicity scale.** Variants: (i) all [M/H] shifted by ±0.1 dex; (ii) Gaussian noise of 0.1 and 0.2 dex added; (iii) stars at the edge of the T_eff–log g distribution removed, the edge defined by the 1st–99th percentiles within each 0.25 dex [M/H] bin (so no selection on [M/H] itself; a variant at 5–95%) | Counts: reported as an elasticity, the measured Δln N per 0.1 dex against the slope-only prediction from the MDF itself (a slope of 1 in log10 N per dex gives ±26% for ±0.1 dex). Downstream: σ (T2a version (ii), with version (i) reported), the T3 labels, the T6 mass. No truth is available, so this measures leverage, not purity | 98.5 MB (+ 115.3 MB for T3) | robust (σ changes by less than 0.3 kpc, the T3 labels are unchanged, and the T6 mass with R22's own choices (800 M☉ per giant, factor 2.5, all counted stars) changes by less than a factor 3, in every variant; a change into or out of "undetermined" in a downstream label counts as a change, and the σ condition is skipped, and this is stated, when T2 is undetermined for missing data in the baseline) / sensitive (naming the variants that break this). The counts carry no label. A count that changes by more than a factor 2 in variant (ii) at 0.1 dex is flagged as "dominated by scatter from above" (a heuristic: convolving a slope of 1–2 per dex with 0.1 dex errors inflates counts by only about 3–11%) |
-| B, F | `gap_template` (GSE part), `stat_apo` | **T5 · How many of the metal-poor stars are passing GSE or halo stars?** Fraction of the kinematics-file stars with [M/H] < −1.5 that have e ≥ 0.75 and R_apo ≥ 10 kpc; R22's ranges −1.9 < [M/H] < −1.2 and [M/H] < −1.2 as variants | Bootstrap intervals. The file's stars are used as given (R22's ϖ/σ_ϖ ≥ 5 and RVS cuts; no further parallax cut). The effect on the T1 count and the T6 mass is reported; extrapolating from the RVS subsample to the whole tail is stated as an assumption. The RVS and ϖ/σ_ϖ ≥ 5 cuts favour stars on the near side of the Centre, which biases R_apo; this is stated with the result | 115.3 + 98.5 MB | minor (interval entirely below 10%) / moderate (within 10–25%) / major (entirely above 25%) / undetermined (otherwise). For the [M/H] < −1.5 kinematics stars (and R22's −1.9 < [M/H] < −1.2 as a variant), R22's "most stars have apocenters of less than 5 kpc": confirmed (fraction with R_apo < 5 kpc entirely above 0.5) / not confirmed (entirely below) / undetermined |
-| B | `mod_m4`, `gap_template`, `mod_corr` | **T6 · The mass, as an explicit propagation (no verdict).** M = N × m_giant × f_bright × f, with N from T1 (with and without the T5 stars), m_giant = 800 M☉ (R22) and 1,000–2,000 M☉ (our reading of the M4 numbers), f_bright the fraction of counted stars brighter than M_G = 0.5, and f = 1 and 2.5 | Arithmetic; f_bright needs parallaxes and photometry (the files or the server-side addition); without them it is set to 1 (R22's implicit choice) and marked "not computed" | — | no label: a table of M under each choice, and whether R22's own choices with our count give at least 5×10⁷ M☉ |
+| D | `stat_norot`, `stat_spin` | **T3 · Rotation against metallicity.** J<sub>φ</sub>/J<sub>tot</sub> (and v<sub>φ</sub> if the file gives velocities) for the kinematics-file stars joined to the metallicity file on `source_id`; primary sample 3 < R<sub>apo</sub> < 7 kpc as in R22's Fig. 6, all stars as a variant | Statistics: (a) the mean over all stars with [M/H] < −2; (b) the mean in the bin −1.1 < [M/H] < −0.9; (c) the binned trend in 0.2 dex bins centred on −2.0, −1.8, …, −0.6 and a logistic fit to it. 1000 bootstrap resamples, 95% intervals. Known-answer check: a step from 0 to 0.8 at [M/H] = −1.0, blurred by 0.1 dex errors, is passed through the same 0.2 dex binning and logistic fit as the data; the recovered 10–90% width is w₀ (the blurred step alone has 0.26 dex, 2 × 1.28 × 0.1; about 0.30 dex is expected after binning). Repeated with the per-star errors if the file gives them, and with 0.15 and 0.2 dex as variants. Systematics: if the file gives positions and velocities, v<sub>φ</sub> is recomputed with R0 ± 0.2 kpc; the actions themselves (R22's potential) are not recomputable and are taken as given | 115.3 + 98.5 MB | (a), checked in this order, with δ = 0.05 (proposed): no net rotation (interval within ±δ, an equivalence test) / net rotation (lower bound above 0) / net counter-rotation (upper bound below 0) / undetermined (otherwise). (b) rotation dominated (interval entirely above 0.5, i.e. the azimuthal action is more than half of the total: our reading of "rotation dominated") / not rotation dominated (entirely below) / undetermined. (c) sharp (10–90% width interval entirely below w₀ + 0.1 dex) / gradual (entirely above max(0.4 dex, w₀ + 0.1 dex), so the two bands are disjoint; Viswanathan et al. 2025 find −1.7 to −1.0) / undetermined. The label uses the primary w₀: the one from the per-star errors if the file gives them, otherwise the 0.1 dex blur, each passed through the same binning and fit; the 0.15 and 0.2 dex variants are reported. A mixture of a non-rotating halo and a rotating disc whose fractions change with [M/H] also rises gradually, so "gradual" does not by itself mean a slow spin-up |
+| A | `gap_pure` (what these data can reach) | **T4 · How much the results lean on the metallicity scale.** Variants: (i) all [M/H] shifted by ±0.1 dex; (ii) Gaussian noise of 0.1 and 0.2 dex added; (iii) stars at the edge of the T<sub>eff</sub>–log g distribution removed, the edge defined by the 1st–99th percentiles within each 0.25 dex [M/H] bin (so no selection on [M/H] itself; a variant at 5–95%) | Counts: reported as an elasticity, the measured Δln N per 0.1 dex against the slope-only prediction from the MDF itself (a slope of 1 in log10 N per dex gives ±26% for ±0.1 dex). Downstream: σ (T2a version (ii), with version (i) reported), the T3 labels, the T6 mass. No truth is available, so this measures leverage, not purity | 98.5 MB (+ 115.3 MB for T3) | robust (σ changes by less than 0.3 kpc, the T3 labels are unchanged, and the T6 mass with R22's own choices (800 M☉ per giant, factor 2.5, all counted stars) changes by less than a factor 3, in every variant; a change into or out of "undetermined" in a downstream label counts as a change, and the σ condition is skipped, and this is stated, when T2 is undetermined for missing data in the baseline) / sensitive (naming the variants that break this). The counts carry no label. A count that changes by more than a factor 2 in variant (ii) at 0.1 dex is flagged as "dominated by scatter from above" (a heuristic: convolving a slope of 1–2 per dex with 0.1 dex errors inflates counts by only about 3–11%) |
+| B, F | `gap_template` (GSE part), `stat_apo` | **T5 · How many of the metal-poor stars are passing GSE or halo stars?** Fraction of the kinematics-file stars with [M/H] < −1.5 that have e ≥ 0.75 and R<sub>apo</sub> ≥ 10 kpc; R22's ranges −1.9 < [M/H] < −1.2 and [M/H] < −1.2 as variants | Bootstrap intervals. The file's stars are used as given (R22's ϖ/σ_ϖ ≥ 5 and RVS cuts; no further parallax cut). The effect on the T1 count and the T6 mass is reported; extrapolating from the RVS subsample to the whole tail is stated as an assumption. The RVS and ϖ/σ_ϖ ≥ 5 cuts favour stars on the near side of the Centre, which biases R<sub>apo</sub>; this is stated with the result | 115.3 + 98.5 MB | minor (interval entirely below 10%) / moderate (within 10–25%) / major (entirely above 25%) / undetermined (otherwise). For the [M/H] < −1.5 kinematics stars (and R22's −1.9 < [M/H] < −1.2 as a variant), R22's "most stars have apocenters of less than 5 kpc": confirmed (fraction with R<sub>apo</sub> < 5 kpc entirely above 0.5) / not confirmed (entirely below) / undetermined |
+| B | `mod_m4`, `gap_template`, `mod_corr` | **T6 · The mass, as an explicit propagation (no verdict).** M = N × m<sub>giant</sub> × f_bright × f, with N from T1 (with and without the T5 stars), m<sub>giant</sub> = 800 M☉ (R22) and 1,000–2,000 M☉ (our reading of the M4 numbers), f_bright the fraction of counted stars brighter than M<sub>G</sub> = 0.5, and f = 1 and 2.5 | Arithmetic; f_bright needs parallaxes and photometry (the files or the server-side addition); without them it is set to 1 (R22's implicit choice) and marked "not computed" | — | no label: a table of M under each choice, and whether R22's own choices with our count give at least 5×10⁷ M☉ |
 
 **Explorations, with no verdict.** These are the entries for chat exploration (README section 8).
 
@@ -809,7 +809,7 @@ fallback is named in the row; if there is none, the label is "undetermined (data
 - *"Older than the disc"* (`gap_onezone`, `mod_amr`, `lit_discage`). Cannot be tested here: the files
   have no ages and no α abundances, and the argument rests on the chemical-evolution history of the
   proto-Galaxy, which no quantity in the files measures. The exploration shows where the metal-poor
-  stars lie in J_φ/J_tot against [M/H] next to the old-disc regime (T3), the picture R22's argument
+  stars lie in J<sub>φ</sub>/J<sub>tot</sub> against [M/H] next to the old-disc regime (T3), the picture R22's argument
   uses; it cannot order them in time.
 - *Proto-Galactic or accreted* (`gap_proto`). Cannot be tested here: R22 themselves do not
   distinguish early in-situ from early-accreted pieces, and the chemistry (α, Al, Mn) that might help is
@@ -841,7 +841,7 @@ The formal run finished on 2026-11-24 (three sessions from checkpoints, 23.3 h o
 - **T2b, shape: undetermined (checks failed).** The data prefer strong flattening (q = 0.40), but all
   100 mocks with q = 1 and a completeness that falls towards the plane also came out "flattened"
   (median q̂ 0.71). f₅ = 0.67 inherits T2a's undetermined label.
-- **T3, rotation:** net rotation below −2 (J_φ/J_tot = 0.125 [0.089, 0.157]); rotation dominated near −1
+- **T3, rotation:** net rotation below −2 (J<sub>φ</sub>/J<sub>tot</sub> = 0.125 [0.089, 0.157]); rotation dominated near −1
   (0.542 [0.534, 0.551]); a gradual transition (10–90% width 1.35 dex).
 - **T4: sensitive.** A +0.1 dex shift of all metallicities turns T3 (b) into "not rotation dominated";
   σ and the mass barely move.
@@ -853,32 +853,32 @@ The formal run finished on 2026-11-24 (three sessions from checkpoints, 23.3 h o
 - The labels recompute exactly, with no bug. The readings rest on weaker ground than they suggest:
   - T3 (a) tests the abstract, but R22's own Section III.3 says "starting already at [M/H]<−2 there is some,
     albeit small, net J_phi/J_tot", which is what we find.
-  - The Fig. 4 caption calls the R_GC < 4 kpc subset "the focus of our analysis", and R22's counts may
+  - The Fig. 4 caption calls the R<sub>GC</sub> < 4 kpc subset "the focus of our analysis", and R22's counts may
     refer to it (referee; only partly supported: the same caption gives ∼20,000 for the entire sample).
-  - The T4 flip is a threshold effect, enlarged because our J_φ/J_tot curve lies 0.1–0.2 below R22's
+  - The T4 flip is a threshold effect, enlarged because our J<sub>φ</sub>/J<sub>tot</sub> curve lies 0.1–0.2 below R22's
     numbers near −1.
   - a₅ is probably biased low by the selection of the kinematics file (49% of the stars, near side favoured).
 - R22's central numbers, the population's extent and "most within 5 kpc", stay undetermined. If the
   method's bias held near the data, σ would be about 3.2 kpc and f₅ about 0.51 (referee's estimate).
-- Follow-ups: T-069 (σ-calibrated T2 with a posterior-predictive check) and T-070 (the J_φ/J_tot curve and
+- Follow-ups: T-069 (σ-calibrated T2 with a posterior-predictive check) and T-070 (the J<sub>φ</sub>/J<sub>tot</sub> curve and
   the count definition).
 - In the Lean decomposition, `gap_pure` became `stat_pure` (R22 Section III.2: the low-[M/H] portion "is
   not severely contaminated by spurious [M/H] estimates"), so four gaps remain.
 
 *R22-CHK (T-070, 2026-11-29; README section 4.14 pre-registration, section 5 results, section 6 referee).* A
 set of descriptive checks of the two open questions; it changes no label.
-- **The J_φ/J_tot curve.** Ten pre-registered variants were compared with R22's quoted 0.25 at −1.5 and ∼0.9 at
+- **The J<sub>φ</sub>/J<sub>tot</sub> curve.** Ten pre-registered variants were compared with R22's quoted 0.25 at −1.5 and ∼0.9 at
   −0.8. Only V8, the median over all apocentres, matches both (0.275 and 0.897). R22's stated sample and
-  statistic (V0: 3 < R_apo < 7 kpc, mean) give 0.305 and 0.695. The referee (post hoc) points out three things:
+  statistic (V0: 3 < R<sub>apo</sub> < 7 kpc, mean) give 0.305 and 0.695. The referee (post hoc) points out three things:
   - V8 differs from R22's sample and statistic, and different mechanisms carry the two points;
   - point A is matched by almost every variant;
   - V8 misses narrowly R22's third number, "∼0.3 at [M/H]=−1.3" (Section III.3): −1.3 is a bin edge; the
     referee's value centred on −1.3 is 0.356–0.365 (referee), just outside the 0.05 tolerance.
   So "matched by V8" is not a physical explanation.
 - **The count definition.** Under the registered parallax convention (0.02 mas zero point, R0 = 8.2 kpc), an
-  R_GC < 4 kpc cut gives 15,612 (3D) or 20,065 (cylindrical) stars below −1.5. Neither is ∼18,000, so the subset
+  R<sub>GC</sub> < 4 kpc cut gives 15,612 (3D) or 20,065 (cylindrical) stars below −1.5. Neither is ∼18,000, so the subset
   label is "not supported". But the referee found (post hoc) that the file's own positions use d = 1/ϖ with no
-  zero point and astropy's R0 = 8.122 kpc, z_sun = 20.8 pc; under that convention the cylindrical count is
+  zero point and astropy's R0 = 8.122 kpc, z<sub>sun</sub> = 20.8 pc; under that convention the cylindrical count is
   18,077 (referee). Over zero points
   of 0–0.04 mas the counts span about 13.8k–21k (referee). The question is therefore undetermined by distance
   systematics. A forward-modelled count is registered as T-072.
@@ -890,7 +890,7 @@ earlier label.
 - **Labels (registered):**
   - σ: "different from 2.7 kpc (conditional: mock realism not established)";
   - f₅: "not most within 5 kpc (calibrated; statistical interval only) (conditional: …)";
-  - q: "undetermined (σ_q mismatch) (conditional: …)".
+  - q: "undetermined (σ<sub>q</sub> mismatch) (conditional: …)".
 - **Why:**
   - the mocks recover 2.21, 2.36, 2.50 and 2.62 kpc for σ = 2.7, 3.0, 3.3 and 3.6 kpc, and the data's 2.713 kpc lies
     beyond the grid, so the calibrated σ is "> 3.6 kpc" and the spherical f₅ is below 0.413;
@@ -915,7 +915,7 @@ footprint-matched closure test is T-095.
 *T2-PC (T-095, 2026-12-04; README section 4.19, section 5, section 6 referee).* The test repeated on the data's own
 footprint (|b| ≥ 5°), with the power law's input parameters tuned in up to four stages until the mocks' refitted
 parameters match the data's. Restricting the footprint alone raised the mocks' σ̂ from 2.06 to 2.29 kpc. Closure was
-not reached (the best stage misses only on the core radius r_c), so the registered reading is "undetermined (closure
+not reached (the best stage misses only on the core radius r<sub>c</sub>), so the registered reading is "undetermined (closure
 not reached)"; at the best stage's input the mocks give σ̂ 2.625 kpc [2.606, 2.651], 0.07 kpc (2.6%) below the data's
 2.695 ("σ̂ below the data"), and they still do not look like the data (latitude and colour distances 0.22 and 0.19).
 Post hoc (referee): that gap is comparable to or inside the known systematics (a parallax zero-point shift of
@@ -926,7 +926,7 @@ so T2b's slope should not be compared with literature slopes without a selection
 here; mocks placed on each data star's own sightline are left as an open question.
 
 *R22-FWD and R22-FWD-SC (T-072 and T-090, 2026-12-03; README sections 4.16-4.17, section 5, section 6 referee).*
-Forward-modelled counts of [M/H] < −1.5 stars within R_GC < 4 kpc, each star's posterior distance combining its parallax
+Forward-modelled counts of [M/H] < −1.5 stars within R<sub>GC</sub> < 4 kpc, each star's posterior distance combining its parallax
 error with a density model fitted to the data as a prior. With three densities fitted at a zero point of 0.02 mas and a
 wider sphere as a sensitivity bound, reused at 0 and 0.04 (R22-FWD), the four densities disagree ("undetermined (density)", 18,510-22,138). Refitted at each
 zero point (R22-FWD-SC), only a strongly flattened power law passes the calibration convention (its probability
@@ -945,7 +945,7 @@ stop here.
 | APOGEE | Apache Point Observatory Galactic Evolution Experiment, a high-resolution infrared spectroscopic survey (SDSS DR17) |
 | XGBoost | gradient-boosted decision trees, a machine-learning regression method; cannot extrapolate beyond its training labels |
 | parallax ϖ | apparent annual shift of a star, ϖ [mas] = 1/distance [kpc] |
-| action J_R, J_z, J_φ | orbit labels: radial and vertical excursions and angular momentum about the rotation axis |
+| action J<sub>R</sub>, J<sub>z</sub>, J<sub>φ</sub> | orbit labels: radial and vertical excursions and angular momentum about the rotation axis |
 | proto-Galaxy | the Milky Way's progenitor before the disc formed, built from early-merging clumps |
 | Aurora | name (Belokurov & Kravtsov 2022) for the old, kinematically hot, in-situ population that predates the disc |
 | Gaia-Sausage-Enceladus (GSE) | dwarf galaxy that merged with the Milky Way about 8–11 Gyr ago |
@@ -980,10 +980,10 @@ Newest first.
   of R22 stays possible but is neither supported nor refuted; the metallicity scale (±0.1 dex moves the count by about
   25-30%) matters more. Self-consistent priors are next (T-090).
 - 2026-12-01: T2-CAL (T-069) added to part 3: σ "different from 2.7 kpc", f₅ "not most within 5 kpc", q
-  "undetermined (σ_q mismatch)", all conditional because both posterior-predictive checks fail; the referee (post
+  "undetermined (σ<sub>q</sub> mismatch)", all conditional because both posterior-predictive checks fail; the referee (post
   hoc) points to the wrong model family (a single Gaussian). Follow-up T-076.
-- 2026-11-29: R22-CHK (T-070) added to part 3: the J_φ/J_tot curve is matched only by the median over all
-  apocentres (not a physical explanation, referee); the R_GC < 4 kpc subset label is "not supported", but
+- 2026-11-29: R22-CHK (T-070) added to part 3: the J<sub>φ</sub>/J<sub>tot</sub> curve is matched only by the median over all
+  apocentres (not a physical explanation, referee); the R<sub>GC</sub> < 4 kpc subset label is "not supported", but
   distance systematics decide it (18,077 under the file's own convention). Follow-up T-072.
 - 2026-11-29: the run's 9.9 MB provenance record is committed in a digested form (T-071, user's choice):
   `results/provenance.json` (146 kB) keeps every record and fingerprints the long source_id lists; the
@@ -1080,11 +1080,11 @@ Newest first.
 
 **用机器学习得到金属丰度。** R22 没有用物理恒星模型拟合 XP 光谱，而是训练了一个梯度提升决策树模型（**XGBoost**），去预测高分辨率红外巡天 **APOGEE**（阿帕奇点天文台银河系演化实验，Apache Point Observatory Galactic Evolution Experiment，SDSS 第 17 次数据发布）对同一批星测得的金属丰度（第 II.2 节、附录 A.1）：
 
-- 训练集："the *entire* SDSS DR17 APOGEE of giants with G_BP<15.5 (∼230,000 stars)"（G_BP < 15.5 的全部 SDSS DR17 APOGEE 巨星，约 230,000 颗），要求表面重力 log g < 3.5（只取巨星）；
+- 训练集："the *entire* SDSS DR17 APOGEE of giants with G<sub>BP</sub><15.5 (∼230,000 stars)"（G<sub>BP</sub> < 15.5 的全部 SDSS DR17 APOGEE 巨星，约 230,000 颗），要求表面重力 log g < 3.5（只取巨星）；
 - 输入：110 个 XP 系数；用 GaiaXPy 从 XP 光谱算出的合成窄带测光（Pristine、Strömgren、J-PLUS、SkyMapper 与 HST 色指数）；以及来自 ALLWISE（广域红外巡天探测器，Wide-field Infrared Survey Explorer 的星表）的红外星等 W1、W2；
-- 输出：[M/H]（以及有效温度 T_eff 与 log g，发布在 Zenodo）；
-- 精度：20 折交叉验证（cross-validation，表 1）对与所采用输入相符的表 1 一行（全部系数 + XP 色指数 + WISE）给出中位绝对误差 0.049 dex、均方根误差（root-mean-square error, RMSE）0.107 dex，但附录 A.1 说"this final configuration has slightly worse performance than the best configuration"（这一最终配置的表现比最好的配置略差），其 RMS 误差提示"a few more outliers"（多一些离群值）（而这一行在表 1 中 RMSE 最好）；与目标天区约 17,000 颗 APOGEE 星相比，在 −2.5 < [M/H] < 0.5 范围内"≲0.1 in the median"（中位数 ≲0.1），R22 称这"not a pure cross-validation"（不是纯粹的交叉验证），因为这些星在训练集中；与 LAMOST、GALAH 和 Gaia GSP-Spec 相比，均方根差（root-mean-square difference）约 0.1 dex（附录 A.2，图 8），"slight increase in scatter towards low [M/H]"（向低 [M/H] 弥散略有增大）；T_eff 与 APOGEE 的中位差为 32 K；
-- 消光：直到 A_K = 0.3（约 A_V ≈ 3 星等的目视消光），估计值"at a level of a few percent"（在百分之几的水平上）无偏。
+- 输出：[M/H]（以及有效温度 T<sub>eff</sub> 与 log g，发布在 Zenodo）；
+- 精度：20 折交叉验证（cross-validation，表 1）对与所采用输入相符的表 1 一行（全部系数 + XP 色指数 + WISE）给出中位绝对误差 0.049 dex、均方根误差（root-mean-square error, RMSE）0.107 dex，但附录 A.1 说"this final configuration has slightly worse performance than the best configuration"（这一最终配置的表现比最好的配置略差），其 RMS 误差提示"a few more outliers"（多一些离群值）（而这一行在表 1 中 RMSE 最好）；与目标天区约 17,000 颗 APOGEE 星相比，在 −2.5 < [M/H] < 0.5 范围内"≲0.1 in the median"（中位数 ≲0.1），R22 称这"not a pure cross-validation"（不是纯粹的交叉验证），因为这些星在训练集中；与 LAMOST、GALAH 和 Gaia GSP-Spec 相比，均方根差（root-mean-square difference）约 0.1 dex（附录 A.2，图 8），"slight increase in scatter towards low [M/H]"（向低 [M/H] 弥散略有增大）；T<sub>eff</sub> 与 APOGEE 的中位差为 32 K；
+- 消光：直到 A<sub>K</sub> = 0.3（约 A<sub>V</sub> ≈ 3 星等的目视消光），估计值"at a level of a few percent"（在百分之几的水平上）无偏。
 
 像 XGBoost 这样的树模型不能预测超出训练标签范围的值；R22 写道它"will not extrapolate [M/H] significantly beyond the APOGEE DR17 range"（不会显著外推到 APOGEE DR17 范围之外），并在第 IV 节写道"the APOGEE training set for XGBoost only extended to [M/H]=−2.5"（XGBoost 的 APOGEE 训练集只延伸到 [M/H] = −2.5）。论文没有说明训练集中有多少颗 [M/H] < −2 的星（未核实；APOGEE 中这类星很少），也没有单独给出贫金属端的误差。
 
@@ -1092,11 +1092,11 @@ Newest first.
 
 - 天区：|b| < 30° 且（l < 30° 或 l > 330°），即以银心为中心、银经 l 与银纬 b 方向各 60° 的方框（摘要中的"within 30°"指这个方框，不是圆锥）；
 - 颜色 1.0 < BP − RP < 3.5（偏红，即低温或受红化的星），亮度 phot_bp_mean_mag < 15.5，并且有 XP 光谱（has_xp_continuous）；
-- 距离与光度：`parallax < 1.`（视差小于 1 mas（毫角秒，milliarcsecond），即远于约 1 kpc）以及 `parallax < 100.*power(10.,0.2*(0.9 - (phot_g_mean_mag - 1.5*(bp_rp-1.))))`（视差以 mas 为单位）。第二个条件用一个经颜色改正、近似消红化（dereddened；这是我们的解读）的星等 G − 1.5(BP − RP − 1)，保留改正后比约 M_G = 0.9 更亮的星（高光度巨星，包括红团簇（red clump））。
+- 距离与光度：`parallax < 1.`（视差小于 1 mas（毫角秒，milliarcsecond），即远于约 1 kpc）以及 `parallax < 100.*power(10.,0.2*(0.9 - (phot_g_mean_mag - 1.5*(bp_rp-1.))))`（视差以 mas 为单位）。第二个条件用一个经颜色改正、近似消红化（dereddened；这是我们的解读）的星等 G − 1.5(BP − RP − 1)，保留改正后比约 M<sub>G</sub> = 0.9 更亮的星（高光度巨星，包括红团簇（red clump））。
 
 这"yields 2.1 million objects"（得到 210 万个天体）。约 2% 按一个合成色指数（m1）判据作为受红化的热星去除。结果是"[M/H] estimates for about 2 million giants toward the inner Galaxy, 1.58 million of which have RVS velocities, and 1.25 million have both RVS velocities and ϖ/σ_ϖ≥5"（约 200 万颗内银河系方向巨星的 [M/H] 估计，其中 158 万颗有 RVS 速度，125 万颗同时有 RVS 速度且 ϖ/σ_ϖ ≥ 5）（RVS：Gaia 的视向速度光谱仪，Radial Velocity Spectrometer；ϖ/σ_ϖ：视差除以其误差）。
 
-**轨道**（第 II.4 节）。对 125 万颗有视向速度（误差 δv_RVS < 5 km/s）且视差良好的星，R22 在一个四分量银河系引力势中积分轨道（Hernquist 核与核球、标长 2.6 kpc 标高 300 pc 的近似指数盘、NFW 暗晕），太阳处圆周速度 229 km/s，并用 galpy 中的"Stäckel 近似"（Stäckel fudge）计算**作用量**（action）。作用量是轨道的标签：J_R 度量径向偏移，J_z 度量竖直偏移，J_φ 是绕银河系转轴的角动量。R22 用比值 J_φ/J_tot，其中 J_tot = √(J_φ² + J_R² + J_z²)：沿类盘圆轨道运动的星接近 +1，无净转动的星接近 0（对不转动的族群取平均而言）。
+**轨道**（第 II.4 节）。对 125 万颗有视向速度（误差 δv<sub>RVS</sub> < 5 km/s）且视差良好的星，R22 在一个四分量银河系引力势中积分轨道（Hernquist 核与核球、标长 2.6 kpc 标高 300 pc 的近似指数盘、NFW 暗晕），太阳处圆周速度 229 km/s，并用 galpy 中的"Stäckel 近似"（Stäckel fudge）计算**作用量**（action）。作用量是轨道的标签：J<sub>R</sub> 度量径向偏移，J<sub>z</sub> 度量竖直偏移，J<sub>φ</sub> 是绕银河系转轴的角动量。R22 用比值 J<sub>φ</sub>/J<sub>tot</sub>，其中 J<sub>tot</sub> = √(J<sub>φ</sub>² + J<sub>R</sub>² + J<sub>z</sub>²)：沿类盘圆轨道运动的星接近 +1，无净转动的星接近 0（对不转动的族群取平均而言）。
 
 **公开文件。** Zenodo 记录 7035809（doi:10.5281/zenodo.7035809，R22 所引，应是概念 DOI；版本 v0.1 为 doi:10.5281/zenodo.7035810，2022 年 9 月 2 日，CC BY 4.0，作者 Andrae、Rix、Chandra、Price-Whelan）：`xp_gc_mh.csv`（98.5 MB，MD5 7257c98622573a4a625571fc973859c5），"XGBOOST-inferred temperatures, surface gravities, and metallicities for 1.5 million stars"（150 万颗星的 XGBoost 温度、表面重力与金属丰度）；`xp_gc_kinematics.csv`（115.3 MB，MD5 b220c27aacff1f2f03d5a1f2b5fca147），120 万颗有 Gaia DR3 视向速度的星的"Galactocentric coordinates, actions, and basic orbital parameters"（银心坐标、作用量与基本轨道参数）；合计 213.8 MB。两个文件都超过本项目 50 MB 的单次下载上限；用户于 2026-11-21 同意破例（计划 [`design/028-plan_*`](https://github.com/sudoghut/astrolab/blob/main/design/028-plan_m12-poor-old-heart-paper-study.md)）。文件的列在页面上没有说明，由研究读取。
 
@@ -1117,15 +1117,15 @@ Newest first.
 
 *粗略验算。* 假设（我们的假设）d log n/d[M/H] = 1 在我们外推的整个区间（−2 到 −1）都严格成立，那么每 0.5 dex，低于某金属丰度的星数增大 10^0.5 ≈ 3.2 倍。从 −1.5 以下的 18,000 颗出发，预计 −2 以下约 5,700 颗，−1 以下约 57,000 颗。−2 以下的">4,000"符合文中所说 −2 以下更陡的下降；−1 以下的"∼70,000"接近幂律，而"近 100,000"需要从 −1.5 到 −1 增大约 5.5 倍，比 R22 对该区间描述的斜率更陡。这是我们的算术，不是 R22 的。
 
-**第 3 步 · 它们在哪里？空间尺度**（第 III.1 节、图 2、3）。贫金属星太远，单颗星的距离不好：它们视差精度的中位数"only ϖ/σ_ϖ∼5"（只有约 5；全样本约 12；全样本中 1% 的视差为负）。所以 R22 没有逐颗把视差换成距离，而是假设一个模型（式 1）：恒星按银心距 R_GC 服从宽度为 σ_RGC 的**球对称高斯分布**（spherical Gaussian），每个方向、每个视差区间中预期的星数为 n(ϖ) = dΩ dϖ ϖ⁻⁴ ρ_Gauss(R(ϖ, l, b), σ_RGC)（ϖ⁻⁴ 把距离 1/ϖ 处的体积元换成视差区间）。用最大似然（maximum likelihood）拟合观测视差（含误差与 0.02 mas 的视差零点改正），对 [M/H] < −1.5 的星得到"an extent of σ_RGC∼2.7 kpc"（约 2.7 kpc 的尺度）。没有给出不确定度，没有尝试扁平形状，论文把尘埃、拥挤与视差误差的建模留作后续工作。
+**第 3 步 · 它们在哪里？空间尺度**（第 III.1 节、图 2、3）。贫金属星太远，单颗星的距离不好：它们视差精度的中位数"only ϖ/σ_ϖ∼5"（只有约 5；全样本约 12；全样本中 1% 的视差为负）。所以 R22 没有逐颗把视差换成距离，而是假设一个模型（式 1）：恒星按银心距 R<sub>GC</sub> 服从宽度为 σ<sub>RGC</sub> 的**球对称高斯分布**（spherical Gaussian），每个方向、每个视差区间中预期的星数为 n(ϖ) = dΩ dϖ ϖ⁻⁴ ρ<sub>Gauss</sub>(R(ϖ, l, b), σ<sub>RGC</sub>)（ϖ⁻⁴ 把距离 1/ϖ 处的体积元换成视差区间）。用最大似然（maximum likelihood）拟合观测视差（含误差与 0.02 mas 的视差零点改正），对 [M/H] < −1.5 的星得到"an extent of σ<sub>RGC</sub>∼2.7 kpc"（约 2.7 kpc 的尺度）。没有给出不确定度，没有尝试扁平形状，论文把尘埃、拥挤与视差误差的建模留作后续工作。
 
 *粗略验算。* 从 8.2–8.5 kpc 处看，σ = 2.7 kpc 张角 ≈18°（精确为 17.6–18.2°，arctan(2.7 kpc/R0)）；R22 写的是 18°（第 III.1 节）。离银心 30° 的视场边缘在投影上距银心 4.7–4.9 kpc，不到 2σ，所以模型必须考虑视场边界（它通过对观测方向的 dΩ 考虑了）。σ = 2.7 kpc 的三维高斯把 47% 的星放在离银心 4 kpc 以内、67% 放在 5 kpc 以内，与总结中的"most stars are within 5 kpc of the Galactic center"（大多数星在离银心 5 kpc 以内）一致。
 
-**第 4 步 · 质量多大？**（第 III.2 节）。计数的只是高光度巨星；它们代表多少恒星质量需要一个模板族群。R22 用球状星团（globular cluster）M4（一个古老、贫金属的星团）：其半质量半径（half-mass radius）6′ 以外约有 35 颗 M_G < 0.5 的巨星，总质量 7×10⁴ M☉，这"implies one giant (at M_G<0.5) per 800 M☉ of total stellar population mass"（意味着每 800 M☉ 的恒星总质量有一颗 M_G < 0.5 的巨星）。照此计算，[M/H] < −1.5 的星代表 M_tot ∼ 2×10⁷ M☉。拥挤与尘埃会遮住恒星，所以 R22 乘上"a conservative estimate"（保守估计）2.5 倍，给出下限 M_tot ≳ 5×10⁷ M☉（摘要与第 III.2 节）。总结更进一步："manifest dust obscuration implies a large correction"（明显的尘埃遮挡意味着很大的改正），提示 M* ≳ 10⁸ M☉。
+**第 4 步 · 质量多大？**（第 III.2 节）。计数的只是高光度巨星；它们代表多少恒星质量需要一个模板族群。R22 用球状星团（globular cluster）M4（一个古老、贫金属的星团）：其半质量半径（half-mass radius）6′ 以外约有 35 颗 M<sub>G</sub> < 0.5 的巨星，总质量 7×10⁴ M☉，这"implies one giant (at M<sub>G</sub><0.5) per 800 M☉ of total stellar population mass"（意味着每 800 M☉ 的恒星总质量有一颗 M<sub>G</sub> < 0.5 的巨星）。照此计算，[M/H] < −1.5 的星代表 M<sub>tot</sub> ∼ 2×10⁷ M☉。拥挤与尘埃会遮住恒星，所以 R22 乘上"a conservative estimate"（保守估计）2.5 倍，给出下限 M<sub>tot</sub> ≳ 5×10⁷ M☉（摘要与第 III.2 节）。总结更进一步："manifest dust obscuration implies a large correction"（明显的尘埃遮挡意味着很大的改正），提示 M* ≳ 10⁸ M☉。
 
-*粗略验算。* 18,000–20,000 颗巨星 × 800 M☉ = 1.4–1.6×10⁷ M☉，取整为 2×10⁷（样本计数包括比 M_G = 0.5 暗、直到经颜色改正（近似消红化，我们的解读）的 M_G ≈ 0.9 的星，所以模板与样本截断并不完全一致）。我们无法用所引的数字复现每颗巨星对应的质量：假设 M4 一半的质量在半质量半径以外，那里的 35 颗巨星给出每颗约 3.5×10⁴/35 ≈ 1,000 M☉（若用全部质量则 7×10⁴/35 = 2,000），不是 800。R22 没有给出中间步骤，所以这是所引数字之间一个尚未解决的不符，而不是换算有误的证据（我们的算术与假设；未核对 PDF 与期刊版）。
+*粗略验算。* 18,000–20,000 颗巨星 × 800 M☉ = 1.4–1.6×10⁷ M☉，取整为 2×10⁷（样本计数包括比 M<sub>G</sub> = 0.5 暗、直到经颜色改正（近似消红化，我们的解读）的 M<sub>G</sub> ≈ 0.9 的星，所以模板与样本截断并不完全一致）。我们无法用所引的数字复现每颗巨星对应的质量：假设 M4 一半的质量在半质量半径以外，那里的 35 颗巨星给出每颗约 3.5×10⁴/35 ≈ 1,000 M☉（若用全部质量则 7×10⁴/35 = 2,000），不是 800。R22 没有给出中间步骤，所以这是所引数字之间一个尚未解决的不符，而不是换算有误的证据（我们的算术与假设；未核对 PDF 与期刊版）。
 
-**第 5 步 · 它们怎样运动？**（第 III.3 节、图 5、6）。大多数贫金属星处在热的偏心轨道上（偏心率（eccentricity）从约 0.1 到 0.8 几乎均匀分布），并留在内银河系（平均远心距（apocentre）⟨R_apo⟩ ≈ 4 kpc，第 III.3 节；总结第 IV 节："most stars have apocenters of less than 5 kpc"，大多数星的远心距小于 5 kpc）。另有一群 e ≥ 0.75、R_apo ≳ 10 kpc 的星被认定为正经过近心点（pericentre）的盖亚–香肠–恩克拉多斯（Gaia-Sausage-Enceladus, GSE）并合碎片；R22 没有定量估计这种混入。转动量 J_φ/J_tot 随金属丰度上升：摘要说"Stars with [M/H]<−2 show no net rotation"（[M/H] < −2 的星没有净转动），"those with [M/H]∼−1 are rotation dominated"（[M/H] ∼ −1 的星以转动为主）；第 III.3 节更谨慎（"starting already at [M/H]<−2 there is some, albeit small, net" rotation，即从 [M/H] < −2 开始就已有一些虽小的净转动），给出 [M/H] = −1.3 时 J_φ/J_tot ≈ 0.3，并在 −0.7 附近趋平；总结给出 [M/H] = −1.5 时 0.25、−0.8 时 ≈0.9。
+**第 5 步 · 它们怎样运动？**（第 III.3 节、图 5、6）。大多数贫金属星处在热的偏心轨道上（偏心率（eccentricity）从约 0.1 到 0.8 几乎均匀分布），并留在内银河系（平均远心距（apocentre）⟨R<sub>apo</sub>⟩ ≈ 4 kpc，第 III.3 节；总结第 IV 节："most stars have apocenters of less than 5 kpc"，大多数星的远心距小于 5 kpc）。另有一群 e ≥ 0.75、R<sub>apo</sub> ≳ 10 kpc 的星被认定为正经过近心点（pericentre）的盖亚–香肠–恩克拉多斯（Gaia-Sausage-Enceladus, GSE）并合碎片；R22 没有定量估计这种混入。转动量 J<sub>φ</sub>/J<sub>tot</sub> 随金属丰度上升：摘要说"Stars with [M/H]<−2 show no net rotation"（[M/H] < −2 的星没有净转动），"those with [M/H]∼−1 are rotation dominated"（[M/H] ∼ −1 的星以转动为主）；第 III.3 节更谨慎（"starting already at [M/H]<−2 there is some, albeit small, net" rotation，即从 [M/H] < −2 开始就已有一些虽小的净转动），给出 [M/H] = −1.3 时 J<sub>φ</sub>/J<sub>tot</sub> ≈ 0.3，并在 −0.7 附近趋平；总结给出 [M/H] = −1.5 时 0.25、−0.8 时 ≈0.9。
 
 **第 6 步 · 化学**（第 III.4 节、图 7）。对 APOGEE DR17 中的子样本，[α/Fe]、[Al/Fe] 与 [Mg/Mn]（α 元素由大质量恒星快速产生，相对于铁的丰度；以及用来区分银河系内诞生与吸积来的恒星的比值）表明：大多数低偏心率、[M/H] < −1 的星是 α 增丰（α-enhanced）的，即形成于快速增丰的气体；而在高偏心率处出现一条大远心距的低 α 序列（类似 GSE）。R22 指出这一判据"more ambiguous at low metallicity"（在低金属丰度时更含糊）。
 
@@ -1135,7 +1135,7 @@ Newest first.
 
 #### 1.4 结论与把握程度
 
-摘要：Gaia XP 数据在内银河系揭示了"an extensive, ancient, and metal-poor population"（一个延展、古老、贫金属的族群）：∼18,000 颗 −2.7 < [M/H] < −1.5 的星，代表 ≳5×10⁷ M☉ 的恒星，空间高斯尺度 σ ≈ 2.7 kpc；最贫金属的（[M/H] < −2）没有净转动，[M/H] ∼ −1 的以转动为主；"These central, metal-poor stars most likely predate the oldest part of the disk (τ_age≈12.5 Gyrs), which implies that they formed at z≳5"（这些中心的贫金属星很可能早于盘最老的部分（τ_age ≈ 12.5 Gyr），这意味着它们形成于 z ≳ 5）。总结（第 IV 节）称之为"the most ancient proto-Galactic component of our Galaxy"（我们银河系最古老的原银河系成分）；第 III.4 节把它与 Belokurov 和 Kravtsov 的"曙光"等同。总结论证：局限在太阳圆以内（R_GC < R☉）"against an origin through accretion from a once-distant satellite"（不支持来自一个曾经遥远的卫星星系的吸积起源）：如此低 [M/H] 下如此多强 α 增丰的恒星质量"are most likely to occur at the center of a (eventually) quite massive halo"（最可能出现在一个（最终）相当大质量的晕的中心），而不是低质量卫星星系中。由于所提出的 Heracles/Kraken/Koala 并合碎片与原银河系"曙光"的化学"virtually indistinguishable in all chemical spaces"（在所有化学空间中几乎无法区分），R22（第 III.4 节）认为他们的图景"appears to obviate the need for an ex-situ merger"（似乎无需这样一次异位并合），并补充："This does not necessarily imply that these mergers did not occur"（这并不一定意味着这些并合没有发生。）他们不声称发现了新成分："The results presented here are by no means a new distinct stellar component"（这里给出的结果绝不是一个新的独立恒星成分）。
+摘要：Gaia XP 数据在内银河系揭示了"an extensive, ancient, and metal-poor population"（一个延展、古老、贫金属的族群）：∼18,000 颗 −2.7 < [M/H] < −1.5 的星，代表 ≳5×10⁷ M☉ 的恒星，空间高斯尺度 σ ≈ 2.7 kpc；最贫金属的（[M/H] < −2）没有净转动，[M/H] ∼ −1 的以转动为主；"These central, metal-poor stars most likely predate the oldest part of the disk (τ<sub>age</sub>≈12.5 Gyrs), which implies that they formed at z≳5"（这些中心的贫金属星很可能早于盘最老的部分（τ<sub>age</sub> ≈ 12.5 Gyr），这意味着它们形成于 z ≳ 5）。总结（第 IV 节）称之为"the most ancient proto-Galactic component of our Galaxy"（我们银河系最古老的原银河系成分）；第 III.4 节把它与 Belokurov 和 Kravtsov 的"曙光"等同。总结论证：局限在太阳圆以内（R<sub>GC</sub> < R☉）"against an origin through accretion from a once-distant satellite"（不支持来自一个曾经遥远的卫星星系的吸积起源）：如此低 [M/H] 下如此多强 α 增丰的恒星质量"are most likely to occur at the center of a (eventually) quite massive halo"（最可能出现在一个（最终）相当大质量的晕的中心），而不是低质量卫星星系中。由于所提出的 Heracles/Kraken/Koala 并合碎片与原银河系"曙光"的化学"virtually indistinguishable in all chemical spaces"（在所有化学空间中几乎无法区分），R22（第 III.4 节）认为他们的图景"appears to obviate the need for an ex-situ merger"（似乎无需这样一次异位并合），并补充："This does not necessarily imply that these mergers did not occur"（这并不一定意味着这些并合没有发生。）他们不声称发现了新成分："The results presented here are by no means a new distinct stellar component"（这里给出的结果绝不是一个新的独立恒星成分）。
 
 作者给出的注意事项（总结第 IV 节称分析"in many ways preliminary"，在很多方面是初步的）：
 
@@ -1162,7 +1162,7 @@ Newest first.
 - *计数被高估*：[M/H] < −1.5 的星中有相当一部分是 XP 金属丰度被低估的较富金属星（例如由于尘埃或拥挤），这样族群更小、质量更轻。对 XP 选出的子样本做独立光谱观测可以检验。
 - *尺度不同*：把尘埃、拥挤与视场边界建模，或允许扁平形状之后，贫金属星也许不是一个紧凑的 2.7 kpc 球。Kurbatov 等 2024（arXiv:2410.22250，"The realm of Aurora"，投稿 MNRAS；已核实摘要）用 Gaia 选择函数（selection function）为 r ∼ 1 到 18 kpc、[M/H] < −1.3 的 Gaia XP 巨星建模：单分量有核幂律拟合给出"a vertical flattening of ∼0.5 and a slope −3.4"（竖直扁率约 0.5、斜率 −3.4），双分量模型更好，GSE 碎片与"曙光"在太阳附近大致各占一半，但"Aurora dominates the inner halo with a steeper power-law index of −4.5"（曙光以更陡的 −4.5 幂律指数主导内晕）。这支持"曙光"向中心集中，但它是扁的，不是球形（Rix 是合作者）。
 - *这些星并非都是老的或原位的*：如果内银河系贫金属族群混有早期小卫星星系的碎片，"早于盘"与"非吸积"就会减弱。Ardern-Arentsen 等 2024（PIGS VIII，arXiv:2312.03847，已被 MNRAS 接受；已核实摘要）对 13,235 颗星做了光谱观测，发现约 60% 的极贫金属（very metal-poor, VMP，[Fe/H] < −2.0）星留在 5 kpc 以内；转动在 [Fe/H] = −1.0 到 −2.0 之间下降，但"constant for VMP stars (at ∼ 40 km/s)"（对极贫金属星保持不变，约 40 km/s）（所以极贫金属的内区星确有一些转动）；并初步（tentatively）提出两个类球（spheroidal）成分：一个较富金属、更集中、转得更快（盘形成之前的原位星或大的构建块），一个较贫金属、更延展、转得更慢（较小的吸积星系）。
-- *转动加速并非看上去那样*：Viswanathan 等 2025（arXiv:2411.12165，A&A 703, A183；已核实摘要）用 Gaia DR3 巨星发现，贫金属高 α 盘在 [M/H] ∼ −1.7 到 −1.0 之间"gradually spins up"（逐渐转快），"a slow, monotonic spin-up phase rather than a rapid, dramatic spin-up"（是缓慢、单调的转快阶段，而不是）在 [M/H] ∼ −1.0 处"as previously inferred"（如以前推断的）快速、剧烈的转快（摘要没有说"以前"指谁；未核实是否指 R22）。R22 上升的 J_φ/J_tot 与逐渐上升相容；对转变的解释不同。
+- *转动加速并非看上去那样*：Viswanathan 等 2025（arXiv:2411.12165，A&A 703, A183；已核实摘要）用 Gaia DR3 巨星发现，贫金属高 α 盘在 [M/H] ∼ −1.7 到 −1.0 之间"gradually spins up"（逐渐转快），"a slow, monotonic spin-up phase rather than a rapid, dramatic spin-up"（是缓慢、单调的转快阶段，而不是）在 [M/H] ∼ −1.0 处"as previously inferred"（如以前推断的）快速、剧烈的转快（摘要没有说"以前"指谁；未核实是否指 R22）。R22 上升的 J<sub>φ</sub>/J<sub>tot</sub> 与逐渐上升相容；对转变的解释不同。
 - *金属丰度尾巴由方法塑造*：Chen 等 2025（arXiv:2511.18901，"The dawn is quiet II"，Open Journal of Astrophysics；已核实摘要）比较了十个 Gaia XP 金属丰度星表在 −3 < [Fe/H] < −2 的部分，发现每个星表都是"single-slope exponential tail"（单一斜率的指数尾巴），但斜率 k ≈ 0.6–2.0，并把它们转换成非常不同的早期气体库（k ≈ 0.6 时 ≳10⁹ M☉；最佳拟合 k ≈ 1.0，10⁸–10⁹ M☉）。星表之间的差别表明 XP 金属丰度的极贫金属端依赖于星表。他们的样本是否覆盖内银河系未核实（只读了摘要）。
 
 这些论文都没有推翻 R22 的主要观点，即存在一个古老、贫金属、向中心集中的族群；它们细化了它的形状（扁平、幂律）、转动（在最低金属丰度处小而非零；逐渐转快）及其可能的吸积成分。
@@ -1175,7 +1175,7 @@ Newest first.
 
 A. XP 金属丰度精确到约 0.1 dex；[缺口] 贫金属尾巴没有被 [M/H] 被低估的较富金属星主导；精确而纯净的选择是真实的（标准知识）⇒ 计数的贫金属星是真实的。
 B. 约 18,000 颗这样的星；球状星团 M4 给出每 800 M☉ 一颗巨星；[缺口] 这一换算适用于本样本 ⇒ 照此计算约 2×10⁷ M☉；拥挤与尘埃使样本不完整，乘以"保守的"2.5 倍 ⇒ **至少约 5×10⁷ M☉**。
-C. 用球对称高斯拟合视差得到 σ_RGC ≈ 2.7 kpc；[缺口] 拟合没有被它未建模的选择（尘埃、拥挤、视场边界、星等截断）扭曲 ⇒ **大多数星在离银心 5 kpc 以内**。
+C. 用球对称高斯拟合视差得到 σ<sub>RGC</sub> ≈ 2.7 kpc；[缺口] 拟合没有被它未建模的选择（尘埃、拥挤、视场边界、星等截断）扭曲 ⇒ **大多数星在离银心 5 kpc 以内**。
 D. 供环节 F 使用的数据：[M/H] = −2 以下没有净转动，−1 附近以转动为主；大多数远心距小于 5 kpc；绝大多数 α 增丰。
 E. 老盘的金属丰度分布在 [M/H] = −1 以下急剧下降；[缺口] 贫金属星与老盘属于同一个化学上相连的系统；在这样一个系统中金属丰度随时间上升（标准知识）⇒ 贫金属族群的大部分早于最老的盘；最老的盘星约 12.5 Gyr ⇒ **形成于 ≳12.5 Gyr 以前，z ≳ 5**。
 F. 局限在中心不支持来自曾经遥远的卫星星系；α 增丰支持在深引力势阱中快速增丰；[缺口] 再加上质量、年龄与转动趋势，这使该族群成为**最古老的原银河系成分**：其主体形成于很早并合的主要团块之中或与之一同形成；不排除较晚并合的卫星星系的贡献。
@@ -1227,15 +1227,15 @@ have t : v.TailReal := p .mod_tail (p .stat_prec) (p .stat_pure)
 
 #### 2.2 环节 B · 多少颗星、多少质量
 
-*概述。* −1.5 以下计数约 18,000 颗（第 III.2 节；图 4 与第 IV 节约 20,000）。一个模板把高光度巨星换算成恒星总质量：在 M4 中，每 800 M☉ 有一颗 M_G < 0.5 的巨星。照此计算约 2×10⁷ M☉；样本在拥挤天区与尘埃后面不完整，"保守的"2.5 倍给出下限 ≳5×10⁷ M☉。
+*概述。* −1.5 以下计数约 18,000 颗（第 III.2 节；图 4 与第 IV 节约 20,000）。一个模板把高光度巨星换算成恒星总质量：在 M4 中，每 800 M☉ 有一颗 M<sub>G</sub> < 0.5 的巨星。照此计算约 2×10⁷ M☉；样本在拥挤天区与尘埃后面不完整，"保守的"2.5 倍给出下限 ≳5×10⁷ M☉。
 
 **前提。**
 
 | 前提（Lean 构造子） | 标签 | 出处性质 | 论文出处 |
 |---|---|---|---|
 | `obs_count`：约 18,000 颗 [M/H] < −1.5 的星 | OBS | stated: "that includes ∼18,000 stars" | 摘要（第 III.2 节；图 4 与第 IV 节：∼20,000） |
-| `mod_m4`：M4 中每 800 M☉ 一颗巨星（M_G < 0.5） | MOD | stated: "per 800 M⊙ of total stellar population mass" | 第 III.2 节 |
-| `gap_template`：M4 的换算适用于本样本 | GAP | reconstructed | 样本截断在经颜色改正的 M_G ≈ 0.9，不是 0.5；800 M☉ 不能由所引的 M4 数字复现；计数包括 R22 认定为正经过近心点的 GSE 星，没有去除；合计影响最多约 2 倍 |
+| `mod_m4`：M4 中每 800 M☉ 一颗巨星（M<sub>G</sub> < 0.5） | MOD | stated: "per 800 M⊙ of total stellar population mass" | 第 III.2 节 |
+| `gap_template`：M4 的换算适用于本样本 | GAP | reconstructed | 样本截断在经颜色改正的 M<sub>G</sub> ≈ 0.9，不是 0.5；800 M☉ 不能由所引的 M4 数字复现；计数包括 R22 认定为正经过近心点的 GSE 星，没有去除；合计影响最多约 2 倍 |
 | `mod_face`：真实的尾巴 + 计数 + M4 比值（+ 模板）⇒ 照此计算约 2×10⁷ M☉ | MOD | stated: "At face value, this implies" | 第 III.2 节 |
 | `obs_incomplete`：拥挤天区缺少 XP 光谱，尘埃遮住恒星 | OBS | stated: "But this does not account for the incompleteness of XP spectra in very crowded fields" | 第 III.2 节 |
 | `mod_corr`：照此计算的质量 + 不完整 ⇒ ≳5×10⁷ M☉ | MOD | stated: "A conservative estimate of these effects is a factor of 2.5, leading us to a lower limit on the mass of" | 第 III.2 节 |
@@ -1245,7 +1245,7 @@ have t : v.TailReal := p .mod_tail (p .stat_prec) (p .stat_pure)
 | 替代解释 | 由哪个前提排除 | 论文是否明确排除？ |
 |---|---|---|
 | 计数被污染抬高（环节 A） | `mod_face` 需要 `TailReal` | 否 |
-| 计数包括途经内银河系的 GSE 星或外晕星 | `gap_template` | 否：e ≥ 0.75、R_apo ≳ 10 kpc 的一群被认出（第 III.3 节），但没有从计数中去除 |
+| 计数包括途经内银河系的 GSE 星或外晕星 | `gap_template` | 否：e ≥ 0.75、R<sub>apo</sub> ≳ 10 kpc 的一群被认出（第 III.3 节），但没有从计数中去除 |
 | 光度范围或族群（年龄、质量函数）与 M4 不同 | `gap_template` | 否 |
 | 不完整改正因子小于 2.5 | `mod_corr` | 称为"保守"，没有推导 |
 
@@ -1256,18 +1256,18 @@ have fm : v.FaceMass := p .mod_face t (p .obs_count) (p .mod_m4) (p .gap_templat
 have m : v.Massive := p .mod_corr fm (p .obs_incomplete)
 ```
 
-**评析。** 三个数字相乘，每个都有软肋。计数在各节之间不同（18,000 或 20,000）。每颗巨星 800 M☉ 的换算不能由所引的 M4 数字推出（半质量半径以外 35 颗巨星、总质量 7×10⁴ M☉；半径以外一半质量给出每颗约 1,000 M☉，全部质量约 2,000），而样本包括比模板 M_G = 0.5 更暗的巨星，这应当降低每颗计数巨星对应的质量；两者部分抵消，论文没有讨论。2.5 倍被称为保守，没有推导，总结走得更远（M* ≳ 10⁸ M☉）。只有在计数没有被污染抬高时，下限才是下限：污染与不完整方向相反，只改正了其中之一。10⁷–10⁸ M☉ 的量级对这一切都稳健；两者之间的倍数则不然。
+**评析。** 三个数字相乘，每个都有软肋。计数在各节之间不同（18,000 或 20,000）。每颗巨星 800 M☉ 的换算不能由所引的 M4 数字推出（半质量半径以外 35 颗巨星、总质量 7×10⁴ M☉；半径以外一半质量给出每颗约 1,000 M☉，全部质量约 2,000），而样本包括比模板 M<sub>G</sub> = 0.5 更暗的巨星，这应当降低每颗计数巨星对应的质量；两者部分抵消，论文没有讨论。2.5 倍被称为保守，没有推导，总结走得更远（M* ≳ 10⁸ M☉）。只有在计数没有被污染抬高时，下限才是下限：污染与不完整方向相反，只改正了其中之一。10⁷–10⁸ M☉ 的量级对这一切都稳健；两者之间的倍数则不然。
 
 #### 2.3 环节 C · 向中心集中
 
-*概述。* 这些星的视差精度约为 5，R22 不画单颗星的距离图，而是用最大似然对视差拟合一个按银心距的球对称高斯分布（式 1），得到 σ_RGC ≈ 2.7 kpc；总结把这转述为"most stars are within 5 kpc of the Galactic center"（大多数星在离银心 5 kpc 以内）。
+*概述。* 这些星的视差精度约为 5，R22 不画单颗星的距离图，而是用最大似然对视差拟合一个按银心距的球对称高斯分布（式 1），得到 σ<sub>RGC</sub> ≈ 2.7 kpc；总结把这转述为"most stars are within 5 kpc of the Galactic center"（大多数星在离银心 5 kpc 以内）。
 
 **前提。**
 
 | 前提（Lean 构造子） | 标签 | 出处性质 | 论文出处 |
 |---|---|---|---|
-| `mod_sph`：三维分布是按 R_GC 的球对称高斯 | MOD | stated: "We assume that the 3D distribution is a spherical Gaussian as a function of Galactocentric radius" | 第 III.1 节，式 1 |
-| `stat_sigma`：最大似然拟合给出 σ_RGC ≈ 2.7 kpc | STAT | stated: "We find that the maximum likelihood of the observed parallaxes (and their uncertainties) for the" | 第 III.1 节（后接 "[M/H]<−1.5 stars implies an extent of σ_RGC∼2.7 kpc"；无不确定度） |
+| `mod_sph`：三维分布是按 R<sub>GC</sub> 的球对称高斯 | MOD | stated: "We assume that the 3D distribution is a spherical Gaussian as a function of Galactocentric radius" | 第 III.1 节，式 1 |
+| `stat_sigma`：最大似然拟合给出 σ<sub>RGC</sub> ≈ 2.7 kpc | STAT | stated: "We find that the maximum likelihood of the observed parallaxes (and their uncertainties) for the" | 第 III.1 节（后接 "[M/H]<−1.5 stars implies an extent of σ<sub>RGC</sub>∼2.7 kpc"；无不确定度） |
 | `gap_sel`：拟合没有被它未建模的选择扭曲 | GAP | reconstructed | R22 第 IV 节（需要"modeled quantitatively"）；Kurbatov 等 2024，arXiv:2410.22250 |
 | `mod_central`：真实的尾巴 + 模型 + 拟合（+ 选择）⇒ 大多数星在 5 kpc 以内 | MOD | stated: "the parallax distribution implies that most stars are within 5 kpc of the Galactic center" | 第 IV 节（图 3） |
 
@@ -1290,15 +1290,15 @@ have c : v.Central := p .mod_central t (p .mod_sph) (p .stat_sigma) (p .gap_sel)
 
 #### 2.4 环节 D · 运动学与化学（环节 F 的数据）
 
-*概述。* 对约 125 万颗有 RVS 速度且视差良好的星，R22 计算了轨道。贫金属星处在留在约 5 kpc 以内的热轨道上；转动量 J_φ/J_tot 随金属丰度上升，从 −2 以下没有净转动到 −1 附近以转动为主。在 APOGEE 子样本中，−1.5 以下的星绝大多数 α 增丰。
+*概述。* 对约 125 万颗有 RVS 速度且视差良好的星，R22 计算了轨道。贫金属星处在留在约 5 kpc 以内的热轨道上；转动量 J<sub>φ</sub>/J<sub>tot</sub> 随金属丰度上升，从 −2 以下没有净转动到 −1 附近以转动为主。在 APOGEE 子样本中，−1.5 以下的星绝大多数 α 增丰。
 
 **前提。**
 
 | 前提（Lean 构造子） | 标签 | 出处性质 | 论文出处 |
 |---|---|---|---|
 | `stat_norot`：[M/H] < −2 没有净转动 | STAT | stated: "show no net rotation, whereas those with" | 摘要（第 III.3 节："some, albeit small, net" rotation，−2 以下已有一些虽小的净转动） |
-| `stat_spin`：[M/H] ≈ −1 附近以转动为主 | STAT | stated: "are rotation dominated" | 摘要（J_φ/J_tot 在 −1.3 时 ≈ 0.3，III.3；−1.5 时 0.25、−0.8 时 ≈0.9，IV） |
-| `stat_apo`：大多数远心距小于 5 kpc | STAT | stated: "most stars have apocenters of less than 5 kpc" | 第 IV 节（⟨R_apo⟩ ≈ 4 kpc，III.3） |
+| `stat_spin`：[M/H] ≈ −1 附近以转动为主 | STAT | stated: "are rotation dominated" | 摘要（J<sub>φ</sub>/J<sub>tot</sub> 在 −1.3 时 ≈ 0.3，III.3；−1.5 时 0.25、−0.8 时 ≈0.9，IV） |
+| `stat_apo`：大多数远心距小于 5 kpc | STAT | stated: "most stars have apocenters of less than 5 kpc" | 第 IV 节（⟨R<sub>apo</sub>⟩ ≈ 4 kpc，III.3） |
 | `stat_alpha`：−1.5 以下的星绝大多数 α 增丰 | STAT | stated: "are distinctly α-enhanced, arguing for rapid enrichment in a deep potential well" | 第 IV 节（APOGEE DR17 子样本；推理部分是 `mod_deepwell`） |
 
 **竞争解释。**
@@ -1308,7 +1308,7 @@ have c : v.Central := p .mod_central t (p .mod_sph) (p .stat_sigma) (p .gap_sel)
 | 极贫金属的内区星确实在转动（约 40 km/s） | `stat_norot` | 否；R22 自己的第 III.3 节说"some, albeit small"；Ardern-Arentsen 等 2024 |
 | RVS 子样本（更亮、更近）不能代表贫金属族群 | （未编码） | 否 |
 | 远心距被距离误差影响 | `stat_apo` | 提到了（偏高，第 III.3 节），这使"< 5 kpc"偏保守 |
-| 正经过近心点的 GSE 星污染内区样本 | （未编码；进入 `gap_proto`） | 部分：认出了 e ≥ 0.75、R_apo ≳ 10 kpc 的星，未定量 |
+| 正经过近心点的 GSE 星污染内区样本 | （未编码；进入 `gap_proto`） | 部分：认出了 e ≥ 0.75、R<sub>apo</sub> ≳ 10 kpc 的星，未定量 |
 
 **评析。** 这四条是数据，不是推理，按数据编码。两点说明。"没有净转动"（摘要）比论文正文更强（III.3：−2 以下已有小的转动）；后来的光谱巡天发现极贫金属内区星的转动恒为约 40 km/s。对原银河系论证而言，缓慢而非零的转动影响不大；对在某一金属丰度处急剧"转快"的说法则有影响（Viswanathan 等 2025 发现从 −1.7 到 −1.0 逐渐转快）。
 
@@ -1381,7 +1381,7 @@ exact ⟨m, c, a, pg⟩
 
 - **内部不一致**（第一部分 1.4）：计数（−1.5 以下 18,000 或 20,000；−2 以下 >4,000 或 ∼5,000；−1 以下近 100,000 或 ∼70,000）、样本量（150 万到 210 万）、质量（≳5×10⁷ 或 ≳10⁸ M☉）、表 1 与正文。它们不改变逻辑，没有编码；第三部分可以用公开文件重新计数。
 - **−2.5 附近的 [M/H] 下限**（第 IV 节）及其与训练范围的关系：属于尾巴形状的性质，在环节 A 中讨论。
-- **转动趋势的确切形式**（各金属丰度的 J_φ/J_tot 值）：只编码了两端（−2 以下无转动，−1 附近以转动为主）。
+- **转动趋势的确切形式**（各金属丰度的 J<sub>φ</sub>/J<sub>tot</sub> 值）：只编码了两端（−2 以下无转动，−1 附近以转动为主）。
 - **"Not a new distinct stellar component"**（不是一个新的独立成分）：R22 把这个核心等同于 Belokurov 与 Kravtsov 的"曙光"束缚最紧的核心；这一命名属于 `gap_proto` 的解释。
 
 #### 2.8 Lean 检查发现的问题
@@ -1392,7 +1392,7 @@ exact ⟨m, c, a, pg⟩
 4. **排序。** 纯度（`stat_pure`，有陈述但没有数字）仍最重要，因为它影响一切；缺口中首先是 `gap_onezone`（年龄是论文的标题结论）；`gap_proto` 主要是解释性的；`gap_sel` 对 σ ≈ 2.7 kpc 这个数字的影响大于对定性集中度的影响；`gap_template` 影响质量最多约 2 倍。
 5. **在本编码中 25 个前提都是必要的**，没有多余的（每个都在单一链条上）。环节 D 的四条事实只通过解释性步骤（`mod_confined`、`mod_deepwell`、`gap_proto`）才是必要的。
 6. **相容性**（`consistent`）在这里分量很弱：没有否定形式的前提，全真模型平凡地满足它们。
-7. **编码与引文的差别。** `mod_face`、`mod_central` 与 `mod_ancient`（带 `DiscAge`）带有额外前件（比引文弱）；`mod_confined` 转述其主语（"confined to R_GC < R☉, or tightly bound"，局限在太阳圆以内，或束缚很紧），并用更强的前件（向中心集中与远心距小）。`mod_ancient` 把 R22 的一个条件句按条件句编码。含 "[M/H]" 的引文在括号前或后截断，截掉的内容写在各出处栏中。有保留的步骤是缺口，不是写明的蕴含式。
+7. **编码与引文的差别。** `mod_face`、`mod_central` 与 `mod_ancient`（带 `DiscAge`）带有额外前件（比引文弱）；`mod_confined` 转述其主语（"confined to R<sub>GC</sub> < R☉, or tightly bound"，局限在太阳圆以内，或束缚很紧），并用更强的前件（向中心集中与远心距小）。`mod_ancient` 把 R22 的一个条件句按条件句编码。含 "[M/H]" 的引文在括号前或后截断，截掉的内容写在各出处栏中。有保留的步骤是缺口，不是写明的蕴含式。
 8. **局限。** Lean 检查的是在我们的编码下论证的逻辑结构，不检查每个前提内部的统计；论文的数字（计数、σ、质量、年龄）以原子进入，"必要"的意思是"本编码用到了它"。子样本能否代表整个族群（远心距与转动用 RVS 子样本，α 增丰用 APOGEE 子集）被吸收进 `STAT` 原子，不是单独的前提。
 
 ### 第三部分 · 本项目可检验或探索的环节
@@ -1401,34 +1401,34 @@ exact ⟨m, c, a, pg⟩
 
 本部分写于读取任何数据之前（2026-11-21），是研究预注册（README 第 1–4 节）的来源。标为"proposed"（建议）的阈值会带入预注册；预注册只能在运行之前、写明日期与理由后修改它们。
 
-**我们看过什么。** 只有论文（arXiv HTML v1）和 Zenodo 页面（文件名、大小、MD5 校验和、一段说明）。没有打开任何数据文件。两个文件的列在页面上没有说明，所以将在载入时读取；下面的检验按 R22 描述的量来定义：天球位置与视差、XP [M/H]、T_eff 与 log g、Gaia RVS 视向速度、银心坐标、作用量与轨道参数（偏心率、远心距）。如果某项检验需要的量不在文件中，该行写明替代办法；没有替代办法时，标签为"无法判定（文件中没有该数据）"。
+**我们看过什么。** 只有论文（arXiv HTML v1）和 Zenodo 页面（文件名、大小、MD5 校验和、一段说明）。没有打开任何数据文件。两个文件的列在页面上没有说明，所以将在载入时读取；下面的检验按 R22 描述的量来定义：天球位置与视差、XP [M/H]、T<sub>eff</sub> 与 log g、Gaia RVS 视向速度、银心坐标、作用量与轨道参数（偏心率、远心距）。如果某项检验需要的量不在文件中，该行写明替代办法；没有替代办法时，标签为"无法判定（文件中没有该数据）"。
 
 **数据、预算与计算量。**
-- *数据。* Zenodo 记录 7035809（CC BY 4.0）：`xp_gc_mh.csv`（98.5 MB，"1.5 million stars"：T_eff、log g、[M/H]）与 `xp_gc_kinematics.csv`（115.3 MB，"1.2 million stars"：银心坐标、作用量、轨道参数），合计 213.8 MB（213.8 × 10⁶ 字节）。R22 第 II.4 节给出约 125 万颗有 RVS 速度且 ϖ/σ_ϖ ≥ 5、用于轨道的星；Zenodo 说明的 120 万应是同一组星取整后的数，载入时核对。第一次下载之前，研究 README 第 3 节会列出文件及其 MD5，研究日志会记录这一例外。每个文件通过 `ctx.http` 只下载一次，保存在系统缓存中，从不放进项目目录。
+- *数据。* Zenodo 记录 7035809（CC BY 4.0）：`xp_gc_mh.csv`（98.5 MB，"1.5 million stars"：T<sub>eff</sub>、log g、[M/H]）与 `xp_gc_kinematics.csv`（115.3 MB，"1.2 million stars"：银心坐标、作用量、轨道参数），合计 213.8 MB（213.8 × 10⁶ 字节）。R22 第 II.4 节给出约 125 万颗有 RVS 速度且 ϖ/σ_ϖ ≥ 5、用于轨道的星；Zenodo 说明的 120 万应是同一组星取整后的数，载入时核对。第一次下载之前，研究 README 第 3 节会列出文件及其 MD5，研究日志会记录这一例外。每个文件通过 `ctx.http` 只下载一次，保存在系统缓存中，从不放进项目目录。
 - *预算需要核心库的一项新能力。* 有两个限制。单个文件的上限（50 MB）已经可以凭记录在案的用户同意对指定文件放开（`cap_consent`，T-038 引入）。研究预算则不能：`Context.http` 把每次取数（包括缓存命中）都计入一次运行 200 MiB 的预算，所以两个文件合计（213.8 × 10⁶ 字节，约 204 MiB）会在每次运行和每次对话探索中触发 `TooLarge`。用户 2026-11-21 的同意明确涵盖了这两个文件超出 200 MB 预算。因此运行需要一个以同意为条件、针对指定文件的预算例外，仿照 `cap_consent`，并把这一同意写入来源记录。这一例外只把指定文件的字节从一次运行的预算中扣除，不提高预算，所以运行取的其他任何数据仍计入 200 MiB。`--refresh` 以及带刷新的探索不得重新下载这两个文件。它在实现阶段加入，经过双闸审查，不改动 `astrolab/config.py` 中的任何上限。如果缓存按 LRU（2 GB 缓存）清掉了某个文件，再次下载不在"只下载一次"之内，需要再次征得用户同意。
 - *可能的服务器端补充（需单独同意）。* 如果金属丰度文件中没有视差、位置或测光，T2 只对 [M/H] < −1.5 的星需要 Gaia DR3 档案中的 `source_id, l, b, parallax, parallax_error, phot_g_mean_mag, bp_rp`：约 20,000 行 × 7 列，1–2 MB。受守卫的 `tap` 不支持上传表格，所以这需要约 10 次按 2,000 个 `source_id` 列表的服务器端查询，先用 `COUNT(*)` 确定大小。有了这一例外，它可以放进通常的 200 MiB 预算。它是一次额外的取数，只在这个意义上不在 2026-11-21 的例外之内，所以保持为可选，只有在文件缺少这些列时才在预注册时向用户提出。Gaia 档案已宣布 2026-11-25 到 2026-12-02 停机，所以查询要在此之前或之后进行。不做这些查询时，T2 与 T6 中依赖视差的部分标为"无法判定（文件中没有该数据）"。
 - *计算量。* 对 100–200 万行计数、分箱与对均值做自助法（bootstrap）只需几秒到几分钟。T2 的似然对约 20,000 颗星各沿视线积分（约 200 个节点，4 × 10⁶ 次计算，每次求值约 0.1 s）；一次拟合约需 200 次求值（几十秒）。因此 T2 用 200 次自助重采样而不是 1000 次，每项检查用 100 次模拟；合计单核约几个小时。每次拟合的时间在一次短运行中测量，并与重采样和模拟的确切次数一起写入预注册。运行要等到没有其他研究在运行时进行。
 
 **能精确复现什么、不能复现什么。**
-- *取自 R22：* 金属丰度截断（−1、−1.5、−2、−2.7）、式 1 的球对称高斯模型、0.02 mas 的视差零点（按 ϖ_corr = ϖ + 0.02 mas 使用，对应 Gaia DR3 约 −0.02 mas 的零点）、类 GSE 的轨道截断（e ≥ 0.75 且 R_apo ≥ 10 kpc）、转动量 J_φ/J_tot 及其远心距范围 3 < R_apo < 7 kpc（图 6），以及质量换算（每颗 M_G < 0.5 的巨星 800 M☉；2.5 倍）。
+- *取自 R22：* 金属丰度截断（−1、−1.5、−2、−2.7）、式 1 的球对称高斯模型、0.02 mas 的视差零点（按 ϖ<sub>corr</sub> = ϖ + 0.02 mas 使用，对应 Gaia DR3 约 −0.02 mas 的零点）、类 GSE 的轨道截断（e ≥ 0.75 且 R<sub>apo</sub> ≥ 10 kpc）、转动量 J<sub>φ</sub>/J<sub>tot</sub> 及其远心距范围 3 < R<sub>apo</sub> < 7 kpc（图 6），以及质量换算（每颗 M<sub>G</sub> < 0.5 的巨星 800 M☉；2.5 倍）。
 - *R22 没有给出、由我们确定的：* 每个计数背后的确切样本（论文在不同地方给出 150 万、170 万、200 万与 210 万；公开文件说明为 150 万）；式 1 的积分范围（版本（i）为真距离 1–30 kpc：查询的视差 < 1 mas，以及一个族群在此之外没有贡献的外限）；太阳到银心的距离 R0（8.2 kpc）；视差与光度截断以及视场如何进入似然；"central regions less affected by dust"（受尘埃影响较小的中心区域）指什么；转动趋势的 [M/H] 分箱。
-- *防止循环论证的规则：* 没有一项检验按它所检验的量来选样。T2 按 [M/H] 选样、拟合视差，样本自身的视差与光度截断作为对观测视差的选择写进似然；T3 按 [M/H] 与远心距选样、测量转动（R_apo 与 J_φ/J_tot 都是同一引力势中的轨道量，与 R22 相同；不限 R_apo 的变体用来检查远心距范围没有决定结果）；T5 按轨道选样、测量计数；T4 的变体（iii）不按 [M/H] 选样。
+- *防止循环论证的规则：* 没有一项检验按它所检验的量来选样。T2 按 [M/H] 选样、拟合视差，样本自身的视差与光度截断作为对观测视差的选择写进似然；T3 按 [M/H] 与远心距选样、测量转动（R<sub>apo</sub> 与 J<sub>φ</sub>/J<sub>tot</sub> 都是同一引力势中的轨道量，与 R22 相同；不限 R<sub>apo</sub> 的变体用来检查远心距范围没有决定结果）；T5 按轨道选样、测量计数；T4 的变体（iii）不按 [M/H] 选样。
 
 | 环节（第二部分） | 前提或缺口 | 检验或探索 | 方法 | 数据 | 结果标签（建议阈值，在预注册中确定） |
 |---|---|---|---|---|---|
 | B | `obs_count` | **T1 · 重新计数贫金属星。** 公开文件中的 N([M/H] < −2)、N(< −1.5)、N(−2.7 < [M/H] < −1.5)、N(< −1) 与总数 N，按发布的样本（不另加截断） | 论文指明样本时，R22 的每个说法都与其样本对应：摘要对应"2 million"（其"sample of 2 million bright (G_BP<15.5 mag) giant stars"包含这 ∼18,000 颗）；图 4 对应"∼1.7 million"；第 IV 节对应"∼2 million"；第 III.2 节没有指明。每个说法得到一个计数标签（我们的计数对比 R22 的数字），在指明了样本时另有一个比例标签（我们在文件总数中的比例乘以 R22 的样本量，对比 R22 的数字）。泊松噪声（在 18,000 处约 1%）相对于区间可以忽略 | 98.5 MB | 每个说法有一个计数标签，指明样本时另有一个比例标签，各自为：一致 / 不一致。"∼X"在 X 的 ±5% 以内为一致（因此 ∼18,000 与 ∼20,000、∼70,000 与"almost/nearly 100,000"的区间互不重叠）；"almost/nearly 100,000"在 90,000–99,999 内为一致；">X"超过 X 为一致。所指样本与文件总数相差 5% 以上的说法另标"样本不同"（摘要必然如此，200 万对比文件的约 150 万，这是预期的：汇总仍由其计数标签决定）。汇总：摘要复现（摘要中 −2.7 < [M/H] < −1.5 的 ∼18,000 的计数标签一致）/ 未复现，旁边报告其比例标签；以及每对不一致的数字中公开文件支持哪一个（一个、两个、都不） |
 | C | `stat_sigma`、`mod_sph` | **T2a · [M/H] < −1.5 星的 σ_RGC。** 按银心距的球对称高斯，对视差做最大似然 | 两个版本。（i）按 R22 所写：式 1 对视场积分，不含选择项。（ii）对观测视差的选择：对星 i，取 cut_i = min(1 mas, 其光度截断 100·10^(0.2(0.9 − (G − 1.5(BP − RP − 1)))) mas)，p(ϖ_obs,i \| 入选) = ∫ n(ϖ) N(ϖ_obs,i; ϖ, σ_i) dϖ / ∫ n(ϖ) Φ((cut_i − ϖ + 0.02)/σ_i) dϖ，其中 n(ϖ) ∝ ϖ⁻⁴ ρ_Gauss 沿该星的视线（ϖ 是经零点改正的真视差；截断作用于原始视差 ϖ_obs − 0.02，所以有 + 0.02；分子中的 ϖ_obs,i 是改正后的值）。截断作用于原始视差 ϖ，而不是 ϖ_corr。载入时检查 210 万的查询与约 150 万的文件之间还有哪些截断（最小 ϖ/σ_ϖ、银纬范围、质量限制）；如果发现似然没有建模的、依赖视差的截断，版本（ii）的标签为"无法判定（未建模的选择）"，除非把该截断加进似然。光度截断与 BP < 15.5 还通过光度函数按距离选择，这一条件似然不包含它；已知答案模拟检验它的影响。模拟：从 σ = 2.7 kpc 抽取恒星，绝对星等取自经验光度函数（样本中 ϖ/σ_ϖ > 10 的星；变体用等年龄线的红巨星支与红团簇），消光用 R22 截断所隐含的颜色关系作为简单模型，所有截断都作用于模拟的观测量；两个版本拟合同一批模拟。同时报告 −1.5 < [M/H] < −1 与 −1 < [M/H] < −0.5 的参考拟合（较富金属、类核球星的污染会把 σ 拉向它们的值）。200 次自助重采样 | 98.5 MB（必要时加服务器端补充） | 两个标签。*复现*（版本（i））：复现（σ̂ 在 2.4–3.0 kpc 内）/ 未复现。*族群的 σ*（版本（ii））：版本（ii）的已知答案偏差超过 ±0.1 kpc（取 100 次模拟的中位数）时，不论区间如何都为无法判定（方法偏差）；否则为与 2.7 kpc 相符（区间在 2.4–3.0 内）/ 不同（完全在外）/ 无法判定；版本（ii）模拟偏差的分布（中位数及其不确定度）报告在标签旁，同时报告版本（i）在同一批模拟上的偏差。±0.3 kpc 的区间由系统误差（模型、选择、零点）决定，而不是统计误差，后者预计约 0.02 kpc |
 | C | `gap_sel`（这些数据能触及的部分）、`mod_sph` | **T2b · 形状与"5 kpc"的说法。** 在版本（ii）中按固定顺序：（1）球对称对比扁平高斯（轴比 q 自由；嵌套模型）；（2）如果扁平更好，扁平高斯对比带扁率的有核幂律（Kurbatov 等 2024 的形式；以其单分量斜率 −3.4 与"曙光"斜率 −4.5 作比较） | 只对离盘面银纬 5° 或以上的星（在银心距离处约 700 pc）做最大似然，模型使用同样的覆盖区；变体取 3° 与 8°。假阳性检查：100 次 q = 1、完备性向盘面并随距离下降（不在拟合的似然中）的模拟中，至少 80 次必须给出"球形足够"；其范围是对这一指定完备性的稳健性，而不是对每一种可能的未建模选择；如果拟合的 σ̂（T2a 版本（ii））与 2.7 kpc 相差超过 0.2 kpc，就在 σ̂ 处再生成一组 100 次，两组都必须通过。q 的区间是剖面似然区间：q 在 0.2–1.5 上以 0.05 为步长取网格，每点重拟合 σ，加上 Nelder–Mead 扁平拟合给出的 q̂ 节点；端点由相邻节点之间 2Δ = 2(lnL_max − lnL_profile) 在 3.84 处的线性插值得到；如果 2Δ 穿过 3.84 超过两次，区间为 [最低穿越点, 最高穿越点]，包括其中高于 3.84 的内部区域，并加标记。功效检查：100 次 q = 0.5 的模拟中至少 80 次必须给出"扁平更好"。第 2 步的检查：从最佳扁平高斯抽取的 100 次模拟中至少 80 次必须给出"扁平高斯足够"。通过次数连同其二项分布不确定度一起报告（100 次中 80 次时约 ±4）；用 100 次模拟，这些检查只是粗略的校准，而非精确的校准。对照族群（同一覆盖区中 −1 < [M/H] < −0.5 的巨星）同样拟合并报告，但不用于标签，因为它本身是扁的（棒、核球、盘） | 同上 | 第 1 步：扁平更好（2ΔlnL > 10 且 q 的区间完全低于 0.8）/ 球形足够（其他）。第 2 步：幂律更好（ΔBIC > 10 有利于它）/ 扁平高斯足够（其他）。任何一项检查失败时为"无法判定"；第 2 步的检查只在进行到第 2 步时适用。另外，模型中离银心三维半径 5 kpc 以内的恒星比例（幂律积分到 18 kpc，即 Kurbatov 等的外限；形状无法判定时用球形模型，T2a 版本（ii）无法判定时该比例也无法判定）及其区间："大多数在 5 kpc 以内"确认（完全高于 0.5）/ 不确认（完全低于）/ 无法判定 |
-| D | `stat_norot`、`stat_spin` | **T3 · 转动与金属丰度。** 对运动学文件中按 `source_id` 与金属丰度文件连接的星计算 J_φ/J_tot（文件给出速度时也计算 v_φ）；主样本取 3 < R_apo < 7 kpc，与 R22 的图 6 相同，全部星作为变体 | 统计量：（a）所有 [M/H] < −2 星的平均值；（b）−1.1 < [M/H] < −0.9 箱的平均值；（c）以 −2.0、−1.8、…、−0.6 为中心、宽 0.2 dex 的分箱趋势及其逻辑斯谛拟合。1000 次自助重采样，95% 区间。已知答案检查：在 [M/H] = −1.0 处从 0 跳到 0.8 的台阶，经 0.1 dex 误差模糊后，通过与数据相同的 0.2 dex 分箱与逻辑斯谛拟合；恢复出的 10–90% 宽度即 w₀（模糊后的台阶本身为 0.26 dex，2 × 1.28 × 0.1；分箱后预计约 0.30 dex）。文件给出逐星误差时用它们重做，并以 0.15 与 0.2 dex 作为变体。系统误差：文件给出位置与速度时，用 R0 ± 0.2 kpc 重算 v_φ；作用量本身（R22 的引力势）无法重算，按给定值使用 | 115.3 + 98.5 MB | （a）按此顺序判定，δ = 0.05（建议）：没有净转动（区间在 ±δ 之内，即等价性检验）/ 有净转动（下限高于 0）/ 净反向转动（上限低于 0）/ 无法判定（其他）。（b）以转动为主（区间完全高于 0.5，即方位作用量超过总作用量的一半：我们对"rotation dominated"的解读）/ 不以转动为主（完全低于）/ 无法判定。（c）急剧（10–90% 宽度的区间完全低于 w₀ + 0.1 dex）/ 逐渐（完全高于 max(0.4 dex, w₀ + 0.1 dex)，使两个区间互不重叠；Viswanathan 等 2025 得到 −1.7 到 −1.0）/ 无法判定。标签使用主 w₀：文件给出逐星误差时用由它们得到的 w₀，否则用 0.1 dex 模糊的 w₀，两者都经过相同的分箱与拟合；0.15 与 0.2 dex 的变体只报告。一个不转动的晕与一个转动的盘混合、两者比例随 [M/H] 变化时，平均值也会逐渐上升，所以"逐渐"本身并不意味着缓慢的转快 |
-| A | `gap_pure`（这些数据能触及的部分） | **T4 · 结果多大程度上依赖金属丰度标尺。** 变体：（i）所有 [M/H] 平移 ±0.1 dex；（ii）加上 0.1 与 0.2 dex 的高斯噪声；（iii）去掉 T_eff–log g 分布边缘的星，边缘按每个 0.25 dex [M/H] 箱内的第 1–99 百分位定义（因此不按 [M/H] 本身选样；变体取 5–95%） | 计数：以弹性报告，即每 0.1 dex 测得的 Δln N 对比由 MDF 本身得到的、只来自斜率的预测（log10 N 每 dex 斜率为 1 时，±0.1 dex 给出 ±26%）。下游：σ（T2a 版本（ii），同时报告版本（i））、T3 的标签、T6 的质量。没有真值，所以这测量的是杠杆作用，不是纯度 | 98.5 MB（T3 另加 115.3 MB） | 稳健（在每个变体中 σ 变化小于 0.3 kpc、T3 标签不变、按 R22 自己的选择（每颗巨星 800 M☉、2.5 倍、全部被计数的星）得到的 T6 质量变化小于 3 倍；下游标签变成或不再是"无法判定"也算作变化；基线中 T2 因缺少数据而无法判定时，略去 σ 条件并写明）/ 敏感（列出打破这些的变体）。计数不加标签。在 0.1 dex 的变体（ii）中变化超过 2 倍的计数标记为"由上方散射主导"（一个经验规则：斜率为每 dex 1–2 时，0.1 dex 误差的卷积只使计数增加约 3–11%） |
-| B、F | `gap_template`（GSE 部分）、`stat_apo` | **T5 · 贫金属星中有多少是途经的 GSE 星或晕星？** 运动学文件中 [M/H] < −1.5 的星里 e ≥ 0.75 且 R_apo ≥ 10 kpc 者所占比例；以 R22 的范围 −1.9 < [M/H] < −1.2 与 [M/H] < −1.2 作为变体 | 自助法区间。文件中的星按原样使用（R22 的 ϖ/σ_ϖ ≥ 5 与 RVS 截断；不另加视差截断）。报告对 T1 计数与 T6 质量的影响；从 RVS 子样本推广到整个尾巴作为假设写明。RVS 与 ϖ/σ_ϖ ≥ 5 的截断偏向银心近侧的星，这会使 R_apo 有偏；与结果一起写明 | 115.3 + 98.5 MB | 少量（区间完全低于 10%）/ 中等（在 10–25% 之内）/ 大量（完全高于 25%）/ 无法判定（其他）。对运动学文件中 [M/H] < −1.5 的星（以 R22 的 −1.9 < [M/H] < −1.2 作为变体），R22 的"most stars have apocenters of less than 5 kpc"：确认（R_apo < 5 kpc 的比例完全高于 0.5）/ 不确认（完全低于）/ 无法判定 |
-| B | `mod_m4`、`gap_template`、`mod_corr` | **T6 · 质量：显式传播（不作判定）。** M = N × m_giant × f_bright × f，其中 N 取自 T1（含与不含 T5 的星），m_giant = 800 M☉（R22）与 1,000–2,000 M☉（我们对 M4 数字的解读），f_bright 为被计数星中比 M_G = 0.5 更亮者的比例，f = 1 与 2.5 | 算术；f_bright 需要视差与测光（文件中或服务器端补充）；没有时设为 1（R22 隐含的选择），并标为"未计算" | — | 无标签：每种选择下 M 的表格，以及 R22 自己的选择配上我们的计数是否给出至少 5×10⁷ M☉ |
+| D | `stat_norot`、`stat_spin` | **T3 · 转动与金属丰度。** 对运动学文件中按 `source_id` 与金属丰度文件连接的星计算 J<sub>φ</sub>/J<sub>tot</sub>（文件给出速度时也计算 v<sub>φ</sub>）；主样本取 3 < R<sub>apo</sub> < 7 kpc，与 R22 的图 6 相同，全部星作为变体 | 统计量：（a）所有 [M/H] < −2 星的平均值；（b）−1.1 < [M/H] < −0.9 箱的平均值；（c）以 −2.0、−1.8、…、−0.6 为中心、宽 0.2 dex 的分箱趋势及其逻辑斯谛拟合。1000 次自助重采样，95% 区间。已知答案检查：在 [M/H] = −1.0 处从 0 跳到 0.8 的台阶，经 0.1 dex 误差模糊后，通过与数据相同的 0.2 dex 分箱与逻辑斯谛拟合；恢复出的 10–90% 宽度即 w₀（模糊后的台阶本身为 0.26 dex，2 × 1.28 × 0.1；分箱后预计约 0.30 dex）。文件给出逐星误差时用它们重做，并以 0.15 与 0.2 dex 作为变体。系统误差：文件给出位置与速度时，用 R0 ± 0.2 kpc 重算 v<sub>φ</sub>；作用量本身（R22 的引力势）无法重算，按给定值使用 | 115.3 + 98.5 MB | （a）按此顺序判定，δ = 0.05（建议）：没有净转动（区间在 ±δ 之内，即等价性检验）/ 有净转动（下限高于 0）/ 净反向转动（上限低于 0）/ 无法判定（其他）。（b）以转动为主（区间完全高于 0.5，即方位作用量超过总作用量的一半：我们对"rotation dominated"的解读）/ 不以转动为主（完全低于）/ 无法判定。（c）急剧（10–90% 宽度的区间完全低于 w₀ + 0.1 dex）/ 逐渐（完全高于 max(0.4 dex, w₀ + 0.1 dex)，使两个区间互不重叠；Viswanathan 等 2025 得到 −1.7 到 −1.0）/ 无法判定。标签使用主 w₀：文件给出逐星误差时用由它们得到的 w₀，否则用 0.1 dex 模糊的 w₀，两者都经过相同的分箱与拟合；0.15 与 0.2 dex 的变体只报告。一个不转动的晕与一个转动的盘混合、两者比例随 [M/H] 变化时，平均值也会逐渐上升，所以"逐渐"本身并不意味着缓慢的转快 |
+| A | `gap_pure`（这些数据能触及的部分） | **T4 · 结果多大程度上依赖金属丰度标尺。** 变体：（i）所有 [M/H] 平移 ±0.1 dex；（ii）加上 0.1 与 0.2 dex 的高斯噪声；（iii）去掉 T<sub>eff</sub>–log g 分布边缘的星，边缘按每个 0.25 dex [M/H] 箱内的第 1–99 百分位定义（因此不按 [M/H] 本身选样；变体取 5–95%） | 计数：以弹性报告，即每 0.1 dex 测得的 Δln N 对比由 MDF 本身得到的、只来自斜率的预测（log10 N 每 dex 斜率为 1 时，±0.1 dex 给出 ±26%）。下游：σ（T2a 版本（ii），同时报告版本（i））、T3 的标签、T6 的质量。没有真值，所以这测量的是杠杆作用，不是纯度 | 98.5 MB（T3 另加 115.3 MB） | 稳健（在每个变体中 σ 变化小于 0.3 kpc、T3 标签不变、按 R22 自己的选择（每颗巨星 800 M☉、2.5 倍、全部被计数的星）得到的 T6 质量变化小于 3 倍；下游标签变成或不再是"无法判定"也算作变化；基线中 T2 因缺少数据而无法判定时，略去 σ 条件并写明）/ 敏感（列出打破这些的变体）。计数不加标签。在 0.1 dex 的变体（ii）中变化超过 2 倍的计数标记为"由上方散射主导"（一个经验规则：斜率为每 dex 1–2 时，0.1 dex 误差的卷积只使计数增加约 3–11%） |
+| B、F | `gap_template`（GSE 部分）、`stat_apo` | **T5 · 贫金属星中有多少是途经的 GSE 星或晕星？** 运动学文件中 [M/H] < −1.5 的星里 e ≥ 0.75 且 R<sub>apo</sub> ≥ 10 kpc 者所占比例；以 R22 的范围 −1.9 < [M/H] < −1.2 与 [M/H] < −1.2 作为变体 | 自助法区间。文件中的星按原样使用（R22 的 ϖ/σ_ϖ ≥ 5 与 RVS 截断；不另加视差截断）。报告对 T1 计数与 T6 质量的影响；从 RVS 子样本推广到整个尾巴作为假设写明。RVS 与 ϖ/σ_ϖ ≥ 5 的截断偏向银心近侧的星，这会使 R<sub>apo</sub> 有偏；与结果一起写明 | 115.3 + 98.5 MB | 少量（区间完全低于 10%）/ 中等（在 10–25% 之内）/ 大量（完全高于 25%）/ 无法判定（其他）。对运动学文件中 [M/H] < −1.5 的星（以 R22 的 −1.9 < [M/H] < −1.2 作为变体），R22 的"most stars have apocenters of less than 5 kpc"：确认（R<sub>apo</sub> < 5 kpc 的比例完全高于 0.5）/ 不确认（完全低于）/ 无法判定 |
+| B | `mod_m4`、`gap_template`、`mod_corr` | **T6 · 质量：显式传播（不作判定）。** M = N × m<sub>giant</sub> × f_bright × f，其中 N 取自 T1（含与不含 T5 的星），m<sub>giant</sub> = 800 M☉（R22）与 1,000–2,000 M☉（我们对 M4 数字的解读），f_bright 为被计数星中比 M<sub>G</sub> = 0.5 更亮者的比例，f = 1 与 2.5 | 算术；f_bright 需要视差与测光（文件中或服务器端补充）；没有时设为 1（R22 隐含的选择），并标为"未计算" | — | 无标签：每种选择下 M 的表格，以及 R22 自己的选择配上我们的计数是否给出至少 5×10⁷ M☉ |
 
 **探索（不作判定）。** 这些是对话探索的入口（README 第 8 节）。
 
 - *尺度与金属丰度*（Kurbatov 等的两个成分）。在 [M/H] 箱（−2.5 到 −2、−2 到 −1.5、−1.5 到 −1）中分别拟合 σ（T2a（ii））。更贫金属端更延展会符合第二个、吸积来的成分（Ardern-Arentsen 等 2024），但选择与误差随金属丰度变化，所以这不是检验。
 - *尾巴的形状*（`gap_pure`，Chen 等 2025）。对 [M/H] = −2 以下的计数拟合指数斜率，与 Chen 等在 −3 < [Fe/H] < −2 处各 XP 星表中得到的 k ≈ 0.6–2.0 比较；R22 的尾巴止于 −2.5 附近，所以只有约 0.5 dex 与其范围重叠。斜率依赖训练范围，所以这描述的是星表，而不是银河系。
-- *"比盘更老"*（`gap_onezone`、`mod_amr`、`lit_discage`）。这里无法检验：文件中没有年龄，也没有 α 丰度，而论证依赖原银河系的化学演化史，文件中没有任何量测量它。探索展示贫金属星在 J_φ/J_tot 对 [M/H] 图中相对于老盘区域的位置（T3），这是 R22 论证所用的图景；它不能把它们按时间排序。
+- *"比盘更老"*（`gap_onezone`、`mod_amr`、`lit_discage`）。这里无法检验：文件中没有年龄，也没有 α 丰度，而论证依赖原银河系的化学演化史，文件中没有任何量测量它。探索展示贫金属星在 J<sub>φ</sub>/J<sub>tot</sub> 对 [M/H] 图中相对于老盘区域的位置（T3），这是 R22 论证所用的图景；它不能把它们按时间排序。
 - *原银河系还是吸积*（`gap_proto`）。这里无法检验：R22 自己不区分早期原位与早期被吸积的团块，而可能有帮助的化学（α、Al、Mn）不在文件中（只有 APOGEE 子集有，而它也是训练集）。探索按轨道（T5 的类别）把贫金属星分开，比较它们的尺度与转动。
 
 **本研究不能检验的内容。**
@@ -1449,7 +1449,7 @@ exact ⟨m, c, a, pg⟩
   同一个似然从 2.7 kpc 生成的模拟中恢复出 2.21 kpc。
 - **T2b，形状：无法判定（检查未通过）。** 数据偏好很强的扁平（q = 0.40），但 q = 1、完备性向银道面递减的
   100 个模拟也全部是"扁平"（q̂ 中位数 0.71）。f₅ = 0.67 承袭 T2a 的无法判定。
-- **T3，旋转：** −2 以下有净旋转（J_φ/J_tot = 0.125 [0.089, 0.157]）；−1 附近以旋转为主
+- **T3，旋转：** −2 以下有净旋转（J<sub>φ</sub>/J<sub>tot</sub> = 0.125 [0.089, 0.157]）；−1 附近以旋转为主
   （0.542 [0.534, 0.551]）；转变是渐变的（10–90% 宽度 1.35 dex）。
 - **T4：敏感。** 所有金属丰度平移 +0.1 dex 时，T3 (b) 变为"不以旋转为主"；σ 与质量几乎不变。
 - **T5：** 类 GSE 星 g = 0.137（中等）；远心距小于 5 kpc 的 a₅ = 0.410（**未确认**）。
@@ -1460,24 +1460,24 @@ exact ⟨m, c, a, pg⟩
 - 标签都能精确重算，没有错误。读法的依据比它们显示的弱：
   - T3 (a) 检验的是摘要，但 R22 自己的第 III.3 节说"starting already at [M/H]<−2 there is some, albeit small,
     net J_phi/J_tot"，正是我们得到的结果。
-  - 图 4 图注把 R_GC < 4 kpc 的子集称为"the focus of our analysis"，R22 的计数可能指这个子集（审稿；只得到部分支持：同一图注给出全样本约 20,000 颗）。
-  - T4 的翻转是阈值效应，又因为我们的 J_φ/J_tot 曲线在 −1 附近比 R22 的数字低 0.1–0.2 而被放大。
+  - 图 4 图注把 R<sub>GC</sub> < 4 kpc 的子集称为"the focus of our analysis"，R22 的计数可能指这个子集（审稿；只得到部分支持：同一图注给出全样本约 20,000 颗）。
+  - T4 的翻转是阈值效应，又因为我们的 J<sub>φ</sub>/J<sub>tot</sub> 曲线在 −1 附近比 R22 的数字低 0.1–0.2 而被放大。
   - a₅ 很可能被运动学文件的选择压低（只有 49% 的星，偏向近侧）。
 - R22 的核心数字，即总体的尺度与"大多数在 5 kpc 以内"，仍无法判定。若方法偏差在数据附近也成立，
   σ 约为 3.2 kpc，f₅ 约为 0.51（审稿人的估计）。
-- 后续：T-069（按 σ 校准的 T2，加后验预测检查）与 T-070（J_φ/J_tot 曲线与计数的定义）。
+- 后续：T-069（按 σ 校准的 T2，加后验预测检查）与 T-070（J<sub>φ</sub>/J<sub>tot</sub> 曲线与计数的定义）。
 - 在 Lean 拆解中，`gap_pure` 改为 `stat_pure`（R22 第 III.2 节：低 [M/H] 部分"is not severely contaminated
   by spurious [M/H] estimates"），剩下四个缺口。
 
 *R22-CHK（T-070，2026-11-29；README 第 4.14 节预注册，第 5 节结果，第 6 节审稿）。* 对两个开放问题的一组描述性检查，不改变任何标签。
-- **J_φ/J_tot 曲线。** 十个预注册的变体与 R22 引用的 −1.5 处 0.25、−0.8 处约 0.9 比较。只有 V8（全部远心距上的中位数）两点都吻合
-  （0.275 与 0.897）。R22 所述的样本与统计量（V0：3 < R_apo < 7 kpc，均值）给出 0.305 与 0.695。审稿人（事后）指出三点：
+- **J<sub>φ</sub>/J<sub>tot</sub> 曲线。** 十个预注册的变体与 R22 引用的 −1.5 处 0.25、−0.8 处约 0.9 比较。只有 V8（全部远心距上的中位数）两点都吻合
+  （0.275 与 0.897）。R22 所述的样本与统计量（V0：3 < R<sub>apo</sub> < 7 kpc，均值）给出 0.305 与 0.695。审稿人（事后）指出三点：
   - V8 在样本与统计量上都不同于 R22，两个点由不同的机制吻合；
   - A 点几乎所有变体都吻合；
   - V8 以很小的差距没有符合 R22 的第三个数字"∼0.3 at [M/H]=−1.3"（第 III.3 节）：−1.3 是箱边；审稿人以 −1.3 为中心算得 0.356–0.365（审稿），刚好超出 0.05 的容差。
   所以"与 V8 吻合"不是物理解释。
-- **计数的定义。** 按登记的视差约定（零点 0.02 mas，R0 = 8.2 kpc），R_GC < 4 kpc 的截断在 −1.5 以下给出 15,612 颗（三维）或 20,065 颗（柱坐标），
-  都不是约 18,000，所以子集标签为"不支持"。但审稿人（事后）发现文件自身的位置用 d = 1/ϖ、不加零点，并采用 astropy 的 R0 = 8.122 kpc、z_sun = 20.8 pc；按这个约定，
+- **计数的定义。** 按登记的视差约定（零点 0.02 mas，R0 = 8.2 kpc），R<sub>GC</sub> < 4 kpc 的截断在 −1.5 以下给出 15,612 颗（三维）或 20,065 颗（柱坐标），
+  都不是约 18,000，所以子集标签为"不支持"。但审稿人（事后）发现文件自身的位置用 d = 1/ϖ、不加零点，并采用 astropy 的 R0 = 8.122 kpc、z<sub>sun</sub> = 20.8 pc；按这个约定，
   柱坐标计数为 18,077 颗（审稿）。零点取 0–0.04 mas 时计数约在 13.8k–21k 之间（审稿）。因此这个问题由距离的系统误差决定，无法判定。
   正向建模的计数登记为 T-072。
 
@@ -1487,7 +1487,7 @@ exact ⟨m, c, a, pg⟩
 - **标签（登记）：**
   - σ："different from 2.7 kpc (conditional: mock realism not established)"；
   - f₅："not most within 5 kpc (calibrated; statistical interval only) (conditional: …)"；
-  - q："undetermined (σ_q mismatch) (conditional: …)"。
+  - q："undetermined (σ<sub>q</sub> mismatch) (conditional: …)"。
 - **原因：**
   - 模拟在 σ = 2.7、3.0、3.3、3.6 kpc 处恢复出 2.21、2.36、2.50、2.62 kpc，数据的 2.713 kpc 落在网格之外，所以校准后的 σ 为
     "> 3.6 kpc"，球对称 f₅ 低于 0.413；
@@ -1503,9 +1503,9 @@ exact ⟨m, c, a, pg⟩
 
 *T2-POW（T-076，2026-12-04；README 第 4.18 节，第 5 节，第 6 节审稿）。* 用数据自身最好的幂律拟合（其扁率 q 在拟合边界上）生成已知答案模拟，球对称 σ̂ 为 2.09 kpc（只用贫金属星的光度函数时 2.06），不是数据的 2.71：登记的读数为"a power law like T2b's does not reproduce the data's σ̂"。但这些扁平的模拟把大多数星放在银道面 5° 以内，而数据只有 2% 在那里；它们还把拟合参数当作真值，没有检查重拟合能否恢复（审稿），所以模型族问题仍未解决。匹配足迹的闭合检验为 T-095。
 
-*T2-PC（T-095，2026-12-04；README 第 4.19 节，第 5 节，第 6 节审稿）。* 在数据自身的足迹（|b| ≥ 5°）上重做这一检验，并分至多四个阶段调整幂律的输入参数，直到模拟重拟合出的参数与数据的相符。单是限制足迹就使模拟的 σ̂ 从 2.06 升到 2.29 kpc。闭合没有达到（最佳阶段只在核半径 r_c 上没有达到），所以登记的读数为"undetermined (closure not reached)"；在最佳阶段的输入处，模拟给出 σ̂ 2.625 kpc [2.606, 2.651]，比数据的 2.695 低 0.07 kpc（2.6%）（"σ̂ below the data"），而且模拟仍不像数据（银纬与颜色的距离为 0.22 与 0.19）。事后（审稿）：这一差距与已知的系统误差相当或在其之内（视差零点平移 0.02 mas 使数据的 σ̂ 变化更大；视差误差放大 10% 使其变化较小），所以无论哪个方向，T2-CAL 的 σ 都不能由模型族来定论；实质性的发现是幂律拟合受到似然所忽略的巡天选择的强烈影响（在这些没有通过 PPC 的模拟中，数据的斜率 4.56 来自约 2.7 的输入斜率），所以没有选择改正时，T2b 的斜率不应与文献中的斜率比较。闭合检验线到此为止；把模拟星放在每颗数据星自己的视线上的检验留作开放问题。
+*T2-PC（T-095，2026-12-04；README 第 4.19 节，第 5 节，第 6 节审稿）。* 在数据自身的足迹（|b| ≥ 5°）上重做这一检验，并分至多四个阶段调整幂律的输入参数，直到模拟重拟合出的参数与数据的相符。单是限制足迹就使模拟的 σ̂ 从 2.06 升到 2.29 kpc。闭合没有达到（最佳阶段只在核半径 r<sub>c</sub> 上没有达到），所以登记的读数为"undetermined (closure not reached)"；在最佳阶段的输入处，模拟给出 σ̂ 2.625 kpc [2.606, 2.651]，比数据的 2.695 低 0.07 kpc（2.6%）（"σ̂ below the data"），而且模拟仍不像数据（银纬与颜色的距离为 0.22 与 0.19）。事后（审稿）：这一差距与已知的系统误差相当或在其之内（视差零点平移 0.02 mas 使数据的 σ̂ 变化更大；视差误差放大 10% 使其变化较小），所以无论哪个方向，T2-CAL 的 σ 都不能由模型族来定论；实质性的发现是幂律拟合受到似然所忽略的巡天选择的强烈影响（在这些没有通过 PPC 的模拟中，数据的斜率 4.56 来自约 2.7 的输入斜率），所以没有选择改正时，T2b 的斜率不应与文献中的斜率比较。闭合检验线到此为止；把模拟星放在每颗数据星自己的视线上的检验留作开放问题。
 
-*R22-FWD 与 R22-FWD-SC（T-072 与 T-090，2026-12-03；README 第 4.16–4.17 节，第 5 节，第 6 节审稿）。* 对 R_GC < 4 kpc 内 [M/H] < −1.5 的星做正向建模计数：每颗星的后验距离把其视差误差与用数据拟合的密度模型（作为先验）结合起来。
+*R22-FWD 与 R22-FWD-SC（T-072 与 T-090，2026-12-03；README 第 4.16–4.17 节，第 5 节，第 6 节审稿）。* 对 R<sub>GC</sub> < 4 kpc 内 [M/H] < −1.5 的星做正向建模计数：每颗星的后验距离把其视差误差与用数据拟合的密度模型（作为先验）结合起来。
 三个密度在零点 0.02 mas 拟合、另加一个作为敏感度边界的更宽的球、用于 0 与 0.04（R22-FWD）时，四个密度不一致（"不确定（密度）"，18,510–22,138）。在每个零点重新拟合（R22-FWD-SC）时，只有很扁的幂律通过校准约定（其概率积分变换（probability integral transform，PIT）距离 0.020–0.026；这是约定而不是检验），
 每个密度都只在零点为 0（柱坐标）或 0.04（三维）时进入"∼18,000"的窗口；已校准先验在零点为 0 时的相符需要幂律的 q ≈ 0.21（q ≥ 0.4 时计数约为 19,000，审稿）。所以 R22"∼18,000"的子集解读既不被支持也不被否定，
 这里没有反对 R22 的证据；事后计数检验到此为止。
@@ -1520,7 +1520,7 @@ exact ⟨m, c, a, pg⟩
 | APOGEE | 阿帕奇点天文台银河系演化实验（Apache Point Observatory Galactic Evolution Experiment），高分辨率红外光谱巡天（SDSS DR17） |
 | XGBoost | 梯度提升决策树（gradient-boosted decision trees），一种机器学习回归方法；不能外推到训练标签之外 |
 | 视差（parallax）ϖ | 恒星的周年视位移，ϖ [mas] = 1/距离 [kpc] |
-| 作用量（action）J_R、J_z、J_φ | 轨道标签：径向与竖直偏移，以及绕转轴的角动量 |
+| 作用量（action）J<sub>R</sub>、J<sub>z</sub>、J<sub>φ</sub> | 轨道标签：径向与竖直偏移，以及绕转轴的角动量 |
 | 原银河系（proto-Galaxy） | 盘形成之前的银河系前身，由早期并合的团块组成 |
 | 曙光（Aurora） | Belokurov 与 Kravtsov 2022 对早于盘的、古老、运动学上热的原位族群的命名 |
 | 盖亚–香肠–恩克拉多斯（Gaia-Sausage-Enceladus, GSE） | 约 8–11 Gyr 前与银河系并合的矮星系 |
@@ -1537,8 +1537,8 @@ exact ⟨m, c, a, pg⟩
 - 2026-12-03：事后（R22-FWD-SC，T-090），在每个视差零点重新拟合密度模型，并用观测视差检验：只有很扁的幂律通过校准约定（D <= 0.05）；用它时，银心 4 kpc 内的计数只有在零点为 0 时约为 18,000（更合理的 0.02–0.04 mas 时约为 20,800–21,500）；在三维下，相符的零点变为 0.04。审稿人认为接近 18,000 的值取决于这一扁度，而不对巡天的选择建模，其余各项选择都无法确定，所以 R22 的"约 18,000"仍既不被支持也不被否定，没有反对 R22 的证据。这些计数检验到此为止。
 - 2026-12-03：事后（R22-FWD，T-072），对银心 4 kpc 内的贫金属星做正向建模计数，用每颗星的视差误差与作为先验的密度模型：四个密度模型不一致（"不确定（密度）"），期望计数约 18,500–22,100，取决于模型与视差零点。审稿人表明，在每个零点重新拟合先验后，只有零点为 0（数据文件的约定）时计数约为 18,000，在更合理的 0.02–0.04 mas 时为 20,700–22,600，所以 R22 的"4 kpc 内约 18,000"这一解读仍有可能，但既不被支持也不被否定；金属丰度标尺更要紧（±0.1 dex 使计数变化约 25–30%）。下一步是自洽的先验（T-090）。
 - 2026-12-01：第三部分补上 T2-CAL（T-069）：σ 为"different from 2.7 kpc"，f₅ 为"not most within 5 kpc"，q 为
-  "undetermined (σ_q mismatch)"，都因两个后验预测检查不通过而是有条件的；审稿（事后）指向错误的模型族（单一高斯）。后续 T-076。
-- 2026-11-29：第三部分补上 R22-CHK（T-070）：J_φ/J_tot 曲线只与全部远心距上的中位数吻合（不是物理解释，审稿）；R_GC < 4 kpc 的子集标签为"不支持"，但由距离系统误差决定（按文件自身约定为 18,077）。后续 T-072。
+  "undetermined (σ<sub>q</sub> mismatch)"，都因两个后验预测检查不通过而是有条件的；审稿（事后）指向错误的模型族（单一高斯）。后续 T-076。
+- 2026-11-29：第三部分补上 R22-CHK（T-070）：J<sub>φ</sub>/J<sub>tot</sub> 曲线只与全部远心距上的中位数吻合（不是物理解释，审稿）；R<sub>GC</sub> < 4 kpc 的子集标签为"不支持"，但由距离系统误差决定（按文件自身约定为 18,077）。后续 T-072。
 - 2026-11-29：运行的 9.9 MB 来源记录以摘要格式入库（T-071，用户的选择）：`results/provenance.json`（146 kB）保留每条记录，长的 source_id 列表只记指纹；完整文件保存在 astrolab 缓存目录。结果不变。
 - 2026-11-25：第三部分补上结果（T1–T6，读法"未复现"与"受到挑战"，审稿的事后限定）；第二部分：`gap_pure` 改为 `stat_pure`（R22 在第 III.2 节陈述了尾巴的纯度），`gap_template` 的注释改为只有它对本样本的适用性是我们补上的；剩下四个缺口。后续 T-069、T-070。
 - 2026-11-21：预注册审查第 2 轮：第三部分的 T2b 与预注册一致（假阳性检查的范围及其在拟合 σ 处的第二组模拟；q 的剖面似然区间及其构造）。

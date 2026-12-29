@@ -50,11 +50,11 @@ a steady state and is axisymmetric (the same at every azimuth).
 
 **Step 1 · The rotation curve.** J23 bins the stars in 1-kpc rings within 3 kpc of the plane and
 applies the Jeans equation (Binney & Tremaine 2008, Eq. 4.222a). The result (Table 3) is 18 values
-of the circular speed V_c from 9.5 to 26.5 kpc: about 222 km/s out to 14 kpc, then falling to 206 km/s
+of the circular speed V<sub>c</sub> from 9.5 to 26.5 kpc: about 222 km/s out to 14 kpc, then falling to 206 km/s
 at 19.5 kpc and 176 km/s at 26.5 kpc, a drop of about 30 km/s over 7 kpc. Each value has one error
 bar, which the paper describes as the quadrature sum of statistical and systematic errors.
 
-**Step 2 · Systematic errors.** J23 estimates four sources: the cross term ∂⟨v_R v_z⟩/∂z of the
+**Step 2 · Systematic errors.** J23 estimates four sources: the cross term ∂⟨v<sub>R</sub> v<sub>z</sub>⟩/∂z of the
 Jeans equation (below 2% inside 23 kpc, up to about 8% at 25.5 kpc), the scale length of the tracer
 density (about 1%), a power-law instead of an exponential density (below 4%), and splitting the
 sample by Galactic longitude (below 2% inside 22 kpc).
@@ -70,11 +70,11 @@ combinations of an exponential or Gaussian triaxial bulge with three disc models
 Einasto dark-matter halo, ρ(r) = ρ0 exp[−(r/h)^(1/n)], and fits the 18 points (Table 4). For model B2
 the halo has n = 0.43 and h = 11.41 kpc: a halo whose density falls steeply at large radius.
 
-**Step 5 · Total mass.** The fitted halo is extrapolated to the virial radius R_vir, which J23 defines
+**Step 5 · Total mass.** The fitted halo is extrapolated to the virial radius R<sub>vir</sub>, which J23 defines
 as the radius where the mean dark-matter density equals 200 times the critical density of the
 Universe and quotes as about 121 kpc (our fits show that 121 kpc corresponds to the mean total
 density; the stated dark-matter definition gives about 107 kpc, with the same mass; see part 3), and the
-"dynamical mass" is baryons plus dark matter inside R_vir. The seven models give 1.97–2.05 × 10¹¹ M☉
+"dynamical mass" is baryons plus dark matter inside R<sub>vir</sub>. The seven models give 1.97–2.05 × 10¹¹ M☉
 (mean 1.99); the O24 curve gives a mean of 2.13; the abstract's 2.06 (+0.24/−0.13) × 10¹¹ M☉ is the
 average of the two curves. Using the upper ends of the O24 velocities gives at most 5.4 × 10¹¹ M☉,
 which J23 calls an unsurpassable limit.
@@ -199,7 +199,7 @@ the baryonic mass and the DM halo virial mass", Sec. 4.3). The steps that carry 
   uncertainties" (Sec. 4.3 repeats this for the mass error bars), and Table 3 gives only the
   combined error. The most likely reading is that the fit used the combined errors;
   per-bin statistical errors are not published, so our fit (R2) is descriptive.
-- **The extrapolation.** The data stop at 26.5 kpc; R_vir ≈ 121 kpc is 4.6 times farther. With
+- **The extrapolation.** The data stop at 26.5 kpc; R<sub>vir</sub> ≈ 121 kpc is 4.6 times farther. With
   n = 0.43 the Einasto halo truncates steeply, so the extrapolated mass is set largely by the
   chosen functional form. The mass the data measure is the enclosed mass at 26.5 kpc (about
   1.9 × 10¹¹ M☉ from V²R/G). Whether the fitted shape holds out to 121 kpc is not tested in J23;
@@ -236,10 +236,10 @@ Table 3's total errors as J23's power-law test does, and R2 is a descriptive fit
 | Stage / claim | Can we test or explore it? | How | Data (size) | Decision criterion | Result |
 |---|---|---|---|---|---|
 | Stage B: flat rejected at 3σ (R1) | testable now | J23 eq. 13: V = A R^γ on the 8 bins beyond 19 kpc with Table 3 errors, flat prior γ ∈ [−10, 5]; statistic (0 − median γ)/(84th − 50th percentile); P(γ ≥ 0), Δχ² and leave-one-bin-out reported | J23 Table 3 (0.3 kB) | reproduced if median γ within −0.47 ± 0.05 and the statistic within 3.1 ± 0.3σ | **reproduced** under J23's flat-A prior: γ = −0.466, S = 3.15; likelihood alone 2.7σ (log-A 2.70, pivot 2.72); errors not independent (see below) |
-| Stage C: masses of the six fully specified baryon models (R2) | explorable (descriptive; J23's statistical errors are not published) | Einasto + baryons fitted to Table 3 with total errors, J23's priors and R_vir definition; compared with Table 4 | J23 Tables 1, 2, 4 (5 kB) | none - descriptive (difference to Table 4 reported) | 1.969–1.980 × 10¹¹ M☉ (Table 4: 1.97–1.99); B2 2.039 (2.05); J23's 121 kpc is the total-density R_vir |
-| Stage A: systematics (R3) | explorable (not decisive) | (a) constant bias: null control for γ, refits of the mass for b = ±5%, ±10%; (b) bias rising linearly from 0 at 19 kpc to b_max at 26.5 kpc, scanned 0–20%, smallest b_max that brings R1 below 2σ (an injected stress test; literature magnitudes only as context); (c) correlated outer errors | same | none - exploration only | constant bias: Δγ = 0; an outer ramp of 6% brings S below 2; quadrature and ρ = 0.99 cases not evidence of robustness |
+| Stage C: masses of the six fully specified baryon models (R2) | explorable (descriptive; J23's statistical errors are not published) | Einasto + baryons fitted to Table 3 with total errors, J23's priors and R<sub>vir</sub> definition; compared with Table 4 | J23 Tables 1, 2, 4 (5 kB) | none - descriptive (difference to Table 4 reported) | 1.969–1.980 × 10¹¹ M☉ (Table 4: 1.97–1.99); B2 2.039 (2.05); J23's 121 kpc is the total-density R<sub>vir</sub> |
+| Stage A: systematics (R3) | explorable (not decisive) | (a) constant bias: null control for γ, refits of the mass for b = ±5%, ±10%; (b) bias rising linearly from 0 at 19 kpc to b<sub>max</sub> at 26.5 kpc, scanned 0–20%, smallest b<sub>max</sub> that brings R1 below 2σ (an injected stress test; literature magnitudes only as context); (c) correlated outer errors | same | none - exploration only | constant bias: Δγ = 0; an outer ramp of 6% brings S below 2; quadrature and ρ = 0.99 cases not evidence of robustness |
 | Other curves (R4) | explorable (descriptive) | J23 against O24 and Eilers et al. 2019 in the overlap; R1 on O24 (J23: γ = −0.56) | O24 Table 1, Eilers Table 1 (2 kB) | none - descriptive | O24 χ² = 16.9 (18 radii), E19 8.2 (16); on O24 γ = −0.41, S = 5.4 with statistical errors (J23 quotes −0.56 ± 0.23) |
-| Stage C: extrapolation (R5) | explorable (descriptive) | M(<26.5 kpc) from the data against extrapolated M(<32.4), M(<100), M_vir; an NFW-like halo fitted for comparison; stream masses as an order-of-magnitude, cross-model comparison | as above | none - descriptive | Einasto: 99.8% of M_vir inside 26.5 kpc (1.97 × 10¹¹); NFW (Navarro–Frenk–White): 7.05 × 10¹¹, disfavoured (Δχ² ≈ 20) but not excluded, close to stream masses |
+| Stage C: extrapolation (R5) | explorable (descriptive) | M(<26.5 kpc) from the data against extrapolated M(<32.4), M(<100), M<sub>vir</sub>; an NFW-like halo fitted for comparison; stream masses as an order-of-magnitude, cross-model comparison | as above | none - descriptive | Einasto: 99.8% of M<sub>vir</sub> inside 26.5 kpc (1.97 × 10¹¹); NFW (Navarro–Frenk–White): 7.05 × 10¹¹, disfavoured (Δχ² ≈ 20) but not excluded, close to stream masses |
 | `gap_jeans` itself (non-equilibrium dynamics) | out of scope | needs 6-D stellar data and dynamical modelling beyond the Jeans equation | – | – | – |
 
 **Results (added after the run, 2026-11-15; the table above keeps the pre-registered design).**
@@ -259,7 +259,7 @@ Details: [study README section 5](https://github.com/sudoghut/astrolab/blob/main
   enough to include −0.5. The decline is robust to the start radius (under independent errors); its
   Keplerian shape is not established.
 - **The total mass is an assumption about the halo, not a measurement.** We reproduce Table 4 to
-  0.7% (six models 1.969–1.980 × 10¹¹ M☉), and J23's R_vir of 121 kpc corresponds to the total-density
+  0.7% (six models 1.969–1.980 × 10¹¹ M☉), and J23's R<sub>vir</sub> of 121 kpc corresponds to the total-density
   definition, not the dark-matter-only one its text states. But the fitted Einasto halo falls off so
   steeply that 99.8% of its mass lies inside 26.5 kpc, where V²R/G already gives 1.90 × 10¹¹ M☉. The data
   prefer this truncated shape: an NFW (Navarro–Frenk–White) halo is disfavoured by Δχ² ≈ 20 (11–29
@@ -284,7 +284,7 @@ Details: [study README section 5](https://github.com/sudoghut/astrolab/blob/main
 | rotation curve | circular speed as a function of Galactocentric radius |
 | Keplerian decline | V ∝ R^(−1/2), as around a point mass: no mass added at those radii |
 | Jeans equation | balance of gravity and stellar "pressure" (random motions) for a steady-state system |
-| cross term | ∂⟨v_R v_z⟩/∂z, the tilt of the velocity ellipsoid, often neglected in the Jeans equation |
+| cross term | ∂⟨v<sub>R</sub> v<sub>z</sub>⟩/∂z, the tilt of the velocity ellipsoid, often neglected in the Jeans equation |
 | Einasto profile | ρ(r) = ρ0 exp[−(r/h)^(1/n)], a dark-matter density law with adjustable outer steepness |
 | virial radius | radius inside which the mean dark-matter density is 200 times the critical density |
 | dynamical mass | J23's term for baryons plus dark matter inside the virial radius |
@@ -301,7 +301,7 @@ Details: [study README section 5](https://github.com/sudoghut/astrolab/blob/main
 Newest first.
 
 - 2026-11-18: R6-COV (T-028): correlated-error sensitivity analysis; all calibrated covariances are high-f; flat rejected at ≥ 2σ, Keplerian not distinguished from γ = −0.2, NFW disfavoured, all "only with high-f covariances".
-- 2026-11-15: final review: part 1 now states that J23's 121 kpc corresponds to the total-density R_vir.
+- 2026-11-15: final review: part 1 now states that J23's 121 kpc corresponds to the total-density R<sub>vir</sub>.
 - 2026-11-15: results: R1 reproduced under J23's prior (2.7σ from the likelihood); errors not independent; Table 4 masses reproduced, but 99.8% of the Einasto mass lies inside the data and an acceptable NFW fit gives 7 × 10¹¹ M☉; referee notes; T-028 registered.
 - 2026-11-15: gate-1 round 2: the Keplerian shape now rests on its own stated premise (`stat_kepler`, Sec. 5.3) and on the gap.
 - 2026-11-15: gate-1 review: the Lean conclusion is now the Keplerian decline (two gaps); the mass and its extrapolation are discussed in 2.3, not encoded (the mass fit does not use the decline test); quotes corrected; the error-wording inconsistency described with both sentences.
@@ -337,15 +337,15 @@ Gaia 卫星测量了十多亿颗恒星的位置、视差（距离）与自行（
 
 #### 1.3 一步一步：作者如何从数据走到结论
 
-**第 1 步 · 旋转曲线。** J23 把距银道面 3 kpc 以内的恒星按 1 kpc 的环分箱，应用金斯方程（Binney & Tremaine 2008，式 4.222a）。结果（表 3）是 9.5 到 26.5 kpc 的 18 个圆速度 V_c：14 kpc 以内约 222 km/s，然后下降到 19.5 kpc 的 206 km/s 与 26.5 kpc 的 176 km/s，在 7 kpc 内下降约 30 km/s。每个值有一个误差棒，论文称之为统计与系统误差的平方和。
+**第 1 步 · 旋转曲线。** J23 把距银道面 3 kpc 以内的恒星按 1 kpc 的环分箱，应用金斯方程（Binney & Tremaine 2008，式 4.222a）。结果（表 3）是 9.5 到 26.5 kpc 的 18 个圆速度 V<sub>c</sub>：14 kpc 以内约 222 km/s，然后下降到 19.5 kpc 的 206 km/s 与 26.5 kpc 的 176 km/s，在 7 kpc 内下降约 30 km/s。每个值有一个误差棒，论文称之为统计与系统误差的平方和。
 
-**第 2 步 · 系统误差。** J23 估计了四个来源：金斯方程的交叉项（cross term）∂⟨v_R v_z⟩/∂z（23 kpc 以内小于 2%，25.5 kpc 处可达约 8%）、示踪体密度的标长（约 1%）、用幂律代替指数密度（小于 4%）、按银经把样本分开（22 kpc 以内小于 2%）。
+**第 2 步 · 系统误差。** J23 估计了四个来源：金斯方程的交叉项（cross term）∂⟨v<sub>R</sub> v<sub>z</sub>⟩/∂z（23 kpc 以内小于 2%，25.5 kpc 处可达约 8%）、示踪体密度的标长（约 1%）、用幂律代替指数密度（小于 4%）、按银经把样本分开（22 kpc 以内小于 2%）。
 
 **第 3 步 · 真的在下降吗？** J23 对 19 kpc 以外的 8 个箱拟合幂律 V = A R^γ（第 5.3 节）。平坦曲线 γ = 0，开普勒式 γ = −0.5。它得到 γ = −0.47 ± 0.15，所以 γ = 0 离它 0.47/0.15 ≈ 3.1 个标准差（这是我们的理解；J23 没有说明显著性如何算出）："平坦曲线以 3σ 的显著性水平被拒绝"。在 Ou 等（O24，arXiv:2303.12838）的独立曲线上，同样的拟合得到 γ = −0.56 (+0.23/−0.22)。
 
 **第 4 步 · 质量模型。** J23 把恒星与气体（七个已发表的重子模型：B2，以及指数或高斯三轴核球与三种盘模型的六种组合）加上球对称的爱纳斯托（Einasto）暗物质晕 ρ(r) = ρ0 exp[−(r/h)^(1/n)]，拟合 18 个点（表 4）。对模型 B2，晕的 n = 0.43、h = 11.41 kpc：一个在大半径处密度急剧下降的晕。
 
-**第 5 步 · 总质量。** 把拟合的晕外推到位力半径（virial radius）R_vir（J23 定义为暗物质平均密度等于宇宙临界密度 200 倍之处，给出约 121 kpc；我们的拟合表明 121 kpc 对应总密度的定义，写明的暗物质定义给出约 107 kpc，质量相同，见第三部分），"动力学质量"（dynamical mass）是 R_vir 以内的重子加暗物质。七个模型给出 1.97–2.05 × 10¹¹ M☉（平均 1.99）；O24 曲线的平均为 2.13；摘要的 2.06 (+0.24/−0.13) × 10¹¹ M☉ 是两条曲线的平均。用 O24 速度的上端得到至多 5.4 × 10¹¹ M☉，J23 称之为不可逾越的上限。
+**第 5 步 · 总质量。** 把拟合的晕外推到位力半径（virial radius）R<sub>vir</sub>（J23 定义为暗物质平均密度等于宇宙临界密度 200 倍之处，给出约 121 kpc；我们的拟合表明 121 kpc 对应总密度的定义，写明的暗物质定义给出约 107 kpc，质量相同，见第三部分），"动力学质量"（dynamical mass）是 R<sub>vir</sub> 以内的重子加暗物质。七个模型给出 1.97–2.05 × 10¹¹ M☉（平均 1.99）；O24 曲线的平均为 2.13；摘要的 2.06 (+0.24/−0.13) × 10¹¹ M☉ 是两条曲线的平均。用 O24 速度的上端得到至多 5.4 × 10¹¹ M☉，J23 称之为不可逾越的上限。
 
 **粗略估算。** 圆速度 V 对应的 R 以内质量约为 M ≈ V²R/G。在 26.5 kpc 处取 176 km/s：M ≈ (176 km/s)² × 26.5 kpc / G ≈ 1.9 × 10¹¹ M☉。这已经是所声称的全部总质量：结论等于说 26.5 kpc 以外几乎没有新增质量。
 
@@ -427,7 +427,7 @@ theorem final : ∀ v, Premises v → Conclusion v := by
 J23 的质量并不来自下降检验。它来自用球对称爱纳斯托晕（第 3.2 节，式 9）加重子模型（"considering several possible combinations of models for the bulge and the disc presented by Iocco et al. (2015)"，以及 de Salas 等 2019 的重子模型 B2）拟合全部 18 个点，再把晕外推到位力半径（"we extrapolated the DM halo to the virial radius"）并加上重子（"We calculated the dynamical mass as the sum of the baryonic mass and the DM halo virial mass"，第 4.3 节）。承载质量的步骤是：
 
 - **拟合本身。** 它用全部 18 个点；即使 γ 是 −0.3 而不是 −0.47，结果也几乎不变。J23 的式 11 说拟合用的是"the statistical uncertainty of the measurement"，而第 4.1 节说"In our study, as well as in Ou et al. (2023), error bars account for systematic uncertainties"（第 4.3 节对质量误差棒重复了这一点），表 3 也只给出合成误差。最可能的理解是拟合用了合成误差；各箱的统计误差没有发表，所以我们的拟合（R2）是描述性的。
-- **外推。** 数据止于 26.5 kpc；R_vir ≈ 121 kpc 远 4.6 倍。n = 0.43 的爱纳斯托晕截断很陡，所以外推的质量很大程度上由所选的函数形式决定。数据真正测量的是 26.5 kpc 以内的包围质量（由 V²R/G 得约 1.9 × 10¹¹ M☉）。拟合的形状能否延续到 121 kpc，J23 没有检验；星流的质量（Koposov 等 2023：32.4 kpc 以内 2.85 × 10¹¹ M☉；Vasiliev 等 2021：100 kpc 以内 5.6 × 10¹¹ M☉）表明 30–100 kpc 有更多质量。
+- **外推。** 数据止于 26.5 kpc；R<sub>vir</sub> ≈ 121 kpc 远 4.6 倍。n = 0.43 的爱纳斯托晕截断很陡，所以外推的质量很大程度上由所选的函数形式决定。数据真正测量的是 26.5 kpc 以内的包围质量（由 V²R/G 得约 1.9 × 10¹¹ M☉）。拟合的形状能否延续到 121 kpc，J23 没有检验；星流的质量（Koposov 等 2023：32.4 kpc 以内 2.85 × 10¹¹ M☉；Vasiliev 等 2021：100 kpc 以内 5.6 × 10¹¹ M☉）表明 30–100 kpc 有更多质量。
 
 这些步骤没有编码进 Lean，因为一个文件只有一个结论；它们在第三部分检验（R2、R5）。
 
@@ -449,10 +449,10 @@ J23 的质量并不来自下降检验。它来自用球对称爱纳斯托晕（�
 | 环节 / 结论 | 能否检验或探索 | 方法 | 数据（大小） | 判据 | 结果 |
 |---|---|---|---|---|---|
 | 环节 B：平坦以 3σ 被拒绝（R1） | 现在可检验 | J23 式 13：用表 3 误差对 19 kpc 以外的 8 个箱拟合 V = A R^γ，γ 平坦先验 [−10, 5]；统计量 (0 − γ 中位数)/(84% 分位 − 中位数)；并报告 P(γ ≥ 0)、Δχ² 与逐箱剔除 | J23 表 3（0.3 kB） | γ 中位数在 −0.47 ± 0.05 以内且统计量在 3.1 ± 0.3σ 以内 → 复现 | 在 J23 的平坦 A 先验下**复现**：γ = −0.466，S = 3.15；似然本身 2.7σ（对数 A 2.70，换支点 2.72）；误差不独立（见下） |
-| 环节 C：六个参数完整的重子模型的质量（R2） | 可探索（描述；J23 的统计误差未发表） | 用总误差、J23 的先验与 R_vir 定义，以爱纳斯托晕加重子拟合表 3，与表 4 比较 | J23 表 1、2、4（5 kB） | 无——描述（报告与表 4 之差） | 1.969–1.980 × 10¹¹ M☉（表 4：1.97–1.99）；B2 2.039（2.05）；J23 的 121 kpc 是总密度定义的 R_vir |
-| 环节 A：系统误差（R3） | 可探索（不能判决） | (a) 常数偏差：γ 的零对照，b = ±5%、±10% 时重拟质量；(b) 从 19 kpc 的 0 线性增加到 26.5 kpc 的 b_max 的偏差，扫描 0–20%，找使 R1 降到 2σ 以下的最小 b_max（人为注入的压力测试，文献幅度只作背景）；(c) 外区误差相关 | 同上 | 无——仅供探索 | 常数偏差：Δγ = 0；外区 6% 的斜坡使 S < 2；平方和与 ρ = 0.99 的情形不是稳健性的证据 |
+| 环节 C：六个参数完整的重子模型的质量（R2） | 可探索（描述；J23 的统计误差未发表） | 用总误差、J23 的先验与 R<sub>vir</sub> 定义，以爱纳斯托晕加重子拟合表 3，与表 4 比较 | J23 表 1、2、4（5 kB） | 无——描述（报告与表 4 之差） | 1.969–1.980 × 10¹¹ M☉（表 4：1.97–1.99）；B2 2.039（2.05）；J23 的 121 kpc 是总密度定义的 R<sub>vir</sub> |
+| 环节 A：系统误差（R3） | 可探索（不能判决） | (a) 常数偏差：γ 的零对照，b = ±5%、±10% 时重拟质量；(b) 从 19 kpc 的 0 线性增加到 26.5 kpc 的 b<sub>max</sub> 的偏差，扫描 0–20%，找使 R1 降到 2σ 以下的最小 b<sub>max</sub>（人为注入的压力测试，文献幅度只作背景）；(c) 外区误差相关 | 同上 | 无——仅供探索 | 常数偏差：Δγ = 0；外区 6% 的斜坡使 S < 2；平方和与 ρ = 0.99 的情形不是稳健性的证据 |
 | 其他曲线（R4） | 可探索（描述） | J23 与 O24、Eilers 等 2019 在重叠区的差异；在 O24 上做 R1（J23：γ = −0.56） | O24 表 1，Eilers 表 1（2 kB） | 无——描述 | O24 χ² = 16.9（18 个半径），E19 8.2（16 个）；在 O24 上用统计误差得 γ = −0.41，S = 5.4（J23 给出 −0.56 ± 0.23） |
-| 环节 C：外推（R5） | 可探索（描述） | 数据约束的 M(<26.5 kpc) 对外推的 M(<32.4)、M(<100)、M_vir；拟合类似 NFW 的晕作对比；星流质量作跨模型的量级比较 | 同上 | 无——描述 | 爱纳斯托：99.8% 的 M_vir 在 26.5 kpc 以内（1.97 × 10¹¹）；NFW（Navarro–Frenk–White）：7.05 × 10¹¹，较差（Δχ² ≈ 20）但未被排除，与星流质量接近 |
+| 环节 C：外推（R5） | 可探索（描述） | 数据约束的 M(<26.5 kpc) 对外推的 M(<32.4)、M(<100)、M<sub>vir</sub>；拟合类似 NFW 的晕作对比；星流质量作跨模型的量级比较 | 同上 | 无——描述 | 爱纳斯托：99.8% 的 M<sub>vir</sub> 在 26.5 kpc 以内（1.97 × 10¹¹）；NFW（Navarro–Frenk–White）：7.05 × 10¹¹，较差（Δχ² ≈ 20）但未被排除，与星流质量接近 |
 | `gap_jeans` 本身（非平衡动力学） | 不在范围内 | 需要六维恒星数据与超出金斯方程的动力学建模 | – | – | – |
 
 **结果（运行后补写，2026-11-15；上表保留预注册时的设计）。** 细节见 [研究 README 第 5 节](https://github.com/sudoghut/astrolab/blob/main/studies/009-m06-mw-outer-rotation-curve-decline/README.md#5-results)；网页：[在线版](https://sudoghut.github.io/astrolab/studies/009-m06-mw-outer-rotation-curve-decline/web/)。
@@ -460,7 +460,7 @@ J23 的质量并不来自下降检验。它来自用球对称爱纳斯托晕（�
 - **J23 的数字可由它的表格在它的先验下推出。** 19 kpc 以外的幂律在以 1 kpc 为支点、对振幅取平坦先验时给出 γ = −0.466、S = 3.15，与 J23 一致。只用似然（或对数均匀的振幅，或以数据本身为支点）时，平坦曲线约以 2.7σ 被拒绝："3σ"中约 0.45σ 来自先验。
 - **误差棒不可能是独立的。** 最佳拟合好得离谱（爱纳斯托模型 χ² = 1.3，15 个自由度；幂律 0.47，6 个自由度）。表 3 的误差含平滑、相关的系统误差，所以凡是把它们当作独立误差的显著性（包括 J23 的 3σ）都标度不对。外区箱上升到 6%（小于误差棒）的偏差就能使统计量降到 2 以下。
 - **"开普勒式"取决于拟合从哪里开始。** 审稿发现从 14 kpc 开始拟合得 γ = −0.30 ± 0.04 并拒绝 γ = −0.5（16 kpc：−0.34 ± 0.07）；从 19 kpc 开始，区间变宽到足以包含 −0.5。在独立误差下，下降对起点是稳健的；开普勒式的形状没有确立。
-- **总质量是对晕的假设，而不是测量。** 我们以 0.7% 的精度复现了表 4（六个模型 1.969–1.980 × 10¹¹ M☉），J23 的 R_vir = 121 kpc 对应总密度定义，而不是它文中写明的暗物质定义。但拟合的爱纳斯托晕下降得如此之陡，以致 99.8% 的质量在 26.5 kpc 以内，那里 V²R/G 已给出 1.90 × 10¹¹ M☉。数据偏好这种截断的形状：NFW（Navarro–Frenk–White）晕差 Δχ² ≈ 20（在审稿的相关误差核下为 11–29），但未被排除；它给出 7.1 × 10¹¹ M☉，与恒星星流的质量（Koposov 等 2023，Vasiliev 等 2021）相容。类 ΛCDM 的爱纳斯托形状（1/n = 0.17–0.25）给出 5.7–8.1 × 10¹¹ M☉，但拟合更差（χ² 21–23；审稿）。
+- **总质量是对晕的假设，而不是测量。** 我们以 0.7% 的精度复现了表 4（六个模型 1.969–1.980 × 10¹¹ M☉），J23 的 R<sub>vir</sub> = 121 kpc 对应总密度定义，而不是它文中写明的暗物质定义。但拟合的爱纳斯托晕下降得如此之陡，以致 99.8% 的质量在 26.5 kpc 以内，那里 V²R/G 已给出 1.90 × 10¹¹ M☉。数据偏好这种截断的形状：NFW（Navarro–Frenk–White）晕差 Δχ² ≈ 20（在审稿的相关误差核下为 11–29），但未被排除；它给出 7.1 × 10¹¹ M☉，与恒星星流的质量（Koposov 等 2023，Vasiliev 等 2021）相容。类 ΛCDM 的爱纳斯托形状（1/n = 0.17–0.25）给出 5.7–8.1 × 10¹¹ M☉，但拟合更差（χ² 21–23；审稿）。
 - **R6-COV（2026-11-18，预注册，T-028）：** 我们用五个假设的协方差在表 3 的误差内部加入相关，每个都放大到使爱纳斯托拟合的 χ² 等于其自由度。四个能做到，但都要让每个误差的 92–96% 成为平滑的相关部分（"高 f"），所以每个标签都带"只在高 f 协方差下"：平坦曲线在 ≥ 2σ 被拒绝（平方指数核下 2.99–4.94σ），开普勒式与 γ = −0.2 无法区分，NFW 与类 ΛCDM 暗晕不被看好（Δχ² 14–61）。独立审稿（事后，已复核）表明，这检验的是"误差大部分是平滑系统误差"这一假设，而不是一般意义上的相关；与缩放后的独立误差相比（9.1σ，开普勒式偏好 Δχ² +14.8），相关使平坦曲线的拒绝减半，并消除开普勒式偏好。J23 的逐箱统计误差能决定哪种解读成立。
 
 ### 术语表
@@ -470,7 +470,7 @@ J23 的质量并不来自下降检验。它来自用球对称爱纳斯托晕（�
 | 旋转曲线（rotation curve） | 圆速度随银心距的变化 |
 | 开普勒式下降（Keplerian decline） | V ∝ R^(−1/2)，如同绕点质量：这些半径处没有新增质量 |
 | 金斯方程（Jeans equation） | 稳态系统中引力与恒星"压强"（随机运动）的平衡 |
-| 交叉项（cross term） | ∂⟨v_R v_z⟩/∂z，速度椭球的倾斜，金斯方程中常被忽略 |
+| 交叉项（cross term） | ∂⟨v<sub>R</sub> v<sub>z</sub>⟩/∂z，速度椭球的倾斜，金斯方程中常被忽略 |
 | 爱纳斯托轮廓（Einasto profile） | ρ(r) = ρ0 exp[−(r/h)^(1/n)]，外区陡度可调的暗物质密度规律 |
 | 位力半径（virial radius） | 其内暗物质平均密度为临界密度 200 倍的半径 |
 | 动力学质量（dynamical mass） | J23 对位力半径以内重子加暗物质的称呼 |
@@ -485,7 +485,7 @@ J23 的质量并不来自下降检验。它来自用球对称爱纳斯托晕（�
 按时间倒序。
 
 - 2026-11-18：R6-COV（T-028）：相关误差的敏感度分析；所有能校准的协方差都是高 f；平坦曲线在 ≥ 2σ 被拒绝，开普勒式与 γ = −0.2 无法区分，NFW 不被看好，都"只在高 f 协方差下"。
-- 2026-11-15：收尾审查：第一部分写明 J23 的 121 kpc 对应总密度定义的 R_vir。
+- 2026-11-15：收尾审查：第一部分写明 J23 的 121 kpc 对应总密度定义的 R<sub>vir</sub>。
 - 2026-11-15：结果：R1 在 J23 的先验下复现（似然本身 2.7σ）；误差不独立；表 4 的质量复现，但爱纳斯托质量 99.8% 在数据范围以内，可接受的 NFW 拟合给出 7 × 10¹¹ M☉；审稿意见；登记 T-028。
 - 2026-11-15：闸门 1 第 2 轮：开普勒式的形状现在依靠单独的、论文明说的前提（`stat_kepler`，第 5.3 节）与缺口。
 - 2026-11-15：闸门 1 审查：Lean 的结论改为开普勒式下降（两个缺口）；质量及其外推在 2.3 中讨论，不编码（质量拟合不用下降检验）；改正引文；误差措辞的不一致引用两句原文说明。
