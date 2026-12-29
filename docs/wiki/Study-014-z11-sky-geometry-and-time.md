@@ -456,8 +456,8 @@ The general formula agrees. At the touching point AO = √(c² − v²) (Pythago
 
 <p align="center"><img src="https://raw.githubusercontent.com/sudoghut/astrolab/main/docs/wiki/figures/z11/4-2b-largest-tilt.svg" width="720" alt="The largest tilt: the apparent direction touches the circle of possible velocities"></p>
 
-**Figure 4.2b.** Every arrow is a velocity. The light's arrow AP is fixed; as the observer's velocity turns at a given speed v, the tip O of −v can be anywhere on the circle of radius v about P. The faint lines show smaller tilts; the tilt is largest when AO touches the circle, where the angle at O is a right angle, so sin δ_max = v / c. Not to scale.<br>
-**图 4.2b** 每支箭头都是速度。光的箭头 AP 不变；观测者的速度以给定的速率 v 转动时，−v 的尖端 O 可以在以 P 为圆心、半径 v 的圆上任何位置。细线是较小的偏转；AO 与圆相切时偏转最大，此时 O 处是直角，所以 sin δ_max = v / c。不按比例。
+**Figure 4.2b.** Every arrow is a velocity. The light's arrow AP is fixed; as the observer's velocity turns at a given speed v, the tip O of −v can be anywhere on the circle of radius v about P. The faint lines show smaller tilts; the tilt is largest when AO touches the circle, where the angle at O is a right angle, so sin δ<sub>max</sub> = v / c. Not to scale.<br>
+**图 4.2b** 每支箭头都是速度。光的箭头 AP 不变；观测者的速度以给定的速率 v 转动时，−v 的尖端 O 可以在以 P 为圆心、半径 v 的圆上任何位置。细线是较小的偏转；AO 与圆相切时偏转最大，此时 O 处是直角，所以 sin δ<sub>max</sub> = v / c。不按比例。
 
 **Small angles.** Two facts about small angles, measured in radians, are needed next. First, sin x < x < tan x. Draw a circle of radius 1 and the angle x at its centre. The arc the angle cuts off has length x (that is what measuring an angle in radians means), so the sector it encloses has area x / 2 (the whole circle, angle 2π, has area π, and the sector is the fraction x / 2π of it). The sector contains the triangle made by the centre and the two ends of the arc, whose base is 1 and height sin x, so its area is (sin x) / 2. And the sector lies inside the right triangle with base 1 along one side of the angle and height tan x, of area (tan x) / 2. So sin x < x < tan x. Second, sin x and tan x are very close. Since sin x = tan x cos x, tan x − sin x = tan x (1 − cos x). The double-angle formula cos 2y = 1 − 2 sin²y (standard trigonometry), with y = x / 2, gives 1 − cos x = 2 sin²(x / 2), and since sin y < y this is less than 2 (x / 2)² = x² / 2. So 1 − cos x < x² / 2, and tan x − sin x < tan x × x² / 2. As x lies between them, x differs from either by less than that.
 
@@ -471,13 +471,13 @@ The general formula agrees. At the touching point AO = √(c² − v²) (Pythago
 
 1. Divide the top and the bottom by c: tan δ = (v/c) sin θ / (1 + (v/c) cos θ).
 2. The bottom, 1 + (v/c) cos θ, lies between 1 − 1.23 × 10⁻⁴ and 1 + 1.23 × 10⁻⁴, that is between 0.99988 and 1.00012. Replacing it by 1 changes tan δ by at most about 1.2 parts in ten thousand: tan δ ≈ (v/c) sin θ. (The paragraph after this list shows exactly what this throws away.)
-3. δ is at most δ_max, and sin δ_max = v / c < 1.23 × 10⁻⁴, so δ is at most about 1.23 × 10⁻⁴ radian. By the small-angle facts, tan δ − δ is less than tan δ × δ² / 2, at most 1.23 × 10⁻⁴ × (1.23 × 10⁻⁴)² / 2 = 9.3 × 10⁻¹³ radian, and 9.3 × 10⁻¹³ × 206 265″ = 2 × 10⁻⁷″. So
+3. δ is at most δ<sub>max</sub>, and sin δ<sub>max</sub> = v / c < 1.23 × 10⁻⁴, so δ is at most about 1.23 × 10⁻⁴ radian. By the small-angle facts, tan δ − δ is less than tan δ × δ² / 2, at most 1.23 × 10⁻⁴ × (1.23 × 10⁻⁴)² / 2 = 9.3 × 10⁻¹³ radian, and 9.3 × 10⁻¹³ × 206 265″ = 2 × 10⁻⁷″. So
 
 **化简。** 回到由三角形（图 4.2a）得到的精确公式：`tan δ = v sin θ / (c + v cos θ)`。其中 δ 是恒星看起来向 **v** 偏转的角，θ 是恒星方向 **n** 与 **v** 的夹角；这个公式对任何 v 都成立。由于 v / c 小于 1.23 × 10⁻⁴，它可以分三步化简：
 
 1. 分子分母同除以 c：tan δ = (v/c) sin θ / (1 + (v/c) cos θ)。
 2. 分母 1 + (v/c) cos θ 介于 1 − 1.23 × 10⁻⁴ 与 1 + 1.23 × 10⁻⁴ 之间，即 0.99988 与 1.00012 之间。把它换成 1，tan δ 最多改变约万分之 1.2：tan δ ≈ (v/c) sin θ。（这串步骤之后的一段会写出这一步到底扔掉了什么。）
-3. δ 至多为 δ_max，而 sin δ_max = v / c < 1.23 × 10⁻⁴，所以 δ 至多约 1.23 × 10⁻⁴ 弧度。由上面的小角事实，tan δ − δ 小于 tan δ × δ² / 2，至多 1.23 × 10⁻⁴ × (1.23 × 10⁻⁴)² / 2 = 9.3 × 10⁻¹³ 弧度，而 9.3 × 10⁻¹³ × 206 265″ = 2 × 10⁻⁷″。所以
+3. δ 至多为 δ<sub>max</sub>，而 sin δ<sub>max</sub> = v / c < 1.23 × 10⁻⁴，所以 δ 至多约 1.23 × 10⁻⁴ 弧度。由上面的小角事实，tan δ − δ 小于 tan δ × δ² / 2，至多 1.23 × 10⁻⁴ × (1.23 × 10⁻⁴)² / 2 = 9.3 × 10⁻¹³ 弧度，而 9.3 × 10⁻¹³ × 206 265″ = 2 × 10⁻⁷″。所以
 
 `δ = (v / c) sin θ` (in radians) · （以弧度计）
 
@@ -557,7 +557,7 @@ So in the one picture that gives loops at all, the two effects predict direction
 **Figure 4.4a.** What picture 2 predicts, for a star near the pole of the Sun's path. Left: the observer going round a resting Sun, seen from the star's side, and edge-on. Right: the star's yearly shift if it came from the changing viewpoint (dashed, following the observer's position, toward the Sun's direction) and if it came from the changing velocity (solid, following the observer's direction of motion). The two stay a quarter of a year apart. A prediction, not data: Figure 4.4b compares it with Bradley's readings.<br>
 **图 4.4a** 图像 2 对太阳路径极附近一颗星的预言。左：观测者绕静止的太阳转，从恒星那一侧看，以及侧视。右：星的周年移动，若来自视点改变（虚线，跟随观测者的位置，指向太阳的方向），若来自速度改变（实线，跟随观测者的运动方向）。两者始终相差四分之一年。这是预言，不是数据：图 4.4b 拿它与布拉德雷的读数比较。
 
-**The test.** Two checks come first, and both pass. The loops repeat every P_Y = 365.28 ± 0.05 days (section 3.3), inside the year of section 3.2, 364.78–365.89 days. And the Sun's direction, on Bradley's dates, stays within 1.28° ± 0.51° of the loops' plane all year. So the loops and the Sun share one year and one plane, as pictures 2 and 3 require. Then the decisive measurement: on each date, the angle from the Sun's direction to the push u(t), measured around the pole of the loops' plane, positive in the sense of the Sun's drift, averaged over the year.
+**The test.** Two checks come first, and both pass. The loops repeat every P<sub>Y</sub> = 365.28 ± 0.05 days (section 3.3), inside the year of section 3.2, 364.78–365.89 days. And the Sun's direction, on Bradley's dates, stays within 1.28° ± 0.51° of the loops' plane all year. So the loops and the Sun share one year and one plane, as pictures 2 and 3 require. Then the decisive measurement: on each date, the angle from the Sun's direction to the push u(t), measured around the pole of the loops' plane, positive in the sense of the Sun's drift, averaged over the year.
 
 The Sun's direction on Bradley's dates (1727–1747) we take from two sources of very different strength:
 
@@ -566,7 +566,7 @@ The Sun's direction on Bradley's dates (1727–1747) we take from two sources of
 
 The tilt predicts −90°: both sources agree with it. The changing viewpoint predicts 0°, 203 standard deviations away: excluded. Could a part of each loop still follow the observer's position? That part would turn the angle toward 0°. The angle agrees with −90° to within five standard deviations plus the difference of the two Sun sources, 5 × 0.44° + 3.80° = 6.0°, so such a part is at most κ tan 6.0° = 20.05″ × 0.105 = 2.1″.
 
-**检验。** 先做两项核对，都通过了。小圈每 P_Y = 365.28 ± 0.05 天重复一次（第 3.3 节），在第 3.2 节的年 364.78–365.89 天之内。在布拉德雷的日期上，太阳的方向全年都在小圈平面的 1.28° ± 0.51° 之内。所以小圈与太阳共用同一个年、同一个平面，正如图像 2 与图像 3 所要求的。然后是起决定作用的测量：在每个日期，从太阳的方向到推动 u(t) 的角，绕小圈平面的极量，按太阳漂移的方向为正，再对一年求平均。
+**检验。** 先做两项核对，都通过了。小圈每 P<sub>Y</sub> = 365.28 ± 0.05 天重复一次（第 3.3 节），在第 3.2 节的年 364.78–365.89 天之内。在布拉德雷的日期上，太阳的方向全年都在小圈平面的 1.28° ± 0.51° 之内。所以小圈与太阳共用同一个年、同一个平面，正如图像 2 与图像 3 所要求的。然后是起决定作用的测量：在每个日期，从太阳的方向到推动 u(t) 的角，绕小圈平面的极量，按太阳漂移的方向为正，再对一年求平均。
 
 布拉德雷的日期（1727–1747 年）上太阳的方向，我们取自两个强弱很不相同的来源：
 
@@ -637,6 +637,8 @@ A distance needs the Earth's velocity relative to the Sun, so first the geometry
 2. **t̂** points 90° west of the Sun, to longitude λ − 90°: **t̂** = (cos(λ − 90°), sin(λ − 90°)) = (sin λ, −cos λ). That is exactly the reverse of (−sin λ, cos λ), so d**û**/dt = −λ̇ **t̂**.
 3. The position is −r **û**. By the product rule its rate of change is −ṙ **û** − r d**û**/dt = −ṙ **û** − r (−λ̇ **t̂**):
 
+<!-- -->
+
 1. **û** = (cos λ, sin λ)。按链式法则，d**û**/dt = λ̇ (−sin λ, cos λ)。箭头 (−sin λ, cos λ) = (cos(λ + 90°), sin(λ + 90°)) 长度为 1，指向黄经 λ + 90°，即 **û** 前方 90°。
 2. **t̂** 指向太阳以西 90°，即黄经 λ − 90°：**t̂** = (cos(λ − 90°), sin(λ − 90°)) = (sin λ, −cos λ)。它正好是 (−sin λ, cos λ) 的反向，所以 d**û**/dt = −λ̇ **t̂**。
 3. 位置是 −r **û**。按乘积求导法则，它的变化率是 −ṙ **û** − r d**û**/dt = −ṙ **û** − r (−λ̇ **t̂**)：
@@ -680,10 +682,12 @@ Drawn from one fixed point, this arrow's tip moves on a circle of radius K whose
 
 **为什么不能当作精确成立。** 精确的形式会定死轨道的形状，分两步。记 r 为日地距离。
 
-1. *Equal areas.* A unit vector keeps length 1, so it can change only at right angles to itself: from **t̂** · **t̂** = 1 at all times, the product rule gives 2 **t̂** · d**t̂**/dt = 0. **t̂** lies in the plane, perpendicular to the Sun line, so the only direction in the plane at right angles to it is the Sun line itself: as **t̂** turns, it changes only along the Sun line. ⟨t̂⟩ is fixed, so the acceleration, K d**t̂**/dt, points along the Sun line. Now the area. In a short time dt the line from the Sun to the Earth turns by λ̇ dt and sweeps a thin triangle with two sides r and the angle λ̇ dt between them, of area ½ r × r λ̇ dt; so area is swept at the rate ½ r²λ̇. With the Earth's position (X, Y) relative to the Sun, its velocity (V_x, V_y) and its acceleration (A_x, A_y), r²λ̇ = X V_y − Y V_x (put in X = −r cos λ, Y = −r sin λ and the velocity of section 5.2 to check). By the product rule its rate of change is (V_x V_y + X A_y) − (V_y V_x + Y A_x) = X A_y − Y A_x, which is zero when the acceleration is parallel to (X, Y), that is, along the Sun line. So r²λ̇ is a constant, h: the line to the Sun sweeps equal areas in equal times.
+1. *Equal areas.* A unit vector keeps length 1, so it can change only at right angles to itself: from **t̂** · **t̂** = 1 at all times, the product rule gives 2 **t̂** · d**t̂**/dt = 0. **t̂** lies in the plane, perpendicular to the Sun line, so the only direction in the plane at right angles to it is the Sun line itself: as **t̂** turns, it changes only along the Sun line. ⟨t̂⟩ is fixed, so the acceleration, K d**t̂**/dt, points along the Sun line. Now the area. In a short time dt the line from the Sun to the Earth turns by λ̇ dt and sweeps a thin triangle with two sides r and the angle λ̇ dt between them, of area ½ r × r λ̇ dt; so area is swept at the rate ½ r²λ̇. With the Earth's position (X, Y) relative to the Sun, its velocity (V<sub>x</sub>, V<sub>y</sub>) and its acceleration (A<sub>x</sub>, A<sub>y</sub>), r²λ̇ = X V<sub>y</sub> − Y V<sub>x</sub> (put in X = −r cos λ, Y = −r sin λ and the velocity of section 5.2 to check). By the product rule, X V<sub>y</sub> changes at the rate V<sub>x</sub> V<sub>y</sub> + X A<sub>y</sub> and Y V<sub>x</sub> at the rate V<sub>y</sub> V<sub>x</sub> + Y A<sub>x</sub>; the difference is (V<sub>x</sub> V<sub>y</sub> + X A<sub>y</sub>) − (V<sub>y</sub> V<sub>x</sub> + Y A<sub>x</sub>) = X A<sub>y</sub> − Y A<sub>x</sub>, since V<sub>x</sub> V<sub>y</sub> and V<sub>y</sub> V<sub>x</sub> are the same product and cancel. This is zero when the acceleration is parallel to (X, Y), that is, along the Sun line. So r²λ̇ is a constant, h: the line to the Sun sweeps equal areas in equal times.
 2. *The shape.* By section 5.2 the component toward the apex is r λ̇ = r²λ̇ / r = h / r. The exact form's component toward the apex is its scalar product with **t̂**: K(**t̂** − ⟨t̂⟩) · **t̂** = K(**t̂** · **t̂** − ⟨t̂⟩ · **t̂**) = K(1 − ⟨t̂⟩ · **t̂**). So h / r = K(1 − ⟨t̂⟩ · **t̂**). ⟨t̂⟩ is a fixed arrow in the plane, of length s, pointing to some longitude φ, and **t̂** points to longitude λ − 90°, so their scalar product is s cos(λ − 90° − φ) = s cos(λ − λ₀), with the fixed longitude λ₀ = φ + 90°. Hence r = (h/K) / (1 − s cos(λ − λ₀)). For s < 1 this is an ellipse with the Sun at a focus (section 6.4 shows why).
 
-1. *面积相等。* 单位矢量的长度始终是 1，所以它只能朝与自己垂直的方向变化：由 **t̂** · **t̂** = 1 时时成立，按乘积求导法则得 2 **t̂** · d**t̂**/dt = 0。**t̂** 在平面内、垂直于日地连线，所以平面内与它垂直的方向只有日地连线本身：**t̂** 转动时，只沿日地连线变化。⟨t̂⟩ 固定不变，所以加速度 K d**t̂**/dt 沿日地连线。再看面积。在一小段时间 dt 内，从太阳到地球的连线转过 λ̇ dt，扫过一个细长三角形，两边长 r、夹角 λ̇ dt，面积 ½ r × r λ̇ dt；所以扫过面积的速率是 ½ r²λ̇。设地球相对太阳的位置为 (X, Y)、速度为 (V_x, V_y)、加速度为 (A_x, A_y)，则 r²λ̇ = X V_y − Y V_x（代入 X = −r cos λ、Y = −r sin λ 与第 5.2 节的速度即可验证）。按乘积求导法则，它的变化率是 (V_x V_y + X A_y) − (V_y V_x + Y A_x) = X A_y − Y A_x；加速度与 (X, Y) 平行、即沿日地连线时，它为零。所以 r²λ̇ 是一个常数，记为 h：到太阳的连线在相等的时间内扫过相等的面积。
+<!-- -->
+
+1. *面积相等。* 单位矢量的长度始终是 1，所以它只能朝与自己垂直的方向变化：由 **t̂** · **t̂** = 1 时时成立，按乘积求导法则得 2 **t̂** · d**t̂**/dt = 0。**t̂** 在平面内、垂直于日地连线，所以平面内与它垂直的方向只有日地连线本身：**t̂** 转动时，只沿日地连线变化。⟨t̂⟩ 固定不变，所以加速度 K d**t̂**/dt 沿日地连线。再看面积。在一小段时间 dt 内，从太阳到地球的连线转过 λ̇ dt，扫过一个细长三角形，两边长 r、夹角 λ̇ dt，面积 ½ r × r λ̇ dt；所以扫过面积的速率是 ½ r²λ̇。设地球相对太阳的位置为 (X, Y)、速度为 (V<sub>x</sub>, V<sub>y</sub>)、加速度为 (A<sub>x</sub>, A<sub>y</sub>)，则 r²λ̇ = X V<sub>y</sub> − Y V<sub>x</sub>（代入 X = −r cos λ、Y = −r sin λ 与第 5.2 节的速度即可验证）。按乘积求导法则，X V<sub>y</sub> 的变化率是 V<sub>x</sub> V<sub>y</sub> + X A<sub>y</sub>，Y V<sub>x</sub> 的变化率是 V<sub>y</sub> V<sub>x</sub> + Y A<sub>x</sub>；两者之差为 (V<sub>x</sub> V<sub>y</sub> + X A<sub>y</sub>) − (V<sub>y</sub> V<sub>x</sub> + Y A<sub>x</sub>) = X A<sub>y</sub> − Y A<sub>x</sub>，因为 V<sub>x</sub> V<sub>y</sub> 与 V<sub>y</sub> V<sub>x</sub> 是同一个乘积，相互抵消。加速度与 (X, Y) 平行、即沿日地连线时，它为零。所以 r²λ̇ 是一个常数，记为 h：到太阳的连线在相等的时间内扫过相等的面积。
 2. *形状。* 按第 5.2 节，朝向向点的分量是 r λ̇ = r²λ̇ / r = h / r。精确形式朝向向点的分量是它与 **t̂** 的标量积：K(**t̂** − ⟨t̂⟩) · **t̂** = K(**t̂** · **t̂** − ⟨t̂⟩ · **t̂**) = K(1 − ⟨t̂⟩ · **t̂**)。所以 h / r = K(1 − ⟨t̂⟩ · **t̂**)。⟨t̂⟩ 是平面内一支固定的箭头，长 s，指向某个黄经 φ；**t̂** 指向黄经 λ − 90°；所以它们的标量积是 s cos(λ − 90° − φ) = s cos(λ − λ₀)，其中固定的黄经 λ₀ = φ + 90°。于是 r = (h/K) / (1 − s cos(λ − λ₀))。当 s < 1 时，这是太阳位于一个焦点的椭圆（第 6.4 节说明原因）。
 
 These are Kepler's first and second laws of planetary motion; Hamilton showed in the 1840s that a planet pulled toward the Sun by a force falling off as the square of the distance has a circular hodograph. This chapter has established neither. So the exact form is not used. Instead the chapter uses it with a tolerance, as a named premise:
@@ -698,9 +702,9 @@ It covers the three things above at once: a change of the Sun's own velocity, a 
 
 这条前提一次涵盖上面三件事：太阳自身速度的变化、箭头偏离 **t̂** 或长度不稳、路径不闭合，都计入同一个 0.1 km/s。第二句是因为 κ 是按长度不变的圆拟合的（第 3.3 节）：如果真实的箭头有至多 w 的抖动，拟合出的大小与 K 也可能相差至多 w。0.1 km/s 是在看数据之前定的，是第 4.5 节 29 km/s 的三百分之一；布拉德雷的读数检验不了它，因为 κ 自己的区间宽得多（第 3.3 节）。
 
-**What this step earns.** At right angles the tilt satisfies tan δ = v/c exactly (section 4.2), and for angles below 25″ tan δ and δ differ by less than one part in 10⁸, so κc in radians gives the loop's size as a speed. With κ between 14.95″ and 25.17″ (section 3.3) and the premise, K lies between κ_lo c − w and κ_hi c + w: (14.95″ / 206 265″) × 299 792 km/s − 0.1 = 21.73 − 0.10 = **21.63 km/s**, and (25.17″ / 206 265″) × 299 792 km/s + 0.1 = 36.58 + 0.10 = **36.68 km/s**.
+**What this step earns.** At right angles the tilt satisfies tan δ = v/c exactly (section 4.2), and for angles below 25″ tan δ and δ differ by less than one part in 10⁸, so κc in radians gives the loop's size as a speed. With κ between 14.95″ and 25.17″ (section 3.3) and the premise, K lies between κ<sub>lo</sub> c − w and κ<sub>hi</sub> c + w: (14.95″ / 206 265″) × 299 792 km/s − 0.1 = 21.73 − 0.10 = **21.63 km/s**, and (25.17″ / 206 265″) × 299 792 km/s + 0.1 = 36.58 + 0.10 = **36.68 km/s**.
 
-**这一步挣得什么。** 垂直时，偏转精确满足 tan δ = v/c（第 4.2 节）；对小于 25″ 的角，tan δ 与 δ 相差不到 10⁸ 分之一，所以以弧度计的 κ 乘以 c，就把小圈的大小写成了速度。κ 在 14.95″ 与 25.17″ 之间（第 3.3 节），再加上这条前提，K 就介于 κ_lo c − w 与 κ_hi c + w 之间：(14.95″ ÷ 206 265″) × 299 792 km/s − 0.1 = 21.73 − 0.10 = **21.63 km/s**，(25.17″ ÷ 206 265″) × 299 792 km/s + 0.1 = 36.58 + 0.10 = **36.68 km/s**。
+**这一步挣得什么。** 垂直时，偏转精确满足 tan δ = v/c（第 4.2 节）；对小于 25″ 的角，tan δ 与 δ 相差不到 10⁸ 分之一，所以以弧度计的 κ 乘以 c，就把小圈的大小写成了速度。κ 在 14.95″ 与 25.17″ 之间（第 3.3 节），再加上这条前提，K 就介于 κ<sub>lo</sub> c − w 与 κ<sub>hi</sub> c + w 之间：(14.95″ ÷ 206 265″) × 299 792 km/s − 0.1 = 21.73 − 0.10 = **21.63 km/s**，(25.17″ ÷ 206 265″) × 299 792 km/s + 0.1 = 36.58 + 0.10 = **36.68 km/s**。
 
 > **K, the radius of the Earth's hodograph relative to the Sun, lies between 21.63 and 36.68 km/s — or the pattern premise fails, or one of section 3.3's instrument conditions fails.**
 >
@@ -733,21 +737,21 @@ No shape of the orbit has been assumed. If the Sun moved at an even pace (s = 0)
 
 ### 6.2 How large can s be? · s 能有多大？
 
-s is the length of the year's average of a unit vector that turns once in a year. If the Sun moved at an even pace, **t̂** would spend equal time pointing every way and the average would be zero. The unevenness makes it linger on one side. How much? Write the time average as an average over longitude: ⟨t̂⟩ = (1/P) ∮ **t̂** f dλ, where f = dt/dλ is the time the Sun takes per unit of longitude, between f_min = 1/(fastest daily motion) and f_max = 1/(slowest). Project ⟨t̂⟩ on any direction; the projection of **t̂** is cos(λ − φ) for some angle φ. Because ∮ cos(λ − φ) dλ = 0, we may subtract f_min inside the integral:
+s is the length of the year's average of a unit vector that turns once in a year. If the Sun moved at an even pace, **t̂** would spend equal time pointing every way and the average would be zero. The unevenness makes it linger on one side. How much? Write the time average as an average over longitude: ⟨t̂⟩ = (1/P) ∮ **t̂** f dλ, where f = dt/dλ is the time the Sun takes per unit of longitude, between f<sub>min</sub> = 1/(fastest daily motion) and f<sub>max</sub> = 1/(slowest). Project ⟨t̂⟩ on any direction; the projection of **t̂** is cos(λ − φ) for some angle φ. Because ∮ cos(λ − φ) dλ = 0, we may subtract f<sub>min</sub> inside the integral:
 
-s 是一个一年转一圈的单位矢量的一年平均的长度。如果太阳走得均匀，**t̂** 指向各个方向的时间相等，平均为零。不均匀使它在某一侧停留得久一些。久多少？把时间平均写成对黄经的平均：⟨t̂⟩ = (1/P) ∮ **t̂** f dλ，其中 f = dt/dλ 是太阳走过单位黄经所用的时间，介于 f_min = 1/(最快的每日移动) 与 f_max = 1/(最慢的) 之间。把 ⟨t̂⟩ 投影到任一方向；**t̂** 的投影是 cos(λ − φ)，φ 是某个角度。由于 ∮ cos(λ − φ) dλ = 0，可以在积分中减去 f_min：
+s 是一个一年转一圈的单位矢量的一年平均的长度。如果太阳走得均匀，**t̂** 指向各个方向的时间相等，平均为零。不均匀使它在某一侧停留得久一些。久多少？把时间平均写成对黄经的平均：⟨t̂⟩ = (1/P) ∮ **t̂** f dλ，其中 f = dt/dλ 是太阳走过单位黄经所用的时间，介于 f<sub>min</sub> = 1/(最快的每日移动) 与 f<sub>max</sub> = 1/(最慢的) 之间。把 ⟨t̂⟩ 投影到任一方向；**t̂** 的投影是 cos(λ − φ)，φ 是某个角度。由于 ∮ cos(λ − φ) dλ = 0，可以在积分中减去 f<sub>min</sub>：
 
 `∮ cos(λ − φ) f dλ = ∮ cos(λ − φ) (f − f_min) dλ ≤ (f_max − f_min) × 2`
 
-The bound comes from keeping only the part of the circle where the cosine is positive. In detail: f − f_min is never negative and never more than f_max − f_min. Where cos(λ − φ) < 0, the integrand is ≤ 0, so leaving that part out can only make the integral larger. Where cos(λ − φ) > 0, the integrand is at most (f_max − f_min) cos(λ − φ). That half circle runs from λ − φ = −π/2 to π/2, and the integral of cos over it is sin(π/2) − sin(−π/2) = 2. Also P = ∮ f dλ ≥ 2π f_min. Dividing gives a bound on the projection of ⟨t̂⟩ on any direction. Choose φ along ⟨t̂⟩ itself: then the projection is the full length s, so the same bound holds for s:
+The bound comes from keeping only the part of the circle where the cosine is positive. In detail: f − f<sub>min</sub> is never negative and never more than f<sub>max</sub> − f<sub>min</sub>. Where cos(λ − φ) < 0, the integrand is ≤ 0, so leaving that part out can only make the integral larger. Where cos(λ − φ) > 0, the integrand is at most (f<sub>max</sub> − f<sub>min</sub>) cos(λ − φ). That half circle runs from λ − φ = −π/2 to π/2, and the integral of cos over it is sin(π/2) − sin(−π/2) = 2. Also P = ∮ f dλ ≥ 2π f<sub>min</sub>. Dividing gives a bound on the projection of ⟨t̂⟩ on any direction. Choose φ along ⟨t̂⟩ itself: then the projection is the full length s, so the same bound holds for s:
 
-这个界来自只保留余弦为正的那半圈。具体地说：f − f_min 从不为负，也从不超过 f_max − f_min。在 cos(λ − φ) < 0 的地方，被积函数 ≤ 0，去掉这一部分只会让积分变大。在 cos(λ − φ) > 0 的地方，被积函数至多为 (f_max − f_min) cos(λ − φ)。这半圈从 λ − φ = −π/2 到 π/2，cos 在其上的积分是 sin(π/2) − sin(−π/2) = 2。另外 P = ∮ f dλ ≥ 2π f_min。相除，就得到 ⟨t̂⟩ 在任一方向上投影的上界。把 φ 取在 ⟨t̂⟩ 自己的方向上，投影就是它的全长 s，所以同一个界对 s 成立：
+这个界来自只保留余弦为正的那半圈。具体地说：f − f<sub>min</sub> 从不为负，也从不超过 f<sub>max</sub> − f<sub>min</sub>。在 cos(λ − φ) < 0 的地方，被积函数 ≤ 0，去掉这一部分只会让积分变大。在 cos(λ − φ) > 0 的地方，被积函数至多为 (f<sub>max</sub> − f<sub>min</sub>) cos(λ − φ)。这半圈从 λ − φ = −π/2 到 π/2，cos 在其上的积分是 sin(π/2) − sin(−π/2) = 2。另外 P = ∮ f dλ ≥ 2π f<sub>min</sub>。相除，就得到 ⟨t̂⟩ 在任一方向上投影的上界。把 φ 取在 ⟨t̂⟩ 自己的方向上，投影就是它的全长 s，所以同一个界对 s 成立：
 
 `s ≤ 2 (f_max − f_min) / (2π f_min) = (ρ − 1) / π`
 
-Here ρ is the ratio of the Sun's fastest to slowest daily motion (section 3.2). f is the inverse of the daily motion, so f_max / f_min = ρ, and 2 (f_max − f_min) / (2π f_min) = (f_max / f_min − 1) / π = (ρ − 1) / π. Section 3.2 measured ρ = 1.069 from the LASCO frames, so s ≤ (1.069 − 1) / π = 0.069 / 3.1416 = 0.022 and s² ≤ 0.022² = 0.0005. The calculation uses the safe end, ρ below 1.122 (section 3.2, including the half-year term that one year of SOHO data cannot separate from SOHO's own orbit), plus 0.1 because ρ was measured in 2020 and the distance is wanted in the 1730s (section 6.3). Then s ≤ (1.122 + 0.1 − 1) / π = 0.222 / 3.1416 = 0.0707 and s² ≤ 0.0707² = 0.005: the uneven pace changes the distance by at most half a percent.
+Here ρ is the ratio of the Sun's fastest to slowest daily motion (section 3.2). f is the inverse of the daily motion, so f<sub>max</sub> / f<sub>min</sub> = ρ, and 2 (f<sub>max</sub> − f<sub>min</sub>) / (2π f<sub>min</sub>) = (f<sub>max</sub> / f<sub>min</sub> − 1) / π = (ρ − 1) / π. Section 3.2 measured ρ = 1.069 from the LASCO frames, so s ≤ (1.069 − 1) / π = 0.069 / 3.1416 = 0.022 and s² ≤ 0.022² = 0.0005. The calculation uses the safe end, ρ below 1.122 (section 3.2, including the half-year term that one year of SOHO data cannot separate from SOHO's own orbit), plus 0.1 because ρ was measured in 2020 and the distance is wanted in the 1730s (section 6.3). Then s ≤ (1.122 + 0.1 − 1) / π = 0.222 / 3.1416 = 0.0707 and s² ≤ 0.0707² = 0.005: the uneven pace changes the distance by at most half a percent.
 
-这里 ρ 是太阳每日移动最快与最慢之比（第 3.2 节）。f 是每日移动的倒数，所以 f_max ÷ f_min = ρ，而 2 (f_max − f_min) / (2π f_min) = (f_max / f_min − 1) / π = (ρ − 1) / π。第 3.2 节由 LASCO 帧测得 ρ = 1.069，所以 s ≤ (1.069 − 1) ÷ π = 0.069 ÷ 3.1416 = 0.022，s² ≤ 0.022² = 0.0005。计算中取稳妥的一端：ρ 低于 1.122（第 3.2 节，含一年的 SOHO 数据无法与 SOHO 自身轨道分开的半年项），再加 0.1，因为 ρ 是在 2020 年测的，而要的是 18 世纪 30 年代的距离（第 6.3 节）。这时 s ≤ (1.122 + 0.1 − 1) ÷ π = 0.222 ÷ 3.1416 = 0.0707，s² ≤ 0.0707² = 0.005：走得不均匀对距离的影响至多百分之零点五。
+这里 ρ 是太阳每日移动最快与最慢之比（第 3.2 节）。f 是每日移动的倒数，所以 f<sub>max</sub> ÷ f<sub>min</sub> = ρ，而 2 (f<sub>max</sub> − f<sub>min</sub>) / (2π f<sub>min</sub>) = (f<sub>max</sub> / f<sub>min</sub> − 1) / π = (ρ − 1) / π。第 3.2 节由 LASCO 帧测得 ρ = 1.069，所以 s ≤ (1.069 − 1) ÷ π = 0.069 ÷ 3.1416 = 0.022，s² ≤ 0.022² = 0.0005。计算中取稳妥的一端：ρ 低于 1.122（第 3.2 节，含一年的 SOHO 数据无法与 SOHO 自身轨道分开的半年项），再加 0.1，因为 ρ 是在 2020 年测的，而要的是 18 世纪 30 年代的距离（第 6.3 节）。这时 s ≤ (1.122 + 0.1 − 1) ÷ π = 0.222 ÷ 3.1416 = 0.0707，s² ≤ 0.0707² = 0.005：走得不均匀对距离的影响至多百分之零点五。
 
 ### 6.3 The result · 结果
 
@@ -1154,7 +1158,7 @@ The ledger modules above check each entry's premises and their kinds; they take 
 - `v`, `K`, `Pyr`, `s`, `D`: the quantities themselves (the observer's speed, the size of the pattern, the year in seconds, the size s of section 6.1, the distance).
 - `hrel`: once section 4.4 has chosen the tilt, the loop's radius is the tilt at right angles, tan κ = v/c (section 4.3; its geometry is `tilt_right_angle`). Lean makes the order visible: this hypothesis is a function of `ObserverMoves`, so it cannot be used before `data_choose` has produced it.
 - `hK`: the Earth's velocity relative to the Sun follows the pattern to within w = 0.1 km/s, with the Sun steady among the stars (section 5.3): a named premise, the alternative "the pattern fails by more than 0.1 km/s".
-- `hP`, `hρ`: the year, 364.73–365.94 days, and s ≤ (ρ_hi − 1)/π with ρ_hi = 1.222 (DER `z11.sun_motion`, widened for the epoch).
+- `hP`, `hρ`: the year, 364.73–365.94 days, and s ≤ (ρ<sub>hi</sub> − 1)/π with ρ<sub>hi</sub> = 1.222 (DER `z11.sun_motion`, widened for the epoch).
 - `hid`: the identity of section 6.1 with the bound of section 6.2. It is proved in the prose but **not yet in Lean**; it is the one mathematical step of the chain still taken on trust.
 
 **最终定理还需要什么。** `sun_distance` 有下面这些假设，没有别的：
@@ -1163,7 +1167,7 @@ The ledger modules above check each entry's premises and their kinds; they take 
 - `v`、`K`、`Pyr`、`s`、`D`：量本身（观测者的速率、样式的大小、以秒计的年、第 6.1 节的 s、距离）。
 - `hrel`：第 4.4 节选定偏转之后，小圈的半径就是垂直时的偏转，tan κ = v/c（第 4.3 节；几何见 `tilt_right_angle`）。Lean 把顺序摆在明处：这个假设是 `ObserverMoves` 的函数，所以在 `data_choose` 给出它之前无法使用。
 - `hK`：地球相对太阳的速度在 w = 0.1 km/s 以内遵循样式，且太阳在恒星之间稳定（第 5.3 节）：点名的前提，即析取支"样式偏离超过 0.1 km/s"。
-- `hP`、`hρ`：年 364.73–365.94 天，以及 s ≤ (ρ_hi − 1)/π，ρ_hi = 1.222（DER `z11.sun_motion`，按时代加宽）。
+- `hP`、`hρ`：年 364.73–365.94 天，以及 s ≤ (ρ<sub>hi</sub> − 1)/π，ρ<sub>hi</sub> = 1.222（DER `z11.sun_motion`，按时代加宽）。
 - `hid`：第 6.1 节的恒等式与第 6.2 节的界。它在正文中有证明，但**还没有在 Lean 中证明**；它是这条链上唯一仍凭信任接受的数学步骤。
 
 The spine is built outside the project folder (Mathlib's compiled files take about 7.6 GB), in `~/.cache/astrolab/spine`; the test copies the sources there and never downloads anything.
@@ -1208,6 +1212,8 @@ Busch 1838 年对布拉德雷观测的归算中表 V 的全部读数：布拉德
 6. Offset. y_south_arcsec = s2 × (s1 × division × scale + 300″ × dot_step), rounded to 0.001″. The common sign is set by Busch's example on p. 3: γ Draconis, with s2 = s1 = +1, is south of its dot by the reading.
 7. Time of the reading (a model). t_obs_d_from_1737 is the time of the star's culmination in days from 1737-01-01 0h. The Sun's right ascension is taken as λ₀ + 360° t / P, a uniform turn, with P = 365.3351 d from this study's LASCO closure (table lasco_year_closure) and λ₀ = 202.72° estimated from the dates alone (the stars were observed at night, so on average a culmination fell near midnight); the star's right ascension for 1730 is Busch's (p. 6; the Kew rows use γ Draconis). The astronomers' day (noon to noon) is used, because it gives the smaller χ² in the fit (879.97 against 880.67 for the civil day). Moving P by one day moves κ by at most 0.005″. Two dates printed with a half day carry the suffix '.5' and add 0.5 d.
 8. used_for_kappa marks the 880 Wanstead readings of the seven stars that enter the fit of the constant of aberration κ (table bradley_stars): stars whose heading declination (90° minus Busch's assumed polar distance P) lies within 3° of the zenith declination estimated from the data, φ̂ = 51.779°, with at least 40 usable readings: τ Per, α Per, γ Per, 35 Cam, η UMa, β Dra and γ Dra. None of the 880 was clipped in the fit.
+
+<!-- -->
 
 1. 原始与派生。原始测量是布拉德雷的：日期与以格计的测微器读数（Busch 说明日期为新历）。Busch 的“Seconds”一栏是他自己对格数的换算，只用作校验。他的其他各栏（岁差、章动、光行差、“Sum”、“Reduced to 1730”，即按他那个时代的理论算出的改正）是他的模型，其数值从不作为数据使用。HathiTrust 拒绝提供页面图像（HTTP 403），因此改用 Internet Archive 的两份扫描。
 2. 解析。在每份扫描的 OCR 文字文件（_djvu.xml）中，从 Wanstead 归算的标题读到“CORRECTIONS”一页为止；每个“Assuming P = …”标题开始下一颗星（先是按 Busch 顺序的 23 颗 Wanstead 星，再是 Kew 的天龙座 γ）。每行只取日期和前两个数（格数、角秒）。常见的 OCR 混淆（l→1、O→0、S→5、B→8 等）作为候选逐一尝试；只有满足 |格数 × 尺度 − 角秒| ≤ 0.025″ 的（格数，角秒）对才被接受，尺度在 Wanstead 为每格 0.98886″（布拉德雷的标定），在 Kew 为每格 0.992226″（由螺距与焦距得出，Busch 第 2 页）。
@@ -1259,6 +1265,8 @@ For the seven Wanstead stars of the κ fit, the radius of the yearly aberration 
 4. Per star: κ_s is fitted with that star's own terms (mean, a, b, the long-period and half-year sine and cosine) refitted and every common parameter (pole, P_Y, long period, collimation offsets, refraction) held at the common fit. σ_s is from the covariance, scaled by √χ²_ν when χ²_ν > 1.
 5. Limit: 5σ_s + δ_κ with the floor δ_κ = 4.798″ (the difference of the two halves 1727–1737 and 1738–1747, 4.738″, plus 0.06″ for annual nutation not modelled; the star-to-star scatter and the right-ascension shift terms are zero). passes = |κ_s − κ| ≤ limit.
 
+<!-- -->
+
 1. 输入：bradley_readings 中 used_for_kappa = True 的 880 行（y_south_arcsec 对 t_obs_d_from_1737）。本表每个数都是我们的拟合结果，不是测量值。
 2. 共同拟合（模型，README 4.7 S3 与修订 5d）。对星 s：y = c_s + Δ_p + a_s t + b_s t² + N_s(t) + H_s(t) + κ ê_s·u(t) + τ_s J(t)。Δ_p 是按 Busch 时期（1727–1731、1732–1735、1736–1740、1741–1747；第一期为 0）各一个的准直偏移；N_s 是长周期正弦，周期为各星共用、在 10 到 30 年之间自由（拟合得 5 915.6 天）；H_s 是自由的半年正弦；u(t) 是周期 P_Y 自由的单位圆，所在平面的极自由（两个角）；ê_s 是由星的 1730 年位置（Busch 第 6 页）得到的向北单位矢量；τ_s = tan z_s，J(t) 是振幅与相位自由的周年正弦（大气折射）。所有星共有的周年仪器项在拟合任何读数之前就去掉了，因为只用日期做的可辨识性检验未通过（最坏 σ(κ) = 0.261″ > 0.2″，|相关| = 0.931 > 0.9）。
 3. 权重与剔除：先做不加权拟合，再由每个时期的离散定权、重拟合，剔除一次超过 5 × 1.4826 × 中位绝对偏差的点（无一被剔除），再次定权，最终拟合。结果：κ = 20.053″ ± 0.057″，P_Y = 365.278 ± 0.051 天，χ²_ν = 1.07。
@@ -1300,6 +1308,8 @@ One hundred SOHO/LASCO C3 frames, one every four days from 2020-01-01 to 2021-01
 5. Tying frames together (our fit). Stars are matched between frames (table lasco_pairs). Then the attitudes of all 100 frames, one radial distortion (centre and k₁) and the pixel scale are fitted in one bundle adjustment to 7 501 matched star pairs (75 clipped at 5σ; rms 0.236 px): a star's direction in frame a, turned by the two attitudes, must land on the same star in frame b (gnomonic projection). Frame 0 fixes the gauge; the scale, 57.0685″ per px, is fixed by the path closing on itself after a year, not by the header.
 6. λ and β (our fit). The occulter centre of each frame is carried through the fitted distortion and scale and turned by the frame's attitude. One great circle is fitted (least squares on the latitudes) to frames 0–91 (one turn); beta_arcsec is each frame's latitude from it, before any half-year term; lambda_deg is the longitude along it from frame 0, unwrapped and signed so that it increases.
 7. Residual (our fit). lambda_resid_arcsec is the residual of λ(t) = λ₀ + 2π t / P + a₁ cos(2π t / P) + b₁ sin(2π t / P) + A sin(2π t / P_sa + φ) fitted to all 100 frames with P free (365.280 ± 0.016 d) and P_sa free between 150 and 200 d (179.6 d; this term stands for both the Sun's own half-year term and SOHO's halo orbit, which one year cannot separate); rms 47″. geometry_group is the quarter of 2020 (t_d ÷ 91.5 d, the last 8 frames of 2021 forming group 4) used in the test that the scale and distortion stay steady.
+
+<!-- -->
 
 1. 图像。从 2020-01-01 起每 4 天一个日期，共 100 个；列出 Helioviewer 当天的目录，取最接近 12:00 UTC 的一幅；12 小时内没有就试下一天，至多 3 天（2020-06-25 改为 2020-06-27）。100 幅都是 clear 滤光片图像。它们是快视（0.5 级）图像，Helioviewer 已重新缩放、压缩为 JPEG2000，并按头部的滚转角转到太阳北向上；这种转动是处理后数据中自带的模型。头部的 WCS（CRPIX、CROTA、CDELT）不使用；CROTA 只作为审计列保留。
 2. 遮光板（原始图像测量）。标记图像中心附近、离 (512, 512) 140 像素以内的暗盘（像素值 ≤ 0.5）；对其边缘像素拟合圆，共四次，每次只保留离圆 2 像素以内的边缘像素（这同时去掉了支架）。圆心是我们对太阳中心的代用量；occulter_fit_rms_px 是保留的边缘像素相对圆的均方根。
@@ -1353,6 +1363,8 @@ Every pair of LASCO C3 frames whose star fields were matched: all 99 neighbours 
 4. Kinds. 'consecutive': frames k and k+1. 'two_apart': k and k+2, seeded by the product of the two consecutive transforms. 'year_apart': one of frames 0–7 (2020-01-01 to 01-29) against a frame 330–400 days later, both in the same (not flipped) roll state, matched directly (see lasco_year_closure).
 5. Sun step (consecutive pairs only): the occulter centre of frame b mapped back into frame a's corrected pixels through the inverse similarity, minus frame a's occulter centre: the Sun's motion relative to the stars in those days, in pixels.
 
+<!-- -->
+
 1. 输入：每帧的点源（lasco_frames 的“点源”一步）。这里的所有数值都是我们对恒星像素位置的拟合。
 2. 投票匹配。对两帧，把所有星对放在绕 (512, 512) 从 −3° 到 +3°、步长 0.25° 的转角上比较（绕半圈附近也一样），平移按 8 像素分格（两种格偏移）。得票最多的格若至少 8 票，就作为相似变换（平移、转角、共同尺度）的起点，依次以 8、6、2 像素的容差在最近邻上细化；然后在任一轴上剔除一次超过 5 × 1.4826 × 中位绝对偏差的星，再做最终拟合。
 3. 相似变换层面的畸变：绕一个拟合中心的单个径向项 q → q (1 + k₁ |q|² / 512²)，所有帧共用，对相邻帧的匹配拟合（中心 (518.15, 490.99) 像素，k₁ = −0.0287，3 809 个星对上均方根 0.60 像素）。之后本表所有帧对都在改正后的位置上以 6 像素分格、1.5 像素容差重新匹配，匹配星数至少 10 颗才保留。
@@ -1396,6 +1408,8 @@ Frames from January 2020 matched directly with frames about a year later on the 
 3. P_d = t_L − u / v − t_E, with v the Sun's speed in the step E → E+1 (px per day): the Sun was at E's place u / v days before t_L. Pairings with |u| / v > 8 d are dropped. P = mean of the 22 values; σ = their standard deviation ÷ √7, the number of distinct first frames.
 4. These values use the similarity-level distortion (k₁ = −0.0287), not the bundle's. The interval stated for P (364.78–365.89 d) adds a floor of 0.52 d for the half-year term; it is not in this table.
 
+<!-- -->
+
 1. 首批帧 E：第 0–7 帧（2020-01-01 至 2020-01-29）中未翻转的。后来帧 L：第 0 帧之后 330 到 400 天、未翻转的帧。每个（E, L）在畸变改正后的恒星位置上直接匹配（6 像素分格，1.5 像素容差），至少 10 颗星才保留。
 2. 偏移：把 L 帧的太阳（遮光板中心）映射到 E 帧的星场中；它相对 E 帧太阳的偏移分解为沿太阳从 E 到 E+1 那一步的方向（u_px）与垂直于它的方向（cross_px）。
 3. P_d = t_L − u / v − t_E，v 是太阳在 E → E+1 那一步中的速度（像素/天）：太阳在 t_L 之前 u / v 天位于 E 帧的位置。|u| / v > 8 天的配对舍去。P = 22 个值的平均；σ = 它们的标准差 ÷ √7（不同首批帧的个数）。
@@ -1436,6 +1450,8 @@ The eleven all-sky frames (five on the night of 2024-01-10/11, six on later date
 5. Later frames (our fit). With the camera model, the axis and the star positions of night 1 held, the rotation angle and a small camera tilt are searched in a window of ±(5σ of the prediction + 3°) around the angle predicted from all earlier frames, then refined with one 5σ clip (n_matched, n_clipped, rms_px). A frame is accepted only if the prediction's 5σ is below 0.2 turns (so the whole number of turns is certain) and at least 30 stars match. phi_rad is the accumulated angle (it does not wrap at 2π).
 6. The camera's own turning (measured from the horizon). Strong edges in the horizon band (78–92° from the zenith) of night 1's first frame are registered in 3-D against each later frame. The component of that rotation along the pole axis gives horizon_m_rad (= −along, the correction to φ); the component across the axis is compared with what the stars show (horizon_across_deg). A frame whose across-axis disagreement exceeds 5 × the median (0.93°) is dropped: 2025-01-10 (1.22°).
 7. Fit of the stellar day (our fit). φ = −2π (dt + α (E − E₁)) / T + 2π n + m, with E the exposure time and E₁ that of the first frame; T and α by weighted least squares, n the nearest whole number of turns. Each later frame's σ is √(σ_φ² + σ_m²), σ_m = 0.178° (the larger of two estimates of the horizon's error along the axis). Result: T★ = 86 164.219 s, α = −1.02 ± 0.22, χ² = 8 for 8 degrees of freedom. norm_resid = (φ − model) / σ.
+
+<!-- -->
 
 1. 原始输入：MASN01 全天相机图像的 16 位像素，以及头部的两个关键字 DATE-OBS（相机电脑记录的曝光开始时刻，UTC）与 EXPTIME。头部的 CRVAL1/CRVAL2（采集软件用恒星时公式算出）从不读取。
 2. 帧的选择。第 1 夜：2024-01-11 文件夹中最接近 01:00、03:00、05:00、07:00、09:00 UTC 的帧。预注册的后来时段：2024-01-12、2024-01-14、2024-02-10、2024-04-10、2024-07-10、2024-10-10 与 2025-01-10 最接近 05:00 UTC 的帧；文件夹缺失或匹配到的星少于 30 颗时改用下一天（最多 3 次）。修订 5a（在取得这些帧之前写下）：在 2024 年 3、5、6、8、9、11 月各取一帧，取每月 10 日到 20 日中第一个这样的日子：最接近 05:00 UTC 的帧之后的下一帧至少相隔 30 秒（自动长曝光，即天空已暗），不替补。总共至多取 20 帧。
@@ -1485,6 +1501,8 @@ The log of frame selection after night 1: for each slot and candidate day, wheth
 2. Frame choice. Night 1: folder 2024-01-11, the frames nearest 01:00, 03:00, 05:00, 07:00 and 09:00 UTC. Pre-registered later slots: the frame nearest 05:00 UTC on 2024-01-12, 2024-01-14, 2024-02-10, 2024-04-10, 2024-07-10, 2024-10-10 and 2025-01-10; a missing folder or fewer than 30 matched stars moves to the next day (up to 3 tries). Amendment 5a, written before those frames were fetched: one frame in each of 2024-03, 05, 06, 08, 09 and 11, the first day from the 10th to the 20th whose frame nearest 05:00 UTC is followed by the next frame at least 30 s later (a long automatic exposure, i.e. a dark sky), with no replacement. At most 20 frames were fetched.
 3. Outcomes as recorded by the run: 'archive folder missing'; 'gap … s < 30.0 s (not fetched)' (amendment 5a's dark-sky rule failed, frame not downloaded); 'N matched stars < 30' (fetched, too few stars matched night 1's catalogue; n_sources and exptime_s are given for these); 'used'. The 2024-10-10 frame (25 stars) was not replaced because the cap of 20 frames had been reached.
 
+<!-- -->
+
 1. 原始输入：MASN01 全天相机图像的 16 位像素，以及头部的两个关键字 DATE-OBS（相机电脑记录的曝光开始时刻，UTC）与 EXPTIME。头部的 CRVAL1/CRVAL2（采集软件用恒星时公式算出）从不读取。
 2. 帧的选择。第 1 夜：2024-01-11 文件夹中最接近 01:00、03:00、05:00、07:00、09:00 UTC 的帧。预注册的后来时段：2024-01-12、2024-01-14、2024-02-10、2024-04-10、2024-07-10、2024-10-10 与 2025-01-10 最接近 05:00 UTC 的帧；文件夹缺失或匹配到的星少于 30 颗时改用下一天（最多 3 次）。修订 5a（在取得这些帧之前写下）：在 2024 年 3、5、6、8、9、11 月各取一帧，取每月 10 日到 20 日中第一个这样的日子：最接近 05:00 UTC 的帧之后的下一帧至少相隔 30 秒（自动长曝光，即天空已暗），不替补。总共至多取 20 帧。
 3. 运行记录的结果：“archive folder missing”（存档文件夹缺失）；“gap … s < 30.0 s (not fetched)”（不满足修订 5a 的暗天规则，未下载）；“N matched stars < 30”（已下载，但与第 1 夜星表匹配的星太少；这些行给出 n_sources 与 exptime_s）；“used”（采用）。2024-10-10 的帧（25 颗星）没有替补，因为已达 20 帧的上限。
@@ -1520,6 +1538,8 @@ The Sun's measured radius in pixels in one SDO/HMI continuum image a day (00:00 
 3. r_px = RSUN_OBS / CDELT1, rounded to 10⁻⁵ px. By the JSOC keyword documentation, for HMI CDELT1 is computed from R_SUN (the limb fit on each image), DSUN_OBS and RSUN_REF, and RSUN_OBS = arcsin(RSUN_REF / DSUN_OBS), so the ratio equals R_SUN, the radius measured by HMI's limb fit, and the ephemeris distance cancels. The value is therefore a pipeline product (HMI's limb fit), not our own measurement.
 4. Kept raw: the study uses the largest and smallest daily values (1936.683 px on 2020-01-05, 1872.883 px on 2020-07-05), with floors for daily sampling, limb-fit scatter and SDO's offset from the geocentre, to bound the ratio: 1.0310–1.0371.
 
+<!-- -->
+
 1. 一次 JSOC 关键字查询（jsoc_info，op=rs_list）：序列 hmi.Ic_720s，从 2020.01.01_00:00:00_TAI 起每天一条，共 366 条，关键字 T_REC、RSUN_OBS、CDELT1、DSUN_OBS、QUALITY。不下载任何图像。
 2. 剔除 QUALITY ≠ 0，或 RSUN_OBS、CDELT1、DSUN_OBS 缺失、非有限或非正的记录：剩 364 天。
 3. r_px = RSUN_OBS / CDELT1，取到 10⁻⁵ 像素。按 JSOC 关键字文档，HMI 的 CDELT1 由 R_SUN（对每幅图像的边缘拟合）、DSUN_OBS 与 RSUN_REF 算出，而 RSUN_OBS = arcsin(RSUN_REF / DSUN_OBS)，所以这个比值等于 R_SUN，即 HMI 边缘拟合测得的半径，历表距离相互抵消。因此这个值是管线产品（HMI 的边缘拟合），不是我们自己的测量。
@@ -1554,6 +1574,8 @@ Residuals of 613 pulse arrival times of the millisecond pulsar J1730−2304 (IPT
 5. The Sun's passage is placed from the data (day 348.1 of the year, where the yearly delay is largest); the 35 TOAs within ±15 d of it each year are dropped (solar wind), leaving 613. Weights are 1/σ², each system's errors scaled once so that its χ²/dof = 1; the frequencies are refined and the model refitted.
 6. resid_ms = observed arrival time minus the fitted model, before any clipping; positive means late. The route stops here: a single 5σ clip (1.4826 × median absolute deviation of the normalised residuals) would remove 2.28 % > 2 %, and 13.5 % of residuals exceed a quarter of the pulse period. A test with JPL's noise-free Earth in place of the arrival times gave the same stop, so it is a property of this model at about 30 arrival times a year, not of the data. The system label of each TOA was not saved, so it is not in this table.
 7. resid_pulse_periods = resid_ms divided by the pulse period 8.12280 ms (1/F0 from the .par file); beyond_quarter_pulse = |resid_pulse_periods| > 0.25.
+
+<!-- -->
 
 1. 到达时间：IPTA DR2 VersionA 中 J1730−2304 的全部十个 .tim 文件（Effelsberg 3 个、Jodrell Bank 2 个、Nançay 3 个、Parkes 的 PPTA 旧文件与 dr1dr2 文件）：648 个到达时间，18 个系统。首词为 C 或 CC 的行是注释；TIME 偏移相加，-padd 标记保留，与 tempo2 的做法相同。到达时间是各台站模板匹配的产品，以台站的 UTC 计，附误差。不应用 tempo2 的台站时钟改正（微秒级）。
 2. 时间尺度：TT = UTC + (TAI − UTC) + 32.184 秒，TAI − UTC 取自 IERS 闰秒表。mjd_tt 是以简化儒略日表示的这个 TT。

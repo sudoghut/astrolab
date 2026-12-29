@@ -196,6 +196,11 @@ def _cell(x) -> str:
     return str(x).replace("|", "\\|").replace("\n", " ")
 
 
+# Ends a Markdown ordered list without showing anything: without it the Chinese list right after the English one
+# continues the same list and is numbered from n + 1 instead of 1 (CommonMark: an HTML block ends the list).
+LIST_BREAK = "<!-- -->"
+
+
 def _md_table(header: list[str], rows: list[list]) -> str:
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(_cell(c) for c in r) + " |" for r in rows]
@@ -293,7 +298,7 @@ def card(spec, owner: str, tables: dict[str, pd.DataFrame], commit: str) -> str:
               ["", "**Licence of this table · 本表的许可**：" + " ".join(f"{n['en']} {n['zh']}" for n in licence_notes(spec, t))]
               if licence_notes(spec, t) else []) + [
               "", "### Preprocessing · 预处理", ""]
-        L += [f"{i}. {s['en']}" for i, s in enumerate(t["preprocessing"], 1)] + [""]
+        L += [f"{i}. {s['en']}" for i, s in enumerate(t["preprocessing"], 1)] + ["", LIST_BREAK, ""]
         L += [f"{i}. {s['zh']}" for i, s in enumerate(t["preprocessing"], 1)] + [""]
         L += ["### Columns · 字段", "",
               _md_table(["column · 列", "type · 类型", "unit · 单位", "meaning", "含义"],
@@ -349,7 +354,7 @@ def wiki_block(spec, owner: str, tables: dict[str, pd.DataFrame]) -> str:
                                                 for k in t["sources"]) + " · " +
               "；".join(spec.SOURCES[k]["name"]["zh"] for k in t["sources"]), "",
               "<details><summary><b>Preprocessing · 预处理</b></summary>", ""]
-        L += [f"{i}. {s['en']}" for i, s in enumerate(t["preprocessing"], 1)] + [""]
+        L += [f"{i}. {s['en']}" for i, s in enumerate(t["preprocessing"], 1)] + ["", LIST_BREAK, ""]
         L += [f"{i}. {s['zh']}" for i, s in enumerate(t["preprocessing"], 1)] + ["", "</details>", "",
               "<details><summary><b>Columns · 字段</b></summary>", ""]
         L += [_md_table(["column · 列", "unit · 单位", "meaning", "含义", "range or values · 范围或取值"],
