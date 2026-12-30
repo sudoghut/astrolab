@@ -164,10 +164,13 @@ _INTERVAL = _s("Per source (README 4.3): lo = parallax − b − C_hi − 5 u σ
                "每个源（README 4.3）：lo = parallax − b − C_hi − 5uσ − δ_c，hi = parallax − b − C_lo + 5uσ + δ_c，其中 b = "
                "tentative_parallax_bias（b 为空时取 b = 0，并用 δ_c 加样本中最大的 |b|），u 为误差放大因子（类星体与 LMC 各箱中最大的"
                "单位权误差，至少 1.5），δ_c = 0.020 mas。C_lo 只在类星体平均比 100 kpc 更远时成立（z21.quasar_parallax）。")
-_SELECT = _s("Sample: gaiadr4.gaia_source with random_index < 200 000 (a fixed random subset of the catalogue), "
-             "astrometric_params 31 (five-parameter) or 95 (six-parameter), ruwe < 1.4, parallax not null.",
-             "样本：gaiadr4.gaia_source 中 random_index < 200 000（目录的一个固定随机子集），astrometric_params 为 31（五参数）或 "
-             "95（六参数），ruwe < 1.4，视差非空。")
+_SELECT = _s("Sample (README 4.9, amendment 1): every gaiadr4.gaia_source row in 2000 HEALPix level-10 cells (nested) drawn "
+             "uniformly without replacement with seed 21, fetched by source_id range (source_id // 2^39 is the "
+             "level-10 cell), with astrometric_params 31 (five-parameter) or 95 (six-parameter) and ruwe < 1.4; "
+             "260 141 sources, 1.59 × 10⁻⁴ of the catalogue's cells.",
+             "样本（README 4.9，修订 1）：以种子 21 无放回均匀抽取的 2000 个 HEALPix 第 10 层天区（nested）中的每一行 "
+             "gaiadr4.gaia_source，按 source_id 区间取得（source_id // 2^39 即第 10 层天区），astrometric_params 为 "
+             "31（五参数）或 95（六参数），ruwe < 1.4；共 260 141 个源，占星表天区的 1.59 × 10⁻⁴。")
 
 TABLES = [
     {
@@ -228,12 +231,12 @@ TABLES = [
         "name": "sample_intervals",
         "title": _s("A random subset of the sample, with each source's certain parallax and distance interval",
                     "样本的一个随机子集，以及每个源的确定视差与距离区间"),
-        "summary": _s("One row per source with random_index < 10 000 (about 5 % of the 200 000-source sample, itself a random "
-                      "subset of Gaia DR4): the measured parallax, its error and Gaia's tentative bias, the source's certain "
-                      "interval of true parallax, the distance interval it gives, and whether the distance is finite, within a "
-                      "factor 2 or within 10 %.",
-                      "每个 random_index < 10 000 的源一行（约为 20 万个源的样本的 5 %，样本本身是 Gaia DR4 的随机子集）：测得的视差、"
-                      "误差与 Gaia 的暂定偏差、该源真视差的确定区间、由它得到的距离区间，以及距离是否有限、是否在 2 倍或 10 % 以内。"),
+        "summary": _s("One row per sample source in the first 40 of the 2000 cells drawn (5918 sources, a random subset of "
+                      "the sample): the measured parallax, its error and Gaia's tentative bias, the source's certain interval "
+                      "of true parallax, the distance interval it gives, and whether the distance is finite, within a factor 2 "
+                      "or within 10 %.",
+                      "抽到的 2000 个天区中前 40 个天区里的每个样本源一行（5918 个源，样本的一个随机子集）：测得的视差、误差与 Gaia "
+                      "的暂定偏差、该源真视差的确定区间、由它得到的距离区间，以及距离是否有限、是否在 2 倍或 10 % 以内。"),
         "used_in": _s("sections 6 and 7", "第 6、7 节"),
         "sources": ["gaia_dr4"],
         "preprocessing": [_SELECT, _INTERVAL,
@@ -366,4 +369,96 @@ TABLES = [
     },
 ]
 
-USES: list = []  # filled in below from the results, once the article's numbers are fixed (see _uses)
+# ------------------------------------------------------------------------------------------------ the data in the article
+USES = [
+    {"id": "offset_upper",
+     "tables": {"offset_bins": ["population", "g_lo", "g_hi", "n", "z_uas", "u", "s_uas", "hi_uas"]},
+     "reproduce": [
+         _s("Take the largest `hi_uas` over all rows: +30.38 µas, `population` lmc, G 16.0–16.5 (`z_uas` 25.73, `s_uas` "
+            "0.93: 25.73 + 5 × 0.93). Round up: C_hi = +30.4 µas, the bound of z21.offset_upper.",
+            "在所有行中取最大的 `hi_uas`：+30.38 µas，`population` 为 lmc，G 16.0–16.5（`z_uas` 25.73，`s_uas` 0.93："
+            "25.73 + 5 × 0.93）。向上取整：C_hi = +30.4 µas，即 z21.offset_upper 的界限。"),
+         _s("For the quasars alone (`population` quasars_in_crf4) the largest `hi_uas` is +2.94 µas (G 16.5–17.0); over "
+            "all rows of gaia_crf4 (quasars_all_rows) +21.04 µas (G 21.0–21.5). The LMC sets the bound.",
+            "只看类星体（`population` 为 quasars_in_crf4），最大的 `hi_uas` 是 +2.94 µas（G 16.5–17.0）；gaia_crf4 的全部行"
+            "（quasars_all_rows）为 +21.04 µas（G 21.0–21.5）。界限由 LMC 定下。"),
+         _s("The error inflation: the largest `u` is 1.904 (lmc, G 15.5–16.0), above the floor 1.5, so every source's "
+            "error is multiplied by 1.904.",
+            "误差放大：最大的 `u` 是 1.904（lmc，G 15.5–16.0），高于下限 1.5，所以每个源的误差都乘以 1.904。")],
+     "explore": [
+         _s("Plot `z_uas` against `g_lo` for the three populations (Figure 2). Why do the rows outside the CRF4 list rise "
+            "with magnitude, and the LMC fall?",
+            "按三个族群把 `z_uas` 对 `g_lo` 作图（图 2）。为什么 CRF4 名单之外的行随星等升高，LMC 却下降？"),
+         _s("Subtract 20 µas, a parallax of the LMC from outside this series, from every lmc row: how low would C_hi go?",
+            "从每个 lmc 行减去 20 µas（本系列之外的 LMC 视差）：C_hi 会降到多低？")]},
+    {"id": "offset_lower",
+     "tables": {"offset_bins": ["population", "g_lo", "z_uas", "s_uas", "lo_uas"]},
+     "reproduce": [
+         _s("Take the smallest `lo_uas` among the quasars_in_crf4 rows: −87.82 µas (G 21.0–21.5, `z_uas` −47.12, `s_uas` "
+            "8.14). Subtract q_max = 10 µas and round down: C_lo = −97.9 µas, which holds unless the quasars are nearer "
+            "than 100 kpc (z21.offset_lower).",
+            "在 quasars_in_crf4 的行中取最小的 `lo_uas`：−87.82 µas（G 21.0–21.5，`z_uas` −47.12，`s_uas` 8.14）。减去 "
+            "q_max = 10 µas 并向下取整：C_lo = −97.9 µas，除非类星体比 100 kpc 更近（z21.offset_lower）。")],
+     "explore": [
+         _s("Leave out the faintest bin: the smallest `lo_uas` is then −7.88 µas (G 20.5–21.0), and C_lo would be −17.9 µas. "
+            "How much narrower would every interval be?",
+            "去掉最暗的一箱：最小的 `lo_uas` 变成 −7.88 µas（G 20.5–21.0），C_lo 会是 −17.9 µas。每个区间会窄多少？")]},
+    {"id": "finite",
+     "tables": {"sample_intervals": ["g", "plx", "eplx", "tpb", "plx_lo", "plx_hi", "finite", "within_2", "within_1_1"]},
+     "reproduce": [
+         _s("Recompute `plx_lo` for one row from the formula of the preprocessing, e.g. the first row: 0.3949 − (−0.0506) − "
+            "0.0304 − 5 × 1.904 × 0.0464 − 0.020 = −0.0467 mas: not finite.",
+            "按预处理中的公式重算一行的 `plx_lo`，例如第一行：0.3949 − (−0.0506) − 0.0304 − 5 × 1.904 × 0.0464 − 0.020 = "
+            "−0.0467 mas：不是有限距离。"),
+         _s("Count: 398 of the 5918 rows are `finite`, 117 `within_2`, 2 `within_1_1`, and none has `plx_hi` < 0. "
+            "The whole sample (not published row by row) gives 19 878, 5279, 189 and 17.",
+            "计数：5918 行中 398 行 `finite`，117 行 `within_2`，2 行 `within_1_1`，没有 `plx_hi` < 0 的行。整个样本"
+            "（未逐行发布）给出 19 878、5279、189 与 17。")],
+     "explore": [
+         _s("Recompute with k = 3 (3 × 1.904 × `eplx`) and with k = 1: how many rows become finite, and how many fall "
+            "wholly below zero?",
+            "用 k = 3（3 × 1.904 × `eplx`）和 k = 1 重算：多少行变成有限，多少行整个落到零之下？"),
+         _s("Plot the fraction of `finite` rows against `g`: where does it fall below one in ten?",
+            "把 `finite` 行所占比例对 `g` 作图：在哪里降到十分之一以下？")]},
+    {"id": "sphere",
+     "tables": {"sphere_by_magnitude": ["g_lo", "n", "w_med_mas", "d_finite_pc", "d_within_2_pc", "d_within_1_1_pc"]},
+     "reproduce": [
+         _s("At G 15–16, `w_med_mas` = 0.6112: D_1.1 = 2 × 0.1 / (2.1 × 0.6112) kpc = 155.8 pc, `d_within_1_1_pc`; "
+            "D_∞ = 2 / 0.6112 kpc = 3272 pc, `d_finite_pc`.",
+            "在 G 15–16，`w_med_mas` = 0.6112：D_1.1 = 2 × 0.1 / (2.1 × 0.6112) kpc = 155.8 pc，即 `d_within_1_1_pc`；"
+            "D_∞ = 2 / 0.6112 kpc = 3272 pc，即 `d_finite_pc`。"),
+         _s("The largest `d_within_1_1_pc` is 315.6 pc at G 12–13 (`w_med_mas` 0.3017); the brightest bin, G 8–9, "
+            "reaches 271.6 pc. To the nearest pc these are z21.sphere's 316 and 272 (a measurement frontier, not a certain bound).",
+            "最大的 `d_within_1_1_pc` 是 G 12–13 的 315.6 pc（`w_med_mas` 0.3017）；最亮的 G 8–9 一箱为 271.6 pc。"
+            "取到最近的 pc，就是 z21.sphere 的 316 与 272（测量边界，不是确定的界限）。")],
+     "explore": [
+         _s("Of the 0.30 mas at G 12–13, 0.128 mas is the interval of the offset and 0.040 mas the two floors. Set both "
+            "to zero: how far would the 10 % sphere reach?",
+            "G 12–13 的 0.30 mas 中，0.128 mas 是偏移的区间，0.040 mas 是两个下限。把两者都设为零：10 % 距离球能伸到多远？")]},
+    {"id": "sky",
+     "tables": {"sky_radius_g15": ["l_deg", "b_deg", "n", "d_within_1_1_pc"]},
+     "reproduce": [
+         _s("Over the 155 cells with at least 5 sources, `d_within_1_1_pc` runs from 122.3 pc (l 101°, b −42°) to "
+            "205.8 pc (l 259°, b −19°), median 152 pc: z21.sphere's 122–206 pc.",
+            "在至少有 5 个源的 155 格中，`d_within_1_1_pc` 从 122.3 pc（l 101°，b −42°）到 205.8 pc（l 259°，b −19°），"
+            "中位值 152 pc：即 z21.sphere 的 122–206 pc。")],
+     "explore": [
+         _s("Convert each cell to ecliptic latitude and plot the radius against it (Figure 4): does Gaia's scanning "
+            "law show?",
+            "把每格换算到黄纬，并把半径对它作图（图 4）：看得出 Gaia 的扫描规律吗？")]},
+    {"id": "named",
+     "tables": {"named_distances": ["object", "plx_lo_mas", "plx_hi_mas", "d_lo_pc", "d_hi_pc", "light_years_lo",
+                                    "light_years_hi", "published", "published_pc", "inside"]},
+     "reproduce": [
+         _s("Proxima: `plx_lo_mas` 767.9378 and `plx_hi_mas` 768.2999 give 1000/768.2999 = 1.30158 and 1000/767.9378 = "
+            "1.30219 pc; rounded outward, 1.3015–1.3022 pc. Light time 3.787–4.343 years with Z12's astronomical unit.",
+            "比邻星：`plx_lo_mas` 767.9378 与 `plx_hi_mas` 768.2999 给出 1000/768.2999 = 1.30158 与 1000/767.9378 = "
+            "1.30219 pc；向外取整为 1.3015–1.3022 pc。用 Z12 的天文单位，光行时间 3.787–4.343 年。"),
+         _s("Pleiades: 133.22–136.48 pc; of the three `published_pc`, 120.19 (van Leeuwen 2009) is outside, 136.20 and "
+            "135.74 inside (`inside`).",
+            "昴星团：133.22–136.48 pc；三个 `published_pc` 中 120.19（van Leeuwen 2009）在区间外，136.20 与 135.74 在区间内"
+            "（`inside`）。")],
+     "explore": [
+         _s("How wide would Proxima's interval in km be with the IAU's astronomical unit instead of Z12's?",
+            "如果用 IAU 的天文单位代替 Z12 的，比邻星以 km 计的区间有多宽？")]},
+]

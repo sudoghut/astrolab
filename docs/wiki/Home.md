@@ -20,6 +20,7 @@ The Atlas and every study's interactive page are online at [sudoghut.github.io/a
   - [Z12 · Scale and gravity of the Solar System](Study-015-z12-solar-system-scale-and-gravity) (study 015: the inverse-square law measured from planetary places, the AU from light time, the masses of the Sun and planets)
   - [Z13 · The scale of time](Study-016-z13-scale-of-time) (study 016: two uranium clocks, the lead line of a meteorite, how long ago uranium made the lead and when the oldest solids formed)
   - [Z14 · The Sun](Study-017-z14-the-sun) (study 017: sunlight day by day, a disc hotter than the laboratory, the Sun's size and power, and what could keep it shining)
+  - [Z21 · The sphere of geometric distances](Study-018-z21-sphere-of-geometric-distances) (study 018: Gaia's parallax zero point bounded from quasars and the LMC, which stars are certainly at finite distances, and how far geometry reaches)
 
 **Paper studies.** One article per study that starts from one or more papers: a plain-language
 walkthrough of the paper, its argument checked step by step in Lean, and what astrolab can test or explore.
@@ -56,6 +57,7 @@ Atlas 与每个研究的交互网页在线发布于 [sudoghut.github.io/astrolab
   - [Z12 · 太阳系的尺度与引力](Study-015-z12-solar-system-scale-and-gravity)（研究 015：由行星位置测量平方反比定律，由光行时间得到天文单位，太阳与行星的质量）
   - [Z13 · 时间的刻度](Study-016-z13-scale-of-time)（研究 016：两只铀钟，一块陨石的铅直线，铀在多久以前产生了这些铅，最老的固体何时形成）
   - [Z14 · 太阳](Study-017-z14-the-sun)（研究 017：逐日的阳光，比实验室更热的日面，太阳的大小与功率，什么能让它一直发光）
+  - [Z21 · 几何距离球](Study-018-z21-sphere-of-geometric-distances)（研究 018：由类星体与大麦哲伦云界定 Gaia 的视差零点，哪些星确定在有限距离上，几何能到多远）
 
 **论文研究。** 每个从一篇或几篇论文出发的研究对应一篇文章：用科普方式详解论文，用 Lean 逐步检查论证，并说明 astrolab 能检验或探索哪些环节。
 

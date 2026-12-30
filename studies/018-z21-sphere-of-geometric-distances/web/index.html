@@ -109,7 +109,7 @@ function stats() {
     [i18n.L('parallax offset, lower bound', '视差偏移下界'), `c ≥ ${(+s.C_uas[0]).toFixed(1)} µas`, i18n.L('or the quasars are nearer than 100 kpc', '或者类星体比 100 kpc 更近'), 'ok'],
     [i18n.L('at a finite distance', '在有限距离上'), `≥ ${fmt(c.n_pos - c.n_neg)}`, i18n.L(`of ${fmt(c.n)} sample sources; ${c.n_neg} intervals failed`, `样本 ${fmt(c.n)} 个源中；${c.n_neg} 个区间失败`), 'ok'],
     [i18n.L('distance within a factor 2', '距离在 2 倍以内'), `≥ ${fmt(c.n_2 - c.n_neg)}`, i18n.L('or the quasars are nearer, or more failures', '或者类星体更近，或者失败更多'), 'ok'],
-    [i18n.L('distance within 10 %', '距离在 10 % 以内'), `≥ ${fmt(c['n_1.1'] - c.n_neg)}`, i18n.L('about 1 in 1500 sources', '约 1500 个源中有 1 个'), 'ok'],
+    [i18n.L('distance within 10 %', '距离在 10 % 以内'), `≥ ${fmt(c['n_1.1'] - c.n_neg)}`, i18n.L('about 1 in 1400 sources', '约 1400 个源中有 1 个'), 'ok'],
     [i18n.L('Proxima Centauri', '比邻星'), `${s.proxima_pc[0]}–${s.proxima_pc[1]} pc`, i18n.L(`light takes ${s.proxima_years[0]}–${s.proxima_years[1]} years (wide: the au from Z12)`, `光要走 ${s.proxima_years[0]}–${s.proxima_years[1]} 年（宽：au 取自 Z12）`), 'ok'],
     [i18n.L('the Pleiades, mean distance', '昴星团平均距离'), `${s.pleiades_pc[0]}–${s.pleiades_pc[1]} pc`, i18n.L(`${PLE.n} members; Hipparcos's 120 pc is outside`, `${PLE.n} 个成员；依巴谷的 120 pc 在区间外`), 'ok'],
     [i18n.L('the 10 % sphere, bright stars', '10 % 距离球，亮星'), `${s.sphere[0]}–${s.sphere[1]} pc`, i18n.L('G = 8–13, for the median interval (measurement frontier)', 'G = 8–13，对中位区间（测量边界）'), 'fr'],
@@ -228,8 +228,8 @@ function dialogue() {
     `<table style="margin-bottom:1em"><tr><th>${i18n.L('claim', '说法')}</th><th>${i18n.L('distance', '距离')}</th><th>${i18n.L('verdict', '判断')}</th></tr>${pl}</table>
     <div class="card" style="margin:.6em 0"><h3>${i18n.L('X1 · less caution, more distances?', 'X1 · 少一点谨慎，多一些距离？')}</h3>
       <table><tr><th>k</th><th>δ_c</th><th>q_max</th><th>${i18n.L('finite', '有限')}</th><th>${i18n.L('below zero', '在零之下')}</th><th>${i18n.L('within 10 %', '10 % 以内')}</th><th>${i18n.L('10 % radius, G 15–16', '10 % 半径，G 15–16')}</th></tr>${x1}</table>
-      <p class="muted">${i18n.L('The first row is the stated one. Lower k and no floors give more distances, but the count below zero, which geometry forbids, grows faster: at k = 1 one interval in eighteen that leaves zero leaves it on the wrong side.',
-        '第一行是陈述采用的。k 更小、去掉下限，距离更多，但几何所不允许的"在零之下"增长得更快：k = 1 时，离开零的区间每十八个就有一个落在错的一边。')}</p></div>
+      <p class="muted">${i18n.L('The first row is the stated one. Lower k and no floors give more distances, but the count below zero, which geometry forbids, grows faster: at k = 1, for every eighteen intervals wholly above zero one lies wholly below.',
+        '第一行是陈述采用的。k 更小、去掉下限，距离更多，但几何所不允许的"在零之下"增长得更快：k = 1 时，每十八个整个在零之上的区间，就有一个整个在零之下。')}</p></div>
     <div class="card" style="margin:.6em 0"><h3>${i18n.L('X2 · does the quasar mean drift with ecliptic latitude?', 'X2 · 类星体平均值随黄纬漂移吗？')}</h3>
       <p class="n">sin β ${x2} µas</p><p class="muted">${i18n.L('Reported only: all bins agree with each other within their errors.', '只报告：各箱在误差之内彼此一致。')}</p></div>`;
 }
