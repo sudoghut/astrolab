@@ -71,8 +71,8 @@
   {
    "id": "z21.finite_distances",
    "kind": "certain",
-   "statement": "Of 260141 sources in a fixed random sample of Gaia DR4 (every source in 2000 HEALPix level-10 cells drawn at random, five- and six-parameter solutions, RUWE < 1.4), 19878 have an interval of true parallax wholly above zero and 17 one wholly below zero, which geometry forbids (each a failure of the interval). So at least 19861 sources of the sample are at finite distances, and their fitted yearly displacement follows the observer's position, unless the intervals fail on the positive side for more than 17 sources.",
-   "statement_zh": "在 Gaia DR4 的一个固定随机样本（随机抽取的 2000 个 HEALPix 第 10 层天区中的全部源，五参数与六参数解，RUWE < 1.4）的 260141 个源中，19878 个的真视差区间整个在零之上，17 个整个在零之下——这是几何所不允许的（每个都是区间的一次失败）。所以样本中至少有 19861 个源在有限距离上，拟合出的周年位移随观察者的位置而变，除非在正侧失败的区间多于 17 个。",
+   "statement": "Of 260141 sources in a fixed random sample of Gaia DR4 (every source in 2000 HEALPix level-10 cells drawn at random, five- and six-parameter solutions, RUWE < 1.4), 19878 have an interval of true parallax wholly above zero and 17 one wholly below zero, which geometry forbids (each a failure of the interval). So at least 19861 sources of the sample are at finite distances, and their fitted yearly displacement follows the observer's position, unless the intervals fail on the positive side for more than 17 sources, or Gaia's bias correction b errs by more than 0.020 mas (delta_c) for sources brighter than G = 15.5, where neither population measures c.",
+   "statement_zh": "在 Gaia DR4 的一个固定随机样本（随机抽取的 2000 个 HEALPix 第 10 层天区中的全部源，五参数与六参数解，RUWE < 1.4）的 260141 个源中，19878 个的真视差区间整个在零之上，17 个整个在零之下——这是几何所不允许的（每个都是区间的一次失败）。所以样本中至少有 19861 个源在有限距离上，拟合出的周年位移随观察者的位置而变，除非在正侧失败的区间多于 17 个，或者对比 G = 15.5 更亮、两个族群都没有测量 c 的源，Gaia 的偏差改正 b 的误差超过 0.020 mas（δ_c）。",
    "inputs": [
     {
      "class": "O",
@@ -95,8 +95,8 @@
   {
    "id": "z21.proxima",
    "kind": "certain",
-   "statement": "Gaia DR4 source 5853498713190525696, in the direction of Proxima Centauri, is at most 1.3022 pc away, and at least 1.3015 pc unless the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails). Unless that fails or the Earth's orbit in 2014-2020 was not the one Z12 measured for 1977-1995, it is between 3.5827e+13 and 4.1089e+13 km away and its light takes between 3.787 and 4.343 years to reach us.",
-   "statement_zh": "Gaia DR4 源 5853498713190525696（比邻星方向）至多在 1.3022 pc 之外；除非Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立），至少在 1.3015 pc 之外。除非那一条不成立，或者2014–2020 年地球的轨道不是 Z12 对 1977–1995 年测得的那一条，它离我们 3.5827e+13 到 4.1089e+13 千米，它的光要走 3.787 到 4.343 年才到达我们。",
+   "statement": "Unless Gaia's bias correction b errs by more than 0.020 mas (delta_c) for sources brighter than G = 15.5, where neither population measures c (Proxima is at G = 9.02): Gaia DR4 source 5853498713190525696, in the direction of Proxima Centauri, is at most 1.3022 pc away, and at least 1.3015 pc unless the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails). Unless that fails or the Earth's orbit in 2014-2020 was not the one Z12 measured for 1977-1995, it is between 3.5827e+13 and 4.1089e+13 km away and its light takes between 3.787 and 4.343 years to reach us.",
+   "statement_zh": "除非对比 G = 15.5 更亮、两个族群都没有测量 c 的源，Gaia 的偏差改正 b 的误差超过 0.020 mas（δ_c）（比邻星为 G = 9.02）：Gaia DR4 源 5853498713190525696（比邻星方向）至多在 1.3022 pc 之外；除非Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立），至少在 1.3015 pc 之外。除非那一条不成立，或者2014–2020 年地球的轨道不是 Z12 对 1977–1995 年测得的那一条，它离我们 3.5827e+13 到 4.1089e+13 千米，它的光要走 3.787 到 4.343 年才到达我们。",
    "inputs": [
     {
      "class": "O",
@@ -131,8 +131,8 @@
   {
    "id": "z21.sample_counts",
    "kind": "certain",
-   "statement": "Of the 260141 sample sources, 5279 have an interval with hi <= 2 lo and 189 one with hi <= 1.1 lo; so at least 5262 have a distance certain within a factor 2 and at least 172 within 10 %, unless the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails), or the intervals fail on the positive side for more than 17 sources.",
-   "statement_zh": "样本的 260141 个源中，5279 个的区间满足 hi <= 2 lo，189 个满足 hi <= 1.1 lo；所以至少 5262 个的距离在 2 倍以内确定，至少 172 个在 10 % 以内确定，除非Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立），或者在正侧失败的区间多于 17 个。",
+   "statement": "Of the 260141 sample sources, 5279 have an interval with hi <= 2 lo and 189 one with hi <= 1.1 lo; so at least 5262 have a distance certain within a factor 2 and at least 172 within 10 %, unless the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails), or the intervals fail on the positive side for more than 17 sources, or Gaia's bias correction b errs by more than 0.020 mas (delta_c) for sources brighter than G = 15.5, where neither population measures c.",
+   "statement_zh": "样本的 260141 个源中，5279 个的区间满足 hi <= 2 lo，189 个满足 hi <= 1.1 lo；所以至少 5262 个的距离在 2 倍以内确定，至少 172 个在 10 % 以内确定，除非Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立），或者在正侧失败的区间多于 17 个，或者对比 G = 15.5 更亮、两个族群都没有测量 c 的源，Gaia 的偏差改正 b 的误差超过 0.020 mas（δ_c）。",
    "inputs": [
     {
      "class": "O",
@@ -198,8 +198,8 @@
    "kind": "dialogue_verdict",
    "verdict": "refuted",
    "claim": "van Leeuwen 2009 (Hipparcos new reduction) (A&A 497, 209): 120.2 +- 1.90 pc; Melis et al. 2014 (VLBI) (Science 345, 1029): 136.2 +- 1.20 pc; Alfonso & Garcia-Varela 2023 (Gaia DR3) (A&A 677, A163): 135.7 +- 0.10 pc",
-   "statement": "From 1166 DR4 members (position, proper motion, parallax window 5-10 mas), the Pleiades' mean distance is certainly 133.22-136.48 pc (the near end unless the quasars are nearer than 100 kpc). van Leeuwen 2009 (Hipparcos new reduction) 120.19 pc: refuted; Melis et al. 2014 (VLBI) 136.20 pc: proved; Alfonso & Garcia-Varela 2023 (Gaia DR3) 135.74 pc: proved.",
-   "statement_zh": "由 1166 个 DR4 成员（位置、自行、视差窗口 5–10 mas），昴星团的平均距离确定为 133.22–136.48 pc（近端除非类星体比 100 kpc 更近）。van Leeuwen 2009 (Hipparcos new reduction) 120.19 pc：在区间外；Melis et al. 2014 (VLBI) 136.20 pc：在区间内；Alfonso & Garcia-Varela 2023 (Gaia DR3) 135.74 pc：在区间内。",
+   "statement": "From 1166 DR4 members (position, proper motion, parallax window 5-10 mas), the Pleiades' mean distance is certainly 133.22-136.48 pc (the near end unless the quasars are nearer than 100 kpc; both ends unless Gaia's bias correction errs by more than 0.020 mas for its members brighter than G = 15.5). van Leeuwen 2009 (Hipparcos new reduction) 120.19 pc: refuted; Melis et al. 2014 (VLBI) 136.20 pc: proved; Alfonso & Garcia-Varela 2023 (Gaia DR3) 135.74 pc: proved.",
+   "statement_zh": "由 1166 个 DR4 成员（位置、自行、视差窗口 5–10 mas），昴星团的平均距离确定为 133.22–136.48 pc（近端除非类星体比 100 kpc 更近；两端都除非 Gaia 的偏差改正对其中比 G = 15.5 亮的成员误差超过 0.020 mas）。van Leeuwen 2009 (Hipparcos new reduction) 120.19 pc：在区间外；Melis et al. 2014 (VLBI) 136.20 pc：在区间内；Alfonso & Garcia-Varela 2023 (Gaia DR3) 135.74 pc：在区间内。",
    "inputs": [
     {
      "class": "DER",

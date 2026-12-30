@@ -1,7 +1,7 @@
 /-
 Ledger entry z21.proxima.
 
-Gaia DR4 source 5853498713190525696, in the direction of Proxima Centauri, is at most 1.3022 pc away, and at least 1.3015 pc unless the Gaia-CRF4 sources mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails). Unless that fails or the Earths orbit in 2014-2020 was not the one Z12 measured for 1977-1995, it is between 3.5827e+13 and 4.1089e+13 km away and its light takes between 3.787 and 4.343 years to reach us. The ends are computed in run.py (results/lean.json).
+Unless Gaias bias correction b errs by more than 0.020 mas (delta_c) for sources brighter than G = 15.5, where neither population measures c (Proxima is at G = 9.02): Gaia DR4 source 5853498713190525696, in the direction of Proxima Centauri, is at most 1.3022 pc away, and at least 1.3015 pc unless the Gaia-CRF4 sources mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails). Unless that fails or the Earths orbit in 2014-2020 was not the one Z12 measured for 1977-1995, it is between 3.5827e+13 and 4.1089e+13 km away and its light takes between 3.787 and 4.343 years to reach us. The ends are computed in run.py (results/lean.json).
 -/
 
 namespace Ledger
@@ -35,6 +35,8 @@ structure Vocab where
   OrbitAsStated : Prop
   /-- The Earths orbit during the Gaia DR4 observations (2014-2020) was the one Z12 measured for 1977-1995. -/
   OrbitSame : Prop
+  /-- For sources brighter than G = 15.5, where neither population measures c, Gaias bias correction b errs by at most 0.020 mas (delta_c). -/
+  BiasBright : Prop
   /-- The source is at most 1.3022 pc away. -/
   FarAsStated : Prop
   /-- The source is at least 1.3015 pc away. -/
@@ -82,12 +84,12 @@ def prem : Field → Vocab → Prop
   | .der_lower, v => v.OffsetAtLeast ∨ ¬ v.QuasarsFar
   | .der_au, v => v.AuAsStated
   | .der_orbit, v => v.OrbitAsStated
-  | .math_far, v => v.pc_hi ≤ 13022 → v.OffsetAtMost → v.FarAsStated
-  | .math_near, v => v.pc_lo ≥ 13015 → v.OffsetAtLeast → v.NearAsStated
+  | .math_far, v => v.pc_hi ≤ 13022 → v.OffsetAtMost → v.BiasBright → v.FarAsStated
+  | .math_near, v => v.pc_lo ≥ 13015 → v.OffsetAtLeast → v.BiasBright → v.NearAsStated
   | .math_km, v => v.FarAsStated → v.NearAsStated → v.AuAsStated → v.OrbitAsStated → v.OrbitSame → v.KmAsStated
 
-/-- The source is at most 1.3022 pc away; at least 1.3015 pc unless the quasars are nearer; its distance in km and light-years is as stated unless the quasars are nearer or the Earths orbit in 2014-2020 was not Z12s. -/
-def Conclusion (v : Vocab) : Prop := v.FarAsStated ∧ (v.NearAsStated ∨ ¬ v.QuasarsFar) ∧ (v.KmAsStated ∨ ¬ v.QuasarsFar ∨ ¬ v.OrbitSame)
+/-- Unless b errs beyond delta_c for this bright source: it is at most 1.3022 pc away; at least 1.3015 pc unless the quasars are nearer; its distance in km and light-years is as stated unless the quasars are nearer or the Earths orbit in 2014-2020 was not Z12s. -/
+def Conclusion (v : Vocab) : Prop := (v.FarAsStated ∨ ¬ v.BiasBright) ∧ (v.NearAsStated ∨ ¬ v.QuasarsFar ∨ ¬ v.BiasBright) ∧ (v.KmAsStated ∨ ¬ v.QuasarsFar ∨ ¬ v.OrbitSame ∨ ¬ v.BiasBright)
 
 -- FIXED BLOCK B (identical in every ledger module)
 def Premises (v : Vocab) : Prop := ∀ f, prem f v
@@ -96,60 +98,63 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 -- END FIXED BLOCK B
 
 theorem final : ∀ v, Premises v → Conclusion v := fun v p =>
-  have far := p .math_far (p .obs_pc_hi) (p .der_upper)
-  ⟨far,
-   (p .der_lower).elim (fun h => Or.inl (p .math_near (p .obs_pc_lo) h)) (fun h => Or.inr h),
-   (p .der_lower).elim
-     (fun h => (Classical.em v.OrbitSame).elim
-       (fun ho => Or.inl (p .math_km far (p .math_near (p .obs_pc_lo) h) (p .der_au) (p .der_orbit) ho))
-       (fun ho => Or.inr (Or.inr ho)))
-     (fun h => Or.inr (Or.inl h))⟩
+  (Classical.em v.BiasBright).elim
+    (fun hb =>
+      have far := p .math_far (p .obs_pc_hi) (p .der_upper) hb
+      ⟨Or.inl far,
+       (p .der_lower).elim (fun h => Or.inl (p .math_near (p .obs_pc_lo) h hb)) (fun h => Or.inr (Or.inl h)),
+       (p .der_lower).elim
+         (fun h => (Classical.em v.OrbitSame).elim
+           (fun ho => Or.inl (p .math_km far (p .math_near (p .obs_pc_lo) h hb) (p .der_au) (p .der_orbit) ho))
+           (fun ho => Or.inr (Or.inr (Or.inl ho))))
+         (fun h => Or.inr (Or.inl h))⟩)
+    (fun hb => ⟨Or.inr hb, Or.inr (Or.inr hb), Or.inr (Or.inr (Or.inr hb))⟩)
 
 theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩
+  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩
 
 theorem consistent : ∃ v, Premises v :=
-  ⟨⟨13022, 13015, True, True, True, True, True, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
+  ⟨⟨13022, 13015, True, True, True, True, True, True, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
 
 theorem alone_insufficient : ∀ g, ¬ ∀ v, prem g v → Conclusion v := by
   intro g h
   cases g
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, False, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, False, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by simp [prem])
 
 theorem obs_pc_hi_needed : ¬ ∀ v, Without .obs_pc_hi v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13023, 13015, True, True, True, True, True, True, False, True, True⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13023, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem obs_pc_lo_needed : ¬ ∀ v, Without .obs_pc_lo v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13014, True, True, True, True, True, True, True, False, True⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13014, True, True, True, True, True, True, True, True, False, True⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem der_upper_needed : ¬ ∀ v, Without .der_upper v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, False, True, True, True, True, True, False, True, True⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, False, True, True, True, True, True, True, False, True, True⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem der_lower_needed : ¬ ∀ v, Without .der_lower v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, False, True, True, True, True, True, False, True⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, True, False, True, True, True, True, True, True, False, True⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem der_au_needed : ¬ ∀ v, Without .der_au v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, False, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, False, True, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem der_orbit_needed : ¬ ∀ v, Without .der_orbit v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, False, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, False, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_far_needed : ¬ ∀ v, Without .math_far v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, False, True, True⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True, True⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_near_needed : ¬ ∀ v, Without .math_near v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, False, True⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, True, False, True⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_km_needed : ¬ ∀ v, Without .math_km v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨13022, 13015, True, True, True, True, True, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 /-- Inside the frontier: no EXTRAP or HYPO premise is used. -/
 theorem certain_sufficient : ∀ v, Certain v → Conclusion v :=

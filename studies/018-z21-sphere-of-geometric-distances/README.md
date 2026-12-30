@@ -42,7 +42,7 @@ Each step is written as observation → derivation → result; each result is a 
 
 每一步都按"观测 → 推导 → 结论"写；每个结论是一个账本条目，后面的步骤只通过编号引用它。每个输入取 值 ± (5σ + δ<sub>sys</sub>)，用区间算术（Z00 C2）。对一个源，`parallax` 为 ϖ，其标准误差为 σ，Gaia 自己的暂定偏差改正为 b（`tentative_parallax_bias`，第 3 节），b 留下的剩余偏移为 c：
 
-ϖ<sub>t</sub> ∈ [ϖ − b − C<sub>hi</sub> − 5uσ − δ<sub>c</sub>, ϖ − b − C<sub>lo</sub> + 5uσ + δ<sub>c</sub>] = [ϖ<sub>lo</sub>, ϖ<sub>hi</sub>],
+ϖ<sub>t</sub> ∈ [ϖ − b − C<sub>hi</sub> − 5uσ − δ<sub>c</sub>, ϖ − b − C<sub>lo</sub> + 5uσ + δ<sub>c</sub>] = [ϖ<sub>lo</sub>, ϖ<sub>hi</sub>] (the certain interval · 确定区间),
 
 where u inflates the formal errors and [C<sub>lo</sub>, C<sub>hi</sub>] bounds c (S2, S3; floors in 4.4). If ϖ<sub>lo</sub> > 0 the distance has a certain upper end d<sub>hi</sub> = 1/ϖ<sub>lo</sub>; its lower end is d<sub>lo</sub> = 1/ϖ<sub>hi</sub>.
 
@@ -141,14 +141,14 @@ u = max(u<sub>Q</sub>, u<sub>floor</sub>)，u<sub>Q</sub> 为类星体与 LMC �
 
 ### 4.4 Floors and variants · 下限与变体
 
-- k = 5 (Z00).
-  k = 5（Z00）。
+- k = 5 (Z00): the multiple of each σ.
+  k = 5（Z00）：每个 σ 的倍数。
 - δ<sub>c</sub> = 0.020 mas: how far Gaia's own bias model b may be wrong in its variation with magnitude, colour and position for any source. Basis (verified in `log.md`): the EDR3 corrections of Lindegren et al. 2021 for five-parameter solutions range from −94 to +36 µas; b models that variation for DR4 (the recipe of Lindegren et al. 2026, from quasars, the LMC and resolved pairs), and its stated uncertainty is 2–4.8 µas depending on ecliptic latitude (arXiv:2612.03619 §2.1); 0.020 mas is four times the largest of these.
   δ<sub>c</sub> = 0.020 mas：Gaia 自己的偏差模型 b 在随星等、颜色与位置的变化上对任何源可能错多少。依据（`log.md` 中核实）：Lindegren 等 2021 对 EDR3 五参数解的改正范围是 −94 到 +36 µas；b 为 DR4 刻画这种变化（Lindegren 等 2026 的方法，来自类星体、LMC 与分辨开的双星），其给出的误差随黄纬为 2–4.8 µas（arXiv:2612.03619 §2.1）；0.020 mas 是其中最大者的四倍。
 - q<sub>max</sub> = 0.010 mas: the threshold of the named disjunct of S3, not a floor of a measurement.
   q<sub>max</sub> = 0.010 mas：S3 中点名析取支的阈值，不是测量的下限。
-- u<sub>floor</sub> = 1.5 (4.2).
-  u<sub>floor</sub> = 1.5（4.2）。
+- u<sub>floor</sub> = 1.5 (4.2): the floor of the error inflation.
+  u<sub>floor</sub> = 1.5（4.2）：误差放大的下限。
 - **V1**: the quasar bins from all rows of `gaia_crf4` (accepted into CRF4 or not). The pair of bounds is widened to cover both (C<sub>hi</sub> the larger, C<sub>lo</sub> the smaller).
   **V1**：用 `gaia_crf4` 的所有行（是否被 CRF4 接受）做类星体分箱。两对界限中取较宽者（C<sub>hi</sub> 取较大、C<sub>lo</sub> 取较小）。
 
@@ -199,12 +199,12 @@ Official run 2026-12-30, after amendment 1 (4.9) ([web page](web/index.html); nu
   **S3，下限。** 类星体各箱的最小下端：−87.8 µas（`in_crf4`，G 21.0–21.5）；减去 q<sub>max</sub> = 10 µas：**陈述 c ≥ −97.9 µas，除非 `z21.quasar_parallax` 不成立。** 去掉最暗一箱，下端将是 −17.9 µas（G 20.5–21：−7.9 − 10）。
 - **Error inflation (4.2).** u<sub>Q</sub> = 1.904 (LMC, G 15.5–16.0, the most crowded bin), above the floor 1.5: u = 1.904 for every source.
   **误差放大（4.2）。** u<sub>Q</sub> = 1.904（LMC，G 15.5–16.0，最拥挤的一箱），高于下限 1.5：每个源都取 u = 1.904。
-- **S1, finite distances.** 260 141 sample sources (2 000 cells); max |b| = 0.080 mas, no null b. 19 878 intervals lie wholly above zero, 17 wholly below. **Stated: at least 19 861 sources of the sample are at finite distances, unless more than 17 intervals fail on the positive side.**
-  **S1，有限距离。** 样本 260 141 个源（2 000 个天区）；最大 |b| = 0.080 mas，没有空的 b。19 878 个区间整个在零之上，17 个整个在零之下。**陈述：样本中至少 19 861 个源在有限距离上，除非在正侧失败的区间多于 17 个。**
-- **S5, tolerances.** 5 279 intervals with ϖ<sub>hi</sub> ≤ 2 ϖ<sub>lo</sub> and 189 with ϖ<sub>hi</sub> ≤ 1.1 ϖ<sub>lo</sub>. **Stated: at least 5 262 within a factor 2 and at least 172 within 10 %, unless the quasars are nearer than 100 kpc or more than 17 intervals fail on the positive side.**
-  **S5，容差。** 5 279 个区间满足 ϖ<sub>hi</sub> ≤ 2 ϖ<sub>lo</sub>，189 个满足 ϖ<sub>hi</sub> ≤ 1.1 ϖ<sub>lo</sub>。**陈述：至少 5 262 个在 2 倍以内、至少 172 个在 10 % 以内，除非类星体比 100 kpc 更近，或在正侧失败的区间多于 17 个。**
-- **S4, Proxima Centauri.** Source 5853498713190525696 (G = 9.02, RUWE 1.007, six-parameter): ϖ = 768.0238 ± 0.0102 mas, b = −0.0613 mas; true parallax 767.9378–768.2999 mas. **Stated: at most 1.3022 pc, at least 1.3015 pc unless the quasars are nearer; 3.5827 × 10¹³ to 4.1089 × 10¹³ km and 3.787 to 4.343 years of light travel, unless that fails or the Earth's orbit in 2014–2020 was not Z12's.** The kilometre and light-year interval is ±7 % because Z12's astronomical unit is; in parsecs it is ±0.03 %.
-  **S4，比邻星。** 源 5853498713190525696（G = 9.02，RUWE 1.007，六参数解）：ϖ = 768.0238 ± 0.0102 mas，b = −0.0613 mas；真视差 767.9378–768.2999 mas。**陈述：至多 1.3022 pc，除非类星体更近，至少 1.3015 pc；3.5827 × 10¹³ 到 4.1089 × 10¹³ km，光走 3.787 到 4.343 年，除非那一条不成立，或者 2014–2020 年地球的轨道不是 Z12 的。** 千米与光年的区间是 ±7 %，因为 Z12 的天文单位就是这样；以秒差距计只有 ±0.03 %。
+- **S1, finite distances.** 260 141 sample sources (2 000 cells); max |b| = 0.080 mas, no null b. 19 878 intervals lie wholly above zero, 17 wholly below. **Stated: at least 19 861 sources of the sample are at finite distances, unless more than 17 intervals fail on the positive side, or Gaia's bias correction b errs by more than 0.020 mas for sources brighter than G = 15.5 (added after review, 6).**
+  **S1，有限距离。** 样本 260 141 个源（2 000 个天区）；最大 |b| = 0.080 mas，没有空的 b。19 878 个区间整个在零之上，17 个整个在零之下。**陈述：样本中至少 19 861 个源在有限距离上，除非在正侧失败的区间多于 17 个，或者对比 G = 15.5 更亮的源，Gaia 的偏差改正 b 的误差超过 0.020 mas（审稿后加入，第 6 节）。**
+- **S5, tolerances.** 5 279 intervals with ϖ<sub>hi</sub> ≤ 2 ϖ<sub>lo</sub> and 189 with ϖ<sub>hi</sub> ≤ 1.1 ϖ<sub>lo</sub>. **Stated: at least 5 262 within a factor 2 and at least 172 within 10 %, unless the quasars are nearer than 100 kpc, or more than 17 intervals fail on the positive side, or Gaia's bias correction b errs by more than 0.020 mas for sources brighter than G = 15.5 (added after review, 6).**
+  **S5，容差。** 5 279 个区间满足 ϖ<sub>hi</sub> ≤ 2 ϖ<sub>lo</sub>，189 个满足 ϖ<sub>hi</sub> ≤ 1.1 ϖ<sub>lo</sub>。**陈述：至少 5 262 个在 2 倍以内、至少 172 个在 10 % 以内，除非类星体比 100 kpc 更近，或在正侧失败的区间多于 17 个，或者对比 G = 15.5 更亮的源，Gaia 的偏差改正 b 的误差超过 0.020 mas（审稿后加入，第 6 节）。**
+- **S4, Proxima Centauri.** Source 5853498713190525696 (G = 9.02, RUWE 1.007, six-parameter): ϖ = 768.0238 ± 0.0102 mas, b = −0.0613 mas; true parallax 767.9378–768.2999 mas. **Stated, unless Gaia's bias correction b errs by more than 0.020 mas for this G = 9.02 source (added after review, 6): at most 1.3022 pc, at least 1.3015 pc unless the quasars are nearer; 3.5827 × 10¹³ to 4.1089 × 10¹³ km and 3.787 to 4.343 years of light travel, unless that fails or the Earth's orbit in 2014–2020 was not Z12's.** The kilometre and light-year interval is ±7 % because Z12's astronomical unit is; in parsecs it is ±0.03 %. The interval is 0.362 mas wide: 0.128 mas the interval of c, 0.040 mas the floors, 0.194 mas the source's own error × 5u.
+  **S4，比邻星。** 源 5853498713190525696（G = 9.02，RUWE 1.007，六参数解）：ϖ = 768.0238 ± 0.0102 mas，b = −0.0613 mas；真视差 767.9378–768.2999 mas。**陈述，除非 Gaia 的偏差改正 b 对这个 G = 9.02 的源误差超过 0.020 mas（审稿后加入，第 6 节）：至多 1.3022 pc，除非类星体更近，至少 1.3015 pc；3.5827 × 10¹³ 到 4.1089 × 10¹³ km，光走 3.787 到 4.343 年，除非那一条不成立，或者 2014–2020 年地球的轨道不是 Z12 的。** 千米与光年的区间是 ±7 %，因为 Z12 的天文单位就是这样；以秒差距计只有 ±0.03 %。区间宽 0.362 mas：0.128 mas 是 c 的区间，0.040 mas 是下限，0.194 mas 是该源自己的误差 × 5u。
 - **`z21.sphere`, the frontier.** Median interval width W: 0.30–0.36 mas for G = 8–14, 0.61 at G = 15–16, 2.46 at 18–19, 13.1 at 20–21. Within 10 % out to 272 pc (G 8–9), 316 pc (12–13, the largest), 156 pc (15–16), 39 pc (18–19); finite out to 5 704, 6 628, 3 272 and 813 pc. At G = 15–16 the 10 % radius ranges over the sky from 122 to 206 pc. Of the bright width, 0.128 mas is c's interval and 0.040 mas the two floors δ<sub>c</sub>; the rest is 10 u σ.
   **`z21.sphere`，边界。** 区间宽度中位值 W：G = 8–14 为 0.30–0.36 mas，G = 15–16 为 0.61，18–19 为 2.46，20–21 为 13.1。10 % 以内可达 272 pc（G 8–9）、316 pc（12–13，最大）、156 pc（15–16）、39 pc（18–19）；有限距离可达 5 704、6 628、3 272 与 813 pc。G = 15–16 时 10 % 半径在天空上从 122 到 206 pc。亮星的宽度中，0.128 mas 是 c 的区间，0.040 mas 是两个下限 δ<sub>c</sub>；其余是 10uσ。
 - **Dialogue (2.4).** D1 `proved`: 0 lies in [−97.9, +30.4] µas, and DR4's own Proxima parallax 768.063 mas lies in our certain interval. D2 `refuted` for the Hipparcos value: 1 166 members, mean ϖ − b = 7.3828 mas, certain mean parallax 7.3271–7.5060 mas, distance 133.22–136.48 pc; van Leeuwen 2009 (120.2 pc) lies outside; Melis et al. 2014 (136.2 pc) and Alfonso & García-Varela 2023 (135.74 pc) lie inside.
@@ -214,7 +214,30 @@ Official run 2026-12-30, after amendment 1 (4.9) ([web page](web/index.html); nu
 
 ## 6. Referee notes · 审稿意见
 
-(pending · 待审)
+An independent referee (a separate agent given the code, the cached data, the results and README sections 1–4 and 8, not our conclusions) checked the method against the literature and the ledger's classes, and a reader review of the Wiki chapter checked its explanations and worked numbers (its points were applied to the chapter). The referee's findings and what was done:
+
+独立审稿人（另一个 agent，拿到代码、缓存的数据、结果以及 README 第 1–4 节与第 8 节，没有拿到我们的结论）对照文献核查了方法与账本的类别；对 Wiki 章节的读者审阅核查了其中的解释与算例（意见已改进章节）。审稿人的意见与处理：
+
+1. **Serious: the offset c is measured only for G ≥ 15.5.** The quasar bins start at G = 16.5 and the LMC bins at 15.5, but S1, S5 and S4 use b and C for sources of any brightness, and Gaia's bias model is least certain for bright stars (the EDR3 correction was off by about 14 µas there: Riess et al. 2021, arXiv:2012.08534; Zinn 2021, arXiv:2101.07252). Of the 189 intervals within 10 %, 165 are brighter than G = 15.5; Proxima is at G = 9.02. Accepted and fixed: S1, S5 and S4 (and the Pleiades verdict) now carry the clause "or Gaia's bias correction b errs by more than 0.020 mas for sources brighter than G = 15.5, where neither population measures c", as a Vocab assumption `BiasBright` in the Lean ledger. The clause was added after the run, from the review (log.md, decision 7); no number changed. The literature offsets for bright stars (about 14 µas) lie inside δ<sub>c</sub>, so the clause is expected to hold, but it is not earned here.
+   **严重：偏移 c 只在 G ≥ 15.5 测量过。** 类星体的箱从 G = 16.5 开始，LMC 从 15.5 开始，而 S1、S5 与 S4 对任何亮度的源都用了 b 与 C，Gaia 的偏差模型恰恰对亮星最不确定（EDR3 的改正在那里偏了约 14 µas：Riess 等 2021，arXiv:2012.08534；Zinn 2021，arXiv:2101.07252）。189 个 10 % 以内的区间中有 165 个比 G = 15.5 更亮；比邻星的 G = 9.02。接受并改正：S1、S5 与 S4（以及昴星团的判定）现在都带上出口"或者对比 G = 15.5 更亮、两个族群都没有测量 c 的源，Gaia 的偏差改正 b 的误差超过 0.020 mas"，在 Lean 账本中是 Vocab 假定 `BiasBright`。这个出口是运行之后根据审稿加入的（log.md，决定 7）；没有任何数改变。文献给出的亮星偏移（约 14 µas）在 δ<sub>c</sub> 之内，所以预计这个出口成立，但本研究没有挣得它。
+2. **Serious: the seventeen failures do not inform bright failures.** S1's "unless more than 17 intervals fail" uses the observed failures as a rate, but all 17 are faint crowded sources. Accepted: the failures are now described (`results/sample.json` diagnostics, section 7), and the bright-star clause of point 1 covers the bright end; no bright interval lies wholly below zero (0 of 6 701).
+   **严重：十七次失败说明不了亮星的失败。** S1 的"除非失败的区间多于 17 个"把观测到的失败当作比率，但 17 个都是暗而拥挤的源。接受：失败的源已经描述（`results/sample.json` 的 diagnostics，第 7 节），亮端由第 1 点的亮星出口覆盖；亮星中没有一个区间整个在零之下（6 701 中 0 个）。
+3. Minor: the colour test of X2 is empty (no five-parameter quasars). Accepted as a limitation; already stated in section 5.
+   次要：X2 的颜色检验是空的（没有五参数类星体）。作为局限接受；第 5 节已经写明。
+4. Minor: the solution-type check of 4.8 is vacuous in DR4, and the domain written in 4.1 does not match the bins (quasars start at G = 16.5, the LMC at 15.5). Accepted; recorded here and in section 5; the bright end is handled by point 1.
+   次要：4.8 的解类型核查在 DR4 中是空的，4.1 写的范围与实际的箱不符（类星体从 G = 16.5、LMC 从 15.5 开始）。接受；记录在这里和第 5 节；亮端由第 1 点处理。
+5. Minor: the kilometre widening. The referee read the 2 × 10⁻⁵ widening in `run.py` against the 5 × 10⁻⁵ in the README. Rejected: the two numbers are about different things. The 5 × 10⁻⁵ (section 3) is how well Z12 earned the shape of the ephemeris that fixes the pipeline's astronomical unit; the 2 × 10⁻⁵ in `run.py` is a rounding margin on the conversion of parsecs to kilometres through Z12's a, applied outward. The kilometre interval (±7 %) is dominated by a either way.
+   次要：千米的加宽。审稿人把 `run.py` 中 2 × 10⁻⁵ 的加宽与 README 中的 5 × 10⁻⁵ 对照。不接受：两个数说的是不同的事。5 × 10⁻⁵（第 3 节）是 Z12 对决定管线天文单位的历表形状挣得的精度；`run.py` 中的 2 × 10⁻⁵ 是经 Z12 的 a 把秒差距换成千米时的取整余量，向外应用。无论如何，千米区间（±7 %）由 a 主导。
+6. Minor: D1 is a weak test. 0 in [−97.9, +30.4] µas and DR4's own Proxima value in our interval are consistency checks, not tests that could easily have failed. Accepted; the verdict stands as written, with this note.
+   次要：D1 是弱检验。0 落在 [−97.9, +30.4] µas 中、DR4 自己的比邻星值落在我们的区间中，是一致性核查，不是容易失败的检验。接受；判定照写，附上这条说明。
+7. Minor: Proxima's perspective acceleration and colour. At 1.3 pc and G = 9 Proxima is outside every calibration population; covered by the bright-star clause of point 1 (its parallax changes by far less than δ<sub>c</sub> over the mission).
+   次要：比邻星的透视加速度与颜色。在 1.3 pc、G = 9 处，比邻星不属于任何定标族群；由第 1 点的亮星出口覆盖（它的视差在任务期间的变化远小于 δ<sub>c</sub>）。
+8. Suggestion: measure c at the bright end with bright LMC and SMC supergiants (G 11–15.5). Recorded as an open question (section 7).
+   建议：用 LMC 与 SMC 的亮超巨星（G 11–15.5）在亮端测量 c。记为开放问题（第 7 节）。
+
+The Pleiades literature was checked: van Leeuwen 2009 (arXiv:0902.1039, 120.2 pc) and Melis et al. 2014 (arXiv:1408.6544, 136.2 pc) confirmed; the LMC distance of Pietrzyński et al. 2019 (arXiv:1903.08096, 49.59 kpc, about 20.2 µas) confirmed; the 135.74 pc of Alfonso & García-Varela 2023 was not confirmed by the referee and is quoted only as a comparison.
+
+昴星团的文献已核对：van Leeuwen 2009（arXiv:0902.1039，120.2 pc）与 Melis 等 2014（arXiv:1408.6544，136.2 pc）得到确认；Pietrzyński 等 2019 的 LMC 距离（arXiv:1903.08096，49.59 kpc，约 20.2 µas）得到确认；Alfonso 与 García-Varela 2023 的 135.74 pc 审稿人没有确认，只作为比较引用。
 
 ## 7. Open questions · 开放问题
 
@@ -222,10 +245,12 @@ Official run 2026-12-30, after amendment 1 (4.9) ([web page](web/index.html); nu
   **最暗的类星体决定了下限。** G = 21.0–21.5 这一箱比其他箱低 47 µas，单独把 C<sub>lo</sub> 从约 −18 推到 −98 µas。它是已知的宿主星系中类星体的负偏差（DR4 已知问题），还是暗源真实的偏移，对每颗暗星都要紧；按形态筛选（只用点状类星体）是显然的下一步检验。
 - **The LMC sets the upper bound, and its own parallax is in it.** The cloud's 20 µas is counted as offset; a population farther away with enough point sources (the SMC, dwarf galaxies) or an earned bound on the LMC's distance (Cepheids, eclipsing binaries: Z22) would lower C<sub>hi</sub> to near the quasars' +3 µas, and every interval would narrow by about 0.03 mas.
   **LMC 决定了上限，而它自己的视差也算在里面。** 星云的 20 µas 被算成了偏移；一个更远且点源足够多的族群（SMC、矮星系），或者挣得的 LMC 距离界限（造父变星、食双星：Z22），会把 C<sub>hi</sub> 降到接近类星体的 +3 µas，每个区间约窄 0.03 mas。
-- **Five- and six-parameter solutions.** DR4's quasars are all six-parameter solutions; whether the five-parameter offset differs cannot be measured from them. The LMC bins mix both.
-  **五参数与六参数解。** DR4 的类星体全是六参数解；五参数解的偏移是否不同，无法由它们测出。LMC 各箱两者都有。
-- **Seventeen failures.** The 17 certainly negative sources are where the interval fails; what they have in common (crowding, binarity, brightness) would show where u should be larger.
-  **十七次失败。** 17 个确定为负的源是区间失败之处；它们的共同点（拥挤、双星、亮度）会告诉我们 u 应该在哪里更大。
+- **Five- and six-parameter solutions.** Every quasar that passes the cuts, and every one of the 260 141 sample sources, has `astrometric_params` = 95; none has 31, although 4 % of the first million rows by `random_index` did (log.md). Whether code 31 sources differ, and why none fell in the sample, is open; the statements cover what was selected.
+  **五参数与六参数解。** 通过截断条件的每个类星体、样本的全部 260 141 个源，`astrometric_params` 都是 95；没有一个是 31，尽管按 `random_index` 的前一百万行中有 4 % 是（log.md）。代码为 31 的源是否不同、为什么样本中一个也没有，仍是开放问题；陈述只覆盖所选的源。
+- **Seventeen failures.** All 17 certainly negative sources are faint (G = 19.1–21.4) and lie in crowded fields within 10° of the Galactic plane, 15 of them within 22° of the Galactic centre, several in the same cell (`results/sample.json` diagnostics), with parallaxes down to −56 mas: bad solutions in crowding. They say little about failures among bright stars, which is why the bright-star clause was added (6).
+  **十七次失败。** 17 个确定为负的源全都很暗（G = 19.1–21.4），位于银道面 10° 以内的拥挤天区，其中 15 个在银心 22° 以内，有几个在同一个天区里（`results/sample.json` 的 diagnostics），视差低到 −56 mas：是拥挤处的坏解。它们对亮星中的失败说明不了多少，所以加入了亮星的出口（第 6 节）。
+- **The bright end of the offset.** c is measured only for G ≥ 15.5; brighter sources rest on Gaia's b being right within δ<sub>c</sub> (6, point 1). Bright supergiants of the LMC and SMC (G 11–15.5), whose parallaxes are known to be about 20 and 16 µas, would measure c there and could turn the bright-star clause into an earned bound.
+  **偏移的亮端。** c 只在 G ≥ 15.5 测量过；更亮的源依赖 Gaia 的 b 在 δ<sub>c</sub> 以内正确（第 6 节第 1 点）。LMC 与 SMC 的亮超巨星（G 11–15.5）视差已知约为 20 与 16 µas，可以在那里测量 c，把亮星的出口变成挣得的界限。
 - **Kilometres need a better astronomical unit.** Proxima in parsecs is known to 0.03 %, in kilometres to 7 %: Z12's a is the bottleneck (as it was for Z14).
   **千米需要更好的天文单位。** 比邻星以秒差距计精确到 0.03 %，以千米计只到 7 %：瓶颈是 Z12 的 a（Z14 也是如此）。
 

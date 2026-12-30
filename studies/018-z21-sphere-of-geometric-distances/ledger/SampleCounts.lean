@@ -1,7 +1,7 @@
 /-
 Ledger entry z21.sample_counts.
 
-Of the 260141 sample sources, 5279 have an interval with hi <= 2 lo and 189 one with hi <= 1.1 lo; so at least 5262 have a distance certain within a factor 2 and at least 172 within 10 %, unless the Gaia-CRF4 sources mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails), or the intervals fail on the positive side for more than 17 sources. The counts are computed in run.py (results/lean.json).
+Of the 260141 sample sources, 5279 have an interval with hi <= 2 lo and 189 one with hi <= 1.1 lo; so at least 5262 have a distance certain within a factor 2 and at least 172 within 10 %, unless the Gaia-CRF4 sources mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails), or the intervals fail on the positive side for more than 17 sources, or Gaias bias correction b errs by more than 0.020 mas (delta_c) for sources brighter than G = 15.5, where neither population measures c. The counts are computed in run.py (results/lean.json).
 -/
 
 namespace Ledger
@@ -31,6 +31,8 @@ structure Vocab where
   QuasarsFar : Prop
   /-- At most 17 intervals of the sample fail on the positive side (no more than the 17 that visibly fail on the negative side). -/
   FailuresBounded : Prop
+  /-- For sources brighter than G = 15.5, where neither population measures c, Gaias bias correction b errs by at most 0.020 mas (delta_c). -/
+  BiasBright : Prop
   /-- At least 5262 sample sources have a distance certain within a factor 2 and at least 172 within 10 percent. -/
   TolAsStated : Prop
 
@@ -60,10 +62,10 @@ def prem : Field → Vocab → Prop
   | .obs_n11, v => v.n_11 ≥ 189
   | .der_upper, v => v.OffsetAtMost
   | .der_lower, v => v.OffsetAtLeast ∨ ¬ v.QuasarsFar
-  | .math_step, v => v.n_2 ≥ 5279 → v.n_11 ≥ 189 → v.OffsetAtMost → v.OffsetAtLeast → v.FailuresBounded → v.TolAsStated
+  | .math_step, v => v.n_2 ≥ 5279 → v.n_11 ≥ 189 → v.OffsetAtMost → v.OffsetAtLeast → v.FailuresBounded → v.BiasBright → v.TolAsStated
 
-/-- At least 5262 sample sources have a distance certain within a factor 2 and at least 172 within 10 percent, unless the quasars are nearer or more than 17 intervals fail on the positive side. -/
-def Conclusion (v : Vocab) : Prop := v.TolAsStated ∨ ¬ v.QuasarsFar ∨ ¬ v.FailuresBounded
+/-- At least 5262 sample sources have a distance certain within a factor 2 and at least 172 within 10 percent, unless the quasars are nearer, or more than 17 intervals fail on the positive side, or b errs beyond delta_c for sources brighter than G = 15.5. -/
+def Conclusion (v : Vocab) : Prop := v.TolAsStated ∨ ¬ v.QuasarsFar ∨ ¬ v.FailuresBounded ∨ ¬ v.BiasBright
 
 -- FIXED BLOCK B (identical in every ledger module)
 def Premises (v : Vocab) : Prop := ∀ f, prem f v
@@ -74,39 +76,41 @@ def Certain (v : Vocab) : Prop := ∀ f, cls f ≠ .extrap → cls f ≠ .hypo �
 theorem final : ∀ v, Premises v → Conclusion v := fun v p =>
   (p .der_lower).elim
     (fun h => (Classical.em v.FailuresBounded).elim
-      (fun hf => Or.inl (p .math_step (p .obs_n2) (p .obs_n11) (p .der_upper) h hf))
-      (fun hf => Or.inr (Or.inr hf)))
+      (fun hf => (Classical.em v.BiasBright).elim
+        (fun hb => Or.inl (p .math_step (p .obs_n2) (p .obs_n11) (p .der_upper) h hf hb))
+        (fun hb => Or.inr (Or.inr (Or.inr hb))))
+      (fun hf => Or.inr (Or.inr (Or.inl hf))))
     (fun h => Or.inr (Or.inl h))
 
 theorem final_nontrivial : ¬ ∀ v : Vocab, Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, False⟩
+  simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, True, False⟩
 
 theorem consistent : ∃ v, Premises v :=
-  ⟨⟨5279, 189, True, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
+  ⟨⟨5279, 189, True, True, True, True, True, True⟩, by intro f; cases f <;> simp [prem]⟩
 
 theorem alone_insufficient : ∀ g, ¬ ∀ v, prem g v → Conclusion v := by
   intro g h
   cases g
-  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, False⟩ (by simp [prem])
-  · simpa [Conclusion] using h ⟨5279, 189, False, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, True, False⟩ (by simp [prem])
+  · simpa [Conclusion] using h ⟨5279, 189, False, True, True, True, True, False⟩ (by simp [prem])
 
 theorem obs_n2_needed : ¬ ∀ v, Without .obs_n2 v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨5278, 189, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨5278, 189, True, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem obs_n11_needed : ¬ ∀ v, Without .obs_n11 v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨5279, 188, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨5279, 188, True, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem der_upper_needed : ¬ ∀ v, Without .der_upper v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨5279, 189, False, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨5279, 189, False, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem der_lower_needed : ¬ ∀ v, Without .der_lower v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨5279, 189, True, False, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨5279, 189, True, False, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 theorem math_step_needed : ¬ ∀ v, Without .math_step v → Conclusion v := fun h => by
-  simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
+  simpa [Conclusion] using h ⟨5279, 189, True, True, True, True, True, False⟩ (by intro f hf; cases f <;> simp_all [prem])
 
 /-- Inside the frontier: no EXTRAP or HYPO premise is used. -/
 theorem certain_sufficient : ∀ v, Certain v → Conclusion v :=
