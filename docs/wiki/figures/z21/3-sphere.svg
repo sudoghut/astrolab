@@ -76,6 +76,6 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <polygon points="168.11,377.41 166.52,381.22 162.4,381.55 165.54,384.24 164.58,388.26 168.11,386.11 171.64,388.26 170.68,384.24 173.82,381.55 169.7,381.22" fill="#F2B53A"/>
 <text x="178.11" y="387.41" class="nt" text-anchor="start">Proxima 1.3015–1.3022 pc</text>
 <text x="24" y="486" class="nt" text-anchor="start">Each point: a source with the median interval width W of its magnitude bin, centred on its true parallax.</text>
-<text x="24" y="502" class="nt" text-anchor="start">Within a factor R out to 2(R − 1)/((R + 1)W) kpc, finite out to 2/W kpc (W in mas). Bright stars are no better: c&#x27;s width.</text>
-<text x="24" y="520" class="zh" text-anchor="start">每个点：区间宽度取该星等箱中位值 W 的源。R 倍以内可达 2(R − 1)/((R + 1)W)，有限距离可达 2/W。</text>
+<text x="24" y="502" class="nt" text-anchor="start">Within a factor R out to 2(R − 1)/((R + 1)W) kpc, finite out to 2/W kpc (W in mas). c&#x27;s interval and the floors cap it at 570 pc.</text>
+<text x="24" y="520" class="zh" text-anchor="start">每个点：区间宽度取该星等箱中位值 W 的源。R 倍以内可达 2(R − 1)/((R + 1)W) kpc，有限可达 2/W kpc（W 以 mas 计）。c 的区间与下限把 10 % 半径封顶在 570 pc。</text>
 </svg>

@@ -100,5 +100,5 @@ text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue
 <circle cx="236" cy="420" r="3.5" fill="#56B4E9"/><text x="246" y="424" class="nt" text-anchor="start">all gaia_crf4 rows (10 bins)</text>
 <circle cx="436" cy="420" r="3.5" fill="#2FD1A4"/><text x="446" y="424" class="nt" text-anchor="start">LMC stars (10 bins)</text>
 <text x="24" y="452" class="nt" text-anchor="start">Each bar: a bin&#x27;s weighted mean of parallax − b at ± 5s (s inflated by the bin&#x27;s unit-weight error).</text>
-<text x="24" y="470" class="zh" text-anchor="start">每条竖线：一个箱的 parallax − b 加权平均 ± 5s。阴影带：c 的区间；上端确定，下端需要类星体足够远。</text>
+<text x="24" y="470" class="zh" text-anchor="start">每条竖线：一个箱的 parallax − b 加权平均 ± 5s（s 按该箱的单位权误差放大）。</text>
 </svg>

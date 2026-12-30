@@ -80,8 +80,8 @@ def fig_geometry():
     b.append(S.text(L, 336, "Any population gives an upper bound on c.", "nt"))
     b.append(S.text(L, 352, "A lower bound needs an upper bound on P:", "nt"))
     b.append(S.text(L, 368, "c ≥ Z − 5s − q, only if P ≤ q.", "nt"))
-    b.append(S.text(L, 386, "任何族群都给出 c 的上限；", "zh"))
-    b.append(S.text(L, 402, "下限需要 P 的上限：c ≥ Z − 5s − q。", "zh"))
+    b.append(S.text(L, 386, "任何族群都给出 c 的上界；", "zh"))
+    b.append(S.text(L, 402, "下界需要 P 的上界：只有 P ≤ q 时 c ≥ Z − 5s − q。", "zh"))
     b.append(S.text(24, H - 10, "Schematic: the angle is exaggerated about a million times; the number line is to scale.", "nt"))
     return S.doc(H, "\n".join(b), title="Parallax geometry and the offset bound",
                  desc="Left: two positions of the observer a distance A from the Sun see a star at distance d shifted by "
@@ -124,7 +124,7 @@ def fig_offset():
     for j, (name, col, rr) in enumerate(rows):
         b.append(S.circle(36 + 200 * j, H - 62, 3.5, fill=col) + S.text(46 + 200 * j, H - 58, f"{name} ({len(rr)} bins)", "nt"))
     b.append(S.text(24, H - 30, "Each bar: a bin's weighted mean of parallax − b at ± 5s (s inflated by the bin's unit-weight error).", "nt"))
-    b.append(S.text(24, H - 12, "每条竖线：一个箱的 parallax − b 加权平均 ± 5s。阴影带：c 的区间；上端确定，下端需要类星体足够远。", "zh"))
+    b.append(S.text(24, H - 12, "每条竖线：一个箱的 parallax − b 加权平均 ± 5s（s 按该箱的单位权误差放大）。", "zh"))
     return S.doc(H, "\n".join(b), title="Residual parallax offset per magnitude bin",
                  desc="Weighted mean bias-corrected parallax with five-sigma bars, per G magnitude bin, for Gaia-CRF4 "
                       "five- and six-parameter solutions and for the LMC, with the certain interval of the offset shaded.")
@@ -164,8 +164,8 @@ def fig_sphere():
         st = load("summary")["proxima_pc"]
         b.append(S.text(X(gp) + 10, Y(sum(prox["pc"]) / 2) + 4, f"Proxima {st[0]:.4f}–{st[1]:.4f} pc", "nt"))
     b.append(S.text(24, H - 46, "Each point: a source with the median interval width W of its magnitude bin, centred on its true parallax.", "nt"))
-    b.append(S.text(24, H - 30, "Within a factor R out to 2(R − 1)/((R + 1)W) kpc, finite out to 2/W kpc (W in mas). Bright stars are no better: c's width.", "nt"))
-    b.append(S.text(24, H - 12, "每个点：区间宽度取该星等箱中位值 W 的源。R 倍以内可达 2(R − 1)/((R + 1)W)，有限距离可达 2/W。", "zh"))
+    b.append(S.text(24, H - 30, "Within a factor R out to 2(R − 1)/((R + 1)W) kpc, finite out to 2/W kpc (W in mas). c's interval and the floors cap it at 570 pc.", "nt"))
+    b.append(S.text(24, H - 12, "每个点：区间宽度取该星等箱中位值 W 的源。R 倍以内可达 2(R − 1)/((R + 1)W) kpc，有限可达 2/W kpc（W 以 mas 计）。c 的区间与下限把 10 % 半径封顶在 570 pc。", "zh"))
     return S.doc(H, "\n".join(b), title="Radius of the certainty sphere against magnitude",
                  desc="Distance out to which a typical source of each G magnitude has a finite certain distance, a distance "
                       "certain within a factor two, and within ten percent, on a logarithmic scale.")

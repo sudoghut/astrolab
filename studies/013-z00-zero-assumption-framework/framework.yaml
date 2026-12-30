@@ -190,7 +190,7 @@ units:
      frontier: "the Sun's age (E, see X2); the solar interior (H); neutrino detection needs weak-interaction physics, not yet a block", frontier_zh: "太阳的年龄（E，见 X2）；太阳内部结构（H）；中微子探测需要弱相互作用物理，尚不是知识块",
      frontier_exit: "the solar abundance problem [U]", frontier_exit_zh: "太阳丰度问题 [U]"}
   # Part 2
-  - {code: Z21, part: 2, title: The sphere of geometric distances, title_zh: 几何距离球, blocks: [], prereq: [Z11, Z12], status: active,
+  - {code: Z21, part: 2, title: The sphere of geometric distances, title_zh: 几何距离球, blocks: [], prereq: [Z11, Z12], status: done,
      goal: "purely geometric distances from parallaxes; the radius of the certainty sphere as a function of brightness and direction",
      goal_zh: "视差给出的纯几何距离；确定性球的半径随亮度与方向的分布",
      frontier: "measurement frontier; parallax zero point", frontier_zh: "测量边界；视差零点",

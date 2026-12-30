@@ -2,7 +2,7 @@ title: "Zero-assumption Z21 · The sphere of geometric distances"
 title_zh: "零预设 Z21 · 几何距离球"
 id: "018-z21-sphere-of-geometric-distances"
 level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
-status: active                # planned | active | reproduced | concluded | paused | abandoned
+status: concluded             # planned | active | reproduced | concluded | paused | abandoned
 created: 2026-12-30
 question: "From the positions Gaia measured over 66 months (DR4), the Earth's motion earned in Z11-Z12 and geometry, with the parallax offset measured from a population whose true parallaxes can only be positive: which stars have certain geometric distances, and how far, for which brightness and direction, does that certainty reach?"
 question_zh: "只用 Gaia 在 66 个月中测得的位置（DR4）、Z11–Z12 挣得的地球运动与几何，视差偏移由一个真视差只能为正的族群测出：哪些恒星有确定的几何距离？对多亮的星、在什么方向上，这种确定性能达到多远？"

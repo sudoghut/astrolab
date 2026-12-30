@@ -30,3 +30,10 @@
 - **网络**：本机代理反复断开（ProxyError），每个查询要等几分钟。为节省时间，另起三个进程经同一个受限的 `astrolab.fetch.tap` 预先跑完全相同的查询字符串，结果进同一个缓存，主运行命中缓存；数据量与限额不变（每个结果几百行）。
 - **数据许可（公开数据集）**：ESA Gaia 许可页面写明 Gaia 数据按 CC BY-NC 3.0 IGO 发布；DR4 署名说明要求注明 ESA/Gaia/DPAC 并给出标准致谢段落与引用（Gaia Collaboration 2016《The Gaia mission》；2026《Gaia Data Release 4: content and properties》）。**自动决定 6**：本研究的表由 Gaia 数据导出，按同样的 CC BY-NC 3.0 IGO 共享（datasets.py 的 `licence_note`），而不是默认的 CC BY 4.0。核实日期 2026-12-30；页面：cosmos.esa.int/web/gaia-users/license、gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/。
 - **修订 1（样本，README 4.9）**：按 `random_index` 取样本的查询全部在 60 秒处被中止，缩到 2 500 行也一样（`random_index` 无索引，要扫全表）。改为随机抽 2 000 个 HEALPix 第 10 层天区、按 `source_id` 区间取（测试：40 个天区 3 954 行，11 秒）。这时还没有读到任何样本行（被中止的查询没有返回数据）；测试查询的结果只看了行数与耗时（打印时还露出了一行的 G、解类型、RUWE 与银道坐标，没有视差）。
+
+## 2026-12-30 · 审稿
+
+- **读者审阅**（独立 agent，只读 Wiki 章节）：意见全部改进章节（术语定义、算例、措辞；详见章节本身）。
+- **独立审稿**（另一个 agent，拿到代码、缓存数据、结果与 README 第 1–4、8 节，没有拿到结论）：八点意见与处理见 README 第 6 节。
+- **自动决定 7（审稿后加入的出口）**：审稿人指出 c 只在 G ≥ 15.5 测过（类星体箱从 16.5、LMC 从 15.5 开始），而 S1、S5、S4 与昴星团对任何亮度都用了 b 与 C。接受：这几条陈述加上"或者对比 G = 15.5 更亮的源，Gaia 的偏差改正 b 的误差超过 0.020 mas（δ_c）"，Lean 账本加 Vocab 假定 `BiasBright`（FiniteDistances、Proxima、SampleCounts）。这是运行之后、看过结果才加的，所以明写为审稿后加入；它只让陈述变弱（多一个析取支），没有改变任何数。按用户"长任务里不停下来问"的偏好，选更弱但诚实的陈述，而不是去测亮端（亮端测量记为开放问题）。
+- **诊断**：run.py 把按解类型计数、亮/暗分组计数和 17 个失败源存进 `results/sample.json` 的 diagnostics：解类型全是 95；G < 15.5 的 6 701 个源中 5 889 有限、0 个为负、3 332 在 2 倍内、165 在 10 % 内；17 个失败全是 G 19.1–21.4 的暗源，在银道面 10° 以内的拥挤天区。从缓存重跑，核查通过，账本一致。

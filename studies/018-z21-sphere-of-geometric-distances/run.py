@@ -256,6 +256,11 @@ def entries(s):
     orb_zh = "2014–2020 年地球的轨道不是 Z12 对 1977–1995 年测得的那一条"
     fail = "" if s["n_neg"] == 0 else (", or the intervals fail on the positive side for more than %d sources" % s["n_neg"])
     fail_zh = "" if s["n_neg"] == 0 else ("，或者在正侧失败的区间多于 %d 个" % s["n_neg"])
+    # Referee 1 (README 6, 2026-12-30): c is measured only at G >= 15.5 (quasar and LMC bins); brighter, the intervals
+    # trust Gaia's bias model b within delta_c. That trust is named as an escape clause, as for the quasars' distance.
+    bb = ("Gaia's bias correction b errs by more than %.3f mas (delta_c) for sources brighter than G = 15.5, where neither "
+          "population measures c" % s["delta_c"])
+    bb_zh = "对比 G = 15.5 更亮、两个族群都没有测量 c 的源，Gaia 的偏差改正 b 的误差超过 %.3f mas（δ_c）" % s["delta_c"]
     out = []
     out.append({"id": "z21.offset_upper", "kind": "certain",
                 "statement": "The offset c that Gaia DR4 parallaxes keep after Gaia's tentative bias correction is at most %+.1f "
@@ -283,10 +288,10 @@ def entries(s):
         fin_en = ("%d have an interval of true parallax wholly above zero and %d one wholly below zero, which geometry forbids "
                   "(each a failure of the interval). So at least %d sources of the sample are at finite distances, and their "
                   "fitted yearly displacement follows the observer's position, unless the intervals fail on the positive side "
-                  "for more than %d sources" % (s["n_pos"], s["n_neg"], net, s["n_neg"]))
+                  "for more than %d sources, or %s" % (s["n_pos"], s["n_neg"], net, s["n_neg"], bb))
         fin_zh = ("%d 个的真视差区间整个在零之上，%d 个整个在零之下——这是几何所不允许的（每个都是区间的一次失败）。所以样本中至少有 "
-                  "%d 个源在有限距离上，拟合出的周年位移随观察者的位置而变，除非在正侧失败的区间多于 %d 个"
-                  % (s["n_pos"], s["n_neg"], net, s["n_neg"]))
+                  "%d 个源在有限距离上，拟合出的周年位移随观察者的位置而变，除非在正侧失败的区间多于 %d 个，或者%s"
+                  % (s["n_pos"], s["n_neg"], net, s["n_neg"], bb_zh))
     else:
         fin_en = ("%d have an interval of true parallax wholly above zero, so they are at finite distances and their fitted "
                   "yearly displacement follows the observer's position; none has one wholly below zero" % s["n_pos"])
@@ -298,24 +303,24 @@ def entries(s):
                                 % (s["sample_desc_zh"], s["n"], fin_zh),
                 "inputs": [gaia_o, der("z21.offset_upper"), geo_m], "lean": "ledger/FiniteDistances.lean"})
     out.append({"id": "z21.proxima", "kind": "certain",
-                "statement": "Gaia DR4 source %s, in the direction of Proxima Centauri, is at most %.4f pc away, and at least "
-                             "%.4f pc unless %s. Unless that fails or %s, it is between %.4e and %.4e km away and its light "
-                             "takes between %.3f and %.3f years to reach us." % (s["prox_id"], s["prox_pc_hi"], s["prox_pc_lo"],
-                                                                               qn, orb, s["prox_km_lo"], s["prox_km_hi"],
-                                                                               s["prox_yr_lo"], s["prox_yr_hi"]),
-                "statement_zh": "Gaia DR4 源 %s（比邻星方向）至多在 %.4f pc 之外；除非%s，至少在 %.4f pc 之外。除非那一条不成立，"
-                                "或者%s，它离我们 %.4e 到 %.4e 千米，它的光要走 %.3f 到 %.3f 年才到达我们。"
-                                % (s["prox_id"], s["prox_pc_hi"], qn_zh, s["prox_pc_lo"], orb_zh, s["prox_km_lo"], s["prox_km_hi"],
-                                   s["prox_yr_lo"], s["prox_yr_hi"]),
+                "statement": "Unless %s (Proxima is at G = %.2f): Gaia DR4 source %s, in the direction of Proxima Centauri, is "
+                             "at most %.4f pc away, and at least %.4f pc unless %s. Unless that fails or %s, it is between %.4e "
+                             "and %.4e km away and its light takes between %.3f and %.3f years to reach us."
+                             % (bb, s["prox_g"], s["prox_id"], s["prox_pc_hi"], s["prox_pc_lo"], qn, orb, s["prox_km_lo"],
+                                s["prox_km_hi"], s["prox_yr_lo"], s["prox_yr_hi"]),
+                "statement_zh": "除非%s（比邻星为 G = %.2f）：Gaia DR4 源 %s（比邻星方向）至多在 %.4f pc 之外；除非%s，至少在 %.4f pc "
+                                "之外。除非那一条不成立，或者%s，它离我们 %.4e 到 %.4e 千米，它的光要走 %.3f 到 %.3f 年才到达我们。"
+                                % (bb_zh, s["prox_g"], s["prox_id"], s["prox_pc_hi"], qn_zh, s["prox_pc_lo"], orb_zh,
+                                   s["prox_km_lo"], s["prox_km_hi"], s["prox_yr_lo"], s["prox_yr_hi"]),
                 "inputs": [prox_o, der("z21.offset_upper"), der("z21.offset_lower"), k02, der("z12.earth_orbit"), conv_m],
                 "lean": "ledger/Proxima.lean"})
     out.append({"id": "z21.sample_counts", "kind": "certain",
                 "statement": "Of the %d sample sources, %d have an interval with hi <= 2 lo and %d one with hi <= 1.1 lo; so at "
-                             "least %d have a distance certain within a factor 2 and at least %d within 10 %%, unless %s%s."
-                             % (s["n"], s["n_2"], s["n_1.1"], s["n_2"] - s["n_neg"], s["n_1.1"] - s["n_neg"], qn, fail),
+                             "least %d have a distance certain within a factor 2 and at least %d within 10 %%, unless %s%s, or %s."
+                             % (s["n"], s["n_2"], s["n_1.1"], s["n_2"] - s["n_neg"], s["n_1.1"] - s["n_neg"], qn, fail, bb),
                 "statement_zh": "样本的 %d 个源中，%d 个的区间满足 hi <= 2 lo，%d 个满足 hi <= 1.1 lo；所以至少 %d 个的距离在 2 倍以内确定，"
-                                "至少 %d 个在 10 %% 以内确定，除非%s%s。" % (s["n"], s["n_2"], s["n_1.1"], s["n_2"] - s["n_neg"],
-                                                                     s["n_1.1"] - s["n_neg"], qn_zh, fail_zh),
+                                "至少 %d 个在 10 %% 以内确定，除非%s%s，或者%s。" % (s["n"], s["n_2"], s["n_1.1"], s["n_2"] - s["n_neg"],
+                                                                     s["n_1.1"] - s["n_neg"], qn_zh, fail_zh, bb_zh),
                 "inputs": [gaia_o, der("z21.offset_upper"), der("z21.offset_lower"), geo_m], "lean": "ledger/SampleCounts.lean"})
     out.append({"id": "z21.sphere", "kind": "frontier", "frontier": "measurement",
                 "statement": "The measurement frontier: a source with the median interval of its magnitude has a distance certain "
@@ -360,10 +365,11 @@ def dialogue_entries(s):
     out.append({"id": "z21.dlg_pleiades", "kind": "dialogue_verdict", "verdict": verdict,
                 "claim": "; ".join("%s (%s): %.1f +- %.2f pc" % (c["who"], c["ref"], c["pc"], c["pc_err"]) for c in PLEIADES_CLAIMS),
                 "statement": "From %d DR4 members (position, proper motion, parallax window 5-10 mas), the Pleiades' mean distance is "
-                             "certainly %.2f-%.2f pc (the near end unless the quasars are nearer than 100 kpc). %s."
+                             "certainly %.2f-%.2f pc (the near end unless the quasars are nearer than 100 kpc; both ends unless Gaia's bias "
+                             "correction errs by more than 0.020 mas for its members brighter than G = 15.5). %s."
                              % (d2["n"], d2["pc_lo"], d2["pc_hi"], parts),
                 "statement_zh": "由 %d 个 DR4 成员（位置、自行、视差窗口 5–10 mas），昴星团的平均距离确定为 %.2f–%.2f pc（近端除非类星体比 "
-                                "100 kpc 更近）。%s。" % (d2["n"], d2["pc_lo"], d2["pc_hi"], parts_zh),
+                                "100 kpc 更近；两端都除非 Gaia 的偏差改正对其中比 G = 15.5 亮的成员误差超过 0.020 mas）。%s。" % (d2["n"], d2["pc_lo"], d2["pc_hi"], parts_zh),
                 "inputs": [{"class": "DER", "ref": "z21.offset_upper"}, {"class": "DER", "ref": "z21.offset_lower"},
                            {"class": "O", "what": "DR4 parallaxes of Pleiades members selected by position, proper motion and a "
                                                   "5-10 mas window (a choice)", "what_zh": "按位置、自行与 5–10 mas 窗口选出的昴星团成员的 DR4 视差（一种选择）",
@@ -520,7 +526,7 @@ def main(ctx):
              c_hi_uas=c_hi_uas, c_lo_uas=c_lo_uas,
              n_qbins=len(qb_crf), n_lbins=len(lb), n=cnt["n"], n_pos=cnt["n_pos"], n_neg=cnt["n_neg"],
              n_2=cnt["n_2"], **{"n_1.1": cnt["n_1.1"]},
-             prox_id=str(pid), prox_plx=float(pr.plx), prox_e=float(pr.eplx), prox_b=float(pr.tpb),
+             prox_id=str(pid), prox_g=float(pr.g), prox_plx=float(pr.plx), prox_e=float(pr.eplx), prox_b=float(pr.tpb),
              prox_lo=floor_to(p_lo, 0.0001), prox_hi=ceil_to(p_hi, 0.0001),
              prox_pc_lo=floor_to(pc_lo, 0.0001), prox_pc_hi=ceil_to(pc_hi, 0.0001),
              prox_km_lo=float("%.4e" % (km_lo * (1 - 1e-4))), prox_km_hi=float("%.4e" % (km_hi * (1 + 1e-4))),
@@ -551,7 +557,18 @@ def main(ctx):
     ctx.save("offset", dict(params=P, C=[C_lo, C_hi], C_crf4=[C_lo_crf, C_hi_crf], C_all_rows=[C_lo_all, C_hi_all],
                             u_q=u_q, u=u, n_qso_crf4=n_qso_crf4, n_qso_all=n_qso_all, qso_bins_crf4=qb_crf,
                             qso_bins_all=qb_all, lmc_bins=lb, lmc_cones=cones, n_lmc=int(lmc["n"].sum())))
-    ctx.save("sample", dict(counts=cnt, bmax_mas=bmax, sphere_by_g=sph, sky_map_g15=smap))
+    # Referee diagnostics (README 6, 2026-12-30; reported only): solution types, where c is measured, the failures
+    bright = g < 15.5                                  # brighter than any quasar or LMC bin: c not measured there
+    def _cnt(m_):
+        c_ = counts(lo[m_], hi[m_], P["tolerances"])
+        return {kk: int(vv) for kk, vv in c_.items()}
+    diag = {"n_by_ap": {str(int(a_)): int((smp["ap"] == a_).sum()) for a_ in sorted(smp["ap"].unique())},
+            "g_measured_min": 15.5, "bright": _cnt(bright), "faint": _cnt(~bright),
+            "negatives": [{"source_id": str(int(r.source_id)), "g": round(float(r.g), 3), "ap": int(r.ap),
+                           "plx": round(float(r.plx), 4), "eplx": round(float(r.eplx), 4), "ruwe": round(float(r.ruwe), 3),
+                           "l": round(float(r.l), 3), "b": round(float(r.glat), 3), "plx_hi": round(float(h_), 4)}
+                          for r, h_ in zip(smp.itertuples(index=False), hi) if h_ < 0]}
+    ctx.save("sample", dict(counts=cnt, bmax_mas=bmax, sphere_by_g=sph, sky_map_g15=smap, diagnostics=diag))
     step = 2 ** 35 * 4 ** (12 - P["sample_level"])
     first = set(cells[:P["rows_saved_cells"]])
     keep = np.array([int(x) // step in first for x in smp["source_id"]])
