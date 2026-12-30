@@ -663,7 +663,7 @@ def test_selfit_mock_through_run_mock_sets(tmp_path):
 # ---------------------------------------------------------------------------------------------
 # R1-ERR (README 2.7, T-054)
 # ---------------------------------------------------------------------------------------------
-from scipy.stats import kstest  # noqa: E402
+from scipy.stats import kstest, norm  # noqa: E402
 
 
 def _observe_ref(tau, r, mech, rng, tmax=20.0):
@@ -733,9 +733,9 @@ def test_observe_f_scales_the_deviate_under_rA(f):
     n, tau, r = 100_000, 10.0, 0.04                  # A < 20 needs f r z < 0.5: z < 4.4 at f = 2.81
     A, e, keep = mocks.observe(np.full(n, tau), np.full(n, r), "rA", np.random.default_rng(2), f=f)
     assert keep.all() and np.allclose(e, r * A, rtol=0, atol=0)
-    assert kstest(1 - tau / A, "norm", args=(0.0, f * r)).pvalue > 0.01
+    assert kstest(1 - tau / A, norm(0.0, f * r).cdf).pvalue > 0.01
     # a wrong scale is rejected (the test has power)
-    assert kstest(1 - tau / A, "norm", args=(0.0, r)).pvalue < 1e-6
+    assert kstest(1 - tau / A, norm(0.0, r).cdf).pvalue < 1e-6
 
 
 @pytest.mark.parametrize("mech", ["rtau", "rA"])

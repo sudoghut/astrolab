@@ -7,6 +7,7 @@ marginal-free centre mu1, as R6's gate); three further boxes as R6's. Exact log 
 All integrals over v are Gaussian x uniform: closed form. n_sigma = sqrt(2) erfinv(P(logp(X) > logp(0)))."""
 import sys
 import numpy as np
+_trapz = getattr(np, "trapezoid", None) or np.trapz  # np.trapz was removed in NumPy 2.4
 from scipy.stats import norm
 from scipy.special import erfinv
 
@@ -97,9 +98,9 @@ def check_density(g):
     lo, hi, s = g["ubox"]
     v = np.linspace(lo, hi, 20001)
     for x1, u in z[:, [0, 2]]:
-        num = np.trapz(norm.pdf(u, v, s) * norm.pdf(x1, g["mu1"] + g["a"] * (v - g["c"]), 1.0), v) / (hi - lo)
+        num = _trapz(norm.pdf(u, v, s) * norm.pdf(x1, g["mu1"] + g["a"] * (v - g["c"]), 1.0), v) / (hi - lo)
         assert abs(np.log(num) - log_x1u(np.array([x1]), np.array([u]), g)[0]) < 1e-6
-        num1 = np.trapz(norm.pdf(x1, g["mu1"] + g["a"] * (v - g["c"]), 1.0), v) / (hi - lo)
+        num1 = _trapz(norm.pdf(x1, g["mu1"] + g["a"] * (v - g["c"]), 1.0), v) / (hi - lo)
         assert abs(np.log(num1) - log_x1(np.array([x1]), g)[0]) < 1e-6
 
 

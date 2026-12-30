@@ -4,6 +4,7 @@ Pure functions; every tunable value is passed in as an argument (AGENTS.md secti
 Units: Mpc and M_sun without h; k in Mpc^-1.
 """
 import numpy as np
+_trapz = getattr(np, "trapezoid", None) or np.trapz  # np.trapz was removed in NumPy 2.4
 from scipy import integrate, optimize, special, stats
 
 RHO_CRIT_H2 = 2.775e11          # M_sun Mpc^-3 per h^2
@@ -118,7 +119,7 @@ class LinearPower:
 
     def _sig2(self, R, p):
         integrand = self.k ** 3 * p * tophat(self.k * R) ** 2 / (2 * np.pi ** 2)
-        return np.trapz(integrand, self.lnk)
+        return _trapz(integrand, self.lnk)
 
     def sigma_R(self, R):
         R = np.atleast_1d(R)
@@ -167,7 +168,7 @@ def dndlnm(lnM, sig0, D, rho_m, hmf):
 
 def st_normalisation(lo=-20.0, hi=3.0, n=20001):
     x = np.linspace(lo, hi, n)                                   # x = ln sigma^-1
-    return float(np.trapz(f_st(np.exp(-x)), x))
+    return float(_trapz(f_st(np.exp(-x)), x))
 
 
 # --------------------------------------------------------------- galaxies ----
@@ -207,7 +208,7 @@ def lf_model(muv, lnM, hmf_vals, med, sigma):
     """phi(M_UV) = int dn/dlnM N(M_UV; med(M), sigma) dlnM."""
     muv = np.atleast_1d(muv)
     kern = stats.norm.pdf(muv[:, None], loc=med[None, :], scale=sigma)
-    return np.trapz(hmf_vals[None, :] * kern, lnM, axis=1)
+    return _trapz(hmf_vals[None, :] * kern, lnM, axis=1)
 
 
 def schechter_mag(M, m_star, phi_star, alpha):
@@ -259,9 +260,9 @@ def median_shape(M, med, bright=-22.0, faint=-17.0):
 def bin_average(lnM, hmf_by_z, med_by_z, sigma, dvdz, m_lo, m_hi, n_m=21):
     """phi averaged over the magnitude bin and over z with dV/dz weights (README step 5)."""
     mg = np.linspace(m_lo, m_hi, n_m)
-    per_z = np.array([np.trapz(lf_model(mg, lnM, h, md, sigma), mg) / (m_hi - m_lo)
+    per_z = np.array([_trapz(lf_model(mg, lnM, h, md, sigma), mg) / (m_hi - m_lo)
                       for h, md in zip(hmf_by_z, med_by_z)])
-    return float(np.trapz(per_z * dvdz, dx=1.0) / np.trapz(dvdz, dx=1.0)), per_z
+    return float(_trapz(per_z * dvdz, dx=1.0) / _trapz(dvdz, dx=1.0)), per_z
 
 
 # -------------------------------------------------------------- statistics ----
@@ -314,10 +315,10 @@ def eisenstein_hu_nowiggle(k, c):
 def mass_fraction_check(lnM, sig0, rho_m):
     """z = 0: fraction of mass in halos on the grid vs the ST collapsed fraction over the same sigma range."""
     h = dndlnm(lnM, sig0, 1.0, rho_m, "st")
-    frac_grid = float(np.trapz(h * np.exp(lnM), lnM) / rho_m)
+    frac_grid = float(_trapz(h * np.exp(lnM), lnM) / rho_m)
     x = np.log(1.0 / sig0)
     order = np.argsort(x)
-    frac_st = float(np.trapz(f_st(sig0[order]), x[order]))
+    frac_st = float(_trapz(f_st(sig0[order]), x[order]))
     return {"fraction_grid": frac_grid, "fraction_st": frac_st}
 
 
