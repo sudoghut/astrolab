@@ -1,0 +1,221 @@
+{
+ "track": "main",
+ "framework_version": "v2",
+ "entries": [
+  {
+   "id": "z21.offset_upper",
+   "kind": "certain",
+   "statement": "The offset c that Gaia DR4 parallaxes keep after Gaia's tentative bias correction is at most +30.4 microarcsec (10 quasar bins, 10 LMC bins; the larger of the two populations' bounds).",
+   "statement_zh": "Gaia DR4 视差在 Gaia 暂定偏差改正之后留下的偏移 c 至多为 +30.4 微角秒（10 个类星体箱、10 个 LMC 箱；取两个族群界限中较大者）。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Gaia-CRF4 sources: weighted mean of parallax - b per G bin and solution type, inflated by the bin's unit-weight error, at +- 5 s (in_crf4 and all rows, the wider)",
+     "what_zh": "Gaia-CRF4 源：按 G 箱与解类型的 parallax − b 加权平均，用该箱的单位权误差放大，取 ± 5s（in_crf4 与全部行取宽者）",
+     "source": "ESA Gaia archive, gaiadr4.gaia_crf4 joined to gaia_source, aggregated in 48 sky chunks"
+    },
+    {
+     "class": "O",
+     "what": "stars of eight 0.3-degree fields in the outer LMC disc selected by proper motion: weighted mean of parallax - b per G bin, at + 5 s",
+     "what_zh": "按自行选出的 LMC 外盘八个 0.3° 天区中的恒星：按 G 箱的 parallax − b 加权平均，取 + 5s",
+     "source": "ESA Gaia archive, gaiadr4.gaia_source, eight cones"
+    },
+    {
+     "class": "M",
+     "what": "a true parallax A/d is >= 0; a population's mean parallax minus its offset is >= 0; interval arithmetic, rounded outward",
+     "what_zh": "真视差 A/d ≥ 0；族群平均视差减去偏移 ≥ 0；区间算术，向外取整"
+    }
+   ],
+   "lean": "ledger/OffsetUpper.lean"
+  },
+  {
+   "id": "z21.offset_lower",
+   "kind": "certain",
+   "statement": "The same offset c is at least -97.9 microarcsec, or the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails).",
+   "statement_zh": "同一偏移 c 至少为 -97.9 微角秒，或者Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立）。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Gaia-CRF4 sources: weighted mean of parallax - b per G bin and solution type, inflated by the bin's unit-weight error, at +- 5 s (in_crf4 and all rows, the wider)",
+     "what_zh": "Gaia-CRF4 源：按 G 箱与解类型的 parallax − b 加权平均，用该箱的单位权误差放大，取 ± 5s（in_crf4 与全部行取宽者）",
+     "source": "ESA Gaia archive, gaiadr4.gaia_crf4 joined to gaia_source, aggregated in 48 sky chunks"
+    },
+    {
+     "class": "M",
+     "what": "a true parallax A/d is >= 0; a population's mean parallax minus its offset is >= 0; interval arithmetic, rounded outward",
+     "what_zh": "真视差 A/d ≥ 0；族群平均视差减去偏移 ≥ 0；区间算术，向外取整"
+    }
+   ],
+   "lean": "ledger/OffsetLower.lean"
+  },
+  {
+   "id": "z21.quasar_parallax",
+   "kind": "frontier",
+   "frontier": "inference",
+   "statement": "Target beyond the frontier: the Gaia-CRF4 sources have on average a true parallax below 0.010 mas (they are farther than 100 kpc) in every bin.",
+   "statement_zh": "边界之外的目标：Gaia-CRF4 源在每一箱中的平均真视差都低于 0.010 mas（比 100 kpc 更远）。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z21.offset_upper"
+    },
+    {
+     "class": "E",
+     "what": "the quasars' distances from their redshifts and an expansion law",
+     "what_zh": "由红移与膨胀定律得到的类星体距离"
+    }
+   ],
+   "needs": "distances of the quasars not from parallax: redshift and an expansion law (Z42), or any earned upper bound on their parallax",
+   "needs_zh": "不靠视差得到的类星体距离：红移与膨胀定律（Z42），或任何挣得的视差上限"
+  },
+  {
+   "id": "z21.finite_distances",
+   "kind": "certain",
+   "statement": "Of 260141 sources in a fixed random sample of Gaia DR4 (every source in 2000 HEALPix level-10 cells drawn at random, five- and six-parameter solutions, RUWE < 1.4), 19878 have an interval of true parallax wholly above zero and 17 one wholly below zero, which geometry forbids (each a failure of the interval). So at least 19861 sources of the sample are at finite distances, and their fitted yearly displacement follows the observer's position, unless the intervals fail on the positive side for more than 17 sources.",
+   "statement_zh": "在 Gaia DR4 的一个固定随机样本（随机抽取的 2000 个 HEALPix 第 10 层天区中的全部源，五参数与六参数解，RUWE < 1.4）的 260141 个源中，19878 个的真视差区间整个在零之上，17 个整个在零之下——这是几何所不允许的（每个都是区间的一次失败）。所以样本中至少有 19861 个源在有限距离上，拟合出的周年位移随观察者的位置而变，除非在正侧失败的区间多于 17 个。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Gaia DR4 five- and six-parameter parallaxes with RUWE < 1.4, minus Gaia's tentative bias b, intervals at 5 u sigma + delta_c (u = 1.904, delta_c = 0.020 mas); the instrument is trusted (Z00 2.1), its net systematic measured as c",
+     "what_zh": "Gaia DR4 五参数与六参数解的视差（RUWE < 1.4）减去 Gaia 的暂定偏差 b，区间取 5uσ + δ_c（u = 1.904，δ_c = 0.020 mas）；仪器被信任（Z00 2.1），其净系统误差作为 c 测量",
+     "source": "ESA Gaia archive, gaiadr4.gaia_source (all sources in 2000 random HEALPix level-10 cells)"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_upper"
+    },
+    {
+     "class": "M",
+     "what": "a true parallax A/d is >= 0; a population's mean parallax minus its offset is >= 0; interval arithmetic, rounded outward",
+     "what_zh": "真视差 A/d ≥ 0；族群平均视差减去偏移 ≥ 0；区间算术，向外取整"
+    }
+   ],
+   "lean": "ledger/FiniteDistances.lean"
+  },
+  {
+   "id": "z21.proxima",
+   "kind": "certain",
+   "statement": "Gaia DR4 source 5853498713190525696, in the direction of Proxima Centauri, is at most 1.3022 pc away, and at least 1.3015 pc unless the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails). Unless that fails or the Earth's orbit in 2014-2020 was not the one Z12 measured for 1977-1995, it is between 3.5827e+13 and 4.1089e+13 km away and its light takes between 3.787 and 4.343 years to reach us.",
+   "statement_zh": "Gaia DR4 源 5853498713190525696（比邻星方向）至多在 1.3022 pc 之外；除非Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立），至少在 1.3015 pc 之外。除非那一条不成立，或者2014–2020 年地球的轨道不是 Z12 对 1977–1995 年测得的那一条，它离我们 3.5827e+13 到 4.1089e+13 千米，它的光要走 3.787 到 4.343 年才到达我们。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Gaia DR4 parallax of source 5853498713190525696 (Proxima Centauri) 768.0238 +- 0.0102 mas, b = -0.0613 mas",
+     "what_zh": "Gaia DR4 源 5853498713190525696（比邻星）的视差 768.0238 ± 0.0102 mas，b = -0.0613 mas",
+     "source": "ESA Gaia archive, gaiadr4.gaia_source"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_upper"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_lower"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.au_km"
+    },
+    {
+     "class": "DER",
+     "ref": "z12.earth_orbit"
+    },
+    {
+     "class": "M",
+     "what": "d [pc] = 1000 / parallax [mas]; km = pc x 206264.806 x a; years = km / (c x 365.25 d)",
+     "what_zh": "d [pc] = 1000 / 视差 [mas]；千米 = pc × 206264.806 × a；年 = 千米 / (c × 365.25 天)"
+    }
+   ],
+   "lean": "ledger/Proxima.lean"
+  },
+  {
+   "id": "z21.sample_counts",
+   "kind": "certain",
+   "statement": "Of the 260141 sample sources, 5279 have an interval with hi <= 2 lo and 189 one with hi <= 1.1 lo; so at least 5262 have a distance certain within a factor 2 and at least 172 within 10 %, unless the Gaia-CRF4 sources' mean true parallax exceeds 0.010 mas in some bin (z21.quasar_parallax fails), or the intervals fail on the positive side for more than 17 sources.",
+   "statement_zh": "样本的 260141 个源中，5279 个的区间满足 hi <= 2 lo，189 个满足 hi <= 1.1 lo；所以至少 5262 个的距离在 2 倍以内确定，至少 172 个在 10 % 以内确定，除非Gaia-CRF4 源在某一箱中的平均真视差超过 0.010 mas（z21.quasar_parallax 不成立），或者在正侧失败的区间多于 17 个。",
+   "inputs": [
+    {
+     "class": "O",
+     "what": "Gaia DR4 five- and six-parameter parallaxes with RUWE < 1.4, minus Gaia's tentative bias b, intervals at 5 u sigma + delta_c (u = 1.904, delta_c = 0.020 mas); the instrument is trusted (Z00 2.1), its net systematic measured as c",
+     "what_zh": "Gaia DR4 五参数与六参数解的视差（RUWE < 1.4）减去 Gaia 的暂定偏差 b，区间取 5uσ + δ_c（u = 1.904，δ_c = 0.020 mas）；仪器被信任（Z00 2.1），其净系统误差作为 c 测量",
+     "source": "ESA Gaia archive, gaiadr4.gaia_source (all sources in 2000 random HEALPix level-10 cells)"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_upper"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_lower"
+    },
+    {
+     "class": "M",
+     "what": "a true parallax A/d is >= 0; a population's mean parallax minus its offset is >= 0; interval arithmetic, rounded outward",
+     "what_zh": "真视差 A/d ≥ 0；族群平均视差减去偏移 ≥ 0；区间算术，向外取整"
+    }
+   ],
+   "lean": "ledger/SampleCounts.lean"
+  },
+  {
+   "id": "z21.sphere",
+   "kind": "frontier",
+   "frontier": "measurement",
+   "statement": "The measurement frontier: a source with the median interval of its magnitude has a distance certain within 10 % out to 272 pc at G = 8-9, 316 pc at G = 12-13, 156 pc at G = 15-16 and 39 pc at G = 18-19 (finite out to 5704, 6628, 3272, 813 pc); at G = 15-16 the 10 % radius ranges over the sky from 122 to 206 pc.",
+   "statement_zh": "测量边界：区间为其星等中位值的源，距离在 10 % 以内确定，在 G = 8–9 可达 272 pc，G = 12–13 可达 316 pc，G = 15–16 可达 156 pc，G = 18–19 可达 39 pc（有限距离分别可达 5704、6628、3272、813 pc）；G = 15–16 时10 % 半径在天空上从 122 到 206 pc。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z21.sample_counts"
+    }
+   ],
+   "needs": "smaller parallax errors (Gaia DR5, 10.5 years), a smaller floor delta_c on Gaia's bias model, and an earned upper bound on the quasars' parallax",
+   "needs_zh": "更小的视差误差（Gaia DR5，10.5 年）、Gaia 偏差模型更小的下限 δ_c，以及挣得的类星体视差上限"
+  },
+  {
+   "id": "z21.dlg_dr4_bias",
+   "kind": "dialogue_verdict",
+   "verdict": "proved",
+   "claim": "Gaia DR4 documentation (archive data model, known issue LargeNegativeParallaxes): parallax minus tentative_parallax_bias is the corrected parallax, and corrected Gaia-CRF4 parallaxes are well centred on 0; arXiv:2612.03619 Table 1: Proxima Centauri 768.063 +- 0.012 mas",
+   "statement": "DR4's calibration implies a residual offset of 0 for the quasars; our interval for c is -97.9 to +30.4 microarcsec (0 inside). DR4's bias-corrected parallax of Proxima, 768.063 mas, lies inside our certain interval 767.9378-768.2999 mas. DR4 sets the quasars' parallax to zero; our upper bound does not need that.",
+   "statement_zh": "DR4 的标定意味着类星体的剩余偏移为 0；我们对 c 的区间为 -97.9 到 +30.4 微角秒（0 在其中）。DR4 改正后的比邻星视差 768.063 mas 落在我们的确定区间 767.9378–768.2999 mas。DR4 把类星体视差设为零；我们的上限不需要这一点。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z21.offset_upper"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_lower"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.proxima"
+    }
+   ]
+  },
+  {
+   "id": "z21.dlg_pleiades",
+   "kind": "dialogue_verdict",
+   "verdict": "refuted",
+   "claim": "van Leeuwen 2009 (Hipparcos new reduction) (A&A 497, 209): 120.2 +- 1.90 pc; Melis et al. 2014 (VLBI) (Science 345, 1029): 136.2 +- 1.20 pc; Alfonso & Garcia-Varela 2023 (Gaia DR3) (A&A 677, A163): 135.7 +- 0.10 pc",
+   "statement": "From 1166 DR4 members (position, proper motion, parallax window 5-10 mas), the Pleiades' mean distance is certainly 133.22-136.48 pc (the near end unless the quasars are nearer than 100 kpc). van Leeuwen 2009 (Hipparcos new reduction) 120.19 pc: refuted; Melis et al. 2014 (VLBI) 136.20 pc: proved; Alfonso & Garcia-Varela 2023 (Gaia DR3) 135.74 pc: proved.",
+   "statement_zh": "由 1166 个 DR4 成员（位置、自行、视差窗口 5–10 mas），昴星团的平均距离确定为 133.22–136.48 pc（近端除非类星体比 100 kpc 更近）。van Leeuwen 2009 (Hipparcos new reduction) 120.19 pc：在区间外；Melis et al. 2014 (VLBI) 136.20 pc：在区间内；Alfonso & Garcia-Varela 2023 (Gaia DR3) 135.74 pc：在区间内。",
+   "inputs": [
+    {
+     "class": "DER",
+     "ref": "z21.offset_upper"
+    },
+    {
+     "class": "DER",
+     "ref": "z21.offset_lower"
+    },
+    {
+     "class": "O",
+     "what": "DR4 parallaxes of Pleiades members selected by position, proper motion and a 5-10 mas window (a choice)",
+     "what_zh": "按位置、自行与 5–10 mas 窗口选出的昴星团成员的 DR4 视差（一种选择）",
+     "source": "ESA Gaia archive, gaiadr4.gaia_source"
+    }
+   ]
+  }
+ ]
+}

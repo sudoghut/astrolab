@@ -1,0 +1,16 @@
+{
+ "c_hi_dnas": 304,
+ "c_lo_dnas": -979,
+ "qso_hi_dnas": 211,
+ "lmc_hi_dnas": 304,
+ "qso_lo_dnas": -879,
+ "n_pos": 19878,
+ "n_neg": 17,
+ "n_sample": 260141,
+ "n_2": 5279,
+ "n_11": 189,
+ "prox_pc_lo_e4": 13015,
+ "prox_pc_hi_e4": 13022,
+ "prox_yr_lo_e3": 3787,
+ "prox_yr_hi_e3": 4343
+}

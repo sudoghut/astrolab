@@ -1,0 +1,33 @@
+{
+ "n": 1166,
+ "mean_plx": 7.382848409169838,
+ "plx": [
+  7.327125519980788,
+  7.506014781823579
+ ],
+ "pc_lo": 133.22,
+ "pc_hi": 136.48,
+ "claims": [
+  {
+   "who": "van Leeuwen 2009 (Hipparcos new reduction)",
+   "ref": "A&A 497, 209",
+   "pc": 120.1923076923077,
+   "pc_err": 1.9,
+   "verdict": "refuted"
+  },
+  {
+   "who": "Melis et al. 2014 (VLBI)",
+   "ref": "Science 345, 1029",
+   "pc": 136.2,
+   "pc_err": 1.2,
+   "verdict": "proved"
+  },
+  {
+   "who": "Alfonso & Garcia-Varela 2023 (Gaia DR3)",
+   "ref": "A&A 677, A163",
+   "pc": 135.74,
+   "pc_err": 0.1,
+   "verdict": "proved"
+  }
+ ]
+}
