@@ -5,6 +5,7 @@ Pure functions; tunable values are passed in as arguments (AGENTS.md section 2).
 import re
 
 import numpy as np
+_trapz = getattr(np, "trapezoid", None) or np.trapz  # np.trapz was removed in NumPy 2.4
 from scipy import ndimage, special, stats
 
 NESTED = ("nautilus", "multinest", "polychord", "importance", "flow", "nested")
@@ -166,7 +167,7 @@ def wkde_grid(x, w, n_grid, qlo=1e-4, qhi=1 - 1e-4, bw_factor=1.0):
     dens = ndimage.gaussian_filter1d(hist.astype(float), h / dx, mode="constant")
     centres = 0.5 * (edges[1:] + edges[:-1])
     dens = np.interp(grid, centres, dens)
-    dens /= np.trapezoid(dens, grid) if hasattr(np, "trapezoid") else np.trapz(dens, grid)
+    dens /= np.trapezoid(dens, grid) if hasattr(np, "trapezoid") else _trapz(dens, grid)
     return grid, dens, h
 
 

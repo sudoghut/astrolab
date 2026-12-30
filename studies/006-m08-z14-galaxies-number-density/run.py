@@ -14,6 +14,7 @@ No data are downloaded: inputs are hand-transcribed in z14inputs.py.
 import itertools
 
 import numpy as np
+_trapz = getattr(np, "trapezoid", None) or np.trapz  # np.trapz was removed in NumPy 2.4
 from astropy import units as u
 from astropy.cosmology import Planck18
 from scipy import optimize
@@ -76,7 +77,7 @@ def r1(P):
     omega = n["area_arcmin2"] * (np.pi / (180 * 60)) ** 2
     zz = np.linspace(n["z_lo"], n["z_hi"], 201)
     dvdz = Planck18.differential_comoving_volume(zz).to(u.Mpc ** 3 / u.sr).value
-    vol = float(np.trapz(dvdz, zz) * omega)
+    vol = float(_trapz(dvdz, zz) * omega)
     tail182 = zm.poisson_tail(N, N / n["ratio"]) * 1e6
     tail100 = zm.poisson_tail(N, N / 100.0) * 1e6
     ok_phi = abs(np.log10(phi) - n["log_phi"]) < P["r1_tol_logphi"]

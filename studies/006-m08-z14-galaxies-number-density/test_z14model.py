@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+_trapz = getattr(np, "trapezoid", None) or np.trapz  # np.trapz was removed in NumPy 2.4
 import pytest
 from astropy.cosmology import Planck18
 
@@ -107,7 +108,7 @@ def test_lf_model_delta_limit(setup):
     med = -2.5 * np.log10(np.exp(lnM) / 1e10) - 18.0       # monotonic toy relation
     mg = np.linspace(-26, -10, 801)
     phi = zm.lf_model(mg, lnM, h, med, 0.05)
-    assert abs(np.trapz(phi, mg) / np.trapz(h, lnM) - 1) < 0.02
+    assert abs(_trapz(phi, mg) / _trapz(h, lnM) - 1) < 0.02
 
 
 def test_calibration_recovers_synthetic_schechter(setup):

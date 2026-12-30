@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+_trapz = getattr(np, "trapezoid", None) or np.trapz  # np.trapz was removed in NumPy 2.4
 import pytest
 
 HERE = Path(__file__).parent
@@ -57,9 +58,9 @@ def test_closed_forms_against_numerical_integration():
     lo, hi, s = FAMILY["ubox"]
     v = np.linspace(lo, hi, 40001)
     for x1, u in fs.ka_sample(4, rng, FAMILY)[:, [0, 2]]:
-        num = np.trapz(norm.pdf(u, v, s) * norm.pdf(x1, FAMILY["mu1"] + FAMILY["a"] * (v - FAMILY["c"]), 1.0), v) / (hi - lo)
+        num = _trapz(norm.pdf(u, v, s) * norm.pdf(x1, FAMILY["mu1"] + FAMILY["a"] * (v - FAMILY["c"]), 1.0), v) / (hi - lo)
         assert abs(np.log(num) - fs.ka_log_x1u(np.array([x1]), np.array([u]), FAMILY)[0]) < 1e-6
-        num1 = np.trapz(norm.pdf(x1, FAMILY["mu1"] + FAMILY["a"] * (v - FAMILY["c"]), 1.0), v) / (hi - lo)
+        num1 = _trapz(norm.pdf(x1, FAMILY["mu1"] + FAMILY["a"] * (v - FAMILY["c"]), 1.0), v) / (hi - lo)
         assert abs(np.log(num1) - fs.ka_log_x1(np.array([x1]), FAMILY)[0]) < 1e-6
 
 

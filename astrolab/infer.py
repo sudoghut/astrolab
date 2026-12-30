@@ -190,7 +190,8 @@ def gls(L, y, C=None, *, c_factor=None, return_estimator: bool = False, rank_rto
             raise ValueError(f"C is not positive definite: {exc}") from exc
     else:
         if not (isinstance(c_factor, tuple) and len(c_factor) == 2
-                and isinstance(c_factor[1], (bool, np.bool_)) and np.ndim(c_factor[0]) == 2):
+                and np.ndim(c_factor[1]) == 0 and np.asarray(c_factor[1]).dtype == bool  # SciPy >= 1.18 returns a 0-d array
+                and np.ndim(c_factor[0]) == 2):
             raise ValueError("c_factor must be the (matrix, lower) tuple from scipy.linalg.cho_factor")
         if c_factor[0].shape != (n, n):
             raise ValueError(f"c_factor has shape {c_factor[0].shape}, expected ({n}, {n})")
