@@ -222,9 +222,19 @@ def test_wiki_first_mentions_link_to_the_sky():
         if not art or not fp["sky"]["targets"] or not (wiki / f"{art}.md").exists():
             continue
         text = (wiki / f"{art}.md").read_text(encoding="utf-8")
-        assert "\n## English" in text and "\n## 中文" in text, f"{art}: needs '## English' and '## 中文' sections"
-        body_en = text[text.index("\n## English"):text.index("\n## 中文")]
-        body_zh = text[text.index("\n## 中文"):]
+        if (s.meta or {}).get("series") == "zero-assumption" and "\n## English" not in text:
+            # Zero-assumption chapters interleave the languages paragraph by paragraph (AGENTS.md section 2):
+            # lines with Chinese characters are the Chinese text, the others the English. The generated data
+            # blocks (astrolab/datasets.py) are bilingual on one line and are left out.
+            cjk = re.compile(r"[\u4e00-\u9fff]")
+            body = re.sub(r"<!-- data: [a-z0-9_-]+ -->\n.*?<!-- /data -->", "", text.split("<!-- datasets:begin -->")[0], flags=re.S)
+            lines = body.split("\n")
+            body_en = "\n".join(l for l in lines if not cjk.search(l))
+            body_zh = "\n".join(l for l in lines if cjk.search(l))
+        else:
+            assert "\n## English" in text and "\n## 中文" in text, f"{art}: needs '## English' and '## 中文' sections"
+            body_en = text[text.index("\n## English"):text.index("\n## 中文")]
+            body_zh = text[text.index("\n## 中文"):]
         for t in fp["sky"]["targets"]:
             name = re.sub(r"\s*\(CCHP host\)\s*$", "", t["name"])
             names = [name] + ([name[5:]] if name.startswith("Gaia BH") else []) + ([name[4:]] if name.startswith("PSR ") else [])
