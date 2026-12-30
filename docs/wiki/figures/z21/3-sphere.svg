@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 532" width="720" height="532" role="img" aria-labelledby="t d">
+<title id="t">Radius of the certainty sphere against magnitude</title>
+<desc id="d">Distance out to which a typical source of each G magnitude has a finite certain distance, a distance certain within a factor two, and within ten percent, on a logarithmic scale.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="531" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">The sphere of certain distances: how far it reaches at each brightness</text><text x="24" y="46" class="zh" text-anchor="start">确定距离球：每个亮度下它能伸到多远</text>
+<line x1="80" y1="392" x2="690" y2="392" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="72" y="396" class="nt tab" text-anchor="end">10⁰</text>
+<line x1="80" y1="317" x2="690" y2="317" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="72" y="321" class="nt tab" text-anchor="end">10¹</text>
+<line x1="80" y1="242" x2="690" y2="242" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="72" y="246" class="nt tab" text-anchor="end">10²</text>
+<line x1="80" y1="167" x2="690" y2="167" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="72" y="171" class="nt tab" text-anchor="end">10³</text>
+<line x1="80" y1="92" x2="690" y2="92" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round"/><text x="72" y="96" class="nt tab" text-anchor="end">10⁴</text>
+<text x="123.57" y="410" class="nt tab" text-anchor="middle">8</text>
+<text x="210.71" y="410" class="nt tab" text-anchor="middle">10</text>
+<text x="297.86" y="410" class="nt tab" text-anchor="middle">12</text>
+<text x="385" y="410" class="nt tab" text-anchor="middle">14</text>
+<text x="472.14" y="410" class="nt tab" text-anchor="middle">16</text>
+<text x="559.29" y="410" class="nt tab" text-anchor="middle">18</text>
+<text x="646.43" y="410" class="nt tab" text-anchor="middle">20</text>
+<text x="385" y="428" class="nt" text-anchor="middle">G magnitude · G 星等</text>
+<text x="24" y="74" class="nt" text-anchor="start">pc (log)</text>
+<polyline points="145.36,110.28 188.93,108.43 232.5,107.14 276.07,106.92 319.64,105.4 363.21,110.72 406.79,117.94 450.36,128.39 493.93,140.5 537.5,155.62 581.07,173.73 624.64,196.36 668.21,228.1" fill="none" stroke="#93A1BC" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<circle cx="145.36" cy="110.28" r="2.4" fill="#93A1BC"/>
+<circle cx="188.93" cy="108.43" r="2.4" fill="#93A1BC"/>
+<circle cx="232.5" cy="107.14" r="2.4" fill="#93A1BC"/>
+<circle cx="276.07" cy="106.92" r="2.4" fill="#93A1BC"/>
+<circle cx="319.64" cy="105.4" r="2.4" fill="#93A1BC"/>
+<circle cx="363.21" cy="110.72" r="2.4" fill="#93A1BC"/>
+<circle cx="406.79" cy="117.94" r="2.4" fill="#93A1BC"/>
+<circle cx="450.36" cy="128.39" r="2.4" fill="#93A1BC"/>
+<circle cx="493.93" cy="140.5" r="2.4" fill="#93A1BC"/>
+<circle cx="537.5" cy="155.62" r="2.4" fill="#93A1BC"/>
+<circle cx="581.07" cy="173.73" r="2.4" fill="#93A1BC"/>
+<circle cx="624.64" cy="196.36" r="2.4" fill="#93A1BC"/>
+<circle cx="668.21" cy="228.1" r="2.4" fill="#93A1BC"/>
+<polyline points="145.36,146.07 188.93,144.22 232.5,142.92 276.07,142.7 319.64,141.18 363.21,146.5 406.79,153.72 450.36,164.17 493.93,176.29 537.5,191.41 581.07,209.51 624.64,232.14 668.21,263.88" fill="none" stroke="#56B4E9" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="145.36" cy="146.07" r="2.4" fill="#56B4E9"/>
+<circle cx="188.93" cy="144.22" r="2.4" fill="#56B4E9"/>
+<circle cx="232.5" cy="142.92" r="2.4" fill="#56B4E9"/>
+<circle cx="276.07" cy="142.7" r="2.4" fill="#56B4E9"/>
+<circle cx="319.64" cy="141.18" r="2.4" fill="#56B4E9"/>
+<circle cx="363.21" cy="146.5" r="2.4" fill="#56B4E9"/>
+<circle cx="406.79" cy="153.72" r="2.4" fill="#56B4E9"/>
+<circle cx="450.36" cy="164.17" r="2.4" fill="#56B4E9"/>
+<circle cx="493.93" cy="176.29" r="2.4" fill="#56B4E9"/>
+<circle cx="537.5" cy="191.41" r="2.4" fill="#56B4E9"/>
+<circle cx="581.07" cy="209.51" r="2.4" fill="#56B4E9"/>
+<circle cx="624.64" cy="232.14" r="2.4" fill="#56B4E9"/>
+<circle cx="668.21" cy="263.88" r="2.4" fill="#56B4E9"/>
+<polyline points="145.36,209.45 188.93,207.6 232.5,206.31 276.07,206.08 319.64,204.56 363.21,209.88 406.79,217.11 450.36,227.55 493.93,239.67 537.5,254.79 581.07,272.89 624.64,295.53 668.21,327.27" fill="none" stroke="#2FD1A4" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="145.36" cy="209.45" r="2.4" fill="#2FD1A4"/>
+<circle cx="188.93" cy="207.6" r="2.4" fill="#2FD1A4"/>
+<circle cx="232.5" cy="206.31" r="2.4" fill="#2FD1A4"/>
+<circle cx="276.07" cy="206.08" r="2.4" fill="#2FD1A4"/>
+<circle cx="319.64" cy="204.56" r="2.4" fill="#2FD1A4"/>
+<circle cx="363.21" cy="209.88" r="2.4" fill="#2FD1A4"/>
+<circle cx="406.79" cy="217.11" r="2.4" fill="#2FD1A4"/>
+<circle cx="450.36" cy="227.55" r="2.4" fill="#2FD1A4"/>
+<circle cx="493.93" cy="239.67" r="2.4" fill="#2FD1A4"/>
+<circle cx="537.5" cy="254.79" r="2.4" fill="#2FD1A4"/>
+<circle cx="581.07" cy="272.89" r="2.4" fill="#2FD1A4"/>
+<circle cx="624.64" cy="295.53" r="2.4" fill="#2FD1A4"/>
+<circle cx="668.21" cy="327.27" r="2.4" fill="#2FD1A4"/>
+<line x1="34" y1="446" x2="56" y2="446" stroke="#93A1BC" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 5"/><text x="62" y="450" class="nt" text-anchor="start">finite · 有限</text>
+<line x1="244" y1="446" x2="266" y2="446" stroke="#56B4E9" stroke-width="1.6" stroke-linecap="round"/><text x="272" y="450" class="nt" text-anchor="start">within ×2 · 2 倍以内</text>
+<line x1="454" y1="446" x2="476" y2="446" stroke="#2FD1A4" stroke-width="1.6" stroke-linecap="round"/><text x="482" y="450" class="nt" text-anchor="start">within 10 % · 10 % 以内</text>
+<polygon points="168.11,377.41 166.52,381.22 162.4,381.55 165.54,384.24 164.58,388.26 168.11,386.11 171.64,388.26 170.68,384.24 173.82,381.55 169.7,381.22" fill="#F2B53A"/>
+<text x="178.11" y="387.41" class="nt" text-anchor="start">Proxima 1.3015–1.3022 pc</text>
+<text x="24" y="486" class="nt" text-anchor="start">Each point: a source with the median interval width W of its magnitude bin, centred on its true parallax.</text>
+<text x="24" y="502" class="nt" text-anchor="start">Within a factor R out to 2(R − 1)/((R + 1)W) kpc, finite out to 2/W kpc (W in mas). Bright stars are no better: c&#x27;s width.</text>
+<text x="24" y="520" class="zh" text-anchor="start">每个点：区间宽度取该星等箱中位值 W 的源。R 倍以内可达 2(R − 1)/((R + 1)W)，有限距离可达 2/W。</text>
+</svg>

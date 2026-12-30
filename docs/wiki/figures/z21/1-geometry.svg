@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="t d">
+<title id="t">Parallax geometry and the offset bound</title>
+<desc id="d">Left: two positions of the observer a distance A from the Sun see a star at distance d shifted by the angle p = A/d. Right: a population&#x27;s mean measured parallax Z is the offset c plus a non-negative mean true parallax, so c is at most Z plus five standard errors.</desc>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #E6EBF5; }
+.lb { font-size: 14px; font-weight: 600; }
+.zh { font-size: 13px; fill: #93A1BC; }
+.nt { font-size: 12px; fill: #93A1BC; }
+.num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tab { font-variant-numeric: tabular-nums; }
+.anim { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><marker id="ah-sun" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#F2B53A"/></marker><marker id="ah-earth" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#56B4E9"/></marker><marker id="ah-accent" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#2FD1A4"/></marker><marker id="ah-alt" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#D68BB8"/></marker><marker id="ah-ink" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#93A1BC"/></marker><marker id="ah-white" viewBox="0 0 9 7" refX="8.5" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L9,3.5 L0,7 z" fill="#E6EBF5"/></marker><radialGradient id="halo"><stop offset="0.45" stop-color="#F2B53A" stop-opacity="0.35"/><stop offset="1" stop-color="#F2B53A" stop-opacity="0"/></radialGradient></defs>
+<rect x="0.5" y="0.5" width="719" height="469" rx="14" fill="#0B1220" stroke="#1C2840"/>
+<text x="24" y="30" class="lb" text-anchor="start">Parallax: a nearer point shifts more, and no point shifts backwards</text><text x="24" y="46" class="zh" text-anchor="start">视差：越近的点移动越多，没有点会反向移动</text>
+<circle cx="190" cy="300" r="58" fill="none" stroke="#41557C" stroke-width="1.0" stroke-dasharray="2 5"/>
+<circle cx="190" cy="300" r="19.8" fill="url(#halo)"/><circle cx="190" cy="300" r="9" fill="#F2B53A"/>
+<circle cx="132" cy="300" r="6" fill="#56B4E9"/><circle cx="248" cy="300" r="6" fill="#56B4E9"/>
+<polygon points="208,88 205.88,93.09 200.39,93.53 204.58,97.11 203.3,102.47 208,99.6 212.7,102.47 211.42,97.11 215.61,93.53 210.12,93.09" fill="#E9EEF8"/>
+<line x1="132" y1="300" x2="208" y2="96" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/><line x1="248" y1="300" x2="208" y2="96" stroke="#56B4E9" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="190" y1="300" x2="208" y2="96" stroke="#2B3A58" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="220" y="100" class="nt" text-anchor="start">star · 恒星</text>
+<text x="216" y="218" class="lb" text-anchor="start">d</text>
+<line x1="190" y1="324" x2="248" y2="324" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="219" y="340" class="lb" text-anchor="middle">A</text>
+<text x="206" y="136" class="lb" text-anchor="middle">2p</text>
+<text x="40" y="404" class="nt" text-anchor="start">p = A / d (radians): never negative.</text>
+<text x="40" y="419" class="nt" text-anchor="start">In mas and pc: d = 1000 / p.</text>
+<text x="40" y="436" class="zh" text-anchor="start">p = A / d（弧度）：从不为负。以 mas 与 pc 计：d = 1000 / p。</text>
+<text x="400" y="92" class="nt" text-anchor="start">A population&#x27;s mean measured parallax</text>
+<text x="400" y="108" class="nt" text-anchor="start">Z = c + P + error, with P ≥ 0, so c ≤ Z + 5s.</text>
+<text x="400" y="124" class="zh" text-anchor="start">族群的平均测量视差 Z = c + P + 误差，</text>
+<text x="400" y="140" class="zh" text-anchor="start">P ≥ 0，所以 c ≤ Z + 5s。</text>
+<line x1="400" y1="270" x2="690" y2="270" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="416.11" y1="266" x2="416.11" y2="274" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="416.11" y="290" class="nt tab" text-anchor="middle">-0.05</text>
+<line x1="496.67" y1="266" x2="496.67" y2="274" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="496.67" y="290" class="nt tab" text-anchor="middle">0</text>
+<line x1="577.22" y1="266" x2="577.22" y2="274" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="577.22" y="290" class="nt tab" text-anchor="middle">+0.05</text>
+<line x1="657.78" y1="266" x2="657.78" y2="274" stroke="#41557C" stroke-width="1.0" stroke-linecap="round"/><text x="657.78" y="290" class="nt tab" text-anchor="middle">+0.10</text>
+<text x="690" y="308" class="nt" text-anchor="end">mas</text>
+<line x1="464.44" y1="178" x2="464.44" y2="270" stroke="#D68BB8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="464.44" y="158" class="nt" text-anchor="middle">offset c</text><text x="464.44" y="173" class="zh" text-anchor="middle">偏移 c</text>
+<line x1="464.44" y1="208" x2="498.72" y2="208" stroke="#93A1BC" stroke-width="1.0" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+<text x="484.58" y="202" class="nt" text-anchor="middle">P ≥ 0</text>
+<circle cx="504.72" cy="236" r="4.5" fill="#2FD1A4"/>
+<line x1="478.72" y1="236" x2="530.72" y2="236" stroke="#2FD1A4" stroke-width="1.4" stroke-linecap="round"/>
+<text x="536.72" y="240" class="nt tab" text-anchor="start">Z ± 5s</text>
+<text x="400" y="336" class="nt" text-anchor="start">Any population gives an upper bound on c.</text>
+<text x="400" y="352" class="nt" text-anchor="start">A lower bound needs an upper bound on P:</text>
+<text x="400" y="368" class="nt" text-anchor="start">c ≥ Z − 5s − q, only if P ≤ q.</text>
+<text x="400" y="386" class="zh" text-anchor="start">任何族群都给出 c 的上限；</text>
+<text x="400" y="402" class="zh" text-anchor="start">下限需要 P 的上限：c ≥ Z − 5s − q。</text>
+<text x="24" y="460" class="nt" text-anchor="start">Schematic: the angle is exaggerated about a million times; the number line is to scale.</text>
+</svg>

@@ -184,3 +184,69 @@ Members: the D2 selection of 3. The certain interval of the cluster's mean paral
 The sample of section 3 (`random_index < 200000`) cannot be fetched: `random_index` is not indexed in DR4, so even 2 500 rows need a scan of the whole table, which the archive stops at 60 s for anonymous jobs (`log.md`). The sample is now every five- or six-parameter source with `ruwe < 1.4` in 2 000 HEALPix level-10 cells (nested, about 0.0034 deg² each) drawn uniformly without replacement with seed 21, fetched by `source_id` range (indexed; `source_id` / 2<sup>39</sup> is the level-10 cell). Drawing cells uniformly gives every source of the catalogue the same chance, 2 000 / (12 × 4<sup>10</sup>) = 1.59 × 10<sup>−4</sup>, of being in the sample, so counts scale to the catalogue by that exact fraction (X0, no `MAX(random_index)` query); sources in one cell are correlated (neighbours), which affects only the scatter of X0 and of the sky map, not any certain entry, since S1 and S5 state counts in this fixed sample. Columns `nu_eff_used_in_astrometry`, `pseudocolour` and `ecl_lat` were never used and are dropped. Row-level results are kept for the sources of the first 40 cells drawn (results files stay under 1 MB). Nothing else changes.
 
 第 3 节的样本（`random_index < 200000`）取不到：DR4 中 `random_index` 没有索引，所以哪怕 2 500 行也要扫描整张表，而档案馆对匿名作业在 60 秒处中止（`log.md`）。样本改为：用种子 21 均匀、不放回地抽取 2 000 个 HEALPix 第 10 层天区（嵌套编号，每个约 0.0034 平方度），取其中全部 `ruwe < 1.4` 的五参数或六参数源，按 `source_id` 区间取（有索引；`source_id` / 2<sup>39</sup> 就是第 10 层天区编号）。均匀抽取天区使目录中每个源进入样本的机会都相同，为 2 000 / (12 × 4<sup>10</sup>) = 1.59 × 10<sup>−4</sup>，所以计数按这个精确比例换算到整个目录（X0，不再查询 `MAX(random_index)`）；同一天区中的源彼此相关（是邻居），这只影响 X0 与天图的弥散，不影响任何确定条目，因为 S1 与 S5 陈述的是这个固定样本中的计数。从未用到的 `nu_eff_used_in_astrometry`、`pseudocolour` 与 `ecl_lat` 列去掉。逐源的结果保留最先抽到的 40 个天区中的源。其余不变。
+
+## 5. Results · 结果
+
+Official run 2026-12-30, after amendment 1 (4.9) ([web page](web/index.html); numbers in `results/offset.json`, `results/sample.json`, `results/proxima.json`, `results/pleiades.json`, `results/exploration.json`, `results/checks.json`; ledger in `results/ledger.json`; Lean in `results/lean.json`). The ledger has no issues; every check of 4.8 passed.
+
+2026-12-30 正式运行，按修订 1（4.9）执行（[网页](web/index.html)；数值见 `results/offset.json`、`results/sample.json`、`results/proxima.json`、`results/pleiades.json`、`results/exploration.json`、`results/checks.json`；账本见 `results/ledger.json`；Lean 见 `results/lean.json`）。账本没有问题；4.8 的核查全部通过。
+
+- **Checks (4.8).** 17 sample sources are certainly negative (handled as in S1). Recomputed at k = 4 and 6: n<sub>pos</sub> = 24 382 and 16 847 around 19 878, monotone. Solution types: every Gaia-CRF4 source that passes the cuts is a six-parameter solution (3 679 193 of type 95, none of type 31), so S2–S3 "with each type alone" is the type-95 computation itself and contains trivially; the pre-registered test cannot separate the types in DR4 (7).
+  **核查（4.8）。** 样本中 17 个源确定为负（按 S1 处理）。在 k = 4 与 6 重算：n<sub>pos</sub> = 24 382 与 16 847，夹住 19 878，单调。解类型：通过筛选的 Gaia-CRF4 源全是六参数解（类型 95 共 3 679 193 个，类型 31 一个也没有），所以"每种类型单独"的 S2–S3 就是类型 95 本身的计算，包含关系自然成立；预注册的这项检验在 DR4 中分不开两种类型（第 7 节）。
+- **S2, the upper bound on the offset.** Quasars, `in_crf4` rows: 10 bins from G = 16.5 to 21.5, 2 571 415 sources, means within −3.6 to +0.7 µas except the faintest bin (G 21.0–21.5: −47.1 ± 8.1 µas), u = 1.06–1.09; largest upper end +2.9 µas. All rows of `gaia_crf4` (3 679 193): means rise to +9.3 µas at G 20.5–21 (the rows outside the frame include stars, whose true parallax is positive), largest upper end +21.0 µas. LMC: 10 bins from G = 15.5 to 20.5, 228 702 stars, means +19.1 to +25.7 µas (the cloud's own parallax, about 20 µas, plus c), u = 1.14–1.90; largest upper end +30.4 µas (G 16.0–16.5). **Stated: c ≤ +30.4 µas.** The upper bound is set by the LMC, as 2.2 required; the quasars alone would give +21.0 µas.
+  **S2，偏移的上限。** 类星体，`in_crf4` 行：G = 16.5 到 21.5 共 10 箱，2 571 415 个源，平均值在 −3.6 到 +0.7 µas 之间，只有最暗一箱（G 21.0–21.5：−47.1 ± 8.1 µas）例外，u = 1.06–1.09；最大上端 +2.9 µas。`gaia_crf4` 的全部行（3 679 193）：平均值在 G 20.5–21 升到 +9.3 µas（参考架之外的行包括恒星，它们的真视差为正），最大上端 +21.0 µas。LMC：G = 15.5 到 20.5 共 10 箱，228 702 颗恒星，平均值 +19.1 到 +25.7 µas（这个星云自己的视差约 20 µas，加上 c），u = 1.14–1.90；最大上端 +30.4 µas（G 16.0–16.5）。**陈述：c ≤ +30.4 µas。** 上限由 LMC 决定，这是 2.2 的规定；只用类星体是 +21.0 µas。
+- **S3, the lower bound.** Smallest lower end over the quasar bins: −87.8 µas (`in_crf4`, G 21.0–21.5); minus q<sub>max</sub> = 10 µas: **stated c ≥ −97.9 µas, unless `z21.quasar_parallax` fails.** Without the faintest bin the lower end would be −17.9 µas (G 20.5–21: −7.9 − 10).
+  **S3，下限。** 类星体各箱的最小下端：−87.8 µas（`in_crf4`，G 21.0–21.5）；减去 q<sub>max</sub> = 10 µas：**陈述 c ≥ −97.9 µas，除非 `z21.quasar_parallax` 不成立。** 去掉最暗一箱，下端将是 −17.9 µas（G 20.5–21：−7.9 − 10）。
+- **Error inflation (4.2).** u<sub>Q</sub> = 1.904 (LMC, G 15.5–16.0, the most crowded bin), above the floor 1.5: u = 1.904 for every source.
+  **误差放大（4.2）。** u<sub>Q</sub> = 1.904（LMC，G 15.5–16.0，最拥挤的一箱），高于下限 1.5：每个源都取 u = 1.904。
+- **S1, finite distances.** 260 141 sample sources (2 000 cells); max |b| = 0.080 mas, no null b. 19 878 intervals lie wholly above zero, 17 wholly below. **Stated: at least 19 861 sources of the sample are at finite distances, unless more than 17 intervals fail on the positive side.**
+  **S1，有限距离。** 样本 260 141 个源（2 000 个天区）；最大 |b| = 0.080 mas，没有空的 b。19 878 个区间整个在零之上，17 个整个在零之下。**陈述：样本中至少 19 861 个源在有限距离上，除非在正侧失败的区间多于 17 个。**
+- **S5, tolerances.** 5 279 intervals with ϖ<sub>hi</sub> ≤ 2 ϖ<sub>lo</sub> and 189 with ϖ<sub>hi</sub> ≤ 1.1 ϖ<sub>lo</sub>. **Stated: at least 5 262 within a factor 2 and at least 172 within 10 %, unless the quasars are nearer than 100 kpc or more than 17 intervals fail on the positive side.**
+  **S5，容差。** 5 279 个区间满足 ϖ<sub>hi</sub> ≤ 2 ϖ<sub>lo</sub>，189 个满足 ϖ<sub>hi</sub> ≤ 1.1 ϖ<sub>lo</sub>。**陈述：至少 5 262 个在 2 倍以内、至少 172 个在 10 % 以内，除非类星体比 100 kpc 更近，或在正侧失败的区间多于 17 个。**
+- **S4, Proxima Centauri.** Source 5853498713190525696 (G = 9.02, RUWE 1.007, six-parameter): ϖ = 768.0238 ± 0.0102 mas, b = −0.0613 mas; true parallax 767.9378–768.2999 mas. **Stated: at most 1.3022 pc, at least 1.3015 pc unless the quasars are nearer; 3.5827 × 10¹³ to 4.1089 × 10¹³ km and 3.787 to 4.343 years of light travel, unless that fails or the Earth's orbit in 2014–2020 was not Z12's.** The kilometre and light-year interval is ±7 % because Z12's astronomical unit is; in parsecs it is ±0.03 %.
+  **S4，比邻星。** 源 5853498713190525696（G = 9.02，RUWE 1.007，六参数解）：ϖ = 768.0238 ± 0.0102 mas，b = −0.0613 mas；真视差 767.9378–768.2999 mas。**陈述：至多 1.3022 pc，除非类星体更近，至少 1.3015 pc；3.5827 × 10¹³ 到 4.1089 × 10¹³ km，光走 3.787 到 4.343 年，除非那一条不成立，或者 2014–2020 年地球的轨道不是 Z12 的。** 千米与光年的区间是 ±7 %，因为 Z12 的天文单位就是这样；以秒差距计只有 ±0.03 %。
+- **`z21.sphere`, the frontier.** Median interval width W: 0.30–0.36 mas for G = 8–14, 0.61 at G = 15–16, 2.46 at 18–19, 13.1 at 20–21. Within 10 % out to 272 pc (G 8–9), 316 pc (12–13, the largest), 156 pc (15–16), 39 pc (18–19); finite out to 5 704, 6 628, 3 272 and 813 pc. At G = 15–16 the 10 % radius ranges over the sky from 122 to 206 pc. Of the bright width, 0.128 mas is c's interval and 0.040 mas the two floors δ<sub>c</sub>; the rest is 10 u σ.
+  **`z21.sphere`，边界。** 区间宽度中位值 W：G = 8–14 为 0.30–0.36 mas，G = 15–16 为 0.61，18–19 为 2.46，20–21 为 13.1。10 % 以内可达 272 pc（G 8–9）、316 pc（12–13，最大）、156 pc（15–16）、39 pc（18–19）；有限距离可达 5 704、6 628、3 272 与 813 pc。G = 15–16 时 10 % 半径在天空上从 122 到 206 pc。亮星的宽度中，0.128 mas 是 c 的区间，0.040 mas 是两个下限 δ<sub>c</sub>；其余是 10uσ。
+- **Dialogue (2.4).** D1 `proved`: 0 lies in [−97.9, +30.4] µas, and DR4's own Proxima parallax 768.063 mas lies in our certain interval. D2 `refuted` for the Hipparcos value: 1 166 members, mean ϖ − b = 7.3828 mas, certain mean parallax 7.3271–7.5060 mas, distance 133.22–136.48 pc; van Leeuwen 2009 (120.2 pc) lies outside; Melis et al. 2014 (136.2 pc) and Alfonso & García-Varela 2023 (135.74 pc) lie inside.
+  **对话（2.4）。** D1 `proved`：0 落在 [−97.9, +30.4] µas 中，DR4 自己的比邻星视差 768.063 mas 落在我们的确定区间里。D2 对 Hipparcos 的值判 `refuted`：1 166 个成员，ϖ − b 平均 7.3828 mas，确定的平均视差 7.3271–7.5060 mas，距离 133.22–136.48 pc；van Leeuwen 2009（120.2 pc）在区间外；Melis 等 2014（136.2 pc）与 Alfonso 与 García-Varela 2023（135.74 pc）在区间内。
+- **Exploration (2.5).** X0: the sample is 1.59 × 10⁻⁴ of the catalogue's sky cells, so about 1.25 × 10⁸ DR4 sources have a certain finite distance, 3.3 × 10⁷ within a factor 2 and 1.2 × 10⁶ within 10 % (estimates; cells are correlated). X1: at k = 3 with the floors, n<sub>pos</sub> = 31 860 and the 10 % radius at G = 15–16 is 229 pc; without floors 33 268 and 260 pc; at k = 1 without floors 91 025, but 5 018 sources are then "certainly negative" — k = 5 with the floors against k = 3 without them costs a factor 1.7 in the radius (156 against 260 pc), and keeps the failure rate at 17 in 260 141 (6.5 × 10⁻⁵, against 148 at k = 3). X2: the quasar offset in bins of width 0.2 in sin β (β the ecliptic latitude) ranges from −1.3 to +1.2 µas, every bin consistent with every other at 5s: no trend with the scanning law; the trend with ν<sub>eff</sub> could not be tested (no five-parameter quasars).
+  **探索（2.5）。** X0：样本占目录天区的 1.59 × 10⁻⁴，所以约 1.25 × 10⁸ 个 DR4 源有确定的有限距离，3.3 × 10⁷ 个在 2 倍以内，1.2 × 10⁶ 个在 10 % 以内（估计；天区内相关）。X1：k = 3 且有下限时 n<sub>pos</sub> = 31 860，G = 15–16 的 10 % 半径为 229 pc；没有下限时 33 268 与 260 pc；k = 1 且没有下限时 91 025，但这时有 5 018 个源"确定为负"——k = 5 加下限与不加下限的 k = 3 相比，半径少了 1.7 倍（156 对 260 pc），失败率保持在 260 141 中 17 个（6.5 × 10⁻⁵，k = 3 时为 148 个）。X2：类星体偏移按 sin β（β 为黄纬）分箱，箱宽 0.2，从 −1.3 到 +1.2 µas，各箱在 5s 下彼此一致：与扫描规律无关；与 ν<sub>eff</sub> 的关系无法检验（没有五参数类星体）。
+
+## 6. Referee notes · 审稿意见
+
+(pending · 待审)
+
+## 7. Open questions · 开放问题
+
+- **The faintest quasars set the lower bound.** One bin, G = 21.0–21.5, is 47 µas below the others and alone moves C<sub>lo</sub> from about −18 to −98 µas. Whether it is the known negative bias of quasars in host galaxies (DR4 known issues) or a real offset for faint sources matters for every faint star; a morphological cut (point-like quasars only) is the obvious next test.
+  **最暗的类星体决定了下限。** G = 21.0–21.5 这一箱比其他箱低 47 µas，单独把 C<sub>lo</sub> 从约 −18 推到 −98 µas。它是已知的宿主星系中类星体的负偏差（DR4 已知问题），还是暗源真实的偏移，对每颗暗星都要紧；按形态筛选（只用点状类星体）是显然的下一步检验。
+- **The LMC sets the upper bound, and its own parallax is in it.** The cloud's 20 µas is counted as offset; a population farther away with enough point sources (the SMC, dwarf galaxies) or an earned bound on the LMC's distance (Cepheids, eclipsing binaries: Z22) would lower C<sub>hi</sub> to near the quasars' +3 µas, and every interval would narrow by about 0.03 mas.
+  **LMC 决定了上限，而它自己的视差也算在里面。** 星云的 20 µas 被算成了偏移；一个更远且点源足够多的族群（SMC、矮星系），或者挣得的 LMC 距离界限（造父变星、食双星：Z22），会把 C<sub>hi</sub> 降到接近类星体的 +3 µas，每个区间约窄 0.03 mas。
+- **Five- and six-parameter solutions.** DR4's quasars are all six-parameter solutions; whether the five-parameter offset differs cannot be measured from them. The LMC bins mix both.
+  **五参数与六参数解。** DR4 的类星体全是六参数解；五参数解的偏移是否不同，无法由它们测出。LMC 各箱两者都有。
+- **Seventeen failures.** The 17 certainly negative sources are where the interval fails; what they have in common (crowding, binarity, brightness) would show where u should be larger.
+  **十七次失败。** 17 个确定为负的源是区间失败之处；它们的共同点（拥挤、双星、亮度）会告诉我们 u 应该在哪里更大。
+- **Kilometres need a better astronomical unit.** Proxima in parsecs is known to 0.03 %, in kilometres to 7 %: Z12's a is the bottleneck (as it was for Z14).
+  **千米需要更好的天文单位。** 比邻星以秒差距计精确到 0.03 %，以千米计只到 7 %：瓶颈是 Z12 的 a（Z14 也是如此）。
+
+## 8. Exploring via chat · 对话探索
+
+`python -m astrolab explore 018 --tag <topic> --set k=3` and similar. Parameters (`PARAMS` in `run.py`): `k`, `delta_c` (δ<sub>c</sub>, mas), `q_max` (mas), `u_floor`, `ruwe_max`, `min_bin`, `tolerances`, `sample_cells`. Example questions: "how far does the 10 % sphere reach if the quasars' faintest bin is dropped?" (`--set min_bin=...` does not do it; edit the G range); "what if δ<sub>c</sub> were 0.005 mas?" (`--set delta_c=0.005`).
+
+`python -m astrolab explore 018 --tag <主题> --set k=3` 等。参数（`run.py` 中的 `PARAMS`）：`k`、`delta_c`（δ<sub>c</sub>，mas）、`q_max`（mas）、`u_floor`、`ruwe_max`、`min_bin`、`tolerances`、`sample_cells`。示例问题："去掉类星体最暗一箱，10 % 球能伸多远？"（`--set min_bin=...` 做不到；要改 G 的范围）；"如果 δ<sub>c</sub> 是 0.005 mas 呢？"（`--set delta_c=0.005`）。
+
+## Notation · 符号
+
+| Symbol · 符号 | English | 中文 | Section · 节 |
+|---|---|---|---|
+| ϖ | measured parallax (Gaia's fit) | 测得的视差（Gaia 的拟合） | 2.1 |
+| p | true parallax, A/d | 真视差，A/d | 2.1 |
+| b | Gaia's tentative parallax bias | Gaia 的暂定视差偏差 | 3 |
+| c | offset left after b | 扣除 b 之后剩下的偏移 | S2, S3 |
+| C<sub>lo</sub>, C<sub>hi</sub> | certain bounds on c | c 的确定界限 | S2, S3 |
+| Z, s, u | a bin's weighted mean of ϖ − b, its standard error, its unit-weight error | 一箱 ϖ − b 的加权平均、标准误差、单位权误差 | 4.1, 4.2 |
+| q<sub>max</sub> | threshold on the quasars' mean true parallax | 类星体平均真视差的门槛 | S3 |
+| δ<sub>c</sub> | floor for b's variation | b 的变化的下限 | 4.4 |
+| ϖ<sub>lo</sub>, ϖ<sub>hi</sub>, W | ends and width of a source's certain parallax interval | 一个源确定视差区间的两端与宽度 | 4.3 |
+| R, D<sub>R</sub>, D<sub>∞</sub> | tolerance factor; sphere radius within R; radius of finite distances | 容差倍数；R 以内的球半径；有限距离的半径 | `z21.sphere` |
+| n<sub>pos</sub>, n<sub>neg</sub>, n<sub>2</sub>, n<sub>1.1</sub> | sample counts (above zero, below zero, within ×2, within 10 %) | 样本计数（在零之上、零之下、2 倍以内、10 % 以内） | S1, S5 |
