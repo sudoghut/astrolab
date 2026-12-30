@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:53:23+00:00",
+ "generated_at": "2026-12-30T07:50:01+00:00",
  "levels": [
   "L0",
   "L1",
@@ -2216,6 +2216,62 @@
      ],
      "survey": null,
      "targets": []
+    }
+   }
+  },
+  {
+   "id": "018-z21-sphere-of-geometric-distances",
+   "title": "Zero-assumption Z21 · The sphere of geometric distances",
+   "title_zh": "零预设 Z21 · 几何距离球",
+   "level": "L4",
+   "status": "active",
+   "question": "From the positions Gaia measured over 66 months (DR4), the Earth's motion earned in Z11-Z12 and geometry, with the parallax offset measured from a population whose true parallaxes can only be positive: which stars have certain geometric distances, and how far, for which brightness and direction, does that certainty reach?",
+   "question_zh": "只用 Gaia 在 66 个月中测得的位置（DR4）、Z11–Z12 挣得的地球运动与几何，视差偏移由一个真视差只能为正的族群测出：哪些恒星有确定的几何距离？对多亮的星、在什么方向上，这种确定性能达到多远？",
+   "claims": [],
+   "has_web": true,
+   "last_run": true,
+   "footprint": {
+    "scale": {
+     "log10_min": 0.0,
+     "log10_max": 4.0,
+     "note": "from Proxima Centauri (1.3 pc) to the far edge of the certainty sphere for the brightest, best-measured stars (kpc)",
+     "default": false
+    },
+    "sky": {
+     "modes": [
+      "all-sky",
+      "targets"
+     ],
+     "survey": null,
+     "targets": [
+      {
+       "name": "Proxima Centauri",
+       "ra": 217.4289,
+       "dec": -62.6795,
+       "l": 313.9398404034543,
+       "b": -1.9271510713811368,
+       "note": "the nearest source with a certain distance (S4)",
+       "note_zh": "距离确定的最近的源（S4）"
+      },
+      {
+       "name": "Large Magellanic Cloud",
+       "ra": 80.894,
+       "dec": -69.756,
+       "l": 280.4651040810127,
+       "b": -32.88847892827902,
+       "note": "a galaxy with a tiny parallax: its stars bound the parallax offset from above (S2)",
+       "note_zh": "视差很小的星系：它的恒星从上面界定视差偏移（S2）"
+      },
+      {
+       "name": "Pleiades",
+       "ra": 56.75,
+       "dec": 24.12,
+       "l": 166.56821653896662,
+       "b": -23.518702071566597,
+       "note": "dialogue D2: the disputed distance of the cluster against our certain interval",
+       "note_zh": "对话 D2：星团有争议的距离与我们的确定区间对照"
+      }
+     ]
     }
    }
   }

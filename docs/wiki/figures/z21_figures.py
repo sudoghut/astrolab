@@ -59,27 +59,29 @@ def fig_geometry():
     b.append(S.text(40, 419, "In mas and pc: d = 1000 / p.", "nt"))
     b.append(S.text(40, 436, "p = A / d（弧度）：从不为负。以 mas 与 pc 计：d = 1000 / p。", "zh"))
     # right: a number line of measured parallaxes
-    L, R, y0 = 390, 690, 250
+    L, R, y0 = 400, 690, 270
     X = lambda v: L + (R - L) * (v + 0.06) / 0.18
+    b.append(S.text(L, 92, "A population's mean measured parallax", "nt"))
+    b.append(S.text(L, 108, "Z = c + P + error, with P ≥ 0, so c ≤ Z + 5s.", "nt"))
+    b.append(S.text(L, 124, "族群的平均测量视差 Z = c + P + 误差，", "zh"))
+    b.append(S.text(L, 140, "P ≥ 0，所以 c ≤ Z + 5s。", "zh"))
     b.append(S.line(L, y0, R, y0, S.GUIDE_2, w=1.0))
     for v in (-0.05, 0.0, 0.05, 0.1):
         b.append(S.line(X(v), y0 - 4, X(v), y0 + 4, S.GUIDE_2, w=S.W_GUIDE) + S.text(X(v), y0 + 20, f"{v:+.2f}" if v else "0", "nt tab", "middle"))
     b.append(S.text(R, y0 + 38, "mas", "nt", "end"))
     c, z = -0.02, 0.005
-    b.append(S.line(X(c), y0 - 70, X(c), y0, S.ALT, w=1.2, dash=S.DASH_GUIDE))
-    b.append(S.text(X(c) - 4, y0 - 76, "offset c", "nt", "middle") + S.text(X(c) - 4, y0 - 90, "偏移 c", "zh", "middle"))
+    b.append(S.line(X(c), y0 - 92, X(c), y0, S.ALT, w=1.2, dash=S.DASH_GUIDE))
+    b.append(S.text(X(c), y0 - 112, "offset c", "nt", "middle") + S.text(X(c), y0 - 97, "偏移 c", "zh", "middle"))
+    b.append(S.line(X(c), y0 - 62, X(z) - 6, y0 - 62, S.INK_2, w=S.W_GUIDE, head="ink"))
+    b.append(S.text((X(c) + X(z)) / 2, y0 - 68, "P ≥ 0", "nt", "middle"))
     b.append(S.circle(X(z), y0 - 34, 4.5, fill=S.ACCENT))
     b.append(S.line(X(z) - 26, y0 - 34, X(z) + 26, y0 - 34, S.ACCENT, w=1.4))
     b.append(S.text(X(z) + 32, y0 - 30, "Z ± 5s", "nt tab"))
-    b.append(S.line(X(c), y0 - 54, X(z) - 6, y0 - 54, S.INK_2, w=S.W_GUIDE, head="ink"))
-    b.append(S.text((X(c) + X(z)) / 2, y0 - 60, "P ≥ 0", "nt", "middle"))
-    b.append(S.text(L, 130, "A population's mean measured parallax:", "nt"))
-    b.append(S.text(L, 146, "Z = c + P + error, with P ≥ 0, so c ≤ Z + 5s.", "nt"))
-    b.append(S.text(L, 162, "族群的平均测量视差 Z = c + P + 误差，P ≥ 0，所以 c ≤ Z + 5s。", "zh"))
-    b.append(S.text(L, 312, "Any population gives an upper bound on c.", "nt"))
-    b.append(S.text(L, 328, "A lower bound needs an upper bound on P:", "nt"))
-    b.append(S.text(L, 344, "c ≥ Z − 5s − q (only if P ≤ q).", "nt"))
-    b.append(S.text(L, 360, "任何族群都给出 c 的上限；下限需要 P 的上限：c ≥ Z − 5s − q。", "zh"))
+    b.append(S.text(L, 336, "Any population gives an upper bound on c.", "nt"))
+    b.append(S.text(L, 352, "A lower bound needs an upper bound on P:", "nt"))
+    b.append(S.text(L, 368, "c ≥ Z − 5s − q, only if P ≤ q.", "nt"))
+    b.append(S.text(L, 386, "任何族群都给出 c 的上限；", "zh"))
+    b.append(S.text(L, 402, "下限需要 P 的上限：c ≥ Z − 5s − q。", "zh"))
     b.append(S.text(24, H - 10, "Schematic: the angle is exaggerated about a million times; the number line is to scale.", "nt"))
     return S.doc(H, "\n".join(b), title="Parallax geometry and the offset bound",
                  desc="Left: two positions of the observer a distance A from the Sun see a star at distance d shifted by "
@@ -91,24 +93,23 @@ def fig_geometry():
 def fig_offset():
     """Section 5: the offset per magnitude bin, quasars and the LMC, and the certain interval."""
     o = load("offset")
-    C = [x * 1e3 for x in o["C"]]
-    rows = [("CRF4, 5p", S.EARTH, [r for r in o["qso_bins_crf4"] if r["ap"] == 31]),
-            ("CRF4, 6p", S.SUN, [r for r in o["qso_bins_crf4"] if r["ap"] == 95]),
-            ("LMC", S.ACCENT, o["lmc_bins"])]
+    C = load("summary")["C_uas"]
+    rows = [("quasars, in_crf4", S.SUN, o["qso_bins_crf4"]),
+            ("all gaia_crf4 rows", S.EARTH, o["qso_bins_all"]),
+            ("LMC stars", S.ACCENT, o["lmc_bins"])]
     allv = [r[k] * 1e3 for _, _, rr in rows for r in rr for k in ("lo", "hi")] + C
-    lo, hi = math.floor(min(allv) / 10) * 10 - 10, math.ceil(max(allv) / 10) * 10 + 10
+    lo, hi = math.floor(min(allv) / 20) * 20 - 20, math.ceil(max(allv) / 20) * 20 + 20
     L, R, T, B = 80, 690, 92, 372
-    g0, g1 = 13.5, 21.5
+    g0, g1 = 15.0, 21.75
     X = lambda g: L + (R - L) * (g - g0) / (g1 - g0)
     Y = lambda v: T + (B - T) * (hi - v) / (hi - lo)
     H = B + 110
     b = [S.bilabel(24, 30, "What Gaia DR4's parallaxes keep after the bias correction",
                    "Gaia DR4 视差在偏差改正之后还留下什么")]
     b.append(f'<rect x="{L}" y="{S.f(Y(C[1]))}" width="{R - L}" height="{S.f(Y(C[0]) - Y(C[1]))}" fill="{S.ACCENT}" fill-opacity="0.10"/>')
-    step = 10 if hi - lo <= 120 else 20
-    for v in range(int(lo), int(hi) + 1, step):
+    for v in range(int(lo), int(hi) + 1, 20):
         b.append(S.line(L, Y(v), R, Y(v), S.GUIDE if v else S.GUIDE_2, w=S.W_GUIDE) + S.text(L - 8, Y(v) + 4, f"{v:+d}" if v else "0", "nt tab", "end"))
-    for g in range(14, 22):
+    for g in range(15, 22):
         b.append(S.text(X(g), B + 18, str(g), "nt tab", "middle"))
     b.append(S.text((L + R) / 2, B + 36, "G magnitude bin · G 星等箱", "nt", "middle"))
     b.append(S.text(24, T - 18, "µas · 微角秒", "nt"))
@@ -119,9 +120,9 @@ def fig_offset():
             b.append(S.line(X(g), Y(max(r["lo"] * 1e3, lo)), X(g), Y(min(r["hi"] * 1e3, hi)), col, w=1.3))
             b.append(S.circle(X(g), Y(min(max(r["z"] * 1e3, lo), hi)), 2.6, fill=col))
     b.append(S.text(R - 4, Y(C[1]) - 6, f"C_hi = {C[1]:+.1f} µas (certain)", "nt tab", "end"))
-    b.append(S.text(R - 4, Y(C[0]) + 16, f"C_lo = {C[0]:+.1f} µas (unless the quasars are nearer than 100 kpc)", "nt tab", "end"))
+    b.append(S.text(R - 4, Y(C[0]) + 16, f"C_lo = {C[0]:+.1f} µas (C_lo is 10 µas below the lowest bar: unless the quasars are nearer than 100 kpc)", "nt tab", "end"))
     for j, (name, col, rr) in enumerate(rows):
-        b.append(S.circle(36 + 150 * j, H - 62, 3.5, fill=col) + S.text(46 + 150 * j, H - 58, f"{name} ({len(rr)} bins)", "nt"))
+        b.append(S.circle(36 + 200 * j, H - 62, 3.5, fill=col) + S.text(46 + 200 * j, H - 58, f"{name} ({len(rr)} bins)", "nt"))
     b.append(S.text(24, H - 30, "Each bar: a bin's weighted mean of parallax − b at ± 5s (s inflated by the bin's unit-weight error).", "nt"))
     b.append(S.text(24, H - 12, "每条竖线：一个箱的 parallax − b 加权平均 ± 5s。阴影带：c 的区间；上端确定，下端需要类星体足够远。", "zh"))
     return S.doc(H, "\n".join(b), title="Residual parallax offset per magnitude bin",
@@ -134,16 +135,16 @@ def fig_sphere():
     smp = load("sample")["sphere_by_g"]
     prox, ple = load("proxima"), load("pleiades")
     L, R, T, B = 80, 690, 92, 392
-    g0, g1 = 3, 21
-    e0, e1 = 0, 6
+    g0, g1 = 7, 21
+    e0, e1 = 0, 4
     X = lambda g: L + (R - L) * (g - g0) / (g1 - g0)
     Y = lambda d: T + (B - T) * (e1 - math.log10(d)) / (e1 - e0)
-    H = B + 120
+    H = B + 140
     b = [S.bilabel(24, 30, "The sphere of certain distances: how far it reaches at each brightness",
                    "确定距离球：每个亮度下它能伸到多远")]
     for e in range(e0, e1 + 1):
         b.append(S.line(L, Y(10 ** e), R, Y(10 ** e), S.GUIDE, w=S.W_GUIDE) + S.text(L - 8, Y(10 ** e) + 4, f"10{sup(e)}", "nt tab", "end"))
-    for g in range(4, 21, 2):
+    for g in range(8, 21, 2):
         b.append(S.text(X(g), B + 18, str(g), "nt tab", "middle"))
     b.append(S.text((L + R) / 2, B + 36, "G magnitude · G 星等", "nt", "middle"))
     b.append(S.text(24, T - 18, "pc (log)", "nt"))
@@ -154,15 +155,16 @@ def fig_sphere():
         b.append(poly(pts, col, w=1.6, dash=dash))
         for x, y in pts:
             b.append(S.circle(x, y, 2.4, fill=col))
-    yl = H - 78
+    yl = H - 82
     for j, (key, col, lab, dash) in enumerate(lines):
         b.append(S.line(34 + 210 * j, yl - 4, 56 + 210 * j, yl - 4, col, w=1.6, dash=dash) + S.text(62 + 210 * j, yl, lab, "nt"))
     gp = prox["row"].get("g")
     if gp:
         b.append(S.star_icon(X(gp), Y(sum(prox["pc"]) / 2), 6, col=S.SUN))
-        b.append(S.text(X(gp) + 10, Y(sum(prox["pc"]) / 2) + 4, f"Proxima {prox['pc'][0]:.4f}–{prox['pc'][1]:.4f} pc", "nt"))
+        st = load("summary")["proxima_pc"]
+        b.append(S.text(X(gp) + 10, Y(sum(prox["pc"]) / 2) + 4, f"Proxima {st[0]:.4f}–{st[1]:.4f} pc", "nt"))
     b.append(S.text(24, H - 46, "Each point: a source with the median interval width W of its magnitude bin, centred on its true parallax.", "nt"))
-    b.append(S.text(24, H - 30, "Within factor R out to 2(R − 1)/((R + 1)W) kpc·mas; finite out to 2/W. Bright stars: Gaia's errors are larger there.", "nt"))
+    b.append(S.text(24, H - 30, "Within a factor R out to 2(R − 1)/((R + 1)W) kpc, finite out to 2/W kpc (W in mas). Bright stars are no better: c's width.", "nt"))
     b.append(S.text(24, H - 12, "每个点：区间宽度取该星等箱中位值 W 的源。R 倍以内可达 2(R − 1)/((R + 1)W)，有限距离可达 2/W。", "zh"))
     return S.doc(H, "\n".join(b), title="Radius of the certainty sphere against magnitude",
                  desc="Distance out to which a typical source of each G magnitude has a finite certain distance, a distance "
