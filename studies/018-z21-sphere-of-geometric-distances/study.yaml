@@ -1,0 +1,25 @@
+title: "Zero-assumption Z21 · The sphere of geometric distances"
+title_zh: "零预设 Z21 · 几何距离球"
+id: "018-z21-sphere-of-geometric-distances"
+level: L4              # L0 cosmology | L1 LSS/high-z | L2 local universe | L3 Milky Way | L4 stars/planets | X cross-cutting
+status: active                # planned | active | reproduced | concluded | paused | abandoned
+created: 2026-12-30
+question: "From the positions Gaia measured over 66 months (DR4), the Earth's motion earned in Z11-Z12 and geometry, with the parallax offset measured from a population whose true parallaxes can only be positive: which stars have certain geometric distances, and how far, for which brightness and direction, does that certainty reach?"
+question_zh: "只用 Gaia 在 66 个月中测得的位置（DR4）、Z11–Z12 挣得的地球运动与几何，视差偏移由一个真视差只能为正的族群测出：哪些恒星有确定的几何距离？对多亮的星、在什么方向上，这种确定性能达到多远？"
+claims: []                    # claim ids in atlas/claims/ this study reproduces or tests
+milestone: null               # roadmap milestone id, e.g. M1
+papers: []                    # paper studies: arXiv ids; otherwise leave empty
+wiki: Study-018-z21-sphere-of-geometric-distances   # the unit's handbook page (plan 030 section 4.5)
+series: zero-assumption       # plan 030: zero-assumption series (main zNN, dialogue zdNN)
+track: main                   # framework | main | dialogue
+
+# The whole sky, sampled at random, out to the edge of the certainty sphere; Proxima as the nearest named target.
+footprint:
+  scale: {min_pc: 1.0, max_pc: 1.0e+4, note: "from Proxima Centauri (1.3 pc) to the far edge of the certainty sphere for the brightest, best-measured stars (kpc)"}
+  sky:
+    mode: "all-sky + targets"
+    survey: {name: "Gaia DR4 random sample and Gaia-CRF4 quasars", note: "a fixed random sample of gaia_source (random_index < 200000) and the 2.8 million CRF4 sources, aggregated on the archive's server"}
+    targets:
+      - {name: "Proxima Centauri", ra: 217.4289, dec: -62.6795, note: "the nearest source with a certain distance (S4)", note_zh: "距离确定的最近的源（S4）"}
+      - {name: "Pleiades", ra: 56.75, dec: 24.12, note: "dialogue D2: the disputed distance of the cluster against our certain interval", note_zh: "对话 D2：星团有争议的距离与我们的确定区间对照"}
+  data: ["Gaia DR4 gaia_source (random sample, Proxima region, Pleiades region; ESA Gaia archive TAP)", "Gaia DR4 gaia_crf4 quasar list joined to gaia_source, aggregated server-side", "Z12's Earth orbit and astronomical unit in km (earned)"]
