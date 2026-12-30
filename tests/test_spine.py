@@ -53,6 +53,14 @@ Z14_HYPS = ["F", "Flo", "α", "shi", "Imax", "σ", "T", "Tlab", "ε", "M", "Mhi"
 Z14_THEOREMS = ("sun", "disc_integral", "mean_le_max", "mean_lower", "hotter", "store_lifetime", "infall_release_le",
                 "infall_rate", "contraction_unbounded")
 
+Z21_WIKI = ROOT / "docs" / "wiki" / "Study-018-z21-sphere-of-geometric-distances.md"
+Z21_DIR = ROOT / "studies" / "018-z21-sphere-of-geometric-distances"
+# Hypotheses of Z21.sphere, in order; the wiki's appendix names each (section 12.1).
+Z21_HYPS = ["A", "d", "p", "x", "b", "c", "err", "ε", "Clo", "Chi", "R", "hA", "hp", "hx", "herr", "hClo", "hChi", "hlo",
+            "hRtol"]
+Z21_THEOREMS = ("sphere", "parallax_pos", "no_certain_negative", "weighted_mean_nonneg", "offset_le", "offset_ge",
+                "true_parallax_bounds", "distance_bounds", "within_ratio", "sphere_radius", "finite_radius")
+
 # Hypotheses of Z11.sun_distance, in order; the wiki's appendix names each (section 11.1).
 Z11_HYPS = ["ScaleGood", "InstrumentSteady", "hscale", "hinst", "L", "P", "v", "K", "Pyr", "s", "D",
             "hrel", "hK", "hP", "hρ", "hid"]
@@ -105,6 +113,7 @@ def test_spine_only_standard_axioms(audit_output):
     assert "AUDIT Spine.Z12:" in audit_output
     assert "AUDIT Spine.Z13:" in audit_output
     assert "AUDIT Spine.Z14:" in audit_output
+    assert "AUDIT Spine.Z21:" in audit_output
     assert "non-standard axiom" not in audit_output
 
 
@@ -248,3 +257,41 @@ def test_z14_spine_formulas_are_the_studys():
     assert math.isclose(r["L_iso"][0] * r["R_m"][0] / r["gm"][1], r["mdot"], rel_tol=1e-9)
     src = (SPINE / "Spine" / "Z14.lean").read_text(encoding="utf-8")
     assert "Tlab < T ∧ t ≤ ε * Mhi / Llo ∧ Llo * Rlo / GMhi ≤ mdot" in src
+
+
+def test_z21_final_hypotheses_are_the_named_ones(audit_output):
+    m = re.search(r"HYPS Z21\.sphere: \[(.*?)\]", audit_output, flags=re.S)
+    assert m, audit_output
+    assert [h.strip() for h in m.group(1).split(",")] == Z21_HYPS
+
+
+def test_z21_wiki_appendix_names_every_hypothesis():
+    text = Z21_WIKI.read_text(encoding="utf-8")
+    sec = text[text.index("### 12.1"):text.index("## 13.")]
+    for h in Z21_HYPS[11:]:
+        assert f"`{h}`" in sec, f"wiki section 12.1 does not name the spine hypothesis {h}"
+    src = (SPINE / "Spine" / "Z21.lean").read_text(encoding="utf-8")
+    for name in Z21_THEOREMS:
+        assert f"`{name}`" in sec, f"wiki section 12.1 does not name the theorem {name}"
+        assert re.search(rf"\btheorem {name}\b", src)
+
+
+def test_z21_spine_formulas_are_the_studys():
+    """The interval and radius formulas Z21 proves are the ones run.py applies: Proxima's interval is
+    x - b - Chi - eps .. x - b - Clo + eps with eps = k u sigma + delta_c, and the sphere radius is 2(R-1)/((R+1)W)."""
+    import math
+    o = json.loads((Z21_DIR / "results" / "offset.json").read_text(encoding="utf-8"))
+    pr = json.loads((Z21_DIR / "results" / "proxima.json").read_text(encoding="utf-8"))
+    k, dc = o["params"]["k"], o["params"]["delta_c"]
+    row = pr["row"]
+    eps = k * o["u"] * row["eplx"] + dc
+    assert math.isclose(pr["plx"][0], row["plx"] - row["tpb"] - o["C"][1] - eps, rel_tol=1e-12)
+    assert math.isclose(pr["plx"][1], row["plx"] - row["tpb"] - o["C"][0] + eps, rel_tol=1e-12)
+    smp = json.loads((Z21_DIR / "results" / "sample.json").read_text(encoding="utf-8"))
+    for r in smp["sphere_by_g"]:
+        w = r["W_med_mas"]
+        assert math.isclose(r["D_1.1_pc"], 2000 * (1.1 - 1) / ((1.1 + 1) * w), rel_tol=1e-12)
+        assert math.isclose(r["D_inf_pc"], 2000 / w, rel_tol=1e-12)
+    src = (SPINE / "Spine" / "Z21.lean").read_text(encoding="utf-8")
+    assert "D ≤ 2 * (R - 1) / ((R + 1) * W)" in src
+    assert "x - b - Chi - ε ≤ p ∧ p ≤ x - b - Clo + ε" in src

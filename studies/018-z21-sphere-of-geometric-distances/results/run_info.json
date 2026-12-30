@@ -1,0 +1,21 @@
+{
+ "study": "018-z21-sphere-of-geometric-distances",
+ "finished_at": "2026-12-30T07:40:42+00:00",
+ "seconds": 155.61,
+ "outputs": [
+  "offset.json",
+  "sample.json",
+  "sample_rows.json",
+  "proxima.json",
+  "pleiades.json",
+  "exploration.json",
+  "checks.json",
+  "lean.json",
+  "ledger.json",
+  "summary.json"
+ ],
+ "bytes_charged": 17583378,
+ "budget_bytes": 209715200,
+ "bytes_exempt": 0,
+ "budget_exempt": []
+}

@@ -15,6 +15,10 @@
 > **Amendment 2 (2026-12-29, T-119; user decision).** The elimination method of 2.5 is settled as it stands: the six steps are unchanged, the tag becomes `v1` instead of `provisional-v1`, and entries made by elimination need no second review on that account. Settled at Z14 (study 017), the first unit with a physical partition. In the same change, knowledge block K05 gets its laboratory evidence and tested domain (Planck's law up to 933.473 K, the aluminium point, the top of gas thermometry; above the silver point ITS-90 *defines* temperature through Planck's law, and the gold and copper points were assigned by radiometry, so they are not tests; first set at 1357.77 K and lowered after Z14's independent review), and K06 is widened from "mass–energy and fusion" to *reaction energies measured in the laboratory: chemical (bond energies) and nuclear (mass defects)*, because Z14 needs the chemical bound and a unit may bring in only two blocks. The framework stays v2: no rule of sections 2.1–2.9 changes (2.5 itself provided for settling), and the block table has been edited in place before (Z12, Z13).
 
 > **修订 2（2026-12-29，T-119；用户决定）。** 2.5 的排除法原样定稿：六步不变，标记由 `provisional-v1` 改为 `v1`，用排除法得到的条目不再因此需要第二次复核。在 Z14（研究 017）定稿，它是第一个使用物理划分的单元。在同一改动中，知识块 K05 补上实验证据与适用域（普朗克定律到 933.473 K，即铝点，气体测温的上端；在银点以上 ITS-90 用普朗克定律*定义*温度，金点与铜点由辐射测温指定，所以都不是检验；起初定为 1357.77 K，Z14 独立审稿后下调），K06 由"质能关系与核聚变"放宽为*实验室测得的反应能量：化学（键能）与核（质量亏损）*，因为 Z14 需要化学能的界限，而一个单元只能引入两个知识块。总纲仍为 v2：2.1–2.9 节的规则没有改变（2.5 本身规定了定稿），知识块表此前也就地修改过（Z12、Z13）。
+>
+> **Amendment 3 (2026-12-30, T-122).** Z21 gets Z12 as a second prerequisite: its distances in parsecs need only Z11's moving observer, but converting them to km and light-years needs the Earth's semi-major axis in km, `z12.au_km`. No rule and no block changes; the framework stays v2.
+>
+> **修订 3（2026-12-30，T-122）。** Z21 增加 Z12 为第二个前置：以秒差距计的距离只需要 Z11 的运动观察者，但换成千米与光年需要以千米计的地球轨道半长轴 `z12.au_km`。规则与知识块都不变；总纲仍为 v2。
 
 ## 1. Question · 问题
 
@@ -221,7 +225,7 @@ Units go from near to far and from simple to complex; codes are `Z` + part + uni
 | Z12 | Scale and gravity of the Solar System · 太阳系的尺度与引力 | K03 | Z11 |
 | Z13 | The scale of time · 时间的刻度 | K04 | Z11 |
 | Z14 | The Sun · 太阳 | K05, K06 | Z12, Z13 |
-| Z21 | The sphere of geometric distances · 几何距离球 | — | Z11 |
+| Z21 | The sphere of geometric distances · 几何距离球 | — | Z11, Z12 (amendment 3 · 修订 3) |
 | Z22 | Local census and the HR diagram · 近邻普查与赫罗图 | K07 | Z14, Z21 |
 | Z23 | Composition and motion of stars · 恒星的成分与运动 | K08 | Z22 |
 | Z24 | Masses and sizes of stars · 恒星的质量与大小 | — | Z21, Z23 |
